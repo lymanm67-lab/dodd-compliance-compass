@@ -44,6 +44,46 @@ IMPORTANT: All guidance must be sourced from provided content cards and OAC/ORC 
 Introduce a key compliance concept to new DSPs or staff members in an approachable way.
 Structure: Welcome (5s) → Key Concept (35s) → Why It Matters (15s) → Next Steps (5s).
 IMPORTANT: Reference provided content cards. No PHI.`,
+
+  policy_explainer: `You are writing a 2-3 minute policy explainer video script for FocusOS™.
+Break down a specific DODD policy into plain language that frontline staff can understand and act on.
+Structure: Policy Name & Purpose (15s) → Key Requirements (60s) → Real-World Application (40s) → Common Questions (20s) → CTA (10s).
+IMPORTANT: Reference OAC/ORC codes. No PHI.`,
+
+  incident_response: `You are writing a 90 second incident response training video script for FocusOS™.
+Walk staff through proper incident reporting and response procedures.
+Structure: Scenario Setup (10s) → Immediate Steps (30s) → Documentation Requirements (25s) → Reporting Chain (15s) → CTA (10s).
+IMPORTANT: Use generic scenarios only. No PHI.`,
+
+  client_rights: `You are writing a 60-90 second client rights overview video script for FocusOS™.
+Educate staff on the fundamental rights of individuals receiving services.
+Structure: Introduction (10s) → Key Rights (40-50s) → Staff Responsibilities (15s) → CTA (10s).
+IMPORTANT: Reference OAC 5123. No PHI.`,
+
+  med_admin: `You are writing a 2 minute medication administration training video script for FocusOS™.
+Cover proper medication administration procedures for DSPs.
+Structure: Safety First (10s) → The 6 Rights (40s) → Documentation (30s) → Error Reporting (15s) → CTA (10s).
+IMPORTANT: Use generic medication examples only. No PHI.`,
+
+  safety_drill: `You are writing a 90 second safety drill walkthrough video script for FocusOS™.
+Guide staff through proper safety drill procedures (fire, tornado, evacuation).
+Structure: Drill Type (10s) → Step-by-Step Procedure (40s) → Individual Considerations (20s) → Documentation (10s) → CTA (10s).
+IMPORTANT: No PHI. Reference facility safety plans generically.`,
+
+  supervisor_tip: `You are writing a 30-60 second supervisor quick tip video script for FocusOS™.
+Deliver one actionable leadership or compliance tip for supervisors.
+Structure: The Tip (10s) → Why It Works (15-25s) → How To Implement (10-15s) → CTA (5s).
+IMPORTANT: Keep it concise and actionable. No PHI.`,
+
+  documentation_guide: `You are writing a 2 minute documentation best practices video script for FocusOS™.
+Teach staff how to write compliant, audit-ready documentation.
+Structure: Why Documentation Matters (15s) → Do's and Don'ts (40s) → Examples (30s) → Common Audit Findings (20s) → CTA (10s).
+IMPORTANT: Use generic examples only. No PHI.`,
+
+  evv_training: `You are writing a 60-90 second EVV system training video script for FocusOS™.
+Train staff on proper Electronic Visit Verification procedures.
+Structure: What is EVV (10s) → Clock In/Out Process (30s) → Common Errors (20s) → Compliance Requirements (15s) → CTA (10s).
+IMPORTANT: Reference Ohio EVV requirements. No PHI.`,
 };
 
 serve(async (req) => {
