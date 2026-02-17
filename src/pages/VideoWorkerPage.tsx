@@ -36,6 +36,14 @@ const FOCUSOS_TEMPLATES = [
   { value: "checklist_review", label: "Checklist Review (60s)" },
   { value: "audit_prep", label: "Audit Prep Brief (2-3min)" },
   { value: "staff_onboarding", label: "Staff Onboarding Clip (60s)" },
+  { value: "policy_explainer", label: "Policy Explainer (2-3min)" },
+  { value: "incident_response", label: "Incident Response Training (90s)" },
+  { value: "client_rights", label: "Client Rights Overview (60-90s)" },
+  { value: "med_admin", label: "Medication Administration (2min)" },
+  { value: "safety_drill", label: "Safety Drill Walkthrough (90s)" },
+  { value: "supervisor_tip", label: "Supervisor Quick Tip (30-60s)" },
+  { value: "documentation_guide", label: "Documentation Best Practices (2min)" },
+  { value: "evv_training", label: "EVV System Training (60-90s)" },
 ];
 
 const REPLICATE_MODELS = [
