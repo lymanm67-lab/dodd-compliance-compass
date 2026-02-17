@@ -172,10 +172,12 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
           <Select value={outputDimensions} onValueChange={setOutputDimensions}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="1920x1080">1920×1080 (YouTube / HD)</SelectItem>
-              <SelectItem value="1080x1080">1080×1080 (Instagram Square)</SelectItem>
-              <SelectItem value="1080x1920">1080×1920 (TikTok / Reels)</SelectItem>
-              <SelectItem value="1280x720">1280×720 (720p)</SelectItem>
+              <SelectItem value="1080x1920">9:16 Portrait (1080×1920)</SelectItem>
+              <SelectItem value="1920x1080">16:9 Landscape (1920×1080)</SelectItem>
+              <SelectItem value="1080x1080">1:1 Square (1080×1080)</SelectItem>
+              <SelectItem value="1280x720">HD 720p Landscape (1280×720)</SelectItem>
+              <SelectItem value="720x1280">HD 720p Portrait (720×1280)</SelectItem>
+              <SelectItem value="640x480">SD 480p (640×480)</SelectItem>
             </SelectContent>
           </Select>
         </div>
