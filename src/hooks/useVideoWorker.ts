@@ -274,7 +274,13 @@ export function useVideoWorker() {
 
   const deleteRequest = useCallback(async (requestId: string) => {
     try {
-      // Delete associated jobs first
+      // Delete associated audit log entries first
+      await supabase
+        .from("video_audit_log" as any)
+        .delete()
+        .eq("request_id", requestId);
+
+      // Delete associated jobs
       await supabase
         .from("video_jobs" as any)
         .delete()
