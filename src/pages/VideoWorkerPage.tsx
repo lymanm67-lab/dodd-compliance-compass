@@ -256,6 +256,15 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
           Generate Video
         </Button>
 
+        {provider === "puter" && (
+          <div className="flex items-start gap-2 p-3 rounded-lg border border-primary/30 bg-primary/5">
+            <Clock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+            <p className="text-xs text-muted-foreground">
+              <strong>Note:</strong> Puter.js generation takes 1-3 minutes per video and processes in-browser, so keep the tab open during generation.
+            </p>
+          </div>
+        )}
+
         {app === "compass" && (
           <div className="flex items-start gap-2 p-3 rounded-lg border border-destructive/30 bg-destructive/5">
             <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
