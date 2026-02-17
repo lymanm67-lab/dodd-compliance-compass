@@ -48,6 +48,24 @@ async function pollRunway(taskId: string) {
   };
 }
 
+async function pollShotstack(taskId: string) {
+  const key = Deno.env.get("SHOTSTACK_API_KEY");
+  if (!key) throw new Error("SHOTSTACK_API_KEY not configured");
+
+  const res = await fetch(`https://api.shotstack.io/v1/render/${taskId}`, {
+    headers: { "x-api-key": key },
+  });
+  if (!res.ok) throw new Error(`ShotStack poll error: ${res.status}`);
+  const data = await res.json();
+  const renderStatus = data.response?.status;
+
+  return {
+    status: renderStatus === "done" ? "completed" : renderStatus === "failed" ? "failed" : "generating",
+    output_url: data.response?.url || null,
+    error: renderStatus === "failed" ? (data.response?.error || "Render failed") : null,
+  };
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -59,9 +77,14 @@ serve(async (req) => {
       });
     }
 
-    const result = provider === "runway"
-      ? await pollRunway(task_id)
-      : await pollReplicate(task_id);
+    let result;
+    if (provider === "shotstack") {
+      result = await pollShotstack(task_id);
+    } else if (provider === "runway") {
+      result = await pollRunway(task_id);
+    } else {
+      result = await pollReplicate(task_id);
+    }
 
     return new Response(JSON.stringify(result), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },

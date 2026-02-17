@@ -38,7 +38,7 @@ export function StoryboardTimeline({
   const allCompleted = completedCount === scenes.length && scenes.length > 0;
   const isStitching = storyboardStatus === "stitching";
 
-  const [bulkProvider, setBulkProvider] = useState<VideoProvider>("replicate");
+  const [bulkProvider, setBulkProvider] = useState<VideoProvider>("shotstack");
   const [bulkModel, setBulkModel] = useState("luma/ray");
 
   return (
@@ -77,6 +77,7 @@ export function StoryboardTimeline({
           <Select value={bulkProvider} onValueChange={(v) => setBulkProvider(v as VideoProvider)}>
             <SelectTrigger className="h-8 w-32 text-sm"><SelectValue /></SelectTrigger>
             <SelectContent>
+              <SelectItem value="shotstack">ShotStack</SelectItem>
               <SelectItem value="replicate">Replicate</SelectItem>
               <SelectItem value="runway">Runway</SelectItem>
             </SelectContent>
