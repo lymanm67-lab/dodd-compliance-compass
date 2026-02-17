@@ -244,11 +244,12 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
 }
 
 function VideoLibrary({ requests, onPoll, polling }: { requests: VideoRequest[]; onPoll: (id: string) => void; polling: boolean }) {
-  const { getSignedUrl, generateTranscript, submitVideoRequest } = useVideoWorker();
+  const { getSignedUrl, generateTranscript, submitVideoRequest, deleteRequest } = useVideoWorker();
   const [playingUrl, setPlayingUrl] = useState<string | null>(null);
   const [generatingCaption, setGeneratingCaption] = useState<string | null>(null);
   const [regenerateId, setRegenerateId] = useState<string | null>(null);
   const [newScript, setNewScript] = useState("");
+  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
   const handlePlay = async (req: VideoRequest) => {
     if (!req.output_url) return;
@@ -381,7 +382,21 @@ function VideoLibrary({ requests, onPoll, polling }: { requests: VideoRequest[];
                         }
                       />
                     )}
-                  </>
+                   </>
+                )}
+                {deleteConfirmId === req.id ? (
+                  <div className="flex gap-1">
+                    <Button variant="destructive" size="sm" onClick={async () => { await deleteRequest(req.id); setDeleteConfirmId(null); }}>
+                      Confirm
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => setDeleteConfirmId(null)}>
+                      Cancel
+                    </Button>
+                  </div>
+                ) : (
+                  <Button variant="ghost" size="sm" onClick={() => setDeleteConfirmId(req.id)} className="text-muted-foreground hover:text-destructive">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
                 )}
               </div>
             </div>
