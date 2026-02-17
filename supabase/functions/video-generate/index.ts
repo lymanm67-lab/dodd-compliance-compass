@@ -42,6 +42,62 @@ interface ProviderResult {
   providerConfig: Record<string, unknown>;
 }
 
+// ── TTS narration helper ──────────────────────────────────────────────
+
+async function generateNarrationAudio(narration: string): Promise<string | null> {
+  const ELEVENLABS_API_KEY = Deno.env.get("ELEVENLABS_API_KEY");
+  if (!ELEVENLABS_API_KEY || !narration || narration.trim() === "") return null;
+
+  try {
+    const voiceId = "CwhRBWXzGAHq8TQ4Fs17"; // Roger
+    const response = await fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`,
+      {
+        method: "POST",
+        headers: {
+          "xi-api-key": ELEVENLABS_API_KEY,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          text: narration,
+          model_id: "eleven_turbo_v2_5",
+          voice_settings: { stability: 0.6, similarity_boost: 0.75, style: 0.3, use_speaker_boost: true },
+        }),
+      }
+    );
+    if (!response.ok) {
+      console.error("TTS error:", response.status, await response.text());
+      return null;
+    }
+
+    const audioBuffer = await response.arrayBuffer();
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    const supabaseAdmin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+    );
+
+    const fileName = `narration/inline-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.mp3`;
+    const { error: uploadError } = await supabaseAdmin.storage
+      .from("video-assets")
+      .upload(fileName, audioBuffer, { contentType: "audio/mpeg", upsert: true });
+
+    if (uploadError) {
+      console.error("Narration upload error:", uploadError);
+      return null;
+    }
+
+    const { data: signedData } = await supabaseAdmin.storage
+      .from("video-assets")
+      .createSignedUrl(fileName, 3600);
+
+    return signedData?.signedUrl || null;
+  } catch (err) {
+    console.error("TTS generation error:", err);
+    return null;
+  }
+}
+
 // ── ShotStack provider ────────────────────────────────────────────────
 
 async function callShotstack(params: {
@@ -58,68 +114,147 @@ async function callShotstack(params: {
   if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY is not configured");
 
   const scenes = params.scene_plan || [];
-  const clips: any[] = [];
+  const isWide = params.aspect_ratio !== "9:16";
+  const width = isWide ? 1920 : 1080;
+  const height = isWide ? 1080 : 1920;
+
+  // ── Track arrays ──
+  const visualClips: any[] = [];
+  const textOverlayClips: any[] = [];
+  const narrationClips: any[] = [];
   let currentStart = 0;
 
   if (Array.isArray(scenes) && scenes.length > 0) {
-    for (const scene of scenes) {
+    // Generate narration for all scenes in parallel
+    console.log(`Generating narration for ${scenes.length} scenes...`);
+    const narrationPromises = scenes.map((scene: any) =>
+      generateNarrationAudio(scene.narration || "")
+    );
+    const narrationUrls = await Promise.all(narrationPromises);
+
+    for (let i = 0; i < scenes.length; i++) {
+      const scene = scenes[i];
       const durationSec = parseInt(scene.duration_seconds || scene.duration) || 5;
-      const clip: any = {
-        asset: {
-          type: "html",
-          html: `<div style="padding:40px;color:white;font-family:sans-serif;font-size:36px;text-align:center;background:linear-gradient(135deg,#1a1a2e,#16213e);width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><div>${scene.visual_description || scene.narration || ""}</div></div>`,
-          width: params.aspect_ratio === "9:16" ? 720 : 1280,
-          height: params.aspect_ratio === "9:16" ? 1280 : 720,
-        },
+      const narrationUrl = narrationUrls[i];
+      const visualDesc = scene.visual_description || "";
+      const narrationText = scene.narration || "";
+
+      // ── Visual track: styled presentation slide ──
+      const sceneColors = [
+        { bg: "linear-gradient(135deg, #0f0c29, #302b63, #24243e)", accent: "#7c3aed" },
+        { bg: "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)", accent: "#3b82f6" },
+        { bg: "linear-gradient(135deg, #0d1b2a, #1b2838, #2d3748)", accent: "#10b981" },
+        { bg: "linear-gradient(135deg, #1a0a2e, #2d1b4e, #1e1145)", accent: "#a855f7" },
+        { bg: "linear-gradient(135deg, #0c1821, #1b3a4b, #065666)", accent: "#06b6d4" },
+        { bg: "linear-gradient(135deg, #1a1a1a, #2d2d2d, #404040)", accent: "#f59e0b" },
+      ];
+      const colors = sceneColors[i % sceneColors.length];
+
+      const visualHtml = `
+        <div style="width:100%;height:100%;background:${colors.bg};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;">
+          <div style="position:absolute;top:40px;left:40px;color:${colors.accent};font-size:18px;font-weight:600;letter-spacing:2px;text-transform:uppercase;opacity:0.7;">Scene ${i + 1}</div>
+          <div style="max-width:85%;text-align:center;">
+            <p style="color:white;font-size:${isWide ? 42 : 36}px;font-weight:700;line-height:1.3;margin:0 0 30px 0;text-shadow:0 2px 20px rgba(0,0,0,0.5);">${visualDesc.length > 200 ? visualDesc.slice(0, 200) + "…" : visualDesc}</p>
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:${colors.accent};"></div>
+        </div>`;
+
+      visualClips.push({
+        asset: { type: "html", html: visualHtml, width, height },
         start: currentStart,
         length: durationSec,
+        transition: i > 0 ? { in: "fade", out: "fade" } : undefined,
         effect: "zoomIn",
-      };
-      clips.push(clip);
+      });
+
+      // ── Text overlay track: narration text at bottom ──
+      if (narrationText) {
+        const overlayHtml = `
+          <div style="width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:60px 80px;box-sizing:border-box;">
+            <div style="background:rgba(0,0,0,0.75);border-radius:12px;padding:20px 32px;max-width:90%;">
+              <p style="font-family:'Segoe UI',system-ui,sans-serif;font-size:${isWide ? 24 : 20}px;color:white;margin:0;line-height:1.5;text-align:center;">${narrationText.length > 300 ? narrationText.slice(0, 300) + "…" : narrationText}</p>
+            </div>
+          </div>`;
+
+        textOverlayClips.push({
+          asset: { type: "html", html: overlayHtml, width, height },
+          start: currentStart,
+          length: durationSec,
+        });
+      }
+
+      // ── Narration audio track ──
+      if (narrationUrl) {
+        narrationClips.push({
+          asset: { type: "audio", src: narrationUrl, volume: 1 },
+          start: currentStart,
+          length: durationSec,
+        });
+      }
+
       currentStart += durationSec;
     }
   } else {
-    // Fallback: single title card from script
-    clips.push({
-      asset: {
-        type: "html",
-        html: `<div style="padding:40px;color:white;font-family:sans-serif;font-size:32px;text-align:center;background:linear-gradient(135deg,#1a1a2e,#16213e);width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><div>${(params.title || params.prompt).slice(0, 200)}</div></div>`,
-        width: params.aspect_ratio === "9:16" ? 720 : 1280,
-        height: params.aspect_ratio === "9:16" ? 1280 : 720,
-      },
+    // Fallback: single title card
+    const fallbackHtml = `
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);display:flex;align-items:center;justify-content:center;padding:80px;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;">
+        <p style="color:white;font-size:42px;font-weight:700;text-align:center;line-height:1.3;text-shadow:0 2px 20px rgba(0,0,0,0.5);">${(params.title || params.prompt).slice(0, 200)}</p>
+      </div>`;
+
+    visualClips.push({
+      asset: { type: "html", html: fallbackHtml, width, height },
       start: 0,
       length: params.duration_seconds || 10,
       effect: "zoomIn",
     });
+
+    // Generate narration for the script
+    const narrationUrl = await generateNarrationAudio(params.prompt);
+    if (narrationUrl) {
+      narrationClips.push({
+        asset: { type: "audio", src: narrationUrl, volume: 1 },
+        start: 0,
+        length: params.duration_seconds || 10,
+      });
+    }
+    currentStart = params.duration_seconds || 10;
   }
 
-  // If an input image is provided, use it as background for single-clip
-  if (params.image_url && clips.length <= 1) {
-    clips[0] = {
+  // If an input image is provided, replace the first visual clip
+  if (params.image_url && visualClips.length >= 1) {
+    visualClips[0] = {
       asset: { type: "image", src: params.image_url },
       start: 0,
-      length: params.duration_seconds || 10,
+      length: visualClips[0].length,
       fit: "cover",
       effect: "slowZoomIn",
     };
   }
 
+  // ── Build multi-track timeline ──
+  const tracks: any[] = [];
+  if (textOverlayClips.length > 0) tracks.push({ clips: textOverlayClips });
+  tracks.push({ clips: visualClips });
+  if (narrationClips.length > 0) tracks.push({ clips: narrationClips });
+
   const editPayload = {
     timeline: {
       background: "#000000",
-      tracks: [{ clips }],
+      tracks,
     },
     output: {
       format: "mp4",
-      resolution: (params.output_width || 1920) >= 1920 ? "hd" : "sd",
+      resolution: width >= 1920 ? "hd" : "sd",
       size: {
-        width: params.output_width || (params.aspect_ratio === "9:16" ? 720 : 1920),
-        height: params.output_height || (params.aspect_ratio === "9:16" ? 1280 : 1080),
+        width: params.output_width || width,
+        height: params.output_height || height,
       },
     },
   };
 
-  const shotStackEnv = Deno.env.get("SHOTSTACK_ENV") || "stage"; // "stage" = free sandbox, "v1" = production
+  const shotStackEnv = Deno.env.get("SHOTSTACK_ENV") || "stage";
+  console.log("Shotstack payload:", JSON.stringify(editPayload, null, 2));
+
   const response = await fetch(`https://api.shotstack.io/${shotStackEnv}/render`, {
     method: "POST",
     headers: {
@@ -144,7 +279,8 @@ async function callShotstack(params: {
     providerConfig: {
       provider: "shotstack",
       mode: params.image_url ? "image_to_video" : "template",
-      scene_count: clips.length,
+      scene_count: visualClips.length,
+      has_narration: narrationClips.length > 0,
     },
   };
 }
