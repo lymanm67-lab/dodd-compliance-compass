@@ -23,9 +23,10 @@ interface SceneCardProps {
 }
 
 const MODELS = [
+  { value: "luma/ray", label: "Luma Ray" },
   { value: "minimax/video-01", label: "MiniMax" },
   { value: "tencent/hunyuan-video", label: "Hunyuan" },
-  { value: "luma/ray", label: "Luma Ray" },
+  { value: "kling-ai/kling-v2.1-standard", label: "Kling v2.1" },
 ];
 
 function ClipStatusBadge({ status }: { status?: string }) {
@@ -48,7 +49,7 @@ function ClipStatusBadge({ status }: { status?: string }) {
 export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, onGenerateClip, isOnly }: SceneCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [provider, setProvider] = useState<VideoProvider>("replicate");
-  const [modelId, setModelId] = useState("minimax/video-01");
+  const [modelId, setModelId] = useState("luma/ray");
 
   const isGenerating = scene.clipStatus === "generating";
   const isCompleted = scene.clipStatus === "completed";

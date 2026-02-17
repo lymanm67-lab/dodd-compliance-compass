@@ -12,7 +12,7 @@ async function callReplicate(prompt: string, modelId: string, imageUrl?: string)
   if (!token) throw new Error("REPLICATE_API_TOKEN is not configured");
 
   const isI2V = !!imageUrl;
-  const model = isI2V ? "stability-ai/stable-video-diffusion" : (modelId || "minimax/video-01");
+  const model = isI2V ? "stability-ai/stable-video-diffusion" : (modelId || "luma/ray");
   const input: Record<string, unknown> = { prompt: prompt.substring(0, 1000) };
   if (isI2V) input.input_image = imageUrl;
   if (model === "minimax/video-01" && !isI2V) input.prompt_optimizer = true;
@@ -112,7 +112,7 @@ serve(async (req) => {
     if (provider === "runway") {
       result = await callRunway(prompt, image_url);
     } else {
-      result = await callReplicate(prompt, model_id || "minimax/video-01", image_url);
+      result = await callReplicate(prompt, model_id || "luma/ray", image_url);
     }
 
     return new Response(JSON.stringify({
