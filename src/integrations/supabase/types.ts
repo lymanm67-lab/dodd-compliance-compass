@@ -4583,6 +4583,148 @@ export type Database = {
         }
         Relationships: []
       }
+      ots_individuals: {
+        Row: {
+          county_board: string | null
+          created_at: string
+          date_of_birth: string | null
+          ehr_individual_id: string | null
+          id: string
+          individual_name: string
+          medicaid_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          county_board?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          ehr_individual_id?: string | null
+          id?: string
+          individual_name: string
+          medicaid_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          county_board?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          ehr_individual_id?: string | null
+          id?: string
+          individual_name?: string
+          medicaid_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ots_individuals_ehr_individual_id_fkey"
+            columns: ["ehr_individual_id"]
+            isOneToOne: false
+            referencedRelation: "ehr_individuals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ots_reports: {
+        Row: {
+          avg_hours_per_week: number | null
+          avg_wage_per_hour: number | null
+          community_activities: string[] | null
+          community_participation: string | null
+          created_at: string
+          day_service_hours_per_week: number | null
+          day_service_provider: string | null
+          day_service_type: string | null
+          employer_name: string | null
+          id: string
+          individual_id: string
+          is_employed: boolean | null
+          job_coach_support: boolean | null
+          job_start_date: string | null
+          job_type: string | null
+          notes: string | null
+          ppce_status: string
+          report_date: string
+          reporting_period: string
+          submission_status: string
+          submitted_at: string | null
+          transportation_barrier: boolean | null
+          transportation_type: string | null
+          updated_at: string
+          user_id: string
+          volunteer_hours: number | null
+        }
+        Insert: {
+          avg_hours_per_week?: number | null
+          avg_wage_per_hour?: number | null
+          community_activities?: string[] | null
+          community_participation?: string | null
+          created_at?: string
+          day_service_hours_per_week?: number | null
+          day_service_provider?: string | null
+          day_service_type?: string | null
+          employer_name?: string | null
+          id?: string
+          individual_id: string
+          is_employed?: boolean | null
+          job_coach_support?: boolean | null
+          job_start_date?: string | null
+          job_type?: string | null
+          notes?: string | null
+          ppce_status?: string
+          report_date?: string
+          reporting_period: string
+          submission_status?: string
+          submitted_at?: string | null
+          transportation_barrier?: boolean | null
+          transportation_type?: string | null
+          updated_at?: string
+          user_id: string
+          volunteer_hours?: number | null
+        }
+        Update: {
+          avg_hours_per_week?: number | null
+          avg_wage_per_hour?: number | null
+          community_activities?: string[] | null
+          community_participation?: string | null
+          created_at?: string
+          day_service_hours_per_week?: number | null
+          day_service_provider?: string | null
+          day_service_type?: string | null
+          employer_name?: string | null
+          id?: string
+          individual_id?: string
+          is_employed?: boolean | null
+          job_coach_support?: boolean | null
+          job_start_date?: string | null
+          job_type?: string | null
+          notes?: string | null
+          ppce_status?: string
+          report_date?: string
+          reporting_period?: string
+          submission_status?: string
+          submitted_at?: string | null
+          transportation_barrier?: boolean | null
+          transportation_type?: string | null
+          updated_at?: string
+          user_id?: string
+          volunteer_hours?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ots_reports_individual_id_fkey"
+            columns: ["individual_id"]
+            isOneToOne: false
+            referencedRelation: "ots_individuals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payroll_connections: {
         Row: {
           access_token: string | null
