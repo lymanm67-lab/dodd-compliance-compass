@@ -272,6 +272,29 @@ export function useVideoWorker() {
     return data.signedUrl;
   }, []);
 
+  const deleteRequest = useCallback(async (requestId: string) => {
+    try {
+      // Delete associated jobs first
+      await supabase
+        .from("video_jobs" as any)
+        .delete()
+        .eq("request_id", requestId);
+
+      // Delete the request
+      const { error } = await supabase
+        .from("video_requests" as any)
+        .delete()
+        .eq("id", requestId);
+
+      if (error) throw error;
+      toast({ title: "Video Deleted", description: "The video has been removed from your library." });
+      await fetchRequests();
+    } catch (err) {
+      console.error("Delete error:", err);
+      toast({ title: "Delete Failed", description: "Could not delete the video.", variant: "destructive" });
+    }
+  }, [fetchRequests]);
+
   return {
     requests,
     loading,
@@ -283,5 +306,6 @@ export function useVideoWorker() {
     pollJob,
     generateTranscript,
     getSignedUrl,
+    deleteRequest,
   };
 }
