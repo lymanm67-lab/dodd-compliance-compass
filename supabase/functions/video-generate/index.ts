@@ -118,7 +118,8 @@ async function callShotstack(params: {
     },
   };
 
-  const response = await fetch("https://api.shotstack.io/v1/render", {
+  const shotStackEnv = Deno.env.get("SHOTSTACK_ENV") || "stage"; // "stage" = free sandbox, "v1" = production
+  const response = await fetch(`https://api.shotstack.io/${shotStackEnv}/render`, {
     method: "POST",
     headers: {
       "x-api-key": SHOTSTACK_API_KEY,
