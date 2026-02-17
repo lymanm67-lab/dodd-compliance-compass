@@ -23,7 +23,7 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
   const [prompt, setPrompt] = useState("");
   const [title, setTitle] = useState("");
   const [app, setApp] = useState<VideoApp>("focusos");
-  const [provider, setProvider] = useState<VideoProvider>("runway");
+  const [provider, setProvider] = useState<VideoProvider>("shotstack");
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [duration, setDuration] = useState(5);
 
