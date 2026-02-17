@@ -80,7 +80,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [script, setScript] = useState("");
   const [scriptResult, setScriptResult] = useState<ScriptResult | null>(null);
   const [mode, setMode] = useState<"ai" | "manual">("ai");
-  const [provider, setProvider] = useState<VideoProvider>("shotstack");
+  const [provider, setProvider] = useState<VideoProvider>("puter");
   const [modelId, setModelId] = useState("minimax/video-01");
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
@@ -145,6 +145,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
             <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
+                <SelectItem value="puter">🆓 Wan AI (Free & Unlimited)</SelectItem>
                 <SelectItem value="shotstack">ShotStack</SelectItem>
                 <SelectItem value="replicate">Replicate</SelectItem>
                 <SelectItem value="runway">Runway</SelectItem>

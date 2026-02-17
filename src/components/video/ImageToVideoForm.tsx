@@ -23,7 +23,7 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
   const [prompt, setPrompt] = useState("");
   const [title, setTitle] = useState("");
   const [app, setApp] = useState<VideoApp>("focusos");
-  const [provider, setProvider] = useState<VideoProvider>("shotstack");
+  const [provider, setProvider] = useState<VideoProvider>("puter");
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [duration, setDuration] = useState(5);
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
@@ -193,7 +193,8 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
             <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="runway">Runway (recommended)</SelectItem>
+                <SelectItem value="puter">🆓 Wan AI (Free)</SelectItem>
+                <SelectItem value="runway">Runway</SelectItem>
                 <SelectItem value="replicate">Replicate</SelectItem>
               </SelectContent>
             </Select>
