@@ -82,15 +82,21 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [mode, setMode] = useState<"ai" | "manual">("ai");
   const [provider, setProvider] = useState<VideoProvider>("shotstack");
   const [modelId, setModelId] = useState("minimax/video-01");
+  const [isGeneratingScript, setIsGeneratingScript] = useState(false);
 
   const { generateScript } = useVideoWorker();
   const templates = FOCUSOS_TEMPLATES;
 
   const handleGenerateScript = async () => {
-    const result = await generateScript({ app, template, topic, audience: audience || undefined, tone: tone || undefined, notes: notes || undefined });
-    if (result) {
-      setScriptResult(result);
-      setScript(result.script);
+    setIsGeneratingScript(true);
+    try {
+      const result = await generateScript({ app, template, topic, audience: audience || undefined, tone: tone || undefined, notes: notes || undefined });
+      if (result) {
+        setScriptResult(result);
+        setScript(result.script);
+      }
+    } finally {
+      setIsGeneratingScript(false);
     }
   };
 
@@ -197,9 +203,9 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
 
         {mode === "ai" && (
           <div className="space-y-3">
-            <Button onClick={handleGenerateScript} disabled={!template || !topic || generating} className="w-full">
-              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
-              {generating ? "Generating Script..." : "Generate Script with AI"}
+            <Button onClick={handleGenerateScript} disabled={!template || !topic || isGeneratingScript} className="w-full">
+              {isGeneratingScript ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
+              {isGeneratingScript ? "AI is writing your script..." : "Generate Script with AI"}
             </Button>
             {scriptResult && (
               <div className="rounded-lg border bg-muted/50 p-4 space-y-2">
