@@ -63,7 +63,7 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => void; generating: boolean }) {
-  const [app, setApp] = useState<VideoApp>("compass");
+  const [app, setApp] = useState<VideoApp>("focusos");
   const [template, setTemplate] = useState("");
   const [topic, setTopic] = useState("");
   const [audience, setAudience] = useState("");
@@ -76,7 +76,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [modelId, setModelId] = useState("minimax/video-01");
 
   const { generateScript } = useVideoWorker();
-  const templates = app === "compass" ? COMPASS_TEMPLATES : FOCUSOS_TEMPLATES;
+  const templates = FOCUSOS_TEMPLATES;
 
   const handleGenerateScript = async () => {
     const result = await generateScript({ app, template, topic, audience: audience || undefined, tone: tone || undefined, notes: notes || undefined });
@@ -109,17 +109,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
         <CardDescription>Generate a training or content video using AI</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="space-y-2">
-            <Label>App</Label>
-            <Select value={app} onValueChange={(v) => { setApp(v as VideoApp); setTemplate(""); }}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="compass">Compliance Compass</SelectItem>
-                <SelectItem value="focusos">FocusOS™ Content</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label>Template</Label>
             <Select value={template} onValueChange={setTemplate}>
