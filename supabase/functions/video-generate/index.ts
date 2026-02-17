@@ -129,16 +129,19 @@ async function callReplicate(params: {
   }
 
   // Retry with backoff for rate limits (429)
+  // Official models use /v1/models/{owner}/{name}/predictions
+  const apiUrl = `https://api.replicate.com/v1/models/${modelId}/predictions`;
   const maxRetries = 4;
   let lastError = "";
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    const response = await fetch("https://api.replicate.com/v1/predictions", {
+    const response = await fetch(apiUrl, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
         "Content-Type": "application/json",
+        "Prefer": "respond-async",
       },
-      body: JSON.stringify({ model: modelId, input }),
+      body: JSON.stringify({ input }),
     });
 
     if (response.status === 429) {
