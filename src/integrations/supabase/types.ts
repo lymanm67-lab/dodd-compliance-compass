@@ -4657,37 +4657,52 @@ export type Database = {
       }
       ots_individuals: {
         Row: {
+          benefits_received: string[] | null
           county_board: string | null
           created_at: string
           date_of_birth: string | null
           ehr_individual_id: string | null
+          guardian_name: string | null
+          guardian_phone: string | null
           id: string
           individual_name: string
+          living_arrangement: string | null
           medicaid_id: string | null
+          retirement_aging_out: boolean | null
           status: string
           updated_at: string
           user_id: string
         }
         Insert: {
+          benefits_received?: string[] | null
           county_board?: string | null
           created_at?: string
           date_of_birth?: string | null
           ehr_individual_id?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
           id?: string
           individual_name: string
+          living_arrangement?: string | null
           medicaid_id?: string | null
+          retirement_aging_out?: boolean | null
           status?: string
           updated_at?: string
           user_id: string
         }
         Update: {
+          benefits_received?: string[] | null
           county_board?: string | null
           created_at?: string
           date_of_birth?: string | null
           ehr_individual_id?: string | null
+          guardian_name?: string | null
+          guardian_phone?: string | null
           id?: string
           individual_name?: string
+          living_arrangement?: string | null
           medicaid_id?: string | null
+          retirement_aging_out?: boolean | null
           status?: string
           updated_at?: string
           user_id?: string
@@ -4704,8 +4719,11 @@ export type Database = {
       }
       ots_reports: {
         Row: {
+          above_minimum_wage: boolean | null
           avg_hours_per_week: number | null
           avg_wage_per_hour: number | null
+          benefits_at_time: string[] | null
+          benefits_from_employer: boolean | null
           community_activities: string[] | null
           community_participation: string | null
           created_at: string
@@ -4715,14 +4733,20 @@ export type Database = {
           employer_name: string | null
           id: string
           individual_id: string
+          integrated_setting: boolean | null
           is_employed: boolean | null
+          isp_aligned: boolean | null
+          isp_employment_goal: string | null
           job_coach_support: boolean | null
+          job_end_date: string | null
           job_start_date: string | null
           job_type: string | null
+          living_arrangement_at_time: string | null
           notes: string | null
           ppce_status: string
           report_date: string
           reporting_period: string
+          separation_reason: string | null
           submission_status: string
           submitted_at: string | null
           transportation_barrier: boolean | null
@@ -4732,8 +4756,11 @@ export type Database = {
           volunteer_hours: number | null
         }
         Insert: {
+          above_minimum_wage?: boolean | null
           avg_hours_per_week?: number | null
           avg_wage_per_hour?: number | null
+          benefits_at_time?: string[] | null
+          benefits_from_employer?: boolean | null
           community_activities?: string[] | null
           community_participation?: string | null
           created_at?: string
@@ -4743,14 +4770,20 @@ export type Database = {
           employer_name?: string | null
           id?: string
           individual_id: string
+          integrated_setting?: boolean | null
           is_employed?: boolean | null
+          isp_aligned?: boolean | null
+          isp_employment_goal?: string | null
           job_coach_support?: boolean | null
+          job_end_date?: string | null
           job_start_date?: string | null
           job_type?: string | null
+          living_arrangement_at_time?: string | null
           notes?: string | null
           ppce_status?: string
           report_date?: string
           reporting_period: string
+          separation_reason?: string | null
           submission_status?: string
           submitted_at?: string | null
           transportation_barrier?: boolean | null
@@ -4760,8 +4793,11 @@ export type Database = {
           volunteer_hours?: number | null
         }
         Update: {
+          above_minimum_wage?: boolean | null
           avg_hours_per_week?: number | null
           avg_wage_per_hour?: number | null
+          benefits_at_time?: string[] | null
+          benefits_from_employer?: boolean | null
           community_activities?: string[] | null
           community_participation?: string | null
           created_at?: string
@@ -4771,14 +4807,20 @@ export type Database = {
           employer_name?: string | null
           id?: string
           individual_id?: string
+          integrated_setting?: boolean | null
           is_employed?: boolean | null
+          isp_aligned?: boolean | null
+          isp_employment_goal?: string | null
           job_coach_support?: boolean | null
+          job_end_date?: string | null
           job_start_date?: string | null
           job_type?: string | null
+          living_arrangement_at_time?: string | null
           notes?: string | null
           ppce_status?: string
           report_date?: string
           reporting_period?: string
+          separation_reason?: string | null
           submission_status?: string
           submitted_at?: string | null
           transportation_barrier?: boolean | null
