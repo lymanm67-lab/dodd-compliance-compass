@@ -305,6 +305,26 @@ export default function SlideDeckTab() {
                             {generatingImage ? "Generating..." : "AI Generate"}
                           </Button>
                         </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {[
+                            "Professional team meeting in modern office",
+                            "Healthcare worker helping a patient",
+                            "Compliance checklist on a clipboard",
+                            "Data dashboard with charts and graphs",
+                            "Diverse group in a training workshop",
+                            "Community outreach event outdoors",
+                          ].map((idea) => (
+                            <button
+                              key={idea}
+                              type="button"
+                              className="text-[10px] px-2 py-0.5 rounded-full bg-muted hover:bg-primary/10 hover:text-primary text-muted-foreground transition-colors"
+                              onClick={() => { setAiPrompt(idea); }}
+                              disabled={generatingImage}
+                            >
+                              {idea}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
