@@ -332,9 +332,10 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
                 <ExternalLink className="h-4 w-4" /> 2. Open InVideo.ai
               </a>
             </div>
-            <p className="text-[10px] text-muted-foreground italic">
-              InVideo.ai does not support API integration — scripts must be pasted manually. Note: The "Open InVideo.ai" link works on the published site (focusosapp.com) but may be blocked in preview mode.
-            </p>
+            <div className="text-[10px] text-muted-foreground italic space-y-0.5">
+              <p>InVideo.ai does not support API integration — scripts must be pasted manually.</p>
+              <p>Note: The "Open InVideo.ai" link works on the published site (focusosapp.com) but may be blocked in preview mode.</p>
+            </div>
           </div>
         )}
 

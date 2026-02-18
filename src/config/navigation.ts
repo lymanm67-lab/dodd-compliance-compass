@@ -50,6 +50,7 @@ export interface NavItem {
   icon: LucideIcon;
   iconColor?: string;
   tier?: FeatureTier; // undefined means free
+  group?: string; // visual sub-header grouping within a category
 }
 
 export interface NavCategory {
@@ -125,27 +126,27 @@ export const navCategories: NavCategory[] = [
     items: [
       // Audit Readiness Specialist
       { href: "/digital-labor", label: "Audit Readiness Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
-      // People
-      { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
-      { href: "/staffing-tools", label: "Staffing Tools", icon: Briefcase, iconColor: "text-indigo-400", tier: "growth" },
-      { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional" },
-      // Service Delivery
-      { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth" },
-      { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth" },
-      // Money
-      { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional" },
-      { href: "/expenses", label: "Expense Tracker", icon: Receipt, iconColor: "text-amber-400" },
-      { href: "/payroll-integrations", label: "Payroll Sync", icon: DollarSign, iconColor: "text-emerald-500", tier: "professional" },
-      // Compliance
-      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth" },
-      { href: "/odh-licensure", label: "ODH Licensure", icon: Building2, iconColor: "text-green-500", tier: "growth" },
-      { href: "/mco-credentialing", label: "MCO Credentialing", icon: Users, iconColor: "text-blue-500", tier: "growth" },
-      { href: "/odjfs-compliance", label: "ODJFS Calendar", icon: Calendar, iconColor: "text-purple-500", tier: "growth" },
-      { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency" },
-      // General
-      { href: "/ots-tracking", label: "OTS Tracking", icon: ClipboardList, iconColor: "text-teal-500", tier: "growth" },
-      { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth" },
-      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional" },
+      // ── People ──
+      { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
+      { href: "/staffing-tools", label: "Staffing Tools", icon: Briefcase, iconColor: "text-indigo-400", tier: "growth", group: "People" },
+      { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional", group: "People" },
+      // ── Service Delivery ──
+      { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth", group: "Service Delivery" },
+      { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service Delivery" },
+      // ── Money ──
+      { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional", group: "Money" },
+      { href: "/expenses", label: "Expense Tracker", icon: Receipt, iconColor: "text-amber-400", group: "Money" },
+      { href: "/payroll-integrations", label: "Payroll Sync", icon: DollarSign, iconColor: "text-emerald-500", tier: "professional", group: "Money" },
+      // ── Compliance ──
+      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
+      { href: "/odh-licensure", label: "ODH Licensure", icon: Building2, iconColor: "text-green-500", tier: "growth", group: "Compliance" },
+      { href: "/mco-credentialing", label: "MCO Credentialing", icon: Users, iconColor: "text-blue-500", tier: "growth", group: "Compliance" },
+      { href: "/odjfs-compliance", label: "ODJFS Calendar", icon: Calendar, iconColor: "text-purple-500", tier: "growth", group: "Compliance" },
+      { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency", group: "Compliance" },
+      // ── General ──
+      { href: "/ots-tracking", label: "OTS Tracking", icon: ClipboardList, iconColor: "text-teal-500", tier: "growth", group: "General" },
+      { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth", group: "General" },
+      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional", group: "General" },
     ],
   },
   // 6b. Consultant Dashboard (visible only for consultant provider type via nav mapping)
