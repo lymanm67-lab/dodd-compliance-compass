@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Presentation, FileText, Vote, Layers, Eye, Radio } from "lucide-react";
@@ -28,6 +28,16 @@ export default function PresentationToolsPage() {
     setActiveTab(value);
     setSearchParams({ tab: value }, { replace: true });
   };
+
+  // Listen for programmatic tab switches
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const tab = (e as CustomEvent).detail?.tab;
+      if (tab) handleTabChange(tab);
+    };
+    window.addEventListener("switchPresentationTab", handler);
+    return () => window.removeEventListener("switchPresentationTab", handler);
+  }, []);
 
   return (
     <>
