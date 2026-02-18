@@ -229,27 +229,86 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
               {isGeneratingScript ? "AI is writing your script..." : "Generate Script with AI"}
             </Button>
             {scriptResult && (
-              <div className="rounded-lg border bg-muted/50 p-4 space-y-2">
-                <p className="font-semibold text-sm">{scriptResult.title}</p>
-                <p className="text-xs text-muted-foreground">CTA: {scriptResult.cta}</p>
-                {scriptResult.scene_plan && (
-                  <div className="space-y-1">
-                    {scriptResult.scene_plan.map((s) => (
-                      <div key={s.scene_number} className="text-xs border-l-2 border-primary/30 pl-2">
-                        <span className="font-medium">Scene {s.scene_number}</span> ({s.duration_seconds}s): {s.visual_description}
+              <Tabs defaultValue="scenes" className="w-full">
+                <TabsList className="w-full grid grid-cols-4">
+                  <TabsTrigger value="scenes" className="text-xs gap-1"><Clapperboard className="h-3 w-3" /> Scenes</TabsTrigger>
+                  <TabsTrigger value="script" className="text-xs gap-1"><FileText className="h-3 w-3" /> Script</TabsTrigger>
+                  <TabsTrigger value="captions" className="text-xs gap-1"><Clock className="h-3 w-3" /> Captions</TabsTrigger>
+                  <TabsTrigger value="meta" className="text-xs gap-1"><Sparkles className="h-3 w-3" /> Meta</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="scenes" className="space-y-2 mt-3">
+                  {scriptResult.scene_plan?.map((s) => (
+                    <div key={s.scene_number} className="rounded-lg border bg-muted/50 p-3 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <Badge className="text-xs">Scene {s.scene_number}</Badge>
+                        <Badge variant="outline" className="text-xs">{s.duration_seconds}s</Badge>
                       </div>
-                    ))}
+                      <p className="text-xs font-medium">Visual Direction</p>
+                      <p className="text-xs text-muted-foreground">{s.visual_description}</p>
+                      <p className="text-xs font-medium mt-1">Narration</p>
+                      <p className="text-xs text-muted-foreground">{s.narration}</p>
+                    </div>
+                  ))}
+                  {(!scriptResult.scene_plan || scriptResult.scene_plan.length === 0) && (
+                    <p className="text-xs text-muted-foreground text-center py-4">No scene plan generated.</p>
+                  )}
+                </TabsContent>
+
+                <TabsContent value="script" className="mt-3">
+                  <Textarea value={script} onChange={(e) => setScript(e.target.value)} placeholder="Your video narration script..." rows={8} />
+                </TabsContent>
+
+                <TabsContent value="captions" className="mt-3 space-y-2">
+                  <p className="text-xs text-muted-foreground">Auto-generated captions based on your script. Captions will be finalized after video creation.</p>
+                  <div className="rounded-lg border bg-muted/50 p-3 space-y-1.5">
+                    {scriptResult.scene_plan?.map((s) => (
+                      <div key={s.scene_number} className="text-xs border-l-2 border-primary/30 pl-2">
+                        <span className="font-medium text-muted-foreground">[{s.duration_seconds}s]</span> {s.narration}
+                      </div>
+                    )) || <p className="text-xs text-muted-foreground">Captions will be derived from the script.</p>}
                   </div>
-                )}
-              </div>
+                </TabsContent>
+
+                <TabsContent value="meta" className="mt-3 space-y-3">
+                  <div className="rounded-lg border bg-muted/50 p-3 space-y-2">
+                    <div className="flex justify-between text-xs">
+                      <span className="text-muted-foreground">Title</span>
+                      <span className="font-medium">{scriptResult.title}</span>
+                    </div>
+                    <div className="flex justify-between text-xs">
+                      <span className="text-muted-foreground">CTA</span>
+                      <span className="font-medium">{scriptResult.cta}</span>
+                    </div>
+                    <div className="flex justify-between text-xs">
+                      <span className="text-muted-foreground">Scenes</span>
+                      <span className="font-medium">{scriptResult.scene_plan?.length || 0}</span>
+                    </div>
+                    <div className="flex justify-between text-xs">
+                      <span className="text-muted-foreground">Total Duration</span>
+                      <span className="font-medium">{scriptResult.scene_plan?.reduce((sum, s) => sum + s.duration_seconds, 0) || 0}s</span>
+                    </div>
+                    {scriptResult.citations && scriptResult.citations.length > 0 && (
+                      <div className="text-xs space-y-1 pt-1 border-t">
+                        <span className="text-muted-foreground font-medium">Citations</span>
+                        {scriptResult.citations.map((c, i) => (
+                          <p key={i} className="text-muted-foreground truncate">{c}</p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </TabsContent>
+              </Tabs>
             )}
           </div>
         )}
 
-        <div className="space-y-2">
-          <Label>Script {mode === "ai" && scriptResult ? "(editable)" : ""}</Label>
-          <Textarea value={script} onChange={(e) => setScript(e.target.value)} placeholder="Your video narration script..." rows={6} />
-        </div>
+        {mode === "manual" && (
+          <div className="space-y-2">
+            <Label>Script</Label>
+            <Textarea value={script} onChange={(e) => setScript(e.target.value)} placeholder="Your video narration script..." rows={6} />
+          </div>
+        )}
 
         <Button onClick={handleSubmit} disabled={!script || !template} className="w-full" size="lg">
           <Video className="h-4 w-4 mr-2" />
