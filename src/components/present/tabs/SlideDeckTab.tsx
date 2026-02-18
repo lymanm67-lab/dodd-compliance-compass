@@ -278,12 +278,12 @@ export default function SlideDeckTab() {
                   src={current.imageUrl}
                   alt=""
                   className={cn(
-                    "w-full h-full opacity-20",
+                    "w-full h-full opacity-60",
                     (current as any).imageFit === "stretch" ? "object-fill" :
                     (current as any).imageFit === "contain" ? "object-contain" : "object-cover"
                   )}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-background/40" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-background/20" />
               </div>
             )}
 
