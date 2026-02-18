@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
 export type VideoApp = "compass" | "focusos";
-export type VideoProvider = "replicate" | "runway" | "shotstack" | "invideo";
+export type VideoProvider = "replicate" | "runway" | "shotstack" | "invideo" | "wan2.1";
 export type VideoJobStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 
 export interface VideoRequest {
