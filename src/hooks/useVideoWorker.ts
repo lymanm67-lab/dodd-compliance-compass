@@ -190,27 +190,19 @@ export function useVideoWorker() {
       image_url?: string;
       image_storage_path?: string;
     }) => {
-      // ── InVideo.ai — copy script & show link ──
-      if (params.provider === "invideo") {
-        try {
-          await navigator.clipboard.writeText(params.script);
-          toast({ 
-            title: "Script Copied! 📋", 
-            description: "Open ai.invideo.io/workspace in a new tab and paste your script to create a video.",
-            duration: 15000,
-          });
-          return { success: true, provider: "invideo", status: "copied", editorUrl: "https://ai.invideo.io/workspace" };
-        } catch (err: any) {
-          console.error("InVideo.ai clipboard error:", err);
-          toast({ title: "Copy Failed", description: "Please copy your script manually and visit ai.invideo.io/workspace.", variant: "destructive" });
-          return null;
-        }
-      }
-
-      // ── Other providers — edge function flow ──
+      // ── All providers go through edge functions ──
       try {
-        const { data, error } = await supabase.functions.invoke("video-generate", {
-          body: params,
+        // InVideo and Wan 2.1 use video-studio; others use video-generate
+        const functionName = (params.provider === "invideo" || params.provider === "wan2.1") 
+          ? "video-studio" 
+          : "video-generate";
+        
+        const invokeBody = functionName === "video-studio" 
+          ? { ...params, action: "generate_video", provider: params.provider }
+          : params;
+
+        const { data, error } = await supabase.functions.invoke(functionName, {
+          body: invokeBody,
         });
         if (error) throw error;
         if (data.error) {
