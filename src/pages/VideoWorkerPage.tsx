@@ -47,7 +47,8 @@ const FOCUSOS_TEMPLATES = [
 ];
 
 const REPLICATE_MODELS = [
-  { value: "minimax/video-01", label: "MiniMax Video-01 (default)" },
+  { value: "wan-ai/wan2.1-t2v-14b", label: "Wan 2.1 (default)" },
+  { value: "minimax/video-01", label: "MiniMax Video-01" },
   { value: "tencent/hunyuan-video", label: "Tencent HunyuanVideo" },
   { value: "luma/ray", label: "Luma Ray" },
 ];
@@ -70,7 +71,7 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => void; generating: boolean }) {
+function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit: (data: any) => void; generating: boolean; onGenerateVideo: (data: any) => void }) {
   const [app, setApp] = useState<VideoApp>("focusos");
   const [template, setTemplate] = useState("");
   const [topic, setTopic] = useState("");
@@ -81,7 +82,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
   const [scriptResult, setScriptResult] = useState<ScriptResult | null>(null);
   const [mode, setMode] = useState<"ai" | "manual">("ai");
   const [provider, setProvider] = useState<VideoProvider>("invideo");
-  const [modelId, setModelId] = useState("minimax/video-01");
+  const [modelId, setModelId] = useState("wan-ai/wan2.1-t2v-14b");
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
 
@@ -101,10 +102,10 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
     }
   };
 
-  const handleSubmit = () => {
+  const buildPayload = () => {
     const [width, height] = outputDimensions.split("x").map(Number);
     const autoAspectRatio = height > width ? "9:16" : width === height ? "1:1" : "16:9";
-    onSubmit({
+    return {
       app, template, title: scriptResult?.title || topic, script,
       scene_plan: scriptResult?.scene_plan || null,
       duration_seconds: app === "compass" ? 60 : 30,
@@ -114,8 +115,16 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
       tone: tone || null, audience: audience || null,
       cta: scriptResult?.cta || null, notes: notes || null,
       provider,
-      model_id: provider === "replicate" ? modelId : undefined,
-    });
+      model_id: modelId,
+    };
+  };
+
+  const handleSubmit = () => {
+    onSubmit(buildPayload());
+  };
+
+  const handleGenerateVideoClick = () => {
+    onGenerateVideo(buildPayload());
   };
 
   return (
@@ -310,19 +319,16 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
           </div>
         )}
 
-        <Button onClick={handleSubmit} disabled={!script || !template} className="w-full" size="lg">
-          <Video className="h-4 w-4 mr-2" />
-          Copy Video Script
-        </Button>
-
-        {provider === "invideo" && (
-          <div className="flex items-start gap-2 p-3 rounded-lg border border-primary/30 bg-primary/5">
-            <Clock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-            <p className="text-xs text-muted-foreground">
-              <strong>Note:</strong> InVideo.ai will open in a new tab. Your script will be copied to clipboard — paste it into their editor to create your video.
-            </p>
-          </div>
-        )}
+        <div className="flex gap-2">
+          <Button onClick={handleSubmit} disabled={!script || !template} className="flex-1" size="lg">
+            <Video className="h-4 w-4 mr-2" />
+            Export to InVideo.ai
+          </Button>
+          <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} variant="secondary" className="flex-1" size="lg">
+            {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
+            Generate Video (Wan 2.1)
+          </Button>
+        </div>
 
         {app === "compass" && (
           <div className="flex items-start gap-2 p-3 rounded-lg border border-destructive/30 bg-destructive/5">
@@ -744,6 +750,7 @@ export default function VideoWorkerPage() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("storyboard");
   const [preloadImageUrl, setPreloadImageUrl] = useState<string | null>(null);
+  const [videoGenProgress, setVideoGenProgress] = useState<{ requestId: string; status: string; videoUrl?: string } | null>(null);
   const { requests, loading, generating, polling, fetchRequests, submitVideoRequest, pollJob } = useVideoWorker();
   const {
     storyboard, chatMessages, generating: sbGenerating, chatLoading,
@@ -765,6 +772,53 @@ export default function VideoWorkerPage() {
   useEffect(() => {
     if (user) fetchRequests();
   }, [user, fetchRequests]);
+
+  // Polling for video generation progress
+  useEffect(() => {
+    if (!videoGenProgress || videoGenProgress.status === "completed" || videoGenProgress.status === "failed") return;
+    const interval = setInterval(async () => {
+      try {
+        const { data } = await supabase
+          .from("video_requests" as any)
+          .select("status, video_url, output_url")
+          .eq("id", videoGenProgress.requestId)
+          .single();
+        if (data) {
+          const d = data as any;
+          if (d.status === "completed") {
+            setVideoGenProgress({ requestId: videoGenProgress.requestId, status: "completed", videoUrl: d.video_url || d.output_url });
+            fetchRequests();
+            clearInterval(interval);
+          } else if (d.status === "failed") {
+            setVideoGenProgress({ requestId: videoGenProgress.requestId, status: "failed" });
+            toast({ title: "Video Generation Failed", description: "Please try again.", variant: "destructive" });
+            clearInterval(interval);
+          }
+        }
+      } catch (err) {
+        console.error("Poll error:", err);
+      }
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [videoGenProgress, fetchRequests]);
+
+  const handleGenerateVideo = async (params: any) => {
+    try {
+      const { data, error } = await supabase.functions.invoke("video-studio", {
+        body: { action: "generate_video", ...params },
+      });
+      if (error) throw error;
+      if (data?.error) {
+        toast({ title: "Generation Failed", description: data.error, variant: "destructive" });
+        return;
+      }
+      toast({ title: "Video Queued! 🎬", description: "Generating with Wan 2.1 — polling every 5 seconds." });
+      setVideoGenProgress({ requestId: data.video_request_id, status: "processing" });
+    } catch (err: any) {
+      console.error("Generate video error:", err);
+      toast({ title: "Video Generation Failed", description: "Please try again.", variant: "destructive" });
+    }
+  };
 
   const handlePoll = async (requestId: string) => {
     if (isDemoActive) return;
@@ -864,8 +918,45 @@ export default function VideoWorkerPage() {
             )}
           </TabsContent>
 
-          <TabsContent value="create" className="mt-4">
-            <VideoRequestForm onSubmit={submitVideoRequest} generating={generating} />
+          <TabsContent value="create" className="mt-4 space-y-4">
+            <VideoRequestForm onSubmit={submitVideoRequest} generating={generating} onGenerateVideo={handleGenerateVideo} />
+            {videoGenProgress && (
+              <Card>
+                <CardContent className="py-4 space-y-3">
+                  {videoGenProgress.status === "processing" && (
+                    <div className="flex items-center gap-3">
+                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                      <div>
+                        <p className="text-sm font-medium">Generating video with Wan 2.1...</p>
+                        <p className="text-xs text-muted-foreground">Polling every 5 seconds. This may take a few minutes.</p>
+                      </div>
+                    </div>
+                  )}
+                  {videoGenProgress.status === "completed" && videoGenProgress.videoUrl && (
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2 text-sm font-medium">
+                        <CheckCircle className="h-4 w-4 text-primary" />
+                        Video Ready!
+                      </div>
+                      <video controls className="w-full rounded-lg border" src={videoGenProgress.videoUrl} />
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" asChild>
+                          <a href={videoGenProgress.videoUrl} download target="_blank" rel="noreferrer">
+                            <Download className="h-4 w-4 mr-1" /> Download
+                          </a>
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                  {videoGenProgress.status === "failed" && (
+                    <div className="flex items-center gap-2 text-sm text-destructive">
+                      <XCircle className="h-4 w-4" />
+                      Video generation failed. Please try again.
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            )}
           </TabsContent>
 
           <TabsContent value="image" className="mt-4">

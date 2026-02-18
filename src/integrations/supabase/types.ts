@@ -6908,6 +6908,7 @@ export type Database = {
           parent_request_id: string | null
           phi_check_passed: boolean | null
           phi_warnings: string[] | null
+          provider_job_id: string | null
           scene_plan: Json | null
           script: string | null
           scripture_refs: string[] | null
@@ -6922,6 +6923,7 @@ export type Database = {
           updated_at: string
           user_id: string
           version: number | null
+          video_url: string | null
         }
         Insert: {
           app: Database["public"]["Enums"]["video_app"]
@@ -6942,6 +6944,7 @@ export type Database = {
           parent_request_id?: string | null
           phi_check_passed?: boolean | null
           phi_warnings?: string[] | null
+          provider_job_id?: string | null
           scene_plan?: Json | null
           script?: string | null
           scripture_refs?: string[] | null
@@ -6956,6 +6959,7 @@ export type Database = {
           updated_at?: string
           user_id: string
           version?: number | null
+          video_url?: string | null
         }
         Update: {
           app?: Database["public"]["Enums"]["video_app"]
@@ -6976,6 +6980,7 @@ export type Database = {
           parent_request_id?: string | null
           phi_check_passed?: boolean | null
           phi_warnings?: string[] | null
+          provider_job_id?: string | null
           scene_plan?: Json | null
           script?: string | null
           scripture_refs?: string[] | null
@@ -6990,6 +6995,7 @@ export type Database = {
           updated_at?: string
           user_id?: string
           version?: number | null
+          video_url?: string | null
         }
         Relationships: [
           {
