@@ -1,5 +1,5 @@
 import { usePresentation, PRESENTATION_PAGES } from "@/contexts/PresentationContext";
-import { Eye, X, Info, Vote, Monitor, StickyNote, Maximize2, Download } from "lucide-react";
+import { Eye, X, Info, Vote, Monitor, StickyNote, Maximize2, Download, Share2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
+import { ShareAppPages } from "@/components/present/ShareAppPages";
 import { Badge } from "@/components/ui/badge";
 
 export function PresentationModeBanner() {
@@ -125,6 +126,16 @@ export function PresentationModeBanner() {
             </span>
           </TooltipTrigger>
           <TooltipContent side="bottom"><p>Expand Slide Deck</p></TooltipContent>
+        </Tooltip>
+
+        {/* Share App Pages */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span className="flex-shrink-0">
+              <ShareAppPages />
+            </span>
+          </TooltipTrigger>
+          <TooltipContent side="bottom"><p>Share App Pages</p></TooltipContent>
         </Tooltip>
 
         {/* Download */}
