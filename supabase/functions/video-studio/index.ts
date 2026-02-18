@@ -113,23 +113,26 @@ serve(async (req) => {
     }
 
     const apiUrl = `https://api.replicate.com/v1/models/${replicateModel}/predictions`;
+    console.log("Replicate request:", { apiUrl, input, replicateModel });
 
     // Retry with backoff for rate limits
     let predictionData: any = null;
     const maxRetries = 3;
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      const requestBody = JSON.stringify({
+          input,
+          webhook: webhookUrl,
+          webhook_events_filter: ["completed"],
+        });
+      console.log("Replicate request URL:", apiUrl);
+      console.log("Replicate request body:", requestBody);
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${REPLICATE_API_TOKEN}`,
           "Content-Type": "application/json",
-          Prefer: "respond-async",
         },
-        body: JSON.stringify({
-          input,
-          webhook: webhookUrl,
-          webhook_events_filter: ["completed"],
-        }),
+        body: requestBody,
       });
 
       if (response.status === 429 && attempt < maxRetries) {
