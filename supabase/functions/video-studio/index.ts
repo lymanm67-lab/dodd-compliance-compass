@@ -117,25 +117,16 @@ async function createLtxVideo(params: {
   const LTX_API_KEY = Deno.env.get("LTX_API_KEY");
   if (!LTX_API_KEY) throw new Error("LTX_API_KEY is not configured");
 
-  // Map aspect ratio to resolution
-  const arToResolution: Record<string, string> = {
-    "16:9": "1280x720",
-    "9:16": "720x1280",
-    "1:1": "720x720",
-  };
-  const resolution = params.resolution || arToResolution[params.aspect_ratio || "16:9"] || "1280x720";
+  // LTX API uses enum resolution: "1080p", "1440p", "2160p"
+  // and duration must be 6, 8, or 10 seconds
+  const resolution = "1080p";
 
-  // Max duration depends on resolution — higher res = shorter max
-  const maxDurationByRes: Record<string, number> = {
-    "1920x1080": 5,
-    "1080x1920": 5,
-    "1080x1080": 5,
-    "1280x720": 9,
-    "720x1280": 9,
-    "720x720": 9,
-  };
-  const maxDur = maxDurationByRes[resolution] || 5;
-  const duration = Math.min(params.duration_seconds || 5, maxDur);
+  // Snap duration to nearest valid value: 6, 8, or 10
+  const rawDur = params.duration_seconds || 6;
+  const validDurations = [6, 8, 10];
+  const duration = validDurations.reduce((prev, curr) =>
+    Math.abs(curr - rawDur) < Math.abs(prev - rawDur) ? curr : prev
+  );
 
   const body = {
     prompt: params.script.substring(0, 5000),
