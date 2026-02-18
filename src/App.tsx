@@ -113,6 +113,7 @@ const LivePollsPage = lazy(() => import("./pages/LivePollsPage"));
 const CustomSlidesPage = lazy(() => import("./pages/CustomSlidesPage"));
 const PollJoinPage = lazy(() => import("./pages/PollJoinPage"));
 const PollVotePage = lazy(() => import("./pages/PollVotePage"));
+const JoinPageSharePage = lazy(() => import("./pages/JoinPageSharePage"));
 const DODDChangesPage = lazy(() => import("./pages/DODDChangesPage"));
 const AgencyStartupPage = lazy(() => import("./pages/AgencyStartupPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
@@ -401,6 +402,8 @@ function AnimatedRoutes() {
                 <Route path="/poll/:code" element={<PollVotePage />} />
                 <Route path="/live-polls" element={<LivePollsPage />} />
                 <Route path="/custom-slides" element={<CustomSlidesPage />} />
+                <Route path="/join-page-share" element={<JoinPageSharePage />} />
+                <Route path="/join-page-share/:code" element={<JoinPageSharePage />} />
                 
                 {/* SEO Landing Pages */}
                 <Route path="/ohio-dodd-audit-checklist" element={<OhioDODDAuditChecklistPage />} />

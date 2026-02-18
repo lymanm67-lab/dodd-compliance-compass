@@ -4839,6 +4839,36 @@ export type Database = {
           },
         ]
       }
+      page_share_sessions: {
+        Row: {
+          created_at: string
+          current_path: string
+          id: string
+          is_active: boolean
+          presenter_user_id: string
+          share_code: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          current_path?: string
+          id?: string
+          is_active?: boolean
+          presenter_user_id: string
+          share_code: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          current_path?: string
+          id?: string
+          is_active?: boolean
+          presenter_user_id?: string
+          share_code?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payroll_connections: {
         Row: {
           access_token: string | null
