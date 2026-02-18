@@ -48,7 +48,7 @@ function ClipStatusBadge({ status }: { status?: string }) {
 
 export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, onGenerateClip, isOnly }: SceneCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const [provider, setProvider] = useState<VideoProvider>("puter");
+  const [provider, setProvider] = useState<VideoProvider>("invideo");
   const [modelId, setModelId] = useState("luma/ray");
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
 
@@ -151,7 +151,7 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
                     <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
                       <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="puter">🆓 Wan AI (Free)</SelectItem>
+                        <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
                         <SelectItem value="shotstack">ShotStack</SelectItem>
                         <SelectItem value="replicate">Replicate</SelectItem>
                         <SelectItem value="runway">Runway</SelectItem>
