@@ -82,7 +82,7 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
   const [script, setScript] = useState("");
   const [scriptResult, setScriptResult] = useState<ScriptResult | null>(null);
   const [mode, setMode] = useState<"ai" | "manual">("ai");
-  const [provider, setProvider] = useState<VideoProvider>("wan2.1");
+  const [provider, setProvider] = useState<VideoProvider>("full-production");
   const [modelId, setModelId] = useState("wan-ai/wan2.1-t2v-14b");
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
@@ -155,8 +155,9 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
             <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="wan2.1">🎬 Wan 2.1 (Replicate)</SelectItem>
-                <SelectItem value="ltx">🎬 LTX-2 Pro</SelectItem>
+                <SelectItem value="full-production">🎬 Full Production (3-5 min, narration + slides)</SelectItem>
+                <SelectItem value="wan2.1">🎬 Wan 2.1 (short clip)</SelectItem>
+                <SelectItem value="ltx">🎬 LTX-2 Pro (short clip)</SelectItem>
                 <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
                 <SelectItem value="shotstack">ShotStack</SelectItem>
                 <SelectItem value="replicate">Replicate</SelectItem>
@@ -323,6 +324,12 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
         )}
 
         <div className="flex gap-2">
+          {provider === "full-production" && (
+            <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
+              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
+              Produce Full Video (3-5 min)
+            </Button>
+          )}
           {provider === "invideo" && (
             <Button onClick={handleSubmit} disabled={!script || !template} className="flex-1" size="lg">
               <Video className="h-4 w-4 mr-2" />
@@ -341,7 +348,7 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
               Generate Video (Wan 2.1)
             </Button>
           )}
-          {(provider !== "invideo" && provider !== "wan2.1" && provider !== "ltx") && (
+          {(provider !== "invideo" && provider !== "wan2.1" && provider !== "ltx" && provider !== "full-production") && (
             <Button onClick={handleSubmit} disabled={!script || !template || generating} className="flex-1" size="lg">
               {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Video className="h-4 w-4 mr-2" />}
               Generate Video
@@ -836,6 +843,12 @@ export default function VideoWorkerPage() {
   }, [videoGenProgress]);
 
   const handleGenerateVideo = async (params: any) => {
+    const isFullProduction = params.provider === "full-production";
+    const functionName = isFullProduction ? "produce-full-video" : "video-studio";
+    const bodyPayload = isFullProduction
+      ? params
+      : { action: "generate_video", ...params };
+
     // Client-side retry for transient failures (502/429)
     const MAX_CLIENT_RETRIES = 3;
     for (let attempt = 0; attempt <= MAX_CLIENT_RETRIES; attempt++) {
@@ -846,8 +859,8 @@ export default function VideoWorkerPage() {
           await new Promise(r => setTimeout(r, delay));
         }
         setVideoGenProgress({ requestId: "", status: "processing", startedAt: Date.now() });
-        const { data, error } = await supabase.functions.invoke("video-studio", {
-          body: { action: "generate_video", ...params },
+        const { data, error } = await supabase.functions.invoke(functionName, {
+          body: bodyPayload,
         });
         if (error) throw error;
         if (data?.error) {
@@ -859,8 +872,42 @@ export default function VideoWorkerPage() {
           setVideoGenProgress(null);
           return;
         }
-        toast({ title: "Video Queued! 🎬", description: `Generating with ${params.provider || "provider"} — polling every 5 seconds.` });
-        setVideoGenProgress({ requestId: data.video_request_id, status: "processing", startedAt: Date.now() });
+
+        const desc = isFullProduction
+          ? `${data.scene_count || "?"} scenes, ~${Math.round((data.estimated_duration || 0) / 60)} min — rendering via Shotstack`
+          : `Generating with ${params.provider || "provider"} — polling every 5 seconds.`;
+        toast({ title: "Video Queued! 🎬", description: desc });
+
+        setVideoGenProgress({
+          requestId: data.video_request_id || data.render_id || "",
+          status: "processing",
+          startedAt: Date.now(),
+          ...(isFullProduction ? { renderId: data.render_id } : {}),
+        });
+
+        // Start polling for full production
+        if (isFullProduction && data.render_id) {
+          const pollInterval = setInterval(async () => {
+            try {
+              const { data: pollData } = await supabase.functions.invoke("produce-full-video", {
+                body: { action: "poll", render_id: data.render_id, video_request_id: data.video_request_id },
+              });
+              if (pollData?.status === "completed") {
+                clearInterval(pollInterval);
+                toast({ title: "Video Ready! 🎉", description: "Your full production video is complete." });
+                setVideoGenProgress(null);
+                await fetchRequests();
+              } else if (pollData?.status === "failed") {
+                clearInterval(pollInterval);
+                toast({ title: "Video Failed", description: pollData.error || "Rendering failed.", variant: "destructive" });
+                setVideoGenProgress(null);
+                await fetchRequests();
+              }
+            } catch (e) {
+              console.error("Full production poll error:", e);
+            }
+          }, 8000);
+        }
         return;
       } catch (err: any) {
         console.error(`Generate video error (attempt ${attempt + 1}):`, err);
