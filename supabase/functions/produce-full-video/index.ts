@@ -7,9 +7,11 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const SHOTSTACK_API_URL = Deno.env.get("SHOTSTACK_ENV") === "production"
-  ? "https://api.shotstack.io/v1"
-  : "https://api.shotstack.io/stage";
+const IS_STAGE = Deno.env.get("SHOTSTACK_ENV") !== "production";
+const SHOTSTACK_API_URL = IS_STAGE
+  ? "https://api.shotstack.io/stage"
+  : "https://api.shotstack.io/v1";
+const SHOTSTACK_API_KEY_ENV = IS_STAGE ? "SHOTSTACK_STAGE_API_KEY" : "SHOTSTACK_API_KEY";
 
 // ── Step 1: Generate narration audio for all scenes ────────────────────
 async function generateNarrations(
@@ -237,8 +239,8 @@ serve(async (req) => {
 
     // ── Poll stitch status ──
     if (action === "poll" && body.render_id) {
-      const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
-      if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY not configured");
+      const SHOTSTACK_API_KEY = Deno.env.get(SHOTSTACK_API_KEY_ENV);
+      if (!SHOTSTACK_API_KEY) throw new Error(`${SHOTSTACK_API_KEY_ENV} not configured`);
 
       const res = await fetch(`${SHOTSTACK_API_URL}/render/${body.render_id}`, {
         headers: { "x-api-key": SHOTSTACK_API_KEY },
@@ -359,8 +361,8 @@ serve(async (req) => {
     console.log(`Total video duration: ${totalDuration}s (${Math.round(totalDuration / 60)}min)`);
 
     // Step 3: Submit to Shotstack
-    const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
-    if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY not configured");
+    const SHOTSTACK_API_KEY = Deno.env.get(SHOTSTACK_API_KEY_ENV);
+    if (!SHOTSTACK_API_KEY) throw new Error(`${SHOTSTACK_API_KEY_ENV} not configured`);
 
     const outputConfig: Record<string, unknown> = {
       format: "mp4",

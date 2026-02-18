@@ -6,9 +6,11 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const SHOTSTACK_API_URL = Deno.env.get("SHOTSTACK_ENV") === "production"
-  ? "https://api.shotstack.io/v1"
-  : "https://api.shotstack.io/stage";
+const IS_STAGE = Deno.env.get("SHOTSTACK_ENV") !== "production";
+const SHOTSTACK_API_URL = IS_STAGE
+  ? "https://api.shotstack.io/stage"
+  : "https://api.shotstack.io/v1";
+const SHOTSTACK_API_KEY_ENV = IS_STAGE ? "SHOTSTACK_STAGE_API_KEY" : "SHOTSTACK_API_KEY";
 
 interface SceneClip {
   url: string;
@@ -23,9 +25,9 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
+    const SHOTSTACK_API_KEY = Deno.env.get(SHOTSTACK_API_KEY_ENV);
     if (!SHOTSTACK_API_KEY) {
-      return new Response(JSON.stringify({ error: "SHOTSTACK_API_KEY is not configured. Please add it in project settings." }), {
+      return new Response(JSON.stringify({ error: `${SHOTSTACK_API_KEY_ENV} is not configured. Please add it in project settings.` }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
