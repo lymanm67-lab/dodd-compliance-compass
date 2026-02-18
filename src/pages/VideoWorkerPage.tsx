@@ -323,13 +323,14 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
               >
                 <Copy className="h-4 w-4 mr-1" /> Copy Script
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => window.open("https://ai.invideo.io/workspace", "_blank")}
+              <a
+                href="https://ai.invideo.io/workspace"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium shadow-sm hover:bg-accent hover:text-accent-foreground"
               >
-                <ExternalLink className="h-4 w-4 mr-1" /> Open InVideo.ai
-              </Button>
+                <ExternalLink className="h-4 w-4" /> Open InVideo.ai
+              </a>
             </div>
             <p className="text-[10px] text-muted-foreground italic">
               InVideo.ai does not support API integration — scripts must be pasted manually.
