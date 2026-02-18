@@ -148,15 +148,9 @@ export function SceneCard({ scene, onUpdate, onRemove, onDuplicate, onAddAfter, 
                 <div className="flex gap-2 items-end">
                   <div className="space-y-1 flex-1">
                     <Label className="text-xs">Provider</Label>
-                    <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
-                      <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
-                        <SelectItem value="shotstack">ShotStack</SelectItem>
-                        <SelectItem value="replicate">Replicate</SelectItem>
-                        <SelectItem value="runway">Runway</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <div className="flex items-center gap-2 h-8 px-3 rounded-md border bg-muted/50">
+                      <span className="text-sm">🎬 InVideo.ai</span>
+                    </div>
                   </div>
                   {provider === "replicate" && (
                     <div className="space-y-1 flex-1">
