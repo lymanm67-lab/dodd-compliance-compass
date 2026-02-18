@@ -181,16 +181,20 @@ export const navCategories: NavCategory[] = [
     icon: BarChart3,
     iconColor: "text-amber-400",
     items: [
-      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
-      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency" },
-      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
-      { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
-      { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional" },
-      { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth" },
-      { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400" },
-      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
-      { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth" },
-      { href: "/affiliate", label: "Affiliate Program", icon: Gift, iconColor: "text-emerald-400" },
+      // ── Workspace ──
+      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
+      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency", group: "Workspace" },
+      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency", group: "Workspace" },
+      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional", group: "Workspace" },
+      // ── Engagement ──
+      { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400", group: "Engagement" },
+      { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional", group: "Engagement" },
+      { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth", group: "Engagement" },
+      // ── Analytics ──
+      { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400", group: "Analytics" },
+      // ── Marketing ──
+      { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth", group: "Marketing" },
+      { href: "/affiliate", label: "Affiliate Program", icon: Gift, iconColor: "text-emerald-400", group: "Marketing" },
     ],
   },
   // 9. Exit Planning
