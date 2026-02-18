@@ -81,7 +81,7 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
   const [script, setScript] = useState("");
   const [scriptResult, setScriptResult] = useState<ScriptResult | null>(null);
   const [mode, setMode] = useState<"ai" | "manual">("ai");
-  const [provider, setProvider] = useState<VideoProvider>("invideo");
+  const [provider, setProvider] = useState<VideoProvider>("wan2.1");
   const [modelId, setModelId] = useState("wan-ai/wan2.1-t2v-14b");
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
@@ -154,6 +154,7 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
             <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
+                <SelectItem value="wan2.1">🎬 Wan 2.1 (Replicate)</SelectItem>
                 <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
                 <SelectItem value="shotstack">ShotStack</SelectItem>
                 <SelectItem value="replicate">Replicate</SelectItem>
@@ -320,14 +321,24 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
         )}
 
         <div className="flex gap-2">
-          <Button onClick={handleSubmit} disabled={!script || !template} className="flex-1" size="lg">
-            <Video className="h-4 w-4 mr-2" />
-            Export to InVideo.ai
-          </Button>
-          <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} variant="secondary" className="flex-1" size="lg">
-            {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
-            Generate Video (Wan 2.1)
-          </Button>
+          {provider === "invideo" && (
+            <Button onClick={handleSubmit} disabled={!script || !template} className="flex-1" size="lg">
+              <Video className="h-4 w-4 mr-2" />
+              Export to InVideo.ai
+            </Button>
+          )}
+          {provider === "wan2.1" && (
+            <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
+              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
+              Generate Video (Wan 2.1)
+            </Button>
+          )}
+          {(provider !== "invideo" && provider !== "wan2.1") && (
+            <Button onClick={handleSubmit} disabled={!script || !template || generating} className="flex-1" size="lg">
+              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Video className="h-4 w-4 mr-2" />}
+              Generate Video
+            </Button>
+          )}
         </div>
 
         {app === "compass" && (
