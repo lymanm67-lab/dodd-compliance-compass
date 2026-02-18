@@ -5,13 +5,15 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Layers, Maximize2, ChevronLeft, ChevronRight, Pencil, Trash2, Plus,
-  ImagePlus, StickyNote, X, ChevronDown, ChevronUp,
+  ImagePlus, StickyNote, X, ChevronDown, ChevronUp, Sparkles, Loader2,
 } from "lucide-react";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import { SlideTemplate, SlideTemplateSlide } from "@/data/doddSlideTemplates";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export default function SlideDeckTab() {
   const [activeTemplate, setActiveTemplate] = useState<SlideTemplate | null>(null);
@@ -23,6 +25,8 @@ export default function SlideDeckTab() {
   const [editNotes, setEditNotes] = useState("");
   const [editImageUrl, setEditImageUrl] = useState("");
   const [showNotes, setShowNotes] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [generatingImage, setGeneratingImage] = useState(false);
   const imageInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -100,6 +104,28 @@ export default function SlideDeckTab() {
 
   const updateNotes = (index: number, notes: string) => {
     setEditableSlides(prev => prev.map((s, i) => i === index ? { ...s, notes: notes || undefined } : s));
+  };
+
+  const handleAiGenerateImage = async () => {
+    const prompt = aiPrompt.trim() || `Professional presentation slide image for: ${editTitle || "business presentation"}`;
+    setGeneratingImage(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-image", {
+        body: { prompt, size: "1920x1080", quality: "standard" },
+      });
+      if (error) throw error;
+      if (data?.image_url) {
+        setEditImageUrl(data.image_url);
+        setAiPrompt("");
+        toast.success("AI image generated!");
+      } else {
+        throw new Error(data?.error || "No image returned");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to generate image");
+    } finally {
+      setGeneratingImage(false);
+    }
   };
 
   // No template loaded — show default
@@ -240,7 +266,7 @@ export default function SlideDeckTab() {
                         </Button>
                       </div>
                     ) : (
-                      <div>
+                      <div className="space-y-2">
                         <input
                           ref={imageInputRef}
                           type="file"
@@ -248,14 +274,37 @@ export default function SlideDeckTab() {
                           className="hidden"
                           onChange={handleImageUpload}
                         />
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="gap-1 text-xs"
-                          onClick={() => imageInputRef.current?.click()}
-                        >
-                          <ImagePlus className="h-3 w-3" /> Upload Image
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="gap-1 text-xs"
+                            onClick={() => imageInputRef.current?.click()}
+                          >
+                            <ImagePlus className="h-3 w-3" /> Upload
+                          </Button>
+                        </div>
+                        <div className="flex gap-2 items-end">
+                          <div className="flex-1">
+                            <Input
+                              value={aiPrompt}
+                              onChange={(e) => setAiPrompt(e.target.value)}
+                              placeholder="Describe the image you want..."
+                              className="text-xs h-8"
+                              disabled={generatingImage}
+                              onKeyDown={(e) => e.key === "Enter" && !generatingImage && handleAiGenerateImage()}
+                            />
+                          </div>
+                          <Button
+                            size="sm"
+                            className="gap-1 text-xs"
+                            onClick={handleAiGenerateImage}
+                            disabled={generatingImage}
+                          >
+                            {generatingImage ? <Loader2 className="h-3 w-3 animate-spin" /> : <Sparkles className="h-3 w-3" />}
+                            {generatingImage ? "Generating..." : "AI Generate"}
+                          </Button>
+                        </div>
                       </div>
                     )}
                   </div>
