@@ -836,20 +836,39 @@ export default function VideoWorkerPage() {
   }, [videoGenProgress]);
 
   const handleGenerateVideo = async (params: any) => {
-    try {
-      const { data, error } = await supabase.functions.invoke("video-studio", {
-        body: { action: "generate_video", ...params },
-      });
-      if (error) throw error;
-      if (data?.error) {
-        toast({ title: "Generation Failed", description: data.error, variant: "destructive" });
+    // Client-side retry for transient failures (502/429)
+    const MAX_CLIENT_RETRIES = 3;
+    for (let attempt = 0; attempt <= MAX_CLIENT_RETRIES; attempt++) {
+      try {
+        if (attempt > 0) {
+          const delay = Math.pow(2, attempt) * 3000;
+          toast({ title: `Retrying... (${attempt}/${MAX_CLIENT_RETRIES})`, description: `Waiting ${Math.round(delay / 1000)}s before retry.` });
+          await new Promise(r => setTimeout(r, delay));
+        }
+        setVideoGenProgress({ requestId: "", status: "processing", startedAt: Date.now() });
+        const { data, error } = await supabase.functions.invoke("video-studio", {
+          body: { action: "generate_video", ...params },
+        });
+        if (error) throw error;
+        if (data?.error) {
+          // If rate limited / concurrency, retry
+          if ((data.error.includes("429") || data.error.includes("concurrent") || data.error.includes("Too many")) && attempt < MAX_CLIENT_RETRIES) {
+            continue;
+          }
+          toast({ title: "Generation Failed", description: data.error, variant: "destructive" });
+          setVideoGenProgress(null);
+          return;
+        }
+        toast({ title: "Video Queued! 🎬", description: `Generating with ${params.provider || "provider"} — polling every 5 seconds.` });
+        setVideoGenProgress({ requestId: data.video_request_id, status: "processing", startedAt: Date.now() });
         return;
+      } catch (err: any) {
+        console.error(`Generate video error (attempt ${attempt + 1}):`, err);
+        if (attempt >= MAX_CLIENT_RETRIES) {
+          toast({ title: "Video Generation Failed", description: "All retries exhausted. Please try again later.", variant: "destructive" });
+          setVideoGenProgress(null);
+        }
       }
-      toast({ title: "Video Queued! 🎬", description: "Generating with Wan 2.1 — polling every 5 seconds." });
-      setVideoGenProgress({ requestId: data.video_request_id, status: "processing", startedAt: Date.now() });
-    } catch (err: any) {
-      console.error("Generate video error:", err);
-      toast({ title: "Video Generation Failed", description: "Please try again.", variant: "destructive" });
     }
   };
 
