@@ -108,7 +108,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "provider_health_score", "peer_benchmarking", "roi_calculator",
     // NEW: Expense Tracker - Full (exports + billable tracking)
     "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports", 
-    "expense_tracker_exports", "expense_tracker_billable"
+    "expense_tracker_exports", "expense_tracker_billable",
+    // Video script generation (Pro+)
+    "video_script_generation"
   ],
   agency: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -143,7 +145,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "provider_health_score", "peer_benchmarking", "roi_calculator",
     // NEW: Expense Tracker - Full (Agency tier)
     "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports", 
-    "expense_tracker_exports", "expense_tracker_billable"
+    "expense_tracker_exports", "expense_tracker_billable",
+    // Video script generation (Pro+)
+    "video_script_generation"
   ],
   enterprise: [
     "snapshot_unlimited", "static_resources", "basic_training",
@@ -182,7 +186,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "churn_prediction_alerts",
     // NEW: Expense Tracker - Full (Enterprise tier)
     "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports", 
-    "expense_tracker_exports", "expense_tracker_billable"
+    "expense_tracker_exports", "expense_tracker_billable",
+    // Video features (Enterprise = full worker, Pro+ = script only)
+    "video_script_generation", "video_worker"
   ],
 };
 
