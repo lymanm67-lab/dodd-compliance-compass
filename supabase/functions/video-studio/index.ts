@@ -117,9 +117,9 @@ async function createLtxVideo(params: {
   const LTX_API_KEY = Deno.env.get("LTX_API_KEY");
   if (!LTX_API_KEY) throw new Error("LTX_API_KEY is not configured");
 
-  // LTX API uses enum resolution: "1080p", "1440p", "2160p"
-  // and duration must be 6, 8, or 10 seconds
-  const resolution = "1080p";
+  // LTX direct API uses pixel dimensions: "1920x1080", "2560x1440"
+  // Duration must be 6, 8, or 10 seconds for ltx-2-pro
+  const resolution = "1920x1080";
 
   // Snap duration to nearest valid value: 6, 8, or 10
   const rawDur = params.duration_seconds || 6;
