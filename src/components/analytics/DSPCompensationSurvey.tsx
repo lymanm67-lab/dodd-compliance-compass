@@ -9,10 +9,12 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Separator } from "@/components/ui/separator";
 import { 
   DollarSign, TrendingUp, TrendingDown, MapPin, Users, 
   FileText, Download, BarChart3, CheckCircle2, Lock,
-  Building2, Percent, Clock, FlaskConical
+  Building2, Percent, Clock, FlaskConical, Briefcase,
+  UserPlus, UserMinus, GraduationCap, Heart, Award
 } from "lucide-react";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
@@ -42,6 +44,24 @@ const BENEFITS_OPTIONS = [
   { id: "mileage_reimbursement", label: "Mileage Reimbursement" },
 ];
 
+const SERVICE_TYPE_OPTIONS = [
+  { id: "homemaker_personal_care", label: "Homemaker/Personal Care (HPC)" },
+  { id: "adult_day_array", label: "Adult Day Array" },
+  { id: "residential", label: "Residential Services" },
+  { id: "vocational", label: "Vocational Habilitation" },
+  { id: "supported_employment", label: "Supported Employment" },
+  { id: "respite", label: "Respite" },
+  { id: "transportation", label: "Non-Medical Transportation" },
+  { id: "remote_supports", label: "Remote Supports" },
+];
+
+const TENURE_LABELS = [
+  { key: "turnover_0_3mo", label: "0–3 months" },
+  { key: "turnover_4_12mo", label: "4–12 months" },
+  { key: "turnover_13_24mo", label: "13–24 months" },
+  { key: "turnover_24plus_mo", label: "24+ months" },
+] as const;
+
 interface SurveyFormData {
   county: string;
   region: string;
@@ -55,6 +75,35 @@ interface SurveyFormData {
   healthInsurance: boolean;
   paidTimeOff: boolean;
   retirementPlan: boolean;
+  // DODD-aligned: Workforce Composition
+  fullTimeDspCount: number | null;
+  partTimeDspCount: number | null;
+  vacancyCount: number | null;
+  // DODD-aligned: Wage Detail (annual totals)
+  regularHoursTotal: number | null;
+  regularWagesTotal: number | null;
+  overtimeHoursTotal: number | null;
+  overtimeWagesTotal: number | null;
+  trainingHoursTotal: number | null;
+  trainingWagesTotal: number | null;
+  ptoHoursTotal: number | null;
+  ptoWagesTotal: number | null;
+  // DODD-aligned: Turnover by Tenure
+  turnover0_3mo: number | null;
+  turnover4_12mo: number | null;
+  turnover13_24mo: number | null;
+  turnover24plusMo: number | null;
+  // DODD-aligned: Classification
+  w2DspCount: number | null;
+  contractor1099Count: number | null;
+  serviceTypes: string[];
+  // DODD-aligned: Financial Metrics
+  signOnBonusAmt: number | null;
+  retentionBonusAmt: number | null;
+  referralBonusAmt: number | null;
+  fringeCostPerDsp: number | null;
+  payrollTaxPct: number | null;
+  workersCompPct: number | null;
 }
 
 interface BenchmarkData {
@@ -76,83 +125,103 @@ interface BenchmarkData {
 // Demo benchmark data for demo mode
 const DEMO_BENCHMARKS: Record<string, BenchmarkData> = {
   "central": {
-    region: "central",
-    county: null,
-    avg_hourly_wage: 17.25,
-    median_hourly_wage: 16.75,
-    min_hourly_wage: 14.50,
-    max_hourly_wage: 22.00,
-    percentile_25: 15.50,
-    percentile_75: 18.75,
-    avg_turnover_rate: 38,
-    health_insurance_pct: 62,
-    pto_pct: 78,
-    retirement_pct: 45,
-    sample_size: 127,
+    region: "central", county: null, avg_hourly_wage: 17.25, median_hourly_wage: 16.75,
+    min_hourly_wage: 14.50, max_hourly_wage: 22.00, percentile_25: 15.50, percentile_75: 18.75,
+    avg_turnover_rate: 38, health_insurance_pct: 62, pto_pct: 78, retirement_pct: 45, sample_size: 127,
   },
   "northeast": {
-    region: "northeast",
-    county: null,
-    avg_hourly_wage: 17.85,
-    median_hourly_wage: 17.25,
-    min_hourly_wage: 15.00,
-    max_hourly_wage: 23.50,
-    percentile_25: 16.00,
-    percentile_75: 19.50,
-    avg_turnover_rate: 35,
-    health_insurance_pct: 68,
-    pto_pct: 82,
-    retirement_pct: 52,
-    sample_size: 156,
+    region: "northeast", county: null, avg_hourly_wage: 17.85, median_hourly_wage: 17.25,
+    min_hourly_wage: 15.00, max_hourly_wage: 23.50, percentile_25: 16.00, percentile_75: 19.50,
+    avg_turnover_rate: 35, health_insurance_pct: 68, pto_pct: 82, retirement_pct: 52, sample_size: 156,
   },
   "southwest": {
-    region: "southwest",
-    county: null,
-    avg_hourly_wage: 17.50,
-    median_hourly_wage: 17.00,
-    min_hourly_wage: 14.75,
-    max_hourly_wage: 22.50,
-    percentile_25: 15.75,
-    percentile_75: 19.00,
-    avg_turnover_rate: 36,
-    health_insurance_pct: 65,
-    pto_pct: 80,
-    retirement_pct: 48,
-    sample_size: 142,
+    region: "southwest", county: null, avg_hourly_wage: 17.50, median_hourly_wage: 17.00,
+    min_hourly_wage: 14.75, max_hourly_wage: 22.50, percentile_25: 15.75, percentile_75: 19.00,
+    avg_turnover_rate: 36, health_insurance_pct: 65, pto_pct: 80, retirement_pct: 48, sample_size: 142,
   },
   "northwest": {
-    region: "northwest",
-    county: null,
-    avg_hourly_wage: 16.75,
-    median_hourly_wage: 16.25,
-    min_hourly_wage: 14.25,
-    max_hourly_wage: 21.00,
-    percentile_25: 15.25,
-    percentile_75: 18.25,
-    avg_turnover_rate: 40,
-    health_insurance_pct: 58,
-    pto_pct: 75,
-    retirement_pct: 42,
-    sample_size: 98,
+    region: "northwest", county: null, avg_hourly_wage: 16.75, median_hourly_wage: 16.25,
+    min_hourly_wage: 14.25, max_hourly_wage: 21.00, percentile_25: 15.25, percentile_75: 18.25,
+    avg_turnover_rate: 40, health_insurance_pct: 58, pto_pct: 75, retirement_pct: 42, sample_size: 98,
   },
   "southeast": {
-    region: "southeast",
-    county: null,
-    avg_hourly_wage: 16.25,
-    median_hourly_wage: 15.75,
-    min_hourly_wage: 14.00,
-    max_hourly_wage: 20.00,
-    percentile_25: 14.75,
-    percentile_75: 17.50,
-    avg_turnover_rate: 42,
-    health_insurance_pct: 52,
-    pto_pct: 70,
-    retirement_pct: 38,
-    sample_size: 76,
+    region: "southeast", county: null, avg_hourly_wage: 16.25, median_hourly_wage: 15.75,
+    min_hourly_wage: 14.00, max_hourly_wage: 20.00, percentile_25: 14.75, percentile_75: 17.50,
+    avg_turnover_rate: 42, health_insurance_pct: 52, pto_pct: 70, retirement_pct: 38, sample_size: 76,
   },
 };
 
 const DEMO_ALL_BENCHMARKS: BenchmarkData[] = Object.values(DEMO_BENCHMARKS);
+
+/** Collapsible survey section */
+function SurveySection({ title, icon: Icon, badge, children, defaultOpen = true }: {
+  title: string; icon: React.ElementType; badge?: string; children: React.ReactNode; defaultOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="border rounded-lg bg-card overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="flex items-center justify-between w-full p-4 text-left hover:bg-muted/50 transition-colors"
+      >
+        <h4 className="font-medium flex items-center gap-2 text-sm">
+          <Icon className="h-4 w-4 text-primary" />
+          {title}
+        </h4>
+        <div className="flex items-center gap-2">
+          {badge && <Badge variant="outline" className="text-xs">{badge}</Badge>}
+          <span className="text-muted-foreground text-xs">{open ? "▾" : "▸"}</span>
+        </div>
+      </button>
+      {open && <div className="px-4 pb-4 space-y-3">{children}</div>}
+    </div>
+  );
+}
+
+/** Currency input helper */
+function CurrencyInput({ value, onChange, label, placeholder }: {
+  value: number | null; onChange: (v: number | null) => void; label?: string; placeholder?: string;
+}) {
+  return (
+    <div className="space-y-1">
+      {label && <Label className="text-xs">{label}</Label>}
+      <div className="relative">
+        <span className="absolute left-3 top-2.5 text-muted-foreground text-sm">$</span>
+        <Input
+          type="number"
+          step="0.01"
+          placeholder={placeholder}
+          value={value ?? ""}
+          onChange={(e) => onChange(e.target.value ? parseFloat(e.target.value) : null)}
+          className="pl-7"
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Number input helper */
+function NumInput({ value, onChange, label, placeholder, suffix }: {
+  value: number | null; onChange: (v: number | null) => void; label?: string; placeholder?: string; suffix?: string;
+}) {
+  return (
+    <div className="space-y-1">
+      {label && <Label className="text-xs">{label}</Label>}
+      <div className="relative">
+        <Input
+          type="number"
+          step="1"
+          placeholder={placeholder}
+          value={value ?? ""}
+          onChange={(e) => onChange(e.target.value ? parseFloat(e.target.value) : null)}
+          className={suffix ? "pr-8" : ""}
+        />
+        {suffix && <span className="absolute right-3 top-2.5 text-muted-foreground text-xs">{suffix}</span>}
+      </div>
+    </div>
+  );
+}
 
 export function DSPCompensationSurvey() {
   const { user } = useAuth();
@@ -181,7 +250,35 @@ export function DSPCompensationSurvey() {
     healthInsurance: false,
     paidTimeOff: true,
     retirementPlan: false,
+    // DODD fields — all optional
+    fullTimeDspCount: null,
+    partTimeDspCount: null,
+    vacancyCount: null,
+    regularHoursTotal: null,
+    regularWagesTotal: null,
+    overtimeHoursTotal: null,
+    overtimeWagesTotal: null,
+    trainingHoursTotal: null,
+    trainingWagesTotal: null,
+    ptoHoursTotal: null,
+    ptoWagesTotal: null,
+    turnover0_3mo: null,
+    turnover4_12mo: null,
+    turnover13_24mo: null,
+    turnover24plusMo: null,
+    w2DspCount: null,
+    contractor1099Count: null,
+    serviceTypes: [],
+    signOnBonusAmt: null,
+    retentionBonusAmt: null,
+    referralBonusAmt: null,
+    fringeCostPerDsp: null,
+    payrollTaxPct: null,
+    workersCompPct: null,
   });
+
+  const setField = <K extends keyof SurveyFormData>(key: K, val: SurveyFormData[K]) =>
+    setFormData(prev => ({ ...prev, [key]: val }));
 
   // Auto-populate demo data when demo mode is enabled
   useEffect(() => {
@@ -205,22 +302,18 @@ export function DSPCompensationSurvey() {
   const { data: benchmarks, isLoading: loadingBenchmarks } = useQuery({
     queryKey: ["dsp-benchmarks", selectedRegion, selectedCounty, isDemoMode],
     queryFn: async () => {
-      // Return demo data if in demo mode
       if (isDemoMode) {
         return DEMO_BENCHMARKS[selectedRegion] || DEMO_BENCHMARKS["central"];
       }
-      
       let query = supabase
         .from("dsp_compensation_benchmarks")
         .select("*")
         .order("computed_at", { ascending: false });
-      
       if (selectedCounty && selectedCounty !== "all") {
         query = query.eq("county", selectedCounty);
       } else if (selectedRegion) {
         query = query.eq("region", selectedRegion).is("county", null);
       }
-      
       const { data, error } = await query.limit(1);
       if (error) throw error;
       return data?.[0] as BenchmarkData | undefined;
@@ -232,11 +325,7 @@ export function DSPCompensationSurvey() {
   const { data: allBenchmarks } = useQuery({
     queryKey: ["dsp-benchmarks-all", isDemoMode],
     queryFn: async () => {
-      // Return demo data if in demo mode
-      if (isDemoMode) {
-        return DEMO_ALL_BENCHMARKS;
-      }
-      
+      if (isDemoMode) return DEMO_ALL_BENCHMARKS;
       const { data, error } = await supabase
         .from("dsp_compensation_benchmarks")
         .select("*")
@@ -267,7 +356,32 @@ export function DSPCompensationSurvey() {
           paid_time_off: data.paidTimeOff,
           retirement_plan: data.retirementPlan,
           user_id: user?.id || null,
-        });
+          // DODD-aligned fields
+          full_time_dsp_count: data.fullTimeDspCount,
+          part_time_dsp_count: data.partTimeDspCount,
+          vacancy_count: data.vacancyCount,
+          regular_hours_total: data.regularHoursTotal,
+          regular_wages_total: data.regularWagesTotal,
+          overtime_hours_total: data.overtimeHoursTotal,
+          overtime_wages_total: data.overtimeWagesTotal,
+          training_hours_total: data.trainingHoursTotal,
+          training_wages_total: data.trainingWagesTotal,
+          pto_hours_total: data.ptoHoursTotal,
+          pto_wages_total: data.ptoWagesTotal,
+          turnover_0_3mo: data.turnover0_3mo,
+          turnover_4_12mo: data.turnover4_12mo,
+          turnover_13_24mo: data.turnover13_24mo,
+          turnover_24plus_mo: data.turnover24plusMo,
+          w2_dsp_count: data.w2DspCount,
+          contractor_1099_count: data.contractor1099Count,
+          service_types: data.serviceTypes.length > 0 ? data.serviceTypes : null,
+          sign_on_bonus_amt: data.signOnBonusAmt,
+          retention_bonus_amt: data.retentionBonusAmt,
+          referral_bonus_amt: data.referralBonusAmt,
+          fringe_cost_per_dsp: data.fringeCostPerDsp,
+          payroll_tax_pct: data.payrollTaxPct,
+          workers_comp_pct: data.workersCompPct,
+        } as any);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -301,6 +415,15 @@ export function DSPCompensationSurvey() {
     }));
   };
 
+  const handleServiceTypeToggle = (typeId: string) => {
+    setFormData(prev => ({
+      ...prev,
+      serviceTypes: prev.serviceTypes.includes(typeId)
+        ? prev.serviceTypes.filter(t => t !== typeId)
+        : [...prev.serviceTypes, typeId],
+    }));
+  };
+
   const getComparisonColor = (value: number, benchmark: number, higherIsBetter: boolean = true) => {
     const diff = higherIsBetter ? value - benchmark : benchmark - value;
     if (diff >= 0) return "text-green-600";
@@ -319,11 +442,11 @@ export function DSPCompensationSurvey() {
         <CardTitle className="flex items-center gap-2 text-lg">
           <DollarSign className="h-5 w-5 text-blue-600" />
           DSP Compensation Survey & Benchmarks
-          <Badge variant="secondary" className="ml-2">Ohio Data</Badge>
+          <Badge variant="secondary" className="ml-2">DODD-Aligned</Badge>
         </CardTitle>
         <CardDescription>
-          Compare your DSP wages and benefits against Ohio regional averages. 
-          Anonymous submissions help build accurate industry benchmarks.
+          Aligned with the Ohio DODD CY2024 DSP Compensation Survey. 
+          Compare your DSP wages, workforce composition, and benefits against Ohio regional averages.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -343,7 +466,7 @@ export function DSPCompensationSurvey() {
             </TabsTrigger>
           </TabsList>
 
-          {/* Submit Survey Tab - FREE */}
+          {/* Submit Survey Tab */}
           <TabsContent value="submit" className="space-y-4">
             {submitted ? (
               <div className="text-center py-8">
@@ -358,129 +481,189 @@ export function DSPCompensationSurvey() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Location */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label>Region *</Label>
-                    <Select 
-                      value={formData.region} 
-                      onValueChange={(v) => setFormData(prev => ({ ...prev, region: v, county: "" }))}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select region" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {OHIO_REGIONS.map(r => (
-                          <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label>County *</Label>
-                    <Select 
-                      value={formData.county} 
-                      onValueChange={(v) => setFormData(prev => ({ ...prev, county: v }))}
-                      disabled={!formData.region}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select county" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {OHIO_REGIONS.find(r => r.value === formData.region)?.counties.map(c => (
-                          <SelectItem key={c} value={c}>{c}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                <div className="p-3 rounded-lg bg-accent/10 border border-accent/20 text-sm text-muted-foreground">
+                  <p className="flex items-center gap-2">
+                    <Award className="h-4 w-4 text-accent shrink-0" />
+                    <span>
+                      Fields marked with <strong className="text-foreground">*</strong> are required. 
+                      DODD-aligned sections are optional but help build richer benchmarks.
+                    </span>
+                  </p>
                 </div>
 
-                {/* Wage Data */}
-                <div className="border rounded-lg p-4 bg-card">
-                  <h4 className="font-medium mb-3 flex items-center gap-2">
-                    <DollarSign className="h-4 w-4 text-green-600" />
-                    DSP Hourly Wages
-                  </h4>
+                {/* === Section 1: Location (Required) === */}
+                <SurveySection title="Location" icon={MapPin} badge="Required">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>Region *</Label>
+                      <Select 
+                        value={formData.region} 
+                        onValueChange={(v) => setField("region", v)}
+                      >
+                        <SelectTrigger><SelectValue placeholder="Select region" /></SelectTrigger>
+                        <SelectContent>
+                          {OHIO_REGIONS.map(r => (
+                            <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <Label>County *</Label>
+                      <Select 
+                        value={formData.county} 
+                        onValueChange={(v) => setField("county", v)}
+                        disabled={!formData.region}
+                      >
+                        <SelectTrigger><SelectValue placeholder="Select county" /></SelectTrigger>
+                        <SelectContent>
+                          {OHIO_REGIONS.find(r => r.value === formData.region)?.counties.map(c => (
+                            <SelectItem key={c} value={c}>{c}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </SurveySection>
+
+                {/* === Section 2: DSP Hourly Wages (Required) === */}
+                <SurveySection title="DSP Hourly Wages" icon={DollarSign} badge="Required">
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="space-y-2">
-                      <Label className="text-xs">Minimum</Label>
-                      <div className="relative">
-                        <span className="absolute left-3 top-2.5 text-muted-foreground">$</span>
-                        <Input
-                          type="number"
-                          step="0.25"
-                          value={formData.hourlyWageMin}
-                          onChange={(e) => setFormData(prev => ({ ...prev, hourlyWageMin: parseFloat(e.target.value) || 0 }))}
-                          className="pl-7"
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-xs">Average</Label>
-                      <div className="relative">
-                        <span className="absolute left-3 top-2.5 text-muted-foreground">$</span>
-                        <Input
-                          type="number"
-                          step="0.25"
-                          value={formData.hourlyWageAvg}
-                          onChange={(e) => setFormData(prev => ({ ...prev, hourlyWageAvg: parseFloat(e.target.value) || 0 }))}
-                          className="pl-7"
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-xs">Maximum</Label>
-                      <div className="relative">
-                        <span className="absolute left-3 top-2.5 text-muted-foreground">$</span>
-                        <Input
-                          type="number"
-                          step="0.25"
-                          value={formData.hourlyWageMax}
-                          onChange={(e) => setFormData(prev => ({ ...prev, hourlyWageMax: parseFloat(e.target.value) || 0 }))}
-                          className="pl-7"
-                        />
-                      </div>
-                    </div>
+                    <CurrencyInput label="Minimum *" value={formData.hourlyWageMin} onChange={v => setField("hourlyWageMin", v ?? 0)} />
+                    <CurrencyInput label="Average *" value={formData.hourlyWageAvg} onChange={v => setField("hourlyWageAvg", v ?? 0)} />
+                    <CurrencyInput label="Maximum *" value={formData.hourlyWageMax} onChange={v => setField("hourlyWageMax", v ?? 0)} />
                   </div>
-                </div>
+                </SurveySection>
 
-                {/* Agency Info */}
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="space-y-2">
-                    <Label className="text-xs flex items-center gap-1">
-                      <Users className="h-3 w-3" /> Staff Count
-                    </Label>
-                    <Input
-                      type="number"
-                      value={formData.staffCount}
-                      onChange={(e) => setFormData(prev => ({ ...prev, staffCount: parseInt(e.target.value) || 0 }))}
-                    />
+                {/* === Section 3: Workforce Composition (DODD) === */}
+                <SurveySection title="Workforce Composition" icon={Users} badge="DODD" defaultOpen={false}>
+                  <p className="text-xs text-muted-foreground mb-2">Per the DODD CY2024 survey: report FT/PT split and current vacancies.</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <NumInput label="Full-Time DSPs" value={formData.fullTimeDspCount} onChange={v => setField("fullTimeDspCount", v)} placeholder="e.g. 25" />
+                    <NumInput label="Part-Time DSPs" value={formData.partTimeDspCount} onChange={v => setField("partTimeDspCount", v)} placeholder="e.g. 12" />
+                    <NumInput label="Total Staff" value={formData.staffCount} onChange={v => setField("staffCount", v ?? 0)} placeholder="e.g. 37" />
+                    <NumInput label="Open Vacancies" value={formData.vacancyCount} onChange={v => setField("vacancyCount", v)} placeholder="e.g. 5" />
                   </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs flex items-center gap-1">
-                      <Percent className="h-3 w-3" /> Turnover Rate %
-                    </Label>
-                    <Input
-                      type="number"
-                      value={formData.turnoverRate}
-                      onChange={(e) => setFormData(prev => ({ ...prev, turnoverRate: parseFloat(e.target.value) || 0 }))}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs flex items-center gap-1">
-                      <Clock className="h-3 w-3" /> Years Operating
-                    </Label>
-                    <Input
-                      type="number"
-                      value={formData.yearsInOperation}
-                      onChange={(e) => setFormData(prev => ({ ...prev, yearsInOperation: parseInt(e.target.value) || 0 }))}
-                    />
-                  </div>
-                </div>
+                </SurveySection>
 
-                {/* Benefits */}
-                <div className="border rounded-lg p-4 bg-card">
-                  <h4 className="font-medium mb-3">Benefits Offered</h4>
+                {/* === Section 4: Annual Wage Detail (DODD) === */}
+                <SurveySection title="Annual Wage Detail" icon={Briefcase} badge="DODD" defaultOpen={false}>
+                  <p className="text-xs text-muted-foreground mb-2">
+                    DODD calculates average hourly wage from annual totals: (Regular + OT + Training + PTO wages) ÷ (Regular + OT + Training + PTO hours).
+                  </p>
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-4">
+                      <NumInput label="Regular Hours (Annual Total)" value={formData.regularHoursTotal} onChange={v => setField("regularHoursTotal", v)} placeholder="e.g. 52000" />
+                      <CurrencyInput label="Regular Wages (Annual Total)" value={formData.regularWagesTotal} onChange={v => setField("regularWagesTotal", v)} placeholder="e.g. 884000" />
+                    </div>
+                    <Separator />
+                    <div className="grid grid-cols-2 gap-4">
+                      <NumInput label="Overtime Hours (Annual Total)" value={formData.overtimeHoursTotal} onChange={v => setField("overtimeHoursTotal", v)} placeholder="e.g. 3200" />
+                      <CurrencyInput label="Overtime Wages (Annual Total)" value={formData.overtimeWagesTotal} onChange={v => setField("overtimeWagesTotal", v)} placeholder="e.g. 76800" />
+                    </div>
+                    <Separator />
+                    <div className="grid grid-cols-2 gap-4">
+                      <NumInput label="Training Hours (Annual Total)" value={formData.trainingHoursTotal} onChange={v => setField("trainingHoursTotal", v)} placeholder="e.g. 1500" />
+                      <CurrencyInput label="Training Wages (Annual Total)" value={formData.trainingWagesTotal} onChange={v => setField("trainingWagesTotal", v)} placeholder="e.g. 24000" />
+                    </div>
+                    <Separator />
+                    <div className="grid grid-cols-2 gap-4">
+                      <NumInput label="PTO Hours (Annual Total)" value={formData.ptoHoursTotal} onChange={v => setField("ptoHoursTotal", v)} placeholder="e.g. 2400" />
+                      <CurrencyInput label="PTO Wages (Annual Total)" value={formData.ptoWagesTotal} onChange={v => setField("ptoWagesTotal", v)} placeholder="e.g. 39600" />
+                    </div>
+                    {/* Computed wage preview */}
+                    {formData.regularHoursTotal && formData.regularWagesTotal && (
+                      <div className="p-3 rounded-lg bg-primary/5 border border-primary/10">
+                        <p className="text-xs font-medium text-foreground">
+                          Computed Avg Hourly Wage: $
+                          {(
+                            ((formData.regularWagesTotal || 0) + (formData.overtimeWagesTotal || 0) + (formData.trainingWagesTotal || 0) + (formData.ptoWagesTotal || 0)) /
+                            ((formData.regularHoursTotal || 1) + (formData.overtimeHoursTotal || 0) + (formData.trainingHoursTotal || 0) + (formData.ptoHoursTotal || 0))
+                          ).toFixed(2)}
+                          <span className="text-muted-foreground ml-2">(DODD method)</span>
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </SurveySection>
+
+                {/* === Section 5: Turnover by Tenure (DODD) === */}
+                <SurveySection title="Turnover by Tenure Band" icon={UserMinus} badge="DODD" defaultOpen={false}>
+                  <p className="text-xs text-muted-foreground mb-2">
+                    How many DSPs separated by length of employment during the reporting period?
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <NumInput label="0–3 months" value={formData.turnover0_3mo} onChange={v => setField("turnover0_3mo", v)} placeholder="0" />
+                    <NumInput label="4–12 months" value={formData.turnover4_12mo} onChange={v => setField("turnover4_12mo", v)} placeholder="0" />
+                    <NumInput label="13–24 months" value={formData.turnover13_24mo} onChange={v => setField("turnover13_24mo", v)} placeholder="0" />
+                    <NumInput label="24+ months" value={formData.turnover24plusMo} onChange={v => setField("turnover24plusMo", v)} placeholder="0" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 mt-2">
+                    <div className="space-y-1">
+                      <Label className="text-xs flex items-center gap-1">
+                        <Percent className="h-3 w-3" /> Overall Turnover Rate %
+                      </Label>
+                      <Input
+                        type="number"
+                        value={formData.turnoverRate}
+                        onChange={(e) => setField("turnoverRate", parseFloat(e.target.value) || 0)}
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs flex items-center gap-1">
+                        <Clock className="h-3 w-3" /> Years Operating
+                      </Label>
+                      <Input
+                        type="number"
+                        value={formData.yearsInOperation}
+                        onChange={(e) => setField("yearsInOperation", parseInt(e.target.value) || 0)}
+                      />
+                    </div>
+                  </div>
+                </SurveySection>
+
+                {/* === Section 6: Worker Classification & Service Types (DODD) === */}
+                <SurveySection title="Classification & Service Types" icon={GraduationCap} badge="DODD" defaultOpen={false}>
+                  <div className="grid grid-cols-2 gap-4 mb-3">
+                    <NumInput label="W-2 Employees" value={formData.w2DspCount} onChange={v => setField("w2DspCount", v)} placeholder="e.g. 30" />
+                    <NumInput label="1099 Contractors" value={formData.contractor1099Count} onChange={v => setField("contractor1099Count", v)} placeholder="e.g. 5" />
+                  </div>
+                  <Separator />
+                  <div className="mt-3">
+                    <Label className="text-xs mb-2 block">Service Types Provided</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {SERVICE_TYPE_OPTIONS.map(svc => (
+                        <div key={svc.id} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={`svc-${svc.id}`}
+                            checked={formData.serviceTypes.includes(svc.id)}
+                            onCheckedChange={() => handleServiceTypeToggle(svc.id)}
+                          />
+                          <Label htmlFor={`svc-${svc.id}`} className="text-xs cursor-pointer">{svc.label}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </SurveySection>
+
+                {/* === Section 7: Financial Metrics (DODD) === */}
+                <SurveySection title="Bonuses & Financial Metrics" icon={Award} badge="DODD" defaultOpen={false}>
+                  <p className="text-xs text-muted-foreground mb-2">Incentive amounts and cost-of-employment metrics per the DODD survey.</p>
+                  <div className="grid grid-cols-3 gap-4">
+                    <CurrencyInput label="Sign-On Bonus (avg)" value={formData.signOnBonusAmt} onChange={v => setField("signOnBonusAmt", v)} placeholder="e.g. 500" />
+                    <CurrencyInput label="Retention Bonus (avg)" value={formData.retentionBonusAmt} onChange={v => setField("retentionBonusAmt", v)} placeholder="e.g. 750" />
+                    <CurrencyInput label="Referral Bonus (avg)" value={formData.referralBonusAmt} onChange={v => setField("referralBonusAmt", v)} placeholder="e.g. 250" />
+                  </div>
+                  <Separator />
+                  <div className="grid grid-cols-3 gap-4 mt-3">
+                    <CurrencyInput label="Fringe Cost / DSP (annual)" value={formData.fringeCostPerDsp} onChange={v => setField("fringeCostPerDsp", v)} placeholder="e.g. 4200" />
+                    <NumInput label="Payroll Tax Rate" value={formData.payrollTaxPct} onChange={v => setField("payrollTaxPct", v)} placeholder="e.g. 7.65" suffix="%" />
+                    <NumInput label="Workers' Comp Rate" value={formData.workersCompPct} onChange={v => setField("workersCompPct", v)} placeholder="e.g. 3.2" suffix="%" />
+                  </div>
+                </SurveySection>
+
+                {/* === Section 8: Benefits (existing) === */}
+                <SurveySection title="Benefits Offered" icon={Heart}>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {BENEFITS_OPTIONS.map(benefit => (
                       <div key={benefit.id} className="flex items-center space-x-2">
@@ -495,7 +678,7 @@ export function DSPCompensationSurvey() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </SurveySection>
 
                 <Button type="submit" className="w-full" disabled={submitSurvey.isPending}>
                   {submitSurvey.isPending ? "Submitting..." : "Submit & Get Benchmark Report"}
@@ -575,7 +758,6 @@ export function DSPCompensationSurvey() {
                         </div>
                       </div>
                       
-                      {/* Your position */}
                       {submitted && (
                         <div className="mt-4 pt-4 border-t">
                           <div className="flex items-center justify-between">
@@ -657,7 +839,6 @@ export function DSPCompensationSurvey() {
                       </div>
                     )}
 
-                    {/* Export Button - Professional+ */}
                     {hasFullAnalytics && (
                       <Button variant="outline" className="w-full">
                         <Download className="h-4 w-4 mr-2" />

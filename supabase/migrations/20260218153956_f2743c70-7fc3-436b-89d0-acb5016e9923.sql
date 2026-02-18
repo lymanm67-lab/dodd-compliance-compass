@@ -1,0 +1,27 @@
+
+-- Add DODD CY2024-aligned fields to dsp_compensation_surveys
+ALTER TABLE public.dsp_compensation_surveys
+  ADD COLUMN IF NOT EXISTS full_time_dsp_count integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS part_time_dsp_count integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS vacancy_count integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS regular_hours_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS regular_wages_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS overtime_hours_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS overtime_wages_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS training_hours_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS training_wages_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS pto_hours_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS pto_wages_total numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS turnover_0_3mo integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS turnover_4_12mo integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS turnover_13_24mo integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS turnover_24plus_mo integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS w2_dsp_count integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS contractor_1099_count integer DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS service_types text[] DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS sign_on_bonus_amt numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS retention_bonus_amt numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS referral_bonus_amt numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS fringe_cost_per_dsp numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS payroll_tax_pct numeric DEFAULT NULL,
+  ADD COLUMN IF NOT EXISTS workers_comp_pct numeric DEFAULT NULL;
