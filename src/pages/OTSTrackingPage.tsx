@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Separator } from "@/components/ui/separator";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,7 +21,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Briefcase, Users, MapPin, Bus, FileCheck, Plus, 
   ChevronRight, TrendingUp, AlertTriangle, CheckCircle2,
-  ClipboardList, ExternalLink, Calendar, BarChart3
+  ClipboardList, ExternalLink, Calendar, BarChart3,
+  Home, Heart, ShieldCheck
 } from "lucide-react";
 import { format } from "date-fns";
 import { OTS_DEMO_INDIVIDUALS, OTS_DEMO_REPORTS } from "@/data/otsDemoData";
@@ -68,6 +71,58 @@ const TRANSPORT_TYPES = [
   { value: "other", label: "Other" },
 ];
 
+// DODD-aligned: Living Arrangement options
+const LIVING_ARRANGEMENT_OPTIONS = [
+  { value: "own_home_apartment", label: "Own Home/Apartment" },
+  { value: "family_home", label: "Family Home" },
+  { value: "group_home", label: "Group Home (up to 8 residents)" },
+  { value: "supported_living", label: "Supported Living" },
+  { value: "host_family", label: "Host Family/Adult Foster Care" },
+  { value: "icf", label: "ICF/IID (Intermediate Care Facility)" },
+  { value: "nursing_facility", label: "Nursing Facility" },
+  { value: "homeless_unstable", label: "Homeless/Unstable Housing" },
+  { value: "other", label: "Other" },
+];
+
+// DODD-aligned: Benefits/Income Sources
+const BENEFITS_OPTIONS = [
+  { id: "ssi", label: "SSI" },
+  { id: "ssdi", label: "SSDI" },
+  { id: "medicaid", label: "Medicaid" },
+  { id: "medicare", label: "Medicare" },
+  { id: "snap", label: "SNAP (Food Stamps)" },
+  { id: "hud_housing", label: "HUD/Section 8 Housing" },
+  { id: "earned_income", label: "Earned Income" },
+  { id: "family_support", label: "Family Financial Support" },
+];
+
+// DODD-aligned: Separation Reasons
+const SEPARATION_REASONS = [
+  { value: "voluntary_quit", label: "Voluntary Quit" },
+  { value: "terminated", label: "Terminated by Employer" },
+  { value: "laid_off", label: "Laid Off" },
+  { value: "health_reasons", label: "Health Reasons" },
+  { value: "transportation", label: "Transportation Issues" },
+  { value: "moved", label: "Moved/Relocated" },
+  { value: "seasonal_end", label: "Seasonal/Temporary End" },
+  { value: "other", label: "Other" },
+];
+
+// Ohio County Boards of DD (all 88)
+const OHIO_COUNTY_BOARDS = [
+  "Adams", "Allen", "Ashland", "Ashtabula", "Athens", "Auglaize", "Belmont", "Brown",
+  "Butler", "Carroll", "Champaign", "Clark", "Clermont", "Clinton", "Columbiana", "Coshocton",
+  "Crawford", "Cuyahoga", "Darke", "Defiance", "Delaware", "Erie", "Fairfield", "Fayette",
+  "Franklin", "Fulton", "Gallia", "Geauga", "Greene", "Guernsey", "Hamilton", "Hancock",
+  "Hardin", "Harrison", "Henry", "Highland", "Hocking", "Holmes", "Huron", "Jackson",
+  "Jefferson", "Knox", "Lake", "Lawrence", "Licking", "Logan", "Lorain", "Lucas",
+  "Madison", "Mahoning", "Marion", "Medina", "Meigs", "Mercer", "Miami", "Monroe",
+  "Montgomery", "Morgan", "Morrow", "Muskingum", "Noble", "Ottawa", "Paulding", "Perry",
+  "Pickaway", "Pike", "Portage", "Preble", "Putnam", "Richland", "Ross", "Sandusky",
+  "Scioto", "Seneca", "Shelby", "Stark", "Summit", "Trumbull", "Tuscarawas", "Union",
+  "Van Wert", "Vinton", "Warren", "Washington", "Wayne", "Williams", "Wood", "Wyandot",
+].map(c => `${c} County`);
+
 function getCurrentQuarter(): string {
   const now = new Date();
   const q = Math.ceil((now.getMonth() + 1) / 3);
@@ -86,6 +141,9 @@ export default function OTSTrackingPage() {
   const [newName, setNewName] = useState("");
   const [newMedicaidId, setNewMedicaidId] = useState("");
   const [newCountyBoard, setNewCountyBoard] = useState("");
+  const [newLivingArrangement, setNewLivingArrangement] = useState("");
+  const [newBenefitsReceived, setNewBenefitsReceived] = useState<string[]>([]);
+  const [newRetirementAgingOut, setNewRetirementAgingOut] = useState(false);
 
   // Report form state
   const [reportForm, setReportForm] = useState({
@@ -105,6 +163,15 @@ export default function OTSTrackingPage() {
     transportation_type: "",
     transportation_barrier: false,
     notes: "",
+    // DODD-aligned additions
+    isp_employment_goal: "",
+    isp_aligned: null as boolean | null,
+    benefits_at_time: [] as string[],
+    living_arrangement_at_time: "",
+    integrated_setting: null as boolean | null,
+    above_minimum_wage: null as boolean | null,
+    benefits_from_employer: false,
+    separation_reason: "",
   });
 
   // Fetch individuals
@@ -151,7 +218,10 @@ export default function OTSTrackingPage() {
         individual_name: newName,
         medicaid_id: newMedicaidId || null,
         county_board: newCountyBoard || null,
-      });
+        living_arrangement: newLivingArrangement || null,
+        benefits_received: newBenefitsReceived.length > 0 ? newBenefitsReceived : null,
+        retirement_aging_out: newRetirementAgingOut,
+      } as any);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -160,6 +230,9 @@ export default function OTSTrackingPage() {
       setNewName("");
       setNewMedicaidId("");
       setNewCountyBoard("");
+      setNewLivingArrangement("");
+      setNewBenefitsReceived([]);
+      setNewRetirementAgingOut(false);
       toast({ title: "Individual added", description: "Ready for OTS reporting." });
     },
     onError: (e: any) => toast({ title: "Error", description: e.message, variant: "destructive" }),
@@ -189,7 +262,16 @@ export default function OTSTrackingPage() {
         transportation_barrier: reportForm.transportation_barrier,
         notes: reportForm.notes || null,
         submission_status: "draft",
-      });
+        // DODD-aligned fields
+        isp_employment_goal: reportForm.isp_employment_goal || null,
+        isp_aligned: reportForm.isp_aligned,
+        benefits_at_time: reportForm.benefits_at_time.length > 0 ? reportForm.benefits_at_time : null,
+        living_arrangement_at_time: reportForm.living_arrangement_at_time || null,
+        integrated_setting: reportForm.integrated_setting,
+        above_minimum_wage: reportForm.above_minimum_wage,
+        benefits_from_employer: reportForm.benefits_from_employer,
+        separation_reason: reportForm.separation_reason || null,
+      } as any);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -246,8 +328,31 @@ export default function OTSTrackingPage() {
       transportation_type: "",
       transportation_barrier: false,
       notes: "",
+      isp_employment_goal: "",
+      isp_aligned: null,
+      benefits_at_time: individual.benefits_received || [],
+      living_arrangement_at_time: individual.living_arrangement || "",
+      integrated_setting: null,
+      above_minimum_wage: null,
+      benefits_from_employer: false,
+      separation_reason: "",
     });
     setReportDialogOpen(true);
+  };
+
+  const toggleBenefitAtTime = (id: string) => {
+    setReportForm(f => ({
+      ...f,
+      benefits_at_time: f.benefits_at_time.includes(id)
+        ? f.benefits_at_time.filter(b => b !== id)
+        : [...f.benefits_at_time, id],
+    }));
+  };
+
+  const toggleNewBenefit = (id: string) => {
+    setNewBenefitsReceived(prev =>
+      prev.includes(id) ? prev.filter(b => b !== id) : [...prev, id]
+    );
   };
 
   return (
@@ -281,7 +386,7 @@ export default function OTSTrackingPage() {
               <DialogTrigger asChild>
                 <Button size="sm"><Plus className="h-4 w-4 mr-1" /> Add Individual</Button>
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent className="max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>Add Individual for OTS Tracking</DialogTitle>
                   <DialogDescription>Enter the individual's details to begin tracking their outcomes.</DialogDescription>
@@ -296,9 +401,55 @@ export default function OTSTrackingPage() {
                     <Input value={newMedicaidId} onChange={e => setNewMedicaidId(e.target.value)} placeholder="Optional" />
                   </div>
                   <div>
-                    <Label>County Board</Label>
-                    <Input value={newCountyBoard} onChange={e => setNewCountyBoard(e.target.value)} placeholder="e.g. Franklin County" />
+                    <Label>County Board of DD</Label>
+                    <Select value={newCountyBoard} onValueChange={setNewCountyBoard}>
+                      <SelectTrigger><SelectValue placeholder="Select county board…" /></SelectTrigger>
+                      <SelectContent className="max-h-60">
+                        {OHIO_COUNTY_BOARDS.map(cb => (
+                          <SelectItem key={cb} value={cb}>{cb}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
+
+                  <Separator />
+
+                  {/* DODD: Living Arrangement */}
+                  <div>
+                    <Label className="flex items-center gap-1.5"><Home className="h-3.5 w-3.5" /> Living Arrangement</Label>
+                    <Select value={newLivingArrangement} onValueChange={setNewLivingArrangement}>
+                      <SelectTrigger><SelectValue placeholder="Select…" /></SelectTrigger>
+                      <SelectContent>
+                        {LIVING_ARRANGEMENT_OPTIONS.map(la => (
+                          <SelectItem key={la.value} value={la.value}>{la.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* DODD: Benefits Received */}
+                  <div>
+                    <Label className="flex items-center gap-1.5 mb-2"><Heart className="h-3.5 w-3.5" /> Benefits/Income Sources</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {BENEFITS_OPTIONS.map(b => (
+                        <div key={b.id} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={`new-ben-${b.id}`}
+                            checked={newBenefitsReceived.includes(b.id)}
+                            onCheckedChange={() => toggleNewBenefit(b.id)}
+                          />
+                          <Label htmlFor={`new-ben-${b.id}`} className="text-xs cursor-pointer">{b.label}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* DODD: Retirement/Aging Out */}
+                  <div className="flex items-center gap-2">
+                    <Switch checked={newRetirementAgingOut} onCheckedChange={setNewRetirementAgingOut} />
+                    <Label className="text-sm">Retirement / Aging-Out Status</Label>
+                  </div>
+
                   <Button onClick={() => addIndividual.mutate()} disabled={!newName.trim() || addIndividual.isPending} className="w-full">
                     {addIndividual.isPending ? "Adding…" : "Add Individual"}
                   </Button>
@@ -436,6 +587,11 @@ export default function OTSTrackingPage() {
                               <MapPin className="h-3 w-3" /> {ind.county_board}
                             </span>
                           )}
+                          {ind.living_arrangement && (
+                            <span className="text-xs text-muted-foreground flex items-center gap-1">
+                              <Home className="h-3 w-3" /> {LIVING_ARRANGEMENT_OPTIONS.find(la => la.value === ind.living_arrangement)?.label || ind.living_arrangement}
+                            </span>
+                          )}
                           {latestReport ? (
                             <Badge className={getPpceColor(latestReport.ppce_status)} variant="secondary">
                               {getPpceLabel(latestReport.ppce_status)}
@@ -497,6 +653,16 @@ export default function OTSTrackingPage() {
                             }>
                               {r.submission_status}
                             </Badge>
+                            {r.isp_aligned === true && (
+                              <Badge className="bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 text-[10px]">
+                                <ShieldCheck className="h-3 w-3 mr-1" /> ISP Aligned
+                              </Badge>
+                            )}
+                            {r.isp_aligned === false && (
+                              <Badge variant="destructive" className="text-[10px]">
+                                <AlertTriangle className="h-3 w-3 mr-1" /> ISP Mismatch
+                              </Badge>
+                            )}
                           </div>
                           <div className="flex items-center gap-3 mt-1 flex-wrap text-xs text-muted-foreground">
                             <Badge className={getPpceColor(r.ppce_status)} variant="secondary">
@@ -554,6 +720,9 @@ export default function OTSTrackingPage() {
                   <li><strong>Community Engagement</strong> — Participation in community activities, volunteering</li>
                   <li><strong>Day Services</strong> — Type of day program, provider, hours per week</li>
                   <li><strong>Transportation</strong> — How individuals get to services, barriers</li>
+                  <li><strong>Living Arrangement</strong> — Where the individual resides (own home, family, group home, ICF, etc.)</li>
+                  <li><strong>Benefits/Income</strong> — SSI, SSDI, Medicaid, SNAP, earned income sources</li>
+                  <li><strong>ISP Alignment</strong> — Whether OTS employment data matches the Individual Service Plan</li>
                 </ul>
                 <h4>PPCE Status Categories</h4>
                 <div className="flex flex-wrap gap-2 not-prose">
@@ -566,6 +735,7 @@ export default function OTSTrackingPage() {
                   <li>Track each individual's employment and community outcomes <strong>before</strong> entering into the official OTS portal</li>
                   <li>Identify individuals missing quarterly reports</li>
                   <li>Monitor PPCE trends across your agency</li>
+                  <li>Verify ISP alignment before submission</li>
                   <li>Prepare data so OTS submission is fast and accurate</li>
                 </ul>
                 <h4>Resources</h4>
@@ -620,6 +790,36 @@ export default function OTSTrackingPage() {
               </Select>
             </div>
 
+            {/* DODD: ISP Alignment */}
+            <Card className="border-dashed border-primary/30">
+              <CardHeader className="py-3 px-4">
+                <CardTitle className="text-sm flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> ISP Alignment</CardTitle>
+              </CardHeader>
+              <CardContent className="px-4 pb-4 space-y-3">
+                <div>
+                  <Label className="text-xs">ISP Employment Goal (from current ISP)</Label>
+                  <Input 
+                    value={reportForm.isp_employment_goal} 
+                    onChange={e => setReportForm(f => ({ ...f, isp_employment_goal: e.target.value }))} 
+                    placeholder="e.g. Explore competitive employment opportunities"
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs">Does this OTS data align with the ISP?</Label>
+                  <Select 
+                    value={reportForm.isp_aligned === null ? "" : reportForm.isp_aligned ? "yes" : "no"} 
+                    onValueChange={v => setReportForm(f => ({ ...f, isp_aligned: v === "" ? null : v === "yes" }))}
+                  >
+                    <SelectTrigger><SelectValue placeholder="Select…" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="yes">✅ Yes — OTS matches ISP goals</SelectItem>
+                      <SelectItem value="no">⚠️ No — Mismatch detected</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Employment */}
             <Card className="border-dashed">
               <CardHeader className="py-3 px-4">
@@ -655,12 +855,83 @@ export default function OTSTrackingPage() {
                         <Input type="number" step="0.01" value={reportForm.avg_wage_per_hour} onChange={e => setReportForm(f => ({ ...f, avg_wage_per_hour: e.target.value }))} />
                       </div>
                     </div>
+                    {/* DODD: Integrated setting & wage flags */}
+                    <Separator />
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <Switch 
+                          checked={reportForm.integrated_setting ?? false} 
+                          onCheckedChange={v => setReportForm(f => ({ ...f, integrated_setting: v }))} 
+                        />
+                        <Label className="text-sm">Integrated Community Setting</Label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Switch 
+                          checked={reportForm.above_minimum_wage ?? false} 
+                          onCheckedChange={v => setReportForm(f => ({ ...f, above_minimum_wage: v }))} 
+                        />
+                        <Label className="text-sm">At or Above Minimum Wage</Label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Switch 
+                          checked={reportForm.benefits_from_employer} 
+                          onCheckedChange={v => setReportForm(f => ({ ...f, benefits_from_employer: v }))} 
+                        />
+                        <Label className="text-sm">Receives Employer Benefits</Label>
+                      </div>
+                    </div>
                     <div className="flex items-center gap-2">
                       <Switch checked={reportForm.job_coach_support} onCheckedChange={v => setReportForm(f => ({ ...f, job_coach_support: v }))} />
                       <Label>Receives Job Coach Support</Label>
                     </div>
                   </>
                 )}
+                {!reportForm.is_employed && reportForm.ppce_status !== "not_assessed" && reportForm.ppce_status !== "career_exploration" && (
+                  <div>
+                    <Label className="text-xs">Separation Reason (if previously employed)</Label>
+                    <Select value={reportForm.separation_reason} onValueChange={v => setReportForm(f => ({ ...f, separation_reason: v }))}>
+                      <SelectTrigger><SelectValue placeholder="Select if applicable…" /></SelectTrigger>
+                      <SelectContent>
+                        {SEPARATION_REASONS.map(sr => <SelectItem key={sr.value} value={sr.value}>{sr.label}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* DODD: Living Arrangement & Benefits */}
+            <Card className="border-dashed">
+              <CardHeader className="py-3 px-4">
+                <CardTitle className="text-sm flex items-center gap-2"><Home className="h-4 w-4" /> Living & Benefits</CardTitle>
+              </CardHeader>
+              <CardContent className="px-4 pb-4 space-y-3">
+                <div>
+                  <Label>Living Arrangement</Label>
+                  <Select value={reportForm.living_arrangement_at_time} onValueChange={v => setReportForm(f => ({ ...f, living_arrangement_at_time: v }))}>
+                    <SelectTrigger><SelectValue placeholder="Select…" /></SelectTrigger>
+                    <SelectContent>
+                      {LIVING_ARRANGEMENT_OPTIONS.map(la => (
+                        <SelectItem key={la.value} value={la.value}>{la.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label className="text-xs mb-2 block">Benefits/Income Sources (at time of report)</Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {BENEFITS_OPTIONS.map(b => (
+                      <div key={b.id} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={`rpt-ben-${b.id}`}
+                          checked={reportForm.benefits_at_time.includes(b.id)}
+                          onCheckedChange={() => toggleBenefitAtTime(b.id)}
+                        />
+                        <Label htmlFor={`rpt-ben-${b.id}`} className="text-xs cursor-pointer">{b.label}</Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </CardContent>
             </Card>
 
