@@ -278,7 +278,7 @@ export default function SlideDeckTab() {
                   src={current.imageUrl}
                   alt=""
                   className={cn(
-                    "w-full h-full opacity-60",
+                    "w-full h-full opacity-70",
                     (current as any).imageFit === "stretch" ? "object-fill" :
                     (current as any).imageFit === "contain" ? "object-contain" : "object-cover"
                   )}
