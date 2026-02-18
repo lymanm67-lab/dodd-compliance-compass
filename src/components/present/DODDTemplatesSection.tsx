@@ -28,10 +28,15 @@ export default function DODDTemplatesSection() {
   const [previewTemplate, setPreviewTemplate] = useState<SlideTemplate | null>(null);
 
   const handleUseTemplate = (template: SlideTemplate) => {
-    window.dispatchEvent(
-      new CustomEvent("useSlideTemplate", { detail: { template } })
-    );
-    toast.success(`"${template.title}" template loaded — customize it in the Slide Deck tab`);
+    // Switch to slide-deck tab
+    window.dispatchEvent(new CustomEvent("switchPresentationTab", { detail: { tab: "slide-deck" } }));
+    // Small delay to ensure tab is mounted before dispatching template
+    setTimeout(() => {
+      window.dispatchEvent(
+        new CustomEvent("useSlideTemplate", { detail: { template } })
+      );
+    }, 50);
+    toast.success(`"${template.title}" template loaded`);
     setPreviewTemplate(null);
   };
 
