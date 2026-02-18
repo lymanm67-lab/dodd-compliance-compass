@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useVideoWorker, VideoApp, VideoProvider, ScriptResult, VideoRequest } from "@/hooks/useVideoWorker";
 import { useStoryboard } from "@/hooks/useStoryboard";
@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload, Sparkles, Clapperboard, Youtube } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
 import { ImageToVideoForm } from "@/components/video/ImageToVideoForm";
 import { YouTubeUploadDialog } from "@/components/video/YouTubeUploadDialog";
@@ -761,7 +762,8 @@ export default function VideoWorkerPage() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("storyboard");
   const [preloadImageUrl, setPreloadImageUrl] = useState<string | null>(null);
-  const [videoGenProgress, setVideoGenProgress] = useState<{ requestId: string; status: string; videoUrl?: string } | null>(null);
+  const [videoGenProgress, setVideoGenProgress] = useState<{ requestId: string; status: string; videoUrl?: string; startedAt?: number } | null>(null);
+  const [genElapsed, setGenElapsed] = useState(0);
   const { requests, loading, generating, polling, fetchRequests, submitVideoRequest, pollJob } = useVideoWorker();
   const {
     storyboard, chatMessages, generating: sbGenerating, chatLoading,
@@ -813,6 +815,19 @@ export default function VideoWorkerPage() {
     return () => clearInterval(interval);
   }, [videoGenProgress, fetchRequests]);
 
+  // Elapsed time ticker for progress bar
+  useEffect(() => {
+    if (!videoGenProgress || videoGenProgress.status !== "processing") {
+      setGenElapsed(0);
+      return;
+    }
+    const start = videoGenProgress.startedAt || Date.now();
+    const tick = setInterval(() => {
+      setGenElapsed(Math.floor((Date.now() - start) / 1000));
+    }, 1000);
+    return () => clearInterval(tick);
+  }, [videoGenProgress]);
+
   const handleGenerateVideo = async (params: any) => {
     try {
       const { data, error } = await supabase.functions.invoke("video-studio", {
@@ -824,7 +839,7 @@ export default function VideoWorkerPage() {
         return;
       }
       toast({ title: "Video Queued! 🎬", description: "Generating with Wan 2.1 — polling every 5 seconds." });
-      setVideoGenProgress({ requestId: data.video_request_id, status: "processing" });
+      setVideoGenProgress({ requestId: data.video_request_id, status: "processing", startedAt: Date.now() });
     } catch (err: any) {
       console.error("Generate video error:", err);
       toast({ title: "Video Generation Failed", description: "Please try again.", variant: "destructive" });
@@ -935,12 +950,18 @@ export default function VideoWorkerPage() {
               <Card>
                 <CardContent className="py-4 space-y-3">
                   {videoGenProgress.status === "processing" && (
-                    <div className="flex items-center gap-3">
-                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                      <div>
-                        <p className="text-sm font-medium">Generating video with Wan 2.1...</p>
-                        <p className="text-xs text-muted-foreground">Polling every 5 seconds. This may take a few minutes.</p>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium">Generating video with Wan 2.1...</p>
+                          <p className="text-xs text-muted-foreground">
+                            Elapsed: {Math.floor(genElapsed / 60)}:{(genElapsed % 60).toString().padStart(2, "0")} — Typically takes 2–5 minutes
+                          </p>
+                        </div>
                       </div>
+                      <Progress value={Math.min((genElapsed / 180) * 100, 95)} className="h-2" />
+                      <p className="text-xs text-muted-foreground text-right">{Math.min(Math.round((genElapsed / 180) * 100), 95)}%</p>
                     </div>
                   )}
                   {videoGenProgress.status === "completed" && videoGenProgress.videoUrl && (
