@@ -38,7 +38,7 @@ export function StoryboardTimeline({
   const allCompleted = completedCount === scenes.length && scenes.length > 0;
   const isStitching = storyboardStatus === "stitching";
 
-  const [bulkProvider, setBulkProvider] = useState<VideoProvider>("puter");
+  const [bulkProvider, setBulkProvider] = useState<VideoProvider>("invideo");
   const [bulkModel, setBulkModel] = useState("luma/ray");
 
   return (
@@ -77,7 +77,7 @@ export function StoryboardTimeline({
           <Select value={bulkProvider} onValueChange={(v) => setBulkProvider(v as VideoProvider)}>
             <SelectTrigger className="h-8 w-32 text-sm"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="puter">🆓 Wan AI (Free)</SelectItem>
+              <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
               <SelectItem value="shotstack">ShotStack</SelectItem>
               <SelectItem value="replicate">Replicate</SelectItem>
               <SelectItem value="runway">Runway</SelectItem>

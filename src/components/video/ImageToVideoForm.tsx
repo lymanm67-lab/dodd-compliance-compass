@@ -23,7 +23,7 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
   const [prompt, setPrompt] = useState("");
   const [title, setTitle] = useState("");
   const [app, setApp] = useState<VideoApp>("focusos");
-  const [provider, setProvider] = useState<VideoProvider>("puter");
+  const [provider, setProvider] = useState<VideoProvider>("invideo");
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [duration, setDuration] = useState(5);
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
@@ -193,7 +193,7 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
             <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="puter">🆓 Wan AI (Free)</SelectItem>
+                <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
                 <SelectItem value="runway">Runway</SelectItem>
                 <SelectItem value="replicate">Replicate</SelectItem>
               </SelectContent>
@@ -258,11 +258,11 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
           )}
         </Button>
 
-        {provider === "puter" && (
+        {provider === "invideo" && (
           <div className="flex items-start gap-2 p-3 rounded-lg border border-primary/30 bg-primary/5">
-            <Loader2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+            <Video className="h-4 w-4 text-primary mt-0.5 shrink-0" />
             <p className="text-xs text-muted-foreground">
-              <strong>Note:</strong> Puter.js generation takes 1-3 minutes per video and processes in-browser, so keep the tab open during generation.
+              <strong>Note:</strong> InVideo.ai will open in a new tab. Your script will be copied to clipboard — paste it into InVideo's editor to create your video.
             </p>
           </div>
         )}
