@@ -253,16 +253,55 @@ serve(async (req) => {
     }
 
     const aiData = await aiResponse.json();
+    console.log("AI response structure:", JSON.stringify({
+      hasChoices: !!aiData.choices,
+      finishReason: aiData.choices?.[0]?.finish_reason,
+      hasToolCalls: !!aiData.choices?.[0]?.message?.tool_calls,
+      hasContent: !!aiData.choices?.[0]?.message?.content,
+    }));
+
+    let scriptData: any;
     const toolCall = aiData.choices?.[0]?.message?.tool_calls?.[0];
 
-    if (!toolCall) {
-      return new Response(
-        JSON.stringify({ error: "AI did not generate a structured script. Please try again." }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
+    if (toolCall) {
+      scriptData = JSON.parse(toolCall.function.arguments);
+    } else {
+      // Fallback: try to extract JSON from content
+      const content = aiData.choices?.[0]?.message?.content || "";
+      console.log("No tool_calls, attempting content extraction. Content length:", content.length);
+      
+      // Try to find JSON in the content
+      let jsonStr = content;
+      // Strip markdown code blocks
+      const codeBlockMatch = content.match(/```(?:json)?\s*([\s\S]*?)```/);
+      if (codeBlockMatch) {
+        jsonStr = codeBlockMatch[1].trim();
+      }
+      
+      try {
+        const parsed = JSON.parse(jsonStr);
+        if (parsed.title && parsed.script && parsed.scene_plan) {
+          scriptData = parsed;
+        }
+      } catch {
+        // Try to find JSON object in text
+        const objMatch = content.match(/\{[\s\S]*"title"[\s\S]*"script"[\s\S]*"scene_plan"[\s\S]*\}/);
+        if (objMatch) {
+          try {
+            scriptData = JSON.parse(objMatch[0]);
+          } catch {
+            console.error("Failed to parse extracted JSON");
+          }
+        }
+      }
 
-    const scriptData = JSON.parse(toolCall.function.arguments);
+      if (!scriptData) {
+        return new Response(
+          JSON.stringify({ error: "AI did not generate a structured script. Please try again." }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+    }
 
     // Audit log
     await supabase.from("video_audit_log").insert({
