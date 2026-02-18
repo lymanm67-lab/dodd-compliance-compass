@@ -1,23 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Layers, Maximize2, ChevronLeft, ChevronRight, Pencil, Trash2, Plus } from "lucide-react";
+import {
+  Layers, Maximize2, ChevronLeft, ChevronRight, Pencil, Trash2, Plus,
+  ImagePlus, StickyNote, X, ChevronDown, ChevronUp,
+} from "lucide-react";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import { SlideTemplate, SlideTemplateSlide } from "@/data/doddSlideTemplates";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-
-const layoutBg: Record<string, string> = {
-  title: "bg-primary text-primary-foreground",
-  content: "bg-card",
-  "two-column": "bg-card",
-  "image-left": "bg-card",
-  chart: "bg-card",
-  bullets: "bg-card",
-};
 
 export default function SlideDeckTab() {
   const [activeTemplate, setActiveTemplate] = useState<SlideTemplate | null>(null);
@@ -26,6 +20,10 @@ export default function SlideDeckTab() {
   const [editingSlide, setEditingSlide] = useState<number | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [editContent, setEditContent] = useState("");
+  const [editNotes, setEditNotes] = useState("");
+  const [editImageUrl, setEditImageUrl] = useState("");
+  const [showNotes, setShowNotes] = useState(false);
+  const imageInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -50,12 +48,16 @@ export default function SlideDeckTab() {
     setEditingSlide(index);
     setEditTitle(editableSlides[index].title);
     setEditContent(editableSlides[index].content);
+    setEditNotes(editableSlides[index].notes || "");
+    setEditImageUrl(editableSlides[index].imageUrl || "");
   };
 
   const saveEdit = () => {
     if (editingSlide === null) return;
     setEditableSlides(prev => prev.map((s, i) =>
-      i === editingSlide ? { ...s, title: editTitle, content: editContent } : s
+      i === editingSlide
+        ? { ...s, title: editTitle, content: editContent, notes: editNotes || undefined, imageUrl: editImageUrl || undefined }
+        : s
     ));
     setEditingSlide(null);
   };
@@ -77,6 +79,27 @@ export default function SlideDeckTab() {
     setEditableSlides([]);
     setCurrentIndex(0);
     setEditingSlide(null);
+  };
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataUrl = ev.target?.result as string;
+      setEditImageUrl(dataUrl);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  };
+
+  const removeImage = (index: number) => {
+    setEditableSlides(prev => prev.map((s, i) => i === index ? { ...s, imageUrl: undefined } : s));
+    if (editingSlide === index) setEditImageUrl("");
+  };
+
+  const updateNotes = (index: number, notes: string) => {
+    setEditableSlides(prev => prev.map((s, i) => i === index ? { ...s, notes: notes || undefined } : s));
   };
 
   // No template loaded — show default
@@ -137,7 +160,7 @@ export default function SlideDeckTab() {
 
       <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4">
         {/* Thumbnail sidebar */}
-        <ScrollArea className="h-[500px] border rounded-lg p-2 bg-muted/30">
+        <ScrollArea className="h-[560px] border rounded-lg p-2 bg-muted/30">
           <div className="space-y-2">
             {editableSlides.map((slide, i) => (
               <button
@@ -145,13 +168,21 @@ export default function SlideDeckTab() {
                 onClick={() => { setCurrentIndex(i); setEditingSlide(null); }}
                 className={cn(
                   "w-full text-left p-2 rounded-md transition-all text-xs",
-                  i === currentIndex
-                    ? "bg-primary text-primary-foreground"
-                    : "hover:bg-muted"
+                  i === currentIndex ? "bg-primary text-primary-foreground" : "hover:bg-muted"
                 )}
               >
-                <span className="font-mono text-[10px] opacity-60">{i + 1}.</span>{" "}
-                <span className="font-medium">{slide.title}</span>
+                <div className="flex items-start gap-1">
+                  <span className="font-mono text-[10px] opacity-60 mt-0.5">{i + 1}.</span>
+                  <div className="min-w-0">
+                    <span className="font-medium block truncate">{slide.title}</span>
+                    {(slide.imageUrl || slide.notes) && (
+                      <div className="flex items-center gap-1 mt-0.5 opacity-60">
+                        {slide.imageUrl && <ImagePlus className="h-2.5 w-2.5" />}
+                        {slide.notes && <StickyNote className="h-2.5 w-2.5" />}
+                      </div>
+                    )}
+                  </div>
+                </div>
               </button>
             ))}
             <Button variant="ghost" size="sm" className="w-full gap-1 text-xs mt-1" onClick={addSlide}>
@@ -164,69 +195,158 @@ export default function SlideDeckTab() {
         <div className="space-y-3">
           {/* Slide preview */}
           <Card className={cn(
-            "min-h-[350px] flex flex-col justify-center p-8 relative",
+            "min-h-[320px] flex flex-col justify-center p-8 relative overflow-hidden",
             current.layout === "title" && "bg-primary text-primary-foreground"
           )}>
-            {editingSlide === currentIndex ? (
-              <div className="space-y-3">
-                <Input
-                  value={editTitle}
-                  onChange={(e) => setEditTitle(e.target.value)}
-                  className="text-lg font-bold"
-                  placeholder="Slide title"
-                />
-                <Textarea
-                  value={editContent}
-                  onChange={(e) => setEditContent(e.target.value)}
-                  className="min-h-[150px] text-sm"
-                  placeholder="Slide content"
-                />
-                <div className="flex gap-2">
-                  <Button size="sm" onClick={saveEdit}>Save</Button>
-                  <Button size="sm" variant="outline" onClick={() => setEditingSlide(null)}>Cancel</Button>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <h3 className={cn(
-                  "text-2xl font-bold",
-                  current.layout === "title" ? "text-center text-3xl" : ""
-                )}>
-                  {current.title}
-                </h3>
-                <div className={cn(
-                  "whitespace-pre-line text-sm",
-                  current.layout === "title"
-                    ? "text-center opacity-90"
-                    : "text-muted-foreground"
-                )}>
-                  {current.content}
-                </div>
-                <Badge variant="outline" className="text-[10px] capitalize">{current.layout}</Badge>
+            {/* Background image */}
+            {current.imageUrl && editingSlide !== currentIndex && (
+              <div className="absolute inset-0 z-0">
+                <img src={current.imageUrl} alt="" className="w-full h-full object-cover opacity-20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-background/40" />
               </div>
             )}
+
+            <div className="relative z-10">
+              {editingSlide === currentIndex ? (
+                <div className="space-y-3">
+                  <Input
+                    value={editTitle}
+                    onChange={(e) => setEditTitle(e.target.value)}
+                    className="text-lg font-bold"
+                    placeholder="Slide title"
+                  />
+                  <Textarea
+                    value={editContent}
+                    onChange={(e) => setEditContent(e.target.value)}
+                    className="min-h-[100px] text-sm"
+                    placeholder="Slide content"
+                  />
+
+                  {/* Image upload */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
+                      <ImagePlus className="h-3 w-3" /> Slide Image
+                    </label>
+                    {editImageUrl ? (
+                      <div className="relative inline-block">
+                        <img src={editImageUrl} alt="Slide" className="h-24 rounded-md object-cover border" />
+                        <Button
+                          variant="destructive"
+                          size="icon"
+                          className="absolute -top-2 -right-2 h-5 w-5 rounded-full"
+                          onClick={() => setEditImageUrl("")}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <div>
+                        <input
+                          ref={imageInputRef}
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={handleImageUpload}
+                        />
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="gap-1 text-xs"
+                          onClick={() => imageInputRef.current?.click()}
+                        >
+                          <ImagePlus className="h-3 w-3" /> Upload Image
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Notes */}
+                  <div className="space-y-1">
+                    <label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
+                      <StickyNote className="h-3 w-3" /> Speaker Notes
+                    </label>
+                    <Textarea
+                      value={editNotes}
+                      onChange={(e) => setEditNotes(e.target.value)}
+                      className="min-h-[60px] text-xs"
+                      placeholder="Add speaker notes for this slide..."
+                    />
+                  </div>
+
+                  <div className="flex gap-2">
+                    <Button size="sm" onClick={saveEdit}>Save</Button>
+                    <Button size="sm" variant="outline" onClick={() => setEditingSlide(null)}>Cancel</Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {/* Image thumbnail when not editing */}
+                  {current.imageUrl && (
+                    <div className="flex justify-center mb-2">
+                      <img
+                        src={current.imageUrl}
+                        alt=""
+                        className="max-h-32 rounded-lg object-cover border shadow-sm"
+                      />
+                    </div>
+                  )}
+                  <h3 className={cn(
+                    "text-2xl font-bold",
+                    current.layout === "title" ? "text-center text-3xl" : ""
+                  )}>
+                    {current.title}
+                  </h3>
+                  <div className={cn(
+                    "whitespace-pre-line text-sm",
+                    current.layout === "title" ? "text-center opacity-90" : "text-muted-foreground"
+                  )}>
+                    {current.content}
+                  </div>
+                  <Badge variant="outline" className="text-[10px] capitalize">{current.layout}</Badge>
+                </div>
+              )}
+            </div>
+
             {/* Slide number */}
-            <span className="absolute bottom-3 right-4 text-xs text-muted-foreground font-mono">
+            <span className="absolute bottom-3 right-4 text-xs text-muted-foreground font-mono z-10">
               {currentIndex + 1} / {editableSlides.length}
             </span>
           </Card>
+
+          {/* Speaker Notes panel */}
+          {current.notes && editingSlide !== currentIndex && (
+            <button
+              onClick={() => setShowNotes(!showNotes)}
+              className="w-full text-left"
+            >
+              <Card className="p-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                    <StickyNote className="h-3.5 w-3.5" /> Speaker Notes
+                  </span>
+                  {showNotes ? <ChevronUp className="h-3.5 w-3.5 text-muted-foreground" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />}
+                </div>
+                {showNotes && (
+                  <p className="text-xs text-muted-foreground mt-2 whitespace-pre-line">
+                    {current.notes}
+                  </p>
+                )}
+              </Card>
+            </button>
+          )}
 
           {/* Controls */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1">
               <Button
-                variant="outline"
-                size="icon"
-                className="h-8 w-8"
+                variant="outline" size="icon" className="h-8 w-8"
                 disabled={currentIndex === 0}
                 onClick={() => { setCurrentIndex(i => i - 1); setEditingSlide(null); }}
               >
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               <Button
-                variant="outline"
-                size="icon"
-                className="h-8 w-8"
+                variant="outline" size="icon" className="h-8 w-8"
                 disabled={currentIndex === editableSlides.length - 1}
                 onClick={() => { setCurrentIndex(i => i + 1); setEditingSlide(null); }}
               >
@@ -240,8 +360,7 @@ export default function SlideDeckTab() {
                 </Button>
               )}
               <Button
-                variant="ghost"
-                size="sm"
+                variant="ghost" size="sm"
                 className="gap-1 text-destructive hover:text-destructive"
                 onClick={() => deleteSlide(currentIndex)}
                 disabled={editableSlides.length <= 1}

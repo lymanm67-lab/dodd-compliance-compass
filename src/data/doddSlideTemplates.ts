@@ -12,6 +12,8 @@ export interface SlideTemplateSlide {
   title: string;
   content: string;
   layout: "title" | "content" | "two-column" | "image-left" | "chart" | "bullets";
+  imageUrl?: string;
+  notes?: string;
 }
 
 export const doddSlideTemplates: SlideTemplate[] = [
@@ -23,12 +25,12 @@ export const doddSlideTemplates: SlideTemplate[] = [
     icon: "ShieldCheck",
     category: "compliance",
     slides: [
-      { title: "DODD Compliance Overview", content: "Annual Regulatory Review — [Agency Name]", layout: "title" },
-      { title: "Key Regulatory Areas", content: "• OAC Rule Compliance\n• Person-Centered Planning\n• Health & Safety Standards\n• Rights & Dignity\n• Documentation Requirements", layout: "bullets" },
-      { title: "Current Compliance Status", content: "Overview of audit findings, corrective actions, and compliance scores across all service areas.", layout: "content" },
-      { title: "Risk Areas & Action Items", content: "Identify high-priority gaps and assign corrective action owners with target dates.", layout: "two-column" },
-      { title: "Training Requirements", content: "• DSP Core Competencies\n• Medication Administration\n• First Aid / CPR\n• Rights & Reporting\n• Person-Centered Thinking", layout: "bullets" },
-      { title: "Next Steps & Timeline", content: "Quarterly review schedule, upcoming audits, and continuous improvement goals.", layout: "content" },
+      { title: "DODD Compliance Overview", content: "Annual Regulatory Review — [Agency Name]", layout: "title", notes: "Welcome attendees. Introduce the purpose of the annual compliance review and set expectations for the session." },
+      { title: "Key Regulatory Areas", content: "• OAC Rule Compliance\n• Person-Centered Planning\n• Health & Safety Standards\n• Rights & Dignity\n• Documentation Requirements", layout: "bullets", notes: "Walk through each regulatory area. Highlight any recent OAC rule changes that affect provider operations." },
+      { title: "Current Compliance Status", content: "Overview of audit findings, corrective actions, and compliance scores across all service areas.", layout: "content", notes: "Present the latest audit scores. Call out areas of improvement and any recurring findings from the county board." },
+      { title: "Risk Areas & Action Items", content: "Identify high-priority gaps and assign corrective action owners with target dates.", layout: "two-column", notes: "Use this slide to assign specific corrective actions. Ensure each item has a responsible party and deadline." },
+      { title: "Training Requirements", content: "• DSP Core Competencies\n• Medication Administration\n• First Aid / CPR\n• Rights & Reporting\n• Person-Centered Thinking", layout: "bullets", notes: "Review training completion rates. Identify staff who are behind on required certifications." },
+      { title: "Next Steps & Timeline", content: "Quarterly review schedule, upcoming audits, and continuous improvement goals.", layout: "content", notes: "Confirm the next review date. Summarize key takeaways and action items from today's meeting." },
     ],
   },
   {
