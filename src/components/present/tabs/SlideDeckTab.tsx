@@ -15,6 +15,46 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
+function getSlideImageSuggestions(title: string, content: string): string[] {
+  const text = `${title} ${content}`.toLowerCase();
+  const suggestions: string[] = [];
+
+  const rules: [RegExp, string][] = [
+    [/corrective action|gap|remediat|deficien/, "Team reviewing corrective action plan on whiteboard with priority labels"],
+    [/training|certif|onboard|orient/, "Diverse staff in professional training workshop with certificates"],
+    [/compliance|audit|survey|inspect|regulat/, "Compliance officer reviewing checklist during facility inspection"],
+    [/incident|report|investigat|ui|mni/, "Incident report form being completed on a clipboard"],
+    [/isp|individual service plan|person.centered/, "Care team collaborating on an individual service plan"],
+    [/medication|med admin|pharmacy|prescription/, "Medication administration record with organized pill dispensary"],
+    [/health|safety|fire|emergency|evacuat/, "Emergency preparedness drill with safety equipment"],
+    [/staff|workforce|recruit|retention|hire|dsp/, "Healthcare team group photo in professional setting"],
+    [/budget|financ|revenue|billing|fund/, "Financial dashboard with charts showing budget allocation"],
+    [/data|metric|kpi|dashboard|analyt|monitor/, "Modern data analytics dashboard with compliance metrics"],
+    [/policy|procedure|handbook|manual|document/, "Professional policy manual open on a desk with highlighter"],
+    [/rights|dignity|advocacy|choice|self.determ/, "Person with disability making choices with supportive staff"],
+    [/communit|integrat|inclusion|outreach/, "Community integration event with diverse participants outdoors"],
+    [/site|visit|prep|ready|survey|walk/, "Facility walk-through preparation with organized documentation"],
+    [/leadership|governance|board|director|manage/, "Executive leadership meeting in modern boardroom"],
+    [/quality|improvement|outcome|perform|measure/, "Quality improvement chart showing upward progress trend"],
+  ];
+
+  for (const [pattern, suggestion] of rules) {
+    if (pattern.test(text)) suggestions.push(suggestion);
+    if (suggestions.length >= 4) break;
+  }
+
+  // Fallback generic suggestions if none matched
+  if (suggestions.length === 0) {
+    suggestions.push(
+      "Professional team collaboration in modern office",
+      "DODD compliance documentation organized on desk",
+      "Healthcare workers in a supportive care setting",
+    );
+  }
+
+  return suggestions;
+}
+
 export default function SlideDeckTab() {
   const [activeTemplate, setActiveTemplate] = useState<SlideTemplate | null>(null);
   const [editableSlides, setEditableSlides] = useState<SlideTemplateSlide[]>([]);
@@ -306,14 +346,7 @@ export default function SlideDeckTab() {
                           </Button>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
-                          {[
-                            "Professional team meeting in modern office",
-                            "Healthcare worker helping a patient",
-                            "Compliance checklist on a clipboard",
-                            "Data dashboard with charts and graphs",
-                            "Diverse group in a training workshop",
-                            "Community outreach event outdoors",
-                          ].map((idea) => (
+                          {getSlideImageSuggestions(editTitle, editContent).map((idea) => (
                             <button
                               key={idea}
                               type="button"
