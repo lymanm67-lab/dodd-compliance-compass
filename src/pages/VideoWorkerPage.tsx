@@ -949,21 +949,67 @@ export default function VideoWorkerPage() {
             {videoGenProgress && (
               <Card>
                 <CardContent className="py-4 space-y-3">
-                  {videoGenProgress.status === "processing" && (
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-3">
-                        <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                        <div className="flex-1">
-                          <p className="text-sm font-medium">Generating video with Wan 2.1...</p>
-                          <p className="text-xs text-muted-foreground">
-                            Elapsed: {Math.floor(genElapsed / 60)}:{(genElapsed % 60).toString().padStart(2, "0")} — Typically takes 2–5 minutes
-                          </p>
+                  {videoGenProgress.status === "processing" && (() => {
+                    const stages = [
+                      { label: "Submitting", threshold: 5, icon: "📤" },
+                      { label: "Warming up", threshold: 20, icon: "🔥" },
+                      { label: "Generating frames", threshold: 55, icon: "🎞️" },
+                      { label: "Compositing", threshold: 80, icon: "🎨" },
+                      { label: "Finalizing", threshold: 95, icon: "✨" },
+                    ];
+                    // Smooth easing: fast start, slows toward 95%
+                    const t = genElapsed;
+                    const pct = t < 10
+                      ? (t / 10) * 8                          // 0-8% in first 10s
+                      : t < 30
+                        ? 8 + ((t - 10) / 20) * 12            // 8-20% in 10-30s
+                        : t < 120
+                          ? 20 + ((t - 30) / 90) * 35          // 20-55% in 30-120s
+                          : t < 210
+                            ? 55 + ((t - 120) / 90) * 25       // 55-80% in 120-210s
+                            : t < 300
+                              ? 80 + ((t - 210) / 90) * 15     // 80-95% in 210-300s
+                              : 95;
+                    const progress = Math.min(Math.round(pct), 95);
+                    const currentStageIdx = stages.reduce((idx, s, i) => progress >= s.threshold ? i : idx, 0);
+                    const elapsed = `${Math.floor(t / 60)}:${(t % 60).toString().padStart(2, "0")}`;
+
+                    return (
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                            <p className="text-sm font-medium">{stages[currentStageIdx].icon} {stages[currentStageIdx].label}...</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-sm font-bold text-primary">{progress}%</p>
+                            <p className="text-xs text-muted-foreground">{elapsed}</p>
+                          </div>
                         </div>
+
+                        <Progress value={progress} className="h-3" />
+
+                        <div className="flex justify-between">
+                          {stages.map((s, i) => (
+                            <div key={s.label} className="flex flex-col items-center gap-1">
+                              <div className={`h-3 w-3 rounded-full border-2 transition-colors ${
+                                i < currentStageIdx
+                                  ? "bg-primary border-primary"
+                                  : i === currentStageIdx
+                                    ? "bg-primary/50 border-primary animate-pulse"
+                                    : "bg-muted border-muted-foreground/30"
+                              }`} />
+                              <span className={`text-[10px] leading-tight text-center ${
+                                i <= currentStageIdx ? "text-foreground font-medium" : "text-muted-foreground"
+                              }`}>{s.label}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <p className="text-xs text-muted-foreground text-center">Typically takes 2–5 minutes</p>
                       </div>
-                      <Progress value={Math.min((genElapsed / 180) * 100, 95)} className="h-2" />
-                      <p className="text-xs text-muted-foreground text-right">{Math.min(Math.round((genElapsed / 180) * 100), 95)}%</p>
-                    </div>
-                  )}
+                    );
+                  })()}
                   {videoGenProgress.status === "completed" && videoGenProgress.videoUrl && (
                     <div className="space-y-3">
                       <div className="flex items-center gap-2 text-sm font-medium">
