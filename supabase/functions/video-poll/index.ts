@@ -71,6 +71,33 @@ async function pollReplicate(taskId: string): Promise<PollResult> {
   return { status: "queued", raw: data };
 }
 
+async function pollInVideo(taskId: string): Promise<PollResult> {
+  const INVIDEO_API_KEY = Deno.env.get("INVIDEO_API_KEY");
+  if (!INVIDEO_API_KEY) throw new Error("INVIDEO_API_KEY not configured");
+
+  const response = await fetch(`https://api.invideo.io/v1/videos/${taskId}`, {
+    headers: { Authorization: `Bearer ${INVIDEO_API_KEY}` },
+  });
+
+  if (!response.ok) {
+    console.error("InVideo poll error:", response.status);
+    return { status: "queued" };
+  }
+
+  const data = await response.json();
+  console.log("InVideo poll response:", JSON.stringify({ status: data.status, id: data.id }));
+
+  if (data.status === "completed" || data.status === "done") {
+    const videoUrl = data.download_url || data.video_url || data.output_url;
+    return { status: "completed", videoUrl, raw: data };
+  } else if (data.status === "failed" || data.status === "error") {
+    return { status: "failed", failure: data.error || "InVideo generation failed", raw: data };
+  } else if (data.status === "processing" || data.status === "rendering") {
+    return { status: "running", progress: data.progress || null, raw: data };
+  }
+  return { status: "queued", raw: data };
+}
+
 async function pollShotstack(taskId: string): Promise<PollResult> {
   const SHOTSTACK_API_KEY = Deno.env.get("SHOTSTACK_API_KEY");
   if (!SHOTSTACK_API_KEY) throw new Error("SHOTSTACK_API_KEY not configured");
@@ -161,7 +188,9 @@ serve(async (req) => {
     // Poll the correct provider
     const provider = (job as any).provider || "replicate";
     let pollResult: PollResult;
-    if (provider === "shotstack") {
+    if (provider === "invideo") {
+      pollResult = await pollInVideo((job as any).provider_task_id);
+    } else if (provider === "shotstack") {
       pollResult = await pollShotstack((job as any).provider_task_id);
     } else if (provider === "replicate") {
       pollResult = await pollReplicate((job as any).provider_task_id);
