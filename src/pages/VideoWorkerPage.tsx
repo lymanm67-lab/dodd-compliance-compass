@@ -333,7 +333,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
               </a>
             </div>
             <p className="text-[10px] text-muted-foreground italic">
-              InVideo.ai does not support API integration — scripts must be pasted manually.
+              InVideo.ai does not support API integration — scripts must be pasted manually. Note: The "Open InVideo.ai" link works on the published site (focusosapp.com) but may be blocked in preview mode.
             </p>
           </div>
         )}
