@@ -52,32 +52,28 @@ async function createReplicatePrediction(params: {
   const REPLICATE_API_TOKEN = Deno.env.get("REPLICATE_API_TOKEN");
   if (!REPLICATE_API_TOKEN) throw new Error("REPLICATE_API_TOKEN is not configured");
 
+  // Use the latest version of wavespeedai/wan-2.1-t2v-480p which supports aspect_ratio
+  const VERSION = "b3df1feb8db886879d3aa1b1bad481c3ca52034990b8faaee716d76e39d5287f";
+
   const input: Record<string, unknown> = {
     prompt: params.script.substring(0, 1000),
     num_frames: 81,
     frames_per_second: 16,
     sample_steps: 30,
+    aspect_ratio: params.aspect_ratio || "16:9",
   };
 
-  // Map aspect ratio to size for 480p model
-  const arToSize: Record<string, string> = {
-    "16:9": "832*480",
-    "9:16": "480*832",
-    "1:1": "640*640",
-  };
-  input.size = arToSize[params.aspect_ratio || "16:9"] || "832*480";
-
-  // Use the predictions endpoint (not models endpoint)
+  // Use /v1/predictions with version hash (required for community models)
   const apiUrl = "https://api.replicate.com/v1/predictions";
-  const replicateModel = params.model_id || "wavespeedai/wan-2.1-t2v-480p";
+  const replicateModel = "wavespeedai/wan-2.1-t2v-480p";
 
-  console.log("Replicate request:", { apiUrl, input, replicateModel });
+  console.log("Replicate request:", { apiUrl, input, version: VERSION });
 
   // Retry with backoff for rate limits
   const maxRetries = 3;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     const requestBody = JSON.stringify({
-      model: replicateModel,
+      version: VERSION,
       input,
       webhook: params.webhookUrl,
       webhook_events_filter: ["completed"],
