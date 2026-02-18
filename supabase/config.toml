@@ -185,3 +185,9 @@ verify_jwt = false
 
 [functions.youtube-upload]
 verify_jwt = false
+
+[functions.video-studio]
+verify_jwt = false
+
+[functions.video-webhook]
+verify_jwt = false
