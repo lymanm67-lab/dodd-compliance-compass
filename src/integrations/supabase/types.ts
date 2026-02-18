@@ -1933,61 +1933,133 @@ export type Database = {
         Row: {
           agency_id: string | null
           benefits_offered: Json | null
+          contractor_1099_count: number | null
           county: string
           created_at: string | null
+          fringe_cost_per_dsp: number | null
+          full_time_dsp_count: number | null
           health_insurance: boolean | null
           hourly_wage_avg: number
           hourly_wage_max: number
           hourly_wage_min: number
           id: string
+          overtime_hours_total: number | null
+          overtime_wages_total: number | null
           paid_time_off: boolean | null
+          part_time_dsp_count: number | null
+          payroll_tax_pct: number | null
+          pto_hours_total: number | null
+          pto_wages_total: number | null
+          referral_bonus_amt: number | null
           region: string
+          regular_hours_total: number | null
+          regular_wages_total: number | null
+          retention_bonus_amt: number | null
           retirement_plan: boolean | null
+          service_types: string[] | null
+          sign_on_bonus_amt: number | null
           staff_count: number | null
           submitted_at: string | null
+          training_hours_total: number | null
+          training_wages_total: number | null
+          turnover_0_3mo: number | null
+          turnover_13_24mo: number | null
+          turnover_24plus_mo: number | null
+          turnover_4_12mo: number | null
           turnover_rate: number | null
           updated_at: string | null
           user_id: string | null
+          vacancy_count: number | null
+          w2_dsp_count: number | null
+          workers_comp_pct: number | null
           years_in_operation: number | null
         }
         Insert: {
           agency_id?: string | null
           benefits_offered?: Json | null
+          contractor_1099_count?: number | null
           county: string
           created_at?: string | null
+          fringe_cost_per_dsp?: number | null
+          full_time_dsp_count?: number | null
           health_insurance?: boolean | null
           hourly_wage_avg: number
           hourly_wage_max: number
           hourly_wage_min: number
           id?: string
+          overtime_hours_total?: number | null
+          overtime_wages_total?: number | null
           paid_time_off?: boolean | null
+          part_time_dsp_count?: number | null
+          payroll_tax_pct?: number | null
+          pto_hours_total?: number | null
+          pto_wages_total?: number | null
+          referral_bonus_amt?: number | null
           region: string
+          regular_hours_total?: number | null
+          regular_wages_total?: number | null
+          retention_bonus_amt?: number | null
           retirement_plan?: boolean | null
+          service_types?: string[] | null
+          sign_on_bonus_amt?: number | null
           staff_count?: number | null
           submitted_at?: string | null
+          training_hours_total?: number | null
+          training_wages_total?: number | null
+          turnover_0_3mo?: number | null
+          turnover_13_24mo?: number | null
+          turnover_24plus_mo?: number | null
+          turnover_4_12mo?: number | null
           turnover_rate?: number | null
           updated_at?: string | null
           user_id?: string | null
+          vacancy_count?: number | null
+          w2_dsp_count?: number | null
+          workers_comp_pct?: number | null
           years_in_operation?: number | null
         }
         Update: {
           agency_id?: string | null
           benefits_offered?: Json | null
+          contractor_1099_count?: number | null
           county?: string
           created_at?: string | null
+          fringe_cost_per_dsp?: number | null
+          full_time_dsp_count?: number | null
           health_insurance?: boolean | null
           hourly_wage_avg?: number
           hourly_wage_max?: number
           hourly_wage_min?: number
           id?: string
+          overtime_hours_total?: number | null
+          overtime_wages_total?: number | null
           paid_time_off?: boolean | null
+          part_time_dsp_count?: number | null
+          payroll_tax_pct?: number | null
+          pto_hours_total?: number | null
+          pto_wages_total?: number | null
+          referral_bonus_amt?: number | null
           region?: string
+          regular_hours_total?: number | null
+          regular_wages_total?: number | null
+          retention_bonus_amt?: number | null
           retirement_plan?: boolean | null
+          service_types?: string[] | null
+          sign_on_bonus_amt?: number | null
           staff_count?: number | null
           submitted_at?: string | null
+          training_hours_total?: number | null
+          training_wages_total?: number | null
+          turnover_0_3mo?: number | null
+          turnover_13_24mo?: number | null
+          turnover_24plus_mo?: number | null
+          turnover_4_12mo?: number | null
           turnover_rate?: number | null
           updated_at?: string | null
           user_id?: string | null
+          vacancy_count?: number | null
+          w2_dsp_count?: number | null
+          workers_comp_pct?: number | null
           years_in_operation?: number | null
         }
         Relationships: []
