@@ -190,15 +190,9 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
           </div>
           <div className="space-y-2">
             <Label>Provider</Label>
-            <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="ltx">🎬 LTX-2 Pro</SelectItem>
-                <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
-                <SelectItem value="runway">Runway</SelectItem>
-                <SelectItem value="replicate">Replicate</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="flex items-center gap-2 h-10 px-3 rounded-md border bg-muted/50">
+              <span className="text-sm">🎬 InVideo.ai (Copy Script)</span>
+            </div>
           </div>
           <div className="space-y-2">
             <Label>Duration (seconds)</Label>

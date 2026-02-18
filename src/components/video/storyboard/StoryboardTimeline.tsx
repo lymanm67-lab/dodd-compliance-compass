@@ -74,15 +74,9 @@ export function StoryboardTimeline({
       {/* Bulk generation controls */}
       {onGenerateAll && (
         <div className="flex items-center gap-2 p-3 rounded-lg border bg-muted/30 flex-wrap">
-          <Select value={bulkProvider} onValueChange={(v) => setBulkProvider(v as VideoProvider)}>
-            <SelectTrigger className="h-8 w-32 text-sm"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
-              <SelectItem value="shotstack">ShotStack</SelectItem>
-              <SelectItem value="replicate">Replicate</SelectItem>
-              <SelectItem value="runway">Runway</SelectItem>
-            </SelectContent>
-          </Select>
+          <div className="flex items-center gap-2 h-8 px-3 rounded-md border bg-muted/50">
+            <span className="text-sm">🎬 InVideo.ai</span>
+          </div>
           {bulkProvider === "replicate" && (
             <Select value={bulkModel} onValueChange={setBulkModel}>
               <SelectTrigger className="h-8 w-32 text-sm"><SelectValue /></SelectTrigger>

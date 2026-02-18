@@ -49,12 +49,6 @@ const FOCUSOS_TEMPLATES = [
   { value: "evv_training", label: "EVV System Training (60-90s)" },
 ];
 
-const REPLICATE_MODELS = [
-  { value: "wan-ai/wan2.1-t2v-14b", label: "Wan 2.1 (default)" },
-  { value: "minimax/video-01", label: "MiniMax Video-01" },
-  { value: "tencent/hunyuan-video", label: "Tencent HunyuanVideo" },
-  { value: "luma/ray", label: "Luma Ray" },
-];
 
 function StatusBadge({ status }: { status: string }) {
   const config: Record<string, { icon: any; variant: "default" | "secondary" | "destructive" | "outline"; label: string }> = {
@@ -74,7 +68,7 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit: (data: any) => void; generating: boolean; onGenerateVideo: (data: any) => void }) {
+function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => void; generating: boolean }) {
   const [app, setApp] = useState<VideoApp>("focusos");
   const [template, setTemplate] = useState("");
   const [topic, setTopic] = useState("");
@@ -84,8 +78,7 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
   const [script, setScript] = useState("");
   const [scriptResult, setScriptResult] = useState<ScriptResult | null>(null);
   const [mode, setMode] = useState<"ai" | "manual">("ai");
-  const [provider, setProvider] = useState<VideoProvider>("full-production");
-  const [modelId, setModelId] = useState("wan-ai/wan2.1-t2v-14b");
+  const [provider] = useState<VideoProvider>("invideo");
   const [outputDimensions, setOutputDimensions] = useState("1920x1080");
   const [isGeneratingScript, setIsGeneratingScript] = useState(false);
 
@@ -117,8 +110,7 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
       output_height: height,
       tone: tone || null, audience: audience || null,
       cta: scriptResult?.cta || null, notes: notes || null,
-      provider,
-      model_id: modelId,
+      provider: "invideo" as VideoProvider,
     };
   };
 
@@ -126,9 +118,6 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
     onSubmit(buildPayload());
   };
 
-  const handleGenerateVideoClick = () => {
-    onGenerateVideo(buildPayload());
-  };
 
   return (
     <Card>
@@ -154,15 +143,9 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
           </div>
           <div className="space-y-2">
             <Label>Provider</Label>
-            <Select value={provider} onValueChange={(v) => setProvider(v as VideoProvider)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="full-production">🎬 Full Production (3-5 min, narration + slides)</SelectItem>
-                <SelectItem value="invideo">🎬 InVideo.ai (Copy Script)</SelectItem>
-                <SelectItem value="wan2.1">🎬 Wan 2.1 (short clip)</SelectItem>
-                <SelectItem value="ltx">🎬 LTX-2 Pro (short clip)</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="flex items-center gap-2 h-10 px-3 rounded-md border bg-muted/50">
+              <span className="text-sm">🎬 InVideo.ai (Copy Script)</span>
+            </div>
           </div>
         </div>
 
@@ -312,30 +295,10 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
         )}
 
         <div className="flex gap-2">
-          {provider === "full-production" && (
-            <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
-              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
-              Produce Full Video (3-5 min)
-            </Button>
-          )}
-          {provider === "invideo" && (
-            <Button onClick={handleSubmit} disabled={!script || !template} className="flex-1" size="lg">
-              <Video className="h-4 w-4 mr-2" />
-              Export to InVideo.ai
-            </Button>
-          )}
-          {provider === "ltx" && (
-            <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
-              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
-              Generate Video (LTX-2 Pro)
-            </Button>
-          )}
-          {provider === "wan2.1" && (
-            <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
-              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
-              Generate Video (Wan 2.1)
-            </Button>
-          )}
+          <Button onClick={handleSubmit} disabled={!script || !template} className="flex-1" size="lg">
+            <Video className="h-4 w-4 mr-2" />
+            Export to InVideo.ai
+          </Button>
         </div>
 
         {app === "compass" && (
@@ -827,82 +790,6 @@ export default function VideoWorkerPage() {
     return () => clearInterval(tick);
   }, [videoGenProgress]);
 
-  const handleGenerateVideo = async (params: any) => {
-    const isFullProduction = params.provider === "full-production";
-    const functionName = isFullProduction ? "produce-full-video" : "video-studio";
-    const bodyPayload = isFullProduction
-      ? params
-      : { action: "generate_video", ...params };
-
-    // Client-side retry for transient failures (502/429)
-    const MAX_CLIENT_RETRIES = 3;
-    for (let attempt = 0; attempt <= MAX_CLIENT_RETRIES; attempt++) {
-      try {
-        if (attempt > 0) {
-          const delay = Math.pow(2, attempt) * 3000;
-          toast({ title: `Retrying... (${attempt}/${MAX_CLIENT_RETRIES})`, description: `Waiting ${Math.round(delay / 1000)}s before retry.` });
-          await new Promise(r => setTimeout(r, delay));
-        }
-        setVideoGenProgress({ requestId: "", status: "processing", startedAt: Date.now() });
-        const { data, error } = await supabase.functions.invoke(functionName, {
-          body: bodyPayload,
-        });
-        if (error) throw error;
-        if (data?.error) {
-          // If rate limited / concurrency, retry
-          if ((data.error.includes("429") || data.error.includes("concurrent") || data.error.includes("Too many")) && attempt < MAX_CLIENT_RETRIES) {
-            continue;
-          }
-          toast({ title: "Generation Failed", description: data.error, variant: "destructive" });
-          setVideoGenProgress(null);
-          return;
-        }
-
-        const desc = isFullProduction
-          ? `${data.scene_count || "?"} scenes, ~${Math.round((data.estimated_duration || 0) / 60)} min — rendering via Shotstack`
-          : `Generating with ${params.provider || "provider"} — polling every 5 seconds.`;
-        toast({ title: "Video Queued! 🎬", description: desc });
-
-        setVideoGenProgress({
-          requestId: data.video_request_id || data.render_id || "",
-          status: "processing",
-          startedAt: Date.now(),
-          ...(isFullProduction ? { renderId: data.render_id } : {}),
-        });
-
-        // Start polling for full production
-        if (isFullProduction && data.render_id) {
-          const pollInterval = setInterval(async () => {
-            try {
-              const { data: pollData } = await supabase.functions.invoke("produce-full-video", {
-                body: { action: "poll", render_id: data.render_id, video_request_id: data.video_request_id },
-              });
-              if (pollData?.status === "completed") {
-                clearInterval(pollInterval);
-                toast({ title: "Video Ready! 🎉", description: "Your full production video is complete." });
-                setVideoGenProgress(null);
-                await fetchRequests();
-              } else if (pollData?.status === "failed") {
-                clearInterval(pollInterval);
-                toast({ title: "Video Failed", description: pollData.error || "Rendering failed.", variant: "destructive" });
-                setVideoGenProgress(null);
-                await fetchRequests();
-              }
-            } catch (e) {
-              console.error("Full production poll error:", e);
-            }
-          }, 8000);
-        }
-        return;
-      } catch (err: any) {
-        console.error(`Generate video error (attempt ${attempt + 1}):`, err);
-        if (attempt >= MAX_CLIENT_RETRIES) {
-          toast({ title: "Video Generation Failed", description: "All retries exhausted. Please try again later.", variant: "destructive" });
-          setVideoGenProgress(null);
-        }
-      }
-    }
-  };
 
   const handlePoll = async (requestId: string) => {
     if (isDemoActive) return;
@@ -1021,7 +908,7 @@ export default function VideoWorkerPage() {
           </TabsContent>
 
           <TabsContent value="create" className="mt-4 space-y-4">
-            <VideoRequestForm onSubmit={submitVideoRequest} generating={generating} onGenerateVideo={handleGenerateVideo} />
+            <VideoRequestForm onSubmit={submitVideoRequest} generating={generating} />
             {videoGenProgress && (
               <Card>
                 <CardContent className="py-4 space-y-3">

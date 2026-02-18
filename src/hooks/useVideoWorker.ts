@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
 export type VideoApp = "compass" | "focusos";
-export type VideoProvider = "invideo" | "wan2.1" | "ltx" | "full-production";
+export type VideoProvider = "invideo";
 export type VideoJobStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 
 export interface VideoRequest {
@@ -190,37 +190,22 @@ export function useVideoWorker() {
       image_url?: string;
       image_storage_path?: string;
     }) => {
-      // ── All providers go through edge functions ──
+      // InVideo is script-only (copy to clipboard), no server-side generation needed
       try {
-        // InVideo and Wan 2.1 use video-studio; others use video-generate
-        const functionName = (params.provider === "invideo" || params.provider === "wan2.1" || params.provider === "ltx") 
-          ? "video-studio" 
-          : "video-generate";
-        
-        const invokeBody = functionName === "video-studio" 
-          ? { ...params, action: "generate_video", provider: params.provider }
-          : params;
-
-        const { data, error } = await supabase.functions.invoke(functionName, {
-          body: invokeBody,
+        const { data, error } = await supabase.functions.invoke("video-studio", {
+          body: { ...params, action: "generate_video", provider: "invideo" },
         });
         if (error) throw error;
         if (data.error) {
           toast({ title: data.error, description: data.message || "Please try again.", variant: "destructive" });
           return null;
         }
-        toast({ title: "Video Queued! 🎬", description: `Using ${params.provider || "shotstack"} provider.` });
+        toast({ title: "Script Ready! ✍️", description: "Copy your script and paste it into InVideo.ai." });
         await fetchRequests();
-
-        // Start auto-polling if we got a job_id
-        if (data.job_id) {
-          startAutoPolling(data.job_id);
-        }
-
         return data;
       } catch (err: any) {
-        console.error("Video generation error:", err);
-        toast({ title: "Video Generation Failed", description: "Please try again.", variant: "destructive" });
+        console.error("Video request error:", err);
+        toast({ title: "Request Failed", description: "Please try again.", variant: "destructive" });
         return null;
       }
     },
