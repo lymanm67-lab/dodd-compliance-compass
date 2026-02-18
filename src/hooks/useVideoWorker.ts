@@ -190,21 +190,19 @@ export function useVideoWorker() {
       image_url?: string;
       image_storage_path?: string;
     }) => {
-      // ── InVideo.ai — copy script & open editor ──
+      // ── InVideo.ai — copy script & show link ──
       if (params.provider === "invideo") {
         try {
-          // Copy script to clipboard
           await navigator.clipboard.writeText(params.script);
           toast({ 
             title: "Script Copied! 📋", 
-            description: "Opening InVideo.ai editor — paste your script there to create a video." 
+            description: "Open ai.invideo.io/workspace in a new tab and paste your script to create a video.",
+            duration: 15000,
           });
-          // Open InVideo.ai editor
-          window.open("https://ai.invideo.io/workspace", "_blank");
-          return { success: true, provider: "invideo", status: "redirected" };
+          return { success: true, provider: "invideo", status: "copied", editorUrl: "https://ai.invideo.io/workspace" };
         } catch (err: any) {
-          console.error("InVideo.ai redirect error:", err);
-          toast({ title: "Could not open InVideo.ai", description: "Please visit ai.invideo.io manually.", variant: "destructive" });
+          console.error("InVideo.ai clipboard error:", err);
+          toast({ title: "Copy Failed", description: "Please copy your script manually and visit ai.invideo.io/workspace.", variant: "destructive" });
           return null;
         }
       }
