@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { SlideLibraryTTS } from "@/components/slides/SlideLibraryTTS";
 import { Checkbox } from "@/components/ui/checkbox";
+import DODDTemplatesSection from "@/components/present/DODDTemplatesSection";
 
 function getFileIcon(fileName: string) {
   const lower = fileName.toLowerCase();
@@ -115,6 +116,8 @@ export default function SlideLibraryTab() {
           </Button>
         </div>
       </div>
+
+      <DODDTemplatesSection />
 
       <SlideLibraryTTS />
 
