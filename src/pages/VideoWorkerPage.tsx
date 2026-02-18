@@ -156,6 +156,7 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="wan2.1">🎬 Wan 2.1 (Replicate)</SelectItem>
+                <SelectItem value="ltx">🎬 LTX-2 Pro</SelectItem>
                 <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
                 <SelectItem value="shotstack">ShotStack</SelectItem>
                 <SelectItem value="replicate">Replicate</SelectItem>
@@ -328,13 +329,19 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
               Export to InVideo.ai
             </Button>
           )}
+          {provider === "ltx" && (
+            <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
+              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
+              Generate Video (LTX-2 Pro)
+            </Button>
+          )}
           {provider === "wan2.1" && (
             <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
               {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
               Generate Video (Wan 2.1)
             </Button>
           )}
-          {(provider !== "invideo" && provider !== "wan2.1") && (
+          {(provider !== "invideo" && provider !== "wan2.1" && provider !== "ltx") && (
             <Button onClick={handleSubmit} disabled={!script || !template || generating} className="flex-1" size="lg">
               {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Video className="h-4 w-4 mr-2" />}
               Generate Video

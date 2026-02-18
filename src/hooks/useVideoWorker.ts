@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
 export type VideoApp = "compass" | "focusos";
-export type VideoProvider = "replicate" | "runway" | "shotstack" | "invideo" | "wan2.1";
+export type VideoProvider = "replicate" | "runway" | "shotstack" | "invideo" | "wan2.1" | "ltx";
 export type VideoJobStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 
 export interface VideoRequest {
@@ -193,7 +193,7 @@ export function useVideoWorker() {
       // ── All providers go through edge functions ──
       try {
         // InVideo and Wan 2.1 use video-studio; others use video-generate
-        const functionName = (params.provider === "invideo" || params.provider === "wan2.1") 
+        const functionName = (params.provider === "invideo" || params.provider === "wan2.1" || params.provider === "ltx") 
           ? "video-studio" 
           : "video-generate";
         
