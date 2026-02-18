@@ -105,14 +105,11 @@ serve(async (req) => {
       prompt: script.substring(0, 1000),
     };
 
-    // Model-specific params
+    // Model-specific params for wavespeedai/wan-2.1-t2v-480p
     if (replicateModel.includes("wan")) {
-      // Wan 2.1 specific parameters
-      if (aspect_ratio === "9:16") {
-        input.resolution = "480p";
-      } else {
-        input.resolution = "480p";
-      }
+      input.aspect_ratio = aspect_ratio || "16:9";
+      input.num_frames = 81;
+      input.frames_per_second = 16;
     }
 
     const apiUrl = `https://api.replicate.com/v1/models/${replicateModel}/predictions`;
