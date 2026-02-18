@@ -55,6 +55,8 @@ function getSlideImageSuggestions(title: string, content: string): string[] {
   return suggestions;
 }
 
+type ImageFit = "cover" | "contain" | "stretch";
+
 export default function SlideDeckTab() {
   const [activeTemplate, setActiveTemplate] = useState<SlideTemplate | null>(null);
   const [editableSlides, setEditableSlides] = useState<SlideTemplateSlide[]>([]);
@@ -64,6 +66,7 @@ export default function SlideDeckTab() {
   const [editContent, setEditContent] = useState("");
   const [editNotes, setEditNotes] = useState("");
   const [editImageUrl, setEditImageUrl] = useState("");
+  const [editImageFit, setEditImageFit] = useState<ImageFit>("cover");
   const [showNotes, setShowNotes] = useState(false);
   const [aiPrompt, setAiPrompt] = useState("");
   const [generatingImage, setGeneratingImage] = useState(false);
@@ -94,13 +97,14 @@ export default function SlideDeckTab() {
     setEditContent(editableSlides[index].content);
     setEditNotes(editableSlides[index].notes || "");
     setEditImageUrl(editableSlides[index].imageUrl || "");
+    setEditImageFit((editableSlides[index] as any).imageFit || "cover");
   };
 
   const saveEdit = () => {
     if (editingSlide === null) return;
     setEditableSlides(prev => prev.map((s, i) =>
       i === editingSlide
-        ? { ...s, title: editTitle, content: editContent, notes: editNotes || undefined, imageUrl: editImageUrl || undefined }
+        ? { ...s, title: editTitle, content: editContent, notes: editNotes || undefined, imageUrl: editImageUrl || undefined, imageFit: editImageFit }
         : s
     ));
     setEditingSlide(null);
@@ -267,7 +271,15 @@ export default function SlideDeckTab() {
             {/* Background image */}
             {current.imageUrl && editingSlide !== currentIndex && (
               <div className="absolute inset-0 z-0">
-                <img src={current.imageUrl} alt="" className="w-full h-full object-cover opacity-20" />
+                <img
+                  src={current.imageUrl}
+                  alt=""
+                  className={cn(
+                    "w-full h-full opacity-20",
+                    (current as any).imageFit === "stretch" ? "object-fill" :
+                    (current as any).imageFit === "contain" ? "object-contain" : "object-cover"
+                  )}
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-background/40" />
               </div>
             )}
@@ -294,16 +306,44 @@ export default function SlideDeckTab() {
                       <ImagePlus className="h-3 w-3" /> Slide Image
                     </label>
                     {editImageUrl ? (
-                      <div className="relative inline-block">
-                        <img src={editImageUrl} alt="Slide" className="h-24 rounded-md object-cover border" />
-                        <Button
-                          variant="destructive"
-                          size="icon"
-                          className="absolute -top-2 -right-2 h-5 w-5 rounded-full"
-                          onClick={() => setEditImageUrl("")}
-                        >
-                          <X className="h-3 w-3" />
-                        </Button>
+                      <div className="space-y-2">
+                        <div className="relative inline-block">
+                          <img
+                            src={editImageUrl}
+                            alt="Slide"
+                            className={cn(
+                              "max-h-40 rounded-md border",
+                              editImageFit === "stretch" ? "w-full h-40 object-fill" :
+                              editImageFit === "contain" ? "h-40 object-contain" : "h-40 object-cover"
+                            )}
+                          />
+                          <Button
+                            variant="destructive"
+                            size="icon"
+                            className="absolute -top-2 -right-2 h-5 w-5 rounded-full"
+                            onClick={() => setEditImageUrl("")}
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <span className="text-[10px] text-muted-foreground mr-1">Fit:</span>
+                          {(["cover", "contain", "stretch"] as ImageFit[]).map((fit) => (
+                            <button
+                              key={fit}
+                              type="button"
+                              onClick={() => setEditImageFit(fit)}
+                              className={cn(
+                                "text-[10px] px-2 py-0.5 rounded-full border transition-colors capitalize",
+                                editImageFit === fit
+                                  ? "bg-primary text-primary-foreground border-primary"
+                                  : "bg-muted text-muted-foreground hover:bg-primary/10 border-transparent"
+                              )}
+                            >
+                              {fit}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     ) : (
                       <div className="space-y-2">
@@ -388,7 +428,11 @@ export default function SlideDeckTab() {
                       <img
                         src={current.imageUrl}
                         alt=""
-                        className="max-h-32 rounded-lg object-cover border shadow-sm"
+                        className={cn(
+                          "max-h-48 rounded-lg border shadow-sm",
+                          (current as any).imageFit === "stretch" ? "w-full object-fill" :
+                          (current as any).imageFit === "contain" ? "object-contain" : "object-cover"
+                        )}
                       />
                     </div>
                   )}
