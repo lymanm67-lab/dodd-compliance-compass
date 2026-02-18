@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { useSubscription } from "@/hooks/useSubscription";
+import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useVideoWorker, VideoApp, VideoProvider, ScriptResult, VideoRequest } from "@/hooks/useVideoWorker";
 import { useStoryboard } from "@/hooks/useStoryboard";
 import { supabase } from "@/integrations/supabase/client";
@@ -774,6 +776,9 @@ function AdminContentCards() {
 
 export default function VideoWorkerPage() {
   const { user } = useAuth();
+  const { hasFeatureAccess } = useSubscription();
+  const hasVideoWorkerAccess = hasFeatureAccess("video_worker");
+  const hasScriptAccess = hasFeatureAccess("video_script_generation");
   const [activeTab, setActiveTab] = useState("storyboard");
   const [preloadImageUrl, setPreloadImageUrl] = useState<string | null>(null);
   const [videoGenProgress, setVideoGenProgress] = useState<{ requestId: string; status: string; videoUrl?: string; startedAt?: number } | null>(null);
@@ -937,6 +942,24 @@ export default function VideoWorkerPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p className="text-muted-foreground">Please sign in to use the Video Worker.</p>
+      </div>
+    );
+  }
+
+  if (!hasVideoWorkerAccess && !isDemoActive) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-6 p-8">
+        <InPageUpgradeCTA
+          featureName="Video Worker Studio"
+          requiredTier="enterprise"
+        />
+        {hasScriptAccess && (
+          <div className="text-center max-w-md">
+            <p className="text-sm text-muted-foreground">
+              Your plan includes <strong>Video Script Generation</strong>. Upgrade to Enterprise for the full video production suite.
+            </p>
+          </div>
+        )}
       </div>
     );
   }
