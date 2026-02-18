@@ -200,94 +200,111 @@ export function AppSidebar() {
                 <CollapsibleContent>
                   <SidebarGroupContent>
                     <SidebarMenu>
-                      {category.items?.map((item) => {
-                        const hasAccess = hasAccessToTier(tier, item.tier);
-                        const isItemActive = location.pathname === item.href;
+                      {(() => {
+                        let lastGroup: string | undefined;
+                        return category.items?.map((item) => {
+                          const hasAccess = hasAccessToTier(tier, item.tier);
+                          const isItemActive = location.pathname === item.href;
 
-                        if (!hasAccess && item.tier) {
-                          return (
-                            <SidebarMenuItem key={item.href}>
-                              <SidebarMenuButton
-                                onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
-                                tooltip={`${item.label} (${getTierLabel(item.tier)})`}
-                                className="opacity-70 cursor-pointer"
-                              >
-                                <item.icon className={cn(item.iconColor, "opacity-60")} />
-                                <span className="flex-1">{item.label}</span>
-                                {!isCollapsed && (
-                                  <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
-                                )}
-                              </SidebarMenuButton>
-                            </SidebarMenuItem>
-                          );
-                        }
+                          // Render sub-header when group changes
+                          const groupHeader = item.group && item.group !== lastGroup ? (
+                            <li key={`group-${item.group}`} className="px-3 pt-2 pb-0.5">
+                              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                                {item.group}
+                              </span>
+                            </li>
+                          ) : null;
+                          if (item.group) lastGroup = item.group;
 
-                        // Special action items (not routes)
-                        if (item.href === "#presentation-mode") {
-                          return (
-                            <SidebarMenuItem key={item.href}>
-                              <SidebarMenuButton
-                                onClick={togglePresentationMode}
-                                tooltip={isPresentationMode ? "Exit Presentation" : "Presentation Mode"}
-                                className={cn(isPresentationMode && "bg-primary/20 text-primary")}
-                              >
-                                <item.icon className={item.iconColor} />
-                                <span className="flex-1">{isPresentationMode ? "Presenting" : item.label}</span>
-                              </SidebarMenuButton>
-                            </SidebarMenuItem>
-                          );
-                        }
+                          const menuItem = (() => {
+                            if (!hasAccess && item.tier) {
+                              return (
+                                <SidebarMenuItem key={item.href}>
+                                  <SidebarMenuButton
+                                    onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
+                                    tooltip={`${item.label} (${getTierLabel(item.tier)})`}
+                                    className="opacity-70 cursor-pointer"
+                                  >
+                                    <item.icon className={cn(item.iconColor, "opacity-60")} />
+                                    <span className="flex-1">{item.label}</span>
+                                    {!isCollapsed && (
+                                      <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
+                                    )}
+                                  </SidebarMenuButton>
+                                </SidebarMenuItem>
+                              );
+                            }
 
-                        if (item.href === "#sales-deck") {
-                          return (
-                            <SidebarMenuItem key={item.href}>
-                              <SidebarMenuButton asChild tooltip="Slide Deck">
-                                <div className="cursor-pointer">
-                                  <item.icon className={item.iconColor} />
-                                  <SalesDeckGenerator />
-                                </div>
-                              </SidebarMenuButton>
-                            </SidebarMenuItem>
-                          );
-                        }
+                            // Special action items (not routes)
+                            if (item.href === "#presentation-mode") {
+                              return (
+                                <SidebarMenuItem key={item.href}>
+                                  <SidebarMenuButton
+                                    onClick={togglePresentationMode}
+                                    tooltip={isPresentationMode ? "Exit Presentation" : "Presentation Mode"}
+                                    className={cn(isPresentationMode && "bg-primary/20 text-primary")}
+                                  >
+                                    <item.icon className={item.iconColor} />
+                                    <span className="flex-1">{isPresentationMode ? "Presenting" : item.label}</span>
+                                  </SidebarMenuButton>
+                                </SidebarMenuItem>
+                              );
+                            }
 
-                        return (
-                          <SidebarMenuItem key={item.href}>
-                            <SidebarMenuButton
-                              asChild
-                              isActive={isItemActive}
-                              tooltip={item.label}
-                            >
-                              <Link to={item.href}>
-                                {/* Show checkmark for completed Agency Setup */}
-                                {item.href === "/welcome" && isAgencySetupCompleted ? (
-                                  <CheckCircle2 className="text-primary" />
-                                ) : (
-                                  <item.icon className={item.iconColor} />
-                                )}
-                                <span className="flex-1">{item.label}</span>
-                                {!isCollapsed && (
-                                  <>
+                            if (item.href === "#sales-deck") {
+                              return (
+                                <SidebarMenuItem key={item.href}>
+                                  <SidebarMenuButton asChild tooltip="Slide Deck">
+                                    <div className="cursor-pointer">
+                                      <item.icon className={item.iconColor} />
+                                      <SalesDeckGenerator />
+                                    </div>
+                                  </SidebarMenuButton>
+                                </SidebarMenuItem>
+                              );
+                            }
+
+                            return (
+                              <SidebarMenuItem key={item.href}>
+                                <SidebarMenuButton
+                                  asChild
+                                  isActive={isItemActive}
+                                  tooltip={item.label}
+                                >
+                                  <Link to={item.href}>
+                                    {/* Show checkmark for completed Agency Setup */}
                                     {item.href === "/welcome" && isAgencySetupCompleted ? (
-                                      <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
-                                        Done
-                                      </Badge>
-                                    ) : item.tier && hasAccess ? (
-                                      <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
-                                        {getTierLabel(item.tier)}
-                                      </Badge>
-                                    ) : !item.tier ? (
-                                      <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
-                                        Free
-                                      </Badge>
-                                    ) : null}
-                                  </>
-                                )}
-                              </Link>
-                            </SidebarMenuButton>
-                          </SidebarMenuItem>
-                        );
-                      })}
+                                      <CheckCircle2 className="text-primary" />
+                                    ) : (
+                                      <item.icon className={item.iconColor} />
+                                    )}
+                                    <span className="flex-1">{item.label}</span>
+                                    {!isCollapsed && (
+                                      <>
+                                        {item.href === "/welcome" && isAgencySetupCompleted ? (
+                                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
+                                            Done
+                                          </Badge>
+                                        ) : item.tier && hasAccess ? (
+                                          <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
+                                            {getTierLabel(item.tier)}
+                                          </Badge>
+                                        ) : !item.tier ? (
+                                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
+                                            Free
+                                          </Badge>
+                                        ) : null}
+                                      </>
+                                    )}
+                                  </Link>
+                                </SidebarMenuButton>
+                              </SidebarMenuItem>
+                            );
+                          })();
+
+                          return groupHeader ? [groupHeader, menuItem] : menuItem;
+                        });
+                      })()}
                     </SidebarMenu>
                   </SidebarGroupContent>
                 </CollapsibleContent>
