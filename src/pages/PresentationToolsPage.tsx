@@ -13,9 +13,9 @@ import LivePreviewTab from "@/components/present/tabs/LivePreviewTab";
 
 const TABS = [
   { value: "slide-library", label: "Slide Library", icon: FileText },
-  { value: "live-polls", label: "Live Polls", icon: Vote },
   { value: "slide-deck", label: "Slide Deck", icon: Layers },
   { value: "present", label: "Present", icon: Eye },
+  { value: "live-polls", label: "Live Polls", icon: Vote },
   { value: "live-preview", label: "Live Preview", icon: Radio },
 ] as const;
 
