@@ -297,7 +297,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
         <div className="flex gap-2">
           <Button onClick={handleSubmit} disabled={!script || !template} className="flex-1" size="lg">
             <Video className="h-4 w-4 mr-2" />
-            Export to InVideo.ai
+            Save Script
           </Button>
         </div>
 
@@ -321,7 +321,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
                   toast({ title: "Script Copied! 📋", description: "Paste it into InVideo.ai editor." });
                 }}
               >
-                <Copy className="h-4 w-4 mr-1" /> Copy Script
+                <Copy className="h-4 w-4 mr-1" /> 1. Copy Script
               </Button>
               <Button
                 variant="outline"
@@ -331,7 +331,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
                   toast({ title: "InVideo URL Copied! 🔗", description: "Open a new browser tab and paste this URL to access InVideo.ai." });
                 }}
               >
-                <ExternalLink className="h-4 w-4 mr-1" /> Copy InVideo.ai Link
+                <ExternalLink className="h-4 w-4 mr-1" /> 2. Get InVideo.ai URL
               </Button>
             </div>
             <p className="text-[10px] text-muted-foreground italic">
