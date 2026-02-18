@@ -186,7 +186,7 @@ serve(async (req) => {
         body: JSON.stringify({
           model: "google/gemini-3-flash-preview",
           messages: [
-            { role: "system", content: systemPrompt },
+            { role: "system", content: systemPrompt + "\n\nIMPORTANT: All output text (title, script, narration, CTA, visual descriptions) MUST be written in English. Do not use any other language." },
             { role: "user", content: userPrompt },
           ],
           tools: [
