@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload, Sparkles, Clapperboard, Youtube } from "lucide-react";
+import { Loader2, Video, Wand2, Play, Download, RefreshCw, AlertTriangle, CheckCircle, Clock, XCircle, FileText, RotateCcw, Settings, Plus, Trash2, ImagePlus, Upload, Sparkles, Clapperboard, Youtube, ExternalLink, Copy } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
@@ -300,6 +300,42 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
             Export to InVideo.ai
           </Button>
         </div>
+
+        {script && (
+          <div className="rounded-lg border bg-muted/30 p-4 space-y-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-primary" />
+              <span className="text-sm font-medium">Script Ready — Next Steps</span>
+            </div>
+            <ol className="text-xs text-muted-foreground space-y-1.5 list-decimal list-inside">
+              <li>Copy your script using the button below</li>
+              <li>Open InVideo.ai and start a new project</li>
+              <li>Paste your script into the InVideo editor</li>
+            </ol>
+            <div className="flex gap-2 flex-wrap">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  navigator.clipboard.writeText(script);
+                  toast({ title: "Script Copied! 📋", description: "Paste it into InVideo.ai editor." });
+                }}
+              >
+                <Copy className="h-4 w-4 mr-1" /> Copy Script
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.open("https://ai.invideo.io/workspace", "_blank")}
+              >
+                <ExternalLink className="h-4 w-4 mr-1" /> Open InVideo.ai
+              </Button>
+            </div>
+            <p className="text-[10px] text-muted-foreground italic">
+              InVideo.ai does not support API integration — scripts must be pasted manually.
+            </p>
+          </div>
+        )}
 
         {app === "compass" && (
           <div className="flex items-start gap-2 p-3 rounded-lg border border-destructive/30 bg-destructive/5">
