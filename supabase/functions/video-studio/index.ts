@@ -100,7 +100,7 @@ serve(async (req) => {
     const webhookUrl = `${supabaseUrl}/functions/v1/video-webhook`;
 
     // Call Replicate with Wan 2.1 (or specified model)
-    const replicateModel = model_id || "wan-ai/wan2.1-t2v-14b";
+    const replicateModel = model_id || "wavespeedai/wan-2.1-t2v-480p";
     const input: Record<string, unknown> = {
       prompt: script.substring(0, 1000),
     };
