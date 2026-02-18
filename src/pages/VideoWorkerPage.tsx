@@ -158,30 +158,16 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="full-production">🎬 Full Production (3-5 min, narration + slides)</SelectItem>
+                <SelectItem value="invideo">🎬 InVideo.ai (Copy Script)</SelectItem>
                 <SelectItem value="wan2.1">🎬 Wan 2.1 (short clip)</SelectItem>
                 <SelectItem value="ltx">🎬 LTX-2 Pro (short clip)</SelectItem>
-                <SelectItem value="invideo">🎬 InVideo.ai</SelectItem>
-                <SelectItem value="shotstack">ShotStack</SelectItem>
-                <SelectItem value="replicate">Replicate</SelectItem>
-                <SelectItem value="runway">Runway</SelectItem>
               </SelectContent>
             </Select>
           </div>
         </div>
 
-        {provider === "replicate" && (
-          <div className="space-y-2">
-            <Label>Model</Label>
-            <Select value={modelId} onValueChange={setModelId}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {REPLICATE_MODELS.map((m) => (
-                  <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        )}
+
+
 
         <div className="space-y-2">
           <Label>Output Dimensions</Label>
@@ -348,12 +334,6 @@ function VideoRequestForm({ onSubmit, generating, onGenerateVideo }: { onSubmit:
             <Button onClick={handleGenerateVideoClick} disabled={!script || !template || generating} className="flex-1" size="lg">
               {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Wand2 className="h-4 w-4 mr-2" />}
               Generate Video (Wan 2.1)
-            </Button>
-          )}
-          {(provider !== "invideo" && provider !== "wan2.1" && provider !== "ltx" && provider !== "full-production") && (
-            <Button onClick={handleSubmit} disabled={!script || !template || generating} className="flex-1" size="lg">
-              {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Video className="h-4 w-4 mr-2" />}
-              Generate Video
             </Button>
           )}
         </div>
