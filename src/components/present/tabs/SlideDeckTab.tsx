@@ -56,6 +56,7 @@ function getSlideImageSuggestions(title: string, content: string): string[] {
 }
 
 type ImageFit = "cover" | "contain" | "stretch";
+type ImagePosition = "behind" | "front";
 
 export default function SlideDeckTab() {
   const [activeTemplate, setActiveTemplate] = useState<SlideTemplate | null>(null);
@@ -67,6 +68,7 @@ export default function SlideDeckTab() {
   const [editNotes, setEditNotes] = useState("");
   const [editImageUrl, setEditImageUrl] = useState("");
   const [editImageFit, setEditImageFit] = useState<ImageFit>("cover");
+  const [editImagePosition, setEditImagePosition] = useState<ImagePosition>("behind");
   const [showNotes, setShowNotes] = useState(false);
   const [aiPrompt, setAiPrompt] = useState("");
   const [generatingImage, setGeneratingImage] = useState(false);
@@ -98,13 +100,14 @@ export default function SlideDeckTab() {
     setEditNotes(editableSlides[index].notes || "");
     setEditImageUrl(editableSlides[index].imageUrl || "");
     setEditImageFit((editableSlides[index] as any).imageFit || "cover");
+    setEditImagePosition((editableSlides[index] as any).imagePosition || "behind");
   };
 
   const saveEdit = () => {
     if (editingSlide === null) return;
     setEditableSlides(prev => prev.map((s, i) =>
       i === editingSlide
-        ? { ...s, title: editTitle, content: editContent, notes: editNotes || undefined, imageUrl: editImageUrl || undefined, imageFit: editImageFit }
+        ? { ...s, title: editTitle, content: editContent, notes: editNotes || undefined, imageUrl: editImageUrl || undefined, imageFit: editImageFit, imagePosition: editImagePosition }
         : s
     ));
     setEditingSlide(null);
@@ -269,7 +272,7 @@ export default function SlideDeckTab() {
             current.layout === "title" && "bg-primary text-primary-foreground"
           )}>
             {/* Background image */}
-            {current.imageUrl && editingSlide !== currentIndex && (
+            {current.imageUrl && editingSlide !== currentIndex && (current as any).imagePosition !== "front" && (
               <div className="absolute inset-0 z-0">
                 <img
                   src={current.imageUrl}
@@ -341,6 +344,22 @@ export default function SlideDeckTab() {
                               )}
                             >
                               {fit}
+                            </button>
+                          ))}
+                          <span className="text-[10px] text-muted-foreground ml-2 mr-1">Layer:</span>
+                          {(["behind", "front"] as ImagePosition[]).map((pos) => (
+                            <button
+                              key={pos}
+                              type="button"
+                              onClick={() => setEditImagePosition(pos)}
+                              className={cn(
+                                "text-[10px] px-2 py-0.5 rounded-full border transition-colors capitalize",
+                                editImagePosition === pos
+                                  ? "bg-primary text-primary-foreground border-primary"
+                                  : "bg-muted text-muted-foreground hover:bg-primary/10 border-transparent"
+                              )}
+                            >
+                              {pos === "behind" ? "Behind Text" : "In Front"}
                             </button>
                           ))}
                         </div>
@@ -422,8 +441,8 @@ export default function SlideDeckTab() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {/* Image thumbnail when not editing */}
-                  {current.imageUrl && (
+                  {/* Image in front of text */}
+                  {current.imageUrl && (current as any).imagePosition === "front" && (
                     <div className="flex justify-center mb-2">
                       <img
                         src={current.imageUrl}
