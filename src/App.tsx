@@ -111,6 +111,7 @@ const PostWebinarPage = lazy(() => import("./pages/PostWebinarPage"));
 const BetaSignupPage = lazy(() => import("./pages/BetaSignupPage"));
 const LivePollsPage = lazy(() => import("./pages/LivePollsPage"));
 const CustomSlidesPage = lazy(() => import("./pages/CustomSlidesPage"));
+const PresentationToolsPage = lazy(() => import("./pages/PresentationToolsPage"));
 const PollJoinPage = lazy(() => import("./pages/PollJoinPage"));
 const PollVotePage = lazy(() => import("./pages/PollVotePage"));
 const JoinPageSharePage = lazy(() => import("./pages/JoinPageSharePage"));
@@ -402,6 +403,7 @@ function AnimatedRoutes() {
                 <Route path="/poll/:code" element={<PollVotePage />} />
                 <Route path="/live-polls" element={<LivePollsPage />} />
                 <Route path="/custom-slides" element={<CustomSlidesPage />} />
+                <Route path="/presentation-tools" element={<PresentationToolsPage />} />
                 <Route path="/join-page-share" element={<JoinPageSharePage />} />
                 <Route path="/join-page-share/:code" element={<JoinPageSharePage />} />
                 

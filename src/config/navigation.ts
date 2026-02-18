@@ -1,6 +1,5 @@
 import {
   LayoutDashboard,
-  Eye,
   Target,
   GraduationCap,
   BarChart3,
@@ -32,8 +31,6 @@ import {
   Briefcase,
   FolderKanban,
   Presentation,
-  Layers,
-  Vote,
   Download,
   Gift,
   Mail,
@@ -159,14 +156,9 @@ export const navCategories: NavCategory[] = [
   // 6c. Present & Demonstrate
   {
     label: "Present",
+    href: "/presentation-tools",
     icon: Presentation,
     iconColor: "text-pink-400",
-    items: [
-      { href: "#presentation-mode", label: "Presentation Mode", icon: Eye, iconColor: "text-violet-400" },
-      { href: "#sales-deck", label: "Slide Deck", icon: Layers, iconColor: "text-amber-400" },
-      { href: "/custom-slides", label: "Slide Library", icon: FileText, iconColor: "text-pink-400" },
-      { href: "/live-polls", label: "Live Polls", icon: Vote, iconColor: "text-cyan-400" },
-    ],
   },
   // 7. Sustaining & Growth
   {
