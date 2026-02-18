@@ -253,7 +253,7 @@ function VideoRequestForm({ onSubmit, generating }: { onSubmit: (data: any) => v
 
         <Button onClick={handleSubmit} disabled={!script || !template} className="w-full" size="lg">
           <Video className="h-4 w-4 mr-2" />
-          Generate Video
+          Copy Video Script
         </Button>
 
         {provider === "invideo" && (
