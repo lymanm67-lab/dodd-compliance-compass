@@ -119,16 +119,28 @@ async function createLtxVideo(params: {
 
   // Map aspect ratio to resolution
   const arToResolution: Record<string, string> = {
-    "16:9": "1920x1080",
-    "9:16": "1080x1920",
-    "1:1": "1080x1080",
+    "16:9": "1280x720",
+    "9:16": "720x1280",
+    "1:1": "720x720",
   };
-  const resolution = params.resolution || arToResolution[params.aspect_ratio || "16:9"] || "1920x1080";
+  const resolution = params.resolution || arToResolution[params.aspect_ratio || "16:9"] || "1280x720";
+
+  // Max duration depends on resolution — higher res = shorter max
+  const maxDurationByRes: Record<string, number> = {
+    "1920x1080": 5,
+    "1080x1920": 5,
+    "1080x1080": 5,
+    "1280x720": 9,
+    "720x1280": 9,
+    "720x720": 9,
+  };
+  const maxDur = maxDurationByRes[resolution] || 5;
+  const duration = Math.min(params.duration_seconds || 5, maxDur);
 
   const body = {
     prompt: params.script.substring(0, 5000),
     model: "ltx-2-pro",
-    duration: Math.min(params.duration_seconds || 8, 15),
+    duration,
     resolution,
   };
 
