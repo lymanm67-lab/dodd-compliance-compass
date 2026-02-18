@@ -52,7 +52,6 @@ async function createReplicatePrediction(params: {
   const REPLICATE_API_TOKEN = Deno.env.get("REPLICATE_API_TOKEN");
   if (!REPLICATE_API_TOKEN) throw new Error("REPLICATE_API_TOKEN is not configured");
 
-  // Use the latest version of wavespeedai/wan-2.1-t2v-480p which supports aspect_ratio
   const VERSION = "b3df1feb8db886879d3aa1b1bad481c3ca52034990b8faaee716d76e39d5287f";
 
   const input: Record<string, unknown> = {
@@ -63,13 +62,11 @@ async function createReplicatePrediction(params: {
     aspect_ratio: params.aspect_ratio || "16:9",
   };
 
-  // Use /v1/predictions with version hash (required for community models)
   const apiUrl = "https://api.replicate.com/v1/predictions";
   const replicateModel = "wavespeedai/wan-2.1-t2v-480p";
 
   console.log("Replicate request:", { apiUrl, input, version: VERSION });
 
-  // Retry with backoff for rate limits
   const maxRetries = 3;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     const requestBody = JSON.stringify({
@@ -108,6 +105,86 @@ async function createReplicatePrediction(params: {
   }
 
   throw new Error("Replicate rate limited after retries");
+}
+
+// ── LTX-2 API ──────────────────────────────────────────────────────────
+async function createLtxVideo(params: {
+  script: string;
+  aspect_ratio?: string;
+  duration_seconds?: number;
+  resolution?: string;
+}): Promise<{ video_url: string }> {
+  const LTX_API_KEY = Deno.env.get("LTX_API_KEY");
+  if (!LTX_API_KEY) throw new Error("LTX_API_KEY is not configured");
+
+  // Map aspect ratio to resolution
+  const arToResolution: Record<string, string> = {
+    "16:9": "1920x1080",
+    "9:16": "1080x1920",
+    "1:1": "1080x1080",
+  };
+  const resolution = params.resolution || arToResolution[params.aspect_ratio || "16:9"] || "1920x1080";
+
+  const body = {
+    prompt: params.script.substring(0, 5000),
+    model: "ltx-2-pro",
+    duration: Math.min(params.duration_seconds || 8, 15),
+    resolution,
+  };
+
+  console.log("LTX request:", JSON.stringify(body));
+
+  const response = await fetch("https://api.ltx.video/v1/text-to-video", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${LTX_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    console.error("LTX API error:", response.status, errText);
+    throw new Error(`LTX API error: ${response.status} - ${errText}`);
+  }
+
+  // LTX returns video directly as binary — check content type
+  const contentType = response.headers.get("content-type") || "";
+
+  if (contentType.includes("application/json")) {
+    // Async response with job ID
+    const data = await response.json();
+    console.log("LTX JSON response:", JSON.stringify(data));
+    return { video_url: data.url || data.video_url || data.output };
+  }
+
+  // Synchronous binary response — upload to storage
+  const videoBuffer = await response.arrayBuffer();
+  const supabaseAdmin = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+  );
+  const fileName = `ltx-${Date.now()}.mp4`;
+  const storagePath = `ltx-outputs/${fileName}`;
+
+  const { error: uploadErr } = await supabaseAdmin.storage
+    .from("video-assets")
+    .upload(storagePath, new Uint8Array(videoBuffer), {
+      contentType: "video/mp4",
+      upsert: true,
+    });
+
+  if (uploadErr) {
+    console.error("Storage upload error:", uploadErr);
+    throw new Error("Failed to upload LTX video to storage");
+  }
+
+  const { data: signedData } = await supabaseAdmin.storage
+    .from("video-assets")
+    .createSignedUrl(storagePath, 7 * 24 * 3600); // 7 days
+
+  return { video_url: signedData?.signedUrl || storagePath };
 }
 
 // ── Main handler ───────────────────────────────────────────────────────
@@ -191,6 +268,54 @@ serve(async (req) => {
     if (reqError) throw reqError;
 
     const selectedProvider = provider || "replicate";
+
+    // ── LTX-2 path ──
+    if (selectedProvider === "ltx") {
+      try {
+        const result = await createLtxVideo({
+          script, aspect_ratio, duration_seconds,
+        });
+
+        await supabaseAdmin.from("video_requests")
+          .update({
+            status: "completed",
+            output_url: result.video_url,
+            provider_job_id: `ltx-${Date.now()}`,
+          })
+          .eq("id", videoRequest.id);
+
+        await supabaseAdmin.from("video_jobs").insert({
+          request_id: videoRequest.id,
+          user_id: user.id,
+          provider: "ltx",
+          provider_task_id: `ltx-${Date.now()}`,
+          status: "completed",
+          output_url: result.video_url,
+          metadata: { provider: "ltx", model: "ltx-2-pro" },
+        });
+
+        return new Response(JSON.stringify({
+          success: true,
+          video_request_id: videoRequest.id,
+          provider: "ltx",
+          status: "completed",
+          output_url: result.video_url,
+        }), {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : "LTX error";
+        console.error("LTX error:", msg);
+        await supabaseAdmin.from("video_requests")
+          .update({ status: "failed" })
+          .eq("id", videoRequest.id);
+        return new Response(JSON.stringify({ error: msg }), {
+          status: 502,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    }
 
     // ── InVideo AI path ──
     if (selectedProvider === "invideo") {
