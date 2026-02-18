@@ -137,19 +137,36 @@ async function createLtxVideo(params: {
 
   console.log("LTX request:", JSON.stringify(body));
 
-  const response = await fetch("https://api.ltx.video/v1/text-to-video", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${LTX_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
+  // Retry with exponential backoff for 429 (concurrency limit)
+  const MAX_RETRIES = 4;
+  let response: Response | null = null;
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    response = await fetch("https://api.ltx.video/v1/text-to-video", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${LTX_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
 
-  if (!response.ok) {
-    const errText = await response.text();
-    console.error("LTX API error:", response.status, errText);
-    throw new Error(`LTX API error: ${response.status} - ${errText}`);
+    if (response.status === 429 && attempt < MAX_RETRIES) {
+      const delay = Math.pow(2, attempt) * 2000 + Math.random() * 1000; // 2s, 4s, 8s, 16s + jitter
+      console.log(`LTX 429 rate limit, retry ${attempt + 1}/${MAX_RETRIES} after ${Math.round(delay)}ms`);
+      await new Promise(r => setTimeout(r, delay));
+      continue;
+    }
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.error("LTX API error:", response.status, errText);
+      throw new Error(`LTX API error: ${response.status} - ${errText}`);
+    }
+    break;
+  }
+
+  if (!response || !response.ok) {
+    throw new Error("LTX API failed after retries");
   }
 
   // LTX returns video directly as binary — check content type
