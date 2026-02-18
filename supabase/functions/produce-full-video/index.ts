@@ -8,8 +8,8 @@ const corsHeaders = {
 };
 
 const SHOTSTACK_API_URL = Deno.env.get("SHOTSTACK_ENV") === "production"
-  ? "https://api.shotstack.io/edit/v1"
-  : "https://api.shotstack.io/stage/v1";
+  ? "https://api.shotstack.io/v1"
+  : "https://api.shotstack.io/stage";
 
 // ── Step 1: Generate narration audio for all scenes ────────────────────
 async function generateNarrations(
