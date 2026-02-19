@@ -6,7 +6,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Layers, Maximize2, ChevronLeft, ChevronRight, Pencil, Trash2, Plus,
   ImagePlus, StickyNote, X, ChevronDown, ChevronUp, Sparkles, Loader2,
+  Type, Palette,
 } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import { SlideTemplate, SlideTemplateSlide } from "@/data/doddSlideTemplates";
 import { cn } from "@/lib/utils";
@@ -58,6 +60,17 @@ function getSlideImageSuggestions(title: string, content: string): string[] {
 type ImageFit = "cover" | "contain" | "stretch";
 type ImagePosition = "behind" | "front";
 
+const FONT_COLORS = [
+  { label: "Default", value: "" },
+  { label: "White", value: "#ffffff" },
+  { label: "Black", value: "#000000" },
+  { label: "Blue", value: "#2563eb" },
+  { label: "Red", value: "#dc2626" },
+  { label: "Green", value: "#16a34a" },
+  { label: "Yellow", value: "#ca8a04" },
+  { label: "Purple", value: "#9333ea" },
+];
+
 export default function SlideDeckTab() {
   const [activeTemplate, setActiveTemplate] = useState<SlideTemplate | null>(null);
   const [editableSlides, setEditableSlides] = useState<SlideTemplateSlide[]>([]);
@@ -69,6 +82,9 @@ export default function SlideDeckTab() {
   const [editImageUrl, setEditImageUrl] = useState("");
   const [editImageFit, setEditImageFit] = useState<ImageFit>("cover");
   const [editImagePosition, setEditImagePosition] = useState<ImagePosition>("behind");
+  const [editFontSize, setEditFontSize] = useState(16);
+  const [editTitleFontSize, setEditTitleFontSize] = useState(28);
+  const [editFontColor, setEditFontColor] = useState("");
   const [showNotes, setShowNotes] = useState(false);
   const [aiPrompt, setAiPrompt] = useState("");
   const [generatingImage, setGeneratingImage] = useState(false);
@@ -101,13 +117,16 @@ export default function SlideDeckTab() {
     setEditImageUrl(editableSlides[index].imageUrl || "");
     setEditImageFit((editableSlides[index] as any).imageFit || "cover");
     setEditImagePosition((editableSlides[index] as any).imagePosition || "behind");
+    setEditFontSize((editableSlides[index] as any).fontSize || 16);
+    setEditTitleFontSize((editableSlides[index] as any).titleFontSize || 28);
+    setEditFontColor((editableSlides[index] as any).fontColor || "");
   };
 
   const saveEdit = () => {
     if (editingSlide === null) return;
     setEditableSlides(prev => prev.map((s, i) =>
       i === editingSlide
-        ? { ...s, title: editTitle, content: editContent, notes: editNotes || undefined, imageUrl: editImageUrl || undefined, imageFit: editImageFit, imagePosition: editImagePosition }
+        ? { ...s, title: editTitle, content: editContent, notes: editNotes || undefined, imageUrl: editImageUrl || undefined, imageFit: editImageFit, imagePosition: editImagePosition, fontSize: editFontSize, titleFontSize: editTitleFontSize, fontColor: editFontColor }
         : s
     ));
     setEditingSlide(null);
@@ -421,6 +440,58 @@ export default function SlideDeckTab() {
                     )}
                   </div>
 
+                  {/* Font Size & Color Controls */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
+                      <Type className="h-3 w-3" /> Font Size & Color
+                    </label>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1">
+                        <span className="text-[10px] text-muted-foreground">Title: {editTitleFontSize}px</span>
+                        <Slider
+                          value={[editTitleFontSize]}
+                          onValueChange={(v) => setEditTitleFontSize(v[0])}
+                          min={18}
+                          max={56}
+                          step={2}
+                          className="w-full"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <span className="text-[10px] text-muted-foreground">Content: {editFontSize}px</span>
+                        <Slider
+                          value={[editFontSize]}
+                          onValueChange={(v) => setEditFontSize(v[0])}
+                          min={12}
+                          max={36}
+                          step={1}
+                          className="w-full"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 flex-wrap">
+                      <span className="text-[10px] text-muted-foreground mr-1 flex items-center gap-0.5">
+                        <Palette className="h-3 w-3" /> Color:
+                      </span>
+                      {FONT_COLORS.map((c) => (
+                        <button
+                          key={c.label}
+                          type="button"
+                          title={c.label}
+                          onClick={() => setEditFontColor(c.value)}
+                          className={cn(
+                            "h-5 w-5 rounded-full border-2 transition-all",
+                            editFontColor === c.value ? "border-primary scale-110" : "border-muted hover:border-primary/50"
+                          )}
+                          style={{
+                            backgroundColor: c.value || undefined,
+                            backgroundImage: !c.value ? "linear-gradient(135deg, #888 25%, #ccc 75%)" : undefined,
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
                   {/* Notes */}
                   <div className="space-y-1">
                     <label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
@@ -455,16 +526,28 @@ export default function SlideDeckTab() {
                       />
                     </div>
                   )}
-                  <h3 className={cn(
-                    "text-2xl font-bold",
-                    current.layout === "title" ? "text-center text-3xl" : ""
-                  )}>
+                  <h3
+                    className={cn(
+                      "font-bold",
+                      current.layout === "title" ? "text-center" : ""
+                    )}
+                    style={{
+                      fontSize: `${(current as any).titleFontSize || 28}px`,
+                      color: (current as any).fontColor || undefined,
+                    }}
+                  >
                     {current.title}
                   </h3>
-                  <div className={cn(
-                    "whitespace-pre-line text-sm",
-                    current.layout === "title" ? "text-center opacity-90" : "text-muted-foreground"
-                  )}>
+                  <div
+                    className={cn(
+                      "whitespace-pre-line",
+                      current.layout === "title" ? "text-center opacity-90" : "text-muted-foreground"
+                    )}
+                    style={{
+                      fontSize: `${(current as any).fontSize || 16}px`,
+                      color: (current as any).fontColor || undefined,
+                    }}
+                  >
                     {current.content}
                   </div>
                   <Badge variant="outline" className="text-[10px] capitalize">{current.layout}</Badge>
