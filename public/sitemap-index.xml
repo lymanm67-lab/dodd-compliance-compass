@@ -12,4 +12,8 @@
     <loc>https://focusosapp.com/sitemap-content.xml</loc>
     <lastmod>2026-02-16</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>https://focusosapp.com/sitemap-blog.xml</loc>
+    <lastmod>2026-02-24</lastmod>
+  </sitemap>
 </sitemapindex>
