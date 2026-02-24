@@ -5521,6 +5521,78 @@ export type Database = {
         }
         Relationships: []
       }
+      role_page_config: {
+        Row: {
+          config_key: string
+          config_value: string
+          id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          config_key: string
+          config_value: string
+          id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          config_key?: string
+          config_value?: string
+          id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      role_selections: {
+        Row: {
+          created_at: string
+          device_type: string | null
+          email: string | null
+          id: string
+          page_url: string | null
+          referrer: string | null
+          role: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+          webhook_sent: boolean | null
+        }
+        Insert: {
+          created_at?: string
+          device_type?: string | null
+          email?: string | null
+          id?: string
+          page_url?: string | null
+          referrer?: string | null
+          role: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+          webhook_sent?: boolean | null
+        }
+        Update: {
+          created_at?: string
+          device_type?: string | null
+          email?: string | null
+          id?: string
+          page_url?: string | null
+          referrer?: string | null
+          role?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+          webhook_sent?: boolean | null
+        }
+        Relationships: []
+      }
       salary_market_data: {
         Row: {
           annual_high: number | null
