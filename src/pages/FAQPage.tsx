@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FAQSectionWithToggle } from "@/components/FAQSectionWithToggle";
 import { ExternalLink, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Helmet } from "react-helmet-async";
 
 const generalFAQs = [
   {
@@ -78,10 +79,26 @@ const technicalFAQs = [
 ];
 
 export default function FAQPage() {
+  const allFaqs = [...generalFAQs, ...billingFAQs, ...technicalFAQs];
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": allFaqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  };
+
   return (
     <>
       <PageSEOConfig page="faq" />
-      
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </Helmet>
       <div className="container max-w-4xl py-8 space-y-8">
         <div className="text-center space-y-4">
           <div className="flex items-center justify-center gap-2">
