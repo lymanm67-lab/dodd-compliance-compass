@@ -2,10 +2,22 @@
 # https://focusosapp.com
 
 User-agent: Googlebot
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/*
+Disallow: /reset-password
+Disallow: /agency-auth
+Disallow: /ad-lander
 Allow: /
 Crawl-delay: 1
 
 User-agent: Bingbot
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/*
+Disallow: /reset-password
+Disallow: /agency-auth
+Disallow: /ad-lander
 Allow: /
 Crawl-delay: 1
 
@@ -19,31 +31,14 @@ User-agent: LinkedInBot
 Allow: /
 
 User-agent: *
-Allow: /
-Crawl-delay: 2
-
-# Sitemaps
-Sitemap: https://focusosapp.com/sitemap-index.xml
-Sitemap: https://focusosapp.com/sitemap-main.xml
-Sitemap: https://focusosapp.com/sitemap-features.xml
-Sitemap: https://focusosapp.com/sitemap-content.xml
-Sitemap: https://focusosapp.com/sitemap.xml
-
-# Disallow admin and private pages from indexing
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api/*
 Disallow: /reset-password
 Disallow: /agency-auth
-
-# Disallow ad landing pages from indexing (paid traffic only)
 Disallow: /ad-lander
-
-# Allow important pages
 Allow: /
-Allow: /snapshot
-Allow: /about
-Allow: /pricing
-Allow: /consultation
-Allow: /resources
-Allow: /case-study/*
+Crawl-delay: 2
+
+# Sitemaps
+Sitemap: https://focusosapp.com/sitemap-index.xml
