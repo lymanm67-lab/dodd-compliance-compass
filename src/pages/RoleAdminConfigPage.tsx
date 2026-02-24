@@ -28,10 +28,19 @@ const fields: ConfigField[] = [
   { key: "staff_button_title", label: "Staff Button Title", placeholder: "I am staff (DSP, QIDP, trainer, etc.)" },
   { key: "staff_button_desc", label: "Staff Button Description", placeholder: "Get practical training resources..." },
   { key: "owner_primary_cta_url", label: "Owner: Booking Link URL", placeholder: "https://calendly.com/...", type: "url" },
-  { key: "owner_secondary_cta_url", label: "Owner: Checklist Link URL", placeholder: "https://...", type: "url" },
-  { key: "admin_primary_cta_url", label: "Admin: Workflow Kit URL", placeholder: "https://...", type: "url" },
-  { key: "staff_primary_cta_url", label: "Staff: Training Resources URL", placeholder: "https://...", type: "url" },
+  { key: "owner_secondary_cta_url", label: "Owner: Checklist Link URL", placeholder: "/resources/checklist or https://...", type: "url" },
+  { key: "admin_primary_cta_url", label: "Admin: Workflow Kit URL", placeholder: "/resources/workflow-kit or https://...", type: "url" },
+  { key: "staff_primary_cta_url", label: "Staff: Training Resources URL", placeholder: "/resources/training or https://...", type: "url" },
   { key: "default_share_message", label: "Staff Share Message", placeholder: "Check out FocusOS..." },
+];
+
+const resourceFields: ConfigField[] = [
+  { key: "resource_checklist_headline", label: "Checklist Page: Headline", placeholder: "The Fix It This Week Checklist" },
+  { key: "resource_checklist_subheadline", label: "Checklist Page: Subheadline", placeholder: "Five high-impact compliance fixes..." },
+  { key: "resource_workflow_headline", label: "Workflow Kit Page: Headline", placeholder: "The Compliance Workflow Kit" },
+  { key: "resource_workflow_subheadline", label: "Workflow Kit Page: Subheadline", placeholder: "Tracking templates, audit prep workflows..." },
+  { key: "resource_training_headline", label: "Training Page: Headline", placeholder: "Practical Training Resources" },
+  { key: "resource_training_subheadline", label: "Training Page: Subheadline", placeholder: "Documentation tips, shift checklists..." },
 ];
 
 export default function RoleAdminConfigPage() {
@@ -58,7 +67,8 @@ export default function RoleAdminConfigPage() {
   async function handleSave() {
     setSaving(true);
     try {
-      for (const field of fields) {
+      const allFields = [...fields, ...resourceFields];
+      for (const field of allFields) {
         const val = values[field.key];
         if (val !== undefined && val !== config?.[field.key as keyof typeof config]) {
           await supabase
@@ -103,6 +113,28 @@ export default function RoleAdminConfigPage() {
                 </label>
                 <Input
                   type={field.type === "url" ? "url" : "text"}
+                  value={values[field.key] || ""}
+                  onChange={(e) => setValues((prev) => ({ ...prev, [field.key]: e.target.value }))}
+                  placeholder={field.placeholder}
+                  className="h-11"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 mb-5">
+            <h2 className="text-lg font-semibold text-foreground">Resource Page Content</h2>
+            <p className="text-muted-foreground text-sm">Edit headlines and descriptions for lead-magnet pages.</p>
+          </div>
+
+          <div className="space-y-5">
+            {resourceFields.map((field) => (
+              <div key={field.key}>
+                <label className="text-sm font-medium text-foreground block mb-1.5">
+                  {field.label}
+                </label>
+                <Input
+                  type="text"
                   value={values[field.key] || ""}
                   onChange={(e) => setValues((prev) => ({ ...prev, [field.key]: e.target.value }))}
                   placeholder={field.placeholder}
