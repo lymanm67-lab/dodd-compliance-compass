@@ -3,20 +3,27 @@
   <!-- Case Studies -->
   <url>
     <loc>https://focusosapp.com/case-study/turning-chaos-into-confidence</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusosapp.com/case-study/scaling-without-sacrifice</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusosapp.com/case-study/from-struggling-to-stellar</loc>
-    <lastmod>2025-11-30</lastmod>
+    <lastmod>2026-02-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <!-- Consulting -->
+  <url>
+    <loc>https://focusosapp.com/consulting</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

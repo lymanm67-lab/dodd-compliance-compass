@@ -2,10 +2,6 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { pagesSEO } from "@/components/seo/PageSEO";
 
-/**
- * Route-to-SEO key mapping for pages that don't have explicit PageSEOConfig.
- * This auto-sets document.title and meta description based on current route.
- */
 const ROUTE_SEO_MAP: Record<string, keyof typeof pagesSEO> = {
   "/billing": "billing",
   "/evv": "evv",
@@ -45,25 +41,39 @@ const ROUTE_SEO_MAP: Record<string, keyof typeof pagesSEO> = {
 };
 
 const SITE_NAME = "FocusOS™ DODD Compliance Platform";
+const SITE_ORIGIN = "https://focusosapp.com";
 
-/**
- * Auto-applies SEO meta tags for pages that don't explicitly use PageSEOConfig.
- * Place this in a top-level layout component (e.g., App.tsx or ConditionalLayout).
- */
 export function useAutoSEO() {
   const location = useLocation();
 
   useEffect(() => {
+    // Always update canonical URL for every route
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", `${SITE_ORIGIN}${location.pathname}`);
+
+    // Update og:url
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement("meta");
+      ogUrl.setAttribute("property", "og:url");
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute("content", `${SITE_ORIGIN}${location.pathname}`);
+
+    // Apply page-specific SEO if mapped
     const seoKey = ROUTE_SEO_MAP[location.pathname];
     if (!seoKey) return;
 
     const seo = pagesSEO[seoKey];
     if (!seo) return;
 
-    // Set title
     document.title = seo.title.includes(SITE_NAME) ? seo.title : `${seo.title} | ${SITE_NAME}`;
 
-    // Set or create meta description
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
       metaDesc = document.createElement("meta");
@@ -72,7 +82,6 @@ export function useAutoSEO() {
     }
     metaDesc.setAttribute("content", seo.description);
 
-    // Set or create meta keywords
     let metaKeys = document.querySelector('meta[name="keywords"]');
     if (!metaKeys) {
       metaKeys = document.createElement("meta");
