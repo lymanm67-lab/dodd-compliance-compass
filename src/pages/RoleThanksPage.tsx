@@ -1,4 +1,4 @@
-import { useParams, Navigate } from "react-router-dom";
+import { useParams, Navigate, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { CheckCircle2, ArrowRight, Share2, Shield } from "lucide-react";
@@ -119,29 +119,45 @@ export default function RoleThanksPage() {
                   </a>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="w-full">
-                  <a href={ownerSecondaryCta} target="_blank" rel="noopener noreferrer">
-                    Get the Fix It This Week checklist
-                  </a>
+                  {ownerSecondaryCta.startsWith("/") ? (
+                    <Link to={ownerSecondaryCta}>Get the Fix It This Week checklist</Link>
+                  ) : (
+                    <a href={ownerSecondaryCta} target="_blank" rel="noopener noreferrer">Get the Fix It This Week checklist</a>
+                  )}
                 </Button>
               </>
             )}
 
             {r === "admin" && (
               <Button asChild variant="gold" size="xl" className="w-full">
-                <a href={adminPrimaryCta} target="_blank" rel="noopener noreferrer">
-                  Get the compliance workflow kit
-                  <ArrowRight className="h-5 w-5" />
-                </a>
+                {adminPrimaryCta.startsWith("/") ? (
+                  <Link to={adminPrimaryCta}>
+                    Get the compliance workflow kit
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+                ) : (
+                  <a href={adminPrimaryCta} target="_blank" rel="noopener noreferrer">
+                    Get the compliance workflow kit
+                    <ArrowRight className="h-5 w-5" />
+                  </a>
+                )}
               </Button>
             )}
 
             {r === "staff" && (
               <>
                 <Button asChild variant="gold" size="xl" className="w-full">
-                  <a href={staffPrimaryCta} target="_blank" rel="noopener noreferrer">
-                    Get training resources
-                    <ArrowRight className="h-5 w-5" />
-                  </a>
+                  {staffPrimaryCta.startsWith("/") ? (
+                    <Link to={staffPrimaryCta}>
+                      Get training resources
+                      <ArrowRight className="h-5 w-5" />
+                    </Link>
+                  ) : (
+                    <a href={staffPrimaryCta} target="_blank" rel="noopener noreferrer">
+                      Get training resources
+                      <ArrowRight className="h-5 w-5" />
+                    </a>
+                  )}
                 </Button>
                 <Button variant="outline" size="lg" className="w-full" onClick={handleShare}>
                   <Share2 className="h-4 w-4" />
