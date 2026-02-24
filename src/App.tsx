@@ -179,6 +179,9 @@ const OhioDODDBillingSoftwarePage = lazy(() => import("./pages/seo/OhioDODDBilli
 const OhioEVVCompliancePage = lazy(() => import("./pages/seo/OhioEVVCompliancePage"));
 const ProviderTypeLandingPage = lazy(() => import("./pages/ProviderTypeLandingPage"));
 const ConsultingLandingPage = lazy(() => import("./pages/ConsultingLandingPage"));
+const RoleSelectorPage = lazy(() => import("./pages/RoleSelectorPage"));
+const RoleThanksPage = lazy(() => import("./pages/RoleThanksPage"));
+const RoleAdminConfigPage = lazy(() => import("./pages/RoleAdminConfigPage"));
 
 // Lazy-loaded legal pages with named exports
 const TermsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
@@ -236,6 +239,8 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
      '/consulting',
      '/book/',
      '/blog',
+     '/role',
+     '/thanks/',
    ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -434,6 +439,11 @@ function AnimatedRoutes() {
                 <Route path="/ip-documentation" element={<IPDocumentationPage />} />
                 <Route path="/trademark-tracking" element={<TrademarkTrackingPage />} />
                 <Route path="/security-documentation" element={<SecurityDocumentationPage />} />
+                
+                {/* Role Selector */}
+                <Route path="/role" element={<RoleSelectorPage />} />
+                <Route path="/thanks/:role" element={<RoleThanksPage />} />
+                <Route path="/admin/role-config" element={<ProtectedAdminRoute><RoleAdminConfigPage /></ProtectedAdminRoute>} />
                 
                 {/* Legacy redirects */}
                 <Route path="/dashboard" element={<Navigate to="/" replace />} />
