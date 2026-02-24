@@ -182,6 +182,7 @@ const ConsultingLandingPage = lazy(() => import("./pages/ConsultingLandingPage")
 const RoleSelectorPage = lazy(() => import("./pages/RoleSelectorPage"));
 const RoleThanksPage = lazy(() => import("./pages/RoleThanksPage"));
 const RoleAdminConfigPage = lazy(() => import("./pages/RoleAdminConfigPage"));
+const ResourceLeadMagnetPage = lazy(() => import("./pages/ResourceLeadMagnetPage"));
 
 // Lazy-loaded legal pages with named exports
 const TermsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
@@ -241,6 +242,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
      '/blog',
      '/role',
      '/thanks/',
+     '/resources/',
    ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -444,6 +446,7 @@ function AnimatedRoutes() {
                 <Route path="/role" element={<RoleSelectorPage />} />
                 <Route path="/thanks/:role" element={<RoleThanksPage />} />
                 <Route path="/admin/role-config" element={<ProtectedAdminRoute><RoleAdminConfigPage /></ProtectedAdminRoute>} />
+                <Route path="/resources/:slug" element={<ResourceLeadMagnetPage />} />
                 
                 {/* Legacy redirects */}
                 <Route path="/dashboard" element={<Navigate to="/" replace />} />
