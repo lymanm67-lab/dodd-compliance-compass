@@ -11,21 +11,24 @@ type AnalyticsEvent = {
 const ANALYTICS_CONFIG = {
   // Google Analytics 4
   ga4MeasurementId: import.meta.env.VITE_GA4_MEASUREMENT_ID || '',
+  // Google Ads
+  googleAdsId: 'AW-17974811610',
   // Enable/disable analytics
   enabled: import.meta.env.PROD || import.meta.env.VITE_ENABLE_ANALYTICS === 'true',
 };
 
 // Initialize Google Analytics
 function initGA4() {
-  if (!ANALYTICS_CONFIG.ga4MeasurementId || typeof window === 'undefined') return;
+  const trackingId = ANALYTICS_CONFIG.ga4MeasurementId || ANALYTICS_CONFIG.googleAdsId;
+  if (!trackingId || typeof window === 'undefined') return;
   
   // Check if already loaded
   if (window.gtag) return;
 
-  // Load GA4 script
+  // Load gtag script
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_CONFIG.ga4MeasurementId}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${trackingId}`;
   document.head.appendChild(script);
 
   // Initialize gtag
@@ -35,10 +38,15 @@ function initGA4() {
   };
   window.gtag('js', new Date());
   window.gtag('config', ANALYTICS_CONFIG.ga4MeasurementId, {
-    send_page_view: false, // We'll send manually for SPA
+    send_page_view: false,
     anonymize_ip: true,
     cookie_flags: 'SameSite=None;Secure',
   });
+
+  // Configure Google Ads
+  if (ANALYTICS_CONFIG.googleAdsId) {
+    window.gtag('config', ANALYTICS_CONFIG.googleAdsId);
+  }
 }
 
 // Track page view
