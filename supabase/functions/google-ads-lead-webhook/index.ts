@@ -60,9 +60,8 @@ Deno.serve(async (req) => {
         last_name: lastName.substring(0, 200),
         email: email.substring(0, 320),
         phone: phone || null,
-        source: 'google_ads',
-        status: 'new',
-        description: `Google Ads Lead Form submission. Campaign: ${leadData.campaign_id || body.campaign_id || 'unknown'}`,
+        agency_name: 'Google Ads Lead',
+        description: `Google Ads Lead Form. Campaign: ${leadData.campaign_id || body.campaign_id || 'unknown'}`,
       })
       .select('id')
       .single();
