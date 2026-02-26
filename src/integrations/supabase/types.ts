@@ -4235,6 +4235,7 @@ export type Database = {
           error_message: string | null
           id: string
           social_media_pack: Json | null
+          specialist: string
           started_at: string
           status: string
         }
@@ -4249,6 +4250,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           social_media_pack?: Json | null
+          specialist?: string
           started_at?: string
           status?: string
         }
@@ -4263,6 +4265,7 @@ export type Database = {
           error_message?: string | null
           id?: string
           social_media_pack?: Json | null
+          specialist?: string
           started_at?: string
           status?: string
         }
