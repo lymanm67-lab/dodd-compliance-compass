@@ -202,8 +202,32 @@ Return structured content with social media posts for LinkedIn, X/Twitter, and F
 
     console.log("Auto-generated blog post:", draft.title, "ID:", draft.id);
 
+    // Step 5: Auto-publish to social media
+    let socialResults = null;
+    if (generated.social_media_pack) {
+      try {
+        const publishUrl = `${supabaseUrl}/functions/v1/publish-social`;
+        const publishRes = await fetch(publishUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${supabaseKey}`,
+          },
+          body: JSON.stringify({
+            content_draft_id: draft.id,
+            platforms: ["twitter", "linkedin", "facebook"],
+            social_media_pack: generated.social_media_pack,
+          }),
+        });
+        socialResults = await publishRes.json();
+        console.log("Social media publish results:", JSON.stringify(socialResults));
+      } catch (socialErr) {
+        console.error("Social media publish error (non-fatal):", socialErr);
+      }
+    }
+
     return new Response(
-      JSON.stringify({ success: true, title: draft.title, id: draft.id }),
+      JSON.stringify({ success: true, title: draft.title, id: draft.id, social: socialResults }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (e) {
