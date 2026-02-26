@@ -245,15 +245,21 @@ export function ProductSchema({
     "@type": "Product",
     name,
     description,
+    image: "https://focusosapp.com/og-image.png",
     brand: {
-      "@type": "Organization",
-      name: "Focused Driven Compliance Advisors, LLC",
+      "@type": "Brand",
+      name: "FocusOS",
     },
     offers: {
       "@type": "Offer",
       price,
       priceCurrency,
       availability: "https://schema.org/InStock",
+      url: "https://focusosapp.com/pricing",
+      seller: {
+        "@type": "Organization",
+        name: "Focused Driven Compliance Advisors, LLC",
+      },
     },
     aggregateRating: {
       "@type": "AggregateRating",
