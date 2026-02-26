@@ -8,8 +8,9 @@ import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 import {
-  Bot, Play, Clock, CheckCircle2, XCircle, FileText,
-  Mail, Share2, Loader2, Calendar, TrendingUp,
+  Bot, Play, CheckCircle2, XCircle, FileText,
+  Mail, Share2, Loader2, Search, Megaphone,
+  TrendingUp, Clock,
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -18,9 +19,10 @@ interface MarketingRun {
   started_at: string;
   completed_at: string | null;
   status: string;
+  specialist: string;
   blog_post_id: string | null;
   email_campaign_id: string | null;
-  social_media_pack: { linkedin?: string; twitter?: string; facebook?: string } | null;
+  social_media_pack: Record<string, unknown> | null;
   blog_topic: string | null;
   email_subject: string | null;
   emails_sent: number | null;
@@ -28,9 +30,45 @@ interface MarketingRun {
   created_at: string;
 }
 
+const SPECIALISTS = [
+  {
+    id: "marketing" as const,
+    name: "Marketing Specialist",
+    description: "Creates and sends targeted email campaigns to all audiences",
+    icon: Mail,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
+  },
+  {
+    id: "pr" as const,
+    name: "PR Specialist",
+    description: "Writes press releases, announcements, and thought leadership",
+    icon: Megaphone,
+    color: "text-purple-500",
+    bgColor: "bg-purple-500/10",
+  },
+  {
+    id: "blog" as const,
+    name: "Blog Specialist",
+    description: "Publishes SEO-optimized articles with social media packs",
+    icon: FileText,
+    color: "text-emerald-500",
+    bgColor: "bg-emerald-500/10",
+  },
+  {
+    id: "seo" as const,
+    name: "SEO Specialist",
+    description: "Analyzes keywords, content gaps, and optimization opportunities",
+    icon: Search,
+    color: "text-amber-500",
+    bgColor: "bg-amber-500/10",
+  },
+] as const;
+
 export default function MarketingAgentPage() {
   const queryClient = useQueryClient();
   const [expandedRun, setExpandedRun] = useState<string | null>(null);
+  const [runningSpecialist, setRunningSpecialist] = useState<string | null>(null);
 
   const { data: runs, isLoading } = useQuery({
     queryKey: ["marketing-agent-runs"],
@@ -39,27 +77,31 @@ export default function MarketingAgentPage() {
         .from("marketing_agent_runs")
         .select("*")
         .order("created_at", { ascending: false })
-        .limit(20);
+        .limit(50);
       if (error) throw error;
       return data as unknown as MarketingRun[];
     },
   });
 
   const triggerMutation = useMutation({
-    mutationFn: async () => {
+    mutationFn: async (specialist: string) => {
+      setRunningSpecialist(specialist);
       const res = await supabase.functions.invoke("weekly-marketing-agent", {
-        body: { trigger: "manual" },
+        body: { specialist, trigger: "manual" },
       });
       if (res.error) throw new Error(res.error.message);
       return res.data;
     },
-    onSuccess: (data) => {
-      toast.success(`Marketing agent completed! Blog: "${data.blog_title}", ${data.emails_sent} emails sent.`);
+    onSuccess: (data, specialist) => {
+      const name = SPECIALISTS.find(s => s.id === specialist)?.name || specialist;
+      toast.success(`${name} completed successfully!`);
       queryClient.invalidateQueries({ queryKey: ["marketing-agent-runs"] });
+      setRunningSpecialist(null);
     },
     onError: (err) => {
-      toast.error(`Marketing agent failed: ${err.message}`);
+      toast.error(`Agent failed: ${err.message}`);
       queryClient.invalidateQueries({ queryKey: ["marketing-agent-runs"] });
+      setRunningSpecialist(null);
     },
   });
 
@@ -72,84 +114,96 @@ export default function MarketingAgentPage() {
     }
   };
 
+  const specialistBadge = (specialist: string) => {
+    const s = SPECIALISTS.find(sp => sp.id === specialist);
+    if (!s) return <Badge variant="outline">{specialist}</Badge>;
+    const Icon = s.icon;
+    return (
+      <Badge variant="outline" className={`gap-1 ${s.color}`}>
+        <Icon className="h-3 w-3" />
+        {s.name.split(" ")[0]}
+      </Badge>
+    );
+  };
+
+  const getRunsForSpecialist = (id: string) =>
+    runs?.filter(r => r.specialist === id) || [];
+
   return (
     <>
       <Helmet>
-        <title>Marketing Agent | FocusOS™</title>
+        <title>AI Employees | FocusOS™</title>
       </Helmet>
-      <div className="container mx-auto p-4 md:p-6 max-w-4xl space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <Bot className="h-6 w-6 text-accent" />
-              Weekly Marketing Agent
-            </h1>
-            <p className="text-muted-foreground text-sm mt-1">
-              Auto-generates blog posts, email campaigns, and social media content every Monday at 9 AM ET.
-            </p>
-          </div>
-          <Button
-            onClick={() => triggerMutation.mutate()}
-            disabled={triggerMutation.isPending}
-            className="gap-2"
-          >
-            {triggerMutation.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Play className="h-4 w-4" />
-            )}
-            Run Now
-          </Button>
+      <div className="container mx-auto p-4 md:p-6 max-w-5xl space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <Bot className="h-6 w-6 text-accent" />
+            AI Employees
+          </h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            Four AI specialists that auto-run every Monday at 9 AM ET. You can also trigger them manually.
+          </p>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card>
-            <CardContent className="pt-4 pb-4 flex items-center gap-3">
-              <FileText className="h-8 w-8 text-accent/70" />
-              <div>
-                <p className="text-2xl font-bold">{runs?.filter(r => r.status === "completed").length || 0}</p>
-                <p className="text-xs text-muted-foreground">Blog Posts Created</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4 pb-4 flex items-center gap-3">
-              <Mail className="h-8 w-8 text-accent/70" />
-              <div>
-                <p className="text-2xl font-bold">
-                  {runs?.reduce((sum, r) => sum + (r.emails_sent || 0), 0) || 0}
-                </p>
-                <p className="text-xs text-muted-foreground">Total Emails Sent</p>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="pt-4 pb-4 flex items-center gap-3">
-              <TrendingUp className="h-8 w-8 text-accent/70" />
-              <div>
-                <p className="text-2xl font-bold">{runs?.length || 0}</p>
-                <p className="text-xs text-muted-foreground">Total Runs</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        {/* Specialist Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {SPECIALISTS.map((spec) => {
+            const Icon = spec.icon;
+            const specRuns = getRunsForSpecialist(spec.id);
+            const lastRun = specRuns[0];
+            const completedCount = specRuns.filter(r => r.status === "completed").length;
+            const isRunning = runningSpecialist === spec.id;
 
-        {/* Schedule info */}
-        <Card className="bg-muted/30">
-          <CardContent className="py-3 flex items-center gap-2 text-sm">
-            <Calendar className="h-4 w-4 text-muted-foreground" />
-            <span className="text-muted-foreground">
-              Next scheduled run: <span className="font-medium text-foreground">Monday 9:00 AM ET</span>
-            </span>
-            <span className="text-muted-foreground mx-2">•</span>
-            <span className="text-muted-foreground">
-              Channels: <Badge variant="outline" className="text-xs mx-0.5">Blog</Badge>
-              <Badge variant="outline" className="text-xs mx-0.5">Email</Badge>
-              <Badge variant="outline" className="text-xs mx-0.5">Social</Badge>
-            </span>
-          </CardContent>
-        </Card>
+            return (
+              <Card key={spec.id} className="relative overflow-hidden">
+                <div className={`absolute top-0 left-0 w-1 h-full ${spec.bgColor.replace("/10", "")}`} />
+                <CardHeader className="pb-2">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className={`p-2.5 rounded-lg ${spec.bgColor}`}>
+                        <Icon className={`h-5 w-5 ${spec.color}`} />
+                      </div>
+                      <div>
+                        <CardTitle className="text-base">{spec.name}</CardTitle>
+                        <p className="text-xs text-muted-foreground mt-0.5">{spec.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                      <span className="flex items-center gap-1">
+                        <TrendingUp className="h-3 w-3" />
+                        {completedCount} runs
+                      </span>
+                      {lastRun && (
+                        <span className="flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          {format(new Date(lastRun.started_at), "MMM d")}
+                        </span>
+                      )}
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="gap-1.5 h-8"
+                      disabled={isRunning}
+                      onClick={() => triggerMutation.mutate(spec.id)}
+                    >
+                      {isRunning ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Play className="h-3.5 w-3.5" />
+                      )}
+                      {isRunning ? "Running..." : "Run"}
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
 
         {/* Run History */}
         <div className="space-y-3">
@@ -165,7 +219,7 @@ export default function MarketingAgentPage() {
             <Card>
               <CardContent className="py-12 text-center text-muted-foreground">
                 <Bot className="h-12 w-12 mx-auto mb-3 opacity-30" />
-                <p>No runs yet. Click "Run Now" to trigger the first marketing cycle.</p>
+                <p>No runs yet. Click "Run" on any specialist to get started.</p>
               </CardContent>
             </Card>
           )}
@@ -176,21 +230,22 @@ export default function MarketingAgentPage() {
               className="cursor-pointer hover:bg-muted/30 transition-colors"
               onClick={() => setExpandedRun(expandedRun === run.id ? null : run.id)}
             >
-              <CardContent className="py-4">
+              <CardContent className="py-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     {statusIcon(run.status)}
                     <div>
-                      <p className="font-medium text-sm">{run.blog_topic || "Marketing Run"}</p>
+                      <p className="font-medium text-sm">{run.blog_topic || "Agent Run"}</p>
                       <p className="text-xs text-muted-foreground">
                         {format(new Date(run.started_at), "MMM d, yyyy 'at' h:mm a")}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
+                    {specialistBadge(run.specialist)}
                     {run.emails_sent != null && run.emails_sent > 0 && (
                       <Badge variant="secondary" className="text-xs">
-                        <Mail className="h-3 w-3 mr-1" />{run.emails_sent} sent
+                        <Mail className="h-3 w-3 mr-1" />{run.emails_sent}
                       </Badge>
                     )}
                     <Badge variant={run.status === "completed" ? "default" : run.status === "failed" ? "destructive" : "secondary"}>
@@ -214,24 +269,42 @@ export default function MarketingAgentPage() {
                     {run.social_media_pack && (
                       <div className="space-y-2">
                         <p className="text-sm font-medium flex items-center gap-1">
-                          <Share2 className="h-3.5 w-3.5" /> Social Media Pack
+                          <Share2 className="h-3.5 w-3.5" /> Output
                         </p>
-                        {run.social_media_pack.linkedin && (
+                        {/* Social pack for blog/PR */}
+                        {(run.social_media_pack as Record<string, string>).linkedin && (
+                          <>
+                            {(["linkedin", "twitter", "facebook"] as const).map((platform) => {
+                              const text = (run.social_media_pack as Record<string, string>)?.[platform];
+                              if (!text) return null;
+                              return (
+                                <div key={platform} className="bg-muted/50 p-3 rounded text-xs">
+                                  <p className="font-medium text-muted-foreground mb-1 capitalize">{platform === "twitter" ? "X / Twitter" : platform}</p>
+                                  <p className="whitespace-pre-wrap">{text}</p>
+                                </div>
+                              );
+                            })}
+                          </>
+                        )}
+                        {/* SEO output */}
+                        {(run.social_media_pack as Record<string, unknown>).summary && (
                           <div className="bg-muted/50 p-3 rounded text-xs">
-                            <p className="font-medium text-muted-foreground mb-1">LinkedIn</p>
-                            <p className="whitespace-pre-wrap">{run.social_media_pack.linkedin}</p>
+                            <p className="font-medium text-muted-foreground mb-1">SEO Summary</p>
+                            <p className="whitespace-pre-wrap">{(run.social_media_pack as Record<string, string>).summary}</p>
                           </div>
                         )}
-                        {run.social_media_pack.twitter && (
+                        {(run.social_media_pack as Record<string, unknown>).keyword_opportunities && (
                           <div className="bg-muted/50 p-3 rounded text-xs">
-                            <p className="font-medium text-muted-foreground mb-1">X / Twitter</p>
-                            <p className="whitespace-pre-wrap">{run.social_media_pack.twitter}</p>
-                          </div>
-                        )}
-                        {run.social_media_pack.facebook && (
-                          <div className="bg-muted/50 p-3 rounded text-xs">
-                            <p className="font-medium text-muted-foreground mb-1">Facebook</p>
-                            <p className="whitespace-pre-wrap">{run.social_media_pack.facebook}</p>
+                            <p className="font-medium text-muted-foreground mb-1">Keyword Opportunities</p>
+                            <div className="space-y-1 mt-1">
+                              {((run.social_media_pack as Record<string, { keyword: string; priority: string; difficulty: string }[]>).keyword_opportunities || []).map((kw, i) => (
+                                <div key={i} className="flex items-center gap-2">
+                                  <Badge variant="outline" className="text-[10px]">{kw.priority}</Badge>
+                                  <span>{kw.keyword}</span>
+                                  <span className="text-muted-foreground">({kw.difficulty})</span>
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         )}
                       </div>
