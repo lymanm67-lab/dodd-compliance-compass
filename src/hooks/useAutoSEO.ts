@@ -54,7 +54,8 @@ export function useAutoSEO() {
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute("href", `${SITE_ORIGIN}${location.pathname}`);
+    const path = location.pathname === "/" ? "/" : location.pathname.replace(/\/$/, "");
+    canonical.setAttribute("href", `${SITE_ORIGIN}${path}`);
 
     // Update og:url
     let ogUrl = document.querySelector('meta[property="og:url"]');
@@ -63,7 +64,7 @@ export function useAutoSEO() {
       ogUrl.setAttribute("property", "og:url");
       document.head.appendChild(ogUrl);
     }
-    ogUrl.setAttribute("content", `${SITE_ORIGIN}${location.pathname}`);
+    ogUrl.setAttribute("content", `${SITE_ORIGIN}${path}`);
 
     // Apply page-specific SEO if mapped
     const seoKey = ROUTE_SEO_MAP[location.pathname];
