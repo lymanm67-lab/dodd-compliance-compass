@@ -279,7 +279,20 @@ export default function MarketingAgentPage() {
                               if (!text) return null;
                               return (
                                 <div key={platform} className="bg-muted/50 p-3 rounded text-xs">
-                                  <p className="font-medium text-muted-foreground mb-1 capitalize">{platform === "twitter" ? "X / Twitter" : platform}</p>
+                                  <div className="flex items-center justify-between mb-1">
+                                    <p className="font-medium text-muted-foreground capitalize">{platform === "twitter" ? "𝕏 / Twitter" : platform}</p>
+                                    <div className="flex gap-1">
+                                      <Button variant="ghost" size="sm" className="h-6 text-[10px] px-2" onClick={() => { navigator.clipboard.writeText(text); toast.success(`${platform} post copied!`); }}>Copy</Button>
+                                      <Button variant="outline" size="sm" className="h-6 text-[10px] px-2 gap-1" onClick={() => {
+                                        const shareUrl = platform === "linkedin"
+                                          ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://focusosapp.com")}`
+                                          : platform === "twitter"
+                                          ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`
+                                          : `https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(text)}`;
+                                        window.open(shareUrl, "_blank", "width=600,height=400");
+                                      }}><Share2 className="h-3 w-3" /> Share</Button>
+                                    </div>
+                                  </div>
                                   <p className="whitespace-pre-wrap">{text}</p>
                                 </div>
                               );
