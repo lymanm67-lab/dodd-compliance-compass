@@ -166,6 +166,7 @@ const GroupCoachingPage = lazy(() => import("./pages/GroupCoachingPage"));
 const DigitalLaborPage = lazy(() => import("./pages/DigitalLaborPage"));
 const SecurityDocumentationPage = lazy(() => import("./pages/SecurityDocumentationPage"));
 const ContentAgentPage = lazy(() => import("./pages/ContentAgentPage"));
+const MarketingAgentPage = lazy(() => import("./pages/MarketingAgentPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const VideoWorkerPage = lazy(() => import("./pages/VideoWorkerPage"));
 const YouTubeCallbackPage = lazy(() => import("./pages/YouTubeCallbackPage"));
@@ -342,6 +343,7 @@ function AnimatedRoutes() {
                 <Route path="/white-label" element={<WhiteLabelPage />} />
                 <Route path="/digital-labor" element={<DigitalLaborPage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />
+                <Route path="/marketing-agent" element={<MarketingAgentPage />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPage />} />
                 <Route path="/video-worker" element={<VideoWorkerPage />} />

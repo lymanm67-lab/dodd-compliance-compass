@@ -4223,6 +4223,51 @@ export type Database = {
         }
         Relationships: []
       }
+      marketing_agent_runs: {
+        Row: {
+          blog_post_id: string | null
+          blog_topic: string | null
+          completed_at: string | null
+          created_at: string
+          email_campaign_id: string | null
+          email_subject: string | null
+          emails_sent: number | null
+          error_message: string | null
+          id: string
+          social_media_pack: Json | null
+          started_at: string
+          status: string
+        }
+        Insert: {
+          blog_post_id?: string | null
+          blog_topic?: string | null
+          completed_at?: string | null
+          created_at?: string
+          email_campaign_id?: string | null
+          email_subject?: string | null
+          emails_sent?: number | null
+          error_message?: string | null
+          id?: string
+          social_media_pack?: Json | null
+          started_at?: string
+          status?: string
+        }
+        Update: {
+          blog_post_id?: string | null
+          blog_topic?: string | null
+          completed_at?: string | null
+          created_at?: string
+          email_campaign_id?: string | null
+          email_subject?: string | null
+          emails_sent?: number | null
+          error_message?: string | null
+          id?: string
+          social_media_pack?: Json | null
+          started_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
       mco_credentialing: {
         Row: {
           application_date: string | null
