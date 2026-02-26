@@ -33,7 +33,7 @@ interface MarketingRun {
 const SPECIALISTS = [
   {
     id: "marketing" as const,
-    name: "Marketing Specialist",
+    name: "Mara — Marketing",
     description: "Creates and sends targeted email campaigns to all audiences",
     icon: Mail,
     color: "text-blue-500",
@@ -41,7 +41,7 @@ const SPECIALISTS = [
   },
   {
     id: "pr" as const,
-    name: "PR Specialist",
+    name: "Preston — PR",
     description: "Writes press releases, announcements, and thought leadership",
     icon: Megaphone,
     color: "text-purple-500",
@@ -49,7 +49,7 @@ const SPECIALISTS = [
   },
   {
     id: "blog" as const,
-    name: "Blog Specialist",
+    name: "Blake — Blog",
     description: "Publishes SEO-optimized articles with social media packs",
     icon: FileText,
     color: "text-emerald-500",
@@ -57,7 +57,7 @@ const SPECIALISTS = [
   },
   {
     id: "seo" as const,
-    name: "SEO Specialist",
+    name: "Sierra — SEO",
     description: "Analyzes keywords, content gaps, and optimization opportunities",
     icon: Search,
     color: "text-amber-500",
