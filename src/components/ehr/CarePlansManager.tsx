@@ -119,6 +119,7 @@ export function CarePlansManager() {
 
   return (
     <>
+    <Card>
       <CardHeader>
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <CardTitle>Care Plans</CardTitle>
