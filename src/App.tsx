@@ -24,6 +24,7 @@ import { PushNotificationOptIn } from "@/components/PushNotificationOptIn";
 import { RateReviewPrompt } from "@/components/RateReviewPrompt";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
+import { useSessionTimeout } from "@/hooks/useSessionTimeout";
 import { Loader2 } from "lucide-react";
 
 // Keep critical-path pages eagerly loaded
@@ -227,6 +228,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const location = useLocation();
   useAutoSEO();
+  useSessionTimeout();
   
   const noSidebarRoutes = [
     '/ad-lander',
