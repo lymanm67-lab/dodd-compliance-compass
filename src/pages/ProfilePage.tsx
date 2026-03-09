@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { DataExportCard } from "@/components/DataExportCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -450,6 +451,9 @@ export default function ProfilePage() {
               </Card>
             </TabsContent>
           </Tabs>
+
+          {/* Data Export (GDPR) */}
+          <DataExportCard />
 
           {/* Save Button */}
           <div className="flex justify-end mt-8">

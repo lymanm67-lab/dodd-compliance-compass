@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier, type NavCategory } from "@/config/navigation";
+import { useChangelogBadge } from "@/hooks/useChangelogBadge";
 import { isRouteVisibleForProvider } from "@/config/providerNavMapping";
 import { useProviderType } from "@/hooks/useProviderType";
 import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
@@ -83,6 +84,7 @@ export function AppSidebar() {
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
   const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
+  const { hasNew: hasNewChangelog, markSeen: markChangelogSeen } = useChangelogBadge();
 
   // Filter navigation categories based on presentation mode AND provider type
   const filteredCategories = navCategories.map(category => {
@@ -271,12 +273,17 @@ export function AppSidebar() {
                                   isActive={isItemActive}
                                   tooltip={item.label}
                                 >
-                                  <Link to={item.href}>
+                                  <Link to={item.href} onClick={item.href === "/changelog" ? markChangelogSeen : undefined}>
                                     {/* Show checkmark for completed Agency Setup */}
                                     {item.href === "/welcome" && isAgencySetupCompleted ? (
                                       <CheckCircle2 className="text-primary" />
                                     ) : (
-                                      <item.icon className={item.iconColor} />
+                                      <div className="relative">
+                                        <item.icon className={item.iconColor} />
+                                        {item.href === "/changelog" && hasNewChangelog && (
+                                          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-destructive animate-pulse" />
+                                        )}
+                                      </div>
                                     )}
                                     <span className="flex-1">{item.label}</span>
                                     {!isCollapsed && (
