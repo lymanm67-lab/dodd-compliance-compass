@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.lovable.5fee2fa3b5ed4c77a25f5425e457197e",
+      "sha256_cert_fingerprints": [
+        "PLACEHOLDER:REPLACE_WITH_YOUR_SIGNING_KEY_SHA256"
+      ]
+    }
+  }
+]

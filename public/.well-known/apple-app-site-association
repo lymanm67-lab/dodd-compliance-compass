@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TEAMID.app.lovable.5fee2fa3b5ed4c77a25f5425e457197e",
+        "paths": [
+          "/evv/*",
+          "/scheduling/*",
+          "/billing/*",
+          "/ehr/*",
+          "/site-prep",
+          "/training-matrix",
+          "/certifications",
+          "/digital-labor",
+          "/profile",
+          "/notifications"
+        ]
+      }
+    ]
+  }
+}
