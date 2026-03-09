@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier, type NavCategory } from "@/config/navigation";
+import { useChangelogBadge } from "@/hooks/useChangelogBadge";
 import { isRouteVisibleForProvider } from "@/config/providerNavMapping";
 import { useProviderType } from "@/hooks/useProviderType";
 import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
