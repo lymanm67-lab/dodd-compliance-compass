@@ -19,6 +19,9 @@ import { AppLayout } from "@/components/AppLayout";
 import { FloGlobalCoach } from "@/components/FloGlobalCoach";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { ReEngagementNudge } from "@/components/ReEngagementNudge";
+import { OnboardingTour } from "@/components/OnboardingTour";
+import { PushNotificationOptIn } from "@/components/PushNotificationOptIn";
+import { RateReviewPrompt } from "@/components/RateReviewPrompt";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { Loader2 } from "lucide-react";
@@ -504,6 +507,9 @@ const App = () => (
                             <FloGlobalCoach />
                             <ExitIntentPopup />
                             <ReEngagementNudge />
+                            <OnboardingTour />
+                            <PushNotificationOptIn />
+                            <RateReviewPrompt />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
                       </DemoProvider>
