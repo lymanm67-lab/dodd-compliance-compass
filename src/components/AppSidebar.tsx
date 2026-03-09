@@ -84,6 +84,7 @@ export function AppSidebar() {
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
   const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
+  const { hasNew: hasNewChangelog, markSeen: markChangelogSeen } = useChangelogBadge();
 
   // Filter navigation categories based on presentation mode AND provider type
   const filteredCategories = navCategories.map(category => {
