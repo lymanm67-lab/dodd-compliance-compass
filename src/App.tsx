@@ -507,6 +507,9 @@ const App = () => (
                             <FloGlobalCoach />
                             <ExitIntentPopup />
                             <ReEngagementNudge />
+                            <OnboardingTour />
+                            <PushNotificationOptIn />
+                            <RateReviewPrompt />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
                       </DemoProvider>
