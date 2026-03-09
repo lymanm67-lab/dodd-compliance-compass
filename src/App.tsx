@@ -513,6 +513,7 @@ const App = () => (
                             <OnboardingTour />
                             <PushNotificationOptIn />
                             <RateReviewPrompt />
+                            <KeyboardShortcutsModal />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
                       </DemoProvider>
