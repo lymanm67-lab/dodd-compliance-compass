@@ -38,6 +38,7 @@ const ROUTE_SEO_MAP: Record<string, keyof typeof pagesSEO> = {
   "/live-polls": "livePoll",
   "/roadmap": "platformRoadmap",
   "/command-center": "commandCenter",
+  "/scheduling": "commandCenter",
 };
 
 const SITE_NAME = "FocusOS™ DODD Compliance Platform";

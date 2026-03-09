@@ -8,10 +8,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Plus, Search, ClipboardList, Target, CheckCircle2 } from "lucide-react";
+import { Plus, Search, ClipboardList, Target, CheckCircle2, PenLine } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { SignatureCapture } from "./SignatureCapture";
 
 export function CarePlansManager() {
   const { user } = useAuth();
@@ -20,6 +21,8 @@ export function CarePlansManager() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [signatureDialogPlan, setSignatureDialogPlan] = useState<any | null>(null);
+  const [signatures, setSignatures] = useState<Record<string, { signerName: string; timestamp: string }>>({});
   const [formData, setFormData] = useState({
     individual_id: "",
     plan_type: "",
@@ -115,6 +118,7 @@ export function CarePlansManager() {
   );
 
   return (
+    <>
     <Card>
       <CardHeader>
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -254,6 +258,7 @@ export function CarePlansManager() {
                 <TableHead>Effective</TableHead>
                 <TableHead>Review Date</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead>Signature</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -275,6 +280,17 @@ export function CarePlansManager() {
                       {plan.status}
                     </Badge>
                   </TableCell>
+                  <TableCell>
+                    {signatures[plan.id] ? (
+                      <Badge variant="default" className="bg-green-600 gap-1">
+                        <CheckCircle2 className="h-3 w-3" />Signed
+                      </Badge>
+                    ) : (
+                      <Button size="sm" variant="outline" onClick={() => setSignatureDialogPlan(plan)}>
+                        <PenLine className="h-3 w-3 mr-1" />Sign
+                      </Button>
+                    )}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -282,5 +298,24 @@ export function CarePlansManager() {
         )}
       </CardContent>
     </Card>
+
+    {/* E-Signature Dialog */}
+    <Dialog open={!!signatureDialogPlan} onOpenChange={(open) => !open && setSignatureDialogPlan(null)}>
+      <DialogContent className="max-w-xl">
+        <DialogHeader>
+          <DialogTitle>Sign Care Plan: {signatureDialogPlan?.plan_name}</DialogTitle>
+        </DialogHeader>
+        <SignatureCapture
+          signerRole="Care Plan Authorizer"
+          onSign={(sig) => {
+            setSignatures((prev) => ({ ...prev, [signatureDialogPlan!.id]: sig }));
+            toast.success("Care plan signed and authorized successfully");
+            setSignatureDialogPlan(null);
+          }}
+          onCancel={() => setSignatureDialogPlan(null)}
+        />
+      </DialogContent>
+    </Dialog>
+    </>
   );
 }
