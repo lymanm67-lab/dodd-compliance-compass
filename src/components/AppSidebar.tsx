@@ -273,12 +273,17 @@ export function AppSidebar() {
                                   isActive={isItemActive}
                                   tooltip={item.label}
                                 >
-                                  <Link to={item.href}>
+                                  <Link to={item.href} onClick={item.href === "/changelog" ? markChangelogSeen : undefined}>
                                     {/* Show checkmark for completed Agency Setup */}
                                     {item.href === "/welcome" && isAgencySetupCompleted ? (
                                       <CheckCircle2 className="text-primary" />
                                     ) : (
-                                      <item.icon className={item.iconColor} />
+                                      <div className="relative">
+                                        <item.icon className={item.iconColor} />
+                                        {item.href === "/changelog" && hasNewChangelog && (
+                                          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-destructive animate-pulse" />
+                                        )}
+                                      </div>
                                     )}
                                     <span className="flex-1">{item.label}</span>
                                     {!isCollapsed && (
