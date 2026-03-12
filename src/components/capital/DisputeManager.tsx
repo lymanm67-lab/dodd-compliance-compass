@@ -128,6 +128,65 @@ export function DisputeManager() {
         </TabsContent>
 
         <TabsContent value="letters">
+          <Card className="mb-4">
+            <CardHeader>
+              <CardTitle className="text-sm">Online Dispute Portals</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">
+                File disputes directly with each bureau through their official online consumer dispute portals.
+                Online disputes are processed faster but may have fewer consumer protections than mail disputes.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <a
+                  href="https://www.equifax.com/personal/credit-report-services/credit-dispute/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-accent/50 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center flex-shrink-0">
+                    <FileText className="h-5 w-5 text-red-400" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm">Equifax</p>
+                    <p className="text-xs text-muted-foreground truncate">equifax.com/credit-dispute</p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                </a>
+                <a
+                  href="https://www.experian.com/disputes/main.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-accent/50 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center flex-shrink-0">
+                    <FileText className="h-5 w-5 text-purple-400" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm">Experian</p>
+                    <p className="text-xs text-muted-foreground truncate">experian.com/disputes</p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                </a>
+                <a
+                  href="https://dispute.transunion.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:bg-accent/50 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                    <FileText className="h-5 w-5 text-green-400" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm">TransUnion</p>
+                    <p className="text-xs text-muted-foreground truncate">dispute.transunion.com</p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                </a>
+              </div>
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <CardTitle className="text-sm">FCRA Dispute Letter Generator</CardTitle>
