@@ -9,8 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
-import { Textarea } from "@/components/ui/textarea";
-import { Upload, FileText, Plus, AlertCircle, CheckCircle, Clock, Bell, TrendingUp, Download } from "lucide-react";
+import { Upload, FileText, Plus, CheckCircle, Bell, TrendingUp, Download, ExternalLink, Zap, Info } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -20,18 +19,136 @@ import { format, differenceInDays } from "date-fns";
 const ACCOUNT_TYPES = ["revolving", "installment", "mortgage", "collection", "student_loan", "auto_loan", "other"];
 const ACCOUNT_STATUSES = ["current", "late", "collection", "charge-off", "paid", "closed"];
 
-const BUREAU_DETECT_PATTERNS: Record<string, RegExp[]> = {
+const BUREAU_DETECT_CONTENT: Record<string, RegExp[]> = {
   equifax: [/equifax/i, /eqfx/i, /EFX/i],
   experian: [/experian/i, /EXPN/i],
   transunion: [/transunion/i, /trans union/i, /TU/i],
 };
 
-function detectBureau(content: string): string | null {
-  for (const [bureau, patterns] of Object.entries(BUREAU_DETECT_PATTERNS)) {
+const BUREAU_DETECT_FILENAME: Record<string, RegExp[]> = {
+  equifax: [/equifax/i, /eqfx/i, /efx/i],
+  experian: [/experian/i, /expn/i, /exp_report/i],
+  transunion: [/transunion/i, /trans_union/i, /tu_report/i],
+};
+
+function detectBureauFromFilename(filename: string): string | null {
+  for (const [bureau, patterns] of Object.entries(BUREAU_DETECT_FILENAME)) {
+    if (patterns.some((p) => p.test(filename))) return bureau;
+  }
+  return null;
+}
+
+function detectBureauFromContent(content: string): string | null {
+  for (const [bureau, patterns] of Object.entries(BUREAU_DETECT_CONTENT)) {
     if (patterns.some((p) => p.test(content))) return bureau;
   }
   return null;
 }
+
+const FREE_REPORT_SOURCES = [
+  {
+    name: "AnnualCreditReport.com",
+    desc: "Official federally mandated site — free weekly reports from all 3 bureaus. The gold standard for free reports.",
+    url: "https://www.annualcreditreport.com",
+    bureaus: ["Equifax", "Experian", "TransUnion"],
+    formats: "PDF / HTML",
+    highlight: true,
+    steps: [
+      "Visit AnnualCreditReport.com and click \"Request your free credit reports\"",
+      "Complete identity verification (name, SSN, DOB, address)",
+      "Select all 3 bureaus or one at a time",
+      "Choose \"Download\" or \"Print\" — select HTML for best AI parsing",
+      "Save the file and upload it here",
+    ],
+  },
+  {
+    name: "Credit Karma",
+    desc: "Free TransUnion & Equifax reports updated weekly, plus VantageScore 3.0 tracking.",
+    url: "https://www.creditkarma.com",
+    bureaus: ["TransUnion", "Equifax"],
+    formats: "PDF",
+    highlight: false,
+    steps: [
+      "Log in to Credit Karma (free account)",
+      "Go to \"Credit Reports\" in the menu",
+      "Select TransUnion or Equifax tab",
+      "Click the download/print icon to save as PDF",
+      "Upload the PDF here",
+    ],
+  },
+  {
+    name: "Experian Free",
+    desc: "Free Experian report + FICO Score 8, updated monthly. Includes dark web monitoring.",
+    url: "https://www.experian.com/consumer-products/free-credit-report.html",
+    bureaus: ["Experian"],
+    formats: "PDF",
+    highlight: false,
+    steps: [
+      "Create a free Experian account",
+      "Navigate to \"My Credit Report\"",
+      "Click \"View Report\" then \"Download\" or use browser print-to-PDF",
+      "Upload the PDF here",
+    ],
+  },
+  {
+    name: "Equifax Core Credit",
+    desc: "Free monthly Equifax report with VantageScore 3.0 and score change alerts.",
+    url: "https://www.equifax.com/personal/products/credit/free-credit-report/",
+    bureaus: ["Equifax"],
+    formats: "PDF",
+    highlight: false,
+    steps: [
+      "Sign up for free myEquifax account",
+      "Go to \"Get My Free Credit Report\"",
+      "Download or print the report as PDF",
+      "Upload the file here",
+    ],
+  },
+  {
+    name: "TransUnion Free",
+    desc: "Free TransUnion report with credit lock features and identity monitoring.",
+    url: "https://www.transunion.com/free-credit-report",
+    bureaus: ["TransUnion"],
+    formats: "PDF",
+    highlight: false,
+    steps: [
+      "Create a free TransUnion account",
+      "Navigate to \"View Credit Report\"",
+      "Download or print-to-PDF",
+      "Upload the file here",
+    ],
+  },
+  {
+    name: "NerdWallet",
+    desc: "Free TransUnion credit report and VantageScore with weekly updates and financial recommendations.",
+    url: "https://www.nerdwallet.com/lp/free-credit-score",
+    bureaus: ["TransUnion"],
+    formats: "PDF",
+    highlight: false,
+    steps: [
+      "Sign up for a free NerdWallet account",
+      "Go to \"Credit Score\" section",
+      "Click \"View full report\" for detailed TransUnion data",
+      "Use browser print-to-PDF to save",
+      "Upload the PDF here",
+    ],
+  },
+  {
+    name: "Credit Union / Bank Portal",
+    desc: "Most credit unions (Navy Federal, PenFed, Alliant, USAA) and major banks (Chase, BofA, Discover, Capital One) provide free FICO scores and downloadable reports through online banking.",
+    url: "",
+    bureaus: ["Varies"],
+    formats: "PDF",
+    highlight: false,
+    steps: [
+      "Log into your credit union or bank's online portal",
+      "Look for \"Credit Score\", \"Credit Report\", or \"FICO Score\" section",
+      "Download or export the report (usually PDF)",
+      "If no download option, use browser print → Save as PDF",
+      "Upload the file here",
+    ],
+  },
+];
 
 export function CreditReportImporter() {
   const { user } = useAuth();
@@ -42,6 +159,7 @@ export function CreditReportImporter() {
   const [selectedBureau, setSelectedBureau] = useState("auto");
   const [showManualEntry, setShowManualEntry] = useState(false);
   const [showBulkImport, setShowBulkImport] = useState(false);
+  const [expandedSource, setExpandedSource] = useState<string | null>(null);
   const [manualForm, setManualForm] = useState({
     account_name: "", account_number: "", account_type: "revolving", account_status: "current",
     balance: "", monthly_payment: "", date_opened: "", bureau: "equifax",
@@ -86,30 +204,33 @@ export function CreditReportImporter() {
     setParseProgress(10);
 
     try {
-      // Read content for bureau detection
       let fileContent = "";
       if (ext !== "pdf") {
         fileContent = await file.text();
       }
 
-      // Auto-detect bureau
+      // Auto-detect bureau: filename first, then content
       let bureau = selectedBureau !== "auto" ? selectedBureau : null;
-      if (!bureau && fileContent) {
-        bureau = detectBureau(fileContent);
-        if (bureau) toast.info(`Auto-detected bureau: ${bureau.charAt(0).toUpperCase() + bureau.slice(1)}`);
+      if (!bureau) {
+        bureau = detectBureauFromFilename(file.name);
+        if (bureau) {
+          toast.info(`Auto-detected bureau from filename: ${bureau.charAt(0).toUpperCase() + bureau.slice(1)}`);
+        }
       }
-      if (!bureau) bureau = "equifax"; // fallback
+      if (!bureau && fileContent) {
+        bureau = detectBureauFromContent(fileContent);
+        if (bureau) toast.info(`Auto-detected bureau from content: ${bureau.charAt(0).toUpperCase() + bureau.slice(1)}`);
+      }
+      if (!bureau) bureau = "equifax";
 
       setParseProgress(25);
 
-      // Upload file
       const path = `credit-reports/${user.id}/${Date.now()}_${file.name}`;
       const { error: storageError } = await supabase.storage.from("documents").upload(path, file);
       if (storageError) throw storageError;
 
       setParseProgress(40);
 
-      // Create report record
       const { data: reportData, error: insertError } = await supabase
         .from("credit_reports")
         .insert({ user_id: user.id, bureau, file_name: file.name, file_path: path, status: "uploaded" })
@@ -120,7 +241,6 @@ export function CreditReportImporter() {
       queryClient.invalidateQueries({ queryKey: ["credit-reports"] });
       setParseProgress(50);
 
-      // AI parse for text-based files
       if (["csv", "json", "txt", "html"].includes(ext || "")) {
         toast.info("AI parsing in progress...");
         setParseProgress(60);
@@ -222,12 +342,10 @@ export function CreditReportImporter() {
     }
   };
 
-  // Re-upload monitoring
   const latestReport = reports[0];
   const daysSinceUpload = latestReport ? differenceInDays(new Date(), new Date(latestReport.created_at)) : null;
   const needsReupload = daysSinceUpload !== null && daysSinceUpload > 30;
 
-  // Score tracking over time
   const reportsByMonth = reports.reduce((acc: Record<string, number>, r: any) => {
     const month = format(new Date(r.created_at), "MMM yyyy");
     acc[month] = (acc[month] || 0) + 1;
@@ -253,331 +371,365 @@ export function CreditReportImporter() {
         </Card>
       )}
 
-      {/* Free Credit Report Sources */}
-      <Card className="border-emerald-500/20 bg-emerald-500/5">
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm flex items-center gap-2">
-            🆓 Get Your Free Credit Reports
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-xs text-muted-foreground">
-            Download your reports for free from these sources, then upload them here for AI-powered analysis.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {[
-              {
-                name: "AnnualCreditReport.com",
-                desc: "Official federally mandated site — free weekly reports from all 3 bureaus",
-                url: "https://www.annualcreditreport.com",
-                bureaus: ["Equifax", "Experian", "TransUnion"],
-                format: "PDF / HTML",
-                highlight: true,
-              },
-              {
-                name: "Credit Karma",
-                desc: "Free TransUnion & Equifax reports + VantageScore updates",
-                url: "https://www.creditkarma.com",
-                bureaus: ["TransUnion", "Equifax"],
-                format: "PDF",
-                highlight: false,
-              },
-              {
-                name: "Experian Free",
-                desc: "Free Experian report + FICO Score 8 — updated monthly",
-                url: "https://www.experian.com/consumer-products/free-credit-report.html",
-                bureaus: ["Experian"],
-                format: "PDF",
-                highlight: false,
-              },
-              {
-                name: "Equifax Core Credit",
-                desc: "Free monthly Equifax report with score tracking",
-                url: "https://www.equifax.com/personal/products/credit/free-credit-report/",
-                bureaus: ["Equifax"],
-                format: "PDF",
-                highlight: false,
-              },
-              {
-                name: "TransUnion Free",
-                desc: "Free TransUnion report — can also freeze/unfreeze credit",
-                url: "https://www.transunion.com/free-credit-report",
-                bureaus: ["TransUnion"],
-                format: "PDF",
-                highlight: false,
-              },
-              {
-                name: "Your Credit Union / Bank",
-                desc: "Many credit unions (e.g., Navy Federal, PenFed, Alliant) and banks offer free FICO scores and downloadable credit reports through online banking",
-                url: "",
-                bureaus: ["Varies"],
-                format: "PDF",
-                highlight: false,
-              },
-            ].map((source) => (
+      {/* Quick Upload Banner */}
+      <Card className="bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20">
+        <CardContent className="pt-4 pb-4">
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
+            <div className="flex items-center gap-3 flex-1">
+              <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                <Zap className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <div className="text-sm font-semibold">Quick Upload — Auto Bureau Detection</div>
+                <div className="text-xs text-muted-foreground">
+                  Drop any credit report file and we'll detect the bureau from the filename and content automatically.
+                </div>
+              </div>
+            </div>
+            <label className="shrink-0">
+              <Button size="sm" asChild>
+                <span><Upload className="h-4 w-4 mr-1" /> Upload Report</span>
+              </Button>
+              <Input type="file" className="hidden" accept=".pdf,.csv,.json,.html,.txt" onChange={handleFileInput} />
+            </label>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Main Tabs */}
+      <Tabs defaultValue="upload" className="w-full">
+        <TabsList className="w-full grid grid-cols-4">
+          <TabsTrigger value="upload" className="text-xs"><Upload className="h-3 w-3 mr-1" /> Upload</TabsTrigger>
+          <TabsTrigger value="free-reports" className="text-xs"><ExternalLink className="h-3 w-3 mr-1" /> Get Free Reports</TabsTrigger>
+          <TabsTrigger value="manual" className="text-xs"><Plus className="h-3 w-3 mr-1" /> Manual / Bulk</TabsTrigger>
+          <TabsTrigger value="history" className="text-xs"><FileText className="h-3 w-3 mr-1" /> History</TabsTrigger>
+        </TabsList>
+
+        {/* Upload Tab */}
+        <TabsContent value="upload" className="space-y-4 mt-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Upload className="h-5 w-5 text-emerald-400" />
+                Upload Credit Report
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex gap-2 items-end">
+                <div className="flex-1">
+                  <Label>Bureau (or Auto-Detect)</Label>
+                  <Select value={selectedBureau} onValueChange={setSelectedBureau}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="auto">🔍 Auto-Detect from filename & content</SelectItem>
+                      <SelectItem value="equifax">Equifax</SelectItem>
+                      <SelectItem value="experian">Experian</SelectItem>
+                      <SelectItem value="transunion">TransUnion</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Drag & Drop Zone */}
               <div
-                key={source.name}
-                className={`p-3 rounded-lg border text-xs space-y-1 ${source.highlight ? "border-emerald-500/40 bg-emerald-500/10" : "border-border"}`}
+                onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={handleDrop}
+                className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}
               >
-                <div className="font-semibold text-sm flex items-center gap-1">
-                  {source.highlight && <span>⭐</span>}
-                  {source.name}
+                <Upload className={`h-10 w-10 mx-auto mb-3 ${dragOver ? "text-primary" : "text-muted-foreground"}`} />
+                <div className="text-sm font-medium mb-1">
+                  {uploading ? "Processing..." : "Drag & drop your credit report here"}
                 </div>
-                <p className="text-muted-foreground leading-relaxed">{source.desc}</p>
-                <div className="flex items-center gap-2 flex-wrap pt-1">
-                  {source.bureaus.map((b) => (
-                    <Badge key={b} variant="secondary" className="text-[10px] px-1.5 py-0">{b}</Badge>
-                  ))}
-                  <Badge variant="outline" className="text-[10px] px-1.5 py-0">{source.format}</Badge>
+                <div className="text-xs text-muted-foreground mb-3">
+                  Supports PDF, CSV, JSON, HTML, TXT
                 </div>
-                {source.url && (
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-primary underline text-[11px] inline-block mt-1">
-                    Visit Site →
-                  </a>
+                {!uploading && (
+                  <label>
+                    <Button size="sm" variant="outline" asChild><span>Browse Files</span></Button>
+                    <Input type="file" className="hidden" accept=".pdf,.csv,.json,.html,.txt" onChange={handleFileInput} />
+                  </label>
                 )}
               </div>
-            ))}
-          </div>
-          <div className="text-[11px] text-muted-foreground bg-muted/50 p-2 rounded">
-            💡 <strong>Pro Tip:</strong> Download as <strong>HTML</strong> when possible (AnnualCreditReport.com offers this) — our AI parser extracts more accounts from HTML than PDF. For credit union reports, look for "Download Report" or "Export" in your online banking portal.
-          </div>
-        </CardContent>
-      </Card>
 
-      {/* Upload Zone */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Upload className="h-5 w-5 text-emerald-400" />
-            Upload Credit Report
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex gap-2 items-end">
-            <div className="flex-1">
-              <Label>Bureau (or Auto-Detect)</Label>
-              <Select value={selectedBureau} onValueChange={setSelectedBureau}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="auto">🔍 Auto-Detect</SelectItem>
-                  <SelectItem value="equifax">Equifax</SelectItem>
-                  <SelectItem value="experian">Experian</SelectItem>
-                  <SelectItem value="transunion">TransUnion</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label>Source</Label>
-              <Select defaultValue="bureau">
-                <SelectTrigger className="w-[180px]"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="bureau">Bureau Direct</SelectItem>
-                  <SelectItem value="annualcreditreport">AnnualCreditReport.com</SelectItem>
-                  <SelectItem value="creditkarma">Credit Karma</SelectItem>
-                  <SelectItem value="creditunion">Credit Union / Bank</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
+              {parseProgress > 0 && (
+                <div className="space-y-1">
+                  <Progress value={parseProgress} className="h-2" />
+                  <div className="text-xs text-muted-foreground text-center">
+                    {parseProgress < 25 ? "Detecting bureau..." : parseProgress < 50 ? "Uploading..." : parseProgress < 90 ? "AI parsing accounts..." : "Complete!"}
+                  </div>
+                </div>
+              )}
 
-          {/* Drag & Drop Zone */}
-          <div
-            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${dragOver ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}
-          >
-            <Upload className={`h-10 w-10 mx-auto mb-3 ${dragOver ? "text-primary" : "text-muted-foreground"}`} />
-            <div className="text-sm font-medium mb-1">
-              {uploading ? "Processing..." : "Drag & drop your credit report here"}
-            </div>
-            <div className="text-xs text-muted-foreground mb-3">
-              PDF, CSV, JSON, HTML, TXT — from any source above
-            </div>
-            {!uploading && (
-              <label>
-                <Button size="sm" variant="outline" asChild><span>Browse Files</span></Button>
-                <Input type="file" className="hidden" accept=".pdf,.csv,.json,.html,.txt" onChange={handleFileInput} />
-              </label>
-            )}
-          </div>
+              {/* Step-by-step instructions */}
+              <Card className="bg-muted/30 border-muted">
+                <CardContent className="pt-4 pb-3">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Info className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-medium">How to Upload</span>
+                  </div>
+                  <ol className="text-xs text-muted-foreground space-y-2 list-decimal pl-5">
+                    <li><strong>Get your report</strong> — Use the "Get Free Reports" tab to download from any free source</li>
+                    <li><strong>Save as HTML or PDF</strong> — HTML gives the best AI parsing results; PDF works too</li>
+                    <li><strong>Name your file clearly</strong> — Include the bureau name (e.g., <code className="bg-muted px-1 rounded text-[10px]">equifax_report_2026.html</code>) for automatic detection</li>
+                    <li><strong>Drop or browse</strong> — Drag the file above or click "Browse Files"</li>
+                    <li><strong>AI parses automatically</strong> — We extract accounts, balances, statuses, and payment history</li>
+                    <li><strong>Review extracted accounts</strong> — Check the Credit Overview tab for parsed results</li>
+                  </ol>
+                </CardContent>
+              </Card>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
-          {parseProgress > 0 && (
-            <div className="space-y-1">
-              <Progress value={parseProgress} className="h-2" />
-              <div className="text-xs text-muted-foreground text-center">
-                {parseProgress < 50 ? "Uploading..." : parseProgress < 90 ? "AI parsing accounts..." : "Complete!"}
+        {/* Get Free Reports Tab */}
+        <TabsContent value="free-reports" className="space-y-4 mt-4">
+          <Card className="border-emerald-500/20 bg-emerald-500/5">
+            <CardContent className="pt-4 pb-3">
+              <div className="text-sm font-semibold mb-1">🆓 All reports below are 100% free — no credit card required</div>
+              <div className="text-xs text-muted-foreground">
+                Download your reports, then switch to the "Upload" tab to import them for AI-powered analysis.
               </div>
-            </div>
-          )}
+            </CardContent>
+          </Card>
 
-          {/* Quick actions */}
-          <div className="flex gap-2 flex-wrap">
-            <Dialog open={showManualEntry} onOpenChange={setShowManualEntry}>
-              <DialogTrigger asChild>
-                <Button size="sm" variant="outline"><Plus className="h-4 w-4 mr-1" /> Manual Entry</Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader><DialogTitle>Add Account Manually</DialogTitle></DialogHeader>
-                <div className="space-y-3">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label className="text-xs">Account Name *</Label>
-                      <Input value={manualForm.account_name} onChange={(e) => setManualForm({ ...manualForm, account_name: e.target.value })} placeholder="e.g., Chase Visa" />
+          <div className="space-y-3">
+            {FREE_REPORT_SOURCES.map((source) => {
+              const isExpanded = expandedSource === source.name;
+              return (
+                <Card key={source.name} className={source.highlight ? "border-emerald-500/40 bg-emerald-500/5" : ""}>
+                  <CardContent className="pt-4 pb-3">
+                    <div className="flex items-start gap-3">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-semibold text-sm">
+                            {source.highlight && "⭐ "}{source.name}
+                          </span>
+                          {source.bureaus.map((b) => (
+                            <Badge key={b} variant="secondary" className="text-[10px] px-1.5 py-0">{b}</Badge>
+                          ))}
+                          <Badge variant="outline" className="text-[10px] px-1.5 py-0">{source.formats}</Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{source.desc}</p>
+
+                        {/* Expandable steps */}
+                        <button
+                          onClick={() => setExpandedSource(isExpanded ? null : source.name)}
+                          className="text-xs text-primary mt-2 flex items-center gap-1 hover:underline"
+                        >
+                          {isExpanded ? "Hide steps ▲" : "Show step-by-step instructions ▼"}
+                        </button>
+
+                        {isExpanded && (
+                          <ol className="text-xs text-muted-foreground mt-2 space-y-1.5 list-decimal pl-5 bg-muted/30 rounded-lg p-3">
+                            {source.steps.map((step, i) => (
+                              <li key={i}>{step}</li>
+                            ))}
+                          </ol>
+                        )}
+                      </div>
+
+                      <div className="shrink-0">
+                        {source.url ? (
+                          <a href={source.url} target="_blank" rel="noopener noreferrer">
+                            <Button size="sm" variant="outline" className="text-xs">
+                              <ExternalLink className="h-3 w-3 mr-1" /> Visit
+                            </Button>
+                          </a>
+                        ) : (
+                          <Badge variant="secondary" className="text-[10px]">Check your portal</Badge>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      <Label className="text-xs">Account Number</Label>
-                      <Input value={manualForm.account_number} onChange={(e) => setManualForm({ ...manualForm, account_number: e.target.value })} placeholder="XXXX-1234" />
-                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <Card className="bg-muted/30">
+            <CardContent className="pt-3 pb-3">
+              <div className="text-[11px] text-muted-foreground">
+                💡 <strong>Pro Tip:</strong> Download as <strong>HTML</strong> when possible (AnnualCreditReport.com offers this) — our AI parser extracts more accounts from HTML than PDF. Name files with the bureau name (e.g., <code className="bg-muted px-1 rounded">experian_march_2026.html</code>) for automatic detection.
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Manual / Bulk Tab */}
+        <TabsContent value="manual" className="space-y-4 mt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Plus className="h-4 w-4" /> Manual Account Entry
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label className="text-xs">Account Name *</Label>
+                    <Input value={manualForm.account_name} onChange={(e) => setManualForm({ ...manualForm, account_name: e.target.value })} placeholder="e.g., Chase Visa" />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label className="text-xs">Type</Label>
-                      <Select value={manualForm.account_type} onValueChange={(v) => setManualForm({ ...manualForm, account_type: v })}>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
-                        <SelectContent>{ACCOUNT_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label className="text-xs">Status</Label>
-                      <Select value={manualForm.account_status} onValueChange={(v) => setManualForm({ ...manualForm, account_status: v })}>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
-                        <SelectContent>{ACCOUNT_STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
-                      </Select>
-                    </div>
+                  <div>
+                    <Label className="text-xs">Account Number</Label>
+                    <Input value={manualForm.account_number} onChange={(e) => setManualForm({ ...manualForm, account_number: e.target.value })} placeholder="XXXX-1234" />
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label className="text-xs">Balance ($)</Label>
-                      <Input type="number" value={manualForm.balance} onChange={(e) => setManualForm({ ...manualForm, balance: e.target.value })} placeholder="0.00" />
-                    </div>
-                    <div>
-                      <Label className="text-xs">Monthly Payment ($)</Label>
-                      <Input type="number" value={manualForm.monthly_payment} onChange={(e) => setManualForm({ ...manualForm, monthly_payment: e.target.value })} placeholder="0.00" />
-                    </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label className="text-xs">Type</Label>
+                    <Select value={manualForm.account_type} onValueChange={(v) => setManualForm({ ...manualForm, account_type: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>{ACCOUNT_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent>
+                    </Select>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label className="text-xs">Date Opened</Label>
-                      <Input type="date" value={manualForm.date_opened} onChange={(e) => setManualForm({ ...manualForm, date_opened: e.target.value })} />
-                    </div>
-                    <div>
-                      <Label className="text-xs">Bureau</Label>
-                      <Select value={manualForm.bureau} onValueChange={(v) => setManualForm({ ...manualForm, bureau: v })}>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="equifax">Equifax</SelectItem>
-                          <SelectItem value="experian">Experian</SelectItem>
-                          <SelectItem value="transunion">TransUnion</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                  <div>
+                    <Label className="text-xs">Status</Label>
+                    <Select value={manualForm.account_status} onValueChange={(v) => setManualForm({ ...manualForm, account_status: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>{ACCOUNT_STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
+                    </Select>
                   </div>
-                  <Button onClick={() => addManualAccount.mutate()} disabled={!manualForm.account_name || addManualAccount.isPending} className="w-full">
-                    Add Account
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label className="text-xs">Balance ($)</Label>
+                    <Input type="number" value={manualForm.balance} onChange={(e) => setManualForm({ ...manualForm, balance: e.target.value })} placeholder="0.00" />
+                  </div>
+                  <div>
+                    <Label className="text-xs">Monthly Payment ($)</Label>
+                    <Input type="number" value={manualForm.monthly_payment} onChange={(e) => setManualForm({ ...manualForm, monthly_payment: e.target.value })} placeholder="0.00" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label className="text-xs">Date Opened</Label>
+                    <Input type="date" value={manualForm.date_opened} onChange={(e) => setManualForm({ ...manualForm, date_opened: e.target.value })} />
+                  </div>
+                  <div>
+                    <Label className="text-xs">Bureau</Label>
+                    <Select value={manualForm.bureau} onValueChange={(v) => setManualForm({ ...manualForm, bureau: v })}>
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="equifax">Equifax</SelectItem>
+                        <SelectItem value="experian">Experian</SelectItem>
+                        <SelectItem value="transunion">TransUnion</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <Button onClick={() => addManualAccount.mutate()} disabled={!manualForm.account_name || addManualAccount.isPending} className="w-full">
+                  Add Account
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Download className="h-4 w-4" /> Bulk CSV Import
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="text-xs text-muted-foreground space-y-2">
+                  <p>Import multiple accounts at once from a spreadsheet. Use this CSV column format:</p>
+                  <code className="block bg-muted p-2 rounded text-[10px] overflow-x-auto">account_name,account_number,account_type,account_status,balance,monthly_payment,date_opened,bureau</code>
+                  <div className="grid grid-cols-2 gap-2 text-[10px]">
+                    <div><strong>Account types:</strong> {ACCOUNT_TYPES.join(", ")}</div>
+                    <div><strong>Statuses:</strong> {ACCOUNT_STATUSES.join(", ")}</div>
+                  </div>
+                </div>
+                <label className="block">
+                  <Button variant="outline" className="w-full" asChild>
+                    <span><Download className="h-4 w-4 mr-1" /> Choose CSV File</span>
                   </Button>
-                </div>
-              </DialogContent>
-            </Dialog>
-
-            <Dialog open={showBulkImport} onOpenChange={setShowBulkImport}>
-              <DialogTrigger asChild>
-                <Button size="sm" variant="outline"><Download className="h-4 w-4 mr-1" /> Bulk CSV Import</Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader><DialogTitle>Bulk Import from Spreadsheet</DialogTitle></DialogHeader>
-                <div className="space-y-4">
-                  <div className="text-xs text-muted-foreground space-y-1">
-                    <p className="font-semibold">CSV Format (column headers):</p>
-                    <code className="block bg-muted p-2 rounded text-[10px]">account_name,account_number,account_type,account_status,balance,monthly_payment,date_opened,bureau</code>
-                    <p>Account types: {ACCOUNT_TYPES.join(", ")}</p>
-                    <p>Statuses: {ACCOUNT_STATUSES.join(", ")}</p>
-                  </div>
-                  <Input type="file" accept=".csv" onChange={handleBulkCSV} />
-                </div>
-              </DialogContent>
-            </Dialog>
+                  <Input type="file" accept=".csv" className="hidden" onChange={handleBulkCSV} />
+                </label>
+              </CardContent>
+            </Card>
           </div>
-        </CardContent>
-      </Card>
+        </TabsContent>
 
-      {/* Upload History */}
-      {reports.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm flex items-center gap-2">
-              <FileText className="h-4 w-4" /> Upload History ({reports.length})
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>File</TableHead>
-                  <TableHead>Bureau</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Accounts</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {reports.map((r: any) => {
-                  const parsedCount = (r.parsed_data as any)?.account_count || 0;
-                  return (
-                    <TableRow key={r.id}>
-                      <TableCell className="text-sm">{r.file_name}</TableCell>
-                      <TableCell className="text-xs capitalize">{r.bureau}</TableCell>
-                      <TableCell>
-                        <Badge variant={r.status === "parsed" ? "default" : "secondary"} className="text-xs">
-                          {r.status === "parsed" ? <><CheckCircle className="h-3 w-3 mr-1" /> Parsed</> : r.status}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-xs">{format(new Date(r.created_at), "MMM d, yyyy")}</TableCell>
-                      <TableCell className="text-xs">{parsedCount > 0 ? `${parsedCount} extracted` : "—"}</TableCell>
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      )}
+        {/* History Tab */}
+        <TabsContent value="history" className="space-y-4 mt-4">
+          {reports.length > 0 ? (
+            <>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <FileText className="h-4 w-4" /> Upload History ({reports.length})
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>File</TableHead>
+                        <TableHead>Bureau</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead>Accounts</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {reports.map((r: any) => {
+                        const parsedCount = (r.parsed_data as any)?.account_count || 0;
+                        return (
+                          <TableRow key={r.id}>
+                            <TableCell className="text-sm">{r.file_name}</TableCell>
+                            <TableCell className="text-xs capitalize">{r.bureau}</TableCell>
+                            <TableCell>
+                              <Badge variant={r.status === "parsed" ? "default" : "secondary"} className="text-xs">
+                                {r.status === "parsed" ? <><CheckCircle className="h-3 w-3 mr-1" /> Parsed</> : r.status}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-xs">{format(new Date(r.created_at), "MMM d, yyyy")}</TableCell>
+                            <TableCell className="text-xs">{parsedCount > 0 ? `${parsedCount} extracted` : "—"}</TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
 
-      {/* Monitoring Stats */}
-      {reports.length > 1 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-cyan-400" /> Report Monitoring
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-3 gap-4 text-center">
-              <div>
-                <div className="text-2xl font-bold">{reports.length}</div>
-                <div className="text-xs text-muted-foreground">Reports Uploaded</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{accounts.length}</div>
-                <div className="text-xs text-muted-foreground">Accounts Tracked</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{Object.keys(reportsByMonth).length}</div>
-                <div className="text-xs text-muted-foreground">Months Monitored</div>
-              </div>
-            </div>
-            <div className="mt-4 text-xs text-muted-foreground">
-              <p className="font-semibold mb-1">💡 Tips for credit monitoring:</p>
-              <ul className="list-disc pl-4 space-y-0.5">
-                <li>Download free reports from <a href="https://www.annualcreditreport.com" target="_blank" className="text-primary underline">AnnualCreditReport.com</a> (weekly)</li>
-                <li>Upload reports monthly to track account changes and dispute progress</li>
-                <li>Compare account balances across uploads to verify dispute outcomes</li>
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+              {reports.length > 1 && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-cyan-400" /> Report Monitoring
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-3 gap-4 text-center">
+                      <div>
+                        <div className="text-2xl font-bold">{reports.length}</div>
+                        <div className="text-xs text-muted-foreground">Reports Uploaded</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold">{accounts.length}</div>
+                        <div className="text-xs text-muted-foreground">Accounts Tracked</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold">{Object.keys(reportsByMonth).length}</div>
+                        <div className="text-xs text-muted-foreground">Months Monitored</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+            </>
+          ) : (
+            <Card>
+              <CardContent className="py-12 text-center text-muted-foreground">
+                <FileText className="h-12 w-12 mx-auto mb-4 opacity-30" />
+                <p className="text-sm">No reports uploaded yet. Use the Upload or Get Free Reports tab to get started.</p>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
