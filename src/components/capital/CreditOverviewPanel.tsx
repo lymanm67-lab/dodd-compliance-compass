@@ -1,0 +1,214 @@
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Upload, CreditCard, AlertCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+
+export function CreditOverviewPanel() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [selectedBureau, setSelectedBureau] = useState<string>("equifax");
+  const [uploading, setUploading] = useState(false);
+
+  const { data: accounts = [], isLoading } = useQuery({
+    queryKey: ["credit-accounts", user?.id],
+    queryFn: async () => {
+      if (!user?.id) return [];
+      const { data, error } = await supabase
+        .from("credit_accounts")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: !!user?.id,
+  });
+
+  const { data: reports = [] } = useQuery({
+    queryKey: ["credit-reports", user?.id],
+    queryFn: async () => {
+      if (!user?.id) return [];
+      const { data, error } = await supabase
+        .from("credit_reports")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: !!user?.id,
+  });
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user?.id) return;
+
+    const ext = file.name.split(".").pop()?.toLowerCase();
+    if (!["pdf", "csv", "json"].includes(ext || "")) {
+      toast.error("Supported formats: PDF, CSV, JSON");
+      return;
+    }
+
+    setUploading(true);
+    try {
+      // Upload to storage
+      const path = `credit-reports/${user.id}/${Date.now()}_${file.name}`;
+      const { error: storageError } = await supabase.storage
+        .from("documents")
+        .upload(path, file);
+
+      if (storageError) throw storageError;
+
+      // Create report record
+      const { error: insertError } = await supabase
+        .from("credit_reports")
+        .insert({
+          user_id: user.id,
+          bureau: selectedBureau,
+          file_name: file.name,
+          file_path: path,
+          status: "uploaded",
+        });
+
+      if (insertError) throw insertError;
+
+      toast.success("Credit report uploaded! AI analysis will process shortly.");
+      queryClient.invalidateQueries({ queryKey: ["credit-reports"] });
+    } catch (err: any) {
+      toast.error(err.message || "Upload failed");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const totalBalance = accounts.reduce((sum: number, a: any) => sum + Number(a.balance || 0), 0);
+  const negativeAccounts = accounts.filter((a: any) => 
+    ["collection", "charge-off", "late"].includes(a.account_status?.toLowerCase() || "")
+  ).length;
+
+  return (
+    <div className="space-y-6">
+      {/* Upload Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Upload className="h-5 w-5 text-emerald-400" />
+            Import Credit Report
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Label>Bureau</Label>
+              <Select value={selectedBureau} onValueChange={setSelectedBureau}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="equifax">Equifax</SelectItem>
+                  <SelectItem value="experian">Experian</SelectItem>
+                  <SelectItem value="transunion">TransUnion</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Report File (PDF, CSV, JSON)</Label>
+              <Input
+                type="file"
+                accept=".pdf,.csv,.json"
+                onChange={handleFileUpload}
+                disabled={uploading}
+              />
+            </div>
+          </div>
+          {reports.length > 0 && (
+            <div className="text-xs text-muted-foreground">
+              {reports.length} report(s) uploaded
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Summary Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card>
+          <CardContent className="pt-6 text-center">
+            <CreditCard className="h-8 w-8 mx-auto text-emerald-400 mb-2" />
+            <div className="text-2xl font-bold">{accounts.length}</div>
+            <div className="text-xs text-muted-foreground">Total Accounts</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6 text-center">
+            <div className="text-2xl font-bold">${totalBalance.toLocaleString()}</div>
+            <div className="text-xs text-muted-foreground">Total Balance</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="pt-6 text-center">
+            <AlertCircle className={`h-8 w-8 mx-auto mb-2 ${negativeAccounts > 0 ? "text-red-400" : "text-green-400"}`} />
+            <div className="text-2xl font-bold">{negativeAccounts}</div>
+            <div className="text-xs text-muted-foreground">Negative Accounts</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Accounts Table */}
+      {accounts.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm">Account Details</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Account</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Balance</TableHead>
+                  <TableHead>Monthly Payment</TableHead>
+                  <TableHead>Bureau</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {accounts.map((acc: any) => (
+                  <TableRow key={acc.id}>
+                    <TableCell className="font-medium text-sm">{acc.account_name}</TableCell>
+                    <TableCell className="text-xs">{acc.account_type || "—"}</TableCell>
+                    <TableCell>
+                      <Badge variant={acc.account_status === "current" ? "default" : "destructive"} className="text-xs">
+                        {acc.account_status || "Unknown"}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>${Number(acc.balance || 0).toLocaleString()}</TableCell>
+                    <TableCell>${Number(acc.monthly_payment || 0).toLocaleString()}</TableCell>
+                    <TableCell className="text-xs">{acc.bureau || "—"}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
+
+      {accounts.length === 0 && !isLoading && (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            <CreditCard className="h-12 w-12 mx-auto mb-4 opacity-30" />
+            <p>No credit accounts imported yet. Upload a credit report to get started.</p>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}

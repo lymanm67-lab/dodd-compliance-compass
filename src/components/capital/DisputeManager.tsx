@@ -1,0 +1,243 @@
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { FileWarning, Plus, Clock, CheckCircle, XCircle, FileText, Download } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { format, addDays, differenceInDays } from "date-fns";
+
+export function DisputeManager() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [showCreate, setShowCreate] = useState(false);
+  const [form, setForm] = useState({ bureau: "equifax", dispute_reason: "", metro2_violation: "", explanation: "" });
+
+  const { data: disputes = [], isLoading } = useQuery({
+    queryKey: ["credit-disputes", user?.id],
+    queryFn: async () => {
+      if (!user?.id) return [];
+      const { data, error } = await supabase
+        .from("credit_disputes")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: !!user?.id,
+  });
+
+  const createDispute = useMutation({
+    mutationFn: async () => {
+      if (!user?.id) throw new Error("Not authenticated");
+      const { error } = await supabase.from("credit_disputes").insert({
+        user_id: user.id,
+        bureau: form.bureau,
+        dispute_reason: form.dispute_reason,
+        metro2_violation: form.metro2_violation,
+        explanation: form.explanation,
+        status: "draft",
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Dispute created");
+      queryClient.invalidateQueries({ queryKey: ["credit-disputes"] });
+      setShowCreate(false);
+      setForm({ bureau: "equifax", dispute_reason: "", metro2_violation: "", explanation: "" });
+    },
+    onError: (err: any) => toast.error(err.message),
+  });
+
+  const submitDispute = useMutation({
+    mutationFn: async (id: string) => {
+      const now = new Date();
+      const { error } = await supabase
+        .from("credit_disputes")
+        .update({
+          status: "submitted",
+          submitted_date: now.toISOString(),
+          response_due_date: addDays(now, 30).toISOString(),
+        })
+        .eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Dispute marked as submitted — 30-day timer started");
+      queryClient.invalidateQueries({ queryKey: ["credit-disputes"] });
+    },
+  });
+
+  const generateLetter = (dispute: any) => {
+    const letter = `
+CONSUMER DISPUTE LETTER
+
+Date: ${format(new Date(), "MMMM d, yyyy")}
+
+To: ${dispute.bureau.charAt(0).toUpperCase() + dispute.bureau.slice(1)} Consumer Relations
+P.O. Box [Bureau Address]
+
+Re: Formal Dispute Under Fair Credit Reporting Act § 611
+
+I am writing to formally dispute the following information in my credit file.
+
+DISPUTE REASON: ${dispute.dispute_reason}
+
+METRO2 INCONSISTENCY: ${dispute.metro2_violation || "N/A"}
+
+EXPLANATION: ${dispute.explanation}
+
+Under the Fair Credit Reporting Act, Section 611 (15 U.S.C. § 1681i), I am requesting that you conduct a reasonable investigation into this disputed information. The data furnisher is required to review all relevant information provided and correct any inaccuracies.
+
+Please investigate this matter and provide me with the results within 30 days as required by federal law.
+
+Sincerely,
+[Consumer Name]
+[Consumer Address]
+[SSN Last 4: XXXX]
+    `.trim();
+
+    const blob = new Blob([letter], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `dispute_letter_${dispute.bureau}_${format(new Date(), "yyyy-MM-dd")}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("Dispute letter downloaded");
+  };
+
+  const statusIcon = (status: string) => {
+    switch (status) {
+      case "submitted": return <Clock className="h-4 w-4 text-amber-400" />;
+      case "resolved": return <CheckCircle className="h-4 w-4 text-green-400" />;
+      case "denied": return <XCircle className="h-4 w-4 text-red-400" />;
+      default: return <FileText className="h-4 w-4 text-muted-foreground" />;
+    }
+  };
+
+  const draftCount = disputes.filter((d: any) => d.status === "draft").length;
+  const submittedCount = disputes.filter((d: any) => d.status === "submitted").length;
+  const resolvedCount = disputes.filter((d: any) => d.status === "resolved").length;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div className="grid grid-cols-3 gap-4 flex-1 mr-4">
+          <Card><CardContent className="pt-4 text-center"><div className="text-xl font-bold">{draftCount}</div><div className="text-xs text-muted-foreground">Drafts</div></CardContent></Card>
+          <Card><CardContent className="pt-4 text-center"><div className="text-xl font-bold text-amber-400">{submittedCount}</div><div className="text-xs text-muted-foreground">Pending</div></CardContent></Card>
+          <Card><CardContent className="pt-4 text-center"><div className="text-xl font-bold text-green-400">{resolvedCount}</div><div className="text-xs text-muted-foreground">Resolved</div></CardContent></Card>
+        </div>
+        <Dialog open={showCreate} onOpenChange={setShowCreate}>
+          <DialogTrigger asChild>
+            <Button size="sm"><Plus className="h-4 w-4 mr-1" /> New Dispute</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Create Dispute</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label>Bureau</Label>
+                <Select value={form.bureau} onValueChange={(v) => setForm({ ...form, bureau: v })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="equifax">Equifax</SelectItem>
+                    <SelectItem value="experian">Experian</SelectItem>
+                    <SelectItem value="transunion">TransUnion</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Dispute Reason</Label>
+                <Input value={form.dispute_reason} onChange={(e) => setForm({ ...form, dispute_reason: e.target.value })} placeholder="e.g., Incorrect balance reported" />
+              </div>
+              <div>
+                <Label>Metro2 Violation (optional)</Label>
+                <Input value={form.metro2_violation} onChange={(e) => setForm({ ...form, metro2_violation: e.target.value })} placeholder="e.g., §6.4 Balance inconsistency" />
+              </div>
+              <div>
+                <Label>Explanation</Label>
+                <Textarea value={form.explanation} onChange={(e) => setForm({ ...form, explanation: e.target.value })} placeholder="Describe the inconsistency..." rows={3} />
+              </div>
+              <Button onClick={() => createDispute.mutate()} disabled={!form.dispute_reason || createDispute.isPending} className="w-full">
+                Create Dispute
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      {disputes.length > 0 ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-sm flex items-center gap-2">
+              <FileWarning className="h-4 w-4 text-amber-400" /> Disputes
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Bureau</TableHead>
+                  <TableHead>Reason</TableHead>
+                  <TableHead>Submitted</TableHead>
+                  <TableHead>Timer</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {disputes.map((d: any) => {
+                  const daysLeft = d.response_due_date
+                    ? Math.max(0, differenceInDays(new Date(d.response_due_date), new Date()))
+                    : null;
+                  return (
+                    <TableRow key={d.id}>
+                      <TableCell className="flex items-center gap-1">
+                        {statusIcon(d.status)}
+                        <span className="text-xs capitalize">{d.status}</span>
+                      </TableCell>
+                      <TableCell className="text-xs capitalize">{d.bureau}</TableCell>
+                      <TableCell className="text-xs max-w-[200px] truncate">{d.dispute_reason}</TableCell>
+                      <TableCell className="text-xs">{d.submitted_date ? format(new Date(d.submitted_date), "MMM d, yyyy") : "—"}</TableCell>
+                      <TableCell>
+                        {daysLeft !== null ? (
+                          <Badge variant={daysLeft <= 5 ? "destructive" : "secondary"} className="text-xs">{daysLeft}d left</Badge>
+                        ) : "—"}
+                      </TableCell>
+                      <TableCell className="flex gap-1">
+                        {d.status === "draft" && (
+                          <Button size="sm" variant="outline" className="text-xs h-7" onClick={() => submitDispute.mutate(d.id)}>Submit</Button>
+                        )}
+                        <Button size="sm" variant="ghost" className="text-xs h-7" onClick={() => generateLetter(d)}>
+                          <Download className="h-3 w-3" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            <FileWarning className="h-12 w-12 mx-auto mb-4 opacity-30" />
+            <p>No disputes yet. Create a dispute to prepare eOSCAR-compatible documentation.</p>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
