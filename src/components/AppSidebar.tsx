@@ -14,13 +14,8 @@ import {
   Sparkles,
   User,
   LogOut,
-  FlaskConical,
-  Eye,
-  EyeOff,
   Filter,
-  Calendar,
-  ExternalLink,
-  Plus
+  EyeOff,
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -32,12 +27,7 @@ import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
 import { useAgencySetupCompletion } from "@/hooks/useAgencySetupCompletion";
 import { useAgencyProfiles } from "@/hooks/useAgencyProfiles";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Button } from "@/components/ui/button";
-import { InteractiveHighlight } from "@/components/InteractiveHighlight";
-import { ConsultationForm } from "@/components/ConsultationForm";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
-import { AgencyProfileSwitcher } from "@/components/onboarding/AgencyProfileSwitcher";
-import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import {
   Sidebar,
   SidebarContent,
@@ -73,7 +63,7 @@ function hasAccessToTier(userTier: SubscriptionTier, requiredTier?: FeatureTier)
 export function AppSidebar() {
   const location = useLocation();
   const { user, signOut } = useAuth();
-  const { isDemoMode, toggleDemoMode } = useDemo();
+  const { isDemoMode } = useDemo();
   const { isPresentationMode, isPageVisibleInPresentation, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
@@ -88,26 +78,20 @@ export function AppSidebar() {
 
   // Filter navigation categories based on presentation mode AND provider type
   const filteredCategories = navCategories.map(category => {
-    // For direct link categories
     if (category.href) {
       if (!isPageVisibleInPresentation(category.href)) return null;
       if (!isRouteVisibleForProvider(category.href, effectiveProviderType)) return null;
       return category;
     }
-    
-    // For categories with items, filter the items
     if (category.items) {
       const filteredItems = category.items.filter(item => 
         isPageVisibleInPresentation(item.href) &&
         isRouteVisibleForProvider(item.href, effectiveProviderType)
       );
-      
-      // Only include category if it has visible items
       return filteredItems.length > 0 
         ? { ...category, items: filteredItems } 
         : null;
     }
-    
     return category;
   }).filter(Boolean) as NavCategory[];
 
@@ -124,29 +108,23 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="offcanvas">
-      {/* Header with logo - hidden on mobile since we have mobile header in AppLayout */}
+      {/* Header */}
       <SidebarHeader className="border-b border-sidebar-border hidden md:block">
         <div className="flex items-center gap-2 px-2 py-1">
           <Link to="/" className="flex items-center gap-2 group flex-1 min-w-0">
-            <img 
-              src={fdcLogo} 
-              alt="FocusOS" 
-              className="h-8 w-8 object-contain flex-shrink-0"
-            />
+            <img src={fdcLogo} alt="FocusOS" className="h-8 w-8 object-contain flex-shrink-0" />
             {!isCollapsed && (
-              <span className="font-display font-bold text-sidebar-foreground truncate">
-                FocusOS
-              </span>
+              <span className="font-display font-bold text-sidebar-foreground truncate">FocusOS</span>
             )}
           </Link>
           <SidebarTrigger className="flex-shrink-0" />
         </div>
       </SidebarHeader>
 
-      {/* Main navigation content */}
+      {/* Navigation */}
       <SidebarContent>
         {filteredCategories.map((category) => {
-          // Direct links (Home, Get Started)
+          // Direct link categories
           if (category.href) {
             const isActive = location.pathname === category.href;
             const isGetStarted = category.label === "Get Started";
@@ -162,7 +140,7 @@ export function AppSidebar() {
                       tooltip={category.label}
                       className={cn(showCompleted && "text-traffic-green")}
                     >
-                      <Link to={category.href}>
+                      <Link to={category.href} onClick={category.href === "/user-guide" ? undefined : undefined}>
                         {showCompleted ? (
                           <CheckCircle2 className="text-traffic-green" />
                         ) : (
@@ -194,7 +172,10 @@ export function AppSidebar() {
                     {!isCollapsed && (
                       <>
                         <span className="flex-1 text-left">{category.label}</span>
-                        <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-180" />
+                        {isActive && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        )}
+                        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/60 transition-transform group-data-[state=open]/collapsible:rotate-180" />
                       </>
                     )}
                   </CollapsibleTrigger>
@@ -211,7 +192,7 @@ export function AppSidebar() {
                           // Render sub-header when group changes
                           const groupHeader = item.group && item.group !== lastGroup ? (
                             <li key={`group-${item.group}`} className="px-3 pt-2 pb-0.5">
-                              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60">
+                              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/50">
                                 {item.group}
                               </span>
                             </li>
@@ -225,19 +206,16 @@ export function AppSidebar() {
                                   <SidebarMenuButton
                                     onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
                                     tooltip={`${item.label} (${getTierLabel(item.tier)})`}
-                                    className="opacity-70 cursor-pointer"
+                                    className="opacity-50 cursor-pointer"
                                   >
-                                    <item.icon className={cn(item.iconColor, "opacity-60")} />
-                                    <span className="flex-1">{item.label}</span>
-                                    {!isCollapsed && (
-                                      <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
-                                    )}
+                                    <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+                                    <span className="flex-1 text-xs">{item.label}</span>
                                   </SidebarMenuButton>
                                 </SidebarMenuItem>
                               );
                             }
 
-                            // Special action items (not routes)
+                            // Special action items
                             if (item.href === "#presentation-mode") {
                               return (
                                 <SidebarMenuItem key={item.href}>
@@ -247,7 +225,7 @@ export function AppSidebar() {
                                     className={cn(isPresentationMode && "bg-primary/20 text-primary")}
                                   >
                                     <item.icon className={item.iconColor} />
-                                    <span className="flex-1">{isPresentationMode ? "Presenting" : item.label}</span>
+                                    <span className="flex-1 text-xs">{isPresentationMode ? "Presenting" : item.label}</span>
                                   </SidebarMenuButton>
                                 </SidebarMenuItem>
                               );
@@ -274,35 +252,17 @@ export function AppSidebar() {
                                   tooltip={item.label}
                                 >
                                   <Link to={item.href} onClick={item.href === "/changelog" ? markChangelogSeen : undefined}>
-                                    {/* Show checkmark for completed Agency Setup */}
                                     {item.href === "/welcome" && isAgencySetupCompleted ? (
-                                      <CheckCircle2 className="text-primary" />
+                                      <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                                     ) : (
                                       <div className="relative">
-                                        <item.icon className={item.iconColor} />
+                                        <item.icon className={cn("h-3.5 w-3.5", item.iconColor)} />
                                         {item.href === "/changelog" && hasNewChangelog && (
-                                          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-destructive animate-pulse" />
+                                          <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
                                         )}
                                       </div>
                                     )}
-                                    <span className="flex-1">{item.label}</span>
-                                    {!isCollapsed && (
-                                      <>
-                                        {item.href === "/welcome" && isAgencySetupCompleted ? (
-                                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
-                                            Done
-                                          </Badge>
-                                        ) : item.tier && hasAccess ? (
-                                          <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
-                                            {getTierLabel(item.tier)}
-                                          </Badge>
-                                        ) : !item.tier ? (
-                                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
-                                            Free
-                                          </Badge>
-                                        ) : null}
-                                      </>
-                                    )}
+                                    <span className="flex-1 text-xs">{item.label}</span>
                                   </Link>
                                 </SidebarMenuButton>
                               </SidebarMenuItem>
@@ -321,172 +281,71 @@ export function AppSidebar() {
         })}
       </SidebarContent>
 
-      {/* Footer with user actions */}
+      {/* Streamlined Footer */}
       <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
-        {/* Provider Type Filter Toggle */}
-        {providerConfig && (
-          <SidebarMenuItem>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <SidebarMenuButton
-                  onClick={() => setShowAllPages(!showAllPages)}
-                  className={cn(
-                    !showAllPages && "bg-primary/10 text-primary"
-                  )}
-                  tooltip={showAllPages ? "Showing all pages" : `Filtered for ${providerConfig.shortLabel}`}
-                >
-                  {showAllPages ? (
-                    <EyeOff className="text-muted-foreground" />
-                  ) : (
-                    <Filter className="text-primary" />
-                  )}
-                  {!isCollapsed && (
-                    <span className="text-xs truncate">
-                      {showAllPages ? "Show My Pages" : providerConfig.shortLabel}
-                    </span>
-                  )}
-                  {!isCollapsed && !showAllPages && (
-                    <Badge variant="outline" className="ml-auto text-[10px] px-1.5 py-0 h-4 text-primary border-primary/30">
-                      Filtered
-                    </Badge>
-                  )}
-                </SidebarMenuButton>
-              </TooltipTrigger>
-              <TooltipContent side="right" className="max-w-[220px]">
-                <p className="text-xs">
-                  {showAllPages 
-                    ? `Click to filter navigation for ${providerConfig.shortLabel} providers only.`
-                    : "Click to show all pages regardless of provider type."}
-                </p>
-              </TooltipContent>
-            </Tooltip>
-          </SidebarMenuItem>
-        )}
-
-        {/* Demo Mode Toggle */}
-        <SidebarMenuItem>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <SidebarMenuButton
-                onClick={toggleDemoMode}
-                className={cn(
-                  isDemoMode && "bg-orange-600/20 text-orange-400"
-                )}
-                tooltip={isDemoMode ? "Demo Mode Active" : "Enable Demo Mode"}
-              >
-                <FlaskConical className="text-orange-400" />
-                <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
-              </SidebarMenuButton>
-            </TooltipTrigger>
-            <TooltipContent side="right" className="max-w-[200px]">
-              <p className="text-xs">
-                {isDemoMode 
-                  ? "Sample data loaded. Click to disable." 
-                  : "Load sample data to explore features."}
-              </p>
-            </TooltipContent>
-          </Tooltip>
-        </SidebarMenuItem>
-
-          <SidebarSeparator />
-
-          {/* Theme Toggle */}
-          <SidebarMenuItem>
-            <div className="flex items-center justify-between px-2 py-1">
-              {!isCollapsed && <span className="text-xs text-sidebar-foreground/70">Theme</span>}
-              <ThemeToggle />
-            </div>
-          </SidebarMenuItem>
-
-          {/* Tour & Consultation - Quick Actions */}
-          {getTourConfigForRoute(location.pathname) && (
+          {/* Provider filter (compact) */}
+          {providerConfig && (
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Page Tour">
-                <div className="cursor-pointer">
-                  <InteractiveHighlight 
-                    targets={getTourConfigForRoute(location.pathname)!.targets}
-                    featureName={getTourConfigForRoute(location.pathname)!.featureName}
-                    sidebarMode
-                  />
-                </div>
+              <SidebarMenuButton
+                onClick={() => setShowAllPages(!showAllPages)}
+                tooltip={showAllPages ? "Show my pages" : providerConfig.shortLabel}
+                className={cn("h-8", !showAllPages && "text-primary")}
+              >
+                {showAllPages ? <EyeOff className="h-3.5 w-3.5" /> : <Filter className="h-3.5 w-3.5 text-primary" />}
+                {!isCollapsed && (
+                  <span className="text-xs truncate">{showAllPages ? "All Pages" : providerConfig.shortLabel}</span>
+                )}
               </SidebarMenuButton>
             </SidebarMenuItem>
           )}
 
+          {/* Theme + Demo in one row */}
           <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Request Consultation">
-              <div className="cursor-pointer">
-                <ConsultationForm sidebarMode />
-              </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-
-          {/* Coach Lyman Backlink */}
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Coach Lyman Consulting">
-              <a 
-                href="https://coachlyman.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <ExternalLink className="h-4 w-4" />
-                <span>Coach Lyman</span>
-              </a>
-            </SidebarMenuButton>
+            <div className="flex items-center justify-between px-2 py-0.5">
+              {!isCollapsed && <span className="text-[11px] text-muted-foreground">Theme</span>}
+              <ThemeToggle />
+            </div>
           </SidebarMenuItem>
 
           <SidebarSeparator />
 
           {user ? (
             <>
-              {/* Current Tier */}
+              {/* Plan indicator */}
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Current Plan">
-                  <div className="flex items-center cursor-default">
-                    {tier === "enterprise" ? <Crown className="text-accent" /> : <Sparkles />}
-                    <span className="flex-1 capitalize">{tier} Plan</span>
-                  </div>
+                <SidebarMenuButton asChild tooltip="Current Plan" className="h-8">
+                  <Link to="/pricing" className="text-muted-foreground hover:text-foreground">
+                    {tier === "enterprise" ? <Crown className="h-3.5 w-3.5 text-accent" /> : <Sparkles className="h-3.5 w-3.5" />}
+                    {!isCollapsed && <span className="text-xs capitalize">{tier} Plan</span>}
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
-              {/* Upgrade Button - only if not enterprise */}
-              {tier !== "enterprise" && (
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Upgrade Plan">
-                    <Link to="/pricing" className="bg-gradient-to-r from-accent/20 to-primary/20 hover:from-accent/30 hover:to-primary/30">
-                      <Sparkles className="text-accent" />
-                      <span>Upgrade to Agency</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              )}
-
               {/* Profile */}
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Profile & Settings">
+                <SidebarMenuButton asChild tooltip="Profile" className="h-8">
                   <Link to="/profile">
-                    <User />
-                    <span>Profile</span>
+                    <User className="h-3.5 w-3.5" />
+                    {!isCollapsed && <span className="text-xs">Profile</span>}
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
               {/* Logout */}
               <SidebarMenuItem>
-                <SidebarMenuButton onClick={() => signOut()} tooltip="Logout">
-                  <LogOut />
-                  <span>Logout</span>
+                <SidebarMenuButton onClick={() => signOut()} tooltip="Logout" className="h-8">
+                  <LogOut className="h-3.5 w-3.5" />
+                  {!isCollapsed && <span className="text-xs">Logout</span>}
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </>
           ) : (
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Sign Up Free">
+              <SidebarMenuButton asChild tooltip="Sign Up Free" className="h-8">
                 <Link to="/" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  <Sparkles />
-                  <span>Sign Up Free</span>
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {!isCollapsed && <span className="text-xs">Sign Up Free</span>}
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
