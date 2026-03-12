@@ -12,7 +12,6 @@ import {
   Lock,
   Crown,
   Sparkles,
-  User,
   LogOut,
   Filter,
   EyeOff,
@@ -363,15 +362,6 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
 
-              {/* Profile */}
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Profile" className="h-8">
-                  <Link to="/profile">
-                    <User className="h-3.5 w-3.5" />
-                    {!isCollapsed && <span className="text-xs">Profile</span>}
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
 
               {/* Logout */}
               <SidebarMenuItem>
