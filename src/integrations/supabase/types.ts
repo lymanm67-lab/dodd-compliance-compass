@@ -268,6 +268,72 @@ export type Database = {
         }
         Relationships: []
       }
+      agency_financials: {
+        Row: {
+          avg_reimbursement_days: number | null
+          biweekly_payroll: number | null
+          cash_reserves: number | null
+          claims_approved: number | null
+          claims_denied: number | null
+          claims_pending: number | null
+          claims_submitted: number | null
+          client_census: number | null
+          compliance_score: number | null
+          created_at: string
+          funding_readiness_score: number | null
+          id: string
+          monthly_operating_expenses: number | null
+          monthly_revenue: number | null
+          operating_reserve_target: number | null
+          snapshot_date: string
+          survival_index: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avg_reimbursement_days?: number | null
+          biweekly_payroll?: number | null
+          cash_reserves?: number | null
+          claims_approved?: number | null
+          claims_denied?: number | null
+          claims_pending?: number | null
+          claims_submitted?: number | null
+          client_census?: number | null
+          compliance_score?: number | null
+          created_at?: string
+          funding_readiness_score?: number | null
+          id?: string
+          monthly_operating_expenses?: number | null
+          monthly_revenue?: number | null
+          operating_reserve_target?: number | null
+          snapshot_date?: string
+          survival_index?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avg_reimbursement_days?: number | null
+          biweekly_payroll?: number | null
+          cash_reserves?: number | null
+          claims_approved?: number | null
+          claims_denied?: number | null
+          claims_pending?: number | null
+          claims_submitted?: number | null
+          client_census?: number | null
+          compliance_score?: number | null
+          created_at?: string
+          funding_readiness_score?: number | null
+          id?: string
+          monthly_operating_expenses?: number | null
+          monthly_revenue?: number | null
+          operating_reserve_target?: number | null
+          snapshot_date?: string
+          survival_index?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       agency_profiles: {
         Row: {
           created_at: string | null
@@ -725,6 +791,39 @@ export type Database = {
           website?: string | null
           whatsapp_number?: string | null
           zoom_link?: string | null
+        }
+        Relationships: []
+      }
+      business_credit_progress: {
+        Row: {
+          completed: boolean | null
+          created_at: string
+          id: string
+          notes: string | null
+          step_category: string
+          step_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          step_category: string
+          step_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          step_category?: string
+          step_id?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -1242,6 +1341,175 @@ export type Database = {
           updated_at?: string
           user_id?: string
           virality_score?: number | null
+        }
+        Relationships: []
+      }
+      credit_accounts: {
+        Row: {
+          account_name: string
+          account_number: string | null
+          account_status: string | null
+          account_type: string | null
+          balance: number | null
+          bureau: string | null
+          created_at: string
+          date_first_delinquency: string | null
+          date_opened: string | null
+          id: string
+          metro2_flags: Json | null
+          monthly_payment: number | null
+          payment_history: Json | null
+          remarks_codes: string[] | null
+          report_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          account_name: string
+          account_number?: string | null
+          account_status?: string | null
+          account_type?: string | null
+          balance?: number | null
+          bureau?: string | null
+          created_at?: string
+          date_first_delinquency?: string | null
+          date_opened?: string | null
+          id?: string
+          metro2_flags?: Json | null
+          monthly_payment?: number | null
+          payment_history?: Json | null
+          remarks_codes?: string[] | null
+          report_id?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          account_name?: string
+          account_number?: string | null
+          account_status?: string | null
+          account_type?: string | null
+          balance?: number | null
+          bureau?: string | null
+          created_at?: string
+          date_first_delinquency?: string | null
+          date_opened?: string | null
+          id?: string
+          metro2_flags?: Json | null
+          monthly_payment?: number | null
+          payment_history?: Json | null
+          remarks_codes?: string[] | null
+          report_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credit_accounts_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "credit_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      credit_disputes: {
+        Row: {
+          account_id: string | null
+          bureau: string
+          created_at: string
+          dispute_reason: string
+          explanation: string | null
+          id: string
+          letter_content: string | null
+          metro2_violation: string | null
+          outcome: string | null
+          response_due_date: string | null
+          response_received: string | null
+          status: string
+          submitted_date: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          account_id?: string | null
+          bureau: string
+          created_at?: string
+          dispute_reason: string
+          explanation?: string | null
+          id?: string
+          letter_content?: string | null
+          metro2_violation?: string | null
+          outcome?: string | null
+          response_due_date?: string | null
+          response_received?: string | null
+          status?: string
+          submitted_date?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          account_id?: string | null
+          bureau?: string
+          created_at?: string
+          dispute_reason?: string
+          explanation?: string | null
+          id?: string
+          letter_content?: string | null
+          metro2_violation?: string | null
+          outcome?: string | null
+          response_due_date?: string | null
+          response_received?: string | null
+          status?: string
+          submitted_date?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credit_disputes_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "credit_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      credit_reports: {
+        Row: {
+          bureau: string
+          created_at: string
+          file_name: string
+          file_path: string | null
+          id: string
+          parsed_data: Json | null
+          status: string
+          updated_at: string
+          upload_date: string
+          user_id: string
+        }
+        Insert: {
+          bureau: string
+          created_at?: string
+          file_name: string
+          file_path?: string | null
+          id?: string
+          parsed_data?: Json | null
+          status?: string
+          updated_at?: string
+          upload_date?: string
+          user_id: string
+        }
+        Update: {
+          bureau?: string
+          created_at?: string
+          file_name?: string
+          file_path?: string | null
+          id?: string
+          parsed_data?: Json | null
+          status?: string
+          updated_at?: string
+          upload_date?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -3570,6 +3838,45 @@ export type Database = {
         }
         Relationships: []
       }
+      financial_documents: {
+        Row: {
+          category: string
+          created_at: string
+          encrypted: boolean | null
+          file_name: string
+          file_path: string
+          file_size: number | null
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          encrypted?: boolean | null
+          file_name: string
+          file_path: string
+          file_size?: number | null
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          encrypted?: boolean | null
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       financial_reports: {
         Row: {
           created_at: string | null
@@ -3635,6 +3942,33 @@ export type Database = {
           subscribed_at?: string
           tier?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      funding_readiness_scores: {
+        Row: {
+          created_at: string
+          id: string
+          recommendations: Json | null
+          score: number
+          score_breakdown: Json | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          recommendations?: Json | null
+          score?: number
+          score_breakdown?: Json | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          recommendations?: Json | null
+          score?: number
+          score_breakdown?: Json | null
           user_id?: string
         }
         Relationships: []

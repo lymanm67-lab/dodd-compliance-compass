@@ -131,6 +131,7 @@ export const navCategories: NavCategory[] = [
       { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth", group: "Service Delivery" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service Delivery" },
       // ── Money ──
+      { href: "/capital", label: "FocusOS Capital", icon: DollarSign, iconColor: "text-cyan-400", tier: "professional", group: "Money" },
       { href: "/billing", label: "Billing", icon: DollarSign, iconColor: "text-emerald-400", tier: "professional", group: "Money" },
       { href: "/expenses", label: "Expense Tracker", icon: Receipt, iconColor: "text-amber-400", group: "Money" },
       { href: "/payroll-integrations", label: "Payroll Sync", icon: DollarSign, iconColor: "text-emerald-500", tier: "professional", group: "Money" },
