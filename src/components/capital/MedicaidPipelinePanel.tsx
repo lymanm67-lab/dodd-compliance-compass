@@ -4,20 +4,49 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Hospital, Clock, AlertTriangle, TrendingUp } from "lucide-react";
+import { Hospital, Clock, AlertTriangle } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+
+const CLAIM_COLORS = ["hsl(210, 70%, 55%)", "hsl(38, 92%, 50%)", "hsl(142, 71%, 45%)", "hsl(0, 84%, 60%)"];
 
 export function MedicaidPipelinePanel() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+
+  // Try loading from agency_financials
+  const { data: financials } = useQuery({
+    queryKey: ["agency-financials", user?.id],
+    queryFn: async () => {
+      if (!user?.id) return null;
+      const { data, error } = await supabase
+        .from("agency_financials")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("snapshot_date", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!user?.id,
+  });
+
   const [claims, setClaims] = useState({
-    submitted: 45,
-    pending: 18,
-    approved: 22,
-    denied: 5,
-    avgReimbursementDays: 42,
+    submitted: financials?.claims_submitted ?? 45,
+    pending: financials?.claims_pending ?? 18,
+    approved: financials?.claims_approved ?? 22,
+    denied: financials?.claims_denied ?? 5,
+    avgReimbursementDays: financials?.avg_reimbursement_days ?? 42,
     avgClaimAmount: 1250,
   });
 
   const totalReceivables = (claims.submitted + claims.pending) * claims.avgClaimAmount;
-  const approvalRate = claims.submitted > 0 ? Math.round((claims.approved / (claims.approved + claims.denied)) * 100) : 0;
+  const totalClaims = claims.approved + claims.denied;
+  const approvalRate = totalClaims > 0 ? Math.round((claims.approved / totalClaims) * 100) : 0;
   const denialRate = 100 - approvalRate;
   const expectedPaymentDate = new Date();
   expectedPaymentDate.setDate(expectedPaymentDate.getDate() + claims.avgReimbursementDays);
@@ -25,32 +54,89 @@ export function MedicaidPipelinePanel() {
   const delayProbability = claims.avgReimbursementDays > 45 ? "High" : claims.avgReimbursementDays > 30 ? "Medium" : "Low";
   const delayColor = delayProbability === "High" ? "text-red-400" : delayProbability === "Medium" ? "text-amber-400" : "text-green-400";
 
+  const pieData = [
+    { name: "Submitted", value: claims.submitted },
+    { name: "Pending", value: claims.pending },
+    { name: "Approved", value: claims.approved },
+    { name: "Denied", value: claims.denied },
+  ];
+
+  const barData = [
+    { name: "Submitted", count: claims.submitted, amount: claims.submitted * claims.avgClaimAmount },
+    { name: "Pending", count: claims.pending, amount: claims.pending * claims.avgClaimAmount },
+    { name: "Approved", count: claims.approved, amount: claims.approved * claims.avgClaimAmount },
+    { name: "Denied", count: claims.denied, amount: claims.denied * claims.avgClaimAmount },
+  ];
+
+  const saveSnapshot = useMutation({
+    mutationFn: async () => {
+      if (!user?.id) throw new Error("Not authenticated");
+      const { error } = await supabase.from("agency_financials").upsert({
+        user_id: user.id,
+        snapshot_date: new Date().toISOString().split("T")[0],
+        claims_submitted: claims.submitted,
+        claims_pending: claims.pending,
+        claims_approved: claims.approved,
+        claims_denied: claims.denied,
+        avg_reimbursement_days: claims.avgReimbursementDays,
+      }, { onConflict: "user_id,snapshot_date" });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Pipeline snapshot saved");
+      queryClient.invalidateQueries({ queryKey: ["agency-financials"] });
+    },
+    onError: (err: any) => toast.error(err.message),
+  });
+
   return (
     <div className="space-y-6">
       {/* Pipeline Summary */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[
+          { label: "Submitted", value: claims.submitted, color: "text-blue-400" },
+          { label: "Pending", value: claims.pending, color: "text-amber-400" },
+          { label: "Approved", value: claims.approved, color: "text-green-400" },
+          { label: "Denied", value: claims.denied, color: "text-red-400" },
+        ].map((item) => (
+          <Card key={item.label}>
+            <CardContent className="pt-6 text-center">
+              <div className={`text-2xl font-bold ${item.color}`}>{item.value}</div>
+              <div className="text-xs text-muted-foreground">{item.label}</div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Charts Row */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-2xl font-bold text-blue-400">{claims.submitted}</div>
-            <div className="text-xs text-muted-foreground">Submitted</div>
+          <CardHeader><CardTitle className="text-sm">Claims Distribution</CardTitle></CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={220}>
+              <PieChart>
+                <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}>
+                  {pieData.map((_, i) => <Cell key={i} fill={CLAIM_COLORS[i]} />)}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-2xl font-bold text-amber-400">{claims.pending}</div>
-            <div className="text-xs text-muted-foreground">Pending</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-2xl font-bold text-green-400">{claims.approved}</div>
-            <div className="text-xs text-muted-foreground">Approved</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6 text-center">
-            <div className="text-2xl font-bold text-red-400">{claims.denied}</div>
-            <div className="text-xs text-muted-foreground">Denied</div>
+          <CardHeader><CardTitle className="text-sm">Receivable Value by Status</CardTitle></CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={220}>
+              <BarChart data={barData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} />
+                <YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+                <Tooltip formatter={(v: number) => `$${v.toLocaleString()}`} />
+                <Bar dataKey="amount" radius={[4, 4, 0, 0]}>
+                  {barData.map((_, i) => <Cell key={i} fill={CLAIM_COLORS[i]} />)}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
           </CardContent>
         </Card>
       </div>
@@ -116,7 +202,16 @@ export function MedicaidPipelinePanel() {
       {/* Input Adjustments */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm">Adjust Pipeline Data</CardTitle>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-sm">Adjust Pipeline Data</CardTitle>
+            <button
+              onClick={() => saveSnapshot.mutate()}
+              disabled={saveSnapshot.isPending}
+              className="text-xs text-primary hover:underline"
+            >
+              Save Snapshot
+            </button>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
