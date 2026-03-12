@@ -17,7 +17,8 @@ import {
   RefreshCw,
   Eye,
   Presentation,
-  Vote
+  Vote,
+  ChevronDown,
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -32,17 +33,21 @@ import { ConsultationForm } from "@/components/ConsultationForm";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
-  DropdownMenuPortal,
-  DropdownMenuLabel,
-  DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
 import {
   Tooltip,
@@ -66,6 +71,7 @@ export function AppHeader() {
   const { showUpgradePrompt } = useUpgradePrompt();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openGroups, setOpenGroups] = useState<string[]>([]);
 
   const handleLockedFeatureClick = (e: React.MouseEvent, featureName: string, requiredTier: FeatureTier) => {
     e.preventDefault();
@@ -73,153 +79,198 @@ export function AppHeader() {
     showUpgradePrompt(featureName, requiredTier);
   };
 
+  const toggleGroup = (label: string) => {
+    setOpenGroups(prev => 
+      prev.includes(label) ? prev.filter(g => g !== label) : [...prev, label]
+    );
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-12 sm:h-14 items-center px-3 sm:px-4 gap-2 sm:gap-4">
-        {/* Hamburger Dropdown Menu */}
-        <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+        {/* Hamburger Menu - Popover with inline collapsibles */}
+        <Popover open={menuOpen} onOpenChange={setMenuOpen}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <DropdownMenuTrigger asChild>
+              <PopoverTrigger asChild>
                 <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8 sm:h-9 sm:w-9">
                   <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span className="sr-only">Toggle menu</span>
                 </Button>
-              </DropdownMenuTrigger>
+              </PopoverTrigger>
             </TooltipTrigger>
             <TooltipContent side="bottom">
               <p>Menu</p>
             </TooltipContent>
           </Tooltip>
-          <DropdownMenuContent 
-            align="start" 
+          <PopoverContent
+            align="start"
             sideOffset={8}
-            className="w-64 max-h-[80vh] overflow-y-auto"
+            className="w-64 max-h-[80vh] overflow-y-auto p-2"
           >
-            {navCategories.map((category) => {
-              // Direct links
-              if (category.href) {
-                const isActive = location.pathname === category.href;
-                const isGetStarted = category.label === "Get Started";
-                const showCompleted = isGetStarted && isGetStartedCompleted;
+            <nav className="flex flex-col gap-0.5">
+              {navCategories.map((category) => {
+                // Direct links
+                if (category.href) {
+                  const isActive = location.pathname === category.href;
+                  const isGetStarted = category.label === "Get Started";
+                  const showCompleted = isGetStarted && isGetStartedCompleted;
 
-                return (
-                  <DropdownMenuItem key={category.label} asChild className={cn(isActive && "bg-accent")}>
-                    <Link to={category.href} className="flex items-center gap-2">
-                      {showCompleted ? (
-                        <CheckCircle2 className="h-4 w-4 text-traffic-green" />
-                      ) : (
-                        <category.icon className={cn("h-4 w-4", category.iconColor)} />
+                  return (
+                    <Link
+                      key={category.label}
+                      to={category.href}
+                      onClick={closeMenu}
+                      className={cn(
+                        "flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-medium transition-colors",
+                        isActive ? "bg-accent text-accent-foreground" : "hover:bg-accent/50",
+                        showCompleted && "text-traffic-green"
                       )}
-                      <span className={cn(showCompleted && "text-traffic-green")}>{category.label}</span>
+                    >
+                      {showCompleted ? (
+                        <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-traffic-green" />
+                      ) : (
+                        <category.icon className={cn("h-4 w-4 flex-shrink-0", category.iconColor)} />
+                      )}
+                      <span className="truncate">{category.label}</span>
                       {showCompleted && (
                         <Badge variant="outline" className="ml-auto text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
                           Done
                         </Badge>
                       )}
                     </Link>
-                  </DropdownMenuItem>
-                );
-              }
+                  );
+                }
 
-              // Sub-menu groups
-              return (
-                <DropdownMenuSub key={category.label}>
-                  <DropdownMenuSubTrigger className="flex items-center gap-2">
-                    <category.icon className={cn("h-4 w-4", category.iconColor)} />
-                    <span>{category.label}</span>
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="max-h-[60vh] overflow-y-auto max-w-[min(200px,calc(100vw-4rem))]">
-                      {category.items?.map((item) => {
-                        const hasAccess = hasAccessToTier(tier, item.tier);
-                        const isItemActive = location.pathname === item.href;
+                // Collapsible groups (inline, no flyout)
+                const isGroupOpen = openGroups.includes(category.label);
+                const hasActiveItem = category.items?.some(i => location.pathname === i.href);
 
-                        if (!hasAccess && item.tier) {
+                return (
+                  <Collapsible key={category.label} open={isGroupOpen} onOpenChange={() => toggleGroup(category.label)}>
+                    <CollapsibleTrigger className={cn(
+                      "flex w-full items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-medium transition-colors hover:bg-accent/50",
+                      hasActiveItem && "text-primary"
+                    )}>
+                      <category.icon className={cn("h-4 w-4 flex-shrink-0", category.iconColor)} />
+                      <span className="flex-1 text-left truncate">{category.label}</span>
+                      {hasActiveItem && <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />}
+                      <ChevronDown className={cn("h-3.5 w-3.5 flex-shrink-0 text-muted-foreground transition-transform", isGroupOpen && "rotate-180")} />
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <div className="ml-4 pl-2.5 border-l border-border/50 flex flex-col gap-0.5 py-1">
+                        {category.items?.map((item) => {
+                          const hasAccess = hasAccessToTier(tier, item.tier);
+                          const isItemActive = location.pathname === item.href;
+
+                          if (!hasAccess && item.tier) {
+                            return (
+                              <button
+                                key={item.href}
+                                onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
+                                className="flex w-full items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm opacity-50 hover:bg-accent/30 transition-colors"
+                              >
+                                <Lock className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
+                                <span className="truncate">{item.label}</span>
+                              </button>
+                            );
+                          }
+
                           return (
-                            <DropdownMenuItem
+                            <Link
                               key={item.href}
-                              onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
-                              className="flex items-center gap-2 opacity-50 cursor-pointer"
+                              to={item.href}
+                              onClick={closeMenu}
+                              className={cn(
+                                "flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors",
+                                isItemActive ? "bg-accent text-accent-foreground" : "hover:bg-accent/50"
+                              )}
                             >
-                              <Lock className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
-                              <span className="truncate">{item.label}</span>
-                            </DropdownMenuItem>
-                          );
-                        }
-
-                        return (
-                          <DropdownMenuItem key={item.href} asChild className={cn("min-w-0", isItemActive && "bg-accent")}>
-                            <Link to={item.href} className="flex items-center gap-2 min-w-0">
                               <item.icon className={cn("h-3.5 w-3.5 flex-shrink-0", item.iconColor)} />
                               <span className="truncate">{item.label}</span>
                             </Link>
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuSubContent>
-                  </DropdownMenuPortal>
-                </DropdownMenuSub>
-              );
-            })}
+                          );
+                        })}
+                      </div>
+                    </CollapsibleContent>
+                  </Collapsible>
+                );
+              })}
 
-            <DropdownMenuSeparator />
+              {/* Separator */}
+              <div className="h-px bg-border my-1.5" />
 
-            {/* Demo Mode */}
-            <DropdownMenuItem
-              onClick={toggleDemoMode}
-              className={cn(isDemoMode && "bg-accent/30")}
-            >
-              <FlaskConical className="h-4 w-4 text-orange-400 mr-2" />
-              <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
-            </DropdownMenuItem>
+              {/* Demo Mode */}
+              <button
+                onClick={() => { toggleDemoMode(); closeMenu(); }}
+                className={cn(
+                  "flex w-full items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-medium transition-colors",
+                  isDemoMode ? "bg-accent/30 text-accent" : "hover:bg-accent/50"
+                )}
+              >
+                <FlaskConical className="h-4 w-4 flex-shrink-0 text-orange-400" />
+                <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
+              </button>
 
+              {/* Separator */}
+              <div className="h-px bg-border my-1.5" />
 
-            <DropdownMenuSeparator />
+              {/* Theme */}
+              <div className="flex items-center justify-between px-2.5 py-1.5">
+                <span className="text-sm text-muted-foreground">Theme</span>
+                <ThemeToggle />
+              </div>
 
-            {/* Theme */}
-            <div className="flex items-center justify-between px-2 py-1.5">
-              <span className="text-sm text-muted-foreground">Theme</span>
-              <ThemeToggle />
-            </div>
+              {/* Separator */}
+              <div className="h-px bg-border my-1.5" />
 
-            <DropdownMenuSeparator />
-
-            {user ? (
-              <>
-                <div className="flex items-center gap-2 px-2 py-1.5 text-sm text-muted-foreground">
-                  {tier === "enterprise" ? <Crown className="h-4 w-4 text-accent" /> : <Sparkles className="h-4 w-4" />}
-                  <span className="capitalize">{tier} Plan</span>
-                </div>
-                {tier !== "enterprise" && (
-                  <DropdownMenuItem asChild>
-                    <Link to="/pricing" className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-accent" />
+              {user ? (
+                <>
+                  <div className="flex items-center gap-2 px-2.5 py-1.5 text-sm text-muted-foreground">
+                    {tier === "enterprise" ? <Crown className="h-4 w-4 text-accent" /> : <Sparkles className="h-4 w-4" />}
+                    <span className="capitalize">{tier} Plan</span>
+                  </div>
+                  {tier !== "enterprise" && (
+                    <Link
+                      to="/pricing"
+                      onClick={closeMenu}
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-medium bg-accent/20 hover:bg-accent/30 transition-colors"
+                    >
+                      <Sparkles className="h-4 w-4 flex-shrink-0 text-accent" />
                       <span>Upgrade to Agency</span>
                     </Link>
-                  </DropdownMenuItem>
-                )}
-                <DropdownMenuItem asChild>
-                  <Link to="/profile" className="flex items-center gap-2">
-                    <User className="h-4 w-4 text-sky-400" />
+                  )}
+                  <Link
+                    to="/profile"
+                    onClick={closeMenu}
+                    className="flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm hover:bg-accent/50 transition-colors"
+                  >
+                    <User className="h-4 w-4 flex-shrink-0 text-sky-400" />
                     <span>Profile</span>
                   </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => signOut()}>
-                  <LogOut className="h-4 w-4 text-rose-400 mr-2" />
-                  <span>Logout</span>
-                </DropdownMenuItem>
-              </>
-            ) : (
-              <DropdownMenuItem asChild>
-                <Link to="/" className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4" />
+                  <button
+                    onClick={() => { signOut(); closeMenu(); }}
+                    className="flex w-full items-center gap-2.5 px-2.5 py-2 rounded-md text-sm hover:bg-accent/50 transition-colors"
+                  >
+                    <LogOut className="h-4 w-4 flex-shrink-0 text-rose-400" />
+                    <span>Logout</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/"
+                  onClick={closeMenu}
+                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-medium bg-accent text-accent-foreground hover:bg-accent/90 transition-colors"
+                >
+                  <Sparkles className="h-4 w-4 flex-shrink-0" />
                   <span>Sign Up Free</span>
                 </Link>
-              </DropdownMenuItem>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+              )}
+            </nav>
+          </PopoverContent>
+        </Popover>
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-1.5 sm:gap-2">
