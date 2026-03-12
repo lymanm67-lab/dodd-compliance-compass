@@ -89,6 +89,19 @@ export default function BillingPage() {
               </CardContent>
             </Card>
           </Link>
+          <Link to="/capital" className="group">
+            <Card className="border-cyan-500/20 bg-cyan-500/5 hover:bg-cyan-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center">
+                  <DollarSign className="w-5 h-5 text-cyan-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-cyan-300 group-hover:text-cyan-200 transition-colors">FocusOS Capital</h3>
+                  <p className="text-xs text-muted-foreground truncate">Credit, funding & cash flow</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         </div>
 
         {/* Demo Mode TTS Instructions */}
