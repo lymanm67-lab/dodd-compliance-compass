@@ -122,7 +122,7 @@ export function AppSidebar() {
       </SidebarHeader>
 
       {/* Navigation */}
-      <SidebarContent>
+      <SidebarContent className="flex-none">
         {filteredCategories.map((category) => {
           // Direct link categories
           if (category.href) {
