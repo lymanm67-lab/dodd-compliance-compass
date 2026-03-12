@@ -58,7 +58,7 @@ export interface NavCategory {
   items?: NavItem[];
 }
 
-// User Journey Flow: Dashboard → Get Started → Learn → Starting → Prepare → Operations → Sustaining → Track → Succession → Help
+// User Journey Flow: Command Center → Get Started → Learn → Starting → Prepare → Operations → Sustaining → Workspace → Succession → Help
 export const navCategories: NavCategory[] = [
   // 1. Home Base
   {
@@ -127,6 +127,7 @@ export const navCategories: NavCategory[] = [
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
       { href: "/staffing-tools", label: "Staffing Tools", icon: Briefcase, iconColor: "text-indigo-400", tier: "growth", group: "People" },
       { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional", group: "People" },
+      { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400", group: "People" },
       // ── Service Delivery ──
       { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth", group: "Service Delivery" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service Delivery" },
@@ -145,6 +146,7 @@ export const navCategories: NavCategory[] = [
       { href: "/ots-tracking", label: "OTS Tracking", icon: ClipboardList, iconColor: "text-teal-500", tier: "growth", group: "General" },
       { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth", group: "General" },
       { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional", group: "General" },
+      { href: "/presentation-tools", label: "Presentation Tools", icon: Presentation, iconColor: "text-pink-400", tier: "growth", group: "General" },
     ],
   },
   // 6b. Consultant Dashboard (visible only for consultant provider type via nav mapping)
@@ -154,40 +156,30 @@ export const navCategories: NavCategory[] = [
     icon: Briefcase,
     iconColor: "text-cyan-400",
   },
-  // 6c. Present & Demonstrate
-  {
-    label: "Present",
-    href: "/presentation-tools",
-    icon: Presentation,
-    iconColor: "text-pink-400",
-  },
   // 7. Sustaining & Growth
   {
     label: "Sustaining",
-    href: "/sustaining-agency",
     icon: BarChart3,
     iconColor: "text-teal-400",
+    items: [
+      { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400" },
+      { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth" },
+      { href: "/affiliate", label: "Affiliate Program", icon: Gift, iconColor: "text-emerald-400" },
+    ],
   },
-  // 8. Progress Tracking
+  // 8. Workspace & Progress
   {
-    label: "Track",
-    icon: BarChart3,
+    label: "Workspace",
+    icon: FolderKanban,
     iconColor: "text-amber-400",
     items: [
-      // ── Workspace ──
-      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
-      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency", group: "Workspace" },
-      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency", group: "Workspace" },
-      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional", group: "Workspace" },
-      // ── Engagement ──
-      { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400", group: "Engagement" },
-      { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional", group: "Engagement" },
-      { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth", group: "Engagement" },
-      // ── Analytics ──
-      { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400", group: "Analytics" },
-      // ── Marketing ──
-      { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth", group: "Marketing" },
-      { href: "/affiliate", label: "Affiliate Program", icon: Gift, iconColor: "text-emerald-400", group: "Marketing" },
+      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
+      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency" },
+      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
+      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
+      { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
+      { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional" },
+      { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth" },
     ],
   },
   // 9. Exit Planning
