@@ -15,6 +15,7 @@ import { AIFinancialCoach } from "@/components/capital/AIFinancialCoach";
 import { AIComplianceOfficer } from "@/components/capital/AIComplianceOfficer";
 import { CapitalDashboardOverview } from "@/components/capital/CapitalDashboardOverview";
 import { CapitalTTSWalkthrough } from "@/components/capital/CapitalTTSWalkthrough";
+import { CapitalAlertsDashboard } from "@/components/capital/CapitalAlertsDashboard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 
