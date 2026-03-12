@@ -72,29 +72,35 @@ export function CreditOverviewPanel({ onNavigate }: CreditOverviewPanelProps) {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card>
+        <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 to-green-500/10">
           <CardContent className="pt-6 text-center">
-            <CreditCard className="h-8 w-8 mx-auto text-emerald-400 mb-2" />
+            <div className="flex h-10 w-10 mx-auto items-center justify-center rounded-xl bg-emerald-500/20 mb-2">
+              <CreditCard className="h-5 w-5 text-emerald-400" />
+            </div>
             <div className="text-2xl font-bold">{accounts.length}</div>
             <div className="text-xs text-muted-foreground">Total Accounts</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-indigo-500/10">
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold">${totalBalance.toLocaleString()}</div>
             <div className="text-xs text-muted-foreground">Total Balance</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 to-teal-500/10">
           <CardContent className="pt-6 text-center">
-            <TrendingUp className="h-8 w-8 mx-auto text-cyan-400 mb-2" />
+            <div className="flex h-10 w-10 mx-auto items-center justify-center rounded-xl bg-cyan-500/20 mb-2">
+              <TrendingUp className="h-5 w-5 text-cyan-400" />
+            </div>
             <div className="text-2xl font-bold">${totalMonthly.toLocaleString()}</div>
             <div className="text-xs text-muted-foreground">Monthly Payments</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className={`border-${negativeAccounts > 0 ? "red" : "emerald"}-500/20 bg-gradient-to-br ${negativeAccounts > 0 ? "from-red-500/10 to-rose-500/10" : "from-emerald-500/10 to-green-500/10"}`}>
           <CardContent className="pt-6 text-center">
-            <AlertCircle className={`h-8 w-8 mx-auto mb-2 ${negativeAccounts > 0 ? "text-destructive" : "text-emerald-400"}`} />
+            <div className={`flex h-10 w-10 mx-auto items-center justify-center rounded-xl ${negativeAccounts > 0 ? "bg-red-500/20" : "bg-emerald-500/20"} mb-2`}>
+              <AlertCircle className={`h-5 w-5 ${negativeAccounts > 0 ? "text-red-400" : "text-emerald-400"}`} />
+            </div>
             <div className="text-2xl font-bold">{negativeAccounts}</div>
             <div className="text-xs text-muted-foreground">Negative Accounts</div>
           </CardContent>

@@ -102,10 +102,12 @@ export function BusinessCreditBuilder() {
     <div className="space-y-6">
       <TabTTSGuidance config={businessCreditTTS} accentColor="indigo" />
 
-      <Card>
+      <Card className="border-indigo-500/20 bg-gradient-to-br from-indigo-500/10 to-violet-500/10">
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
-            <Building2 className="h-8 w-8 text-indigo-400" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/20">
+              <Building2 className="h-6 w-6 text-indigo-400" />
+            </div>
             <div className="flex-1">
               <div className="flex justify-between items-center mb-1">
                 <span className="text-sm font-medium">Capital Preparation Roadmap</span>

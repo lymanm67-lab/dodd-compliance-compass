@@ -99,9 +99,11 @@ export function FundingReadinessPanel() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Score Display */}
-        <Card className="md:col-span-1">
+        <Card className={`md:col-span-1 border-${score >= 75 ? "green" : score >= 50 ? "amber" : "red"}-500/20 bg-gradient-to-br ${score >= 75 ? "from-green-500/10 to-emerald-500/10" : score >= 50 ? "from-amber-500/10 to-yellow-500/10" : "from-red-500/10 to-rose-500/10"}`}>
           <CardContent className="pt-8 text-center">
-            <TrendingUp className={`h-10 w-10 mx-auto mb-3 ${scoreColor}`} />
+            <div className={`flex h-14 w-14 mx-auto items-center justify-center rounded-2xl ${score >= 75 ? "bg-green-500/20" : score >= 50 ? "bg-amber-500/20" : "bg-red-500/20"} mb-3`}>
+              <TrendingUp className={`h-7 w-7 ${scoreColor}`} />
+            </div>
             <div className={`text-5xl font-bold ${scoreColor}`}>{score}</div>
             <div className="text-xs text-muted-foreground mt-1">out of 100</div>
             <Badge variant="outline" className="mt-3">{scoreLabel}</Badge>
