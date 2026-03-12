@@ -77,11 +77,8 @@ export const navCategories: NavCategory[] = [
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400", group: "Onboarding" },
       { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400", group: "Onboarding" },
       { href: "/first-30-days", label: "First 30 Days", icon: Calendar, iconColor: "text-sky-400", group: "Onboarding" },
-      { href: "/staff-onboarding", label: "Staff Onboarding", icon: UserPlus, iconColor: "text-green-400", group: "Onboarding" },
       { href: "/start-agency", label: "Start Agency", icon: Rocket, iconColor: "text-pink-400", group: "Launch" },
       { href: "/provider-types", label: "Provider Types", icon: Building2, iconColor: "text-blue-400", group: "Launch" },
-      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500", group: "Launch" },
-      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Launch" },
       { href: "/game-plan", label: "Game Plan", icon: Target, iconColor: "text-orange-400", tier: "growth", group: "Launch" },
       { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Launch" },
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency", group: "Launch" },
@@ -93,7 +90,9 @@ export const navCategories: NavCategory[] = [
     icon: GraduationCap,
     iconColor: "text-violet-400",
     items: [
-      { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400", group: "Education" },
+      { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
+      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
+      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
       // Growth
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
       { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth", group: "Growth" },
@@ -113,9 +112,7 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-cyan-400",
     items: [
       { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
-      // People & Staffing
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
-      { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400", group: "People" },
       { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Service & Billing" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service & Billing" },
       { href: "/capital", label: "FocusOS Capital", icon: DollarSign, iconColor: "text-cyan-400", tier: "professional", group: "Service & Billing" },
