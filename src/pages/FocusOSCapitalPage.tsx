@@ -53,16 +53,20 @@ export default function FocusOSCapitalPage() {
       </Helmet>
 
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-            FocusOS Capital
-          </h1>
-          <p className="text-muted-foreground mt-1">
-            Credit Intelligence & Agency Financial Command Center
-          </p>
+        {/* Page Header with gradient */}
+        <div className="relative overflow-hidden rounded-xl border border-border/50 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-blue-500/10 p-6">
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 via-transparent to-cyan-500/5" />
+          <div className="relative">
+            <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              FocusOS Capital
+            </h1>
+            <p className="text-muted-foreground mt-1">
+              Credit Intelligence & Agency Financial Command Center
+            </p>
+          </div>
         </div>
 
-        <Alert className="border-amber-500/30 bg-amber-500/5">
+        <Alert className="border-amber-500/30 bg-gradient-to-r from-amber-500/5 to-orange-500/5">
           <Info className="h-4 w-4 text-amber-500" />
           <AlertDescription className="text-xs text-muted-foreground">
             This system provides financial education, credit analysis, and operational planning tools. It does not provide credit repair services or guarantee removal of credit report items.
@@ -71,17 +75,22 @@ export default function FocusOSCapitalPage() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TooltipProvider delayDuration={200}>
-            <TabsList className="flex flex-wrap h-auto gap-1 bg-muted/50 p-1.5">
+            <TabsList className="flex flex-wrap h-auto gap-1 bg-gradient-to-r from-muted/60 via-muted/40 to-muted/60 p-2 rounded-xl border border-border/30">
               {TABS.map((tab) => {
                 const Icon = tab.icon;
+                const isActive = activeTab === tab.value;
                 return (
                   <Tooltip key={tab.value}>
                     <TooltipTrigger asChild>
                       <TabsTrigger
                         value={tab.value}
-                        className="px-2.5 py-2 data-[state=active]:bg-background"
+                        className={`px-2.5 py-2 rounded-lg transition-all duration-200 ${
+                          isActive
+                            ? `bg-gradient-to-br ${tab.gradient} border border-border/50 shadow-sm`
+                            : "hover:bg-accent/50"
+                        } data-[state=active]:shadow-none`}
                       >
-                        <Icon className={`h-4 w-4 ${tab.color}`} />
+                        <Icon className={`h-4 w-4 ${tab.color} ${isActive ? "scale-110" : ""} transition-transform`} />
                       </TabsTrigger>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" className="text-xs font-medium">
