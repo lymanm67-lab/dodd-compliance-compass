@@ -56,6 +56,7 @@ export interface NavCategory {
   iconColor?: string;
   href?: string;
   items?: NavItem[];
+  phase?: string; // Lifecycle phase label shown above this category
 }
 
 // Streamlined: Command Center → Get Started → Learn & Grow → Operations → Consultant Hub → Succession → Help
@@ -66,6 +67,7 @@ export const navCategories: NavCategory[] = [
     href: "/command-center",
     icon: Compass,
     iconColor: "text-sky-400",
+    phase: "Start",
   },
   // 2. Get Started (Onboarding + Launch)
   {
@@ -89,6 +91,7 @@ export const navCategories: NavCategory[] = [
     label: "Learn & Grow",
     icon: GraduationCap,
     iconColor: "text-violet-400",
+    phase: "Learn",
     items: [
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
@@ -110,6 +113,7 @@ export const navCategories: NavCategory[] = [
     label: "Operations",
     icon: FolderOpen,
     iconColor: "text-cyan-400",
+    phase: "Sustain",
     items: [
       { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
@@ -125,6 +129,7 @@ export const navCategories: NavCategory[] = [
     href: "/succession-planning",
     icon: Heart,
     iconColor: "text-rose-400",
+    phase: "Exit",
   },
   // 7. Help (direct link)
   {

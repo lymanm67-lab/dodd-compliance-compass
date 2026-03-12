@@ -123,189 +123,201 @@ export function AppSidebar() {
 
       {/* Navigation */}
       <SidebarContent className="flex-none">
-        {filteredCategories.map((category) => {
-          // Direct link categories
+        {filteredCategories.map((category, idx) => {
+          const showPhaseLabel = !isCollapsed && category.phase && 
+            (idx === 0 || filteredCategories[idx - 1]?.phase !== category.phase);
+
+          const phaseLabel = showPhaseLabel ? (
+            <div className="px-4 pt-3 pb-1">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                {category.phase}
+              </span>
+            </div>
+          ) : null;
+
           if (category.href) {
             const isActive = location.pathname === category.href;
             const isGetStarted = category.label === "Get Started";
             const showCompleted = isGetStarted && isGetStartedCompleted;
 
             return (
-              <SidebarGroup key={category.label} className="py-0">
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={isActive}
-                      tooltip={category.label}
-                      className={cn(showCompleted && "text-traffic-green")}
-                    >
-                      <Link to={category.href} onClick={category.href === "/user-guide" ? undefined : undefined}>
-                        {showCompleted ? (
-                          <CheckCircle2 className="text-traffic-green" />
-                        ) : (
-                          <category.icon className={category.iconColor} />
-                        )}
-                        <span>{category.label}</span>
-                        {showCompleted && !isCollapsed && (
-                          <Badge variant="outline" className="ml-auto text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
-                            Done
-                          </Badge>
-                        )}
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroup>
+              <div key={category.label}>
+                {phaseLabel}
+                <SidebarGroup className="py-0">
+                  <SidebarMenu>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={isActive}
+                        tooltip={category.label}
+                        className={cn(showCompleted && "text-traffic-green")}
+                      >
+                        <Link to={category.href}>
+                          {showCompleted ? (
+                            <CheckCircle2 className="text-traffic-green" />
+                          ) : (
+                            <category.icon className={category.iconColor} />
+                          )}
+                          <span>{category.label}</span>
+                          {showCompleted && !isCollapsed && (
+                            <Badge variant="outline" className="ml-auto text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                              Done
+                            </Badge>
+                          )}
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  </SidebarMenu>
+                </SidebarGroup>
+              </div>
             );
           }
 
-          // Collapsible groups
           const isActive = isActiveCategory(category.items);
 
           return (
-            <Collapsible key={category.label} defaultOpen={false} className="group/collapsible">
-              <SidebarGroup className="py-0">
-                <SidebarGroupLabel asChild className="px-2">
-                  <CollapsibleTrigger className="flex w-full items-center gap-2 hover:bg-sidebar-accent rounded-md transition-colors">
-                    <category.icon className={cn("h-4 w-4", category.iconColor)} />
-                    {!isCollapsed && (
-                      <>
-                        <span className="flex-1 text-left">{category.label}</span>
-                        {isActive && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        )}
-                        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/60 transition-transform group-data-[state=open]/collapsible:rotate-180" />
-                      </>
-                    )}
-                  </CollapsibleTrigger>
-                </SidebarGroupLabel>
-                <CollapsibleContent>
-                  <SidebarGroupContent>
-                    <SidebarMenu>
-                      {(() => {
-                        // Group items by their group property
-                        const groups = new Map<string, typeof category.items>();
-                        const ungrouped: typeof category.items = [];
-                        category.items?.forEach((item) => {
-                          if (item.group) {
-                            if (!groups.has(item.group)) groups.set(item.group, []);
-                            groups.get(item.group)!.push(item);
-                          } else {
-                            ungrouped.push(item);
-                          }
-                        });
+            <div key={category.label}>
+              {phaseLabel}
+              <Collapsible defaultOpen={false} className="group/collapsible">
+                <SidebarGroup className="py-0">
+                  <SidebarGroupLabel asChild className="px-2">
+                    <CollapsibleTrigger className="flex w-full items-center gap-2 hover:bg-sidebar-accent rounded-md transition-colors">
+                      <category.icon className={cn("h-4 w-4", category.iconColor)} />
+                      {!isCollapsed && (
+                        <>
+                          <span className="flex-1 text-left">{category.label}</span>
+                          {isActive && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                          )}
+                          <ChevronDown className="h-3.5 w-3.5 text-muted-foreground/60 transition-transform group-data-[state=open]/collapsible:rotate-180" />
+                        </>
+                      )}
+                    </CollapsibleTrigger>
+                  </SidebarGroupLabel>
+                  <CollapsibleContent>
+                    <SidebarGroupContent>
+                      <SidebarMenu>
+                        {(() => {
+                          const groups = new Map<string, typeof category.items>();
+                          const ungrouped: typeof category.items = [];
+                          category.items?.forEach((item) => {
+                            if (item.group) {
+                              if (!groups.has(item.group)) groups.set(item.group, []);
+                              groups.get(item.group)!.push(item);
+                            } else {
+                              ungrouped.push(item);
+                            }
+                          });
 
-                        const hasSubGroups = groups.size > 1;
+                          const hasSubGroups = groups.size > 1;
 
-                        const renderItem = (item: typeof category.items extends (infer T)[] | undefined ? T : never) => {
-                          const hasAccess = hasAccessToTier(tier, item.tier);
-                          const isItemActive = location.pathname === item.href;
+                          const renderItem = (item: typeof category.items extends (infer T)[] | undefined ? T : never) => {
+                            const hasAccess = hasAccessToTier(tier, item.tier);
+                            const isItemActive = location.pathname === item.href;
 
-                          if (!hasAccess && item.tier) {
-                            return (
-                              <SidebarMenuItem key={item.href}>
-                                <SidebarMenuButton
-                                  onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
-                                  tooltip={`${item.label} (${getTierLabel(item.tier)})`}
-                                  className="opacity-50 cursor-pointer"
-                                >
-                                  <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-                                  <span className="flex-1 text-xs">{item.label}</span>
-                                </SidebarMenuButton>
-                              </SidebarMenuItem>
-                            );
-                          }
+                            if (!hasAccess && item.tier) {
+                              return (
+                                <SidebarMenuItem key={item.href}>
+                                  <SidebarMenuButton
+                                    onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
+                                    tooltip={`${item.label} (${getTierLabel(item.tier)})`}
+                                    className="opacity-50 cursor-pointer"
+                                  >
+                                    <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+                                    <span className="flex-1 text-xs">{item.label}</span>
+                                  </SidebarMenuButton>
+                                </SidebarMenuItem>
+                              );
+                            }
 
-                          if (item.href === "#presentation-mode") {
-                            return (
-                              <SidebarMenuItem key={item.href}>
-                                <SidebarMenuButton
-                                  onClick={togglePresentationMode}
-                                  tooltip={isPresentationMode ? "Exit Presentation" : "Presentation Mode"}
-                                  className={cn(isPresentationMode && "bg-primary/20 text-primary")}
-                                >
-                                  <item.icon className={item.iconColor} />
-                                  <span className="flex-1 text-xs">{isPresentationMode ? "Presenting" : item.label}</span>
-                                </SidebarMenuButton>
-                              </SidebarMenuItem>
-                            );
-                          }
-
-                          if (item.href === "#sales-deck") {
-                            return (
-                              <SidebarMenuItem key={item.href}>
-                                <SidebarMenuButton asChild tooltip="Slide Deck">
-                                  <div className="cursor-pointer">
+                            if (item.href === "#presentation-mode") {
+                              return (
+                                <SidebarMenuItem key={item.href}>
+                                  <SidebarMenuButton
+                                    onClick={togglePresentationMode}
+                                    tooltip={isPresentationMode ? "Exit Presentation" : "Presentation Mode"}
+                                    className={cn(isPresentationMode && "bg-primary/20 text-primary")}
+                                  >
                                     <item.icon className={item.iconColor} />
-                                    <SalesDeckGenerator />
-                                  </div>
+                                    <span className="flex-1 text-xs">{isPresentationMode ? "Presenting" : item.label}</span>
+                                  </SidebarMenuButton>
+                                </SidebarMenuItem>
+                              );
+                            }
+
+                            if (item.href === "#sales-deck") {
+                              return (
+                                <SidebarMenuItem key={item.href}>
+                                  <SidebarMenuButton asChild tooltip="Slide Deck">
+                                    <div className="cursor-pointer">
+                                      <item.icon className={item.iconColor} />
+                                      <SalesDeckGenerator />
+                                    </div>
+                                  </SidebarMenuButton>
+                                </SidebarMenuItem>
+                              );
+                            }
+
+                            return (
+                              <SidebarMenuItem key={item.href}>
+                                <SidebarMenuButton
+                                  asChild
+                                  isActive={isItemActive}
+                                  tooltip={item.label}
+                                >
+                                  <Link to={item.href} onClick={item.href === "/changelog" ? markChangelogSeen : undefined}>
+                                    {item.href === "/welcome" && isAgencySetupCompleted ? (
+                                      <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
+                                    ) : (
+                                      <div className="relative">
+                                        <item.icon className={cn("h-3.5 w-3.5", item.iconColor)} />
+                                        {item.href === "/changelog" && hasNewChangelog && (
+                                          <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
+                                        )}
+                                      </div>
+                                    )}
+                                    <span className="flex-1 text-xs">{item.label}</span>
+                                  </Link>
                                 </SidebarMenuButton>
                               </SidebarMenuItem>
                             );
+                          };
+
+                          if (hasSubGroups) {
+                            return (
+                              <>
+                                {ungrouped.map(renderItem)}
+                                {Array.from(groups.entries()).map(([groupName, items]) => {
+                                  const groupActive = items!.some(i => location.pathname === i.href);
+                                  return (
+                                    <Collapsible key={groupName} defaultOpen={groupActive} className="group/subgroup">
+                                      <SidebarMenuItem>
+                                        <CollapsibleTrigger className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 hover:text-muted-foreground hover:bg-sidebar-accent/50 rounded-md transition-colors">
+                                          <span className="flex-1 text-left">{groupName}</span>
+                                          {groupActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                                          <ChevronDown className="h-3 w-3 transition-transform group-data-[state=open]/subgroup:rotate-180" />
+                                        </CollapsibleTrigger>
+                                      </SidebarMenuItem>
+                                      <CollapsibleContent>
+                                        <div className="pl-2">
+                                          {items!.map(renderItem)}
+                                        </div>
+                                      </CollapsibleContent>
+                                    </Collapsible>
+                                  );
+                                })}
+                              </>
+                            );
                           }
 
-                          return (
-                            <SidebarMenuItem key={item.href}>
-                              <SidebarMenuButton
-                                asChild
-                                isActive={isItemActive}
-                                tooltip={item.label}
-                              >
-                                <Link to={item.href} onClick={item.href === "/changelog" ? markChangelogSeen : undefined}>
-                                  {item.href === "/welcome" && isAgencySetupCompleted ? (
-                                    <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
-                                  ) : (
-                                    <div className="relative">
-                                      <item.icon className={cn("h-3.5 w-3.5", item.iconColor)} />
-                                      {item.href === "/changelog" && hasNewChangelog && (
-                                        <span className="absolute -top-1 -right-1 w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
-                                      )}
-                                    </div>
-                                  )}
-                                  <span className="flex-1 text-xs">{item.label}</span>
-                                </Link>
-                              </SidebarMenuButton>
-                            </SidebarMenuItem>
-                          );
-                        };
-
-                        // If category has multiple sub-groups, render them as nested collapsibles
-                        if (hasSubGroups) {
-                          return (
-                            <>
-                              {ungrouped.map(renderItem)}
-                              {Array.from(groups.entries()).map(([groupName, items]) => {
-                                const groupActive = items!.some(i => location.pathname === i.href);
-                                return (
-                                  <Collapsible key={groupName} defaultOpen={groupActive} className="group/subgroup">
-                                    <SidebarMenuItem>
-                                      <CollapsibleTrigger className="flex w-full items-center gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70 hover:text-muted-foreground hover:bg-sidebar-accent/50 rounded-md transition-colors">
-                                        <span className="flex-1 text-left">{groupName}</span>
-                                        {groupActive && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
-                                        <ChevronDown className="h-3 w-3 transition-transform group-data-[state=open]/subgroup:rotate-180" />
-                                      </CollapsibleTrigger>
-                                    </SidebarMenuItem>
-                                    <CollapsibleContent>
-                                      <div className="pl-2">
-                                        {items!.map(renderItem)}
-                                      </div>
-                                    </CollapsibleContent>
-                                  </Collapsible>
-                                );
-                              })}
-                            </>
-                          );
-                        }
-
-                        // No sub-groups or single group: render flat
-                        return category.items?.map(renderItem);
-                      })()}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </CollapsibleContent>
-              </SidebarGroup>
-            </Collapsible>
+                          return category.items?.map(renderItem);
+                        })()}
+                      </SidebarMenu>
+                    </SidebarGroupContent>
+                  </CollapsibleContent>
+                </SidebarGroup>
+              </Collapsible>
+            </div>
           );
         })}
       </SidebarContent>
