@@ -1,17 +1,12 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Upload, CreditCard, AlertCircle, TrendingUp } from "lucide-react";
+import { CreditCard, AlertCircle, TrendingUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
+import { CreditReportImporter } from "./CreditReportImporter";
 
 const STATUS_COLORS: Record<string, string> = {
   current: "hsl(142, 71%, 45%)",
@@ -25,9 +20,6 @@ const STATUS_COLORS: Record<string, string> = {
 
 export function CreditOverviewPanel() {
   const { user } = useAuth();
-  const queryClient = useQueryClient();
-  const [selectedBureau, setSelectedBureau] = useState<string>("equifax");
-  const [uploading, setUploading] = useState(false);
 
   const { data: accounts = [], isLoading } = useQuery({
     queryKey: ["credit-accounts", user?.id],
@@ -44,84 +36,12 @@ export function CreditOverviewPanel() {
     enabled: !!user?.id,
   });
 
-  const { data: reports = [] } = useQuery({
-    queryKey: ["credit-reports", user?.id],
-    queryFn: async () => {
-      if (!user?.id) return [];
-      const { data, error } = await supabase
-        .from("credit_reports")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data || [];
-    },
-    enabled: !!user?.id,
-  });
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !user?.id) return;
-
-    const ext = file.name.split(".").pop()?.toLowerCase();
-    if (!["pdf", "csv", "json"].includes(ext || "")) {
-      toast.error("Supported formats: PDF, CSV, JSON");
-      return;
-    }
-
-    setUploading(true);
-    try {
-      const path = `credit-reports/${user.id}/${Date.now()}_${file.name}`;
-      const { error: storageError } = await supabase.storage
-        .from("documents")
-        .upload(path, file);
-      if (storageError) throw storageError;
-
-      const { data: reportData, error: insertError } = await supabase
-        .from("credit_reports")
-        .insert({
-          user_id: user.id,
-          bureau: selectedBureau,
-          file_name: file.name,
-          file_path: path,
-          status: "uploaded",
-        })
-        .select("id")
-        .single();
-      if (insertError) throw insertError;
-
-      toast.success("Credit report uploaded! Starting AI parsing...");
-      queryClient.invalidateQueries({ queryKey: ["credit-reports"] });
-
-      // Read file content for AI parsing (CSV/JSON only for now)
-      if (ext === "csv" || ext === "json") {
-        const fileContent = await file.text();
-        const { data: parseResult, error: parseError } = await supabase.functions.invoke("parse-credit-report", {
-          body: { report_id: reportData?.id, file_content: fileContent, file_type: ext, bureau: selectedBureau },
-        });
-        if (parseError) {
-          toast.error("AI parsing failed — you can still manually review the report");
-        } else {
-          toast.success(`AI parsed ${parseResult?.accounts_parsed || 0} accounts from your report`);
-          queryClient.invalidateQueries({ queryKey: ["credit-accounts"] });
-        }
-      } else {
-        toast.info("PDF parsing requires manual review. Upload CSV or JSON for automatic AI parsing.");
-      }
-    } catch (err: any) {
-      toast.error(err.message || "Upload failed");
-    } finally {
-      setUploading(false);
-    }
-  };
-
   const totalBalance = accounts.reduce((sum: number, a: any) => sum + Number(a.balance || 0), 0);
   const totalMonthly = accounts.reduce((sum: number, a: any) => sum + Number(a.monthly_payment || 0), 0);
   const negativeAccounts = accounts.filter((a: any) =>
     ["collection", "charge-off", "late"].includes(a.account_status?.toLowerCase() || "")
   ).length;
 
-  // Charts data
   const statusCounts = accounts.reduce((acc: Record<string, number>, a: any) => {
     const status = (a.account_status || "unknown").toLowerCase();
     acc[status] = (acc[status] || 0) + 1;
@@ -138,37 +58,8 @@ export function CreditOverviewPanel() {
 
   return (
     <div className="space-y-6">
-      {/* Upload Section */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Upload className="h-5 w-5 text-emerald-400" />
-            Import Credit Report
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <Label>Bureau</Label>
-              <Select value={selectedBureau} onValueChange={setSelectedBureau}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="equifax">Equifax</SelectItem>
-                  <SelectItem value="experian">Experian</SelectItem>
-                  <SelectItem value="transunion">TransUnion</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label>Report File (PDF, CSV, JSON)</Label>
-              <Input type="file" accept=".pdf,.csv,.json" onChange={handleFileUpload} disabled={uploading} />
-            </div>
-          </div>
-          {reports.length > 0 && (
-            <div className="text-xs text-muted-foreground">{reports.length} report(s) uploaded</div>
-          )}
-        </CardContent>
-      </Card>
+      {/* Import Section */}
+      <CreditReportImporter />
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -194,7 +85,7 @@ export function CreditOverviewPanel() {
         </Card>
         <Card>
           <CardContent className="pt-6 text-center">
-            <AlertCircle className={`h-8 w-8 mx-auto mb-2 ${negativeAccounts > 0 ? "text-red-400" : "text-green-400"}`} />
+            <AlertCircle className={`h-8 w-8 mx-auto mb-2 ${negativeAccounts > 0 ? "text-destructive" : "text-emerald-400"}`} />
             <div className="text-2xl font-bold">{negativeAccounts}</div>
             <div className="text-xs text-muted-foreground">Negative Accounts</div>
           </CardContent>
@@ -277,7 +168,7 @@ export function CreditOverviewPanel() {
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
             <CreditCard className="h-12 w-12 mx-auto mb-4 opacity-30" />
-            <p>No credit accounts imported yet. Upload a credit report to get started.</p>
+            <p>No credit accounts imported yet. Upload a credit report or add accounts manually above.</p>
           </CardContent>
         </Card>
       )}
