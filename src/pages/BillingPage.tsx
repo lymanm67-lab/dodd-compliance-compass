@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X } from "lucide-react";
+import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone } from "lucide-react";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
