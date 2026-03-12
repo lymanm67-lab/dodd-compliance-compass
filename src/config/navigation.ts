@@ -59,9 +59,9 @@ export interface NavCategory {
   phase?: string; // Lifecycle phase label shown above this category
 }
 
-// Streamlined: Command Center → Get Started → Learn & Grow → Operations → Consultant Hub → Succession → Help
+// Flow: Command Center → Get Started → Learn & Grow → Operations → Succession → Help
 export const navCategories: NavCategory[] = [
-  // 1. Home
+  // 1. Command Center — your daily dashboard
   {
     label: "Command Center",
     href: "/command-center",
@@ -69,18 +69,18 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-sky-400",
     phase: "Start",
   },
-  // 2. Get Started (flattened, consolidated)
+  // 2. Get Started — setup → plan → assess
   {
     label: "Get Started",
     icon: Rocket,
     iconColor: "text-emerald-400",
     items: [
       { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400" },
-      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
       { href: "/first-30-days", label: "Launch Plan", icon: Target, iconColor: "text-orange-400" },
+      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
     ],
   },
-  // 3. Learn & Grow
+  // 3. Learn & Grow — basics → skills → compliance → leadership → scaling
   {
     label: "Learn & Grow",
     icon: GraduationCap,
@@ -89,29 +89,29 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
-      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
       { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
+      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400" },
     ],
   },
-  // 4. Operations (flattened sub-groups)
+  // 4. Operations — compliance first (most critical), then finance, clients, people, tools
   {
     label: "Operations",
     icon: FolderOpen,
     iconColor: "text-cyan-400",
     phase: "Sustain",
     items: [
-      { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
-      { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
-      { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Service & Billing" },
-      { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service & Billing" },
       { href: "/compliance", label: "Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
+      { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
       { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
       { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency", group: "Compliance" },
-      { href: "/workspace", label: "Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
+      { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
+      { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Business" },
+      { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
+      { href: "/workspace", label: "Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
     ],
   },
-  // 5. Exit Planning
+  // 5. Succession — exit planning
   {
     label: "Succession",
     href: "/succession-planning",
@@ -119,7 +119,7 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-rose-400",
     phase: "Exit",
   },
-  // 7. Help (direct link)
+  // 6. Help
   {
     label: "Help",
     href: "/user-guide",
