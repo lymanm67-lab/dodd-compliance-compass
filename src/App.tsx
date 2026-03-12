@@ -178,6 +178,7 @@ const BlogPage = lazy(() => import("./pages/BlogPage"));
 const VideoWorkerPage = lazy(() => import("./pages/VideoWorkerPage"));
 const YouTubeCallbackPage = lazy(() => import("./pages/YouTubeCallbackPage"));
 const SchedulingPage = lazy(() => import("./pages/SchedulingPage"));
+const FocusOSCapitalPage = lazy(() => import("./pages/FocusOSCapitalPage"));
 
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
