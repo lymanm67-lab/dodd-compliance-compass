@@ -130,7 +130,7 @@ export function AppHeader() {
                     <span>{category.label}</span>
                   </DropdownMenuSubTrigger>
                   <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="max-h-[60vh] overflow-y-auto">
+                    <DropdownMenuSubContent className="max-h-[60vh] overflow-y-auto max-w-[min(200px,calc(100vw-4rem))]">
                       {category.items?.map((item) => {
                         const hasAccess = hasAccessToTier(tier, item.tier);
                         const isItemActive = location.pathname === item.href;
