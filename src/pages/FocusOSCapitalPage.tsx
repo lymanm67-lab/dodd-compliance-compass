@@ -15,6 +15,7 @@ import { AIFinancialCoach } from "@/components/capital/AIFinancialCoach";
 import { AIComplianceOfficer } from "@/components/capital/AIComplianceOfficer";
 import { CapitalDashboardOverview } from "@/components/capital/CapitalDashboardOverview";
 import { CapitalTTSWalkthrough } from "@/components/capital/CapitalTTSWalkthrough";
+import { CapitalAlertsDashboard } from "@/components/capital/CapitalAlertsDashboard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 
@@ -58,6 +59,7 @@ export default function FocusOSCapitalPage() {
               { value: "simulator", label: "Funding Simulator" },
               { value: "survival", label: "Survival Index" },
               { value: "compliance", label: "🛡️ Compliance Officer" },
+              { value: "alerts", label: "🔔 Alerts" },
               { value: "biz-credit", label: "Business Credit" },
               { value: "vault", label: "Document Vault" },
               { value: "coach", label: "AI Coach" },
@@ -79,6 +81,7 @@ export default function FocusOSCapitalPage() {
           <TabsContent value="simulator"><FundingSimulatorPanel /></TabsContent>
           <TabsContent value="survival"><SurvivalIndexPanel /></TabsContent>
           <TabsContent value="compliance"><AIComplianceOfficer /></TabsContent>
+          <TabsContent value="alerts"><CapitalAlertsDashboard /></TabsContent>
           <TabsContent value="biz-credit"><BusinessCreditBuilder /></TabsContent>
           <TabsContent value="vault"><FinancialDocVault /></TabsContent>
           <TabsContent value="coach"><AIFinancialCoach /></TabsContent>

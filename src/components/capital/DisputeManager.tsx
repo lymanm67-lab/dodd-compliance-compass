@@ -14,6 +14,14 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { format, addDays, differenceInDays } from "date-fns";
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+
+const STATUS_COLORS: Record<string, string> = {
+  draft: "hsl(215, 16%, 47%)",
+  submitted: "hsl(38, 92%, 50%)",
+  resolved: "hsl(142, 71%, 45%)",
+  denied: "hsl(0, 84%, 60%)",
+};
 
 export function DisputeManager() {
   const { user } = useAuth();
@@ -63,11 +71,7 @@ export function DisputeManager() {
       const now = new Date();
       const { error } = await supabase
         .from("credit_disputes")
-        .update({
-          status: "submitted",
-          submitted_date: now.toISOString(),
-          response_due_date: addDays(now, 30).toISOString(),
-        })
+        .update({ status: "submitted", submitted_date: now.toISOString(), response_due_date: addDays(now, 30).toISOString() })
         .eq("id", id);
       if (error) throw error;
     },
@@ -128,6 +132,22 @@ Sincerely,
   const draftCount = disputes.filter((d: any) => d.status === "draft").length;
   const submittedCount = disputes.filter((d: any) => d.status === "submitted").length;
   const resolvedCount = disputes.filter((d: any) => d.status === "resolved").length;
+  const deniedCount = disputes.filter((d: any) => d.status === "denied").length;
+
+  const pieData = [
+    { name: "Draft", value: draftCount },
+    { name: "Submitted", value: submittedCount },
+    { name: "Resolved", value: resolvedCount },
+    { name: "Denied", value: deniedCount },
+  ].filter((d) => d.value > 0);
+
+  // Bureau distribution
+  const bureauCounts = disputes.reduce((acc: Record<string, number>, d: any) => {
+    acc[d.bureau] = (acc[d.bureau] || 0) + 1;
+    return acc;
+  }, {});
+  const bureauData = Object.entries(bureauCounts).map(([name, value]) => ({ name, value }));
+  const bureauColors = ["hsl(210, 70%, 55%)", "hsl(0, 84%, 60%)", "hsl(38, 92%, 50%)"];
 
   return (
     <div className="space-y-6">
@@ -142,9 +162,7 @@ Sincerely,
             <Button size="sm"><Plus className="h-4 w-4 mr-1" /> New Dispute</Button>
           </DialogTrigger>
           <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Create Dispute</DialogTitle>
-            </DialogHeader>
+            <DialogHeader><DialogTitle>Create Dispute</DialogTitle></DialogHeader>
             <div className="space-y-4">
               <div>
                 <Label>Bureau</Label>
@@ -177,11 +195,45 @@ Sincerely,
         </Dialog>
       </div>
 
+      {/* Charts */}
+      {disputes.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card>
+            <CardHeader><CardTitle className="text-sm">Dispute Status</CardTitle></CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={200}>
+                <PieChart>
+                  <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={70} label={({ name, value }) => `${name} (${value})`}>
+                    {pieData.map((entry) => (
+                      <Cell key={entry.name} fill={STATUS_COLORS[entry.name.toLowerCase()] || "hsl(var(--primary))"} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><CardTitle className="text-sm">By Bureau</CardTitle></CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={200}>
+                <PieChart>
+                  <Pie data={bureauData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={70} label={({ name, value }) => `${name} (${value})`}>
+                    {bureauData.map((_, i) => <Cell key={i} fill={bureauColors[i % bureauColors.length]} />)}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {disputes.length > 0 ? (
         <Card>
           <CardHeader>
             <CardTitle className="text-sm flex items-center gap-2">
-              <FileWarning className="h-4 w-4 text-amber-400" /> Disputes
+              <FileWarning className="h-4 w-4 text-amber-400" /> Disputes ({disputes.length})
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -198,9 +250,7 @@ Sincerely,
               </TableHeader>
               <TableBody>
                 {disputes.map((d: any) => {
-                  const daysLeft = d.response_due_date
-                    ? Math.max(0, differenceInDays(new Date(d.response_due_date), new Date()))
-                    : null;
+                  const daysLeft = d.response_due_date ? Math.max(0, differenceInDays(new Date(d.response_due_date), new Date())) : null;
                   return (
                     <TableRow key={d.id}>
                       <TableCell className="flex items-center gap-1">

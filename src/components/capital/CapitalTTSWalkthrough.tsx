@@ -4,14 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
   Volume2, VolumeX, Pause, Play, ChevronDown, AlertTriangle,
-  CreditCard, Shield, TrendingUp, Hospital, Clock, Activity
+  CreditCard, Shield, TrendingUp, Hospital, Clock, Activity, ShieldAlert
 } from "lucide-react";
 import { createNaturalUtterance, waitForVoices, stopSpeaking } from "@/lib/speechUtils";
 import { capitalOverviewScript, capitalScenarios } from "@/data/capitalTTSScripts";
 import { toast } from "sonner";
 
 const iconMap: Record<string, React.ElementType> = {
-  CreditCard, Shield, TrendingUp, Hospital, Clock, Activity,
+  CreditCard, Shield, TrendingUp, Hospital, Clock, Activity, ShieldAlert,
 };
 
 function TTSButton({ text, label }: { text: string; label?: string }) {
