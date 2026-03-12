@@ -29,8 +29,11 @@ import {
   VolumeX,
   Award,
   FlaskConical,
-  RefreshCw
+  RefreshCw,
+  AlertTriangle,
+  Building2
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
