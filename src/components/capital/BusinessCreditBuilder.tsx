@@ -100,6 +100,8 @@ export function BusinessCreditBuilder() {
 
   return (
     <div className="space-y-6">
+      <TabTTSGuidance config={businessCreditTTS} accentColor="indigo" />
+
       <Card>
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">

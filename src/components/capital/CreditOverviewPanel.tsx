@@ -65,6 +65,8 @@ export function CreditOverviewPanel({ onNavigate }: CreditOverviewPanelProps) {
 
   return (
     <div className="space-y-6">
+      <TabTTSGuidance config={creditOverviewTTS} accentColor="emerald" />
+
       {/* Import Section */}
       <CreditRepairPathway onNavigate={onNavigate} />
 
