@@ -77,20 +77,20 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400" },
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
+      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
+      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
       { href: "/first-30-days", label: "Launch Plan", icon: Target, iconColor: "text-orange-400" },
     ],
   },
-  // 3. Learn & Grow (merged Learn + Sustaining + Snapshot)
+  // 3. Learn & Grow (merged Learn + Sustaining)
   {
     label: "Learn & Grow",
     icon: GraduationCap,
     iconColor: "text-violet-400",
     phase: "Learn",
     items: [
-      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
-      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
       // Growth
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
       { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth", group: "Growth" },
