@@ -6,8 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Clock, AlertTriangle, DollarSign } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 export function PayrollRunwayPanel() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
   const [cashReserves, setCashReserves] = useState(85000);
   const [biweeklyPayroll, setBiweeklyPayroll] = useState(12000);
   const [monthlyExpenses, setMonthlyExpenses] = useState(8000);
@@ -20,9 +27,34 @@ export function PayrollRunwayPanel() {
   const statusLabel = runwayDays >= 60 ? "Healthy" : runwayDays >= 30 ? "Caution" : "Critical";
   const progressValue = Math.min(100, (runwayDays / 90) * 100);
 
+  // Project cash depletion over time
+  const projectionData = Array.from({ length: Math.min(runwayDays + 10, 120) }, (_, i) => ({
+    day: i,
+    cash: Math.max(0, cashReserves - dailyBurn * i),
+  }));
+
   const alerts = [];
   if (runwayDays < 30) alerts.push("Payroll runway is critically low — secure bridge funding immediately");
   if (runwayDays < 60 && runwayDays >= 30) alerts.push("Payroll runway entering caution zone — review receivables timeline");
+
+  const saveSnapshot = useMutation({
+    mutationFn: async () => {
+      if (!user?.id) throw new Error("Not authenticated");
+      const { error } = await supabase.from("agency_financials").upsert({
+        user_id: user.id,
+        snapshot_date: new Date().toISOString().split("T")[0],
+        cash_reserves: cashReserves,
+        biweekly_payroll: biweeklyPayroll,
+        monthly_operating_expenses: monthlyExpenses,
+      }, { onConflict: "user_id,snapshot_date" });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Payroll data saved");
+      queryClient.invalidateQueries({ queryKey: ["agency-financials"] });
+    },
+    onError: (err: any) => toast.error(err.message),
+  });
 
   return (
     <div className="space-y-6">
@@ -51,13 +83,40 @@ export function PayrollRunwayPanel() {
         </Alert>
       ))}
 
+      {/* Cash Projection Chart */}
+      <Card>
+        <CardHeader><CardTitle className="text-sm">Cash Depletion Projection</CardTitle></CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={240}>
+            <AreaChart data={projectionData}>
+              <defs>
+                <linearGradient id="cashGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+              <XAxis dataKey="day" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} label={{ value: "Days", position: "insideBottom", offset: -5 }} />
+              <YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+              <Tooltip formatter={(v: number) => `$${v.toLocaleString()}`} labelFormatter={(l) => `Day ${l}`} />
+              <Area type="monotone" dataKey="cash" stroke="hsl(var(--primary))" fill="url(#cashGradient)" strokeWidth={2} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
       {/* Input Controls */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-sm flex items-center gap-2">
-            <DollarSign className="h-4 w-4 text-emerald-400" />
-            Financial Inputs
-          </CardTitle>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <DollarSign className="h-4 w-4 text-emerald-400" />
+              Financial Inputs
+            </CardTitle>
+            <button onClick={() => saveSnapshot.mutate()} disabled={saveSnapshot.isPending} className="text-xs text-primary hover:underline">
+              Save Snapshot
+            </button>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

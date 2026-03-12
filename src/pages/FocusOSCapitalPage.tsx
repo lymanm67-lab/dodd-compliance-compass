@@ -12,6 +12,7 @@ import { SurvivalIndexPanel } from "@/components/capital/SurvivalIndexPanel";
 import { BusinessCreditBuilder } from "@/components/capital/BusinessCreditBuilder";
 import { FinancialDocVault } from "@/components/capital/FinancialDocVault";
 import { AIFinancialCoach } from "@/components/capital/AIFinancialCoach";
+import { AIComplianceOfficer } from "@/components/capital/AIComplianceOfficer";
 import { CapitalDashboardOverview } from "@/components/capital/CapitalDashboardOverview";
 import { CapitalTTSWalkthrough } from "@/components/capital/CapitalTTSWalkthrough";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -56,6 +57,7 @@ export default function FocusOSCapitalPage() {
               { value: "payroll", label: "Payroll Runway" },
               { value: "simulator", label: "Funding Simulator" },
               { value: "survival", label: "Survival Index" },
+              { value: "compliance", label: "🛡️ Compliance Officer" },
               { value: "biz-credit", label: "Business Credit" },
               { value: "vault", label: "Document Vault" },
               { value: "coach", label: "AI Coach" },
@@ -76,6 +78,7 @@ export default function FocusOSCapitalPage() {
           <TabsContent value="payroll"><PayrollRunwayPanel /></TabsContent>
           <TabsContent value="simulator"><FundingSimulatorPanel /></TabsContent>
           <TabsContent value="survival"><SurvivalIndexPanel /></TabsContent>
+          <TabsContent value="compliance"><AIComplianceOfficer /></TabsContent>
           <TabsContent value="biz-credit"><BusinessCreditBuilder /></TabsContent>
           <TabsContent value="vault"><FinancialDocVault /></TabsContent>
           <TabsContent value="coach"><AIFinancialCoach /></TabsContent>
