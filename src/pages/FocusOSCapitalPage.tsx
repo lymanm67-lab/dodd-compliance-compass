@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { CreditOverviewPanel } from "@/components/capital/CreditOverviewPanel";
 import { Metro2RiskScanner } from "@/components/capital/Metro2RiskScanner";
 import { DisputeManager } from "@/components/capital/DisputeManager";
@@ -17,7 +18,29 @@ import { CapitalDashboardOverview } from "@/components/capital/CapitalDashboardO
 import { CapitalTTSWalkthrough } from "@/components/capital/CapitalTTSWalkthrough";
 import { CapitalAlertsDashboard } from "@/components/capital/CapitalAlertsDashboard";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Info } from "lucide-react";
+import {
+  Info, LayoutDashboard, CreditCard, Shield, FileWarning, TrendingUp,
+  Hospital, Wallet, Calculator, HeartPulse, ShieldCheck, Bell,
+  Building2, FolderLock, BotMessageSquare, Headphones,
+} from "lucide-react";
+
+const TABS = [
+  { value: "overview", label: "Overview", icon: LayoutDashboard, color: "text-sky-400" },
+  { value: "credit", label: "Credit Overview", icon: CreditCard, color: "text-emerald-400" },
+  { value: "metro2", label: "Metro2 Scanner", icon: Shield, color: "text-red-400" },
+  { value: "disputes", label: "Dispute Manager", icon: FileWarning, color: "text-amber-400" },
+  { value: "funding", label: "Funding Score", icon: TrendingUp, color: "text-cyan-400" },
+  { value: "medicaid", label: "Medicaid Pipeline", icon: Hospital, color: "text-blue-400" },
+  { value: "payroll", label: "Payroll Runway", icon: Wallet, color: "text-orange-400" },
+  { value: "simulator", label: "Funding Simulator", icon: Calculator, color: "text-violet-400" },
+  { value: "survival", label: "Survival Index", icon: HeartPulse, color: "text-pink-400" },
+  { value: "compliance", label: "Compliance Officer", icon: ShieldCheck, color: "text-yellow-400" },
+  { value: "alerts", label: "Alerts", icon: Bell, color: "text-rose-400" },
+  { value: "biz-credit", label: "Business Credit", icon: Building2, color: "text-teal-400" },
+  { value: "vault", label: "Document Vault", icon: FolderLock, color: "text-indigo-400" },
+  { value: "coach", label: "AI Coach", icon: BotMessageSquare, color: "text-lime-400" },
+  { value: "walkthrough", label: "TTS Walkthrough", icon: Headphones, color: "text-fuchsia-400" },
+];
 
 export default function FocusOSCapitalPage() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -47,29 +70,28 @@ export default function FocusOSCapitalPage() {
         </Alert>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="flex flex-wrap h-auto gap-1 bg-muted/50 p-1">
-            {[
-              { value: "overview", label: "Overview" },
-              { value: "credit", label: "Credit Overview" },
-              { value: "metro2", label: "Metro2 Scanner" },
-              { value: "disputes", label: "Dispute Manager" },
-              { value: "funding", label: "Funding Score" },
-              { value: "medicaid", label: "Medicaid Pipeline" },
-              { value: "payroll", label: "Payroll Runway" },
-              { value: "simulator", label: "Funding Simulator" },
-              { value: "survival", label: "Survival Index" },
-              { value: "compliance", label: "🛡️ Compliance Officer" },
-              { value: "alerts", label: "🔔 Alerts" },
-              { value: "biz-credit", label: "Business Credit" },
-              { value: "vault", label: "Document Vault" },
-              { value: "coach", label: "AI Coach" },
-              { value: "walkthrough", label: "🎧 TTS Walkthrough" },
-            ].map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} className="text-xs px-3 py-1.5">
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+          <TooltipProvider delayDuration={200}>
+            <TabsList className="flex flex-wrap h-auto gap-1 bg-muted/50 p-1.5">
+              {TABS.map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <Tooltip key={tab.value}>
+                    <TooltipTrigger asChild>
+                      <TabsTrigger
+                        value={tab.value}
+                        className="px-2.5 py-2 data-[state=active]:bg-background"
+                      >
+                        <Icon className={`h-4 w-4 ${tab.color}`} />
+                      </TabsTrigger>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="text-xs font-medium">
+                      {tab.label}
+                    </TooltipContent>
+                  </Tooltip>
+                );
+              })}
+            </TabsList>
+          </TooltipProvider>
 
           <TabsContent value="overview"><CapitalDashboardOverview onNavigate={setActiveTab} /></TabsContent>
           <TabsContent value="credit"><CreditOverviewPanel onNavigate={setActiveTab} /></TabsContent>
