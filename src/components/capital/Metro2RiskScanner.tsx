@@ -8,6 +8,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { metro2ScannerTTS } from "@/data/capitalTabTTSScripts";
 
 interface Metro2Flag {
   type: string;

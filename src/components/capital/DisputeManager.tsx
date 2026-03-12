@@ -18,6 +18,8 @@ import { format, addDays, differenceInDays } from "date-fns";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { DisputeLetterGenerator } from "./DisputeLetterGenerator";
 import { DisputePipeline } from "./DisputePipeline";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { disputeManagerTTS } from "@/data/capitalTabTTSScripts";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "hsl(215, 16%, 47%)",
