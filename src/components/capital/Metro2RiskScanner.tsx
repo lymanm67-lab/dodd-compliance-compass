@@ -140,26 +140,28 @@ export function Metro2RiskScanner() {
       <TabTTSGuidance config={metro2ScannerTTS} accentColor="red" />
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
+        <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 to-green-500/10">
           <CardContent className="pt-6 text-center">
-            <Shield className="h-8 w-8 mx-auto text-emerald-400 mb-2" />
+            <div className="flex h-10 w-10 mx-auto items-center justify-center rounded-xl bg-emerald-500/20 mb-2">
+              <Shield className="h-5 w-5 text-emerald-400" />
+            </div>
             <div className="text-2xl font-bold">{accounts.length}</div>
             <div className="text-xs text-muted-foreground">Accounts Scanned</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-red-500/20 bg-gradient-to-br from-red-500/10 to-rose-500/10">
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold text-red-400">{highCount}</div>
             <div className="text-xs text-muted-foreground">High Severity</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/10 to-yellow-500/10">
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold text-amber-400">{medCount}</div>
             <div className="text-xs text-muted-foreground">Medium Severity</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-green-500/20 bg-gradient-to-br from-green-500/10 to-emerald-500/10">
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold text-green-400">{lowCount}</div>
             <div className="text-xs text-muted-foreground">Low Severity</div>
