@@ -59,6 +59,7 @@ export default function FocusOSCapitalPage() {
               { value: "simulator", label: "Funding Simulator" },
               { value: "survival", label: "Survival Index" },
               { value: "compliance", label: "🛡️ Compliance Officer" },
+              { value: "alerts", label: "🔔 Alerts" },
               { value: "biz-credit", label: "Business Credit" },
               { value: "vault", label: "Document Vault" },
               { value: "coach", label: "AI Coach" },
