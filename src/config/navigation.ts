@@ -129,6 +129,7 @@ export const navCategories: NavCategory[] = [
     href: "/succession-planning",
     icon: Heart,
     iconColor: "text-rose-400",
+    phase: "Exit",
   },
   // 7. Help (direct link)
   {
