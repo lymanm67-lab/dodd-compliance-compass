@@ -121,12 +121,17 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-rose-400",
     phase: "Exit",
   },
-  // 6. Help
+  // 6. Settings — profile, help, utilities
   {
-    label: "Help",
-    href: "/user-guide",
-    icon: BookOpen,
+    label: "Settings",
+    icon: Settings,
     iconColor: "text-gray-400",
+    items: [
+      { href: "/profile", label: "Profile", icon: User, iconColor: "text-sky-400" },
+      { href: "/user-guide", label: "Help", icon: BookOpen, iconColor: "text-gray-400" },
+      { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
+      { href: "/install", label: "Install App", icon: Download, iconColor: "text-green-400" },
+    ],
   },
 ];
 
