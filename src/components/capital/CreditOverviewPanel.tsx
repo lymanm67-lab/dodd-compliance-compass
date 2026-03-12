@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
 import { CreditReportImporter } from "./CreditReportImporter";
+import { CreditRepairPathway } from "./CreditRepairPathway";
 
 const STATUS_COLORS: Record<string, string> = {
   current: "hsl(142, 71%, 45%)",
