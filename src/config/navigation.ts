@@ -92,8 +92,6 @@ export const navCategories: NavCategory[] = [
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400" },
-      { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
-      { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional" },
     ],
   },
   // 4. Operations (flattened sub-groups)
