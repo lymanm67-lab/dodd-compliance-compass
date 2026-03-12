@@ -199,11 +199,12 @@ export function CapitalDashboardOverview({ onNavigate }: Props) {
 
 /* ─── Journey Step Wrapper ─── */
 function JourneyStep({
-  step, title, subtitle, icon: Icon, color, gradient, border, children,
+  step, title, subtitle, icon: Icon, color, gradient, border, children, tooltip,
 }: {
   step: number; title: string; subtitle: string; icon: typeof Target;
-  color: string; gradient: string; border: string; children: React.ReactNode;
+  color: string; gradient: string; border: string; children: React.ReactNode; tooltip?: string;
 }) {
+  const isMobile = useIsMobile();
   return (
     <section className="relative">
       {/* Connecting line */}
@@ -211,18 +212,27 @@ function JourneyStep({
         <div className="absolute left-[27px] top-[72px] bottom-[-32px] w-px bg-gradient-to-b from-border to-transparent hidden md:block" />
       )}
 
-      <div className="flex items-start gap-4 mb-4">
-        <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} border ${border}`}>
-          <span className={`text-lg font-bold ${color}`}>{step}</span>
-        </div>
-        <div>
-          <h3 className="font-semibold text-base flex items-center gap-2">
-            {title}
-            <Icon className={`h-4 w-4 ${color}`} />
-          </h3>
-          <p className="text-xs text-muted-foreground">{subtitle}</p>
-        </div>
-      </div>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="flex items-start gap-4 mb-4 cursor-help">
+            <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} border ${border}`}>
+              <span className={`text-lg font-bold ${color}`}>{step}</span>
+            </div>
+            <div>
+              <h3 className="font-semibold text-base flex items-center gap-2">
+                {title}
+                <Icon className={`h-4 w-4 ${color}`} />
+              </h3>
+              <p className="text-xs text-muted-foreground">{subtitle}</p>
+            </div>
+          </div>
+        </TooltipTrigger>
+        {tooltip && (
+          <TooltipContent side="right" className="max-w-xs">
+            <p>{tooltip}</p>
+          </TooltipContent>
+        )}
+      </Tooltip>
 
       <div className="md:ml-[72px]">
         {children}
