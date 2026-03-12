@@ -1,15 +1,22 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   CreditCard, Shield, FileWarning, TrendingUp, Hospital, Clock, Calculator,
   Activity, Building2, Lock, Bot, ShieldAlert, Gauge, Landmark, Layers,
-  Award, BarChart3, ClipboardCheck, ArrowRight, Sparkles, ChevronRight,
-  Rocket, Target, LineChart, Wrench
+  Award, BarChart3, ClipboardCheck, ArrowRight, ChevronRight,
+  Rocket, Target, LineChart, Wrench, Info
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Props {
   onNavigate: (tab: string) => void;
