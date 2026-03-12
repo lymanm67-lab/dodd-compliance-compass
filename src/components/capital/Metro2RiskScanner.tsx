@@ -139,7 +139,7 @@ export function Metro2RiskScanner() {
     <div className="space-y-6">
       <TabTTSGuidance config={metro2ScannerTTS} accentColor="red" />
 
-        <Card>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <CardContent className="pt-6 text-center">
             <Shield className="h-8 w-8 mx-auto text-emerald-400 mb-2" />
             <div className="text-2xl font-bold">{accounts.length}</div>
