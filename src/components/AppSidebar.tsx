@@ -12,7 +12,6 @@ import {
   Lock,
   Crown,
   Sparkles,
-  User,
   LogOut,
   Filter,
   EyeOff,
