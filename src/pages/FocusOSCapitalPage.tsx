@@ -25,21 +25,21 @@ import {
 } from "lucide-react";
 
 const TABS = [
-  { value: "overview", label: "Overview", icon: LayoutDashboard, color: "text-sky-400" },
-  { value: "credit", label: "Credit Overview", icon: CreditCard, color: "text-emerald-400" },
-  { value: "metro2", label: "Metro2 Scanner", icon: Shield, color: "text-red-400" },
-  { value: "disputes", label: "Dispute Manager", icon: FileWarning, color: "text-amber-400" },
-  { value: "funding", label: "Funding Score", icon: TrendingUp, color: "text-cyan-400" },
-  { value: "medicaid", label: "Medicaid Pipeline", icon: Hospital, color: "text-blue-400" },
-  { value: "payroll", label: "Payroll Runway", icon: Wallet, color: "text-orange-400" },
-  { value: "simulator", label: "Funding Simulator", icon: Calculator, color: "text-violet-400" },
-  { value: "survival", label: "Survival Index", icon: HeartPulse, color: "text-pink-400" },
-  { value: "compliance", label: "Compliance Officer", icon: ShieldCheck, color: "text-yellow-400" },
-  { value: "alerts", label: "Alerts", icon: Bell, color: "text-rose-400" },
-  { value: "biz-credit", label: "Business Credit", icon: Building2, color: "text-teal-400" },
-  { value: "vault", label: "Document Vault", icon: FolderLock, color: "text-indigo-400" },
-  { value: "coach", label: "AI Coach", icon: BotMessageSquare, color: "text-lime-400" },
-  { value: "walkthrough", label: "TTS Walkthrough", icon: Headphones, color: "text-fuchsia-400" },
+  { value: "overview", label: "Overview", icon: LayoutDashboard, color: "text-sky-400", gradient: "from-sky-500/20 to-blue-500/20" },
+  { value: "credit", label: "Credit Overview", icon: CreditCard, color: "text-emerald-400", gradient: "from-emerald-500/20 to-green-500/20" },
+  { value: "metro2", label: "Metro2 Scanner", icon: Shield, color: "text-red-400", gradient: "from-red-500/20 to-rose-500/20" },
+  { value: "disputes", label: "Dispute Manager", icon: FileWarning, color: "text-amber-400", gradient: "from-amber-500/20 to-yellow-500/20" },
+  { value: "funding", label: "Funding Score", icon: TrendingUp, color: "text-cyan-400", gradient: "from-cyan-500/20 to-teal-500/20" },
+  { value: "medicaid", label: "Medicaid Pipeline", icon: Hospital, color: "text-blue-400", gradient: "from-blue-500/20 to-indigo-500/20" },
+  { value: "payroll", label: "Payroll Runway", icon: Wallet, color: "text-orange-400", gradient: "from-orange-500/20 to-amber-500/20" },
+  { value: "simulator", label: "Funding Simulator", icon: Calculator, color: "text-violet-400", gradient: "from-violet-500/20 to-purple-500/20" },
+  { value: "survival", label: "Survival Index", icon: HeartPulse, color: "text-pink-400", gradient: "from-pink-500/20 to-rose-500/20" },
+  { value: "compliance", label: "Compliance Officer", icon: ShieldCheck, color: "text-yellow-400", gradient: "from-yellow-500/20 to-orange-500/20" },
+  { value: "alerts", label: "Alerts", icon: Bell, color: "text-rose-400", gradient: "from-rose-500/20 to-red-500/20" },
+  { value: "biz-credit", label: "Business Credit", icon: Building2, color: "text-teal-400", gradient: "from-teal-500/20 to-cyan-500/20" },
+  { value: "vault", label: "Document Vault", icon: FolderLock, color: "text-indigo-400", gradient: "from-indigo-500/20 to-violet-500/20" },
+  { value: "coach", label: "AI Coach", icon: BotMessageSquare, color: "text-lime-400", gradient: "from-lime-500/20 to-green-500/20" },
+  { value: "walkthrough", label: "TTS Walkthrough", icon: Headphones, color: "text-fuchsia-400", gradient: "from-fuchsia-500/20 to-pink-500/20" },
 ];
 
 export default function FocusOSCapitalPage() {
