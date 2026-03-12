@@ -36,6 +36,8 @@ import {
   Mail,
   Bot,
   Video,
+  Settings,
+  User,
   type LucideIcon,
 } from "lucide-react";
 
