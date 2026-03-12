@@ -18,6 +18,8 @@ import { format, addDays, differenceInDays } from "date-fns";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { DisputeLetterGenerator } from "./DisputeLetterGenerator";
 import { DisputePipeline } from "./DisputePipeline";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { disputeManagerTTS } from "@/data/capitalTabTTSScripts";
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "hsl(215, 16%, 47%)",
@@ -116,6 +118,8 @@ export function DisputeManager() {
 
   return (
     <div className="space-y-6">
+      <TabTTSGuidance config={disputeManagerTTS} accentColor="amber" />
+
       <Tabs defaultValue="pipeline" className="w-full">
         <TabsList>
           <TabsTrigger value="pipeline" className="text-xs"><Workflow className="h-3 w-3 mr-1" /> eOSCAR Pipeline</TabsTrigger>

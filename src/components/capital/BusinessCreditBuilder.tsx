@@ -6,6 +6,8 @@ import { Building2, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { businessCreditTTS } from "@/data/capitalTabTTSScripts";
 
 const ROADMAP_STEPS = [
   {
@@ -98,6 +100,8 @@ export function BusinessCreditBuilder() {
 
   return (
     <div className="space-y-6">
+      <TabTTSGuidance config={businessCreditTTS} accentColor="indigo" />
+
       <Card>
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">

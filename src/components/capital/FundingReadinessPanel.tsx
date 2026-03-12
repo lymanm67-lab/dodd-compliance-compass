@@ -10,6 +10,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { fundingReadinessTTS } from "@/data/capitalTabTTSScripts";
 
 interface ScoreInputs {
   paymentHistory: number;
@@ -93,6 +95,8 @@ export function FundingReadinessPanel() {
 
   return (
     <div className="space-y-6">
+      <TabTTSGuidance config={fundingReadinessTTS} accentColor="cyan" />
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Score Display */}
         <Card className="md:col-span-1">

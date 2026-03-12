@@ -8,6 +8,8 @@ import { useQuery } from "@tanstack/react-query";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
 import { CreditReportImporter } from "./CreditReportImporter";
 import { CreditRepairPathway } from "./CreditRepairPathway";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { creditOverviewTTS } from "@/data/capitalTabTTSScripts";
 
 const STATUS_COLORS: Record<string, string> = {
   current: "hsl(142, 71%, 45%)",
@@ -63,6 +65,8 @@ export function CreditOverviewPanel({ onNavigate }: CreditOverviewPanelProps) {
 
   return (
     <div className="space-y-6">
+      <TabTTSGuidance config={creditOverviewTTS} accentColor="emerald" />
+
       {/* Import Section */}
       <CreditRepairPathway onNavigate={onNavigate} />
 

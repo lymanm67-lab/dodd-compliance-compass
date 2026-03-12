@@ -8,6 +8,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { metro2ScannerTTS } from "@/data/capitalTabTTSScripts";
 
 interface Metro2Flag {
   type: string;
@@ -135,6 +137,8 @@ export function Metro2RiskScanner() {
 
   return (
     <div className="space-y-6">
+      <TabTTSGuidance config={metro2ScannerTTS} accentColor="red" />
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardContent className="pt-6 text-center">
