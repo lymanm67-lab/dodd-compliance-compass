@@ -142,8 +142,8 @@ export function AppHeader() {
                               onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
                               className="flex items-center gap-2 opacity-50 cursor-pointer"
                             >
-                              <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-                              <span>{item.label}</span>
+                              <Lock className="h-3.5 w-3.5 flex-shrink-0 text-muted-foreground" />
+                              <span className="truncate">{item.label}</span>
                             </DropdownMenuItem>
                           );
                         }
