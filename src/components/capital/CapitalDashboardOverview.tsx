@@ -243,33 +243,42 @@ function JourneyStep({
 
 /* ─── Full Module Card (for Step 1 & 2) ─── */
 function ModuleCard({
-  id, label, icon: Icon, color, gradient, border, desc, stat, onNavigate,
+  id, label, icon: Icon, color, gradient, border, desc, stat, onNavigate, tooltip,
 }: {
   id: string; label: string; icon: typeof CreditCard; color: string;
   gradient: string; border: string; desc: string; stat?: string;
-  onNavigate: (tab: string) => void;
+  onNavigate: (tab: string) => void; tooltip?: string;
 }) {
   return (
-    <Card
-      className={`cursor-pointer ${border} bg-gradient-to-br ${gradient} transition-all hover:shadow-lg group hover:scale-[1.02]`}
-      onClick={() => onNavigate(id)}
-    >
-      <CardHeader className="pb-2">
-        <CardTitle className="flex items-center justify-between text-sm">
-          <span className="flex items-center gap-2">
-            <div className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${gradient.replace('/10', '/20')}`}>
-              <Icon className={`h-4 w-4 ${color} group-hover:scale-110 transition-transform`} />
-            </div>
-            {label}
-          </span>
-          {stat && <Badge variant="secondary" className="text-[10px]">{stat}</Badge>}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex items-center justify-between">
-        <p className="text-xs text-muted-foreground flex-1">{desc}</p>
-        <ChevronRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-foreground transition-colors shrink-0 ml-2" />
-      </CardContent>
-    </Card>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Card
+          className={`cursor-pointer ${border} bg-gradient-to-br ${gradient} transition-all hover:shadow-lg group hover:scale-[1.02]`}
+          onClick={() => onNavigate(id)}
+        >
+          <CardHeader className="pb-2">
+            <CardTitle className="flex items-center justify-between text-sm">
+              <span className="flex items-center gap-2">
+                <div className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${gradient.replace('/10', '/20')}`}>
+                  <Icon className={`h-4 w-4 ${color} group-hover:scale-110 transition-transform`} />
+                </div>
+                {label}
+              </span>
+              {stat && <Badge variant="secondary" className="text-[10px]">{stat}</Badge>}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex items-center justify-between">
+            <p className="text-xs text-muted-foreground flex-1">{desc}</p>
+            <ChevronRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-foreground transition-colors shrink-0 ml-2" />
+          </CardContent>
+        </Card>
+      </TooltipTrigger>
+      {tooltip && (
+        <TooltipContent className="max-w-xs">
+          <p>{tooltip}</p>
+        </TooltipContent>
+      )}
+    </Tooltip>
   );
 }
 
