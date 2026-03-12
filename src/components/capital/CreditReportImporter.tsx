@@ -253,12 +253,103 @@ export function CreditReportImporter() {
         </Card>
       )}
 
+      {/* Free Credit Report Sources */}
+      <Card className="border-emerald-500/20 bg-emerald-500/5">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm flex items-center gap-2">
+            🆓 Get Your Free Credit Reports
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-xs text-muted-foreground">
+            Download your reports for free from these sources, then upload them here for AI-powered analysis.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {[
+              {
+                name: "AnnualCreditReport.com",
+                desc: "Official federally mandated site — free weekly reports from all 3 bureaus",
+                url: "https://www.annualcreditreport.com",
+                bureaus: ["Equifax", "Experian", "TransUnion"],
+                format: "PDF / HTML",
+                highlight: true,
+              },
+              {
+                name: "Credit Karma",
+                desc: "Free TransUnion & Equifax reports + VantageScore updates",
+                url: "https://www.creditkarma.com",
+                bureaus: ["TransUnion", "Equifax"],
+                format: "PDF",
+                highlight: false,
+              },
+              {
+                name: "Experian Free",
+                desc: "Free Experian report + FICO Score 8 — updated monthly",
+                url: "https://www.experian.com/consumer-products/free-credit-report.html",
+                bureaus: ["Experian"],
+                format: "PDF",
+                highlight: false,
+              },
+              {
+                name: "Equifax Core Credit",
+                desc: "Free monthly Equifax report with score tracking",
+                url: "https://www.equifax.com/personal/products/credit/free-credit-report/",
+                bureaus: ["Equifax"],
+                format: "PDF",
+                highlight: false,
+              },
+              {
+                name: "TransUnion Free",
+                desc: "Free TransUnion report — can also freeze/unfreeze credit",
+                url: "https://www.transunion.com/free-credit-report",
+                bureaus: ["TransUnion"],
+                format: "PDF",
+                highlight: false,
+              },
+              {
+                name: "Your Credit Union / Bank",
+                desc: "Many credit unions (e.g., Navy Federal, PenFed, Alliant) and banks offer free FICO scores and downloadable credit reports through online banking",
+                url: "",
+                bureaus: ["Varies"],
+                format: "PDF",
+                highlight: false,
+              },
+            ].map((source) => (
+              <div
+                key={source.name}
+                className={`p-3 rounded-lg border text-xs space-y-1 ${source.highlight ? "border-emerald-500/40 bg-emerald-500/10" : "border-border"}`}
+              >
+                <div className="font-semibold text-sm flex items-center gap-1">
+                  {source.highlight && <span>⭐</span>}
+                  {source.name}
+                </div>
+                <p className="text-muted-foreground leading-relaxed">{source.desc}</p>
+                <div className="flex items-center gap-2 flex-wrap pt-1">
+                  {source.bureaus.map((b) => (
+                    <Badge key={b} variant="secondary" className="text-[10px] px-1.5 py-0">{b}</Badge>
+                  ))}
+                  <Badge variant="outline" className="text-[10px] px-1.5 py-0">{source.format}</Badge>
+                </div>
+                {source.url && (
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-primary underline text-[11px] inline-block mt-1">
+                    Visit Site →
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="text-[11px] text-muted-foreground bg-muted/50 p-2 rounded">
+            💡 <strong>Pro Tip:</strong> Download as <strong>HTML</strong> when possible (AnnualCreditReport.com offers this) — our AI parser extracts more accounts from HTML than PDF. For credit union reports, look for "Download Report" or "Export" in your online banking portal.
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Upload Zone */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <Upload className="h-5 w-5 text-emerald-400" />
-            Import Credit Report
+            Upload Credit Report
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -272,6 +363,19 @@ export function CreditReportImporter() {
                   <SelectItem value="equifax">Equifax</SelectItem>
                   <SelectItem value="experian">Experian</SelectItem>
                   <SelectItem value="transunion">TransUnion</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Source</Label>
+              <Select defaultValue="bureau">
+                <SelectTrigger className="w-[180px]"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="bureau">Bureau Direct</SelectItem>
+                  <SelectItem value="annualcreditreport">AnnualCreditReport.com</SelectItem>
+                  <SelectItem value="creditkarma">Credit Karma</SelectItem>
+                  <SelectItem value="creditunion">Credit Union / Bank</SelectItem>
+                  <SelectItem value="other">Other</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -289,7 +393,7 @@ export function CreditReportImporter() {
               {uploading ? "Processing..." : "Drag & drop your credit report here"}
             </div>
             <div className="text-xs text-muted-foreground mb-3">
-              PDF, CSV, JSON, HTML, TXT — from AnnualCreditReport.com, Credit Karma, or bureau exports
+              PDF, CSV, JSON, HTML, TXT — from any source above
             </div>
             {!uploading && (
               <label>
