@@ -115,19 +115,11 @@ export const navCategories: NavCategory[] = [
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
       { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Service & Billing" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service & Billing" },
-      { href: "/capital", label: "FocusOS Capital", icon: DollarSign, iconColor: "text-cyan-400", tier: "professional", group: "Service & Billing" },
       { href: "/compliance", label: "Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
       { href: "/workspace", label: "Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
     ],
   },
-  // 5. Consultant Hub
-  {
-    label: "Consultant Hub",
-    href: "/consultant-dashboard",
-    icon: Briefcase,
-    iconColor: "text-cyan-400",
-  },
-  // 6. Exit Planning
+  // 5. Exit Planning
   {
     label: "Succession",
     href: "/succession-planning",
