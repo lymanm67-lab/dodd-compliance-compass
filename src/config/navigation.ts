@@ -116,10 +116,7 @@ export const navCategories: NavCategory[] = [
       { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
       // People & Staffing
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
-      { href: "/staffing-tools", label: "Staffing Tools", icon: Briefcase, iconColor: "text-indigo-400", tier: "growth", group: "People" },
-      { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional", group: "People" },
       { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400", group: "People" },
-      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency", group: "People" },
       // Service & Billing
       { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth", group: "Service & Billing" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service & Billing" },

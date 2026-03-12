@@ -469,6 +469,49 @@ export default function HRHubPage() {
           </Card>
         )}
 
+        {/* HR Sub-Tools Quick Links */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <Link to="/staffing-tools" className="group">
+            <Card className="border-indigo-500/20 bg-indigo-500/5 hover:bg-indigo-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                  <Briefcase className="w-5 h-5 text-indigo-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-indigo-300 group-hover:text-indigo-200 transition-colors">Staffing Tools</h3>
+                  <p className="text-xs text-muted-foreground truncate">Salary benchmarks & recruitment</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/certifications" className="group">
+            <Card className="border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                  <FileCheck className="w-5 h-5 text-emerald-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-emerald-300 group-hover:text-emerald-200 transition-colors">Certifications</h3>
+                  <p className="text-xs text-muted-foreground truncate">Staff certification tracking</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/teams" className="group">
+            <Card className="border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-blue-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-blue-300 group-hover:text-blue-200 transition-colors">Teams</h3>
+                  <p className="text-xs text-muted-foreground truncate">Team management & roles</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
         {/* Quick Reference Panel with Color Coding */}
         <Card className="bg-gradient-to-r from-slate-800/50 to-slate-900/30 border-cyan-500/20">
           <CardHeader className="pb-3">
