@@ -6,6 +6,8 @@ import { Building2, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { businessCreditTTS } from "@/data/capitalTabTTSScripts";
 
 const ROADMAP_STEPS = [
   {
