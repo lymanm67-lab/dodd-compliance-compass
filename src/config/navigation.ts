@@ -58,7 +58,7 @@ export interface NavCategory {
   items?: NavItem[];
 }
 
-// User Journey Flow: Command Center → Get Started → Learn → Starting → Prepare → Operations → Sustaining → Workspace → Succession → Help
+// User Journey Flow: Command Center → Get Started → Learn → Operations → Consultant Hub → Sustaining → Succession → Help
 export const navCategories: NavCategory[] = [
   // 1. Home Base
   {
@@ -67,17 +67,26 @@ export const navCategories: NavCategory[] = [
     icon: Compass,
     iconColor: "text-sky-400",
   },
-  // 2. Initial Setup & Onboarding
+  // 2. Get Started (merged: Onboarding + Starting + Prepare)
   {
     label: "Get Started",
-    icon: Camera,
+    icon: Rocket,
     iconColor: "text-emerald-400",
     items: [
-      { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400" },
-      { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
-      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
-      { href: "/first-30-days", label: "Your First 30 Days", icon: Calendar, iconColor: "text-sky-400" },
-      { href: "/staff-onboarding", label: "Staff Onboarding", icon: UserPlus, iconColor: "text-green-400" },
+      // ── Onboarding ──
+      { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400", group: "Onboarding" },
+      { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400", group: "Onboarding" },
+      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400", group: "Onboarding" },
+      { href: "/first-30-days", label: "Your First 30 Days", icon: Calendar, iconColor: "text-sky-400", group: "Onboarding" },
+      { href: "/staff-onboarding", label: "Staff Onboarding", icon: UserPlus, iconColor: "text-green-400", group: "Onboarding" },
+      // ── Launch ──
+      { href: "/start-agency", label: "Start Agency", icon: Rocket, iconColor: "text-pink-400", group: "Launch" },
+      { href: "/provider-types", label: "Provider Types", icon: Building2, iconColor: "text-blue-400", group: "Launch" },
+      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500", group: "Launch" },
+      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Launch" },
+      { href: "/game-plan", label: "Game Plan", icon: Target, iconColor: "text-orange-400", tier: "growth", group: "Launch" },
+      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Launch" },
+      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency", group: "Launch" },
     ],
   },
   // 3. Education & Resources
@@ -92,30 +101,7 @@ export const navCategories: NavCategory[] = [
       { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle, iconColor: "text-amber-500" },
     ],
   },
-  // 4. Starting Your Agency
-  {
-    label: "Starting",
-    icon: Rocket,
-    iconColor: "text-pink-400",
-    items: [
-      { href: "/start-agency", label: "Start Agency", icon: Rocket, iconColor: "text-pink-400" },
-      { href: "/provider-types", label: "Provider Types", icon: Building2, iconColor: "text-blue-400" },
-      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
-      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
-    ],
-  },
-  // 5. Preparation & Planning
-  {
-    label: "Prepare",
-    icon: Target,
-    iconColor: "text-orange-400",
-    items: [
-      { href: "/game-plan", label: "Game Plan", icon: Calendar, iconColor: "text-orange-400", tier: "growth" },
-      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional" },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency" },
-    ],
-  },
-  // 6. Day-to-Day Operations
+  // 4. Day-to-Day Operations (merged with Workspace)
   {
     label: "Operations",
     icon: FolderOpen,
@@ -128,6 +114,7 @@ export const navCategories: NavCategory[] = [
       { href: "/staffing-tools", label: "Staffing Tools", icon: Briefcase, iconColor: "text-indigo-400", tier: "growth", group: "People" },
       { href: "/certifications", label: "Certifications", icon: FileCheck, iconColor: "text-emerald-400", tier: "professional", group: "People" },
       { href: "/dsp-analytics?tab=survey", label: "DSP Survey", icon: Stethoscope, iconColor: "text-indigo-400", group: "People" },
+      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency", group: "People" },
       // ── Service Delivery ──
       { href: "/evv", label: "EVV System", icon: Smartphone, iconColor: "text-green-400", tier: "growth", group: "Service Delivery" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service Delivery" },
@@ -142,21 +129,24 @@ export const navCategories: NavCategory[] = [
       { href: "/mco-credentialing", label: "MCO Credentialing", icon: Users, iconColor: "text-blue-500", tier: "growth", group: "Compliance" },
       { href: "/odjfs-compliance", label: "ODJFS Calendar", icon: Calendar, iconColor: "text-purple-500", tier: "growth", group: "Compliance" },
       { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency", group: "Compliance" },
-      // ── General ──
-      { href: "/ots-tracking", label: "OTS Tracking", icon: ClipboardList, iconColor: "text-teal-500", tier: "growth", group: "General" },
-      { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth", group: "General" },
-      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional", group: "General" },
-      { href: "/presentation-tools", label: "Presentation Tools", icon: Presentation, iconColor: "text-pink-400", tier: "growth", group: "General" },
+      // ── Workspace ──
+      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
+      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency", group: "Workspace" },
+      { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth", group: "Workspace" },
+      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional", group: "Workspace" },
+      { href: "/ots-tracking", label: "OTS Tracking", icon: ClipboardList, iconColor: "text-teal-500", tier: "growth", group: "Workspace" },
+      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional", group: "Workspace" },
+      { href: "/presentation-tools", label: "Presentation Tools", icon: Presentation, iconColor: "text-pink-400", tier: "growth", group: "Workspace" },
     ],
   },
-  // 6b. Consultant Dashboard (visible only for consultant provider type via nav mapping)
+  // 4b. Consultant Dashboard (visible only for consultant provider type via nav mapping)
   {
     label: "Consultant Hub",
     href: "/consultant-dashboard",
     icon: Briefcase,
     iconColor: "text-cyan-400",
   },
-  // 7. Sustaining & Growth
+  // 5. Sustaining & Growth
   {
     label: "Sustaining",
     icon: BarChart3,
@@ -165,31 +155,19 @@ export const navCategories: NavCategory[] = [
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400" },
       { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth" },
       { href: "/affiliate", label: "Affiliate Program", icon: Gift, iconColor: "text-emerald-400" },
-    ],
-  },
-  // 8. Workspace & Progress
-  {
-    label: "Workspace",
-    icon: FolderKanban,
-    iconColor: "text-amber-400",
-    items: [
-      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth" },
-      { href: "/teams", label: "Teams", icon: Users, iconColor: "text-blue-400", tier: "agency" },
-      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency" },
-      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional" },
       { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400" },
       { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional" },
       { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth" },
     ],
   },
-  // 9. Exit Planning
+  // 6. Exit Planning
   {
     label: "Succession",
     href: "/succession-planning",
     icon: Heart,
     iconColor: "text-rose-400",
   },
-  // 10. Support
+  // 7. Support
   {
     label: "Help",
     icon: BookOpen,
