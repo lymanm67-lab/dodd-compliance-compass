@@ -36,6 +36,8 @@ import {
   Mail,
   Bot,
   Video,
+  Settings,
+  User,
   type LucideIcon,
 } from "lucide-react";
 
@@ -104,7 +106,7 @@ export const navCategories: NavCategory[] = [
       { href: "/compliance", label: "Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
       { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
       { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency", group: "Compliance" },
+      
       { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Business" },
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
@@ -119,12 +121,17 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-rose-400",
     phase: "Exit",
   },
-  // 6. Help
+  // 6. Settings — profile, help, utilities
   {
-    label: "Help",
-    href: "/user-guide",
-    icon: BookOpen,
+    label: "Settings",
+    icon: Settings,
     iconColor: "text-gray-400",
+    items: [
+      { href: "/profile", label: "Profile", icon: User, iconColor: "text-sky-400" },
+      { href: "/user-guide", label: "Help", icon: BookOpen, iconColor: "text-gray-400" },
+      { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
+      { href: "/install", label: "Install App", icon: Download, iconColor: "text-green-400" },
+    ],
   },
 ];
 
