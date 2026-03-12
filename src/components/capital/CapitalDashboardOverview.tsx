@@ -204,7 +204,6 @@ function JourneyStep({
   step: number; title: string; subtitle: string; icon: typeof Target;
   color: string; gradient: string; border: string; children: React.ReactNode; tooltip?: string;
 }) {
-  const isMobile = useIsMobile();
   return (
     <section className="relative">
       {/* Connecting line */}
