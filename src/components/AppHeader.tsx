@@ -242,14 +242,6 @@ export function AppHeader() {
                       <span>Upgrade to Agency</span>
                     </Link>
                   )}
-                  <Link
-                    to="/profile"
-                    onClick={closeMenu}
-                    className="flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm hover:bg-accent/50 transition-colors"
-                  >
-                    <User className="h-4 w-4 flex-shrink-0 text-sky-400" />
-                    <span>Profile</span>
-                  </Link>
                   <button
                     onClick={() => { signOut(); closeMenu(); }}
                     className="flex w-full items-center gap-2.5 px-2.5 py-2 rounded-md text-sm hover:bg-accent/50 transition-colors"
