@@ -102,6 +102,9 @@ export const navCategories: NavCategory[] = [
       { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400", group: "Growth" },
       { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional", group: "Growth" },
       { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
+      // Creative Tools
+      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional", group: "Creative" },
+      { href: "/presentation-tools", label: "Presentation Tools", icon: Presentation, iconColor: "text-pink-400", tier: "growth", group: "Creative" },
     ],
   },
   // 4. Operations (flattened sub-groups)
@@ -118,14 +121,7 @@ export const navCategories: NavCategory[] = [
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service & Billing" },
       { href: "/capital", label: "FocusOS Capital", icon: DollarSign, iconColor: "text-cyan-400", tier: "professional", group: "Service & Billing" },
       { href: "/compliance", label: "Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
-      // Workspace
-      { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
-      { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency", group: "Workspace" },
-      { href: "/projects", label: "Projects", icon: FolderKanban, iconColor: "text-sky-500", tier: "growth", group: "Workspace" },
-      { href: "/activity-log", label: "Activity Log", icon: FileText, iconColor: "text-slate-400", tier: "professional", group: "Workspace" },
-      { href: "/ots-tracking", label: "OTS Tracking", icon: ClipboardList, iconColor: "text-teal-500", tier: "growth", group: "Workspace" },
-      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional", group: "Workspace" },
-      { href: "/presentation-tools", label: "Presentation Tools", icon: Presentation, iconColor: "text-pink-400", tier: "growth", group: "Workspace" },
+      { href: "/workspace", label: "Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
     ],
   },
   // 5. Consultant Hub
