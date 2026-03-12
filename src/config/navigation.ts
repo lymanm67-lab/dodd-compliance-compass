@@ -67,6 +67,7 @@ export const navCategories: NavCategory[] = [
     href: "/command-center",
     icon: Compass,
     iconColor: "text-sky-400",
+    phase: "Start",
   },
   // 2. Get Started (Onboarding + Launch)
   {
