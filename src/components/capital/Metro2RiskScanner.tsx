@@ -2,10 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Shield, AlertTriangle, Scan } from "lucide-react";
+import { Shield, AlertTriangle, Scan, FileWarning, Gavel } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { TabTTSGuidance } from "./TabTTSGuidance";
@@ -17,6 +17,10 @@ interface Metro2Flag {
   description: string;
   principle: string;
   action: string;
+}
+
+interface Metro2RiskScannerProps {
+  onNavigate?: (tab: string) => void;
 }
 
 const METRO2_CHECKS: { type: string; check: (acc: any) => boolean; severity: "high" | "medium" | "low"; description: string; principle: string; action: string }[] = [
@@ -78,7 +82,7 @@ const METRO2_CHECKS: { type: string; check: (acc: any) => boolean; severity: "hi
       if (!acc.date_first_delinquency || !acc.date_opened) return false;
       const dofd = new Date(acc.date_first_delinquency);
       const opened = new Date(acc.date_opened);
-      return dofd < opened; // DOFD before account opened = re-aging
+      return dofd < opened;
     },
     severity: "high",
     description: "Date of First Delinquency predates account opening (possible re-aging)",
@@ -87,9 +91,12 @@ const METRO2_CHECKS: { type: string; check: (acc: any) => boolean; severity: "hi
   },
 ];
 
-export function Metro2RiskScanner() {
+export function Metro2RiskScanner({ onNavigate }: Metro2RiskScannerProps) {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const [scanning, setScanning] = useState(false);
+  const [creatingDispute, setCreatingDispute] = useState<string | null>(null);
+  const [bulkCreating, setBulkCreating] = useState(false);
 
   const { data: accounts = [] } = useQuery({
     queryKey: ["credit-accounts", user?.id],
@@ -105,7 +112,7 @@ export function Metro2RiskScanner() {
     enabled: !!user?.id,
   });
 
-  const flags: (Metro2Flag & { accountName: string; accountId: string })[] = [];
+  const flags: (Metro2Flag & { accountName: string; accountId: string; bureau?: string })[] = [];
 
   accounts.forEach((acc: any) => {
     METRO2_CHECKS.forEach((check) => {
@@ -113,6 +120,7 @@ export function Metro2RiskScanner() {
         flags.push({
           accountName: acc.account_name,
           accountId: acc.id,
+          bureau: acc.bureau,
           type: check.type,
           severity: check.severity,
           description: check.description,
@@ -126,12 +134,69 @@ export function Metro2RiskScanner() {
   const highCount = flags.filter((f) => f.severity === "high").length;
   const medCount = flags.filter((f) => f.severity === "medium").length;
   const lowCount = flags.filter((f) => f.severity === "low").length;
+  const criticalHighFlags = flags.filter((f) => f.severity === "high");
 
   const severityColor = (s: string) => {
     switch (s) {
       case "high": return "destructive";
       case "medium": return "secondary";
       default: return "outline";
+    }
+  };
+
+  const createDisputeFromFlag = async (flag: typeof flags[0]) => {
+    if (!user?.id) {
+      toast.error("Please sign in to create disputes");
+      return;
+    }
+    const bureau = flag.bureau || "equifax";
+    const { error } = await supabase.from("credit_disputes").insert({
+      user_id: user.id,
+      bureau,
+      dispute_reason: `${flag.description} — Account: ${flag.accountName}`,
+      metro2_violation: flag.principle,
+      explanation: `Metro2 Scanner finding: ${flag.description}\n\nRecommended Action: ${flag.action}\n\nMetro2 Principle: ${flag.principle}`,
+      status: "draft",
+    });
+    if (error) throw error;
+  };
+
+  const handleCreateSingleDispute = async (flag: typeof flags[0], index: number) => {
+    const key = `${flag.accountId}-${flag.type}-${index}`;
+    setCreatingDispute(key);
+    try {
+      await createDisputeFromFlag(flag);
+      queryClient.invalidateQueries({ queryKey: ["credit-disputes"] });
+      toast.success(`Draft dispute created for ${flag.accountName}`);
+      onNavigate?.("disputes");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to create dispute");
+    } finally {
+      setCreatingDispute(null);
+    }
+  };
+
+  const handleBulkDisputeAll = async () => {
+    if (!user?.id || criticalHighFlags.length === 0) return;
+    setBulkCreating(true);
+    try {
+      const inserts = criticalHighFlags.map((flag) => ({
+        user_id: user.id,
+        bureau: flag.bureau || "equifax",
+        dispute_reason: `${flag.description} — Account: ${flag.accountName}`,
+        metro2_violation: flag.principle,
+        explanation: `Metro2 Scanner finding: ${flag.description}\n\nRecommended Action: ${flag.action}\n\nMetro2 Principle: ${flag.principle}`,
+        status: "draft" as const,
+      }));
+      const { error } = await supabase.from("credit_disputes").insert(inserts);
+      if (error) throw error;
+      queryClient.invalidateQueries({ queryKey: ["credit-disputes"] });
+      toast.success(`${criticalHighFlags.length} draft disputes created`);
+      onNavigate?.("disputes");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to create bulk disputes");
+    } finally {
+      setBulkCreating(false);
     }
   };
 
@@ -172,10 +237,24 @@ export function Metro2RiskScanner() {
       {flags.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-amber-400" />
-              Flagged Issues ({flags.length})
-            </CardTitle>
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-400" />
+                Flagged Issues ({flags.length})
+              </CardTitle>
+              {criticalHighFlags.length > 0 && (
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  className="gap-1.5"
+                  disabled={bulkCreating}
+                  onClick={handleBulkDisputeAll}
+                >
+                  <Gavel className="h-3.5 w-3.5" />
+                  {bulkCreating ? "Creating..." : `Dispute All High Issues (${criticalHighFlags.length})`}
+                </Button>
+              )}
+            </div>
           </CardHeader>
           <CardContent>
             <Table>
@@ -185,23 +264,37 @@ export function Metro2RiskScanner() {
                   <TableHead>Severity</TableHead>
                   <TableHead>Issue</TableHead>
                   <TableHead>Metro2 Principle</TableHead>
-                  <TableHead>Recommended Action</TableHead>
+                  <TableHead>Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {flags.map((flag, i) => (
-                  <TableRow key={i}>
-                    <TableCell className="font-medium text-xs">{flag.accountName}</TableCell>
-                    <TableCell>
-                      <Badge variant={severityColor(flag.severity) as any} className="text-xs capitalize">
-                        {flag.severity}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-xs">{flag.description}</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">{flag.principle}</TableCell>
-                    <TableCell className="text-xs">{flag.action}</TableCell>
-                  </TableRow>
-                ))}
+                {flags.map((flag, i) => {
+                  const key = `${flag.accountId}-${flag.type}-${i}`;
+                  return (
+                    <TableRow key={i}>
+                      <TableCell className="font-medium text-xs">{flag.accountName}</TableCell>
+                      <TableCell>
+                        <Badge variant={severityColor(flag.severity) as any} className="text-xs capitalize">
+                          {flag.severity}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-xs">{flag.description}</TableCell>
+                      <TableCell className="text-xs text-muted-foreground">{flag.principle}</TableCell>
+                      <TableCell>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="text-xs h-7 gap-1"
+                          disabled={creatingDispute === key}
+                          onClick={() => handleCreateSingleDispute(flag, i)}
+                        >
+                          <FileWarning className="h-3 w-3" />
+                          {creatingDispute === key ? "Creating..." : "Create Dispute"}
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </CardContent>
