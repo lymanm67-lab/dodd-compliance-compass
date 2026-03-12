@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Building2, CheckCircle2 } from "lucide-react";
+import { Building2, CheckCircle2, ExternalLink, Globe, CreditCard, FileText, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -51,6 +51,100 @@ const ROADMAP_STEPS = [
       { id: "experian_biz", label: "Register with Experian Business" },
       { id: "equifax_biz", label: "Register with Equifax Business" },
       { id: "nav_monitor", label: "Set up business credit monitoring" },
+    ],
+  },
+];
+
+const TRADELINE_VENDORS = [
+  {
+    name: "Tradeline Supply Company",
+    url: "https://tradelinesupply.com",
+    desc: "Authorized user tradelines to boost credit score. Established marketplace with seasoned accounts.",
+    color: "from-emerald-500/10 to-green-500/10",
+    border: "border-emerald-500/20",
+    iconColor: "text-emerald-400",
+    bgColor: "bg-emerald-500/20",
+  },
+  {
+    name: "BoostCredit101",
+    url: "https://boostcredit101.com",
+    desc: "Authorized user tradelines with guaranteed posting. Choose specific banks, ages, and limits.",
+    color: "from-blue-500/10 to-indigo-500/10",
+    border: "border-blue-500/20",
+    iconColor: "text-blue-400",
+    bgColor: "bg-blue-500/20",
+  },
+  {
+    name: "Tradelines.club",
+    url: "https://tradelines.club",
+    desc: "Curated tradeline marketplace with competitive pricing and credit education resources.",
+    color: "from-violet-500/10 to-purple-500/10",
+    border: "border-violet-500/20",
+    iconColor: "text-violet-400",
+    bgColor: "bg-violet-500/20",
+  },
+  {
+    name: "Improve My Credit Fitness",
+    url: "https://improvemycreditfitness.com",
+    desc: "Credit repair and tradeline services with personalized strategies and ongoing support.",
+    color: "from-cyan-500/10 to-teal-500/10",
+    border: "border-cyan-500/20",
+    iconColor: "text-cyan-400",
+    bgColor: "bg-cyan-500/20",
+  },
+  {
+    name: "Tradeline Genie",
+    url: "https://tradelinegenie.com",
+    desc: "Authorized user tradelines with fast posting times and a wide selection of seasoned accounts.",
+    color: "from-amber-500/10 to-yellow-500/10",
+    border: "border-amber-500/20",
+    iconColor: "text-amber-400",
+    bgColor: "bg-amber-500/20",
+  },
+];
+
+const ESSENTIAL_LINKS = [
+  {
+    category: "EIN & Tax Registration",
+    links: [
+      {
+        name: "IRS EIN Application",
+        url: "https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online",
+        desc: "Apply for your Employer Identification Number (EIN) — free, instant online application",
+        iconColor: "text-blue-400",
+        bgColor: "bg-blue-500/20",
+      },
+    ],
+  },
+  {
+    category: "D-U-N-S Number",
+    links: [
+      {
+        name: "Dun & Bradstreet — Get D-U-N-S",
+        url: "https://www.dnb.com/duns-number/get-a-duns.html",
+        desc: "Request your free D-U-N-S Number to establish a business credit profile",
+        iconColor: "text-orange-400",
+        bgColor: "bg-orange-500/20",
+      },
+    ],
+  },
+  {
+    category: "Bureau Registration",
+    links: [
+      {
+        name: "Experian Business Credit",
+        url: "https://www.experian.com/small-business/",
+        desc: "Register and monitor your Experian business credit report and Intelliscore",
+        iconColor: "text-purple-400",
+        bgColor: "bg-purple-500/20",
+      },
+      {
+        name: "Equifax Small Business",
+        url: "https://www.equifax.com/business/",
+        desc: "Access your Equifax business credit profile and monitor changes",
+        iconColor: "text-red-400",
+        bgColor: "bg-red-500/20",
+      },
     ],
   },
 ];
@@ -119,6 +213,79 @@ export function BusinessCreditBuilder() {
         </CardContent>
       </Card>
 
+      {/* Essential Registration Links */}
+      <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-indigo-500/5">
+        <CardHeader>
+          <CardTitle className="text-sm flex items-center gap-2">
+            <Globe className="h-4 w-4 text-blue-400" />
+            Essential Registration Links
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-5">
+          {ESSENTIAL_LINKS.map((cat) => (
+            <div key={cat.category} className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{cat.category}</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {cat.links.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-3 rounded-lg border border-border/50 bg-background/50 hover:bg-accent/50 transition-colors group"
+                  >
+                    <div className={`w-9 h-9 rounded-lg ${link.bgColor} flex items-center justify-center flex-shrink-0`}>
+                      <FileText className={`h-4 w-4 ${link.iconColor}`} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-sm group-hover:text-primary transition-colors">{link.name}</p>
+                      <p className="text-xs text-muted-foreground line-clamp-1">{link.desc}</p>
+                    </div>
+                    <ExternalLink className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+
+      {/* Vendor Tradeline Providers */}
+      <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-teal-500/5">
+        <CardHeader>
+          <CardTitle className="text-sm flex items-center gap-2">
+            <CreditCard className="h-4 w-4 text-emerald-400" />
+            Vendor Tradeline Providers
+          </CardTitle>
+          <p className="text-xs text-muted-foreground mt-1">
+            Authorized user tradeline services to help build and boost your credit profile. Research each provider carefully before purchasing.
+          </p>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {TRADELINE_VENDORS.map((vendor) => (
+              <a
+                key={vendor.name}
+                href={vendor.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex flex-col gap-2 p-4 rounded-lg border ${vendor.border} bg-gradient-to-br ${vendor.color} hover:shadow-md transition-all group hover:scale-[1.02]`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className={`w-8 h-8 rounded-lg ${vendor.bgColor} flex items-center justify-center`}>
+                    <Users className={`h-4 w-4 ${vendor.iconColor}`} />
+                  </div>
+                  <ExternalLink className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+                <p className="font-medium text-sm group-hover:text-primary transition-colors">{vendor.name}</p>
+                <p className="text-xs text-muted-foreground leading-relaxed">{vendor.desc}</p>
+              </a>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Roadmap Checklist */}
       {ROADMAP_STEPS.map((cat) => (
         <Card key={cat.category}>
           <CardHeader>
