@@ -284,29 +284,38 @@ function ModuleCard({
 
 /* ─── Compact Module Card (for Step 3, 4 & shared) ─── */
 function CompactModuleCard({
-  id, label, icon: Icon, color, desc, stat, onNavigate,
+  id, label, icon: Icon, color, desc, stat, onNavigate, tooltip,
 }: {
   id: string; label: string; icon: typeof CreditCard; color: string;
-  desc: string; stat?: string; onNavigate: (tab: string) => void;
+  desc: string; stat?: string; onNavigate: (tab: string) => void; tooltip?: string;
 }) {
   return (
-    <Card
-      className="cursor-pointer border-border/50 hover:border-border transition-all hover:shadow-md group hover:scale-[1.01]"
-      onClick={() => onNavigate(id)}
-    >
-      <CardContent className="py-4 px-4 flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted/50">
-          <Icon className={`h-4 w-4 ${color} group-hover:scale-110 transition-transform`} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <p className="text-sm font-medium truncate">{label}</p>
-            {stat && <Badge variant="secondary" className="text-[10px] shrink-0">{stat}</Badge>}
-          </div>
-          <p className="text-[11px] text-muted-foreground truncate">{desc}</p>
-        </div>
-        <ChevronRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-foreground transition-colors shrink-0" />
-      </CardContent>
-    </Card>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Card
+          className="cursor-pointer border-border/50 hover:border-border transition-all hover:shadow-md group hover:scale-[1.01]"
+          onClick={() => onNavigate(id)}
+        >
+          <CardContent className="py-4 px-4 flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted/50">
+              <Icon className={`h-4 w-4 ${color} group-hover:scale-110 transition-transform`} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-medium truncate">{label}</p>
+                {stat && <Badge variant="secondary" className="text-[10px] shrink-0">{stat}</Badge>}
+              </div>
+              <p className="text-[11px] text-muted-foreground truncate">{desc}</p>
+            </div>
+            <ChevronRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-foreground transition-colors shrink-0" />
+          </CardContent>
+        </Card>
+      </TooltipTrigger>
+      {tooltip && (
+        <TooltipContent className="max-w-xs">
+          <p>{tooltip}</p>
+        </TooltipContent>
+      )}
+    </Tooltip>
   );
 }
