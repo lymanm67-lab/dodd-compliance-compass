@@ -1,18 +1,18 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-Deno.serve(async (req) => {
+serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { messages } = await req.json();
+    const { messages, stream } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       return new Response(
@@ -28,10 +28,11 @@ Deno.serve(async (req) => {
 3. Business Credit Strategy: Guide entrepreneurs on building business credit through entity formation, vendor tradelines, and credit bureau registration.
 4. DODD Agency Financial Management: Help Ohio DODD agency owners understand Medicaid reimbursement cycles, payroll planning, cash flow management, and funding options.
 5. Dispute Strategy: Explain the FCRA dispute process and how to prepare documentation for credit bureau investigations. Do NOT guarantee outcomes.
+6. Compliance & Audit Readiness: Help agencies prepare for DODD audits by explaining documentation requirements, certification standards, and compliance best practices.
 
 IMPORTANT COMPLIANCE NOTICE: You provide financial education and analysis tools only. You do not provide credit repair services or guarantee removal of credit report items. Always recommend consulting with a qualified financial advisor for specific financial decisions.
 
-Keep responses concise, actionable, and educational. Use plain language.`;
+Keep responses concise, actionable, and educational. Use plain language. Format with markdown when helpful.`;
 
     const response = await fetch(
       "https://ai.gateway.lovable.dev/v1/chat/completions",
@@ -42,11 +43,12 @@ Keep responses concise, actionable, and educational. Use plain language.`;
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash-lite",
+          model: "google/gemini-2.5-flash",
           messages: [
             { role: "system", content: systemPrompt },
             ...messages,
           ],
+          stream: !!stream,
         }),
       }
     );
@@ -69,6 +71,14 @@ Keep responses concise, actionable, and educational. Use plain language.`;
       throw new Error("AI service unavailable");
     }
 
+    // If streaming, pass through the SSE stream
+    if (stream) {
+      return new Response(response.body, {
+        headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
+      });
+    }
+
+    // Non-streaming response
     const data = await response.json();
     const content = data.choices?.[0]?.message?.content || "I couldn't generate a response.";
 

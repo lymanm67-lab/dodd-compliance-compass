@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Bot, Send, Lightbulb } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { Bot, Send, Lightbulb, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 interface Message {
@@ -20,7 +19,11 @@ const QUICK_PROMPTS = [
   "How do I improve my Agency Funding Readiness Score?",
   "Explain the Medicaid reimbursement cycle",
   "What are vendor tradelines and how do I get them?",
+  "How do I prepare for a DODD compliance audit?",
+  "What is receivable factoring and is it right for my agency?",
 ];
+
+const STREAM_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/financial-coach`;
 
 export function AIFinancialCoach() {
   const [messages, setMessages] = useState<Message[]>([
@@ -33,6 +36,7 @@ export function AIFinancialCoach() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -43,29 +47,110 @@ export function AIFinancialCoach() {
     if (!msg || loading) return;
 
     const userMsg: Message = { role: "user", content: msg };
-    const newMessages = [...messages, userMsg];
-    setMessages(newMessages);
+    const allMessages = [...messages, userMsg];
+    setMessages(allMessages);
     setInput("");
     setLoading(true);
 
+    abortRef.current = new AbortController();
+
+    let assistantSoFar = "";
+
+    const upsertAssistant = (chunk: string) => {
+      assistantSoFar += chunk;
+      setMessages((prev) => {
+        const last = prev[prev.length - 1];
+        if (last?.role === "assistant" && prev.length === allMessages.length + 1) {
+          return prev.map((m, i) => (i === prev.length - 1 ? { ...m, content: assistantSoFar } : m));
+        }
+        return [...prev.slice(0, allMessages.length), { role: "assistant" as const, content: assistantSoFar }];
+      });
+    };
+
     try {
-      const { data, error } = await supabase.functions.invoke("financial-coach", {
-        body: { messages: newMessages.map((m) => ({ role: m.role, content: m.content })) },
+      const resp = await fetch(STREAM_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        body: JSON.stringify({
+          messages: allMessages.map((m) => ({ role: m.role, content: m.content })),
+          stream: true,
+        }),
+        signal: abortRef.current.signal,
       });
 
-      if (error) throw error;
+      if (!resp.ok) {
+        const errorData = await resp.json().catch(() => ({}));
+        if (resp.status === 429) {
+          toast.error("Rate limit exceeded. Please wait a moment.");
+        } else if (resp.status === 402) {
+          toast.error("AI usage limit reached.");
+        }
+        throw new Error(errorData.error || "Failed to connect to AI coach");
+      }
 
-      const assistantContent = data?.content || data?.choices?.[0]?.message?.content || "I apologize, I couldn't generate a response. Please try again.";
-      setMessages([...newMessages, { role: "assistant", content: assistantContent }]);
+      // Check if streaming response
+      const contentType = resp.headers.get("content-type") || "";
+      if (contentType.includes("text/event-stream") && resp.body) {
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let textBuffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          textBuffer += decoder.decode(value, { stream: true });
+
+          let newlineIndex: number;
+          while ((newlineIndex = textBuffer.indexOf("\n")) !== -1) {
+            let line = textBuffer.slice(0, newlineIndex);
+            textBuffer = textBuffer.slice(newlineIndex + 1);
+            if (line.endsWith("\r")) line = line.slice(0, -1);
+            if (line.startsWith(":") || line.trim() === "") continue;
+            if (!line.startsWith("data: ")) continue;
+            const jsonStr = line.slice(6).trim();
+            if (jsonStr === "[DONE]") break;
+            try {
+              const parsed = JSON.parse(jsonStr);
+              const content = parsed.choices?.[0]?.delta?.content;
+              if (content) upsertAssistant(content);
+            } catch {
+              textBuffer = line + "\n" + textBuffer;
+              break;
+            }
+          }
+        }
+      } else {
+        // Non-streaming fallback
+        const data = await resp.json();
+        const content = data?.content || data?.choices?.[0]?.message?.content || "I couldn't generate a response.";
+        upsertAssistant(content);
+      }
+
+      // If no content came through, add fallback
+      if (!assistantSoFar) {
+        setMessages((prev) => [...allMessages, { role: "assistant", content: "I couldn't generate a response. Please try again." }]);
+      }
     } catch (err: any) {
+      if (err.name === "AbortError") return;
       console.error("AI Coach error:", err);
-      setMessages([
-        ...newMessages,
-        { role: "assistant", content: "I'm having trouble connecting right now. Please try again in a moment." },
-      ]);
+      if (!assistantSoFar) {
+        setMessages((prev) => [
+          ...allMessages,
+          { role: "assistant", content: "I'm having trouble connecting right now. Please try again in a moment." },
+        ]);
+      }
     } finally {
       setLoading(false);
+      abortRef.current = null;
     }
+  };
+
+  const stopGeneration = () => {
+    abortRef.current?.abort();
+    setLoading(false);
   };
 
   return (
@@ -75,6 +160,11 @@ export function AIFinancialCoach() {
           <CardTitle className="flex items-center gap-2 text-sm">
             <Bot className="h-5 w-5 text-pink-400" />
             AI Financial Readiness Coach
+            {loading && (
+              <Button variant="ghost" size="sm" onClick={stopGeneration} className="ml-auto text-xs h-7">
+                Stop
+              </Button>
+            )}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -99,7 +189,7 @@ export function AIFinancialCoach() {
               {messages.map((msg, i) => (
                 <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                   <div
-                    className={`max-w-[80%] rounded-lg p-3 text-sm ${
+                    className={`max-w-[80%] rounded-lg p-3 text-sm whitespace-pre-wrap ${
                       msg.role === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted"
@@ -109,9 +199,11 @@ export function AIFinancialCoach() {
                   </div>
                 </div>
               ))}
-              {loading && (
+              {loading && !messages[messages.length - 1]?.content && (
                 <div className="flex justify-start">
-                  <div className="bg-muted rounded-lg p-3 text-sm animate-pulse">Thinking...</div>
+                  <div className="bg-muted rounded-lg p-3 text-sm flex items-center gap-2">
+                    <Loader2 className="h-3 w-3 animate-spin" /> Thinking...
+                  </div>
                 </div>
               )}
               <div ref={scrollRef} />
@@ -123,7 +215,7 @@ export function AIFinancialCoach() {
             <Textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about credit, funding, or financial strategy..."
+              placeholder="Ask about credit, funding, compliance, or financial strategy..."
               rows={2}
               className="resize-none"
               onKeyDown={(e) => {
