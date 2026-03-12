@@ -79,6 +79,7 @@ export default function FocusOSCapitalPage() {
           <TabsContent value="biz-credit"><BusinessCreditBuilder /></TabsContent>
           <TabsContent value="vault"><FinancialDocVault /></TabsContent>
           <TabsContent value="coach"><AIFinancialCoach /></TabsContent>
+          <TabsContent value="walkthrough"><CapitalTTSWalkthrough /></TabsContent>
         </Tabs>
       </div>
     </>
