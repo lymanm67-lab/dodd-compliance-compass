@@ -10,6 +10,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts";
+import { TabTTSGuidance } from "./TabTTSGuidance";
+import { fundingReadinessTTS } from "@/data/capitalTabTTSScripts";
 
 interface ScoreInputs {
   paymentHistory: number;
