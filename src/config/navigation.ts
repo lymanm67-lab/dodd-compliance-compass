@@ -56,6 +56,7 @@ export interface NavCategory {
   iconColor?: string;
   href?: string;
   items?: NavItem[];
+  phase?: string; // Lifecycle phase label shown above this category
 }
 
 // Streamlined: Command Center → Get Started → Learn & Grow → Operations → Consultant Hub → Succession → Help
