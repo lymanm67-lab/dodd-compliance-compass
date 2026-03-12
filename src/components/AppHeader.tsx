@@ -66,8 +66,7 @@ export function AppHeader() {
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
   const { isCompleted: isGetStartedCompleted } = useGetStartedCompletion();
-  const [isOpen, setIsOpen] = useState(false);
-  const [openGroups, setOpenGroups] = useState<string[]>([]);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLockedFeatureClick = (e: React.MouseEvent, featureName: string, requiredTier: FeatureTier) => {
     e.preventDefault();
@@ -75,241 +74,177 @@ export function AppHeader() {
     showUpgradePrompt(featureName, requiredTier);
   };
 
-  const toggleGroup = (label: string) => {
-    setOpenGroups(prev => 
-      prev.includes(label) 
-        ? prev.filter(g => g !== label)
-        : [...prev, label]
-    );
-  };
-
-  const closeSheet = () => setIsOpen(false);
-
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-12 sm:h-14 items-center px-3 sm:px-4 gap-2 sm:gap-4">
-        {/* Hamburger Menu */}
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+        {/* Hamburger Dropdown Menu */}
+        <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
           <Tooltip>
             <TooltipTrigger asChild>
-              <SheetTrigger asChild>
+              <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="shrink-0 h-8 w-8 sm:h-9 sm:w-9">
                   <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span className="sr-only">Toggle menu</span>
                 </Button>
-              </SheetTrigger>
+              </DropdownMenuTrigger>
             </TooltipTrigger>
             <TooltipContent side="bottom">
               <p>Menu</p>
             </TooltipContent>
           </Tooltip>
-          <SheetContent side="left" className="w-[280px] sm:w-[350px] p-0 overflow-y-auto">
-            <SheetHeader className="p-3 sm:p-4 border-b border-border">
-              <SheetTitle className="flex items-center gap-2 text-base sm:text-lg">
-                <img src={fdcLogo} alt="FocusOS" className="h-7 w-7 sm:h-8 sm:w-8 object-contain" />
-                <span className="font-display font-bold">FocusOS</span>
-              </SheetTitle>
-            </SheetHeader>
-            
-            <nav className="flex flex-col p-2">
-              {navCategories.map((category) => {
-                // Direct links (Dashboard, Get Started)
-                if (category.href) {
-                  const isActive = location.pathname === category.href;
-                  const isGetStarted = category.label === "Get Started";
-                  const showCompleted = isGetStarted && isGetStartedCompleted;
-
-                  return (
-                    <SheetClose asChild key={category.label}>
-                      <Link
-                        to={category.href}
-                        className={cn(
-                          "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
-                          isActive ? "bg-accent text-accent-foreground" : "hover:bg-accent/50",
-                          showCompleted && "text-traffic-green"
-                        )}
-                      >
-                        {showCompleted ? (
-                          <CheckCircle2 className="h-4 w-4 text-traffic-green" />
-                        ) : (
-                          <category.icon className={cn("h-4 w-4", category.iconColor)} />
-                        )}
-                        <span className="flex-1">{category.label}</span>
-                        {showCompleted && (
-                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
-                            Done
-                          </Badge>
-                        )}
-                      </Link>
-                    </SheetClose>
-                  );
-                }
-
-                // Collapsible groups
-                const isGroupOpen = openGroups.includes(category.label);
+          <DropdownMenuContent 
+            align="start" 
+            sideOffset={8}
+            className="w-64 max-h-[80vh] overflow-y-auto"
+          >
+            {navCategories.map((category) => {
+              // Direct links
+              if (category.href) {
+                const isActive = location.pathname === category.href;
+                const isGetStarted = category.label === "Get Started";
+                const showCompleted = isGetStarted && isGetStartedCompleted;
 
                 return (
-                  <Collapsible key={category.label} open={isGroupOpen} onOpenChange={() => toggleGroup(category.label)}>
-                    <CollapsibleTrigger className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
-                      <category.icon className={cn("h-4 w-4", category.iconColor)} />
-                      <span className="flex-1 text-left">{category.label}</span>
-                      <ChevronDown className={cn("h-4 w-4 transition-transform", isGroupOpen && "rotate-180")} />
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="pl-4">
+                  <DropdownMenuItem key={category.label} asChild className={cn(isActive && "bg-accent")}>
+                    <Link to={category.href} className="flex items-center gap-2">
+                      {showCompleted ? (
+                        <CheckCircle2 className="h-4 w-4 text-traffic-green" />
+                      ) : (
+                        <category.icon className={cn("h-4 w-4", category.iconColor)} />
+                      )}
+                      <span className={cn(showCompleted && "text-traffic-green")}>{category.label}</span>
+                      {showCompleted && (
+                        <Badge variant="outline" className="ml-auto text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
+                          Done
+                        </Badge>
+                      )}
+                    </Link>
+                  </DropdownMenuItem>
+                );
+              }
+
+              // Sub-menu groups
+              return (
+                <DropdownMenuSub key={category.label}>
+                  <DropdownMenuSubTrigger className="flex items-center gap-2">
+                    <category.icon className={cn("h-4 w-4", category.iconColor)} />
+                    <span>{category.label}</span>
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuPortal>
+                    <DropdownMenuSubContent className="max-h-[60vh] overflow-y-auto">
                       {category.items?.map((item) => {
                         const hasAccess = hasAccessToTier(tier, item.tier);
                         const isItemActive = location.pathname === item.href;
 
                         if (!hasAccess && item.tier) {
                           return (
-                            <button
+                            <DropdownMenuItem
                               key={item.href}
                               onClick={(e) => handleLockedFeatureClick(e, item.label, item.tier!)}
-                              className="flex w-full items-center gap-3 px-3 py-2 rounded-md text-sm opacity-70 hover:bg-accent/30 transition-colors"
+                              className="flex items-center gap-2 opacity-50 cursor-pointer"
                             >
-                              <item.icon className={cn("h-4 w-4", item.iconColor)} />
-                              <span className="flex-1 text-left">{item.label}</span>
-                              <Lock className={cn("h-3 w-3", getTierBadgeColor(item.tier))} />
-                            </button>
+                              <Lock className="h-3.5 w-3.5 text-muted-foreground" />
+                              <span>{item.label}</span>
+                            </DropdownMenuItem>
                           );
                         }
 
                         return (
-                          <SheetClose asChild key={item.href}>
-                            <Link
-                              to={item.href}
-                              className={cn(
-                                "flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors",
-                                isItemActive ? "bg-accent text-accent-foreground" : "hover:bg-accent/50"
-                              )}
-                            >
-                              <item.icon className={cn("h-4 w-4", item.iconColor)} />
-                              <span className="flex-1">{item.label}</span>
-                              {item.tier && hasAccess && (
-                                <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0 h-4", getTierBadgeColor(item.tier))}>
-                                  {getTierLabel(item.tier)}
-                                </Badge>
-                              )}
-                              {!item.tier && (
-                                <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 text-traffic-green border-traffic-green/30">
-                                  Free
-                                </Badge>
-                              )}
+                          <DropdownMenuItem key={item.href} asChild className={cn(isItemActive && "bg-accent")}>
+                            <Link to={item.href} className="flex items-center gap-2">
+                              <item.icon className={cn("h-3.5 w-3.5", item.iconColor)} />
+                              <span>{item.label}</span>
                             </Link>
-                          </SheetClose>
+                          </DropdownMenuItem>
                         );
                       })}
-                    </CollapsibleContent>
-                  </Collapsible>
-                );
-              })}
+                    </DropdownMenuSubContent>
+                  </DropdownMenuPortal>
+                </DropdownMenuSub>
+              );
+            })}
 
-              {/* Footer actions */}
-              <div className="mt-4 pt-4 border-t border-border space-y-1">
-                {/* Demo Mode Toggle */}
-                <button
-                  onClick={toggleDemoMode}
-                  className={cn(
-                    "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
-                    isDemoMode ? "bg-accent/30 text-accent" : "hover:bg-accent/50"
-                  )}
+            <DropdownMenuSeparator />
+
+            {/* Demo Mode */}
+            <DropdownMenuItem
+              onClick={toggleDemoMode}
+              className={cn(isDemoMode && "bg-accent/30")}
+            >
+              <FlaskConical className="h-4 w-4 text-orange-400 mr-2" />
+              <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
+            </DropdownMenuItem>
+
+            {/* Admin tools */}
+            {isAdmin && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground">Present</DropdownMenuLabel>
+                <DropdownMenuItem
+                  onClick={togglePresentationMode}
+                  className={cn(isPresentationMode && "bg-primary/20")}
                 >
-                  <FlaskConical className="h-4 w-4 text-orange-400" />
-                  <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
-                </button>
+                  <Eye className="h-4 w-4 text-violet-400 mr-2" />
+                  <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                  <Presentation className="h-4 w-4 text-pink-400 mr-2" />
+                  <SalesDeckGenerator />
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/live-polls" className="flex items-center gap-2">
+                    <Vote className="h-4 w-4 text-cyan-400" />
+                    <span>Live Polls</span>
+                  </Link>
+                </DropdownMenuItem>
+              </>
+            )}
 
-                {/* Present Section - Admin Only */}
-                {isAdmin && (
-                  <div className="space-y-1">
-                    <p className="px-3 pt-2 pb-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Present</p>
-                    <button
-                      onClick={togglePresentationMode}
-                      className={cn(
-                        "flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors",
-                        isPresentationMode ? "bg-primary/20 text-primary" : "hover:bg-accent/50"
-                      )}
-                    >
-                      <Eye className="h-4 w-4 text-violet-400" />
-                      <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
-                    </button>
-                    <div className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors">
-                      <Presentation className="h-4 w-4 text-pink-400" />
-                      <SalesDeckGenerator />
-                    </div>
-                    <SheetClose asChild>
-                      <Link
-                        to="/live-polls"
-                        className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent/50 transition-colors"
-                      >
-                        <Vote className="h-4 w-4 text-cyan-400" />
-                        <span>Live Polls</span>
-                      </Link>
-                    </SheetClose>
-                  </div>
-                )}
+            <DropdownMenuSeparator />
 
-                {/* Theme Toggle */}
-                <div className="flex items-center justify-between px-3 py-2">
-                  <span className="text-sm text-muted-foreground">Theme</span>
-                  <ThemeToggle />
+            {/* Theme */}
+            <div className="flex items-center justify-between px-2 py-1.5">
+              <span className="text-sm text-muted-foreground">Theme</span>
+              <ThemeToggle />
+            </div>
+
+            <DropdownMenuSeparator />
+
+            {user ? (
+              <>
+                <div className="flex items-center gap-2 px-2 py-1.5 text-sm text-muted-foreground">
+                  {tier === "enterprise" ? <Crown className="h-4 w-4 text-accent" /> : <Sparkles className="h-4 w-4" />}
+                  <span className="capitalize">{tier} Plan</span>
                 </div>
-
-                {user ? (
-                  <>
-                    {/* Current Tier */}
-                    <div className="flex items-center gap-3 px-3 py-2.5 text-sm">
-                      {tier === "enterprise" ? <Crown className="h-4 w-4 text-accent" /> : <Sparkles className="h-4 w-4" />}
-                      <span className="capitalize">{tier} Plan</span>
-                    </div>
-
-                    {/* Upgrade Button */}
-                    {tier !== "enterprise" && (
-                      <SheetClose asChild>
-                        <Link
-                          to="/pricing"
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium bg-accent/20 hover:bg-accent/30 transition-colors"
-                        >
-                          <Sparkles className="h-4 w-4 text-accent" />
-                          <span>Upgrade to Agency</span>
-                        </Link>
-                      </SheetClose>
-                    )}
-
-                    {/* Profile */}
-                    <SheetClose asChild>
-                      <Link
-                        to="/profile"
-                        className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-accent/50 transition-colors"
-                      >
-                        <User className="h-4 w-4 text-sky-400" />
-                        <span>Profile</span>
-                      </Link>
-                    </SheetClose>
-
-                    {/* Logout */}
-                    <button
-                      onClick={() => signOut()}
-                      className="flex w-full items-center gap-3 px-3 py-2.5 rounded-md text-sm hover:bg-accent/50 transition-colors"
-                    >
-                      <LogOut className="h-4 w-4 text-rose-400" />
-                      <span>Logout</span>
-                    </button>
-                  </>
-                ) : (
-                  <SheetClose asChild>
-                    <Link
-                      to="/"
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium bg-accent text-accent-foreground hover:bg-accent/90 transition-colors"
-                    >
-                      <Sparkles className="h-4 w-4" />
-                      <span>Sign Up Free</span>
+                {tier !== "enterprise" && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/pricing" className="flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-accent" />
+                      <span>Upgrade to Agency</span>
                     </Link>
-                  </SheetClose>
+                  </DropdownMenuItem>
                 )}
-              </div>
-            </nav>
-          </SheetContent>
-        </Sheet>
+                <DropdownMenuItem asChild>
+                  <Link to="/profile" className="flex items-center gap-2">
+                    <User className="h-4 w-4 text-sky-400" />
+                    <span>Profile</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => signOut()}>
+                  <LogOut className="h-4 w-4 text-rose-400 mr-2" />
+                  <span>Logout</span>
+                </DropdownMenuItem>
+              </>
+            ) : (
+              <DropdownMenuItem asChild>
+                <Link to="/" className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4" />
+                  <span>Sign Up Free</span>
+                </Link>
+              </DropdownMenuItem>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-1.5 sm:gap-2">
