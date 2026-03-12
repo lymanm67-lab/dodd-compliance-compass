@@ -17,7 +17,8 @@ import {
   RefreshCw,
   Eye,
   Presentation,
-  Vote
+  Vote,
+  ChevronDown,
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -32,17 +33,21 @@ import { ConsultationForm } from "@/components/ConsultationForm";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
 import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
-  DropdownMenuPortal,
-  DropdownMenuLabel,
-  DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
 import {
   Tooltip,
