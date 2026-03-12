@@ -106,7 +106,7 @@ export const navCategories: NavCategory[] = [
       { href: "/compliance", label: "Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
       { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
       { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency", group: "Compliance" },
+      
       { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Business" },
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
