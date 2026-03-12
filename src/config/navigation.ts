@@ -77,10 +77,8 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400" },
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
-      { href: "/first-30-days", label: "First 30 Days", icon: Calendar, iconColor: "text-sky-400" },
-      { href: "/game-plan", label: "Game Plan", icon: Target, iconColor: "text-orange-400", tier: "growth" },
+      { href: "/first-30-days", label: "Launch Plan", icon: Target, iconColor: "text-orange-400" },
       { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional" },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency" },
     ],
   },
   // 3. Learn & Grow (merged Learn + Sustaining + Snapshot)
