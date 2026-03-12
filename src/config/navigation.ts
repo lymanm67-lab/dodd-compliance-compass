@@ -102,6 +102,9 @@ export const navCategories: NavCategory[] = [
       { href: "/achievements", label: "Achievements", icon: Award, iconColor: "text-yellow-400", group: "Growth" },
       { href: "/group-coaching", label: "Group Coaching", icon: GraduationCap, iconColor: "text-violet-400", tier: "professional", group: "Growth" },
       { href: "/card-swap", label: "FocusOS Connect", icon: Users, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
+      // Creative Tools
+      { href: "/video-worker", label: "Studio Agent", icon: Video, iconColor: "text-rose-500", tier: "professional", group: "Creative" },
+      { href: "/presentation-tools", label: "Presentation Tools", icon: Presentation, iconColor: "text-pink-400", tier: "growth", group: "Creative" },
     ],
   },
   // 4. Operations (flattened sub-groups)
