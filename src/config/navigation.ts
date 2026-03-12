@@ -113,6 +113,7 @@ export const navCategories: NavCategory[] = [
     label: "Operations",
     icon: FolderOpen,
     iconColor: "text-cyan-400",
+    phase: "Sustain",
     items: [
       { href: "/digital-labor", label: "Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional" },
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "People" },
