@@ -63,17 +63,26 @@ serve(async (req) => {
       }
 
       if (file_type === "pdf") {
-        // For PDFs, convert to base64 and use Gemini vision
+        // For PDFs, convert to base64 using chunked approach to avoid stack overflow
         const arrayBuffer = await fileData.arrayBuffer();
         const bytes = new Uint8Array(arrayBuffer);
+        
+        // Chunk-based base64 encoding to prevent stack overflow on large files
+        const CHUNK_SIZE = 8192;
         let binary = "";
-        for (let i = 0; i < bytes.length; i++) {
-          binary += String.fromCharCode(bytes[i]);
+        for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
+          const chunk = bytes.subarray(i, Math.min(i + CHUNK_SIZE, bytes.length));
+          binary += String.fromCharCode.apply(null, Array.from(chunk));
         }
         const base64 = btoa(binary);
-        console.log(`[PARSE] PDF converted to base64, size: ${base64.length}`);
+        console.log(`[PARSE] PDF converted to base64, size: ${base64.length}, original bytes: ${bytes.length}`);
+
+        // Cap at ~4MB base64 (roughly 3MB PDF) to avoid request size limits
+        if (base64.length > 4_000_000) {
+          console.log("[PARSE] PDF too large for vision API, truncating");
+        }
+        const base64Capped = base64.substring(0, 4_000_000);
         
-        // Use Gemini with inline PDF data
         const extractionPrompt = `You are a credit report parser. Analyze this PDF credit report and extract ALL credit/trade accounts.
 
 For each account, provide these fields as a JSON array:
@@ -111,7 +120,7 @@ CRITICAL RULES:
                   {
                     type: "image_url",
                     image_url: {
-                      url: `data:application/pdf;base64,${base64}`
+                      url: `data:application/pdf;base64,${base64Capped}`
                     }
                   },
                   {
@@ -129,7 +138,22 @@ CRITICAL RULES:
         if (!visionResponse.ok) {
           const errText = await visionResponse.text();
           console.error("[PARSE] Vision API error:", visionResponse.status, errText);
-          throw new Error(`AI vision parsing failed: ${visionResponse.status}`);
+          
+          // Fallback: if vision fails (e.g. PDF not supported), suggest text format
+          if (report_id) {
+            await supabase.from("credit_reports").update({ 
+              status: "parse_failed", 
+              parsed_data: { error: "PDF parsing not supported by current AI model. Please upload HTML or CSV format." } 
+            }).eq("id", report_id);
+          }
+          return new Response(
+            JSON.stringify({ 
+              success: false, 
+              accounts_parsed: 0, 
+              error: "PDF vision parsing failed. For best results, download your credit report in HTML format from AnnualCreditReport.com and re-upload." 
+            }),
+            { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
         }
 
         const visionData = await visionResponse.json();
