@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { navCategories, getTierBadgeColor, getTierLabel, type FeatureTier } from "@/config/navigation";
 import { 
   Menu,
-  ChevronDown,
   CheckCircle2,
   Lock,
   Crown,
