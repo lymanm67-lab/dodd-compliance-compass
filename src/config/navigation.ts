@@ -91,6 +91,7 @@ export const navCategories: NavCategory[] = [
     label: "Learn & Grow",
     icon: GraduationCap,
     iconColor: "text-violet-400",
+    phase: "Learn",
     items: [
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
