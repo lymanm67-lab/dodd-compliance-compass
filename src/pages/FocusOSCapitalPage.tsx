@@ -17,29 +17,72 @@ import { AIComplianceOfficer } from "@/components/capital/AIComplianceOfficer";
 import { CapitalDashboardOverview } from "@/components/capital/CapitalDashboardOverview";
 import { CapitalTTSWalkthrough } from "@/components/capital/CapitalTTSWalkthrough";
 import { CapitalAlertsDashboard } from "@/components/capital/CapitalAlertsDashboard";
+import { PAYDEXMonitor } from "@/components/capital/PAYDEXMonitor";
+import { IBanknetIntelligence } from "@/components/capital/iBanknetIntelligence";
+import { CapitalStackPlanner } from "@/components/capital/CapitalStackPlanner";
+import { BankabilityScore } from "@/components/capital/BankabilityScore";
+import { DSCRCalculator } from "@/components/capital/DSCRCalculator";
+import { BankStatementAnalyzer } from "@/components/capital/BankStatementAnalyzer";
+import { LoanReadinessChecklist } from "@/components/capital/LoanReadinessChecklist";
+import { FinancialRiskRadar } from "@/components/capital/FinancialRiskRadar";
+import { CapitalTierGate } from "@/components/capital/CapitalTierGate";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   Info, LayoutDashboard, CreditCard, Shield, FileWarning, TrendingUp,
   Hospital, Wallet, Calculator, HeartPulse, ShieldCheck, Bell,
-  Building2, FolderLock, BotMessageSquare, Headphones,
+  Building2, FolderLock, BotMessageSquare, Headphones, Gauge,
+  Landmark, Layers, Award, BarChart3, ClipboardCheck, Activity,
 } from "lucide-react";
 
+// Tier definitions for gating
+export const CAPITAL_TIERS = {
+  "credit-intelligence": {
+    label: "Credit Intelligence",
+    tabs: ["credit", "metro2", "disputes"],
+  },
+  "business-credit": {
+    label: "Business Credit Builder",
+    tabs: ["biz-credit", "paydex", "ibanknet", "capital-stack"],
+  },
+  "agency-financial": {
+    label: "Agency Financial Intelligence",
+    tabs: ["payroll", "medicaid", "funding", "dscr", "bank-analyzer"],
+  },
+  "agency-growth": {
+    label: "Agency Growth Intelligence",
+    tabs: ["bankability", "survival", "risk-radar", "simulator", "loan-ready"],
+  },
+};
+
 const TABS = [
-  { value: "overview", label: "Overview", icon: LayoutDashboard, color: "text-sky-400", gradient: "from-sky-500/20 to-blue-500/20" },
-  { value: "credit", label: "Credit Overview", icon: CreditCard, color: "text-emerald-400", gradient: "from-emerald-500/20 to-green-500/20" },
-  { value: "metro2", label: "Metro2 Scanner", icon: Shield, color: "text-red-400", gradient: "from-red-500/20 to-rose-500/20" },
-  { value: "disputes", label: "Dispute Manager", icon: FileWarning, color: "text-amber-400", gradient: "from-amber-500/20 to-yellow-500/20" },
-  { value: "funding", label: "Funding Score", icon: TrendingUp, color: "text-cyan-400", gradient: "from-cyan-500/20 to-teal-500/20" },
-  { value: "medicaid", label: "Medicaid Pipeline", icon: Hospital, color: "text-blue-400", gradient: "from-blue-500/20 to-indigo-500/20" },
-  { value: "payroll", label: "Payroll Runway", icon: Wallet, color: "text-orange-400", gradient: "from-orange-500/20 to-amber-500/20" },
-  { value: "simulator", label: "Funding Simulator", icon: Calculator, color: "text-violet-400", gradient: "from-violet-500/20 to-purple-500/20" },
-  { value: "survival", label: "Survival Index", icon: HeartPulse, color: "text-pink-400", gradient: "from-pink-500/20 to-rose-500/20" },
-  { value: "compliance", label: "Compliance Officer", icon: ShieldCheck, color: "text-yellow-400", gradient: "from-yellow-500/20 to-orange-500/20" },
-  { value: "alerts", label: "Alerts", icon: Bell, color: "text-rose-400", gradient: "from-rose-500/20 to-red-500/20" },
-  { value: "biz-credit", label: "Business Credit", icon: Building2, color: "text-teal-400", gradient: "from-teal-500/20 to-cyan-500/20" },
-  { value: "vault", label: "Document Vault", icon: FolderLock, color: "text-indigo-400", gradient: "from-indigo-500/20 to-violet-500/20" },
-  { value: "coach", label: "AI Coach", icon: BotMessageSquare, color: "text-lime-400", gradient: "from-lime-500/20 to-green-500/20" },
-  { value: "walkthrough", label: "TTS Walkthrough", icon: Headphones, color: "text-fuchsia-400", gradient: "from-fuchsia-500/20 to-pink-500/20" },
+  { value: "overview", label: "Overview", icon: LayoutDashboard, color: "text-sky-400", gradient: "from-sky-500/20 to-blue-500/20", tier: null },
+  // Tier 1: Credit Intelligence
+  { value: "credit", label: "Credit Overview", icon: CreditCard, color: "text-emerald-400", gradient: "from-emerald-500/20 to-green-500/20", tier: "credit-intelligence" },
+  { value: "metro2", label: "Metro2 Scanner", icon: Shield, color: "text-red-400", gradient: "from-red-500/20 to-rose-500/20", tier: "credit-intelligence" },
+  { value: "disputes", label: "Dispute Manager", icon: FileWarning, color: "text-amber-400", gradient: "from-amber-500/20 to-yellow-500/20", tier: "credit-intelligence" },
+  // Tier 2: Business Credit
+  { value: "biz-credit", label: "Business Credit", icon: Building2, color: "text-teal-400", gradient: "from-teal-500/20 to-cyan-500/20", tier: "business-credit" },
+  { value: "paydex", label: "PAYDEX Monitor", icon: Gauge, color: "text-orange-400", gradient: "from-orange-500/20 to-amber-500/20", tier: "business-credit" },
+  { value: "ibanknet", label: "Banking Intel", icon: Landmark, color: "text-indigo-400", gradient: "from-indigo-500/20 to-blue-500/20", tier: "business-credit" },
+  { value: "capital-stack", label: "Capital Stack", icon: Layers, color: "text-violet-400", gradient: "from-violet-500/20 to-purple-500/20", tier: "business-credit" },
+  // Tier 3: Agency Financial
+  { value: "payroll", label: "Payroll Runway", icon: Wallet, color: "text-orange-400", gradient: "from-orange-500/20 to-amber-500/20", tier: "agency-financial" },
+  { value: "medicaid", label: "Medicaid Pipeline", icon: Hospital, color: "text-blue-400", gradient: "from-blue-500/20 to-indigo-500/20", tier: "agency-financial" },
+  { value: "funding", label: "Funding Score", icon: TrendingUp, color: "text-cyan-400", gradient: "from-cyan-500/20 to-teal-500/20", tier: "agency-financial" },
+  { value: "dscr", label: "DSCR Calculator", icon: Calculator, color: "text-lime-400", gradient: "from-lime-500/20 to-green-500/20", tier: "agency-financial" },
+  { value: "bank-analyzer", label: "Bank Analyzer", icon: BarChart3, color: "text-emerald-400", gradient: "from-emerald-500/20 to-teal-500/20", tier: "agency-financial" },
+  // Tier 4: Agency Growth
+  { value: "bankability", label: "Bankability Score", icon: Award, color: "text-yellow-400", gradient: "from-yellow-500/20 to-amber-500/20", tier: "agency-growth" },
+  { value: "survival", label: "Survival Index", icon: HeartPulse, color: "text-pink-400", gradient: "from-pink-500/20 to-rose-500/20", tier: "agency-growth" },
+  { value: "risk-radar", label: "Risk Radar", icon: Activity, color: "text-red-400", gradient: "from-red-500/20 to-orange-500/20", tier: "agency-growth" },
+  { value: "simulator", label: "Funding Simulator", icon: Calculator, color: "text-violet-400", gradient: "from-violet-500/20 to-purple-500/20", tier: "agency-growth" },
+  { value: "loan-ready", label: "Loan Readiness", icon: ClipboardCheck, color: "text-cyan-400", gradient: "from-cyan-500/20 to-blue-500/20", tier: "agency-growth" },
+  // Shared tools (all tiers)
+  { value: "compliance", label: "Compliance Officer", icon: ShieldCheck, color: "text-yellow-400", gradient: "from-yellow-500/20 to-orange-500/20", tier: null },
+  { value: "alerts", label: "Alerts", icon: Bell, color: "text-rose-400", gradient: "from-rose-500/20 to-red-500/20", tier: null },
+  { value: "vault", label: "Document Vault", icon: FolderLock, color: "text-indigo-400", gradient: "from-indigo-500/20 to-violet-500/20", tier: null },
+  { value: "coach", label: "AI Coach", icon: BotMessageSquare, color: "text-lime-400", gradient: "from-lime-500/20 to-green-500/20", tier: null },
+  { value: "walkthrough", label: "TTS Walkthrough", icon: Headphones, color: "text-fuchsia-400", gradient: "from-fuchsia-500/20 to-pink-500/20", tier: null },
 ];
 
 export default function FocusOSCapitalPage() {
@@ -53,7 +96,7 @@ export default function FocusOSCapitalPage() {
       </Helmet>
 
       <div className="space-y-6">
-        {/* Page Header with gradient */}
+        {/* Page Header */}
         <div className="relative overflow-hidden rounded-xl border border-border/50 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-blue-500/10 p-6">
           <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 via-transparent to-cyan-500/5" />
           <div className="relative">
@@ -69,7 +112,7 @@ export default function FocusOSCapitalPage() {
         <Alert className="border-amber-500/30 bg-gradient-to-r from-amber-500/5 to-orange-500/5">
           <Info className="h-4 w-4 text-amber-500" />
           <AlertDescription className="text-xs text-muted-foreground">
-            This system provides financial education, credit analysis, and operational planning tools. It does not provide credit repair services or guarantee removal of credit report items.
+            This platform provides financial education and operational intelligence tools. It does not provide lending services, credit repair services, or guarantee credit approvals.
           </AlertDescription>
         </Alert>
 
@@ -95,6 +138,11 @@ export default function FocusOSCapitalPage() {
                     </TooltipTrigger>
                     <TooltipContent side="bottom" className="text-xs font-medium">
                       {tab.label}
+                      {tab.tier && (
+                        <span className="block text-[10px] text-muted-foreground">
+                          {CAPITAL_TIERS[tab.tier as keyof typeof CAPITAL_TIERS]?.label}
+                        </span>
+                      )}
                     </TooltipContent>
                   </Tooltip>
                 );
@@ -102,18 +150,71 @@ export default function FocusOSCapitalPage() {
             </TabsList>
           </TooltipProvider>
 
+          {/* Overview - No gate */}
           <TabsContent value="overview"><CapitalDashboardOverview onNavigate={setActiveTab} /></TabsContent>
-          <TabsContent value="credit"><CreditOverviewPanel onNavigate={setActiveTab} /></TabsContent>
-          <TabsContent value="metro2"><Metro2RiskScanner onNavigate={setActiveTab} /></TabsContent>
-          <TabsContent value="disputes"><DisputeManager /></TabsContent>
-          <TabsContent value="funding"><FundingReadinessPanel /></TabsContent>
-          <TabsContent value="medicaid"><MedicaidPipelinePanel /></TabsContent>
-          <TabsContent value="payroll"><PayrollRunwayPanel /></TabsContent>
-          <TabsContent value="simulator"><FundingSimulatorPanel /></TabsContent>
-          <TabsContent value="survival"><SurvivalIndexPanel /></TabsContent>
+
+          {/* Tier 1: Credit Intelligence */}
+          <TabsContent value="credit">
+            <CapitalTierGate tier="credit-intelligence"><CreditOverviewPanel onNavigate={setActiveTab} /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="metro2">
+            <CapitalTierGate tier="credit-intelligence"><Metro2RiskScanner onNavigate={setActiveTab} /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="disputes">
+            <CapitalTierGate tier="credit-intelligence"><DisputeManager /></CapitalTierGate>
+          </TabsContent>
+
+          {/* Tier 2: Business Credit */}
+          <TabsContent value="biz-credit">
+            <CapitalTierGate tier="business-credit"><BusinessCreditBuilder /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="paydex">
+            <CapitalTierGate tier="business-credit"><PAYDEXMonitor /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="ibanknet">
+            <CapitalTierGate tier="business-credit"><IBanknetIntelligence /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="capital-stack">
+            <CapitalTierGate tier="business-credit"><CapitalStackPlanner /></CapitalTierGate>
+          </TabsContent>
+
+          {/* Tier 3: Agency Financial */}
+          <TabsContent value="payroll">
+            <CapitalTierGate tier="agency-financial"><PayrollRunwayPanel /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="medicaid">
+            <CapitalTierGate tier="agency-financial"><MedicaidPipelinePanel /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="funding">
+            <CapitalTierGate tier="agency-financial"><FundingReadinessPanel /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="dscr">
+            <CapitalTierGate tier="agency-financial"><DSCRCalculator /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="bank-analyzer">
+            <CapitalTierGate tier="agency-financial"><BankStatementAnalyzer /></CapitalTierGate>
+          </TabsContent>
+
+          {/* Tier 4: Agency Growth */}
+          <TabsContent value="bankability">
+            <CapitalTierGate tier="agency-growth"><BankabilityScore /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="survival">
+            <CapitalTierGate tier="agency-growth"><SurvivalIndexPanel /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="risk-radar">
+            <CapitalTierGate tier="agency-growth"><FinancialRiskRadar /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="simulator">
+            <CapitalTierGate tier="agency-growth"><FundingSimulatorPanel /></CapitalTierGate>
+          </TabsContent>
+          <TabsContent value="loan-ready">
+            <CapitalTierGate tier="agency-growth"><LoanReadinessChecklist /></CapitalTierGate>
+          </TabsContent>
+
+          {/* Shared tools - no gate */}
           <TabsContent value="compliance"><AIComplianceOfficer /></TabsContent>
           <TabsContent value="alerts"><CapitalAlertsDashboard /></TabsContent>
-          <TabsContent value="biz-credit"><BusinessCreditBuilder /></TabsContent>
           <TabsContent value="vault"><FinancialDocVault /></TabsContent>
           <TabsContent value="coach"><AIFinancialCoach /></TabsContent>
           <TabsContent value="walkthrough"><CapitalTTSWalkthrough /></TabsContent>
