@@ -81,6 +81,7 @@ export default function FocusOSCapitalPage() {
           <TabsContent value="simulator"><FundingSimulatorPanel /></TabsContent>
           <TabsContent value="survival"><SurvivalIndexPanel /></TabsContent>
           <TabsContent value="compliance"><AIComplianceOfficer /></TabsContent>
+          <TabsContent value="alerts"><CapitalAlertsDashboard /></TabsContent>
           <TabsContent value="biz-credit"><BusinessCreditBuilder /></TabsContent>
           <TabsContent value="vault"><FinancialDocVault /></TabsContent>
           <TabsContent value="coach"><AIFinancialCoach /></TabsContent>
