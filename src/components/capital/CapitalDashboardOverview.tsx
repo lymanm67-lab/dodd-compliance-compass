@@ -75,13 +75,15 @@ export function CapitalDashboardOverview({ onNavigate }: Props) {
         return (
           <Card
             key={mod.id}
-            className="cursor-pointer hover:border-primary/40 transition-all hover:shadow-lg group"
+            className={`cursor-pointer ${mod.border} bg-gradient-to-br ${mod.gradient} transition-all hover:shadow-lg hover:shadow-${mod.color.replace('text-', '')}/5 group hover:scale-[1.02]`}
             onClick={() => onNavigate(mod.id)}
           >
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center justify-between text-sm">
                 <span className="flex items-center gap-2">
-                  <Icon className={`h-5 w-5 ${mod.color} group-hover:scale-110 transition-transform`} />
+                  <div className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${mod.gradient.replace('/10', '/20')}`}>
+                    <Icon className={`h-4 w-4 ${mod.color} group-hover:scale-110 transition-transform`} />
+                  </div>
                   {mod.label}
                 </span>
                 {stat && <Badge variant="secondary" className="text-[10px]">{stat}</Badge>}
