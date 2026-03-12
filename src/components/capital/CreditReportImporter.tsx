@@ -241,24 +241,30 @@ export function CreditReportImporter() {
       queryClient.invalidateQueries({ queryKey: ["credit-reports"] });
       setParseProgress(50);
 
-      if (["csv", "json", "txt", "html"].includes(ext || "")) {
-        toast.info("AI parsing in progress...");
-        setParseProgress(60);
+      // Always invoke AI parsing — edge function handles PDF via storage download
+      toast.info("AI parsing in progress...");
+      setParseProgress(60);
 
-        const { data: parseResult, error: parseError } = await supabase.functions.invoke("parse-credit-report", {
-          body: { report_id: reportData?.id, file_content: fileContent.substring(0, 50000), file_type: ext, bureau },
-        });
+      const { data: parseResult, error: parseError } = await supabase.functions.invoke("parse-credit-report", {
+        body: { 
+          report_id: reportData?.id, 
+          file_content: fileContent?.substring(0, 50000) || "", 
+          file_type: ext, 
+          bureau,
+          file_path: path,
+        },
+      });
 
-        setParseProgress(90);
+      setParseProgress(90);
 
-        if (parseError) {
-          toast.error("AI parsing failed — add accounts manually");
-        } else {
-          toast.success(`AI extracted ${parseResult?.accounts_parsed || 0} accounts`);
-          queryClient.invalidateQueries({ queryKey: ["credit-accounts"] });
-        }
+      if (parseError) {
+        console.error("Parse error:", parseError);
+        toast.error("AI parsing failed — you can add accounts manually");
+      } else if (parseResult?.accounts_parsed > 0) {
+        toast.success(`AI extracted ${parseResult.accounts_parsed} accounts`);
+        queryClient.invalidateQueries({ queryKey: ["credit-accounts"] });
       } else {
-        toast.info("PDF uploaded. For auto-parsing, also upload CSV/HTML export from AnnualCreditReport.com.");
+        toast.warning("No accounts found — try uploading HTML or CSV format from AnnualCreditReport.com for better results");
       }
 
       setParseProgress(100);
