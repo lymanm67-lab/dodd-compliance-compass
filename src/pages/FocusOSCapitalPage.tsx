@@ -59,6 +59,7 @@ export default function FocusOSCapitalPage() {
               { value: "biz-credit", label: "Business Credit" },
               { value: "vault", label: "Document Vault" },
               { value: "coach", label: "AI Coach" },
+              { value: "walkthrough", label: "🎧 TTS Walkthrough" },
             ].map((tab) => (
               <TabsTrigger key={tab.value} value={tab.value} className="text-xs px-3 py-1.5">
                 {tab.label}
