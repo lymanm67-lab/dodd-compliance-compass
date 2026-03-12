@@ -52,6 +52,7 @@ const MindsetJournalPage = lazy(() => import("./pages/MindsetJournalPage"));
 const MindsetWorksheetPage = lazy(() => import("./pages/MindsetWorksheetPage"));
 const LeaderClarityPage = lazy(() => import("./pages/LeaderClarityPage"));
 const ComplianceReportPage = lazy(() => import("./pages/ComplianceReportPage"));
+const ComplianceHubPage = lazy(() => import("./pages/ComplianceHubPage"));
 const ProgressAnalyticsPage = lazy(() => import("./pages/ProgressAnalyticsPage"));
 
 // Certification tracker
@@ -339,6 +340,7 @@ function AnimatedRoutes() {
                 <Route path="/mui-reporting" element={<MUIReportingPage />} />
                 <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
                 <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
+                <Route path="/compliance" element={<ComplianceHubPage />} />
                 <Route path="/incident-reporting" element={<IncidentReportingPage />} />
                 <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
                 <Route path="/lifecourse" element={<LifeCoursePage />} />

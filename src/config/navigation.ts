@@ -117,12 +117,7 @@ export const navCategories: NavCategory[] = [
       { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Service & Billing" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Service & Billing" },
       { href: "/capital", label: "FocusOS Capital", icon: DollarSign, iconColor: "text-cyan-400", tier: "professional", group: "Service & Billing" },
-      // Compliance
-      { href: "/incident-reporting", label: "Incident Workflow", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
-      { href: "/odh-licensure", label: "ODH Licensure", icon: Building2, iconColor: "text-green-500", tier: "growth", group: "Compliance" },
-      { href: "/mco-credentialing", label: "MCO Credentialing", icon: Users, iconColor: "text-blue-500", tier: "growth", group: "Compliance" },
-      { href: "/odjfs-compliance", label: "ODJFS Calendar", icon: Calendar, iconColor: "text-purple-500", tier: "growth", group: "Compliance" },
-      { href: "/county-board-portal", label: "County Boards", icon: Building2, iconColor: "text-indigo-500", tier: "agency", group: "Compliance" },
+      { href: "/compliance", label: "Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
       // Workspace
       { href: "/calendar", label: "Calendar", icon: Calendar, iconColor: "text-cyan-400", tier: "growth", group: "Workspace" },
       { href: "/documents", label: "Documents", icon: FolderOpen, iconColor: "text-amber-400", tier: "agency", group: "Workspace" },
