@@ -93,11 +93,8 @@ export const navCategories: NavCategory[] = [
     icon: GraduationCap,
     iconColor: "text-violet-400",
     items: [
-      // Education
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400", group: "Education" },
       { href: "/dd-services", label: "DD Services", icon: BookOpen, iconColor: "text-indigo-400", group: "Education" },
-      { href: "/resources", label: "DODD Resources", icon: Building2, iconColor: "text-blue-400", group: "Education" },
-      { href: "/mui-reporting", label: "MUI Guide", icon: AlertTriangle, iconColor: "text-amber-500", group: "Education" },
       // Growth
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
       { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400", tier: "growth", group: "Growth" },

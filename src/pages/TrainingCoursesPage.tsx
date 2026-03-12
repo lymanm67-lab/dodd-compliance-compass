@@ -29,8 +29,11 @@ import {
   VolumeX,
   Award,
   FlaskConical,
-  RefreshCw
+  RefreshCw,
+  AlertTriangle,
+  Building2
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
@@ -454,6 +457,36 @@ export default function TrainingCoursesPage() {
 
           {/* Refresher Disclaimer */}
           <RefresherDisclaimer />
+
+          {/* Related Resources Quick Links */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+            <Link to="/mui-reporting" className="group">
+              <Card className="border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 transition-colors cursor-pointer">
+                <CardContent className="py-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
+                    <AlertTriangle className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-amber-300 group-hover:text-amber-200 transition-colors">MUI Guide</h3>
+                    <p className="text-xs text-muted-foreground truncate">Major Unusual Incident reporting</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/resources" className="group">
+              <Card className="border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 transition-colors cursor-pointer">
+                <CardContent className="py-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                    <Building2 className="w-5 h-5 text-blue-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-blue-300 group-hover:text-blue-200 transition-colors">DODD Resources</h3>
+                    <p className="text-xs text-muted-foreground truncate">Official DD department resources</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
 
           {/* Stats Cards */}
           {(user || isDemoMode) && (
