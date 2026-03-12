@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X } from "lucide-react";
+import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone } from "lucide-react";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
@@ -40,12 +40,55 @@ export default function BillingPage() {
         <div className="mb-6 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
             <DollarSign className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Billing Management</h1>
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Finance & Billing</h1>
             <Badge variant="default" className="bg-blue-500 text-xs sm:text-sm">Pro</Badge>
           </div>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Claims, MCO contracts, and remittance reconciliation
+            Claims, MCO contracts, remittance, EVV, payroll, and expense tracking
           </p>
+        </div>
+
+        {/* Finance Sub-Tools Quick Links */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <Link to="/evv" className="group">
+            <Card className="border-green-500/20 bg-green-500/5 hover:bg-green-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
+                  <Smartphone className="w-5 h-5 text-green-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-green-300 group-hover:text-green-200 transition-colors">EVV System</h3>
+                  <p className="text-xs text-muted-foreground truncate">Electronic visit verification</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/payroll-integrations" className="group">
+            <Card className="border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                  <DollarSign className="w-5 h-5 text-emerald-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-emerald-300 group-hover:text-emerald-200 transition-colors">Payroll Sync</h3>
+                  <p className="text-xs text-muted-foreground truncate">QuickBooks & Gusto</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/expenses" className="group">
+            <Card className="border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
+                  <Receipt className="w-5 h-5 text-amber-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-amber-300 group-hover:text-amber-200 transition-colors">Expense Tracker</h3>
+                  <p className="text-xs text-muted-foreground truncate">AI receipt scanning & P&L</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         </div>
 
         {/* Demo Mode TTS Instructions */}
