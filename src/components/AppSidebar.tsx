@@ -123,7 +123,20 @@ export function AppSidebar() {
 
       {/* Navigation */}
       <SidebarContent className="flex-none">
-        {filteredCategories.map((category) => {
+        {filteredCategories.map((category, idx) => {
+          // Render phase label if this category starts a new lifecycle phase
+          const showPhaseLabel = !isCollapsed && category.phase && 
+            (idx === 0 || filteredCategories[idx - 1]?.phase !== category.phase);
+
+          return (
+            <div key={category.label}>
+              {showPhaseLabel && (
+                <div className="px-4 pt-3 pb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">
+                    {category.phase}
+                  </span>
+                </div>
+              )}
           // Direct link categories
           if (category.href) {
             const isActive = location.pathname === category.href;
