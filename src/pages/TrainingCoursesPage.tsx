@@ -459,7 +459,20 @@ export default function TrainingCoursesPage() {
           <RefresherDisclaimer />
 
           {/* Related Resources Quick Links */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+            <Link to="/dd-services" className="group">
+              <Card className="border-indigo-500/20 bg-indigo-500/5 hover:bg-indigo-500/10 transition-colors cursor-pointer">
+                <CardContent className="py-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                    <BookOpen className="w-5 h-5 text-indigo-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-indigo-300 group-hover:text-indigo-200 transition-colors">DD Services</h3>
+                    <p className="text-xs text-muted-foreground truncate">Service types & eligibility</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
             <Link to="/mui-reporting" className="group">
               <Card className="border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 transition-colors cursor-pointer">
                 <CardContent className="py-4 flex items-center gap-3">
