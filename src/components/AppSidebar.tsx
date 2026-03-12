@@ -310,8 +310,6 @@ export function AppSidebar() {
         })}
       </SidebarContent>
 
-      {/* Spacer removed - footer sits directly after content */}
-
       {/* Streamlined Footer */}
       <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
