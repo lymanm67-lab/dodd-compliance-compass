@@ -13,6 +13,7 @@ import { BusinessCreditBuilder } from "@/components/capital/BusinessCreditBuilde
 import { FinancialDocVault } from "@/components/capital/FinancialDocVault";
 import { AIFinancialCoach } from "@/components/capital/AIFinancialCoach";
 import { CapitalDashboardOverview } from "@/components/capital/CapitalDashboardOverview";
+import { CapitalTTSWalkthrough } from "@/components/capital/CapitalTTSWalkthrough";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 
