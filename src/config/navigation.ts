@@ -77,7 +77,6 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400" },
       { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
-      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
       { href: "/first-30-days", label: "Launch Plan", icon: Target, iconColor: "text-orange-400" },
     ],
   },
@@ -91,6 +90,7 @@ export const navCategories: NavCategory[] = [
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
+      { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400" },
     ],
   },

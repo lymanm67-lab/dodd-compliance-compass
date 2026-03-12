@@ -122,7 +122,7 @@ export function AppSidebar() {
       </SidebarHeader>
 
       {/* Navigation */}
-      <SidebarContent className="flex-none">
+      <SidebarContent className="overflow-y-auto">
         {filteredCategories.map((category, idx) => {
           const showPhaseLabel = !isCollapsed && category.phase && 
             (idx === 0 || filteredCategories[idx - 1]?.phase !== category.phase);
