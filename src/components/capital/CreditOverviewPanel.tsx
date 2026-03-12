@@ -19,7 +19,11 @@ const STATUS_COLORS: Record<string, string> = {
   open: "hsl(173, 58%, 39%)",
 };
 
-export function CreditOverviewPanel() {
+interface CreditOverviewPanelProps {
+  onNavigate?: (tab: string) => void;
+}
+
+export function CreditOverviewPanel({ onNavigate }: CreditOverviewPanelProps) {
   const { user } = useAuth();
 
   const { data: accounts = [], isLoading } = useQuery({
