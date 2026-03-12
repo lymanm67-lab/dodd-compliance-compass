@@ -174,30 +174,6 @@ export function AppHeader() {
               <span>{isDemoMode ? "Demo ON" : "Demo Mode"}</span>
             </DropdownMenuItem>
 
-            {/* Admin tools */}
-            {isAdmin && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-[10px] uppercase tracking-wider text-muted-foreground">Present</DropdownMenuLabel>
-                <DropdownMenuItem
-                  onClick={togglePresentationMode}
-                  className={cn(isPresentationMode && "bg-primary/20")}
-                >
-                  <Eye className="h-4 w-4 text-violet-400 mr-2" />
-                  <span>{isPresentationMode ? "Presenting" : "Presentation Mode"}</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                  <Presentation className="h-4 w-4 text-pink-400 mr-2" />
-                  <SalesDeckGenerator />
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/live-polls" className="flex items-center gap-2">
-                    <Vote className="h-4 w-4 text-cyan-400" />
-                    <span>Live Polls</span>
-                  </Link>
-                </DropdownMenuItem>
-              </>
-            )}
 
             <DropdownMenuSeparator />
 
