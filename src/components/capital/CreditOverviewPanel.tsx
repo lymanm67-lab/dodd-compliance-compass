@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
 import { CreditReportImporter } from "./CreditReportImporter";
+import { CreditRepairPathway } from "./CreditRepairPathway";
 
 const STATUS_COLORS: Record<string, string> = {
   current: "hsl(142, 71%, 45%)",
@@ -18,7 +19,11 @@ const STATUS_COLORS: Record<string, string> = {
   open: "hsl(173, 58%, 39%)",
 };
 
-export function CreditOverviewPanel() {
+interface CreditOverviewPanelProps {
+  onNavigate?: (tab: string) => void;
+}
+
+export function CreditOverviewPanel({ onNavigate }: CreditOverviewPanelProps) {
   const { user } = useAuth();
 
   const { data: accounts = [], isLoading } = useQuery({
@@ -59,7 +64,7 @@ export function CreditOverviewPanel() {
   return (
     <div className="space-y-6">
       {/* Import Section */}
-      <CreditReportImporter />
+      <CreditRepairPathway onNavigate={onNavigate} />
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

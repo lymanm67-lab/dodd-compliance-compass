@@ -72,7 +72,7 @@ export default function FocusOSCapitalPage() {
           </TabsList>
 
           <TabsContent value="overview"><CapitalDashboardOverview onNavigate={setActiveTab} /></TabsContent>
-          <TabsContent value="credit"><CreditOverviewPanel /></TabsContent>
+          <TabsContent value="credit"><CreditOverviewPanel onNavigate={setActiveTab} /></TabsContent>
           <TabsContent value="metro2"><Metro2RiskScanner /></TabsContent>
           <TabsContent value="disputes"><DisputeManager /></TabsContent>
           <TabsContent value="funding"><FundingReadinessPanel /></TabsContent>
