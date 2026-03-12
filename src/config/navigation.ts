@@ -69,30 +69,28 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-sky-400",
     phase: "Start",
   },
-  // 2. Get Started (Onboarding + Launch)
+  // 2. Get Started (flattened, consolidated)
   {
     label: "Get Started",
     icon: Rocket,
     iconColor: "text-emerald-400",
     items: [
-      { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400", group: "Onboarding" },
-      { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400", group: "Onboarding" },
-      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400", group: "Onboarding" },
-      { href: "/first-30-days", label: "First 30 Days", icon: Calendar, iconColor: "text-sky-400", group: "Onboarding" },
-      { href: "/start-agency", label: "Start Agency", icon: Rocket, iconColor: "text-pink-400", group: "Launch" },
-      { href: "/provider-types", label: "Provider Types", icon: Building2, iconColor: "text-blue-400", group: "Launch" },
-      { href: "/game-plan", label: "Game Plan", icon: Target, iconColor: "text-orange-400", tier: "growth", group: "Launch" },
-      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Launch" },
-      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency", group: "Launch" },
+      { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400" },
+      { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
+      { href: "/first-30-days", label: "First 30 Days", icon: Calendar, iconColor: "text-sky-400" },
+      { href: "/game-plan", label: "Game Plan", icon: Target, iconColor: "text-orange-400", tier: "growth" },
+      { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional" },
+      { href: "/poc-helper", label: "POC Helper", icon: AlertCircle, iconColor: "text-red-400", tier: "agency" },
     ],
   },
-  // 3. Learn & Grow (merged Learn + Sustaining)
+  // 3. Learn & Grow (merged Learn + Sustaining + Snapshot)
   {
     label: "Learn & Grow",
     icon: GraduationCap,
     iconColor: "text-violet-400",
     phase: "Learn",
     items: [
+      { href: "/snapshot", label: "FocusOS Snapshot", icon: Camera, iconColor: "text-emerald-400" },
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
       { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
