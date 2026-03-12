@@ -13,6 +13,7 @@ import { BusinessCreditBuilder } from "@/components/capital/BusinessCreditBuilde
 import { FinancialDocVault } from "@/components/capital/FinancialDocVault";
 import { AIFinancialCoach } from "@/components/capital/AIFinancialCoach";
 import { CapitalDashboardOverview } from "@/components/capital/CapitalDashboardOverview";
+import { CapitalTTSWalkthrough } from "@/components/capital/CapitalTTSWalkthrough";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 
@@ -58,6 +59,7 @@ export default function FocusOSCapitalPage() {
               { value: "biz-credit", label: "Business Credit" },
               { value: "vault", label: "Document Vault" },
               { value: "coach", label: "AI Coach" },
+              { value: "walkthrough", label: "🎧 TTS Walkthrough" },
             ].map((tab) => (
               <TabsTrigger key={tab.value} value={tab.value} className="text-xs px-3 py-1.5">
                 {tab.label}
@@ -77,6 +79,7 @@ export default function FocusOSCapitalPage() {
           <TabsContent value="biz-credit"><BusinessCreditBuilder /></TabsContent>
           <TabsContent value="vault"><FinancialDocVault /></TabsContent>
           <TabsContent value="coach"><AIFinancialCoach /></TabsContent>
+          <TabsContent value="walkthrough"><CapitalTTSWalkthrough /></TabsContent>
         </Tabs>
       </div>
     </>
