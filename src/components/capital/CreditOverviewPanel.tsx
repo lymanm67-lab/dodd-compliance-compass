@@ -77,7 +77,7 @@ export function CreditOverviewPanel() {
         .upload(path, file);
       if (storageError) throw storageError;
 
-      const { error: insertError } = await supabase
+      const { data: reportData, error: insertError } = await supabase
         .from("credit_reports")
         .insert({
           user_id: user.id,
@@ -85,11 +85,29 @@ export function CreditOverviewPanel() {
           file_name: file.name,
           file_path: path,
           status: "uploaded",
-        });
+        })
+        .select("id")
+        .single();
       if (insertError) throw insertError;
 
-      toast.success("Credit report uploaded! AI analysis will process shortly.");
+      toast.success("Credit report uploaded! Starting AI parsing...");
       queryClient.invalidateQueries({ queryKey: ["credit-reports"] });
+
+      // Read file content for AI parsing (CSV/JSON only for now)
+      if (ext === "csv" || ext === "json") {
+        const fileContent = await file.text();
+        const { data: parseResult, error: parseError } = await supabase.functions.invoke("parse-credit-report", {
+          body: { report_id: reportData?.id, file_content: fileContent, file_type: ext, bureau: selectedBureau },
+        });
+        if (parseError) {
+          toast.error("AI parsing failed — you can still manually review the report");
+        } else {
+          toast.success(`AI parsed ${parseResult?.accounts_parsed || 0} accounts from your report`);
+          queryClient.invalidateQueries({ queryKey: ["credit-accounts"] });
+        }
+      } else {
+        toast.info("PDF parsing requires manual review. Upload CSV or JSON for automatic AI parsing.");
+      }
     } catch (err: any) {
       toast.error(err.message || "Upload failed");
     } finally {
