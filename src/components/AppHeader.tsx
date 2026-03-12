@@ -149,10 +149,10 @@ export function AppHeader() {
                         }
 
                         return (
-                          <DropdownMenuItem key={item.href} asChild className={cn(isItemActive && "bg-accent")}>
-                            <Link to={item.href} className="flex items-center gap-2">
-                              <item.icon className={cn("h-3.5 w-3.5", item.iconColor)} />
-                              <span>{item.label}</span>
+                          <DropdownMenuItem key={item.href} asChild className={cn("min-w-0", isItemActive && "bg-accent")}>
+                            <Link to={item.href} className="flex items-center gap-2 min-w-0">
+                              <item.icon className={cn("h-3.5 w-3.5 flex-shrink-0", item.iconColor)} />
+                              <span className="truncate">{item.label}</span>
                             </Link>
                           </DropdownMenuItem>
                         );
