@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
                 How It Works
               </h1>
               <p className="text-lg text-primary-foreground/80 mb-8">
-                The SCALE Effect Blueprint is a proven framework for Ohio DODD agency compliance. 
+                The SCALE Effect™ Blueprint is a proven framework for Ohio DODD agency compliance. 
                 Learn how our five interconnected domains help you thrive.
               </p>
             </div>
