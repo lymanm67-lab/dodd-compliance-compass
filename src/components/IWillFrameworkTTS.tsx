@@ -125,7 +125,7 @@ export function IWillFrameworkTTS() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-medium text-foreground text-xs sm:text-sm truncate">I WILL Framework Guide</p>
+                    <p className="font-medium text-foreground text-xs sm:text-sm truncate">I WILL™ Framework Guide</p>
                     <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-[hsl(var(--traffic-green))]/50 text-[hsl(var(--traffic-green))] flex-shrink-0">
                       <FlaskConical className="h-2.5 w-2.5 mr-1" />
                       Demo

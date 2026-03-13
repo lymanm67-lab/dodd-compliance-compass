@@ -43,8 +43,8 @@ interface MilestoneConfig {
 const milestoneConfigs: Record<MilestoneType, MilestoneConfig> = {
   first_commitment: {
     icon: Target,
-    title: "First I WILL Commitment!",
-    message: "I just made my first I WILL commitment! Breaking free from the I CAN'T cycle and stepping into intentional leadership.",
+    title: "First I WILL™ Commitment!",
+    message: "I just made my first I WILL™ commitment! Breaking free from the I CAN'T™ cycle and stepping into intentional leadership.",
     hashtags: ["IWILL", "LeadershipGrowth", "ComplianceExcellence"],
     color: "text-blue-500",
     bgGradient: "from-blue-500/20 to-indigo-500/20",

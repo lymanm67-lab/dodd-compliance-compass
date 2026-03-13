@@ -238,7 +238,7 @@ export function GenericPOCTemplate() {
             Download DRIVEN™ POC Template
           </CardTitle>
           <CardDescription>
-            A ready-to-use template following the DRIVEN framework
+            A ready-to-use template following the DRIVEN™ framework
           </CardDescription>
         </CardHeader>
         <CardContent>

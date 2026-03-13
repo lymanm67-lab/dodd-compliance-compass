@@ -67,7 +67,7 @@ export default function POCGeneratorPage() {
 
           <div className="flex gap-2">
             <Button variant="outline" asChild>
-              <Link to="/poc-helper">View DRIVEN Framework Guide →</Link>
+              <Link to="/poc-helper">View DRIVEN™ Framework Guide →</Link>
             </Button>
           </div>
         </div>

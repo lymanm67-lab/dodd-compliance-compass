@@ -143,7 +143,7 @@ export function SelfAssessmentTTS() {
                     )}
                   </div>
                   <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
-                    <span className="hidden sm:inline">Discover where I CAN'T thinking shows up in your agency</span>
+                    <span className="hidden sm:inline">Discover where I CAN'T™ thinking shows up in your agency</span>
                     <span className="sm:hidden">Find your limiting patterns</span>
                   </p>
                 </div>

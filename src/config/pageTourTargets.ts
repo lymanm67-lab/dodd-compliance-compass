@@ -123,8 +123,8 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       },
       {
         selector: "[data-tour='iwill-tab']",
-        title: "I WILL Framework",
-        description: "👆 Click the 'I WILL' tab to create actionable leadership commitments using the framework.",
+        title: "I WILL™ Framework",
+        description: "👆 Click the 'I WILL™' tab to create actionable leadership commitments using the framework.",
       },
       {
         selector: "[data-tour='selfcare-tab']",

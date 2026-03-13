@@ -87,7 +87,7 @@ export function CoreValuesSection() {
 
         <div className="text-center mt-10">
           <p className="text-lg font-medium text-foreground italic">
-            &ldquo;We don&apos;t just manage compliance... We <span className="text-accent font-bold">SERVE</span> through it.&rdquo;
+            &ldquo;We don&apos;t just manage compliance... We <span className="text-accent font-bold">SERVE™</span> through it.&rdquo;
           </p>
         </div>
       </div>

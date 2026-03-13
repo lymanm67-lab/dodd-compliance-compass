@@ -503,7 +503,7 @@ export default function ProgressAnalyticsPage() {
                     <p className="font-medium">Start Your Journal Streak</p>
                     <p className="text-sm text-muted-foreground">
                       Daily mindset journaling builds leadership habits. 
-                      Start today to transform from I CAN'T to I WILL.
+                      Start today to transform from I CAN'T™ to I WILL™.
                     </p>
                   </div>
                 </div>
