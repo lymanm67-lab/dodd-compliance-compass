@@ -45,7 +45,7 @@ export default function POCGeneratorPage() {
               <CardContent className="pt-4">
                 <div className="flex items-center gap-2 mb-2">
                   <FileText className="h-5 w-5 text-accent" />
-                  <span className="font-semibold">DRIVEN Framework</span>
+                  <span className="font-semibold">DRIVEN™ Framework</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Structured format surveyors expect to see
