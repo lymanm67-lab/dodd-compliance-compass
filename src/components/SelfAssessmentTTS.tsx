@@ -10,7 +10,7 @@ import { useDemo } from "@/contexts/DemoContext";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const SELF_ASSESSMENT_NARRATION = `
-This self-assessment helps you discover where I CAN'T thinking might be limiting your agency's potential.
+This self-assessment helps you discover where I CAN'T™ thinking might be limiting your agency's potential.
 
 Take a moment to honestly reflect on these five questions:
 
