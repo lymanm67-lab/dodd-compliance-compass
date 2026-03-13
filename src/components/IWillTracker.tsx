@@ -244,7 +244,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-primary" />
-              New I WILL Commitment
+              New I WILL™ Commitment
               {isDemoMode && (
                 <Badge variant="outline" className="border-amber-500/50 text-amber-600 bg-amber-500/10 text-xs ml-2">
                   <FlaskConical className="h-3 w-3 mr-1" />
