@@ -49,7 +49,7 @@ export function CoreValuesSection() {
             Our Core Values
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-            We <span className="text-accent">SERVE</span>
+            We <span className="text-accent">SERVE™</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             At Focused Driven Compliance, everything begins with service. We lead with compassion, 
