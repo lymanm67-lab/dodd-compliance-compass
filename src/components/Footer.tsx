@@ -99,6 +99,16 @@ export function Footer() {
               </li>
               <li>
                 <a 
+                  href="https://www.focusoshr.com" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                >
+                  FocusOSHR™ — HR Solutions
+                </a>
+              </li>
+              <li>
+                <a 
                   href="https://drlymanmontgomery.involve.me/fmmpa" 
                   target="_blank"
                   rel="noopener noreferrer"
