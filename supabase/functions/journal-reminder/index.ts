@@ -97,7 +97,7 @@ serve(async (req) => {
           </div>
           
           <p style="margin-top: 30px; color: #6b7280; font-size: 14px;">
-            <strong>I CAN'T → Bridge → I WILL</strong><br>
+            <strong>I CAN'T™ → Bridge to Action™ → I WILL™</strong><br>
             <em>Inaction, Cost, Authority, Need, Trust</em> → <em>Intention, Worthiness, Integrity, Learning, Leverage</em>
           </p>
           

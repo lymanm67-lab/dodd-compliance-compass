@@ -216,7 +216,7 @@ export default function MindsetWorksheetPage() {
           {/* Print Footer */}
           <div className="hidden print:block mt-8 pt-4 border-t text-center text-sm text-gray-500">
             <p>© {new Date().getFullYear()} FocusOS™ • www.focusosapp.com</p>
-            <p className="mt-1">Part of the CoachLyman Family • We SERVE</p>
+            <p className="mt-1">Part of the CoachLyman Family • We SERVE™</p>
           </div>
         </div>
 
