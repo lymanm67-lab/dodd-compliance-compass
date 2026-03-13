@@ -257,6 +257,8 @@ export function AppSidebar() {
                               );
                             }
 
+                            const isExternal = item.href.startsWith("http");
+
                             return (
                               <SidebarMenuItem key={item.href}>
                                 <SidebarMenuButton
@@ -264,6 +266,14 @@ export function AppSidebar() {
                                   isActive={isItemActive}
                                   tooltip={item.label}
                                 >
+                                  {isExternal ? (
+                                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                                      <div className="relative">
+                                        <item.icon className={cn("h-3.5 w-3.5", item.iconColor)} />
+                                      </div>
+                                      <span className="flex-1 text-xs">{item.label}</span>
+                                    </a>
+                                  ) : (
                                   <Link to={item.href} onClick={item.href === "/changelog" ? markChangelogSeen : undefined}>
                                     {item.href === "/welcome" && isAgencySetupCompleted ? (
                                       <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
@@ -277,6 +287,7 @@ export function AppSidebar() {
                                     )}
                                     <span className="flex-1 text-xs">{item.label}</span>
                                   </Link>
+                                  )}
                                 </SidebarMenuButton>
                               </SidebarMenuItem>
                             );
