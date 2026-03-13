@@ -182,7 +182,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
           <Target className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">Sign In to Track Commitments</h3>
           <p className="text-muted-foreground">
-            Create an account to save and track your I WILL commitments.
+            Create an account to save and track your I WILL™ commitments.
           </p>
         </CardContent>
       </Card>
