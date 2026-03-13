@@ -303,6 +303,27 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
         ))}
       </Tabs>
 
+      {/* External HR Resource */}
+      <Card className="bg-gradient-to-r from-orange-500/10 to-amber-500/5 border-orange-500/20">
+        <CardContent className="py-4">
+          <div className="flex items-start gap-3">
+            <ExternalLink className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <p className="text-sm font-medium">Need Full-Service HR Support?</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Visit <a href="https://www.focusoshr.com" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:underline font-medium">FocusOSHR™</a> for comprehensive HR solutions, compliance guidance, and employee relations support specifically designed for Ohio HCBS providers.
+              </p>
+            </div>
+            <Button size="sm" variant="outline" className="shrink-0 gap-1.5 text-xs" asChild>
+              <a href="https://www.focusoshr.com" target="_blank" rel="noopener noreferrer">
+                Visit FocusOSHR™
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Attribution */}
       <Card className="bg-muted/30 border-dashed">
         <CardContent className="py-4">
