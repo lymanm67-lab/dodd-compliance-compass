@@ -20,7 +20,7 @@ export default function POCGeneratorPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-3xl font-bold">AI POC Generator</h1>
-                <Badge className="bg-accent text-accent-foreground">DRIVEN Framework</Badge>
+                <Badge className="bg-accent text-accent-foreground">DRIVEN™ Framework</Badge>
               </div>
               <p className="text-muted-foreground">
                 Generate professional Plans of Correction from citation text using AI
