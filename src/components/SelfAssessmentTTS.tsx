@@ -14,7 +14,7 @@ This self-assessment helps you discover where I CAN'T™ thinking might be limit
 
 Take a moment to honestly reflect on these five questions:
 
-First, do you delay compliance tasks hoping they will work themselves out? This is the I CAN'T pattern of Inaction—waiting and seeing instead of leading with intention.
+First, do you delay compliance tasks hoping they will work themselves out? This is the I CAN'T™ pattern of Inaction—waiting and seeing instead of leading with intention.
 
 Second, do you focus more on what training costs than what non-compliance costs? This reflects the Cost Focus mindset—seeing expenses instead of investments in your team's growth.
 
