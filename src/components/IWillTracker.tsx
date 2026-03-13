@@ -253,7 +253,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
               )}
             </CardTitle>
             <CardDescription>
-              Use the I WILL framework to capture your commitment. Ask FLO for help!
+              Use the I WILL™ framework to capture your commitment. Ask FLO for help!
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
