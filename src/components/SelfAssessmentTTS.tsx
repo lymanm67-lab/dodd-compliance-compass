@@ -24,19 +24,19 @@ Fourth, do you dismiss outside help even when patterns repeat? This shows the No
 
 Fifth, do you believe your agency just cannot change? This is the deepest Trust Issue—accepting repeat citations as inevitable rather than seeing them as fixable.
 
-Now let's transform each one with I WILL declarations:
+Now let's transform each one with I WILL™ declarations:
 
-I WILL set my compliance direction before review season—that's Intention.
+I WILL™ set my compliance direction before review season—that's Intention.
 
-I WILL invest in my team because we are worthy of excellence—that's Worthiness.
+I WILL™ invest in my team because we are worthy of excellence—that's Worthiness.
 
-I WILL align my actions with our stated mission and values—that's Integrity.
+I WILL™ align my actions with our stated mission and values—that's Integrity.
 
-I WILL stay open to feedback and new approaches—that's Learning.
+I WILL™ stay open to feedback and new approaches—that's Learning.
 
-I WILL leverage my strengths and resources strategically—that's Leverage.
+I WILL™ leverage my strengths and resources strategically—that's Leverage.
 
-If you answered yes to any of those first five questions, that's okay. Awareness is the first step. Use the I WILL Tracker below to commit to one transformation this week.
+If you answered yes to any of those first five questions, that's okay. Awareness is the first step. Use the I WILL™ Tracker below to commit to one transformation this week.
 `;
 
 export function SelfAssessmentTTS() {
