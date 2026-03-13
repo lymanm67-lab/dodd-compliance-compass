@@ -96,7 +96,7 @@ Make it professional, specific to Ohio DODD requirements, and actionable for a s
   const copyToClipboard = () => {
     if (!generatedPOC) return;
     
-    const text = `PLAN OF CORRECTION (DRIVEN Framework)
+    const text = `PLAN OF CORRECTION (DRIVEN™ Framework)
 
 CITATION: ${citationText}
 CATEGORY: ${category || "General"}
