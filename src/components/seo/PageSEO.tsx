@@ -13,8 +13,8 @@ export const pagesSEO = {
     keywords: "FocusOS, Ohio DODD compliance tool, HCBS compliance, free compliance assessment, DD agency audit prep, audit preparation app, compliance checklist free",
   },
   snapshot: {
-    title: "Free FocusOS Snapshot Assessment",
-    description: "Get a free, no-pressure compliance assessment for your Ohio DODD or HCBS agency. Identify gaps across 5 key domains with our SCALE Effect framework.",
+    title: "Free FocusOS™ Snapshot Assessment",
+    description: "Get a free, no-pressure compliance assessment for your Ohio DODD or HCBS agency. Identify gaps across 5 key domains with our SCALE Effect™ framework.",
     keywords: "compliance assessment, DODD audit, compliance checklist, Ohio DD agency, free compliance tool",
   },
   dashboard: {
