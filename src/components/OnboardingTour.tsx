@@ -8,6 +8,16 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const ONBOARDING_KEY = "focusos_onboarding_completed";
 
+const isLivePreviewEnvironment = () => {
+  if (typeof window === "undefined") return false;
+  const { hostname, search } = window.location;
+  return (
+    hostname.includes("lovableproject.com") ||
+    hostname.includes("lovable.app") ||
+    search.includes("__lovable_token=")
+  );
+};
+
 interface TourStep {
   title: string;
   description: string;

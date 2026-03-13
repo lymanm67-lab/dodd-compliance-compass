@@ -29,6 +29,16 @@ import fdcLogoGold from "@/assets/fdc-logo-gold.png";
 const WELCOME_MODAL_KEY = "welcome-modal-shown";
 const AUTO_TOUR_KEY = "auto-tour-started";
 
+const isLivePreviewEnvironment = () => {
+  if (typeof window === "undefined") return false;
+  const { hostname, search } = window.location;
+  return (
+    hostname.includes("lovableproject.com") ||
+    hostname.includes("lovable.app") ||
+    search.includes("__lovable_token=")
+  );
+};
+
 const QUIZ_OPTIONS = [
   {
     id: "starting",
