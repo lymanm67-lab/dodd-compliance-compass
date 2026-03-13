@@ -235,7 +235,7 @@ export function GenericPOCTemplate() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
             <ClipboardList className="h-5 w-5 text-primary flex-shrink-0" />
-            Download DRIVEN POC Template
+            Download DRIVEN™ POC Template
           </CardTitle>
           <CardDescription>
             A ready-to-use template following the DRIVEN framework
