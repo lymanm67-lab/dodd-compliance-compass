@@ -51,7 +51,7 @@ export function AutomatedPOCGenerator() {
           type: "chat",
           messages: [{
             role: "user",
-            content: `You are an Ohio DODD compliance expert. Generate a professional Plan of Correction (POC) using the DRIVEN Framework for this citation:
+            content: `You are an Ohio DODD compliance expert. Generate a professional Plan of Correction (POC) using the DRIVEN™ Framework for this citation:
 
 CITATION DETAILS:
 Category: ${category || "General compliance"}
