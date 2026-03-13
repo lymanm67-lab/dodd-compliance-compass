@@ -18,7 +18,7 @@ const featureTooltips: Record<string, string> = {
   "Certification Tracker": "Track staff certifications (CPR, First Aid, Med Admin) and get expiration alerts",
   "Site Prep Checklist": "Step-by-step preparation guide for upcoming DODD survey/audit visits",
   "POC Helper": "POC = Plan of Correction — guided tool using the DRIVEN Framework™ to respond to audit findings",
-  "I WILL Tracker": "Goal-setting and accountability tool for tracking professional development commitments",
+  "I WILL™ Tracker": "Goal-setting and accountability tool for tracking professional development commitments",
   "AI Compliance Assistant": "AI chatbot trained on Ohio DODD rules, OAC codes, and compliance best practices",
   "Document Vault": "Encrypted storage for sensitive compliance documents like policies, ISPs, and incident reports",
   "Command Dashboard": "Multi-agency oversight view for organizations managing several DD provider locations",
@@ -62,7 +62,7 @@ const FEATURES: Feature[] = [
   // Advanced Features (PAID - Agency+)
   { name: "Document Vault", description: "Secure document storage", free: false, growth: false, professional: false, agency: "10GB", enterprise: "Unlimited", category: "advanced" },
   { name: "POC Helper", description: "Plan of Correction assistance", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
-  { name: "I WILL Tracker", description: "Goal setting and accountability", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
+  { name: "I WILL™ Tracker", description: "Goal setting and accountability", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
   { name: "AI Compliance Assistant", description: "Get answers to compliance questions", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
   { name: "Agency Startup Guide", description: "Full agency launch guidance", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
   { name: "MUI Investigation Tools", description: "Full incident management", free: false, growth: false, professional: true, agency: true, enterprise: true, category: "advanced" },

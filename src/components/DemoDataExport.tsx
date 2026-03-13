@@ -55,12 +55,12 @@ interface ExportCategory {
 const exportCategories: ExportCategory[] = [
   {
     id: "commitments",
-    name: "I WILL Commitments",
+    name: "I WILL™ Commitments",
     description: "Sample goal commitments with progress tracking",
     icon: Target,
     getData: () => ({
-      _template: "I WILL Commitments",
-      _description: "Track actionable goals with the I WILL framework",
+      _template: "I WILL™ Commitments",
+      _description: "Track actionable goals with the I WILL™ framework",
       commitments: [
         {
           id: "example-1",

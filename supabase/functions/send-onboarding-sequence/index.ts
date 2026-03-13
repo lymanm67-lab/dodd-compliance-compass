@@ -36,7 +36,7 @@ function getEmailWrapper(content: string): string {
   <div style="${emailStyles.container}">
     <div style="${emailStyles.card}">
       <div style="text-align: center; margin-bottom: 24px;">
-        <p style="color: #f59e0b; font-size: 11px; font-weight: 600;">We SERVE — Stewardship • Excellence • Respect • Vision • Empowerment</p>
+        <p style="color: #f59e0b; font-size: 11px; font-weight: 600;">We SERVE™ — Stewardship • Excellence • Respect • Vision • Empowerment</p>
       </div>
       ${content}
     </div>

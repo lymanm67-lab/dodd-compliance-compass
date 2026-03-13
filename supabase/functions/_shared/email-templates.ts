@@ -127,7 +127,7 @@ function getEmailWrapper(content: string): string {
     <div style="${emailStyles.card}">
       <div style="${emailStyles.header}">
         <img src="${baseUrl}/favicon.png" alt="FocusOS™" style="${emailStyles.logo}" />
-        <p style="${emailStyles.tagline}">We SERVE — Stewardship • Excellence • Respect • Vision • Empowerment</p>
+        <p style="${emailStyles.tagline}">We SERVE™ — Stewardship • Excellence • Respect • Vision • Empowerment</p>
       </div>
       ${content}
     </div>

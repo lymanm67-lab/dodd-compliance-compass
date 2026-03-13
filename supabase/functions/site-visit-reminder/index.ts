@@ -123,7 +123,7 @@ serve(async (req) => {
                 </div>
                 <div class="footer">
                   <p>© 2025 FocusOS™ • Part of the CoachLyman Family</p>
-                  <p>We SERVE — Stewardship • Excellence • Respect • Vision • Empowerment</p>
+                  <p>We SERVE™ — Stewardship • Excellence • Respect • Vision • Empowerment</p>
                 </div>
               </div>
             </body>

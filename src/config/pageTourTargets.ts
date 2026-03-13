@@ -19,7 +19,7 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       {
         selector: "[data-demo='feature-cards']",
         title: "Step 1: Explore Features",
-        description: "👆 Click any feature card to open it with sample data pre-loaded. Try the 'I WILL Commitment Tracker' first!",
+        description: "👆 Click any feature card to open it with sample data pre-loaded. Try the 'I WILL™ Commitment Tracker' first!",
       },
       {
         selector: "[data-demo='demo-tabs']",
@@ -59,7 +59,7 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       {
         selector: "[data-demo='filter-type']",
         title: "Event Statistics",
-        description: "👆 See at-a-glance stats for urgent deadlines, upcoming events, I WILL targets, and completed items.",
+        description: "👆 See at-a-glance stats for urgent deadlines, upcoming events, I WILL™ targets, and completed items.",
       },
       {
         selector: "[data-demo='add-event']",
@@ -119,12 +119,12 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       {
         selector: "[data-tour='clarity-tabs']",
         title: "Navigation Tabs",
-        description: "👆 Use these tabs to access Check-In, I CAN'T/I WILL frameworks, Journal, and Self-Care tools.",
+        description: "👆 Use these tabs to access Check-In, I CAN'T™/I WILL™ frameworks, Journal, and Self-Care tools.",
       },
       {
         selector: "[data-tour='iwill-tab']",
-        title: "I WILL Framework",
-        description: "👆 Click the 'I WILL' tab to create actionable leadership commitments using the framework.",
+        title: "I WILL™ Framework",
+        description: "👆 Click the 'I WILL™' tab to create actionable leadership commitments using the framework.",
       },
       {
         selector: "[data-tour='selfcare-tab']",
@@ -154,7 +154,7 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
     ],
   },
   "/command-center": {
-    featureName: "FocusOS Command Center",
+    featureName: "FocusOS™ Command Center",
     targets: [
       {
         selector: "[data-tour='command-metrics']",

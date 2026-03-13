@@ -78,8 +78,8 @@ serve(async (req) => {
           <p>It's ${safeDay} - time for your weekly transformation journal entry! Taking a few minutes to reflect on your barriers and actions can accelerate your leadership growth.</p>
           
           <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 20px 0;">
-            <strong>Remember the Bridge Framework:</strong><br>
-            Transform your <span style="color: #dc2626;">I CAN'T</span> barriers into <span style="color: #16a34a;">I WILL</span> actions!
+            <strong>Remember the Bridge to Action™ Framework:</strong><br>
+            Transform your <span style="color: #dc2626;">I CAN'T™</span> barriers into <span style="color: #16a34a;">I WILL™</span> actions!
           </div>
           
           <h3 style="color: #1f2937;">This Week's Reflection Questions:</h3>
@@ -97,7 +97,7 @@ serve(async (req) => {
           </div>
           
           <p style="margin-top: 30px; color: #6b7280; font-size: 14px;">
-            <strong>I CAN'T → Bridge → I WILL</strong><br>
+            <strong>I CAN'T™ → Bridge to Action™ → I WILL™</strong><br>
             <em>Inaction, Cost, Authority, Need, Trust</em> → <em>Intention, Worthiness, Integrity, Learning, Leverage</em>
           </p>
           

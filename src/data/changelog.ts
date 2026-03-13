@@ -347,7 +347,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-01-20",
     changes: [
       { type: "feature", description: "Initial release of FocusOS™" },
-      { type: "feature", description: "SCALE Effect Compliance Snapshot assessment" },
+      { type: "feature", description: "SCALE Effect™ Compliance Snapshot assessment" },
       { type: "feature", description: "Staff certification tracking" },
       { type: "feature", description: "Site preparation checklists" },
       { type: "feature", description: "Billing services integration" },

@@ -178,7 +178,7 @@ export const pageTooltipsConfig: Record<string, PageTooltipsConfig> = {
       {
         id: "commitment-tracker",
         selector: "[data-demo='commitment-tracker']",
-        title: "I WILL Tracker",
+        title: "I WILL™ Tracker",
         description: "Set and track your leadership commitments and goals.",
         position: "bottom",
       },

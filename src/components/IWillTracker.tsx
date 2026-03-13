@@ -182,7 +182,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
           <Target className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">Sign In to Track Commitments</h3>
           <p className="text-muted-foreground">
-            Create an account to save and track your I WILL commitments.
+            Create an account to save and track your I WILL™ commitments.
           </p>
         </CardContent>
       </Card>
@@ -234,7 +234,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
           data-demo="add-commitment"
         >
           <Plus className="h-4 w-4 mr-2" />
-          New I WILL Commitment
+          New I WILL™ Commitment
         </Button>
       )}
 
@@ -244,7 +244,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Target className="h-5 w-5 text-primary" />
-              New I WILL Commitment
+              New I WILL™ Commitment
               {isDemoMode && (
                 <Badge variant="outline" className="border-amber-500/50 text-amber-600 bg-amber-500/10 text-xs ml-2">
                   <FlaskConical className="h-3 w-3 mr-1" />
@@ -253,7 +253,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
               )}
             </CardTitle>
             <CardDescription>
-              Use the I WILL framework to capture your commitment. Ask FLO for help!
+              Use the I WILL™ framework to capture your commitment. Ask FLO for help!
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -386,7 +386,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
             <Target className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">No Commitments Yet</h3>
             <p className="text-muted-foreground mb-4">
-              Create your first I WILL commitment to start tracking your leadership growth.
+              Create your first I WILL™ commitment to start tracking your leadership growth.
             </p>
             <Button onClick={() => setShowNewCommitment(true)}>
               <Plus className="h-4 w-4 mr-2" />

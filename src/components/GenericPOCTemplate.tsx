@@ -20,7 +20,7 @@ import { TextToSpeech } from "@/components/TextToSpeech";
 import { POCTemplatePDF } from "@/components/POCTemplatePDF";
 
 // Content for text-to-speech
-const drivenFrameworkContent = `The DRIVEN Framework for Plans of Correction has six steps. D is for Define the Issue - what citation or deficiency occurred? R is for Root Cause Analysis - why did this happen? I is for Implement Corrective Action - how will you fix it? V is for Verify Effectiveness - did the fix work? E is for Ensure Sustainability - how will you prevent recurrence? N is for Notify Completion - document and communicate closure.`;
+const drivenFrameworkContent = `The DRIVEN™ Framework for Plans of Correction has six steps. D is for Define the Issue - what citation or deficiency occurred? R is for Root Cause Analysis - why did this happen? I is for Implement Corrective Action - how will you fix it? V is for Verify Effectiveness - did the fix work? E is for Ensure Sustainability - how will you prevent recurrence? N is for Notify Completion - document and communicate closure.`;
 
 const fiveSContent = `5S Organization for Audit Readiness. Structure - create a clear organizational framework. Systems - establish consistent processes. Strategies - develop targeted approaches. Simplicity - remove unnecessary complexity. Sustainability - maintain improvements over time. For your office setup: keep only current work visible on your desk and store completed files immediately. Label files clearly with active files within reach and archive annually. For digital files, mirror your physical folders with consistent naming and regular backups. Your audit binder should have tabbed sections for: Agency Info, Policies and Procedures, Staff Training Records, Certification Copies, Individual Plans, Incident Reports, Health and Safety Checks, and Previous Survey Results.`;
 
@@ -52,7 +52,7 @@ export function GenericPOCTemplate() {
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground mb-6">
-            Master the DRIVEN framework and transform how you handle citations. 
+            Master the DRIVEN™ framework and transform how you handle citations. 
             Six essential steps to ensure compliance excellence.
           </p>
           
@@ -235,10 +235,10 @@ export function GenericPOCTemplate() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
             <ClipboardList className="h-5 w-5 text-primary flex-shrink-0" />
-            Download DRIVEN POC Template
+            Download DRIVEN™ POC Template
           </CardTitle>
           <CardDescription>
-            A ready-to-use template following the DRIVEN framework
+            A ready-to-use template following the DRIVEN™ framework
           </CardDescription>
         </CardHeader>
         <CardContent>

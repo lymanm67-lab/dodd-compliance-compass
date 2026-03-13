@@ -68,7 +68,7 @@ const tierConfig: Record<FeatureTier, { color: string; bgColor: string; features
     features: [
       "Document Vault",
       "POC Helper",
-      "I WILL Tracker",
+      "I WILL™ Tracker",
       "AI Compliance Assistant",
       "Decision Log"
     ] 

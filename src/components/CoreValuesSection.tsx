@@ -49,7 +49,7 @@ export function CoreValuesSection() {
             Our Core Values
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-            We <span className="text-accent">SERVE</span>
+            We <span className="text-accent">SERVE™</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             At Focused Driven Compliance, everything begins with service. We lead with compassion, 
@@ -87,7 +87,7 @@ export function CoreValuesSection() {
 
         <div className="text-center mt-10">
           <p className="text-lg font-medium text-foreground italic">
-            &ldquo;We don&apos;t just manage compliance... We <span className="text-accent font-bold">SERVE</span> through it.&rdquo;
+            &ldquo;We don&apos;t just manage compliance... We <span className="text-accent font-bold">SERVE™</span> through it.&rdquo;
           </p>
         </div>
       </div>

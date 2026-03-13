@@ -20,7 +20,7 @@ export default function POCGeneratorPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-3xl font-bold">AI POC Generator</h1>
-                <Badge className="bg-accent text-accent-foreground">DRIVEN Framework</Badge>
+                <Badge className="bg-accent text-accent-foreground">DRIVEN™ Framework</Badge>
               </div>
               <p className="text-muted-foreground">
                 Generate professional Plans of Correction from citation text using AI
@@ -45,7 +45,7 @@ export default function POCGeneratorPage() {
               <CardContent className="pt-4">
                 <div className="flex items-center gap-2 mb-2">
                   <FileText className="h-5 w-5 text-accent" />
-                  <span className="font-semibold">DRIVEN Framework</span>
+                  <span className="font-semibold">DRIVEN™ Framework</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Structured format surveyors expect to see
@@ -67,7 +67,7 @@ export default function POCGeneratorPage() {
 
           <div className="flex gap-2">
             <Button variant="outline" asChild>
-              <Link to="/poc-helper">View DRIVEN Framework Guide →</Link>
+              <Link to="/poc-helper">View DRIVEN™ Framework Guide →</Link>
             </Button>
           </div>
         </div>

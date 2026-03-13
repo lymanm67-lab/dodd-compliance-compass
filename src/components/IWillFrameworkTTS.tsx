@@ -10,9 +10,9 @@ import { useDemo } from "@/contexts/DemoContext";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const IWILL_FRAMEWORK_NARRATION = `
-The I WILL Framework is your roadmap from stuck to unstoppable. In this framework, every action moves you closer to your goals. You lead with intention, grow through learning, and leverage your strengths for lasting compliance success.
+The I WILL™ Framework is your roadmap from stuck to unstoppable. In this framework, every action moves you closer to your goals. You lead with intention, grow through learning, and leverage your strengths for lasting compliance success.
 
-Let's explore each letter of I WILL:
+Let's explore each letter of I WILL™:
 
 The letter I stands for Intention. "I choose my direction." Instead of reacting to problems, you proactively set compliance goals and take ownership of outcomes. You create a compliance roadmap, set review-readiness milestones, and lead with clear purpose. When you operate with intention, your team knows where you're headed.
 
@@ -20,15 +20,15 @@ The letter W stands for Worthiness. "We are allowed to grow." This is the belief
 
 The second letter I stands for Integrity. "Actions align with beliefs." This is about walking the talk. Your compliance culture matches your stated values. You follow the same standards you expect from staff. Your documentation is transparent. When integrity is present, trust flows naturally through your organization.
 
-The letter L stands for Learning. "Open to feedback." Leaders in the I WILL framework stay curious. You embrace new perspectives and pursue continuous improvement. Audit findings become growth opportunities rather than threats. Peer feedback is welcomed, not avoided. Learning leaders build learning cultures.
+The letter L stands for Learning. "Open to feedback." Leaders in the I WILL™ framework stay curious. You embrace new perspectives and pursue continuous improvement. Audit findings become growth opportunities rather than threats. Peer feedback is welcomed, not avoided. Learning leaders build learning cultures.
 
 The final letter L stands for Leverage. "Using strengths wisely." You maximize your resources, relationships, and systems for focused impact. You build strong relationships with your SSA. You use technology for efficiency. You partner strategically with consultants and peer agencies. Leverage means doing more with what you have.
 
-When you operate from the I WILL framework, everything changes. Your staff sees a leader who is intentional, values growth, acts with integrity, embraces learning, and leverages every resource.
+When you operate from the I WILL™ framework, everything changes. Your staff sees a leader who is intentional, values growth, acts with integrity, embraces learning, and leverages every resource.
 
-The transformation from I CAN'T to I WILL doesn't happen overnight, but it starts with a single commitment. What is one thing you WILL do differently starting today?
+The transformation from I CAN'T™ to I WILL™ doesn't happen overnight, but it starts with a single commitment. What is one thing you WILL do differently starting today?
 
-Use the I WILL Tracker below to make your first commitment and begin your transformation journey.
+Use the I WILL™ Tracker below to make your first commitment and begin your transformation journey.
 `;
 
 export function IWillFrameworkTTS() {
@@ -125,7 +125,7 @@ export function IWillFrameworkTTS() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-medium text-foreground text-xs sm:text-sm truncate">I WILL Framework Guide</p>
+                    <p className="font-medium text-foreground text-xs sm:text-sm truncate">I WILL™ Framework Guide</p>
                     <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-[hsl(var(--traffic-green))]/50 text-[hsl(var(--traffic-green))] flex-shrink-0">
                       <FlaskConical className="h-2.5 w-2.5 mr-1" />
                       Demo

@@ -10,11 +10,11 @@ import { useDemo } from "@/contexts/DemoContext";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const SELF_ASSESSMENT_NARRATION = `
-This self-assessment helps you discover where I CAN'T thinking might be limiting your agency's potential.
+This self-assessment helps you discover where I CAN'T™ thinking might be limiting your agency's potential.
 
 Take a moment to honestly reflect on these five questions:
 
-First, do you delay compliance tasks hoping they will work themselves out? This is the I CAN'T pattern of Inaction—waiting and seeing instead of leading with intention.
+First, do you delay compliance tasks hoping they will work themselves out? This is the I CAN'T™ pattern of Inaction—waiting and seeing instead of leading with intention.
 
 Second, do you focus more on what training costs than what non-compliance costs? This reflects the Cost Focus mindset—seeing expenses instead of investments in your team's growth.
 
@@ -24,19 +24,19 @@ Fourth, do you dismiss outside help even when patterns repeat? This shows the No
 
 Fifth, do you believe your agency just cannot change? This is the deepest Trust Issue—accepting repeat citations as inevitable rather than seeing them as fixable.
 
-Now let's transform each one with I WILL declarations:
+Now let's transform each one with I WILL™ declarations:
 
-I WILL set my compliance direction before review season—that's Intention.
+I WILL™ set my compliance direction before review season—that's Intention.
 
-I WILL invest in my team because we are worthy of excellence—that's Worthiness.
+I WILL™ invest in my team because we are worthy of excellence—that's Worthiness.
 
-I WILL align my actions with our stated mission and values—that's Integrity.
+I WILL™ align my actions with our stated mission and values—that's Integrity.
 
-I WILL stay open to feedback and new approaches—that's Learning.
+I WILL™ stay open to feedback and new approaches—that's Learning.
 
-I WILL leverage my strengths and resources strategically—that's Leverage.
+I WILL™ leverage my strengths and resources strategically—that's Leverage.
 
-If you answered yes to any of those first five questions, that's okay. Awareness is the first step. Use the I WILL Tracker below to commit to one transformation this week.
+If you answered yes to any of those first five questions, that's okay. Awareness is the first step. Use the I WILL™ Tracker below to commit to one transformation this week.
 `;
 
 export function SelfAssessmentTTS() {
@@ -143,7 +143,7 @@ export function SelfAssessmentTTS() {
                     )}
                   </div>
                   <p className="text-[10px] sm:text-xs text-muted-foreground truncate">
-                    <span className="hidden sm:inline">Discover where I CAN'T thinking shows up in your agency</span>
+                    <span className="hidden sm:inline">Discover where I CAN'T™ thinking shows up in your agency</span>
                     <span className="sm:hidden">Find your limiting patterns</span>
                   </p>
                 </div>
