@@ -118,7 +118,7 @@ export default function HowItWorksPage() {
                 The Framework
               </span>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mt-2 mb-4">
-                The SCALE Effect Blueprint
+                The SCALE Effect™ Blueprint
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Five interconnected domains that determine whether your agency thrives or just survives
