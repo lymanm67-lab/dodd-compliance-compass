@@ -52,7 +52,7 @@ export function GenericPOCTemplate() {
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground mb-6">
-            Master the DRIVEN framework and transform how you handle citations. 
+            Master the DRIVEN™ framework and transform how you handle citations. 
             Six essential steps to ensure compliance excellence.
           </p>
           
