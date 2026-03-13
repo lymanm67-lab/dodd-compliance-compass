@@ -119,7 +119,7 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       {
         selector: "[data-tour='clarity-tabs']",
         title: "Navigation Tabs",
-        description: "👆 Use these tabs to access Check-In, I CAN'T/I WILL frameworks, Journal, and Self-Care tools.",
+        description: "👆 Use these tabs to access Check-In, I CAN'T™/I WILL™ frameworks, Journal, and Self-Care tools.",
       },
       {
         selector: "[data-tour='iwill-tab']",
