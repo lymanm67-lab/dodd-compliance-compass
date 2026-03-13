@@ -97,6 +97,8 @@ export function WelcomeModal() {
   const { isDemoMode, enableDemoMode } = useDemo();
 
   useEffect(() => {
+    if (isLivePreviewEnvironment()) return;
+
     const hasSeenWelcome = localStorage.getItem(WELCOME_MODAL_KEY);
     if (!hasSeenWelcome) {
       const timer = setTimeout(() => setIsOpen(true), 500);

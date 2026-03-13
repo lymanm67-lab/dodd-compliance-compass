@@ -62,6 +62,8 @@ export function OnboardingTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    if (isLivePreviewEnvironment()) return;
+
     const completed = localStorage.getItem(ONBOARDING_KEY);
     if (!completed) {
       const timer = setTimeout(() => setOpen(true), 1500);
