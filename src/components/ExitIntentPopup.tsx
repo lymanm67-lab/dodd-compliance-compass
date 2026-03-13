@@ -17,6 +17,8 @@ export function ExitIntentPopup() {
         window.location.pathname.startsWith("/command-center")) {
       return false;
     }
+    // Don't show if snapshot already completed
+    if (localStorage.getItem("complianceResults")) return false;
     // Check cooldown
     const dismissed = localStorage.getItem(EXIT_INTENT_KEY);
     if (dismissed) {
