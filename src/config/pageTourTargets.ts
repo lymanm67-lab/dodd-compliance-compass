@@ -59,7 +59,7 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       {
         selector: "[data-demo='filter-type']",
         title: "Event Statistics",
-        description: "👆 See at-a-glance stats for urgent deadlines, upcoming events, I WILL targets, and completed items.",
+        description: "👆 See at-a-glance stats for urgent deadlines, upcoming events, I WILL™ targets, and completed items.",
       },
       {
         selector: "[data-demo='add-event']",
