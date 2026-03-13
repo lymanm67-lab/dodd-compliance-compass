@@ -8,6 +8,16 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const ONBOARDING_KEY = "focusos_onboarding_completed";
 
+const isLivePreviewEnvironment = () => {
+  if (typeof window === "undefined") return false;
+  const { hostname, search } = window.location;
+  return (
+    hostname.includes("lovableproject.com") ||
+    hostname.includes("lovable.app") ||
+    search.includes("__lovable_token=")
+  );
+};
+
 interface TourStep {
   title: string;
   description: string;
@@ -52,6 +62,8 @@ export function OnboardingTour() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    if (isLivePreviewEnvironment()) return;
+
     const completed = localStorage.getItem(ONBOARDING_KEY);
     if (!completed) {
       const timer = setTimeout(() => setOpen(true), 1500);
