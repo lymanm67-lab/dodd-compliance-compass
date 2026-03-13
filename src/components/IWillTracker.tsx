@@ -234,7 +234,7 @@ export function IWillTracker({ showCreateForm = true }: IWillTrackerProps) {
           data-demo="add-commitment"
         >
           <Plus className="h-4 w-4 mr-2" />
-          New I WILL Commitment
+          New I WILL™ Commitment
         </Button>
       )}
 
