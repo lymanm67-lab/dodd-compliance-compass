@@ -19,7 +19,7 @@ export const pageTourConfigs: Record<string, PageTourConfig> = {
       {
         selector: "[data-demo='feature-cards']",
         title: "Step 1: Explore Features",
-        description: "👆 Click any feature card to open it with sample data pre-loaded. Try the 'I WILL Commitment Tracker' first!",
+        description: "👆 Click any feature card to open it with sample data pre-loaded. Try the 'I WILL™ Commitment Tracker' first!",
       },
       {
         selector: "[data-demo='demo-tabs']",
