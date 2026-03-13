@@ -118,7 +118,7 @@ const DEMO_FEATURES: DemoFeature[] = [
   },
   {
     id: "leader-clarity",
-    name: "I WILL Tracker",
+    name: "I WILL™ Tracker",
     description: "Set and achieve goals",
     path: "/leader-clarity",
     icon: <Target className="h-4 w-4" />,

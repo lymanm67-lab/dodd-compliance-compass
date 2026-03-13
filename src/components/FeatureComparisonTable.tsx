@@ -62,7 +62,7 @@ const FEATURES: Feature[] = [
   // Advanced Features (PAID - Agency+)
   { name: "Document Vault", description: "Secure document storage", free: false, growth: false, professional: false, agency: "10GB", enterprise: "Unlimited", category: "advanced" },
   { name: "POC Helper", description: "Plan of Correction assistance", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
-  { name: "I WILL Tracker", description: "Goal setting and accountability", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
+  { name: "I WILL™ Tracker", description: "Goal setting and accountability", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
   { name: "AI Compliance Assistant", description: "Get answers to compliance questions", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
   { name: "Agency Startup Guide", description: "Full agency launch guidance", free: false, growth: false, professional: false, agency: true, enterprise: true, category: "advanced" },
   { name: "MUI Investigation Tools", description: "Full incident management", free: false, growth: false, professional: true, agency: true, enterprise: true, category: "advanced" },
