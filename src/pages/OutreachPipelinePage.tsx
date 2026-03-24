@@ -91,6 +91,9 @@ const OutreachPipelinePage = () => {
   const [showAddSteps, setShowAddSteps] = useState<string | null>(null);
   const [steps, setSteps] = useState<OutreachStep[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isPlayingPreview, setIsPlayingPreview] = useState(false);
+  const [callScript, setCallScript] = useState("Hello, this is a follow-up call from Focused Driven Compliance Advisors. We wanted to discuss your compliance consultation request. Please call us back at your convenience. Thank you.");
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // New lead form
   const [newLead, setNewLead] = useState({ email: "", phone: "", first_name: "", last_name: "", company: "" });
@@ -98,6 +101,41 @@ const OutreachPipelinePage = () => {
   const [newSequence, setNewSequence] = useState({ name: "", description: "" });
   // New step form
   const [newStep, setNewStep] = useState({ channel: "email", delay_days: 0, subject: "", body: "" });
+
+  const previewCallAudio = async () => {
+    setIsPlayingPreview(true);
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/preview-call-audio`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          },
+          body: JSON.stringify({ script: callScript }),
+        }
+      );
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error || "Failed to generate preview");
+      }
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      if (audioRef.current) {
+        audioRef.current.pause();
+        URL.revokeObjectURL(audioRef.current.src);
+      }
+      const audio = new Audio(audioUrl);
+      audioRef.current = audio;
+      audio.onended = () => setIsPlayingPreview(false);
+      await audio.play();
+    } catch (error: any) {
+      toast({ title: "Preview Error", description: error.message, variant: "destructive" });
+      setIsPlayingPreview(false);
+    }
+  };
 
   const fetchData = async () => {
     setLoading(true);
