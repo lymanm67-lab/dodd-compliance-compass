@@ -5334,49 +5334,73 @@ export type Database = {
       }
       outreach_leads: {
         Row: {
+          calls_answered: number | null
           company: string | null
           created_at: string
           custom_data: Json | null
           email: string | null
+          email_clicks: number | null
+          email_opens: number | null
+          engagement_score: number | null
           first_name: string | null
           id: string
+          last_engaged_at: string | null
           last_name: string | null
           phone: string | null
           score: number | null
+          score_label: string | null
+          sms_replies: number | null
           source: string
           status: string
+          suitability_score: number | null
           tags: string[] | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          calls_answered?: number | null
           company?: string | null
           created_at?: string
           custom_data?: Json | null
           email?: string | null
+          email_clicks?: number | null
+          email_opens?: number | null
+          engagement_score?: number | null
           first_name?: string | null
           id?: string
+          last_engaged_at?: string | null
           last_name?: string | null
           phone?: string | null
           score?: number | null
+          score_label?: string | null
+          sms_replies?: number | null
           source?: string
           status?: string
+          suitability_score?: number | null
           tags?: string[] | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          calls_answered?: number | null
           company?: string | null
           created_at?: string
           custom_data?: Json | null
           email?: string | null
+          email_clicks?: number | null
+          email_opens?: number | null
+          engagement_score?: number | null
           first_name?: string | null
           id?: string
+          last_engaged_at?: string | null
           last_name?: string | null
           phone?: string | null
           score?: number | null
+          score_label?: string | null
+          sms_replies?: number | null
           source?: string
           status?: string
+          suitability_score?: number | null
           tags?: string[] | null
           updated_at?: string
           user_id?: string

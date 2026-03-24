@@ -25,8 +25,32 @@ interface OutreachLead {
   status: string;
   score: number;
   tags: string[];
+  engagement_score: number;
+  score_label: string;
+  email_opens: number;
+  email_clicks: number;
+  sms_replies: number;
+  calls_answered: number;
   created_at: string;
 }
+
+const SCORE_LABELS: Record<string, { label: string; className: string }> = {
+  cold: { label: "Cold", className: "bg-blue-500/20 text-blue-400" },
+  cool: { label: "Cool", className: "bg-cyan-500/20 text-cyan-400" },
+  warm: { label: "Warm", className: "bg-yellow-500/20 text-yellow-400" },
+  hot: { label: "Hot", className: "bg-orange-500/20 text-orange-400" },
+  red_hot: { label: "Red Hot", className: "bg-red-500/20 text-red-400" },
+};
+
+const DEFAULT_7_TOUCH = [
+  { step: 1, channel: "email", day: 0, label: "Initial Email" },
+  { step: 2, channel: "sms", day: 1, label: "SMS Follow-up" },
+  { step: 3, channel: "email", day: 3, label: "Educational Email" },
+  { step: 4, channel: "call", day: 5, label: "Phone Call #1" },
+  { step: 5, channel: "sms", day: 7, label: "SMS Check-in" },
+  { step: 6, channel: "email", day: 10, label: "Final Offer Email" },
+  { step: 7, channel: "call", day: 14, label: "Final Call" },
+];
 
 interface OutreachSequence {
   id: string;
@@ -292,8 +316,35 @@ const OutreachPipelinePage = () => {
         <TabsList>
           <TabsTrigger value="leads"><Users className="h-4 w-4 mr-1" />Leads</TabsTrigger>
           <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1" />Sequences</TabsTrigger>
+          <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Pipeline</TabsTrigger>
           <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1" />Enrollments</TabsTrigger>
         </TabsList>
+
+        {/* PIPELINE TAB - 7 Touch Visualization */}
+        <TabsContent value="pipeline">
+          <Card>
+            <CardHeader><CardTitle>7-Touch Aggressive Sequence</CardTitle></CardHeader>
+            <CardContent>
+              <div className="flex items-center gap-2 overflow-x-auto pb-2">
+                {DEFAULT_7_TOUCH.map((t, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <div className="flex flex-col items-center min-w-[100px] p-3 rounded-lg bg-muted text-center">
+                      {t.channel === "email" && <Mail className="h-5 w-5 text-primary mb-1" />}
+                      {t.channel === "sms" && <MessageSquare className="h-5 w-5 text-primary mb-1" />}
+                      {t.channel === "call" && <Phone className="h-5 w-5 text-primary mb-1" />}
+                      <span className="text-xs font-medium">{t.label}</span>
+                      <span className="text-[10px] text-muted-foreground">Day {t.day}</span>
+                    </div>
+                    {i < DEFAULT_7_TOUCH.length - 1 && <span className="text-muted-foreground">→</span>}
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground mt-4">
+                🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring is based on email opens (5pts), clicks (15pts), SMS replies (20pts), and calls answered (25pts).
+              </p>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
         {/* LEADS TAB */}
         <TabsContent value="leads" className="space-y-4">
@@ -330,20 +381,27 @@ const OutreachPipelinePage = () => {
                   <TableHead>Email</TableHead>
                   <TableHead>Phone</TableHead>
                   <TableHead>Company</TableHead>
+                  <TableHead>Score</TableHead>
                   <TableHead>Source</TableHead>
-                  <TableHead>Status</TableHead>
                   <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredLeads.map(lead => (
+                {filteredLeads.map(lead => {
+                  const sl = SCORE_LABELS[lead.score_label] || SCORE_LABELS.cold;
+                  return (
                   <TableRow key={lead.id}>
                     <TableCell className="font-medium">{lead.first_name} {lead.last_name}</TableCell>
                     <TableCell>{lead.email}</TableCell>
                     <TableCell>{lead.phone}</TableCell>
                     <TableCell>{lead.company}</TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <Badge className={sl.className}>{sl.label}</Badge>
+                        <span className="text-xs text-muted-foreground">{lead.engagement_score || 0}</span>
+                      </div>
+                    </TableCell>
                     <TableCell><Badge variant="outline">{lead.source}</Badge></TableCell>
-                    <TableCell><Badge variant="secondary">{lead.status}</Badge></TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         {lead.phone && (
@@ -374,7 +432,8 @@ const OutreachPipelinePage = () => {
                       </div>
                     </TableCell>
                   </TableRow>
-                ))}
+                  );
+                })}
                 {filteredLeads.length === 0 && (
                   <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground py-8">No leads yet. Add manually or import a CSV.</TableCell></TableRow>
                 )}
