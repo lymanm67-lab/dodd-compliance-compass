@@ -25,8 +25,32 @@ interface OutreachLead {
   status: string;
   score: number;
   tags: string[];
+  engagement_score: number;
+  score_label: string;
+  email_opens: number;
+  email_clicks: number;
+  sms_replies: number;
+  calls_answered: number;
   created_at: string;
 }
+
+const SCORE_LABELS: Record<string, { label: string; className: string }> = {
+  cold: { label: "Cold", className: "bg-blue-500/20 text-blue-400" },
+  cool: { label: "Cool", className: "bg-cyan-500/20 text-cyan-400" },
+  warm: { label: "Warm", className: "bg-yellow-500/20 text-yellow-400" },
+  hot: { label: "Hot", className: "bg-orange-500/20 text-orange-400" },
+  red_hot: { label: "Red Hot", className: "bg-red-500/20 text-red-400" },
+};
+
+const DEFAULT_7_TOUCH = [
+  { step: 1, channel: "email", day: 0, label: "Initial Email" },
+  { step: 2, channel: "sms", day: 1, label: "SMS Follow-up" },
+  { step: 3, channel: "email", day: 3, label: "Educational Email" },
+  { step: 4, channel: "call", day: 5, label: "Phone Call #1" },
+  { step: 5, channel: "sms", day: 7, label: "SMS Check-in" },
+  { step: 6, channel: "email", day: 10, label: "Final Offer Email" },
+  { step: 7, channel: "call", day: 14, label: "Final Call" },
+];
 
 interface OutreachSequence {
   id: string;
