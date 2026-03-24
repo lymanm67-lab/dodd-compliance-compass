@@ -359,6 +359,7 @@ function AnimatedRoutes() {
                 <Route path="/digital-labor" element={<DigitalLaborPage />} />
                 <Route path="/scheduling" element={<SchedulingPage />} />
                 <Route path="/capital" element={<FocusOSCapitalPage />} />
+                <Route path="/outreach" element={<OutreachPipelinePage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />
                 <Route path="/marketing-agent" element={<MarketingAgentPage />} />
                 <Route path="/our-team" element={<TeamPage />} />
