@@ -358,6 +358,7 @@ const OutreachPipelinePage = () => {
           <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1" />Sequences</TabsTrigger>
           <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Pipeline</TabsTrigger>
           <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1" />Enrollments</TabsTrigger>
+          <TabsTrigger value="settings"><Settings className="h-4 w-4 mr-1" />Settings</TabsTrigger>
         </TabsList>
 
         {/* PIPELINE TAB - 7 Touch Visualization */}
