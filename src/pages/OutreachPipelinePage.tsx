@@ -432,7 +432,8 @@ const OutreachPipelinePage = () => {
                       </div>
                     </TableCell>
                   </TableRow>
-                ))}
+                  );
+                })}
                 {filteredLeads.length === 0 && (
                   <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground py-8">No leads yet. Add manually or import a CSV.</TableCell></TableRow>
                 )}
