@@ -1,0 +1,518 @@
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Plus, Send, Phone, MessageSquare, Mail, Upload, Users, Zap, Search, Trash2 } from "lucide-react";
+import { format } from "date-fns";
+
+interface OutreachLead {
+  id: string;
+  email: string | null;
+  phone: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  company: string | null;
+  source: string;
+  status: string;
+  score: number;
+  tags: string[];
+  created_at: string;
+}
+
+interface OutreachSequence {
+  id: string;
+  name: string;
+  description: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+interface OutreachStep {
+  id: string;
+  sequence_id: string;
+  step_order: number;
+  channel: string;
+  delay_days: number;
+  subject: string | null;
+  body: string | null;
+}
+
+interface OutreachEnrollment {
+  id: string;
+  lead_id: string;
+  sequence_id: string;
+  current_step: number;
+  status: string;
+  enrolled_at: string;
+  next_step_at: string | null;
+}
+
+const OutreachPipelinePage = () => {
+  const { toast } = useToast();
+  const [leads, setLeads] = useState<OutreachLead[]>([]);
+  const [sequences, setSequences] = useState<OutreachSequence[]>([]);
+  const [enrollments, setEnrollments] = useState<OutreachEnrollment[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [showAddLead, setShowAddLead] = useState(false);
+  const [showAddSequence, setShowAddSequence] = useState(false);
+  const [showAddSteps, setShowAddSteps] = useState<string | null>(null);
+  const [steps, setSteps] = useState<OutreachStep[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // New lead form
+  const [newLead, setNewLead] = useState({ email: "", phone: "", first_name: "", last_name: "", company: "" });
+  // New sequence form
+  const [newSequence, setNewSequence] = useState({ name: "", description: "" });
+  // New step form
+  const [newStep, setNewStep] = useState({ channel: "email", delay_days: 0, subject: "", body: "" });
+
+  const fetchData = async () => {
+    setLoading(true);
+    const [leadsRes, seqRes, enrollRes] = await Promise.all([
+      supabase.from("outreach_leads").select("*").order("created_at", { ascending: false }),
+      supabase.from("outreach_sequences").select("*").order("created_at", { ascending: false }),
+      supabase.from("outreach_enrollments").select("*").order("enrolled_at", { ascending: false }),
+    ]);
+    setLeads((leadsRes.data as unknown as OutreachLead[]) || []);
+    setSequences((seqRes.data as unknown as OutreachSequence[]) || []);
+    setEnrollments((enrollRes.data as unknown as OutreachEnrollment[]) || []);
+    setLoading(false);
+  };
+
+  useEffect(() => { fetchData(); }, []);
+
+  const fetchSteps = async (sequenceId: string) => {
+    const { data } = await supabase
+      .from("outreach_steps")
+      .select("*")
+      .eq("sequence_id", sequenceId)
+      .order("step_order", { ascending: true });
+    setSteps((data as unknown as OutreachStep[]) || []);
+  };
+
+  const addLead = async () => {
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) return;
+    const { error } = await supabase.from("outreach_leads").insert({
+      ...newLead,
+      user_id: userData.user.id,
+      source: "manual",
+    } as never);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Lead added" });
+      setShowAddLead(false);
+      setNewLead({ email: "", phone: "", first_name: "", last_name: "", company: "" });
+      fetchData();
+    }
+  };
+
+  const addSequence = async () => {
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) return;
+    const { error } = await supabase.from("outreach_sequences").insert({
+      ...newSequence,
+      user_id: userData.user.id,
+    } as never);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Sequence created" });
+      setShowAddSequence(false);
+      setNewSequence({ name: "", description: "" });
+      fetchData();
+    }
+  };
+
+  const addStep = async () => {
+    if (!showAddSteps) return;
+    const maxOrder = steps.length > 0 ? Math.max(...steps.map(s => s.step_order)) : 0;
+    const { error } = await supabase.from("outreach_steps").insert({
+      sequence_id: showAddSteps,
+      step_order: maxOrder + 1,
+      channel: newStep.channel,
+      delay_days: newStep.delay_days,
+      subject: newStep.subject,
+      body: newStep.body,
+    } as never);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Step added" });
+      setNewStep({ channel: "email", delay_days: 0, subject: "", body: "" });
+      fetchSteps(showAddSteps);
+    }
+  };
+
+  const enrollLead = async (leadId: string, sequenceId: string) => {
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) return;
+    const { error } = await supabase.from("outreach_enrollments").insert({
+      user_id: userData.user.id,
+      lead_id: leadId,
+      sequence_id: sequenceId,
+      next_step_at: new Date().toISOString(),
+    } as never);
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Lead enrolled in sequence" });
+      fetchData();
+    }
+  };
+
+  const deleteLead = async (id: string) => {
+    await supabase.from("outreach_leads").delete().eq("id", id);
+    fetchData();
+  };
+
+  const sendQuickSMS = async (phone: string, message: string) => {
+    const { error } = await supabase.functions.invoke("twilio-outreach", {
+      body: { action: "sms", to: phone, body: message },
+    });
+    if (error) {
+      toast({ title: "SMS Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "SMS sent!" });
+    }
+  };
+
+  const sendQuickCall = async (phone: string) => {
+    const { error } = await supabase.functions.invoke("twilio-outreach", {
+      body: { action: "call", to: phone },
+    });
+    if (error) {
+      toast({ title: "Call Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Call initiated!" });
+    }
+  };
+
+  const handleCSVImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const lines = text.split("\n").filter(l => l.trim());
+    if (lines.length < 2) return;
+
+    const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) return;
+
+    const rows = lines.slice(1).map(line => {
+      const values = line.split(",").map(v => v.trim().replace(/^"|"$/g, ""));
+      const row: Record<string, string> = {};
+      headers.forEach((h, i) => { row[h] = values[i] || ""; });
+      return {
+        user_id: userData.user!.id,
+        email: row.email || null,
+        phone: row.phone || null,
+        first_name: row.first_name || row.firstname || null,
+        last_name: row.last_name || row.lastname || null,
+        company: row.company || null,
+        source: "csv_import",
+      };
+    });
+
+    const { error } = await supabase.from("outreach_leads").insert(rows as never[]);
+    if (error) {
+      toast({ title: "Import error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: `${rows.length} leads imported` });
+      fetchData();
+    }
+    e.target.value = "";
+  };
+
+  const filteredLeads = leads.filter(l =>
+    !searchQuery ||
+    (l.first_name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (l.last_name || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (l.email || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (l.company || "").toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const statusColor = (status: string) => {
+    switch (status) {
+      case "active": return "bg-green-500/20 text-green-400";
+      case "completed": return "bg-blue-500/20 text-blue-400";
+      case "paused": return "bg-yellow-500/20 text-yellow-400";
+      default: return "bg-muted text-muted-foreground";
+    }
+  };
+
+  return (
+    <div className="container mx-auto p-6 space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Outreach Pipeline</h1>
+          <p className="text-muted-foreground">Automated multi-channel lead engagement</p>
+        </div>
+        <div className="flex gap-2">
+          <label className="cursor-pointer">
+            <input type="file" accept=".csv" className="hidden" onChange={handleCSVImport} />
+            <Button variant="outline" asChild>
+              <span><Upload className="h-4 w-4 mr-2" />Import CSV</span>
+            </Button>
+          </label>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <Card><CardContent className="p-4 text-center">
+          <div className="text-2xl font-bold">{leads.length}</div>
+          <div className="text-sm text-muted-foreground">Total Leads</div>
+        </CardContent></Card>
+        <Card><CardContent className="p-4 text-center">
+          <div className="text-2xl font-bold">{sequences.length}</div>
+          <div className="text-sm text-muted-foreground">Sequences</div>
+        </CardContent></Card>
+        <Card><CardContent className="p-4 text-center">
+          <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "active").length}</div>
+          <div className="text-sm text-muted-foreground">Active Enrollments</div>
+        </CardContent></Card>
+        <Card><CardContent className="p-4 text-center">
+          <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "completed").length}</div>
+          <div className="text-sm text-muted-foreground">Completed</div>
+        </CardContent></Card>
+      </div>
+
+      <Tabs defaultValue="leads">
+        <TabsList>
+          <TabsTrigger value="leads"><Users className="h-4 w-4 mr-1" />Leads</TabsTrigger>
+          <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1" />Sequences</TabsTrigger>
+          <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1" />Enrollments</TabsTrigger>
+        </TabsList>
+
+        {/* LEADS TAB */}
+        <TabsContent value="leads" className="space-y-4">
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Input placeholder="Search leads..." className="pl-10" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+            </div>
+            <Dialog open={showAddLead} onOpenChange={setShowAddLead}>
+              <DialogTrigger asChild>
+                <Button><Plus className="h-4 w-4 mr-2" />Add Lead</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader><DialogTitle>Add New Lead</DialogTitle></DialogHeader>
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div><Label>First Name</Label><Input value={newLead.first_name} onChange={e => setNewLead(p => ({ ...p, first_name: e.target.value }))} /></div>
+                    <div><Label>Last Name</Label><Input value={newLead.last_name} onChange={e => setNewLead(p => ({ ...p, last_name: e.target.value }))} /></div>
+                  </div>
+                  <div><Label>Email</Label><Input type="email" value={newLead.email} onChange={e => setNewLead(p => ({ ...p, email: e.target.value }))} /></div>
+                  <div><Label>Phone</Label><Input value={newLead.phone} onChange={e => setNewLead(p => ({ ...p, phone: e.target.value }))} placeholder="+1234567890" /></div>
+                  <div><Label>Company</Label><Input value={newLead.company} onChange={e => setNewLead(p => ({ ...p, company: e.target.value }))} /></div>
+                  <Button onClick={addLead} className="w-full">Add Lead</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          <Card>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Phone</TableHead>
+                  <TableHead>Company</TableHead>
+                  <TableHead>Source</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredLeads.map(lead => (
+                  <TableRow key={lead.id}>
+                    <TableCell className="font-medium">{lead.first_name} {lead.last_name}</TableCell>
+                    <TableCell>{lead.email}</TableCell>
+                    <TableCell>{lead.phone}</TableCell>
+                    <TableCell>{lead.company}</TableCell>
+                    <TableCell><Badge variant="outline">{lead.source}</Badge></TableCell>
+                    <TableCell><Badge variant="secondary">{lead.status}</Badge></TableCell>
+                    <TableCell>
+                      <div className="flex gap-1">
+                        {lead.phone && (
+                          <>
+                            <Button size="icon" variant="ghost" onClick={() => sendQuickSMS(lead.phone!, `Hi ${lead.first_name || "there"}, following up from Focused Driven Compliance.`)}>
+                              <MessageSquare className="h-4 w-4" />
+                            </Button>
+                            <Button size="icon" variant="ghost" onClick={() => sendQuickCall(lead.phone!)}>
+                              <Phone className="h-4 w-4" />
+                            </Button>
+                          </>
+                        )}
+                        {sequences.length > 0 && (
+                          <Select onValueChange={(seqId) => enrollLead(lead.id, seqId)}>
+                            <SelectTrigger className="w-[120px] h-8">
+                              <SelectValue placeholder="Enroll..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {sequences.map(s => (
+                                <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        )}
+                        <Button size="icon" variant="ghost" onClick={() => deleteLead(lead.id)}>
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {filteredLeads.length === 0 && (
+                  <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground py-8">No leads yet. Add manually or import a CSV.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </Card>
+        </TabsContent>
+
+        {/* SEQUENCES TAB */}
+        <TabsContent value="sequences" className="space-y-4">
+          <div className="flex justify-end">
+            <Dialog open={showAddSequence} onOpenChange={setShowAddSequence}>
+              <DialogTrigger asChild>
+                <Button><Plus className="h-4 w-4 mr-2" />New Sequence</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader><DialogTitle>Create Outreach Sequence</DialogTitle></DialogHeader>
+                <div className="space-y-3">
+                  <div><Label>Name</Label><Input value={newSequence.name} onChange={e => setNewSequence(p => ({ ...p, name: e.target.value }))} placeholder="e.g. New Agency Outreach" /></div>
+                  <div><Label>Description</Label><Textarea value={newSequence.description} onChange={e => setNewSequence(p => ({ ...p, description: e.target.value }))} /></div>
+                  <Button onClick={addSequence} className="w-full">Create Sequence</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          <div className="grid gap-4">
+            {sequences.map(seq => (
+              <Card key={seq.id}>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <div>
+                    <CardTitle className="text-lg">{seq.name}</CardTitle>
+                    {seq.description && <p className="text-sm text-muted-foreground">{seq.description}</p>}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant={seq.is_active ? "default" : "secondary"}>{seq.is_active ? "Active" : "Paused"}</Badge>
+                    <Dialog open={showAddSteps === seq.id} onOpenChange={(open) => {
+                      setShowAddSteps(open ? seq.id : null);
+                      if (open) fetchSteps(seq.id);
+                    }}>
+                      <DialogTrigger asChild>
+                        <Button variant="outline" size="sm"><Plus className="h-4 w-4 mr-1" />Steps</Button>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-lg">
+                        <DialogHeader><DialogTitle>Sequence Steps: {seq.name}</DialogTitle></DialogHeader>
+                        <div className="space-y-3">
+                          {steps.map(step => (
+                            <div key={step.id} className="flex items-center gap-3 p-3 bg-muted rounded-lg">
+                              <div className="flex-shrink-0">
+                                {step.channel === "email" && <Mail className="h-5 w-5 text-blue-400" />}
+                                {step.channel === "sms" && <MessageSquare className="h-5 w-5 text-green-400" />}
+                                {step.channel === "call" && <Phone className="h-5 w-5 text-orange-400" />}
+                              </div>
+                              <div className="flex-1">
+                                <div className="font-medium text-sm">Step {step.step_order}: {step.channel.toUpperCase()}</div>
+                                <div className="text-xs text-muted-foreground">
+                                  {step.delay_days === 0 ? "Immediately" : `After ${step.delay_days} day${step.delay_days > 1 ? "s" : ""}`}
+                                  {step.subject && ` — ${step.subject}`}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                          <div className="border-t pt-3 space-y-2">
+                            <div className="grid grid-cols-2 gap-2">
+                              <div>
+                                <Label>Channel</Label>
+                                <Select value={newStep.channel} onValueChange={v => setNewStep(p => ({ ...p, channel: v }))}>
+                                  <SelectTrigger><SelectValue /></SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="email">Email</SelectItem>
+                                    <SelectItem value="sms">SMS</SelectItem>
+                                    <SelectItem value="call">Phone Call</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <Label>Delay (days)</Label>
+                                <Input type="number" min={0} value={newStep.delay_days} onChange={e => setNewStep(p => ({ ...p, delay_days: parseInt(e.target.value) || 0 }))} />
+                              </div>
+                            </div>
+                            {newStep.channel === "email" && (
+                              <div><Label>Subject</Label><Input value={newStep.subject} onChange={e => setNewStep(p => ({ ...p, subject: e.target.value }))} /></div>
+                            )}
+                            <div><Label>Body / Message</Label><Textarea value={newStep.body} onChange={e => setNewStep(p => ({ ...p, body: e.target.value }))} placeholder="Use {{first_name}}, {{company}} for merge tags" /></div>
+                            <Button onClick={addStep} className="w-full" size="sm">Add Step</Button>
+                          </div>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </div>
+                </CardHeader>
+              </Card>
+            ))}
+            {sequences.length === 0 && (
+              <Card><CardContent className="text-center py-8 text-muted-foreground">No sequences yet. Create one to start automated outreach.</CardContent></Card>
+            )}
+          </div>
+        </TabsContent>
+
+        {/* ENROLLMENTS TAB */}
+        <TabsContent value="enrollments">
+          <Card>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Lead</TableHead>
+                  <TableHead>Sequence</TableHead>
+                  <TableHead>Step</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Enrolled</TableHead>
+                  <TableHead>Next Step</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {enrollments.map(enr => {
+                  const lead = leads.find(l => l.id === enr.lead_id);
+                  const seq = sequences.find(s => s.id === enr.sequence_id);
+                  return (
+                    <TableRow key={enr.id}>
+                      <TableCell>{lead ? `${lead.first_name || ""} ${lead.last_name || ""}`.trim() || lead.email : "—"}</TableCell>
+                      <TableCell>{seq?.name || "—"}</TableCell>
+                      <TableCell>Step {enr.current_step}</TableCell>
+                      <TableCell><Badge className={statusColor(enr.status)}>{enr.status}</Badge></TableCell>
+                      <TableCell>{format(new Date(enr.enrolled_at), "MMM d, yyyy")}</TableCell>
+                      <TableCell>{enr.next_step_at ? format(new Date(enr.next_step_at), "MMM d, h:mm a") : "—"}</TableCell>
+                    </TableRow>
+                  );
+                })}
+                {enrollments.length === 0 && (
+                  <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground py-8">No enrollments yet. Assign leads to sequences from the Leads tab.</TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+
+export default OutreachPipelinePage;

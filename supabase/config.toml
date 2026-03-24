@@ -197,3 +197,9 @@ verify_jwt = false
 
 [functions.publish-social]
 verify_jwt = false
+
+[functions.twilio-outreach]
+verify_jwt = false
+
+[functions.process-outreach]
+verify_jwt = false
