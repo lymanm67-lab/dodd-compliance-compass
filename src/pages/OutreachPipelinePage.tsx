@@ -381,20 +381,27 @@ const OutreachPipelinePage = () => {
                   <TableHead>Email</TableHead>
                   <TableHead>Phone</TableHead>
                   <TableHead>Company</TableHead>
+                  <TableHead>Score</TableHead>
                   <TableHead>Source</TableHead>
-                  <TableHead>Status</TableHead>
                   <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredLeads.map(lead => (
+                {filteredLeads.map(lead => {
+                  const sl = SCORE_LABELS[lead.score_label] || SCORE_LABELS.cold;
+                  return (
                   <TableRow key={lead.id}>
                     <TableCell className="font-medium">{lead.first_name} {lead.last_name}</TableCell>
                     <TableCell>{lead.email}</TableCell>
                     <TableCell>{lead.phone}</TableCell>
                     <TableCell>{lead.company}</TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <Badge className={sl.className}>{sl.label}</Badge>
+                        <span className="text-xs text-muted-foreground">{lead.engagement_score || 0}</span>
+                      </div>
+                    </TableCell>
                     <TableCell><Badge variant="outline">{lead.source}</Badge></TableCell>
-                    <TableCell><Badge variant="secondary">{lead.status}</Badge></TableCell>
                     <TableCell>
                       <div className="flex gap-1">
                         {lead.phone && (
