@@ -190,7 +190,9 @@ const TIER_FEATURES: Record<SubscriptionTier, string[]> = {
     "expense_tracker_basic", "expense_tracker_ai", "expense_tracker_reports", 
     "expense_tracker_exports", "expense_tracker_billable",
     // Video features (Enterprise = full worker, Pro+ = script only)
-    "video_script_generation", "video_worker"
+    "video_script_generation", "video_worker",
+    // Outreach call preview (Agency+)
+    "outreach_call_preview"
   ],
 };
 
