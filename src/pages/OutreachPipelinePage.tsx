@@ -385,33 +385,6 @@ const OutreachPipelinePage = () => {
               </p>
             </CardContent>
           </Card>
-
-          {/* Call Preview Card */}
-          <Card className="mt-4">
-            <CardHeader><CardTitle className="flex items-center gap-2"><Volume2 className="h-5 w-5" /> Preview Call Script</CardTitle></CardHeader>
-            <CardContent className="space-y-3">
-              <Textarea
-                value={callScript}
-                onChange={e => setCallScript(e.target.value)}
-                placeholder="Enter the call script to preview..."
-                rows={3}
-              />
-              <Button
-                onClick={previewCallAudio}
-                disabled={isPlayingPreview || !callScript.trim()}
-                className="gap-2"
-              >
-                {isPlayingPreview ? (
-                  <><Loader2 className="h-4 w-4 animate-spin" /> Generating Audio...</>
-                ) : (
-                  <><Volume2 className="h-4 w-4" /> Play Call Preview</>
-                )}
-              </Button>
-              <p className="text-xs text-muted-foreground">
-                Hear exactly what leads will hear when they receive an automated call. Edit the script above to customize.
-              </p>
-            </CardContent>
-          </Card>
         </TabsContent>
 
         {/* LEADS TAB */}
