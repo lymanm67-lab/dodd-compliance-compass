@@ -316,8 +316,35 @@ const OutreachPipelinePage = () => {
         <TabsList>
           <TabsTrigger value="leads"><Users className="h-4 w-4 mr-1" />Leads</TabsTrigger>
           <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1" />Sequences</TabsTrigger>
+          <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Pipeline</TabsTrigger>
           <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1" />Enrollments</TabsTrigger>
         </TabsList>
+
+        {/* PIPELINE TAB - 7 Touch Visualization */}
+        <TabsContent value="pipeline">
+          <Card>
+            <CardHeader><CardTitle>7-Touch Aggressive Sequence</CardTitle></CardHeader>
+            <CardContent>
+              <div className="flex items-center gap-2 overflow-x-auto pb-2">
+                {DEFAULT_7_TOUCH.map((t, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <div className="flex flex-col items-center min-w-[100px] p-3 rounded-lg bg-muted text-center">
+                      {t.channel === "email" && <Mail className="h-5 w-5 text-primary mb-1" />}
+                      {t.channel === "sms" && <MessageSquare className="h-5 w-5 text-primary mb-1" />}
+                      {t.channel === "call" && <Phone className="h-5 w-5 text-primary mb-1" />}
+                      <span className="text-xs font-medium">{t.label}</span>
+                      <span className="text-[10px] text-muted-foreground">Day {t.day}</span>
+                    </div>
+                    {i < DEFAULT_7_TOUCH.length - 1 && <span className="text-muted-foreground">→</span>}
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground mt-4">
+                🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring is based on email opens (5pts), clicks (15pts), SMS replies (20pts), and calls answered (25pts).
+              </p>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
         {/* LEADS TAB */}
         <TabsContent value="leads" className="space-y-4">
