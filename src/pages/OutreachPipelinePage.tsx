@@ -83,6 +83,7 @@ interface OutreachEnrollment {
 
 const OutreachPipelinePage = () => {
   const { toast } = useToast();
+  const { hasFeatureAccess } = useSubscription();
   const [leads, setLeads] = useState<OutreachLead[]>([]);
   const [sequences, setSequences] = useState<OutreachSequence[]>([]);
   const [enrollments, setEnrollments] = useState<OutreachEnrollment[]>([]);
