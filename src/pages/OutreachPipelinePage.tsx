@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Plus, Send, Phone, MessageSquare, Mail, Upload, Users, Zap, Search, Trash2 } from "lucide-react";
+import { Plus, Send, Phone, MessageSquare, Mail, Upload, Users, Zap, Search, Trash2, Volume2, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 
 interface OutreachLead {
@@ -91,6 +91,9 @@ const OutreachPipelinePage = () => {
   const [showAddSteps, setShowAddSteps] = useState<string | null>(null);
   const [steps, setSteps] = useState<OutreachStep[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isPlayingPreview, setIsPlayingPreview] = useState(false);
+  const [callScript, setCallScript] = useState("Hello, this is a follow-up call from Focused Driven Compliance Advisors. We wanted to discuss your compliance consultation request. Please call us back at your convenience. Thank you.");
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // New lead form
   const [newLead, setNewLead] = useState({ email: "", phone: "", first_name: "", last_name: "", company: "" });
@@ -98,6 +101,41 @@ const OutreachPipelinePage = () => {
   const [newSequence, setNewSequence] = useState({ name: "", description: "" });
   // New step form
   const [newStep, setNewStep] = useState({ channel: "email", delay_days: 0, subject: "", body: "" });
+
+  const previewCallAudio = async () => {
+    setIsPlayingPreview(true);
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/preview-call-audio`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+          },
+          body: JSON.stringify({ script: callScript }),
+        }
+      );
+      if (!response.ok) {
+        const err = await response.json();
+        throw new Error(err.error || "Failed to generate preview");
+      }
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      if (audioRef.current) {
+        audioRef.current.pause();
+        URL.revokeObjectURL(audioRef.current.src);
+      }
+      const audio = new Audio(audioUrl);
+      audioRef.current = audio;
+      audio.onended = () => setIsPlayingPreview(false);
+      await audio.play();
+    } catch (error: any) {
+      toast({ title: "Preview Error", description: error.message, variant: "destructive" });
+      setIsPlayingPreview(false);
+    }
+  };
 
   const fetchData = async () => {
     setLoading(true);
@@ -341,6 +379,33 @@ const OutreachPipelinePage = () => {
               </div>
               <p className="text-sm text-muted-foreground mt-4">
                 🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring is based on email opens (5pts), clicks (15pts), SMS replies (20pts), and calls answered (25pts).
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Call Preview Card */}
+          <Card className="mt-4">
+            <CardHeader><CardTitle className="flex items-center gap-2"><Volume2 className="h-5 w-5" /> Preview Call Script</CardTitle></CardHeader>
+            <CardContent className="space-y-3">
+              <Textarea
+                value={callScript}
+                onChange={e => setCallScript(e.target.value)}
+                placeholder="Enter the call script to preview..."
+                rows={3}
+              />
+              <Button
+                onClick={previewCallAudio}
+                disabled={isPlayingPreview || !callScript.trim()}
+                className="gap-2"
+              >
+                {isPlayingPreview ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" /> Generating Audio...</>
+                ) : (
+                  <><Volume2 className="h-4 w-4" /> Play Call Preview</>
+                )}
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                Hear exactly what leads will hear when they receive an automated call. Edit the script above to customize.
               </p>
             </CardContent>
           </Card>
