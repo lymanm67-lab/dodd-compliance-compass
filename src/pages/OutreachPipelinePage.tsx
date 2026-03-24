@@ -610,6 +610,128 @@ const OutreachPipelinePage = () => {
             </Table>
           </Card>
         </TabsContent>
+
+        {/* SETTINGS TAB */}
+        <TabsContent value="settings" className="space-y-6">
+          {/* Twilio Setup Guide */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Phone className="h-5 w-5" /> Twilio Integration Setup</CardTitle>
+              <CardDescription>Connect your Twilio account to enable automated SMS and voice calls in your outreach sequences.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted">
+                  <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-sm">Step 1: Create a Twilio Account</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Sign up at{" "}
+                      <a href="https://www.twilio.com/try-twilio" target="_blank" rel="noopener noreferrer" className="text-primary underline inline-flex items-center gap-1">
+                        twilio.com <ExternalLink className="h-3 w-3" />
+                      </a>
+                      . You'll get a free trial with $15.50 in credit to test SMS and voice calls.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted">
+                  <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-sm">Step 2: Get a Twilio Phone Number</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      In your Twilio Console, go to <strong>Phone Numbers → Manage → Buy a Number</strong>. Choose a number with SMS and Voice capabilities. Cost: ~$1.15/month.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted">
+                  <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-sm">Step 3: Copy Your Credentials</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      From your{" "}
+                      <a href="https://console.twilio.com/" target="_blank" rel="noopener noreferrer" className="text-primary underline inline-flex items-center gap-1">
+                        Twilio Console Dashboard <ExternalLink className="h-3 w-3" />
+                      </a>
+                      , copy your <strong>Account SID</strong> and <strong>Auth Token</strong>. You'll also need your Twilio phone number in E.164 format (e.g., +15551234567).
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 rounded-lg bg-muted">
+                  <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <div>
+                    <p className="font-medium text-sm">Step 4: Contact Support to Configure</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Once you have your credentials, reach out to our support team and we'll securely configure them in your account. Your credentials are encrypted and never stored in plain text.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-3 rounded-lg border border-primary/30 bg-primary/5">
+                <p className="text-sm"><strong>💡 Pricing Note:</strong> Twilio charges per message/call. SMS: ~$0.0079/message, Voice: ~$0.014/minute. Most outreach sequences cost less than $1 per lead for the full 7-touch sequence.</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Call Preview - Gated */}
+          <Card className={!hasFeatureAccess("outreach_call_preview") ? "opacity-75" : ""}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Volume2 className="h-5 w-5" /> Call Script Preview
+                {!hasFeatureAccess("outreach_call_preview") && (
+                  <Badge variant="secondary" className="gap-1 ml-2"><Lock className="h-3 w-3" /> Agency Plan</Badge>
+                )}
+              </CardTitle>
+              <CardDescription>Hear exactly what leads will hear when they receive an automated call. Edit the script to customize your message.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {hasFeatureAccess("outreach_call_preview") ? (
+                <>
+                  <Textarea
+                    value={callScript}
+                    onChange={e => setCallScript(e.target.value)}
+                    placeholder="Enter the call script to preview..."
+                    rows={4}
+                  />
+                  <Button
+                    onClick={previewCallAudio}
+                    disabled={isPlayingPreview || !callScript.trim()}
+                    className="gap-2"
+                  >
+                    {isPlayingPreview ? (
+                      <><Loader2 className="h-4 w-4 animate-spin" /> Generating Audio...</>
+                    ) : (
+                      <><Volume2 className="h-4 w-4" /> Play Call Preview</>
+                    )}
+                  </Button>
+                </>
+              ) : (
+                <div className="text-center py-6 space-y-3">
+                  <Lock className="h-10 w-10 mx-auto text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground">
+                    Call Script Preview is available on the <strong>Agency plan</strong> and above. Upgrade to hear and customize your automated call scripts before they go live.
+                  </p>
+                  <Button variant="outline" asChild>
+                    <a href="/pricing">View Plans</a>
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Resend Email Setup */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Mail className="h-5 w-5" /> Email Integration (Resend)</CardTitle>
+              <CardDescription>Email outreach is pre-configured and ready to use. No additional setup required for sending emails through your sequences.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex items-center gap-2 text-sm text-primary">
+                <CheckCircle2 className="h-4 w-4" />
+                <span>Email integration is active and configured</span>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
       </Tabs>
     </div>
   );
