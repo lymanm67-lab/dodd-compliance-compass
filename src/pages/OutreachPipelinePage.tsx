@@ -428,6 +428,8 @@ const OutreachPipelinePage = () => {
           <SequenceTemplates onUseTemplate={(template) => {
             setNewSequence({ name: template.name, description: template.description });
           }} />
+
+          <EmailTemplateBuilder />
         </TabsContent>
 
         {/* LEADS TAB */}
