@@ -81,6 +81,7 @@ export function AgencyProfileSwitcher({
     : null;
 
   return (
+    <>
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <Button 
