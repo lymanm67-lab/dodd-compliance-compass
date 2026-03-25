@@ -716,6 +716,9 @@ const OutreachPipelinePage = () => {
             </CardContent>
           </Card>
 
+          {/* Twilio Credential Storage */}
+          <TwilioCredentialForm />
+
           {/* Call Preview - Gated */}
           <Card className={!hasFeatureAccess("outreach_call_preview") ? "opacity-75" : ""}>
             <CardHeader>
