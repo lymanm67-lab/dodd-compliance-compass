@@ -16,6 +16,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Plus, Send, Phone, MessageSquare, Mail, Upload, Users, Zap, Search, Trash2, Volume2, Loader2, Settings, Lock, ExternalLink, CheckCircle2 } from "lucide-react";
 import { format } from "date-fns";
 import { OutreachTTSInstructions } from "@/components/outreach/OutreachTTSInstructions";
+import { TwilioIntegrationTTS } from "@/components/outreach/TwilioIntegrationTTS";
+import { TwilioCredentialForm } from "@/components/outreach/TwilioCredentialForm";
+import { SequenceTemplates } from "@/components/outreach/SequenceTemplates";
 
 interface OutreachLead {
   id: string;
@@ -390,15 +393,15 @@ const OutreachPipelinePage = () => {
         <TabsList>
           <TabsTrigger value="leads"><Users className="h-4 w-4 mr-1" />Leads</TabsTrigger>
           <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1" />Sequences</TabsTrigger>
-          <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Pipeline</TabsTrigger>
+          <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Templates</TabsTrigger>
           <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1" />Enrollments</TabsTrigger>
           <TabsTrigger value="settings"><Settings className="h-4 w-4 mr-1" />Settings</TabsTrigger>
         </TabsList>
 
-        {/* PIPELINE TAB - 7 Touch Visualization */}
-        <TabsContent value="pipeline">
+        {/* TEMPLATES TAB - Customizable Sequences */}
+        <TabsContent value="pipeline" className="space-y-6">
           <Card>
-            <CardHeader><CardTitle>7-Touch Aggressive Sequence</CardTitle></CardHeader>
+            <CardHeader><CardTitle>7-Touch Aggressive Sequence (Default)</CardTitle></CardHeader>
             <CardContent>
               <div className="flex items-center gap-2 overflow-x-auto pb-2">
                 {DEFAULT_7_TOUCH.map((t, i) => (
@@ -415,10 +418,14 @@ const OutreachPipelinePage = () => {
                 ))}
               </div>
               <p className="text-sm text-muted-foreground mt-4">
-                🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring is based on email opens (5pts), clicks (15pts), SMS replies (20pts), and calls answered (25pts).
+                🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring: email opens (5pts), clicks (15pts), SMS replies (20pts), calls answered (25pts).
               </p>
             </CardContent>
           </Card>
+
+          <SequenceTemplates onUseTemplate={(template) => {
+            setNewSequence({ name: template.name, description: template.description });
+          }} />
         </TabsContent>
 
         {/* LEADS TAB */}
@@ -647,6 +654,9 @@ const OutreachPipelinePage = () => {
 
         {/* SETTINGS TAB */}
         <TabsContent value="settings" className="space-y-6">
+          {/* Twilio TTS Walkthrough */}
+          <TwilioIntegrationTTS />
+
           {/* Twilio Setup Guide */}
           <Card>
             <CardHeader>
@@ -705,6 +715,9 @@ const OutreachPipelinePage = () => {
               </div>
             </CardContent>
           </Card>
+
+          {/* Twilio Credential Storage */}
+          <TwilioCredentialForm />
 
           {/* Call Preview - Gated */}
           <Card className={!hasFeatureAccess("outreach_call_preview") ? "opacity-75" : ""}>
