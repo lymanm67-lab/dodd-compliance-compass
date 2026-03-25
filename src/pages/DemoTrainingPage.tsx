@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useDemo } from "@/contexts/DemoContext";
 import {
   GraduationCap,
@@ -345,33 +346,41 @@ export default function DemoTrainingPage() {
       {/* Progress overview */}
       <div className="container py-6 space-y-6">
         {/* Step counter bar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-2">
-          {TRAINING_STEPS.map((step) => {
-            const Icon = step.icon;
-            const isExpanded = expandedStep === step.number;
-            return (
-              <button
-                key={step.number}
-                onClick={() => setExpandedStep(isExpanded ? null : step.number)}
-                className={cn(
-                  "flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-all whitespace-nowrap",
-                  isExpanded
-                    ? `${step.borderColor} bg-gradient-to-r ${step.bgGradient} shadow-sm`
-                    : "border-border/50 hover:border-border hover:bg-muted/50"
-                )}
-              >
-                <span className={cn(
-                  "flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold",
-                  isExpanded ? "bg-foreground text-background" : "bg-muted text-muted-foreground"
-                )}>
-                  {step.number}
-                </span>
-                <Icon className={cn("h-4 w-4 hidden sm:block", step.iconColor)} />
-                <span className="hidden md:inline">{step.title}</span>
-              </button>
-            );
-          })}
-        </div>
+        <TooltipProvider delayDuration={300}>
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-2">
+            {TRAINING_STEPS.map((step) => {
+              const Icon = step.icon;
+              const isExpanded = expandedStep === step.number;
+              return (
+                <Tooltip key={step.number}>
+                  <TooltipTrigger asChild>
+                    <button
+                      onClick={() => setExpandedStep(isExpanded ? null : step.number)}
+                      className={cn(
+                        "flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-all whitespace-nowrap",
+                        isExpanded
+                          ? `${step.borderColor} bg-gradient-to-r ${step.bgGradient} shadow-sm`
+                          : "border-border/50 hover:border-border hover:bg-muted/50"
+                      )}
+                    >
+                      <span className={cn(
+                        "flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold",
+                        isExpanded ? "bg-foreground text-background" : "bg-muted text-muted-foreground"
+                      )}>
+                        {step.number}
+                      </span>
+                      <Icon className={cn("h-4 w-4 hidden sm:block", step.iconColor)} />
+                      <span className="hidden md:inline">{step.title}</span>
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="md:hidden">
+                    <p>{step.title}</p>
+                  </TooltipContent>
+                </Tooltip>
+              );
+            })}
+          </div>
+        </TooltipProvider>
 
         {/* Steps */}
         <div className="space-y-4">
