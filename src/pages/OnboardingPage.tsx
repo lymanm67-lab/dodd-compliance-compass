@@ -39,6 +39,7 @@ export default function OnboardingPage() {
   const [showWizard, setShowWizard] = useState(false);
   const [isRetake, setIsRetake] = useState(false);
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
+  const [showAddConfirm, setShowAddConfirm] = useState(false);
 
   // Check if user has any completed profiles
   const hasCompletedSetup = profiles.length > 0;
