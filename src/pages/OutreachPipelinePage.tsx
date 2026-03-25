@@ -398,10 +398,10 @@ const OutreachPipelinePage = () => {
           <TabsTrigger value="settings"><Settings className="h-4 w-4 mr-1" />Settings</TabsTrigger>
         </TabsList>
 
-        {/* PIPELINE TAB - 7 Touch Visualization */}
-        <TabsContent value="pipeline">
+        {/* TEMPLATES TAB - Customizable Sequences */}
+        <TabsContent value="pipeline" className="space-y-6">
           <Card>
-            <CardHeader><CardTitle>7-Touch Aggressive Sequence</CardTitle></CardHeader>
+            <CardHeader><CardTitle>7-Touch Aggressive Sequence (Default)</CardTitle></CardHeader>
             <CardContent>
               <div className="flex items-center gap-2 overflow-x-auto pb-2">
                 {DEFAULT_7_TOUCH.map((t, i) => (
@@ -418,10 +418,14 @@ const OutreachPipelinePage = () => {
                 ))}
               </div>
               <p className="text-sm text-muted-foreground mt-4">
-                🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring is based on email opens (5pts), clicks (15pts), SMS replies (20pts), and calls answered (25pts).
+                🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring: email opens (5pts), clicks (15pts), SMS replies (20pts), calls answered (25pts).
               </p>
             </CardContent>
           </Card>
+
+          <SequenceTemplates onUseTemplate={(template) => {
+            setNewSequence({ name: template.name, description: template.description });
+          }} />
         </TabsContent>
 
         {/* LEADS TAB */}
