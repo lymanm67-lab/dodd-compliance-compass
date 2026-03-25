@@ -39,6 +39,7 @@ export default function OnboardingPage() {
   const [showWizard, setShowWizard] = useState(false);
   const [isRetake, setIsRetake] = useState(false);
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
+  const [showAddConfirm, setShowAddConfirm] = useState(false);
 
   // Check if user has any completed profiles
   const hasCompletedSetup = profiles.length > 0;
@@ -59,7 +60,16 @@ export default function OnboardingPage() {
   };
 
   const handleStartNew = () => {
-    // Clear the selected provider type to start fresh
+    // If user already has profiles, confirm before adding another
+    if (profiles.length > 0) {
+      setShowAddConfirm(true);
+      return;
+    }
+    proceedWithNewProfile();
+  };
+
+  const proceedWithNewProfile = () => {
+    setShowAddConfirm(false);
     localStorage.removeItem("selected-provider-type");
     setIsRetake(false);
     setEditingProfileId(null);
@@ -258,10 +268,29 @@ export default function OnboardingPage() {
                 </div>
                 <h3 className="font-semibold mb-1">Add Another Agency</h3>
                 <p className="text-sm text-muted-foreground">
-                  Set up a different provider type
+                  Only if you operate multiple businesses
                 </p>
               </CardContent>
             </Card>
+
+            {/* Add Another Agency Confirmation Dialog */}
+            <AlertDialog open={showAddConfirm} onOpenChange={setShowAddConfirm}>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Add Another Agency Profile?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This is only needed if you operate a <span className="font-semibold text-foreground">separate business</span> (e.g., a Group Home AND a Home Health agency). 
+                    If you just want to update your current profile, use the "Edit" button instead.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={proceedWithNewProfile}>
+                    Yes, Add New Agency
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
 
             {/* Retake Setup */}
             <Card 

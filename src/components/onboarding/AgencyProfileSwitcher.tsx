@@ -8,6 +8,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { useAgencyProfiles, AgencyProfile } from "@/hooks/useAgencyProfiles";
 import { PROVIDER_TYPE_CONFIG, ProviderTypeId } from "@/constants/providerTypes";
@@ -27,6 +37,7 @@ export function AgencyProfileSwitcher({
 }: AgencyProfileSwitcherProps) {
   const { profiles, activeProfile, setActiveProfile, isLoading } = useAgencyProfiles();
   const [open, setOpen] = useState(false);
+  const [showAddConfirm, setShowAddConfirm] = useState(false);
 
   const handleSwitchProfile = (profile: AgencyProfile) => {
     setActiveProfile(profile);
@@ -40,6 +51,11 @@ export function AgencyProfileSwitcher({
 
   const handleAddNew = () => {
     setOpen(false);
+    setShowAddConfirm(true);
+  };
+
+  const confirmAddNew = () => {
+    setShowAddConfirm(false);
     if (showTTSHint) {
       speakText("Opening the form to add a new agency profile. If you run multiple businesses, you can create separate profiles for each one.");
     }
@@ -61,6 +77,7 @@ export function AgencyProfileSwitcher({
     : null;
 
   return (
+    <>
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <Button 
@@ -131,5 +148,24 @@ export function AgencyProfileSwitcher({
         )}
       </DropdownMenuContent>
     </DropdownMenu>
+
+      <AlertDialog open={showAddConfirm} onOpenChange={setShowAddConfirm}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Add Another Agency Profile?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This is only needed if you operate a <span className="font-semibold text-foreground">separate business</span> (e.g., a Group Home AND a Home Health agency).
+              If you just want to update your current profile, edit it from the setup page instead.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmAddNew}>
+              Yes, Add New Agency
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
