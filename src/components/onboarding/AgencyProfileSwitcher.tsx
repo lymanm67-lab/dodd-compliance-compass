@@ -41,6 +41,7 @@ export function AgencyProfileSwitcher({
 }: AgencyProfileSwitcherProps) {
   const { profiles, activeProfile, setActiveProfile, isLoading } = useAgencyProfiles();
   const [open, setOpen] = useState(false);
+  const [showAddConfirm, setShowAddConfirm] = useState(false);
 
   const handleSwitchProfile = (profile: AgencyProfile) => {
     setActiveProfile(profile);
