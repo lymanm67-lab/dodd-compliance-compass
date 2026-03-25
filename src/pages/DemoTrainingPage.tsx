@@ -408,31 +408,31 @@ export default function DemoTrainingPage() {
                 )}
                 onClick={() => setExpandedStep(isExpanded ? null : step.number)}
               >
-                <CardHeader className="pb-2">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
+                <CardHeader className="pb-2 px-3 sm:px-6">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
                       <div className={cn(
-                        "flex items-center justify-center w-10 h-10 rounded-xl shrink-0 font-bold text-lg",
+                        "flex items-center justify-center w-8 h-8 rounded-lg shrink-0 font-bold text-sm mt-0.5",
                         isExpanded
                           ? "bg-foreground text-background"
                           : "bg-muted text-muted-foreground"
                       )}>
                         {step.number}
                       </div>
-                      <div className="min-w-0">
-                        <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                          <Icon className={cn("h-5 w-5 shrink-0", step.iconColor)} />
-                          <span className="truncate">{step.title}</span>
+                      <div className="min-w-0 flex-1">
+                        <CardTitle className="flex items-center gap-1.5 text-sm sm:text-base leading-tight">
+                          <Icon className={cn("h-4 w-4 shrink-0", step.iconColor)} />
+                          <span>{step.title}</span>
                         </CardTitle>
-                        <CardDescription className="text-xs sm:text-sm truncate">
+                        <CardDescription className="text-xs sm:text-sm mt-0.5 line-clamp-2">
                           {step.subtitle}
                         </CardDescription>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1 shrink-0 mt-0.5">
                       <StepTTSButton script={step.ttsScript} stepNumber={step.number} />
                       <ChevronRight className={cn(
-                        "h-5 w-5 text-muted-foreground transition-transform",
+                        "h-4 w-4 text-muted-foreground transition-transform",
                         isExpanded && "rotate-90"
                       )} />
                     </div>
