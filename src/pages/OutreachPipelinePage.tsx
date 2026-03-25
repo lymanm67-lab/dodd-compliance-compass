@@ -654,6 +654,9 @@ const OutreachPipelinePage = () => {
 
         {/* SETTINGS TAB */}
         <TabsContent value="settings" className="space-y-6">
+          {/* Twilio TTS Walkthrough */}
+          <TwilioIntegrationTTS />
+
           {/* Twilio Setup Guide */}
           <Card>
             <CardHeader>
