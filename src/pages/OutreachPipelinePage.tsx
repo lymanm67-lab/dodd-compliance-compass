@@ -769,6 +769,9 @@ const OutreachPipelinePage = () => {
             </CardContent>
           </Card>
 
+          {/* Email Marketing Integration Guide */}
+          <EmailMarketingIntegrationTTS />
+
           {/* Resend Email Setup */}
           <Card>
             <CardHeader>
