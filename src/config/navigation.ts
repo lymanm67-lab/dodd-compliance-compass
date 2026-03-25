@@ -77,7 +77,7 @@ export const navCategories: NavCategory[] = [
     icon: Rocket,
     iconColor: "text-emerald-400",
     items: [
-      { href: "/welcome", label: "Agency Setup", icon: Rocket, iconColor: "text-pink-400" },
+      { href: "/welcome", label: "Agency Setup Wizard", icon: Rocket, iconColor: "text-pink-400" },
       { href: "/first-30-days", label: "Launch Plan", icon: Target, iconColor: "text-orange-400" },
       { href: "/snapshot", label: "FocusOS™ Snapshot", icon: Camera, iconColor: "text-emerald-400" },
     ],

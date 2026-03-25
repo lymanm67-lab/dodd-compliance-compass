@@ -404,7 +404,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/landing-pages" element={<ProtectedAdminRoute><AdminLandingPagesPage /></ProtectedAdminRoute>} />
                 
                 {/* Public pages */}
-                <Route path="/welcome" element={<Navigate to="/auth" replace />} />
+                {/* /welcome is handled as an authenticated route above */}
                 <Route path="/snapshot" element={<SnapshotPage />} />
                 <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
                 <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
