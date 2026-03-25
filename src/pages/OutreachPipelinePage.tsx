@@ -19,6 +19,8 @@ import { OutreachTTSInstructions } from "@/components/outreach/OutreachTTSInstru
 import { TwilioIntegrationTTS } from "@/components/outreach/TwilioIntegrationTTS";
 import { TwilioCredentialForm } from "@/components/outreach/TwilioCredentialForm";
 import { SequenceTemplates } from "@/components/outreach/SequenceTemplates";
+import { EmailTemplateBuilder } from "@/components/outreach/EmailTemplateBuilder";
+import { EmailMarketingIntegrationTTS } from "@/components/outreach/EmailMarketingIntegrationTTS";
 
 interface OutreachLead {
   id: string;
@@ -426,6 +428,8 @@ const OutreachPipelinePage = () => {
           <SequenceTemplates onUseTemplate={(template) => {
             setNewSequence({ name: template.name, description: template.description });
           }} />
+
+          <EmailTemplateBuilder />
         </TabsContent>
 
         {/* LEADS TAB */}
@@ -764,6 +768,9 @@ const OutreachPipelinePage = () => {
               )}
             </CardContent>
           </Card>
+
+          {/* Email Marketing Integration Guide */}
+          <EmailMarketingIntegrationTTS />
 
           {/* Resend Email Setup */}
           <Card>
