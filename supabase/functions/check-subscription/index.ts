@@ -52,6 +52,8 @@ const PRODUCT_TO_TIER: Record<string, string> = {
   "prod_TVvp6tylA42gqP": "professional",
   "prod_TVvp9zARrVjj4V": "agency",
   "prod_TVvpVlNdJ97pDd": "enterprise",
+  // Special partner rates
+  "prod_UD5d6iF88KjlbQ": "agency",       // Partner rate: $166.17/mo ($1,994/year)
 };
 
 serve(async (req) => {
