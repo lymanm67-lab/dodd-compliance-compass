@@ -164,6 +164,13 @@ const OutreachPipelinePage = () => {
   };
 
   const fetchData = async () => {
+    if (isDemoMode) {
+      setLeads(DEMO_LEADS);
+      setSequences(DEMO_SEQUENCES);
+      setEnrollments(DEMO_ENROLLMENTS);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const [leadsRes, seqRes, enrollRes] = await Promise.all([
       supabase.from("outreach_leads").select("*").order("created_at", { ascending: false }),
@@ -176,7 +183,7 @@ const OutreachPipelinePage = () => {
     setLoading(false);
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => { fetchData(); }, [isDemoMode]);
 
   const fetchSteps = async (sequenceId: string) => {
     const { data } = await supabase
