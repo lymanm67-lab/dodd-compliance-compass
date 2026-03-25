@@ -170,6 +170,7 @@ const AffiliateDashboardPage = lazy(() => import("./pages/AffiliateDashboardPage
 const WhiteLabelPage = lazy(() => import("./pages/WhiteLabelPage"));
 const EmailMarketingPage = lazy(() => import("./pages/EmailMarketingPage"));
 const First30DaysPage = lazy(() => import("./pages/First30DaysPage"));
+const FirstClientRoadmapPage = lazy(() => import("./pages/FirstClientRoadmapPage"));
 const BookMeetingPage = lazy(() => import("./pages/BookMeetingPage"));
 const GroupCoachingPage = lazy(() => import("./pages/GroupCoachingPage"));
 const DigitalLaborPage = lazy(() => import("./pages/DigitalLaborPage"));
