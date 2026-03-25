@@ -26,6 +26,7 @@ import { KeyboardShortcutsModal } from "@/components/KeyboardShortcutsModal";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { useSessionTimeout } from "@/hooks/useSessionTimeout";
+import { useAgencySetupCompletion } from "@/hooks/useAgencySetupCompletion";
 import { Loader2 } from "lucide-react";
 
 // Keep critical-path pages eagerly loaded
