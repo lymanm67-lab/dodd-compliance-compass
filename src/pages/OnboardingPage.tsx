@@ -60,7 +60,16 @@ export default function OnboardingPage() {
   };
 
   const handleStartNew = () => {
-    // Clear the selected provider type to start fresh
+    // If user already has profiles, confirm before adding another
+    if (profiles.length > 0) {
+      setShowAddConfirm(true);
+      return;
+    }
+    proceedWithNewProfile();
+  };
+
+  const proceedWithNewProfile = () => {
+    setShowAddConfirm(false);
     localStorage.removeItem("selected-provider-type");
     setIsRetake(false);
     setEditingProfileId(null);
