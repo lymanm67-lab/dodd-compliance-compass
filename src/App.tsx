@@ -170,6 +170,7 @@ const AffiliateDashboardPage = lazy(() => import("./pages/AffiliateDashboardPage
 const WhiteLabelPage = lazy(() => import("./pages/WhiteLabelPage"));
 const EmailMarketingPage = lazy(() => import("./pages/EmailMarketingPage"));
 const First30DaysPage = lazy(() => import("./pages/First30DaysPage"));
+const FirstClientRoadmapPage = lazy(() => import("./pages/FirstClientRoadmapPage"));
 const BookMeetingPage = lazy(() => import("./pages/BookMeetingPage"));
 const GroupCoachingPage = lazy(() => import("./pages/GroupCoachingPage"));
 const DigitalLaborPage = lazy(() => import("./pages/DigitalLaborPage"));
@@ -322,6 +323,7 @@ function AnimatedRoutes() {
                 <Route path="/onboarding" element={<Navigate to="/staff-onboarding" replace />} />
                 <Route path="/welcome" element={<OnboardingPage />} />
                 <Route path="/first-30-days" element={<First30DaysPage />} />
+                <Route path="/first-client-roadmap" element={<FirstClientRoadmapPage />} />
                 <Route path="/videos" element={<TrainingVideoLibraryPage />} />
                 <Route path="/training-courses" element={<TrainingCoursesPage />} />
                 <Route path="/achievements/*" element={<AchievementsPage />} />
