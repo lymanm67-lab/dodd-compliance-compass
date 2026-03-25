@@ -111,6 +111,7 @@ export const navCategories: NavCategory[] = [
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Business" },
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
       { href: "https://www.focusoshr.com", label: "FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
+      { href: "/outreach", label: "Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Business" },
       { href: "/workspace", label: "Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
     ],
   },
