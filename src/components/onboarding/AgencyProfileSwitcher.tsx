@@ -23,10 +23,6 @@ import { useAgencyProfiles, AgencyProfile } from "@/hooks/useAgencyProfiles";
 import { PROVIDER_TYPE_CONFIG, ProviderTypeId } from "@/constants/providerTypes";
 import { speakText } from "@/lib/speechUtils";
 import { cn } from "@/lib/utils";
-import { useAgencyProfiles, AgencyProfile } from "@/hooks/useAgencyProfiles";
-import { PROVIDER_TYPE_CONFIG, ProviderTypeId } from "@/constants/providerTypes";
-import { speakText } from "@/lib/speechUtils";
-import { cn } from "@/lib/utils";
 
 interface AgencyProfileSwitcherProps {
   onAddNew?: () => void;
