@@ -26,6 +26,7 @@ import { KeyboardShortcutsModal } from "@/components/KeyboardShortcutsModal";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { useSessionTimeout } from "@/hooks/useSessionTimeout";
+import { useAgencySetupCompletion } from "@/hooks/useAgencySetupCompletion";
 import { Loader2 } from "lucide-react";
 
 // Keep critical-path pages eagerly loaded
@@ -216,13 +217,19 @@ function PageLoader() {
 // Component to handle smart routing based on auth state
 function SmartHome() {
   const { user, loading } = useAuth();
+  const { isCompleted: isSetupCompleted, isLoading: isSetupLoading } = useAgencySetupCompletion();
   
-  if (loading) {
+  if (loading || (user && isSetupLoading)) {
     return <PageLoader />;
   }
   
   if (!user) {
     return <AuthPage />;
+  }
+
+  // Redirect new users who haven't completed agency setup
+  if (!isSetupCompleted) {
+    return <Navigate to="/welcome" replace />;
   }
   
   return <CommandDashboard />;
@@ -398,7 +405,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/landing-pages" element={<ProtectedAdminRoute><AdminLandingPagesPage /></ProtectedAdminRoute>} />
                 
                 {/* Public pages */}
-                <Route path="/welcome" element={<Navigate to="/auth" replace />} />
+                {/* /welcome is handled as an authenticated route above */}
                 <Route path="/snapshot" element={<SnapshotPage />} />
                 <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
                 <Route path="/evaluate" element={<IdeaEvaluatorPage />} />

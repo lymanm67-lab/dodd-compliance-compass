@@ -177,7 +177,7 @@ export function AppSidebar() {
           return (
             <div key={category.label}>
               {phaseLabel}
-              <Collapsible defaultOpen={false} className="group/collapsible">
+              <Collapsible defaultOpen={isActive || (category.label === "Get Started" && !isAgencySetupCompleted)} className="group/collapsible">
                 <SidebarGroup className="py-0">
                   <SidebarGroupLabel asChild className="px-2">
                     <CollapsibleTrigger className="flex w-full items-center gap-2 hover:bg-sidebar-accent rounded-md transition-colors">
