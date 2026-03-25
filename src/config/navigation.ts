@@ -92,8 +92,6 @@ export const navCategories: NavCategory[] = [
       { href: "/demo-training", label: "App Training", icon: PlayCircle, iconColor: "text-green-400" },
       { href: "/training-courses", label: "Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
-      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400" },
-      { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400" },
     ],
   },
   // 4. Operations — compliance first (most critical), then finance, clients, people, tools
