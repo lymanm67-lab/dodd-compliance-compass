@@ -94,7 +94,7 @@ export const navCategories: NavCategory[] = [
       { href: "/paperwork-playbook", label: "Paperwork Playbook", icon: ClipboardList, iconColor: "text-amber-500" },
     ],
   },
-  // 4. Operations — compliance first (most critical), then finance, clients, people, tools
+  // 4. Operations — compliance first, then finance, people, tools
   {
     label: "Operations",
     icon: FolderOpen,
@@ -106,11 +106,14 @@ export const navCategories: NavCategory[] = [
       { href: "/site-prep", label: "Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
       
       { href: "/billing", label: "Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
-      { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Business" },
       { href: "/hr-hub", label: "HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
       { href: "https://www.focusoshr.com", label: "FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
-      { href: "/outreach", label: "Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Business" },
       { href: "/workspace", label: "Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
+
+      { href: "/leadership", label: "Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
+      { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
+      { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
+      { href: "/outreach", label: "Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
     ],
   },
   // 5. Succession — exit planning
