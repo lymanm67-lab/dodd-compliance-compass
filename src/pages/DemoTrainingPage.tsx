@@ -4,7 +4,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDemo } from "@/contexts/DemoContext";
 import {
   GraduationCap,
@@ -14,26 +13,29 @@ import {
   Award,
   CheckCircle2,
   Clock,
-  AlertTriangle,
   ChevronRight,
-  Lightbulb,
   FileText,
   ArrowLeft,
   Map,
   Sparkles,
-  FlaskConical,
   Heart,
   Volume2,
   Loader2,
   Play,
   Building2,
-  Home,
-  User,
   Rocket,
-  RefreshCw,
-  ArrowUpRight,
+  Compass,
+  DollarSign,
+  BarChart3,
+  Shield,
+  UserSearch,
+  FolderOpen,
+  Bot,
+  Mail,
+  Pause,
+  VolumeX,
+  type LucideIcon,
 } from "lucide-react";
-import { format, parseISO, differenceInDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import { useTourProgress } from "@/components/TourProgressBar";
@@ -41,183 +43,230 @@ import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { toast } from "@/hooks/use-toast";
-import { AppTrainingTTSInstructions } from "@/components/AppTrainingTTSInstructions";
 
-const appTrainingNarration = `Welcome to the App Training Demo page. This comprehensive training environment helps you learn how to use the FDC Compliance Hub with realistic sample data.
+// ─── Step definitions ─────────────────────────────────────────
+interface TrainingStep {
+  number: number;
+  title: string;
+  subtitle: string;
+  icon: LucideIcon;
+  iconColor: string;
+  bgGradient: string;
+  borderColor: string;
+  route: string;
+  features: { label: string; href: string; icon: LucideIcon; iconColor: string }[];
+  ttsScript: string;
+}
 
-The I WILL Commitment Tracker lets you set and monitor leadership goals using the I WILL framework. Transform limiting beliefs into actionable commitments with specific deadlines and progress tracking.
+const TRAINING_STEPS: TrainingStep[] = [
+  {
+    number: 1,
+    title: "Welcome & Agency Setup",
+    subtitle: "Choose your provider type and configure your agency profile",
+    icon: Rocket,
+    iconColor: "text-pink-500",
+    bgGradient: "from-pink-500/10 to-rose-500/5",
+    borderColor: "border-pink-500/30",
+    route: "/welcome",
+    features: [
+      { label: "Agency Setup Wizard", href: "/welcome", icon: Rocket, iconColor: "text-pink-500" },
+      { label: "Provider Types Quiz", href: "/provider-types", icon: Building2, iconColor: "text-teal-500" },
+      { label: "FocusOS Snapshot", href: "/snapshot", icon: Target, iconColor: "text-emerald-500" },
+    ],
+    ttsScript: `Step 1: Welcome and Agency Setup. Start here. This is your first stop when you open the app. The Agency Setup Wizard walks you through selecting your provider type, like group home, home health, or agency provider. It collects your agency name, county, and key details. Next, take the Provider Type Quiz to make sure you've picked the right fit. Then run the FocusOS Snapshot to assess your current readiness level. This creates your personalized dashboard.`,
+  },
+  {
+    number: 2,
+    title: "Your Command Center",
+    subtitle: "Your daily dashboard — see everything at a glance",
+    icon: Compass,
+    iconColor: "text-sky-500",
+    bgGradient: "from-sky-500/10 to-blue-500/5",
+    borderColor: "border-sky-500/30",
+    route: "/command-center",
+    features: [
+      { label: "Command Center Dashboard", href: "/command-center", icon: Compass, iconColor: "text-sky-500" },
+      { label: "Notifications", href: "/notifications", icon: Clock, iconColor: "text-yellow-500" },
+    ],
+    ttsScript: `Step 2: Your Command Center. This is your daily home base. The Command Center shows your compliance score, upcoming deadlines, urgent alerts, and quick actions all in one view. Think of it as your agency's control tower. You'll see color-coded status indicators: green means compliant, yellow means attention needed, and red means urgent. Check this page every morning to know exactly what needs your focus today.`,
+  },
+  {
+    number: 3,
+    title: "Launch Plan & First 30 Days",
+    subtitle: "Your step-by-step roadmap from day 1 to fully operational",
+    icon: Target,
+    iconColor: "text-orange-500",
+    bgGradient: "from-orange-500/10 to-amber-500/5",
+    borderColor: "border-orange-500/30",
+    route: "/first-30-days",
+    features: [
+      { label: "First 30 Days Roadmap", href: "/first-30-days", icon: Target, iconColor: "text-orange-500" },
+      { label: "Paperwork Playbook", href: "/paperwork-playbook", icon: FileText, iconColor: "text-amber-500" },
+      { label: "Training Courses", href: "/training-courses", icon: GraduationCap, iconColor: "text-violet-500" },
+    ],
+    ttsScript: `Step 3: Launch Plan and First 30 Days. This is your startup roadmap. The First 30 Days guide breaks down exactly what to do each week: Week 1 covers business formation and insurance. Week 2 focuses on D-O-D-D certification applications. Week 3 is staffing and training. Week 4 is your first client onboarding. The Paperwork Playbook gives you every form and template you'll need. Training Courses cover D-O-D-D rules, M-U-I reporting, and more.`,
+  },
+  {
+    number: 4,
+    title: "Compliance Essentials",
+    subtitle: "Stay survey-ready with calendars, certifications, and alerts",
+    icon: Shield,
+    iconColor: "text-rose-500",
+    bgGradient: "from-rose-500/10 to-red-500/5",
+    borderColor: "border-rose-500/30",
+    route: "/compliance",
+    features: [
+      { label: "Compliance Hub", href: "/compliance", icon: Shield, iconColor: "text-rose-500" },
+      { label: "Compliance Calendar", href: "/calendar", icon: Calendar, iconColor: "text-cyan-500" },
+      { label: "Certification Tracker", href: "/certifications", icon: Award, iconColor: "text-emerald-500" },
+      { label: "Audit Specialist", href: "/digital-labor", icon: Bot, iconColor: "text-violet-500" },
+    ],
+    ttsScript: `Step 4: Compliance Essentials. This is the heart of the platform. The Compliance Hub centralizes all your regulatory requirements. The Compliance Calendar tracks every deadline: site reviews, fire drills, certification renewals, and training due dates. Color-coded indicators show green for on-track, yellow for approaching, and red for overdue. The Certification Tracker monitors every staff credential so nothing expires unnoticed. For advanced users, the Audit Specialist uses A-I to scan your records and flag gaps before a surveyor finds them.`,
+  },
+  {
+    number: 5,
+    title: "Operations & Finance",
+    subtitle: "Billing, HR, payroll, and day-to-day agency management",
+    icon: DollarSign,
+    iconColor: "text-emerald-500",
+    bgGradient: "from-emerald-500/10 to-green-500/5",
+    borderColor: "border-emerald-500/30",
+    route: "/billing",
+    features: [
+      { label: "Finance & Billing", href: "/billing", icon: DollarSign, iconColor: "text-emerald-500" },
+      { label: "HR Hub", href: "/hr-hub", icon: Users, iconColor: "text-purple-500" },
+      { label: "Client Acquisition", href: "/client-acquisition", icon: UserSearch, iconColor: "text-lime-500" },
+      { label: "Workspace", href: "/workspace", icon: FolderOpen, iconColor: "text-cyan-500" },
+    ],
+    ttsScript: `Step 5: Operations and Finance. Now you're running your agency. The Finance and Billing hub handles claims, M-C-O contracts, remittances, and service code tracking. It supports all six Ohio M-C-Os including Buckeye, CareSource, and Molina. The HR Hub consolidates staffing, onboarding, certifications, and team management. Client Acquisition helps you find and onboard new individuals. The Workspace gives you a document vault, file storage, and project organization all in one place.`,
+  },
+  {
+    number: 6,
+    title: "Growth & Outreach",
+    subtitle: "Scale your agency with marketing, leadership, and outreach tools",
+    icon: BarChart3,
+    iconColor: "text-indigo-500",
+    bgGradient: "from-indigo-500/10 to-violet-500/5",
+    borderColor: "border-indigo-500/30",
+    route: "/sustaining-agency",
+    features: [
+      { label: "Growth Playbook", href: "/sustaining-agency", icon: BarChart3, iconColor: "text-teal-500" },
+      { label: "Outreach Pipeline", href: "/outreach", icon: Mail, iconColor: "text-blue-500" },
+      { label: "Leadership", href: "/leadership", icon: Compass, iconColor: "text-indigo-500" },
+    ],
+    ttsScript: `Step 6: Growth and Outreach. Once your agency is stable, it's time to grow. The Growth Playbook teaches you how to scale from 1 to 5 to 20 clients and beyond. The Outreach Pipeline automates your lead follow-up with email, SMS, and voice sequences. You can customize templates and integrate with marketing platforms like Active Campaign or Constant Contact. The Leadership module helps you develop your skills and build a team that can operate without you.`,
+  },
+  {
+    number: 7,
+    title: "Succession Planning",
+    subtitle: "Plan your exit — sell, transfer, or close with confidence",
+    icon: Heart,
+    iconColor: "text-rose-400",
+    bgGradient: "from-rose-400/10 to-pink-500/5",
+    borderColor: "border-rose-400/30",
+    route: "/succession-planning",
+    features: [
+      { label: "Succession Planning", href: "/succession-planning", icon: Heart, iconColor: "text-rose-400" },
+    ],
+    ttsScript: `Step 7: Succession Planning. Every agency owner needs an exit strategy. This module covers business valuation, leadership transition planning, sale versus closure considerations, and client transition protocols. Whether you're 5 years or 25 years from retirement, starting early protects your clients and your legacy. The platform guides you through documenting your operations so they're transferable.`,
+  },
+];
 
-The Compliance Calendar centralizes all your important dates including site reviews, certification renewals, fire drills, and training deadlines. Color-coded urgency indicators help you prioritize what needs attention.
+// ─── Step TTS Component ───────────────────────────────────────
+function StepTTSButton({ script, stepNumber }: { script: string; stepNumber: number }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-Accountability Partners allow you to share your commitments with trusted colleagues who can provide support and encouragement along your journey.
+  const handleToggle = useCallback(async () => {
+    if (!window.speechSynthesis) return;
 
-The Certification Tracker monitors all staff credentials, alerting you when renewals are approaching so no one falls out of compliance.
+    if (isPlaying) {
+      window.speechSynthesis.cancel();
+      setIsPlaying(false);
+      return;
+    }
 
-Use the Idea Evaluator to score new program concepts against DODD requirements before investing resources.
+    setIsLoading(true);
+    window.speechSynthesis.cancel();
+    await waitForVoices();
 
-The Document Vault provides secure storage for all your compliance records, organized by category for easy retrieval during surveys.
+    const utterance = createNaturalUtterance(script);
+    utterance.onstart = () => { setIsLoading(false); setIsPlaying(true); };
+    utterance.onend = () => setIsPlaying(false);
+    utterance.onerror = () => { setIsLoading(false); setIsPlaying(false); };
+    window.speechSynthesis.speak(utterance);
+  }, [isPlaying, script]);
 
-Toggle Demo Mode on to explore each feature with pre-loaded sample data. Start the Guided Tour for a step-by-step walkthrough of all major features. Let's build compliant, thriving agencies together.`;
+  return (
+    <Button
+      variant={isPlaying ? "destructive" : "outline"}
+      size="sm"
+      onClick={(e) => { e.stopPropagation(); handleToggle(); }}
+      className="gap-1.5 shrink-0"
+    >
+      {isLoading ? (
+        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+      ) : isPlaying ? (
+        <VolumeX className="h-3.5 w-3.5" />
+      ) : (
+        <Volume2 className="h-3.5 w-3.5" />
+      )}
+      {isPlaying ? "Stop" : `Listen`}
+    </Button>
+  );
+}
 
+// ─── Main Page Component ──────────────────────────────────────
 export default function DemoTrainingPage() {
-  const { isDemoMode, toggleDemoMode, demoData } = useDemo();
+  const { isDemoMode, toggleDemoMode } = useDemo();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("overview");
+  const [expandedStep, setExpandedStep] = useState<number | null>(1);
   const { isActive: isTourActive, startTour, completedSteps } = useTourProgress();
-  
-  // TTS and video state
-  const [isNarrating, setIsNarrating] = useState(false);
-  const [isNarrationLoading, setIsNarrationLoading] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  
+  const tourConfig = getTourConfigForRoute("/demo-training");
+
+  // Full-page TTS
+  const [isFullNarrating, setIsFullNarrating] = useState(false);
+  const [fullNarrationLoading, setFullNarrationLoading] = useState(false);
+  const currentStepRef = useRef(0);
+
   const handleToggleDemo = async () => {
     await toggleDemoMode();
   };
 
-  // Get page-specific tour config
-  const tourConfig = getTourConfigForRoute("/demo-training");
+  const narrateAllSteps = useCallback(async () => {
+    if (!window.speechSynthesis) return;
 
-  // TTS narration handler with video autoplay
-  const handleListenToNarration = useCallback(() => {
-    if (!window.speechSynthesis) {
-      toast({
-        title: "Not Supported",
-        description: "Text-to-speech is not supported in your browser.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // If already narrating, stop
-    if (isNarrating) {
+    if (isFullNarrating) {
       window.speechSynthesis.cancel();
-      setIsNarrating(false);
-      if (videoRef.current) {
-        videoRef.current.pause();
-      }
+      setIsFullNarrating(false);
       return;
     }
 
-    setIsNarrationLoading(true);
+    setFullNarrationLoading(true);
     window.speechSynthesis.cancel();
+    await waitForVoices();
 
-    const utterance = createNaturalUtterance(appTrainingNarration);
-    utteranceRef.current = utterance;
+    const fullScript = `Welcome to App Training. This guided walkthrough will teach you how to navigate the entire platform in 7 logical steps, from setup to succession. Let's begin.\n\n` +
+      TRAINING_STEPS.map(s => s.ttsScript).join("\n\n") +
+      `\n\nThat completes the full app walkthrough. You can click Listen on any individual step to replay its narration. Toggle Demo Mode on to explore each feature with sample data. Happy learning!`;
 
-    utterance.onstart = () => {
-      setIsNarrationLoading(false);
-      setIsNarrating(true);
-      // Autoplay video when narration starts
-      if (videoRef.current) {
-        videoRef.current.currentTime = 0;
-        videoRef.current.muted = true;
-        videoRef.current.play().catch(console.error);
-      }
-    };
-
-    utterance.onend = () => {
-      setIsNarrating(false);
-    };
-
-    utterance.onerror = () => {
-      setIsNarrationLoading(false);
-      setIsNarrating(false);
-      toast({
-        title: "Playback Error",
-        description: "Failed to read the narration. Please try again.",
-        variant: "destructive",
-      });
-    };
-
+    const utterance = createNaturalUtterance(fullScript);
+    utterance.onstart = () => { setFullNarrationLoading(false); setIsFullNarrating(true); };
+    utterance.onend = () => setIsFullNarrating(false);
+    utterance.onerror = () => { setFullNarrationLoading(false); setIsFullNarrating(false); };
     window.speechSynthesis.speak(utterance);
-  }, [isNarrating]);
-
-  // Feature colors for visual appeal - balanced palette
-  const featureColors = [
-    "from-primary/20 to-purple-500/10 border-primary/30 hover:border-primary/60",
-    "from-purple-500/20 to-accent/10 border-purple-500/30 hover:border-purple-500/60",
-    "from-cyan-500/20 to-primary/10 border-cyan-500/30 hover:border-cyan-500/60",
-    "from-traffic-green/20 to-emerald-500/10 border-traffic-green/30 hover:border-traffic-green/60",
-    "from-accent/20 to-purple-400/10 border-accent/30 hover:border-accent/60",
-    "from-indigo-500/20 to-cyan-500/10 border-indigo-500/30 hover:border-indigo-500/60",
-  ];
-
-  const features = [
-    {
-      title: "I WILL Commitment Tracker",
-      description: "Track leadership commitments using the I WILL framework",
-      icon: Target,
-      route: "/leader-clarity",
-      demoCount: demoData.commitments.length,
-    },
-    {
-      title: "Compliance Calendar",
-      description: "View all deadlines, reviews, and certifications",
-      icon: Calendar,
-      route: "/calendar",
-      demoCount: demoData.events.length,
-    },
-    {
-      title: "Accountability Partners",
-      description: "Share commitments with colleagues for support",
-      icon: Users,
-      route: "/leader-clarity",
-      demoCount: demoData.partners.length,
-    },
-    {
-      title: "Certification Tracker",
-      description: "Monitor staff certifications and renewals",
-      icon: Award,
-      route: "/certifications",
-      demoCount: demoData.certifications.length,
-    },
-    {
-      title: "Idea Evaluator",
-      description: "Score new programs against DODD compliance",
-      icon: Lightbulb,
-      route: "/evaluate",
-      demoCount: demoData.ideaEvaluations.length,
-    },
-    {
-      title: "Document Vault",
-      description: "Store and organize compliance documents",
-      icon: FileText,
-      route: "/documents",
-      demoCount: demoData.documents.length,
-    },
-    {
-      title: "Agency Types & Lifecycle",
-      description: "Provider types with Starting, Sustaining, Succession guides",
-      icon: Building2,
-      route: "/provider-types",
-      demoCount: 10, // 10 provider types including Home Health, NEMT, ADS, Money Manager
-    },
-  ];
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "valid":
-        return "bg-traffic-green/10 text-traffic-green border-traffic-green";
-      case "expiring":
-        return "bg-traffic-yellow/10 text-traffic-yellow border-traffic-yellow";
-      case "urgent":
-        return "bg-traffic-red/10 text-traffic-red border-traffic-red";
-      default:
-        return "bg-muted text-muted-foreground";
-    }
-  };
+  }, [isFullNarrating]);
 
   return (
     <Layout>
-      {/* Hero Section with Gradient - Enhanced with purple */}
+      {/* Hero */}
       <div className="relative bg-gradient-to-br from-primary via-purple-600 to-accent overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-30" />
         <div className="container py-8 px-4 relative">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="flex items-center gap-4">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="sm"
                 onClick={() => navigate(-1)}
                 className="shrink-0 bg-white/10 border-white/20 text-white hover:bg-white/20"
@@ -231,817 +280,195 @@ export default function DemoTrainingPage() {
                     <GraduationCap className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
                   </div>
                   <h1 className="text-lg sm:text-2xl md:text-3xl font-bold text-white truncate">
-                    App Training Demo
+                    App Training
                   </h1>
                 </div>
                 <p className="text-sm sm:text-base text-primary-foreground/80 line-clamp-2">
-                  Learn how to use the FDC Compliance Toolkit with sample data
+                  Learn the platform in 7 steps — from setup to succession
                 </p>
               </div>
             </div>
-            
-            {/* Actions Row - Simplified */}
+
             <div className="flex flex-wrap items-center gap-3">
-              {/* Interactive Highlight Button - only show if tour config exists */}
+              {/* Full Narration */}
+              <Button
+                onClick={narrateAllSteps}
+                variant={isFullNarrating ? "destructive" : "default"}
+                size="sm"
+                className={cn("gap-1.5", !isFullNarrating && "bg-white text-primary hover:bg-white/90")}
+                disabled={fullNarrationLoading}
+              >
+                {fullNarrationLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : isFullNarrating ? (
+                  <VolumeX className="h-4 w-4" />
+                ) : (
+                  <Volume2 className="h-4 w-4" />
+                )}
+                {isFullNarrating ? "Stop Full Walkthrough" : "Listen to Full Walkthrough"}
+              </Button>
+
               {tourConfig && (
-                <InteractiveHighlight 
+                <InteractiveHighlight
                   targets={tourConfig.targets}
                   featureName={tourConfig.featureName}
                 />
               )}
-              
-              {/* Start Tour Button - Only show if not in tour */}
+
               {!isTourActive && (
                 <Button
                   onClick={() => {
-                    if (!isDemoMode) {
-                      handleToggleDemo();
-                    }
+                    if (!isDemoMode) handleToggleDemo();
                     startTour();
                     navigate("/snapshot");
                   }}
                   size="sm"
-                  className="gap-1.5 bg-white text-primary hover:bg-white/90"
+                  className="gap-1.5 bg-white/20 text-white border-white/30 hover:bg-white/30"
+                  variant="outline"
                 >
                   <Map className="h-4 w-4" />
-                  Start Guided Tour
+                  Guided Tour
                 </Button>
               )}
-              
-              {/* Tour Progress Indicator */}
+
               {isTourActive && (
                 <Badge className="bg-white/20 text-white border-white/30">
                   <Sparkles className="h-3 w-3 mr-1" />
-                  Tour: {completedSteps.length}/6 pages
+                  Tour: {completedSteps.length}/6
                 </Badge>
               )}
-              
             </div>
           </div>
         </div>
       </div>
 
+      {/* Progress overview */}
       <div className="container py-6 space-y-6">
-
-        {/* TTS Introduction for Demo Mode */}
-        <AppTrainingTTSInstructions autoPlay />
-
-        <Tabs data-demo="demo-tabs" defaultValue="overview" value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 border border-border/50 flex-wrap">
-            <TabsTrigger value="overview" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-purple-500 data-[state=active]:text-primary-foreground">
-              Overview
-            </TabsTrigger>
-            <TabsTrigger value="commitments" className="data-[state=active]:bg-purple-500 data-[state=active]:text-white">
-              I WILL Demo
-            </TabsTrigger>
-            <TabsTrigger value="calendar" className="data-[state=active]:bg-cyan-500 data-[state=active]:text-white">
-              Calendar Demo
-            </TabsTrigger>
-            <TabsTrigger value="certifications" className="data-[state=active]:bg-traffic-green data-[state=active]:text-white">
-              Certifications Demo
-            </TabsTrigger>
-            <TabsTrigger value="agency-types" className="data-[state=active]:bg-teal-500 data-[state=active]:text-white">
-              Agency Types & Lifecycle
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Overview Tab */}
-          <TabsContent value="overview" className="space-y-6">
-            <div data-demo="feature-cards" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {features.map((feature, index) => {
-                const IconComponent = feature.icon;
-                const colorClass = featureColors[index % featureColors.length];
-                return (
-                  <Card
-                    key={feature.title}
-                    className={cn(
-                      "cursor-pointer transition-all duration-300 bg-gradient-to-br border-2 hover:shadow-lg hover:scale-[1.02]",
-                      colorClass
-                    )}
-                    onClick={() => navigate(feature.route)}
-                  >
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
-                        <div className="p-2 rounded-lg bg-background/50 backdrop-blur-sm shrink-0">
-                          <IconComponent className="h-4 w-4 sm:h-5 sm:w-5 text-foreground" />
-                        </div>
-                        <span className="text-foreground truncate flex-1 min-w-0">{feature.title}</span>
-                        {feature.demoCount && isDemoMode && (
-                          <Badge className="bg-purple-500 text-white shrink-0 text-xs">{feature.demoCount}</Badge>
-                        )}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground mb-3">
-                        {feature.description}
-                      </p>
-                      <Button variant="secondary" size="sm" className="gap-1">
-                        Explore <ChevronRight className="h-4 w-4" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-
-            {/* Quick Stats */}
-            {isDemoMode && (
-            <Card className="border-2 border-purple-500/20 bg-gradient-to-br from-primary/5 via-purple-500/5 to-accent/5">
-                <CardHeader className="text-center sm:text-left">
-                  <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
-                    <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-purple-400 flex-shrink-0" />
-                    Demo Statistics
-                  </CardTitle>
-                  <CardDescription className="text-xs sm:text-sm">
-                    Sample data overview showing what a typical agency might track
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-primary/20 to-purple-500/10 border border-primary/30 hover:scale-105 transition-transform">
-                      <p className="text-3xl font-bold bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">
-                        {demoData.commitments.filter((c) => c.status === "active").length}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Active Commitments</p>
-                    </div>
-                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-primary/10 border border-cyan-500/30 hover:scale-105 transition-transform">
-                      <p className="text-3xl font-bold text-cyan-400">
-                        {demoData.events.filter((e) => {
-                          const days = differenceInDays(parseISO(e.event_date), new Date());
-                          return days <= 7 && days >= 0;
-                        }).length}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Events This Week</p>
-                    </div>
-                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-purple-500/20 to-accent/10 border border-purple-500/30 hover:scale-105 transition-transform">
-                      <p className="text-3xl font-bold text-purple-400">
-                        {demoData.partners.length}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Partners</p>
-                    </div>
-                    <div className="text-center p-4 rounded-xl bg-gradient-to-br from-traffic-red/20 to-traffic-red/5 border border-traffic-red/30 hover:scale-105 transition-transform">
-                      <p className="text-3xl font-bold text-traffic-red">
-                        {demoData.certifications.filter((c) => c.status === "urgent").length}
-                      </p>
-                      <p className="text-sm text-muted-foreground">Urgent Renewals</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </TabsContent>
-
-          {/* I WILL Demo Tab */}
-          <TabsContent value="commitments" className="space-y-4">
-            <Card>
-              <CardHeader className="text-center sm:text-left">
-                <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4">
-                  <div className="text-center sm:text-left">
-                    <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
-                      <Target className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
-                      I WILL Commitments
-                    </CardTitle>
-                    <CardDescription className="text-xs sm:text-sm">
-                      Examples showing how leaders track compliance commitments
-                    </CardDescription>
-                  </div>
-                  <Button
-                    onClick={handleListenToNarration}
-                    variant={isNarrating ? "destructive" : "default"}
-                    className="gap-2"
-                    disabled={isNarrationLoading}
-                  >
-                    {isNarrationLoading ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        Loading...
-                      </>
-                    ) : isNarrating ? (
-                      <>
-                        <Volume2 className="h-4 w-4 animate-pulse" />
-                        Stop Narration
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="h-4 w-4" />
-                        Listen to Narration
-                      </>
-                    )}
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {/* Video Walkthrough */}
-                <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50 mb-4">
-                  <video
-                    ref={videoRef}
-                    src="/videos/i-will-demo.mp4"
-                    className="w-full h-full object-contain"
-                    controls
-                    playsInline
-                    preload="metadata"
-                  />
-                </div>
-                {isNarrating && (
-                  <p className="text-sm text-muted-foreground mb-4 flex items-center gap-2">
-                    <Volume2 className="h-4 w-4 animate-pulse text-primary" />
-                    Video plays automatically while narration is active
-                  </p>
+        {/* Step counter bar */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-2">
+          {TRAINING_STEPS.map((step) => {
+            const Icon = step.icon;
+            const isExpanded = expandedStep === step.number;
+            return (
+              <button
+                key={step.number}
+                onClick={() => setExpandedStep(isExpanded ? null : step.number)}
+                className={cn(
+                  "flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-all whitespace-nowrap",
+                  isExpanded
+                    ? `${step.borderColor} bg-gradient-to-r ${step.bgGradient} shadow-sm`
+                    : "border-border/50 hover:border-border hover:bg-muted/50"
                 )}
-                {demoData.commitments.map((commitment) => (
-                  <Card key={commitment.id} className={cn(
-                    commitment.status === "completed" && "opacity-70"
-                  )}>
-                    <CardContent className="p-4">
-                      <div className="flex items-start justify-between gap-4 mb-3">
-                        <div>
-                          <h4 className="font-medium">{commitment.intent}</h4>
-                          <p className="text-sm text-muted-foreground mt-1">
-                            <span className="font-medium">Why:</span> {commitment.why}
-                          </p>
-                        </div>
-                        {commitment.status === "completed" ? (
-                          <Badge className="bg-traffic-green text-white">
-                            <CheckCircle2 className="h-3 w-3 mr-1" />
-                            Complete
-                          </Badge>
-                        ) : (
-                          <Badge variant="outline">
-                            {differenceInDays(parseISO(commitment.target_date), new Date())}d left
-                          </Badge>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Progress value={commitment.progress} className="flex-1 h-2" />
-                        <span className="text-sm font-medium">{commitment.progress}%</span>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </CardContent>
-            </Card>
-          </TabsContent>
+              >
+                <span className={cn(
+                  "flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold",
+                  isExpanded ? "bg-foreground text-background" : "bg-muted text-muted-foreground"
+                )}>
+                  {step.number}
+                </span>
+                <Icon className={cn("h-4 w-4 hidden sm:block", step.iconColor)} />
+                <span className="hidden md:inline">{step.title}</span>
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Calendar Demo Tab */}
-          <TabsContent value="calendar" className="space-y-4">
-            <Card>
-              <CardHeader className="text-center sm:text-left">
-                <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
-                  <Calendar className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
-                  Compliance Calendar
-                </CardTitle>
-                <CardDescription className="text-xs sm:text-sm">
-                  Track reviews, deadlines, certifications, and drills in one place
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {/* Video Walkthrough */}
-                <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50">
-                  <video
-                    src="/videos/calendar-demo.mp4"
-                    className="w-full h-full object-contain"
-                    controls
-                    playsInline
-                    preload="metadata"
-                  />
-                </div>
-              <div className="space-y-3">
-                  {demoData.events.map((event) => {
-                    const daysUntil = differenceInDays(parseISO(event.event_date), new Date());
-                    const isOverdue = daysUntil < 0;
-                    const isUrgent = daysUntil >= 0 && daysUntil <= 7;
-                    const isCompliant = daysUntil > 7;
-                    
-                    return (
-                      <div
-                        key={event.id}
-                        className={cn(
-                          "flex items-center justify-between p-3 rounded-lg border transition-all",
-                          isOverdue && "border-traffic-red/50 bg-traffic-red/10",
-                          isUrgent && "border-traffic-yellow/50 bg-traffic-yellow/5",
-                          isCompliant && "border-traffic-green/50 bg-traffic-green/5"
-                        )}
-                      >
-                        <div className="flex items-center gap-3">
-                          {isOverdue ? (
-                            <AlertTriangle className="h-5 w-5 text-traffic-red" />
-                          ) : isUrgent ? (
-                            <Clock className="h-5 w-5 text-traffic-yellow" />
-                          ) : (
-                            <CheckCircle2 className="h-5 w-5 text-traffic-green" />
-                          )}
-                          <div>
-                            <p className={cn(
-                              "font-medium",
-                              isOverdue && "text-traffic-red",
-                              isUrgent && "text-traffic-yellow"
-                            )}>{event.title}</p>
-                            <p className="text-sm text-muted-foreground">
-                              {event.description}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="text-right shrink-0">
-                          <p className={cn(
-                            "font-medium text-sm",
-                            isOverdue && "text-traffic-red",
-                            isUrgent && "text-traffic-yellow",
-                            isCompliant && "text-traffic-green"
-                          )}>
-                            {format(parseISO(event.event_date), "MMM d")}
-                          </p>
-                          <Badge
-                            variant="outline"
-                            className={cn(
-                              "text-xs whitespace-nowrap",
-                              isOverdue && "border-traffic-red/50 bg-traffic-red/10 text-traffic-red",
-                              isUrgent && "border-traffic-yellow/50 bg-traffic-yellow/10 text-traffic-yellow",
-                              isCompliant && "border-traffic-green/50 bg-traffic-green/10 text-traffic-green"
-                            )}
-                          >
-                            {isOverdue ? `${Math.abs(daysUntil)}d late` : 
-                             daysUntil === 0 ? "Today" : 
-                             isUrgent ? `${daysUntil}d soon` : 
-                             `${daysUntil}d`}
-                          </Badge>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
+        {/* Steps */}
+        <div className="space-y-4">
+          {TRAINING_STEPS.map((step) => {
+            const Icon = step.icon;
+            const isExpanded = expandedStep === step.number;
 
-          {/* Certifications Demo Tab */}
-          <TabsContent value="certifications" className="space-y-4">
-            <Card>
-              <CardHeader className="text-center sm:text-left">
-                <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
-                  <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
-                  Staff Certifications
-                </CardTitle>
-                <CardDescription className="text-xs sm:text-sm">
-                  Monitor expiring certifications and stay ahead of renewals
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {/* Video Walkthrough */}
-                <div className="relative aspect-video rounded-lg overflow-hidden bg-black/5 border border-border/50">
-                  <video
-                    src="/videos/certifications-demo.mp4"
-                    className="w-full h-full object-contain"
-                    controls
-                    playsInline
-                    preload="metadata"
-                  />
-                </div>
-                <div className="space-y-3">
-                  {demoData.certifications.map((cert, index) => (
-                    <div
-                      key={index}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg border gap-2"
-                    >
-                      <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <Award className={cn(
-                          "h-5 w-5 flex-shrink-0",
-                          cert.status === "valid" && "text-traffic-green",
-                          cert.status === "expiring" && "text-traffic-yellow",
-                          cert.status === "urgent" && "text-traffic-red"
-                        )} />
-                        <div className="min-w-0">
-                          <p className="font-medium truncate">{cert.name}</p>
-                          <p className="text-sm text-muted-foreground truncate">
-                            {cert.staff_name}
-                          </p>
-                        </div>
+            return (
+              <Card
+                key={step.number}
+                className={cn(
+                  "transition-all duration-300 border-2 cursor-pointer",
+                  isExpanded
+                    ? `${step.borderColor} bg-gradient-to-br ${step.bgGradient} shadow-lg`
+                    : "border-border/50 hover:border-border hover:shadow-sm"
+                )}
+                onClick={() => setExpandedStep(isExpanded ? null : step.number)}
+              >
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={cn(
+                        "flex items-center justify-center w-10 h-10 rounded-xl shrink-0 font-bold text-lg",
+                        isExpanded
+                          ? "bg-foreground text-background"
+                          : "bg-muted text-muted-foreground"
+                      )}>
+                        {step.number}
                       </div>
-                      <div className="flex items-center gap-2 flex-shrink-0 pl-8 sm:pl-0">
-                        <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
-                          Expires: {format(parseISO(cert.expiration_date), "MMM d, yyyy")}
-                        </span>
-                        <Badge
-                          variant="outline"
-                          className={cn(getStatusColor(cert.status), "whitespace-nowrap text-xs")}
-                        >
-                          {cert.status === "valid" && "Valid"}
-                          {cert.status === "expiring" && "Expiring"}
-                          {cert.status === "urgent" && "Urgent"}
-                        </Badge>
+                      <div className="min-w-0">
+                        <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                          <Icon className={cn("h-5 w-5 shrink-0", step.iconColor)} />
+                          <span className="truncate">{step.title}</span>
+                        </CardTitle>
+                        <CardDescription className="text-xs sm:text-sm truncate">
+                          {step.subtitle}
+                        </CardDescription>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Agency Types & Lifecycle Demo Tab */}
-          <TabsContent value="agency-types" className="space-y-6">
-            {/* Provider Types Overview */}
-            <Card className="border-2 border-teal-500/30 bg-gradient-to-br from-teal-500/5 to-cyan-500/5">
-              <CardHeader className="text-center sm:text-left">
-                <CardTitle className="flex items-center justify-center sm:justify-start gap-2 text-base sm:text-lg md:text-xl">
-                  <Building2 className="h-4 w-4 sm:h-5 sm:w-5 text-teal-500 flex-shrink-0" />
-                  Provider Types & Lifecycle
-                </CardTitle>
-                <CardDescription className="text-xs sm:text-sm">
-                  Learn how the Agency Lifecycle framework applies to each provider type
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  Every DD provider follows the same three-stage lifecycle: <strong>Starting</strong> (formation & certification), 
-                  <strong>Sustaining</strong> (operations & compliance), and <strong>Succession</strong> (transition planning).
-                  Here's how it applies to each agency type:
-                </p>
-                
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {/* Group Homes */}
-                  <Card className="border-[hsl(221,83%,53%)]/40 bg-[hsl(221,83%,53%)]/5 hover:shadow-lg transition-all">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Home className="h-4 w-4 text-[hsl(221,83%,53%)]" />
-                        Group Homes
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs">
-                          <Rocket className="h-3 w-3 text-primary" />
-                          <span className="font-medium">Starting:</span>
-                          <span className="text-muted-foreground">Property, licensing, staffing plan</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <RefreshCw className="h-3 w-3 text-cyan-500" />
-                          <span className="font-medium">Sustaining:</span>
-                          <span className="text-muted-foreground">24/7 operations, surveys, fire drills</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
-                          <span className="font-medium">Succession:</span>
-                          <span className="text-muted-foreground">Property transfer, resident continuity</span>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-[hsl(221,83%,53%)] border-[hsl(221,83%,53%)]/50">
-                        $150K-$500K+ startup
-                      </Badge>
-                    </CardContent>
-                  </Card>
-
-                  {/* ICF */}
-                  <Card className="border-[hsl(142,71%,45%)]/40 bg-[hsl(142,71%,45%)]/5 hover:shadow-lg transition-all">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Building2 className="h-4 w-4 text-[hsl(142,71%,45%)]" />
-                        ICF Facilities
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs">
-                          <Rocket className="h-3 w-3 text-primary" />
-                          <span className="font-medium">Starting:</span>
-                          <span className="text-muted-foreground">Medicaid certification, medical staffing</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <RefreshCw className="h-3 w-3 text-cyan-500" />
-                          <span className="font-medium">Sustaining:</span>
-                          <span className="text-muted-foreground">Clinical oversight, annual surveys</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
-                          <span className="font-medium">Succession:</span>
-                          <span className="text-muted-foreground">Licensure transfer, Medicaid re-cert</span>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-[hsl(142,71%,45%)] border-[hsl(142,71%,45%)]/50">
-                        $300K-$1M+ startup
-                      </Badge>
-                    </CardContent>
-                  </Card>
-
-                  {/* Independent Providers */}
-                  <Card className="border-[hsl(280,65%,60%)]/40 bg-[hsl(280,65%,60%)]/5 hover:shadow-lg transition-all">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <User className="h-4 w-4 text-[hsl(280,65%,60%)]" />
-                        Independent Providers
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs">
-                          <Rocket className="h-3 w-3 text-primary" />
-                          <span className="font-medium">Starting:</span>
-                          <span className="text-muted-foreground">DODD cert, business registration</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <RefreshCw className="h-3 w-3 text-cyan-500" />
-                          <span className="font-medium">Sustaining:</span>
-                          <span className="text-muted-foreground">Documentation, billing, renewals</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
-                          <span className="font-medium">Succession:</span>
-                          <span className="text-muted-foreground">Client transition plans</span>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-[hsl(280,65%,60%)] border-[hsl(280,65%,60%)]/50">
-                        $5K-$15K startup
-                      </Badge>
-                    </CardContent>
-                  </Card>
-
-                  {/* Agency Providers */}
-                  <Card className="border-[hsl(340,75%,55%)]/40 bg-[hsl(340,75%,55%)]/5 hover:shadow-lg transition-all">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Users className="h-4 w-4 text-[hsl(340,75%,55%)]" />
-                        Agency Providers
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs">
-                          <Rocket className="h-3 w-3 text-primary" />
-                          <span className="font-medium">Starting:</span>
-                          <span className="text-muted-foreground">LLC formation, policies, hiring</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <RefreshCw className="h-3 w-3 text-cyan-500" />
-                          <span className="font-medium">Sustaining:</span>
-                          <span className="text-muted-foreground">Staff management, EVV, MCO contracts</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
-                          <span className="font-medium">Succession:</span>
-                          <span className="text-muted-foreground">Business valuation, leadership pipeline</span>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-[hsl(340,75%,55%)] border-[hsl(340,75%,55%)]/50">
-                        $20K-$75K startup
-                      </Badge>
-                    </CardContent>
-                  </Card>
-
-                  {/* Youth Housing - Highlighted */}
-                  <Card className="border-[hsl(174,72%,40%)]/40 bg-[hsl(174,72%,40%)]/5 hover:shadow-lg transition-all md:col-span-2 lg:col-span-1">
-                    <CardHeader className="pb-2">
-                      <div className="flex items-center justify-between">
-                        <CardTitle className="flex items-center gap-2 text-base">
-                          <Heart className="h-4 w-4 text-[hsl(174,72%,40%)]" />
-                          Youth Housing
-                        </CardTitle>
-                        <Badge className="bg-[hsl(174,72%,40%)] text-white text-xs">Specialized</Badge>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs">
-                          <Rocket className="h-3 w-3 text-primary" />
-                          <span className="font-medium">Starting:</span>
-                          <span className="text-muted-foreground">Bridges/ILOH cert, youth-specific training</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <RefreshCw className="h-3 w-3 text-cyan-500" />
-                          <span className="font-medium">Sustaining:</span>
-                          <span className="text-muted-foreground">Transition planning, outcomes tracking</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
-                          <span className="font-medium">Succession:</span>
-                          <span className="text-muted-foreground">Program continuity, referral networks</span>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-[hsl(174,72%,40%)] border-[hsl(174,72%,40%)]/50">
-                        $15K-$50K startup
-                      </Badge>
-                    </CardContent>
-                  </Card>
-
-                  {/* Shared Living */}
-                  <Card className="border-[hsl(24,95%,53%)]/40 bg-[hsl(24,95%,53%)]/5 hover:shadow-lg transition-all">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Home className="h-4 w-4 text-[hsl(24,95%,53%)]" />
-                        Shared Living
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs">
-                          <Rocket className="h-3 w-3 text-primary" />
-                          <span className="font-medium">Starting:</span>
-                          <span className="text-muted-foreground">Home certification, family training</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <RefreshCw className="h-3 w-3 text-cyan-500" />
-                          <span className="font-medium">Sustaining:</span>
-                          <span className="text-muted-foreground">Monthly visits, ISP compliance</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
-                          <span className="font-medium">Succession:</span>
-                          <span className="text-muted-foreground">Caregiver backup plans, aging support</span>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-[hsl(24,95%,53%)] border-[hsl(24,95%,53%)]/50">
-                        $3K-$10K startup
-                      </Badge>
-                    </CardContent>
-                  </Card>
-
-                  {/* Home Health */}
-                  <Card className="border-[hsl(350,80%,50%)]/40 bg-[hsl(350,80%,50%)]/5 hover:shadow-lg transition-all">
-                    <CardHeader className="pb-2">
-                      <CardTitle className="flex items-center gap-2 text-base">
-                        <Heart className="h-4 w-4 text-[hsl(350,80%,50%)]" />
-                        Home Health & Home Care
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-xs">
-                          <Rocket className="h-3 w-3 text-primary" />
-                          <span className="font-medium">Starting:</span>
-                          <span className="text-muted-foreground">ODH licensing, MCO credentialing</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <RefreshCw className="h-3 w-3 text-cyan-500" />
-                          <span className="font-medium">Sustaining:</span>
-                          <span className="text-muted-foreground">Multi-payer billing, EVV, RN oversight</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs">
-                          <ArrowUpRight className="h-3 w-3 text-purple-500" />
-                          <span className="font-medium">Succession:</span>
-                          <span className="text-muted-foreground">MCO contract transfer, staff retention</span>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-[hsl(350,80%,50%)] border-[hsl(350,80%,50%)]/50">
-                        $50K-$200K startup
-                      </Badge>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Agency Lifecycle Quick Guide */}
-            <div className="grid gap-4 md:grid-cols-3">
-              <Card className="border-primary/30 bg-gradient-to-br from-primary/10 to-primary/5 hover:shadow-lg transition-all">
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <Rocket className="h-5 w-5 text-primary" />
-                    Starting Your Agency
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                      Business entity formation (LLC/Corp)
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                      DODD provider certification
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                      Staff recruitment & training
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                      County Board relationships
-                    </li>
-                  </ul>
-                  <Button variant="outline" size="sm" className="w-full gap-1" onClick={() => navigate("/agency-startup")}>
-                    Explore Starting Guide <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 hover:shadow-lg transition-all">
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <RefreshCw className="h-5 w-5 text-cyan-500" />
-                    Sustaining Operations
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
-                      Annual compliance cycles
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
-                      Survey preparation & readiness
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
-                      Staff certification tracking
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-cyan-500 shrink-0 mt-0.5" />
-                      Quality improvement processes
-                    </li>
-                  </ul>
-                  <Button variant="outline" size="sm" className="w-full gap-1" onClick={() => navigate("/sustaining")}>
-                    Explore Sustaining Guide <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-purple-500/5 hover:shadow-lg transition-all">
-                <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <ArrowUpRight className="h-5 w-5 text-purple-500" />
-                    Succession Planning
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
-                      Leadership transition planning
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
-                      Business valuation methods
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
-                      Sale vs. closure considerations
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-purple-500 shrink-0 mt-0.5" />
-                      Client transition protocols
-                    </li>
-                  </ul>
-                  <Button variant="outline" size="sm" className="w-full gap-1" onClick={() => navigate("/succession")}>
-                    Explore Succession Guide <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Youth Housing Lifecycle Focus */}
-            <Card className="border-[hsl(174,72%,40%)]/30 bg-gradient-to-br from-[hsl(174,72%,40%)]/5 to-cyan-500/5">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Heart className="h-5 w-5 text-[hsl(174,72%,40%)]" />
-                  Youth Housing Lifecycle Spotlight
-                </CardTitle>
-                <CardDescription>
-                  Specialized lifecycle considerations for aging-out youth services (Bridges, ILOH, OHTF, PASSPORT)
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-3">
-                    <h4 className="font-semibold flex items-center gap-2 text-[hsl(174,72%,40%)]">
-                      <Rocket className="h-4 w-4" />
-                      Starting Youth Housing Services
-                    </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• Bridges provider certification requirements</li>
-                      <li>• ILOH program enrollment process</li>
-                      <li>• Youth-specific staff training (trauma-informed)</li>
-                      <li>• County Board youth services partnerships</li>
-                      <li>• Housing First model implementation</li>
-                    </ul>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <StepTTSButton script={step.ttsScript} stepNumber={step.number} />
+                      <ChevronRight className={cn(
+                        "h-5 w-5 text-muted-foreground transition-transform",
+                        isExpanded && "rotate-90"
+                      )} />
+                    </div>
                   </div>
-                  <div className="space-y-3">
-                    <h4 className="font-semibold flex items-center gap-2 text-cyan-500">
-                      <RefreshCw className="h-4 w-4" />
-                      Sustaining Youth Programs
-                    </h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• Transition planning documentation (ages 14-21)</li>
-                      <li>• Outcome tracking and reporting requirements</li>
-                      <li>• Educational and employment coordination</li>
-                      <li>• Independent living skills assessments</li>
-                      <li>• Money manager and financial literacy support</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <Button variant="default" size="sm" className="gap-1 bg-[hsl(174,72%,40%)] hover:bg-[hsl(174,72%,35%)]" onClick={() => navigate("/provider-types")}>
-                    <Building2 className="h-4 w-4" />
-                    Youth Housing Hub
-                  </Button>
-                  <Button variant="outline" size="sm" className="gap-1" onClick={() => navigate("/provider-types")}>
-                    <FileText className="h-4 w-4" />
-                    Provider Types & Funding
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+                </CardHeader>
 
-        {/* Call to Action - Enhanced with purple gradient */}
+                {isExpanded && (
+                  <CardContent className="pt-2 pb-5" onClick={(e) => e.stopPropagation()}>
+                    {/* TTS Script text */}
+                    <div className="mb-5 p-4 rounded-lg bg-background/60 border border-border/50 text-sm text-muted-foreground leading-relaxed">
+                      {step.ttsScript.replace(`Step ${step.number}: `, "")}
+                    </div>
+
+                    {/* Feature links */}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {step.features.map((feature) => {
+                        const FIcon = feature.icon;
+                        return (
+                          <button
+                            key={feature.href}
+                            onClick={() => navigate(feature.href)}
+                            className="flex items-center gap-3 p-3 rounded-lg border border-border/50 bg-background/50 hover:bg-background hover:shadow-sm transition-all text-left group"
+                          >
+                            <div className="p-2 rounded-lg bg-muted shrink-0">
+                              <FIcon className={cn("h-4 w-4", feature.iconColor)} />
+                            </div>
+                            <span className="text-sm font-medium group-hover:text-foreground">
+                              {feature.label}
+                            </span>
+                            <ChevronRight className="h-4 w-4 text-muted-foreground ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Go to step CTA */}
+                    <div className="mt-4 flex justify-end">
+                      <Button
+                        size="sm"
+                        className="gap-1.5"
+                        onClick={() => navigate(step.route)}
+                      >
+                        Go to {step.title.split(" & ")[0]}
+                        <ChevronRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                )}
+              </Card>
+            );
+          })}
+        </div>
+
+        {/* Bottom CTA */}
         <Card className="bg-gradient-to-r from-primary/10 via-purple-500/10 to-accent/10 border-purple-500/20">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -1050,20 +477,29 @@ export default function DemoTrainingPage() {
                   <Heart className="h-10 w-10 text-purple-400" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold bg-gradient-to-r from-foreground via-purple-400 to-primary bg-clip-text text-transparent">Ready to Get Started?</h3>
-                  <p className="text-muted-foreground">
-                    Turn off demo mode and start tracking your own compliance data.
+                  <h3 className="text-lg font-semibold bg-gradient-to-r from-foreground via-purple-400 to-primary bg-clip-text text-transparent">
+                    Ready to Get Started?
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
+                    Follow the steps above in order, or jump to any section you need.
                   </p>
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
-                <Button variant="outline" onClick={() => navigate("/leader-clarity")} className="border-purple-500/30 hover:bg-purple-500/10 text-sm">
-                  <Target className="h-4 w-4 sm:mr-1" />
-                  <span className="hidden sm:inline">Start </span>I WILL
+                <Button
+                  variant="outline"
+                  onClick={() => navigate("/welcome")}
+                  className="border-purple-500/30 hover:bg-purple-500/10 text-sm"
+                >
+                  <Rocket className="h-4 w-4 sm:mr-1" />
+                  <span className="hidden sm:inline">Start </span>Setup
                 </Button>
-                <Button onClick={() => navigate("/calendar")} className="bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90 text-sm">
-                  <Calendar className="h-4 w-4 sm:mr-1" />
-                  <span className="hidden sm:inline">Open </span>Calendar
+                <Button
+                  onClick={() => navigate("/command-center")}
+                  className="bg-gradient-to-r from-primary to-purple-500 hover:from-primary/90 hover:to-purple-500/90 text-sm"
+                >
+                  <Compass className="h-4 w-4 sm:mr-1" />
+                  <span className="hidden sm:inline">Open </span>Command Center
                 </Button>
               </div>
             </div>
