@@ -199,21 +199,30 @@ function StepTTSButton({ script, stepNumber }: { script: string; stepNumber: num
   }, [isPlaying, script]);
 
   return (
-    <Button
-      variant={isPlaying ? "destructive" : "outline"}
-      size="sm"
-      onClick={(e) => { e.stopPropagation(); handleToggle(); }}
-      className="gap-1.5 shrink-0"
-    >
-      {isLoading ? (
-        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-      ) : isPlaying ? (
-        <VolumeX className="h-3.5 w-3.5" />
-      ) : (
-        <Volume2 className="h-3.5 w-3.5" />
-      )}
-      {isPlaying ? "Stop" : `Listen`}
-    </Button>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          onClick={(e) => { e.stopPropagation(); handleToggle(); }}
+          className={cn(
+            "p-1.5 rounded-full transition-colors shrink-0",
+            isPlaying
+              ? "text-destructive hover:bg-destructive/10"
+              : "text-muted-foreground hover:text-foreground hover:bg-muted"
+          )}
+        >
+          {isLoading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : isPlaying ? (
+            <VolumeX className="h-4 w-4" />
+          ) : (
+            <Volume2 className="h-4 w-4" />
+          )}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side="left">
+        <p>{isPlaying ? "Stop narration" : "Listen to step"}</p>
+      </TooltipContent>
+    </Tooltip>
   );
 }
 
