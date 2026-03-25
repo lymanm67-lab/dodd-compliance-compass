@@ -151,5 +151,24 @@ export function AgencyProfileSwitcher({
         )}
       </DropdownMenuContent>
     </DropdownMenu>
+
+      <AlertDialog open={showAddConfirm} onOpenChange={setShowAddConfirm}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Add Another Agency Profile?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This is only needed if you operate a <span className="font-semibold text-foreground">separate business</span> (e.g., a Group Home AND a Home Health agency).
+              If you just want to update your current profile, edit it from the setup page instead.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmAddNew}>
+              Yes, Add New Agency
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
