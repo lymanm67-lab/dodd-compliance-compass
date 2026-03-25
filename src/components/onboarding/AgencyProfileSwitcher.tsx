@@ -55,6 +55,11 @@ export function AgencyProfileSwitcher({
 
   const handleAddNew = () => {
     setOpen(false);
+    setShowAddConfirm(true);
+  };
+
+  const confirmAddNew = () => {
+    setShowAddConfirm(false);
     if (showTTSHint) {
       speakText("Opening the form to add a new agency profile. If you run multiple businesses, you can create separate profiles for each one.");
     }
