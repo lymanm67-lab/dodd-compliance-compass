@@ -16,6 +16,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Plus, Send, Phone, MessageSquare, Mail, Upload, Users, Zap, Search, Trash2, Volume2, Loader2, Settings, Lock, ExternalLink, CheckCircle2 } from "lucide-react";
 import { format } from "date-fns";
 import { OutreachTTSInstructions } from "@/components/outreach/OutreachTTSInstructions";
+import { TwilioIntegrationTTS } from "@/components/outreach/TwilioIntegrationTTS";
+import { TwilioCredentialForm } from "@/components/outreach/TwilioCredentialForm";
+import { SequenceTemplates } from "@/components/outreach/SequenceTemplates";
 
 interface OutreachLead {
   id: string;
