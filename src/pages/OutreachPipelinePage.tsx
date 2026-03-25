@@ -354,9 +354,14 @@ const OutreachPipelinePage = () => {
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Outreach Pipeline</h1>
-          <p className="text-muted-foreground">Automated multi-channel lead engagement</p>
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">
+            <Send className="h-6 w-6 text-white" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-bold">Outreach Pipeline</h1>
+            <p className="text-muted-foreground">Automated multi-channel lead engagement</p>
+          </div>
         </div>
         <div className="flex gap-2">
           <label className="cursor-pointer">
@@ -373,31 +378,51 @@ const OutreachPipelinePage = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card><CardContent className="p-4 text-center">
-          <div className="text-2xl font-bold">{leads.length}</div>
-          <div className="text-sm text-muted-foreground">Total Leads</div>
-        </CardContent></Card>
-        <Card><CardContent className="p-4 text-center">
-          <div className="text-2xl font-bold">{sequences.length}</div>
-          <div className="text-sm text-muted-foreground">Sequences</div>
-        </CardContent></Card>
-        <Card><CardContent className="p-4 text-center">
-          <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "active").length}</div>
-          <div className="text-sm text-muted-foreground">Active Enrollments</div>
-        </CardContent></Card>
-        <Card><CardContent className="p-4 text-center">
-          <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "completed").length}</div>
-          <div className="text-sm text-muted-foreground">Completed</div>
-        </CardContent></Card>
+        <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-transparent">
+          <CardContent className="p-4 text-center">
+            <div className="w-10 h-10 rounded-full bg-blue-500/15 flex items-center justify-center mx-auto mb-2">
+              <Users className="h-5 w-5 text-blue-500" />
+            </div>
+            <div className="text-2xl font-bold">{leads.length}</div>
+            <div className="text-sm text-muted-foreground">Total Leads</div>
+          </CardContent>
+        </Card>
+        <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-transparent">
+          <CardContent className="p-4 text-center">
+            <div className="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center mx-auto mb-2">
+              <Zap className="h-5 w-5 text-amber-500" />
+            </div>
+            <div className="text-2xl font-bold">{sequences.length}</div>
+            <div className="text-sm text-muted-foreground">Sequences</div>
+          </CardContent>
+        </Card>
+        <Card className="border-green-500/20 bg-gradient-to-br from-green-500/5 to-transparent">
+          <CardContent className="p-4 text-center">
+            <div className="w-10 h-10 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-2">
+              <Send className="h-5 w-5 text-green-500" />
+            </div>
+            <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "active").length}</div>
+            <div className="text-sm text-muted-foreground">Active Enrollments</div>
+          </CardContent>
+        </Card>
+        <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-transparent">
+          <CardContent className="p-4 text-center">
+            <div className="w-10 h-10 rounded-full bg-purple-500/15 flex items-center justify-center mx-auto mb-2">
+              <CheckCircle2 className="h-5 w-5 text-purple-500" />
+            </div>
+            <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "completed").length}</div>
+            <div className="text-sm text-muted-foreground">Completed</div>
+          </CardContent>
+        </Card>
       </div>
 
       <Tabs defaultValue="leads">
         <TabsList>
-          <TabsTrigger value="leads"><Users className="h-4 w-4 mr-1" />Leads</TabsTrigger>
-          <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1" />Sequences</TabsTrigger>
-          <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Templates</TabsTrigger>
-          <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1" />Enrollments</TabsTrigger>
-          <TabsTrigger value="settings"><Settings className="h-4 w-4 mr-1" />Settings</TabsTrigger>
+          <TabsTrigger value="leads"><Users className="h-4 w-4 mr-1 text-blue-500" />Leads</TabsTrigger>
+          <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1 text-amber-500" />Sequences</TabsTrigger>
+          <TabsTrigger value="pipeline"><Mail className="h-4 w-4 mr-1 text-green-500" />Templates</TabsTrigger>
+          <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1 text-purple-500" />Enrollments</TabsTrigger>
+          <TabsTrigger value="settings"><Settings className="h-4 w-4 mr-1 text-orange-500" />Settings</TabsTrigger>
         </TabsList>
 
         {/* TEMPLATES TAB - Customizable Sequences */}
