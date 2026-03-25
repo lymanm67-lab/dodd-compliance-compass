@@ -334,6 +334,77 @@ export type Database = {
         }
         Relationships: []
       }
+      agency_locations: {
+        Row: {
+          address_line1: string | null
+          address_line2: string | null
+          capacity: number | null
+          city: string | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          is_headquarters: boolean | null
+          location_type: string
+          manager_name: string | null
+          name: string
+          notes: string | null
+          parent_location_id: string | null
+          phone: string | null
+          state: string | null
+          updated_at: string
+          user_id: string
+          zip_code: string | null
+        }
+        Insert: {
+          address_line1?: string | null
+          address_line2?: string | null
+          capacity?: number | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          is_headquarters?: boolean | null
+          location_type?: string
+          manager_name?: string | null
+          name: string
+          notes?: string | null
+          parent_location_id?: string | null
+          phone?: string | null
+          state?: string | null
+          updated_at?: string
+          user_id: string
+          zip_code?: string | null
+        }
+        Update: {
+          address_line1?: string | null
+          address_line2?: string | null
+          capacity?: number | null
+          city?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          is_headquarters?: boolean | null
+          location_type?: string
+          manager_name?: string | null
+          name?: string
+          notes?: string | null
+          parent_location_id?: string | null
+          phone?: string | null
+          state?: string | null
+          updated_at?: string
+          user_id?: string
+          zip_code?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agency_locations_parent_location_id_fkey"
+            columns: ["parent_location_id"]
+            isOneToOne: false
+            referencedRelation: "agency_locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agency_profiles: {
         Row: {
           created_at: string | null
@@ -1509,6 +1580,60 @@ export type Database = {
           status?: string
           updated_at?: string
           upload_date?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      custom_reports: {
+        Row: {
+          columns: Json
+          created_at: string
+          data_source: string
+          description: string | null
+          filters: Json
+          id: string
+          is_scheduled: boolean | null
+          last_run_at: string | null
+          name: string
+          report_type: string
+          schedule_frequency: string | null
+          sort_by: string | null
+          sort_direction: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          columns?: Json
+          created_at?: string
+          data_source: string
+          description?: string | null
+          filters?: Json
+          id?: string
+          is_scheduled?: boolean | null
+          last_run_at?: string | null
+          name: string
+          report_type?: string
+          schedule_frequency?: string | null
+          sort_by?: string | null
+          sort_direction?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          columns?: Json
+          created_at?: string
+          data_source?: string
+          description?: string | null
+          filters?: Json
+          id?: string
+          is_scheduled?: boolean | null
+          last_run_at?: string | null
+          name?: string
+          report_type?: string
+          schedule_frequency?: string | null
+          sort_by?: string | null
+          sort_direction?: string | null
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -5948,6 +6073,68 @@ export type Database = {
         }
         Relationships: []
       }
+      referral_pipeline: {
+        Row: {
+          assessment_date: string | null
+          client_name: string
+          contacted_date: string | null
+          created_at: string
+          declined_reason: string | null
+          enrolled_date: string | null
+          estimated_monthly_revenue: number | null
+          id: string
+          notes: string | null
+          referred_date: string
+          service_type: string | null
+          source_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          assessment_date?: string | null
+          client_name: string
+          contacted_date?: string | null
+          created_at?: string
+          declined_reason?: string | null
+          enrolled_date?: string | null
+          estimated_monthly_revenue?: number | null
+          id?: string
+          notes?: string | null
+          referred_date?: string
+          service_type?: string | null
+          source_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          assessment_date?: string | null
+          client_name?: string
+          contacted_date?: string | null
+          created_at?: string
+          declined_reason?: string | null
+          enrolled_date?: string | null
+          estimated_monthly_revenue?: number | null
+          id?: string
+          notes?: string | null
+          referred_date?: string
+          service_type?: string | null
+          source_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referral_pipeline_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "referral_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       referral_requests: {
         Row: {
           capacity_needed: number
@@ -6004,6 +6191,57 @@ export type Database = {
           status?: string
           updated_at?: string
           urgency?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      referral_sources: {
+        Row: {
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          conversion_rate: number | null
+          created_at: string
+          id: string
+          is_active: boolean | null
+          notes: string | null
+          source_name: string
+          source_type: string
+          total_conversions: number | null
+          total_referrals: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          conversion_rate?: number | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          notes?: string | null
+          source_name: string
+          source_type?: string
+          total_conversions?: number | null
+          total_referrals?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          conversion_rate?: number | null
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          notes?: string | null
+          source_name?: string
+          source_type?: string
+          total_conversions?: number | null
+          total_referrals?: number | null
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -6566,6 +6804,45 @@ export type Database = {
           tags?: string[] | null
           title?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      shift_templates: {
+        Row: {
+          created_at: string
+          days_of_week: number[] | null
+          end_time: string
+          id: string
+          is_active: boolean | null
+          location: string | null
+          name: string
+          role: string
+          start_time: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          days_of_week?: number[] | null
+          end_time: string
+          id?: string
+          is_active?: boolean | null
+          location?: string | null
+          name: string
+          role?: string
+          start_time: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          days_of_week?: number[] | null
+          end_time?: string
+          id?: string
+          is_active?: boolean | null
+          location?: string | null
+          name?: string
+          role?: string
+          start_time?: string
           user_id?: string
         }
         Relationships: []
