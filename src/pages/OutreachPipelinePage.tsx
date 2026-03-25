@@ -83,9 +83,31 @@ interface OutreachEnrollment {
   next_step_at: string | null;
 }
 
+// Demo data for demo mode
+const DEMO_LEADS: OutreachLead[] = [
+  { id: "demo-1", email: "sarah.mitchell@sunrisecare.com", phone: "+15551234567", first_name: "Sarah", last_name: "Mitchell", company: "Sunrise Care Services", source: "website", status: "active", score: 85, tags: ["provider", "ohio"], engagement_score: 85, score_label: "red_hot", email_opens: 8, email_clicks: 4, sms_replies: 3, calls_answered: 2, created_at: new Date(Date.now() - 14 * 86400000).toISOString() },
+  { id: "demo-2", email: "marcus.johnson@ohiovalleyidd.org", phone: "+15559876543", first_name: "Marcus", last_name: "Johnson", company: "Ohio Valley IDD", source: "csv_import", status: "active", score: 62, tags: ["idd", "medicaid"], engagement_score: 62, score_label: "hot", email_opens: 5, email_clicks: 2, sms_replies: 2, calls_answered: 1, created_at: new Date(Date.now() - 10 * 86400000).toISOString() },
+  { id: "demo-3", email: "jennifer.wu@communityliving.net", phone: "+15552223333", first_name: "Jennifer", last_name: "Wu", company: "Community Living Partners", source: "referral", status: "active", score: 38, tags: ["residential"], engagement_score: 38, score_label: "warm", email_opens: 3, email_clicks: 1, sms_replies: 1, calls_answered: 0, created_at: new Date(Date.now() - 21 * 86400000).toISOString() },
+  { id: "demo-4", email: "robert.chen@midwestdsp.com", phone: "+15554445555", first_name: "Robert", last_name: "Chen", company: "Midwest DSP Agency", source: "firecrawl", status: "active", score: 18, tags: ["new-agency"], engagement_score: 18, score_label: "cool", email_opens: 2, email_clicks: 0, sms_replies: 0, calls_answered: 0, created_at: new Date(Date.now() - 5 * 86400000).toISOString() },
+  { id: "demo-5", email: "david.park@lakesideres.org", phone: "+15556667777", first_name: "David", last_name: "Park", company: "Lakeside Residential", source: "manual", status: "active", score: 5, tags: [], engagement_score: 5, score_label: "cold", email_opens: 1, email_clicks: 0, sms_replies: 0, calls_answered: 0, created_at: new Date(Date.now() - 2 * 86400000).toISOString() },
+];
+
+const DEMO_SEQUENCES: OutreachSequence[] = [
+  { id: "demo-seq-1", name: "New Agency Outreach", description: "7-touch aggressive sequence for new provider leads. Email, SMS, and calls on an accelerating schedule.", is_active: true, created_at: new Date(Date.now() - 30 * 86400000).toISOString() },
+  { id: "demo-seq-2", name: "Re-engagement Campaign", description: "5-touch win-back sequence for leads that went quiet after initial contact.", is_active: true, created_at: new Date(Date.now() - 15 * 86400000).toISOString() },
+];
+
+const DEMO_ENROLLMENTS: OutreachEnrollment[] = [
+  { id: "demo-enr-1", lead_id: "demo-1", sequence_id: "demo-seq-1", current_step: 5, status: "active", enrolled_at: new Date(Date.now() - 12 * 86400000).toISOString(), next_step_at: new Date(Date.now() + 1 * 86400000).toISOString() },
+  { id: "demo-enr-2", lead_id: "demo-2", sequence_id: "demo-seq-1", current_step: 3, status: "active", enrolled_at: new Date(Date.now() - 6 * 86400000).toISOString(), next_step_at: new Date(Date.now() + 2 * 86400000).toISOString() },
+  { id: "demo-enr-3", lead_id: "demo-3", sequence_id: "demo-seq-2", current_step: 5, status: "completed", enrolled_at: new Date(Date.now() - 25 * 86400000).toISOString(), next_step_at: null },
+  { id: "demo-enr-4", lead_id: "demo-5", sequence_id: "demo-seq-1", current_step: 1, status: "active", enrolled_at: new Date(Date.now() - 1 * 86400000).toISOString(), next_step_at: new Date(Date.now() + 1 * 86400000).toISOString() },
+];
+
 const OutreachPipelinePage = () => {
   const { toast } = useToast();
   const { hasFeatureAccess } = useSubscription();
+  const { isDemoMode } = useDemo();
   const [leads, setLeads] = useState<OutreachLead[]>([]);
   const [sequences, setSequences] = useState<OutreachSequence[]>([]);
   const [enrollments, setEnrollments] = useState<OutreachEnrollment[]>([]);
