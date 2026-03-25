@@ -393,7 +393,7 @@ const OutreachPipelinePage = () => {
         <TabsList>
           <TabsTrigger value="leads"><Users className="h-4 w-4 mr-1" />Leads</TabsTrigger>
           <TabsTrigger value="sequences"><Zap className="h-4 w-4 mr-1" />Sequences</TabsTrigger>
-          <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Pipeline</TabsTrigger>
+          <TabsTrigger value="pipeline"><Send className="h-4 w-4 mr-1" />Templates</TabsTrigger>
           <TabsTrigger value="enrollments"><Send className="h-4 w-4 mr-1" />Enrollments</TabsTrigger>
           <TabsTrigger value="settings"><Settings className="h-4 w-4 mr-1" />Settings</TabsTrigger>
         </TabsList>
