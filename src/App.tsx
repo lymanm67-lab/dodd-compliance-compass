@@ -216,13 +216,19 @@ function PageLoader() {
 // Component to handle smart routing based on auth state
 function SmartHome() {
   const { user, loading } = useAuth();
+  const { isCompleted: isSetupCompleted, isLoading: isSetupLoading } = useAgencySetupCompletion();
   
-  if (loading) {
+  if (loading || (user && isSetupLoading)) {
     return <PageLoader />;
   }
   
   if (!user) {
     return <AuthPage />;
+  }
+
+  // Redirect new users who haven't completed agency setup
+  if (!isSetupCompleted) {
+    return <Navigate to="/welcome" replace />;
   }
   
   return <CommandDashboard />;
