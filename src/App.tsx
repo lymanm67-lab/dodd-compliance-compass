@@ -1,4 +1,4 @@
-// App router v1.2.0 - React.lazy code splitting + ErrorBoundary per route
+// App router v1.2.1 - cache bust for screenshot updates
 import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
