@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 // Auto-generated at build time by Vite's define — no manual bumping needed.
 // Every new build gets a unique ID, forcing stale SW / cache invalidation.
+declare const __APP_BUILD_ID__: string;
 const APP_BUILD_ID = __APP_BUILD_ID__;
 
 // Detect iOS for special handling
