@@ -1,4 +1,8 @@
 # Memory: technical/pwa-cache-bust-versioning
-Updated: 2026-01-29
+Updated: 2026-03-26
 
-When the live preview shows stale/old pages due to PWA service worker caching, increment the version comment at the top of `src/App.tsx` (e.g., `// App router v1.0.4 - cache bust`) to force a rebuild and invalidate the cached assets. This triggers service worker updates and ensures users see the latest code changes.
+Cache busting is now **automatic**. The Vite `define` option in `vite.config.ts` injects a unique `__APP_BUILD_ID__` (based on `Date.now()`) into every build. `UpdatePrompt.tsx` reads this constant and triggers a hard reset (unregister SW + clear Cache Storage + reload) whenever the build ID changes.
+
+No manual version bumping is needed. Every new build automatically invalidates stale service workers and cached assets.
+
+The `// App router v…` comment in `src/App.tsx` is kept for readability but is no longer the mechanism for cache invalidation.

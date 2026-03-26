@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// IMPORTANT: bump this whenever we need to guarantee clients drop a stale Service Worker.
-// This is intentionally duplicated from the App router comment so UpdatePrompt can run
-// before anything else and force a one-time hard reset when versions change.
-const APP_BUILD_ID = "app-router-v1.1.17";
+// Auto-generated at build time by Vite's define — no manual bumping needed.
+// Every new build gets a unique ID, forcing stale SW / cache invalidation.
+declare const __APP_BUILD_ID__: string;
+const APP_BUILD_ID = __APP_BUILD_ID__;
 
 // Detect iOS for special handling
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
