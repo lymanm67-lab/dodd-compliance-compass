@@ -186,13 +186,17 @@ import ssSustain from "@/assets/screenshots/ss-sustain.png";
 import ssFirstClient from "@/assets/screenshots/ss-first-client.png";
 
 const SCREENSHOT_PREVIEWS = [
-  { title: "Executive Dashboard", subtitle: "KPIs at a Glance", description: "Revenue, compliance score, staff utilization, and claim metrics — real-time agency intelligence.", image: ssExecutiveDashboard, storyStep: "1. Overview" },
-  { title: "Compliance Snapshot", subtitle: "SCALE Assessment", description: "Complete your 5-domain compliance assessment with audio guidance and section tracking.", image: ssSnapshot, storyStep: "2. Assess" },
-  { title: "HR Hub", subtitle: "Staff Management", description: "Onboarding checklists, certifications, team roles, and DSP survey data in one place.", image: ssHrHub, storyStep: "3. Manage Staff" },
-  { title: "Outreach Pipeline", subtitle: "Lead Engagement", description: "Automated multi-channel outreach with sequences, enrollment tracking, and CSV import.", image: ssOutreach, storyStep: "4. Grow" },
-  { title: "Sustaining Your Agency", subtitle: "Operations Hub", description: "Operational rhythms filtered by provider type with demo mode and audio walkthroughs.", image: ssSustain, storyStep: "5. Sustain" },
-  { title: "Succession Planning", subtitle: "Exit Strategy", description: "Readiness assessment, transition scenarios, and valuation tools for agency owners.", image: ssSuccession, storyStep: "6. Plan Ahead" },
-  { title: "First Client in 30 Days", subtitle: "Growth Roadmap", description: "Week-by-week consulting client acquisition plan with actionable tasks and milestones.", image: ssFirstClient, storyStep: "7. Launch" },
+  // START — Agency overview & baseline
+  { title: "Compliance Snapshot", subtitle: "SCALE Assessment", description: "Assess where your agency stands across 5 compliance domains with audio-guided questions.", image: ssSnapshot, storyStep: "1. Assess" },
+  { title: "Executive Dashboard", subtitle: "KPIs at a Glance", description: "Revenue, compliance score, staff utilization, and claim metrics — real-time agency intelligence.", image: ssExecutiveDashboard, storyStep: "2. Monitor" },
+  // SUSTAIN — Daily operations
+  { title: "HR Hub", subtitle: "Staff Management", description: "Onboarding checklists, certifications, team roles, and DSP workforce survey data.", image: ssHrHub, storyStep: "3. Manage Staff" },
+  { title: "Operations Hub", subtitle: "Sustain Your Agency", description: "Operational rhythms filtered by provider type with demo mode and audio walkthroughs.", image: ssSustain, storyStep: "4. Operate" },
+  // GROW — Expansion & acquisition
+  { title: "Outreach Pipeline", subtitle: "Lead Engagement", description: "Automated multi-channel outreach with sequences, enrollment tracking, and CSV import.", image: ssOutreach, storyStep: "5. Grow" },
+  { title: "First Client in 30 Days", subtitle: "Growth Roadmap", description: "Week-by-week consulting client acquisition plan with actionable tasks and milestones.", image: ssFirstClient, storyStep: "6. Acquire" },
+  // EXIT — Long-term planning
+  { title: "Succession Planning", subtitle: "Exit Strategy", description: "Readiness assessment, transition scenarios, and valuation tools for agency owners.", image: ssSuccession, storyStep: "7. Plan Exit" },
 ];
 
 const DEPLOY_STEPS = [
