@@ -4,6 +4,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Trash2, RefreshCw, Database, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { invalidateBrowserState, navigateWithCacheBust } from "@/lib/cache";
 
 export function AdminCacheToggle() {
   const [isClearing, setIsClearing] = useState(false);
@@ -53,48 +54,7 @@ export function AdminCacheToggle() {
     setIsClearing(true);
     
     try {
-      // Clear service worker caches
-      if ("caches" in window) {
-        const cacheNames = await caches.keys();
-        await Promise.all(
-          cacheNames.map(cacheName => caches.delete(cacheName))
-        );
-      }
-
-      // Clear localStorage app data (but keep auth + critical user progress)
-      // NOTE: Users were losing their 90-Day Game Plan progress because this wiped game plan keys.
-      const keysToKeep = [
-        // auth/session
-        "sb-",
-        "supabase",
-        "auth",
-        // game plan progress
-        "gamePlanProgress",
-        "gamePlanTaskDetails",
-        "gamePlanComplete",
-      ];
-      const keysToRemove: string[] = [];
-      
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key) continue;
-
-        const keep = keysToKeep.some((k) => (k.endsWith("-") ? key.startsWith(k) : key === k || key.startsWith(k)));
-        if (!keep) keysToRemove.push(key);
-      }
-      
-      keysToRemove.forEach(key => localStorage.removeItem(key));
-
-      // Clear sessionStorage
-      sessionStorage.clear();
-
-      // Unregister service workers if caching is disabled
-      if (!cacheEnabled && "serviceWorker" in navigator) {
-        const registrations = await navigator.serviceWorker.getRegistrations();
-        for (const registration of registrations) {
-          await registration.unregister();
-        }
-      }
+      await invalidateBrowserState({ unregisterServiceWorkers: !cacheEnabled });
 
       await estimateCacheSize();
       
@@ -110,8 +70,7 @@ export function AdminCacheToggle() {
   };
 
   const forceRefresh = () => {
-    // Force a hard reload, bypassing cache
-    window.location.reload();
+    navigateWithCacheBust();
   };
 
   return (
