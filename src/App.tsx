@@ -386,6 +386,10 @@ function AnimatedRoutes() {
                 <Route path="/security-compliance" element={<SecurityCompliancePage />} />
                 <Route path="/api-docs" element={<APIDocumentationPage />} />
                 <Route path="/offline-management" element={<OfflineManagementPage />} />
+                <Route path="/multi-state" element={<MultiStateHubPage />} />
+                <Route path="/oasis-clinical" element={<OASISClinicalPage />} />
+                <Route path="/app-store-readiness" element={<AppStoreReadinessPage />} />
+                <Route path="/executive-dashboard" element={<ExecutiveDashboardPage />} />
                 <Route path="/capital" element={<FocusOSCapitalPage />} />
                 <Route path="/outreach" element={<OutreachPipelinePage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />
