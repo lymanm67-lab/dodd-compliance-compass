@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import PayrollCorrections from "@/components/payroll/PayrollCorrections";
+import EVVPayrollSync from "@/components/payroll/EVVPayrollSync";
 import { useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -312,8 +313,9 @@ export default function PayrollIntegrationsPage() {
       <PayrollTTSNavigation activeTab={activeTab} />
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList>
+         <TabsList>
           <TabsTrigger value="providers">Providers</TabsTrigger>
+          <TabsTrigger value="evv-sync">EVV Sync</TabsTrigger>
           <TabsTrigger value="corrections">Corrections</TabsTrigger>
           <TabsTrigger value="workflow">How It Works</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -428,6 +430,10 @@ export default function PayrollIntegrationsPage() {
               })}
             </div>
           )}
+        </TabsContent>
+
+        <TabsContent value="evv-sync" className="space-y-4">
+          <EVVPayrollSync />
         </TabsContent>
 
         <TabsContent value="corrections" className="space-y-4">
