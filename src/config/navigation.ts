@@ -125,6 +125,18 @@ export const navCategories: NavCategory[] = [
       { href: "/sustaining-agency", label: "Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
       { href: "/client-acquisition", label: "Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
       { href: "/outreach", label: "Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
+      { href: "/referral-management", label: "Referral CRM", icon: UserPlus, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
+
+      { href: "/multi-location", label: "Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
+      { href: "/report-builder", label: "Report Builder", icon: FileBarChart, iconColor: "text-sky-400", tier: "professional", group: "Enterprise" },
+      { href: "/executive-dashboard", label: "Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
+      { href: "/scheduling", label: "Scheduling", icon: Calendar, iconColor: "text-cyan-400", tier: "professional", group: "Enterprise" },
+      { href: "/route-optimization", label: "Route Optimization", icon: Navigation, iconColor: "text-green-400", tier: "professional", group: "Enterprise" },
+      { href: "/offline-management", label: "Offline Mode", icon: WifiOff, iconColor: "text-slate-400", group: "Enterprise" },
+
+      { href: "/multi-state", label: "Multi-State Hub", icon: Globe, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
+      { href: "/oasis-clinical", label: "OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
+      { href: "/security-compliance", label: "SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
     ],
   },
   // 5. Succession — exit planning
