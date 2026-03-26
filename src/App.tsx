@@ -204,6 +204,9 @@ const DSPWageBenchmarksPage = lazy(() => import("./pages/seo/DSPWageBenchmarksPa
 const PlanOfCorrectionTemplatePage = lazy(() => import("./pages/seo/PlanOfCorrectionTemplatePage"));
 const OhioDODDBillingSoftwarePage = lazy(() => import("./pages/seo/OhioDODDBillingSoftwarePage"));
 const OhioEVVCompliancePage = lazy(() => import("./pages/seo/OhioEVVCompliancePage"));
+const OhioIDDSoftwarePage = lazy(() => import("./pages/seo/OhioIDDSoftwarePage"));
+const HomeHealthCompliancePage = lazy(() => import("./pages/seo/HomeHealthCompliancePage"));
+const TrainingAcademyPage = lazy(() => import("./pages/TrainingAcademyPage"));
 const ProviderTypeLandingPage = lazy(() => import("./pages/ProviderTypeLandingPage"));
 const ConsultingLandingPage = lazy(() => import("./pages/ConsultingLandingPage"));
 const RoleSelectorPage = lazy(() => import("./pages/RoleSelectorPage"));
