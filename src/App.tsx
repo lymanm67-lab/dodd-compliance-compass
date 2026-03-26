@@ -192,6 +192,10 @@ const RouteOptimizationPage = lazy(() => import("./pages/RouteOptimizationPage")
 const SecurityCompliancePage = lazy(() => import("./pages/SecurityCompliancePage"));
 const APIDocumentationPage = lazy(() => import("./pages/APIDocumentationPage"));
 const OfflineManagementPage = lazy(() => import("./pages/OfflineManagementPage"));
+const MultiStateHubPage = lazy(() => import("./pages/MultiStateHubPage"));
+const OASISClinicalPage = lazy(() => import("./pages/OASISClinicalPage"));
+const AppStoreReadinessPage = lazy(() => import("./pages/AppStoreReadinessPage"));
+const ExecutiveDashboardPage = lazy(() => import("./pages/ExecutiveDashboardPage"));
 
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
@@ -382,6 +386,10 @@ function AnimatedRoutes() {
                 <Route path="/security-compliance" element={<SecurityCompliancePage />} />
                 <Route path="/api-docs" element={<APIDocumentationPage />} />
                 <Route path="/offline-management" element={<OfflineManagementPage />} />
+                <Route path="/multi-state" element={<MultiStateHubPage />} />
+                <Route path="/oasis-clinical" element={<OASISClinicalPage />} />
+                <Route path="/app-store-readiness" element={<AppStoreReadinessPage />} />
+                <Route path="/executive-dashboard" element={<ExecutiveDashboardPage />} />
                 <Route path="/capital" element={<FocusOSCapitalPage />} />
                 <Route path="/outreach" element={<OutreachPipelinePage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />
