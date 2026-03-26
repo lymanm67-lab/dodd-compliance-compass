@@ -27,6 +27,7 @@ import {
   FileText,
   Clock,
   Rocket,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -176,13 +177,20 @@ Start free — no credit card required. Upgrade as your agency grows.
 
 Questions? Email support@focusos.app or visit focusos.app`;
 
+import ssCommandCenter from "@/assets/screenshots/ss-command-center.jpg";
+import ssEvvClockin from "@/assets/screenshots/ss-evv-clockin.jpg";
+import ssComplianceHub from "@/assets/screenshots/ss-compliance-hub.jpg";
+import ssBilling from "@/assets/screenshots/ss-billing.jpg";
+import ssScheduling from "@/assets/screenshots/ss-scheduling.jpg";
+import ssOffline from "@/assets/screenshots/ss-offline.jpg";
+
 const SCREENSHOT_PREVIEWS = [
-  { title: "Command Center", description: "Real-time dashboard with compliance score, alerts, and quick actions", color: "from-sky-500/20 to-cyan-500/20" },
-  { title: "EVV Clock-In", description: "GPS-verified electronic visit verification with offline support", color: "from-emerald-500/20 to-green-500/20" },
-  { title: "Compliance Hub", description: "DODD compliance monitoring, mock audits, and certification tracking", color: "from-rose-500/20 to-pink-500/20" },
-  { title: "Billing Dashboard", description: "Claims management, MCO billing, and revenue analytics", color: "from-amber-500/20 to-orange-500/20" },
-  { title: "Staff Scheduling", description: "AI-powered shift scheduling with caregiver matching", color: "from-violet-500/20 to-purple-500/20" },
-  { title: "Offline Mode", description: "Full functionality without internet — auto-syncs on reconnect", color: "from-slate-500/20 to-gray-500/20" },
+  { title: "Your Agency at a Glance", subtitle: "Command Center", description: "See your compliance score, real-time alerts, and staff overview — all in one place.", image: ssCommandCenter, storyStep: "1. Start Here" },
+  { title: "Verify Every Visit", subtitle: "EVV Clock-In", description: "GPS-verified clock-in/out with map confirmation. Meets Ohio Medicaid EVV mandates.", image: ssEvvClockin, storyStep: "2. Clock In" },
+  { title: "Stay Audit-Ready", subtitle: "Compliance Hub", description: "Track DODD compliance checklists, certification expiry, and audit readiness in real time.", image: ssComplianceHub, storyStep: "3. Stay Compliant" },
+  { title: "Maximize Revenue", subtitle: "Billing Dashboard", description: "Manage claims pipeline, track MCO payments, and reduce denials with smart analytics.", image: ssBilling, storyStep: "4. Get Paid" },
+  { title: "Smart Scheduling", subtitle: "AI Scheduling", description: "AI-powered shift scheduling with caregiver matching and availability tracking.", image: ssScheduling, storyStep: "5. Schedule Staff" },
+  { title: "Works Anywhere", subtitle: "Offline Mode", description: "Full functionality without internet. Sync queue auto-uploads when reconnected.", image: ssOffline, storyStep: "6. Go Offline" },
 ];
 
 const DEPLOY_STEPS = [
@@ -530,23 +538,44 @@ export default function AppStoreReadinessPage() {
               <CardDescription>6 screenshots required for each device size — all complete</CardDescription>
             </CardHeader>
             <CardContent>
+              {/* Story flow indicator */}
+              <div className="flex items-center gap-2 mb-6 p-3 rounded-lg bg-primary/5 border border-primary/20">
+                <Sparkles className="h-4 w-4 text-primary shrink-0" />
+                <p className="text-xs text-muted-foreground">
+                  <strong className="text-foreground">Screenshot Story Flow:</strong> Each screenshot guides the user through a day in the life — from opening the dashboard to working offline in the field.
+                </p>
+              </div>
+
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {SCREENSHOT_PREVIEWS.map((ss, idx) => (
-                  <div key={idx} className={`rounded-xl border bg-gradient-to-br ${ss.color} p-4 aspect-[9/16] flex flex-col justify-between`}>
-                    <div>
-                      <Badge variant="outline" className="text-[10px] mb-2">Screen {idx + 1}</Badge>
-                      <h4 className="font-bold text-sm">{ss.title}</h4>
+                  <div key={idx} className="rounded-xl border bg-card overflow-hidden group hover:shadow-lg transition-shadow">
+                    <div className="relative aspect-[9/16] overflow-hidden">
+                      <img
+                        src={ss.image}
+                        alt={ss.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                        width={1080}
+                        height={1920}
+                      />
+                      <div className="absolute top-2 left-2">
+                        <Badge className="bg-primary/90 text-primary-foreground text-[10px]">{ss.storyStep}</Badge>
+                      </div>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">{ss.description}</p>
+                    <div className="p-3">
+                      <h4 className="font-bold text-sm">{ss.title}</h4>
+                      <p className="text-[10px] text-muted-foreground mt-0.5">{ss.description}</p>
+                    </div>
                   </div>
                 ))}
               </div>
+
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-lg bg-muted/30 text-center">
                   <Apple className="h-5 w-5 mx-auto mb-1" />
                   <div className="text-xs font-medium">iOS Screenshots</div>
                   <div className="text-[11px] text-muted-foreground">6.7" • 6.5" • iPad 12.9"</div>
-                  <Badge className="mt-1 bg-green-500/10 text-green-700 dark:text-green-400 text-[10px]">
+                  <Badge className="mt-1 bg-primary/10 text-primary text-[10px]">
                     <CheckCircle2 className="h-3 w-3 mr-1" /> All Sizes Ready
                   </Badge>
                 </div>
@@ -554,7 +583,7 @@ export default function AppStoreReadinessPage() {
                   <Smartphone className="h-5 w-5 mx-auto mb-1" />
                   <div className="text-xs font-medium">Android Screenshots</div>
                   <div className="text-[11px] text-muted-foreground">Phone • 7" Tablet • 10" Tablet</div>
-                  <Badge className="mt-1 bg-green-500/10 text-green-700 dark:text-green-400 text-[10px]">
+                  <Badge className="mt-1 bg-primary/10 text-primary text-[10px]">
                     <CheckCircle2 className="h-3 w-3 mr-1" /> All Sizes Ready
                   </Badge>
                 </div>
