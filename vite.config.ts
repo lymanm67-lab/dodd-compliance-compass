@@ -18,9 +18,12 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
+      devOptions: {
+        enabled: false,
+      },
       // Ensure the SW is injected/registered automatically in production builds.
       // (Prevents stale SW behavior across domains and preview.)
-      injectRegister: "auto",
+      injectRegister: false,
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
         name: "FocusOS",
