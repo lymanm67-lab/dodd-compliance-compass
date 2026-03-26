@@ -75,7 +75,7 @@ export default function MultiLocationPage() {
         const { error } = await supabase.from("agency_locations").update(data).eq("id", editingId);
         if (error) throw error;
       } else {
-        const { error } = await supabase.from("agency_locations").insert({ ...data, user_id: user!.id });
+        const { error } = await supabase.from("agency_locations").insert([{ ...data, user_id: user!.id } as any]);
         if (error) throw error;
       }
     },

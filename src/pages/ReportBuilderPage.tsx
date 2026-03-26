@@ -69,7 +69,7 @@ export default function ReportBuilderPage() {
         ...r,
         columns: Array.isArray(r.columns) ? r.columns : [],
         filters: Array.isArray(r.filters) ? r.filters : [],
-      })) as SavedReport[];
+      })) as unknown as SavedReport[];
     },
     enabled: !!user,
   });
