@@ -177,20 +177,22 @@ Start free — no credit card required. Upgrade as your agency grows.
 
 Questions? Email support@focusos.app or visit focusos.app`;
 
-import ssCommandCenter from "@/assets/screenshots/ss-command-center.jpg";
-import ssEvvClockin from "@/assets/screenshots/ss-evv-clockin.jpg";
-import ssComplianceHub from "@/assets/screenshots/ss-compliance-hub.jpg";
-import ssBilling from "@/assets/screenshots/ss-billing.jpg";
-import ssScheduling from "@/assets/screenshots/ss-scheduling.jpg";
-import ssOffline from "@/assets/screenshots/ss-offline.jpg";
+import ssExecutiveDashboard from "@/assets/screenshots/ss-executive-dashboard.png";
+import ssSnapshot from "@/assets/screenshots/ss-snapshot.png";
+import ssHrHub from "@/assets/screenshots/ss-hr-hub.png";
+import ssOutreach from "@/assets/screenshots/ss-outreach.png";
+import ssSuccession from "@/assets/screenshots/ss-succession.png";
+import ssSustain from "@/assets/screenshots/ss-sustain.png";
+import ssFirstClient from "@/assets/screenshots/ss-first-client.png";
 
 const SCREENSHOT_PREVIEWS = [
-  { title: "Your Agency at a Glance", subtitle: "Command Center", description: "See your compliance score, real-time alerts, and staff overview — all in one place.", image: ssCommandCenter, storyStep: "1. Start Here" },
-  { title: "Verify Every Visit", subtitle: "EVV Clock-In", description: "GPS-verified clock-in/out with map confirmation. Meets Ohio Medicaid EVV mandates.", image: ssEvvClockin, storyStep: "2. Clock In" },
-  { title: "Stay Audit-Ready", subtitle: "Compliance Hub", description: "Track DODD compliance checklists, certification expiry, and audit readiness in real time.", image: ssComplianceHub, storyStep: "3. Stay Compliant" },
-  { title: "Maximize Revenue", subtitle: "Billing Dashboard", description: "Manage claims pipeline, track MCO payments, and reduce denials with smart analytics.", image: ssBilling, storyStep: "4. Get Paid" },
-  { title: "Smart Scheduling", subtitle: "AI Scheduling", description: "AI-powered shift scheduling with caregiver matching and availability tracking.", image: ssScheduling, storyStep: "5. Schedule Staff" },
-  { title: "Works Anywhere", subtitle: "Offline Mode", description: "Full functionality without internet. Sync queue auto-uploads when reconnected.", image: ssOffline, storyStep: "6. Go Offline" },
+  { title: "Executive Dashboard", subtitle: "KPIs at a Glance", description: "Revenue, compliance score, staff utilization, and claim metrics — real-time agency intelligence.", image: ssExecutiveDashboard, storyStep: "1. Overview" },
+  { title: "Compliance Snapshot", subtitle: "SCALE Assessment", description: "Complete your 5-domain compliance assessment with audio guidance and section tracking.", image: ssSnapshot, storyStep: "2. Assess" },
+  { title: "HR Hub", subtitle: "Staff Management", description: "Onboarding checklists, certifications, team roles, and DSP survey data in one place.", image: ssHrHub, storyStep: "3. Manage Staff" },
+  { title: "Outreach Pipeline", subtitle: "Lead Engagement", description: "Automated multi-channel outreach with sequences, enrollment tracking, and CSV import.", image: ssOutreach, storyStep: "4. Grow" },
+  { title: "Sustaining Your Agency", subtitle: "Operations Hub", description: "Operational rhythms filtered by provider type with demo mode and audio walkthroughs.", image: ssSustain, storyStep: "5. Sustain" },
+  { title: "Succession Planning", subtitle: "Exit Strategy", description: "Readiness assessment, transition scenarios, and valuation tools for agency owners.", image: ssSuccession, storyStep: "6. Plan Ahead" },
+  { title: "First Client in 30 Days", subtitle: "Growth Roadmap", description: "Week-by-week consulting client acquisition plan with actionable tasks and milestones.", image: ssFirstClient, storyStep: "7. Launch" },
 ];
 
 const DEPLOY_STEPS = [
