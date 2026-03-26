@@ -432,6 +432,10 @@ export default function PayrollIntegrationsPage() {
           )}
         </TabsContent>
 
+        <TabsContent value="evv-sync" className="space-y-4">
+          <EVVPayrollSync />
+        </TabsContent>
+
         <TabsContent value="corrections" className="space-y-4">
           <PayrollCorrections />
         </TabsContent>
