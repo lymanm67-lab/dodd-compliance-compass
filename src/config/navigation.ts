@@ -38,6 +38,16 @@ import {
   Video,
   Settings,
   User,
+  MapPin,
+  FileBarChart,
+  Shield,
+  Code,
+  Navigation,
+  WifiOff,
+  Globe,
+  Activity,
+  AppWindow,
+  Gauge,
   type LucideIcon,
 } from "lucide-react";
 
