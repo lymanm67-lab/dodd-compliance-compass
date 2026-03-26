@@ -27,6 +27,7 @@ import {
   FileText,
   Clock,
   Rocket,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 
