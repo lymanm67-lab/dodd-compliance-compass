@@ -38,8 +38,9 @@ async function setupApp() {
   if (isPreviewHost || isInIframe) {
     await clearPreviewCaching();
   } else {
-    const { registerSW } = await import("virtual:pwa-register");
-    registerSW({ immediate: true });
+    if ("serviceWorker" in navigator) {
+      await navigator.serviceWorker.register("/sw.js");
+    }
   }
 
   createRoot(document.getElementById("root")!).render(
