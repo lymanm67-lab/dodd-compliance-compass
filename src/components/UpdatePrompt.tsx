@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { clearBrowserCaches, isIOSDevice, isStandalonePwa, navigateWithCacheBust, shouldRegisterServiceWorker } from "@/lib/cache";
 
 // Auto-generated at build time by Vite's define — no manual bumping needed.
 // Every new build gets a unique ID, forcing stale SW / cache invalidation.
@@ -9,39 +10,26 @@ declare const __APP_BUILD_ID__: string;
 const APP_BUILD_ID = __APP_BUILD_ID__;
 
 // Detect iOS for special handling
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isIOS = isIOSDevice();
 
 // Force clear all caches on startup to prevent stale content
 async function clearAllCaches() {
-  if ("caches" in window) {
-    try {
+  try {
+    await clearBrowserCaches();
+    if ("caches" in window) {
       const cacheNames = await caches.keys();
-      await Promise.all(cacheNames.map(name => caches.delete(name)));
       console.log("[UpdatePrompt] Cleared all caches on startup:", cacheNames.length);
-      return true;
-    } catch (e) {
-      console.warn("[UpdatePrompt] Failed to clear caches:", e);
-      return false;
     }
+    return true;
+  } catch (e) {
+    console.warn("[UpdatePrompt] Failed to clear caches:", e);
+    return false;
   }
-  return false;
 }
 
 // iOS-specific: Force reload with cache bypass
 function forceIOSReload() {
-  // iOS Safari requires special handling - add timestamp to bypass cache
-  const url = new URL(window.location.href);
-  url.searchParams.set('_refresh', Date.now().toString());
-  window.location.href = url.toString();
-}
-
-function isStandalonePwa(): boolean {
-  try {
-    return window.matchMedia?.("(display-mode: standalone)")?.matches ?? false;
-  } catch {
-    return false;
-  }
+  navigateWithCacheBust("_refresh");
 }
 
 /**
@@ -68,10 +56,7 @@ async function ensureIOSFreshStart() {
     console.log("[UpdatePrompt] iOS fresh start: clearing caches + reloading");
 
     // Always unregister any service workers and clear caches on iOS standalone
-    if ("serviceWorker" in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map((r) => r.unregister()));
-    }
+    await clearBrowserCaches({ unregisterServiceWorkers: true });
     await clearAllCaches();
     forceIOSReload();
   } catch (e) {
@@ -97,11 +82,8 @@ async function hardResetIfBuildChanged() {
     localStorage.setItem("appBuildId", APP_BUILD_ID);
 
     // Unregister any old service workers so they can't keep serving stale HTML/JS.
-    if ("serviceWorker" in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map((r) => r.unregister()));
-      console.log("[UpdatePrompt] Unregistered service workers:", regs.length);
-    }
+    await clearBrowserCaches({ unregisterServiceWorkers: true });
+    console.log("[UpdatePrompt] Unregistered service workers for hard reset");
 
     // Clear all caches so any previously cached bundles are gone.
     await clearAllCaches();
@@ -110,7 +92,7 @@ async function hardResetIfBuildChanged() {
     if (isIOS) {
       forceIOSReload();
     } else {
-      window.location.reload();
+      navigateWithCacheBust();
     }
   } catch (e) {
     console.warn("[UpdatePrompt] Hard reset failed:", e);
@@ -118,7 +100,7 @@ async function hardResetIfBuildChanged() {
     if (isIOS) {
       forceIOSReload();
     } else {
-      window.location.reload();
+      navigateWithCacheBust();
     }
   }
 }
@@ -149,6 +131,10 @@ export function UpdatePrompt() {
 
     // Clear caches immediately on mount to prevent stale content
     clearAllCaches();
+
+    if (!shouldRegisterServiceWorker()) {
+      return;
+    }
 
     // Check for service worker updates
     if ("serviceWorker" in navigator) {
@@ -197,7 +183,7 @@ export function UpdatePrompt() {
           if (isIOS) {
             forceIOSReload();
           } else {
-            window.location.reload();
+            navigateWithCacheBust();
           }
         }
       });
@@ -243,7 +229,7 @@ export function UpdatePrompt() {
       if (isIOS) {
         forceIOSReload();
       } else {
-        window.location.reload();
+        navigateWithCacheBust();
       }
     }
   };

@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "./hooks/useTheme";
 import { ColorThemeProvider } from "./hooks/useColorTheme";
 import App from "./App.tsx";
+import { clearBrowserCaches, shouldRegisterServiceWorker } from "./lib/cache";
 import "./index.css";
 
 const isPreviewHost = (() => {
@@ -22,25 +23,15 @@ const isInIframe = (() => {
   }
 })();
 
-async function clearPreviewCaching() {
-  if ("serviceWorker" in navigator) {
-    const registrations = await navigator.serviceWorker.getRegistrations();
-    await Promise.all(registrations.map((registration) => registration.unregister()));
-  }
-
-  if ("caches" in window) {
-    const cacheNames = await caches.keys();
-    await Promise.all(cacheNames.map((cacheName) => caches.delete(cacheName)));
-  }
-}
-
 async function setupApp() {
-  if (isPreviewHost || isInIframe) {
-    await clearPreviewCaching();
-  } else {
+  const shouldUseServiceWorker = !isPreviewHost && !isInIframe && shouldRegisterServiceWorker();
+
+  if (shouldUseServiceWorker) {
     if ("serviceWorker" in navigator) {
       await navigator.serviceWorker.register("/sw.js");
     }
+  } else {
+    await clearBrowserCaches({ unregisterServiceWorkers: true });
   }
 
   createRoot(document.getElementById("root")!).render(

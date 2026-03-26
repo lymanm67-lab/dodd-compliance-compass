@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
+import { invalidateBrowserState, navigateWithCacheBust } from "@/lib/cache";
 
 const IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes of inactivity
 const ACTIVITY_EVENTS = ["mousedown", "keydown", "scroll", "touchstart"];
@@ -8,45 +9,7 @@ const ACTIVITY_EVENTS = ["mousedown", "keydown", "scroll", "touchstart"];
  */
 export async function invalidateAppCache() {
   try {
-    // Clear service worker caches
-    if ("caches" in window) {
-      const cacheNames = await caches.keys();
-      await Promise.all(
-        cacheNames.map(cacheName => caches.delete(cacheName))
-      );
-    }
-
-    // Clear localStorage app data (but keep auth + critical user progress)
-    const keysToKeep = [
-      "sb-",
-      "supabase",
-      "auth",
-      "gamePlanProgress",
-      "gamePlanTaskDetails",
-      "gamePlanComplete",
-      "fdc_cache_enabled",
-      // Agency lifecycle progress
-      "sustaining-agency-checklist",
-      "sustaining-agency-assessment",
-      "succession-planning-checklist",
-      "lifecycle-streak",
-      "lifecycle-last-activity",
-    ];
-    const keysToRemove: string[] = [];
-
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key) continue;
-      const keep = keysToKeep.some((k) =>
-        k.endsWith("-") ? key.startsWith(k) : key === k || key.startsWith(k)
-      );
-      if (!keep) keysToRemove.push(key);
-    }
-
-    keysToRemove.forEach(key => localStorage.removeItem(key));
-
-    // Clear sessionStorage
-    sessionStorage.clear();
+    await invalidateBrowserState();
 
     console.log("[CacheManager] App cache invalidated");
   } catch (error) {
@@ -58,8 +21,7 @@ export async function invalidateAppCache() {
  * Triggers a soft refresh of the page to load fresh content
  */
 export function softRefresh() {
-  // Use replace to avoid adding to history stack
-  window.location.replace(window.location.href);
+  navigateWithCacheBust();
 }
 
 /**
