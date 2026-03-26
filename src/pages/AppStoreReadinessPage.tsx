@@ -564,11 +564,9 @@ export default function AppStoreReadinessPage() {
                         width={1080}
                         height={1920}
                       />
-                      <div className="absolute top-2 left-2">
-                        <Badge className="bg-primary/90 text-primary-foreground text-[10px]">{ss.storyStep}</Badge>
-                      </div>
                     </div>
                     <div className="p-3">
+                      <Badge className="bg-primary/90 text-primary-foreground text-[10px] mb-1.5">{ss.storyStep}</Badge>
                       <h4 className="font-bold text-sm">{ss.title}</h4>
                       <p className="text-[10px] text-muted-foreground mt-0.5">{ss.description}</p>
                     </div>
