@@ -185,6 +185,12 @@ const YouTubeCallbackPage = lazy(() => import("./pages/YouTubeCallbackPage"));
 const SchedulingPage = lazy(() => import("./pages/SchedulingPage"));
 const FocusOSCapitalPage = lazy(() => import("./pages/FocusOSCapitalPage"));
 const OutreachPipelinePage = lazy(() => import("./pages/OutreachPipelinePage"));
+const MultiLocationPage = lazy(() => import("./pages/MultiLocationPage"));
+const ReportBuilderPage = lazy(() => import("./pages/ReportBuilderPage"));
+const ReferralManagementPage = lazy(() => import("./pages/ReferralManagementPage"));
+const RouteOptimizationPage = lazy(() => import("./pages/RouteOptimizationPage"));
+const SecurityCompliancePage = lazy(() => import("./pages/SecurityCompliancePage"));
+const APIDocumentationPage = lazy(() => import("./pages/APIDocumentationPage"));
 
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
