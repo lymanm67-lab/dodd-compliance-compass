@@ -3,52 +3,82 @@
   <!-- Case Studies -->
   <url>
     <loc>https://focusosapp.com/case-study/turning-chaos-into-confidence</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusosapp.com/case-study/scaling-without-sacrifice</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://focusosapp.com/case-study/from-struggling-to-stellar</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Consulting -->
   <url>
     <loc>https://focusosapp.com/consulting</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- Landing / Marketing Pages -->
+  <!-- Marketing & Funnel Pages -->
   <url>
     <loc>https://focusosapp.com/netlink</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusosapp.com/webinar</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://focusosapp.com/founding25</loc>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://focusosapp.com/beta</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://focusosapp.com/verify</loc>
-    <lastmod>2026-03-06</lastmod>
+    <lastmod>2026-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://focusosapp.com/book-meeting</loc>
+    <lastmod>2026-03-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://focusosapp.com/coaching-success</loc>
+    <lastmod>2026-03-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://focusosapp.com/first-30-days</loc>
+    <lastmod>2026-03-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://focusosapp.com/first-client-roadmap</loc>
+    <lastmod>2026-03-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
