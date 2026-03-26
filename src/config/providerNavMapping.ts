@@ -59,6 +59,16 @@ const PROVIDER_SPECIFIC_ROUTES: Record<string, ProviderTypeId[]> = {
   "/county-board-portal": ["group-home", "icf", "shared-living", "agency-nonmed", "independent", "vocational-hab"],
   "/client-acquisition": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager", "vocational-hab"],
   
+  // Enterprise features
+  "/multi-location": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport", "vocational-hab"],
+  "/scheduling": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "youth-housing", "adult-day", "vocational-hab"],
+  "/route-optimization": ["group-home", "icf", "agency-nonmed", "home-health", "medical-transport", "vocational-hab"],
+  "/referral-management": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "vocational-hab"],
+  "/executive-dashboard": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport", "vocational-hab"],
+  "/multi-state": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport", "vocational-hab"],
+  "/oasis-clinical": ["home-health"],
+  "/security-compliance": ["group-home", "icf", "agency-nonmed", "home-health", "youth-housing", "adult-day", "medical-transport", "vocational-hab"],
+
   // Learn - specialized content
   "/mui-reporting": ["group-home", "icf", "shared-living", "agency-nonmed", "independent", "youth-housing", "vocational-hab"],
   

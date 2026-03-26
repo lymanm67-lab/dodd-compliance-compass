@@ -8,6 +8,7 @@ import {
   FileText,
   ClipboardList,
   ChevronRight,
+  WifiOff,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { SEOHead } from "@/components/SEOHead";
@@ -62,6 +63,26 @@ const WORKSPACE_TOOLS = [
     bgColor: "bg-teal-500/10",
     borderColor: "border-teal-500/20",
     hoverBg: "hover:bg-teal-500/15",
+  },
+  {
+    href: "/scheduling",
+    label: "Advanced Scheduling",
+    description: "AI-powered shift scheduling & caregiver matching",
+    icon: Calendar,
+    iconColor: "text-violet-400",
+    bgColor: "bg-violet-500/10",
+    borderColor: "border-violet-500/20",
+    hoverBg: "hover:bg-violet-500/15",
+  },
+  {
+    href: "/offline-management",
+    label: "Offline Mode",
+    description: "Manage offline data sync & cached resources",
+    icon: WifiOff,
+    iconColor: "text-rose-400",
+    bgColor: "bg-rose-500/10",
+    borderColor: "border-rose-500/20",
+    hoverBg: "hover:bg-rose-500/15",
   },
 ];
 
