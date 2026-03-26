@@ -381,6 +381,7 @@ function AnimatedRoutes() {
                 <Route path="/route-optimization" element={<RouteOptimizationPage />} />
                 <Route path="/security-compliance" element={<SecurityCompliancePage />} />
                 <Route path="/api-docs" element={<APIDocumentationPage />} />
+                <Route path="/offline-management" element={<OfflineManagementPage />} />
                 <Route path="/capital" element={<FocusOSCapitalPage />} />
                 <Route path="/outreach" element={<OutreachPipelinePage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />
