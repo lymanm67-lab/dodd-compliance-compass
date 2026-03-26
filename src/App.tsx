@@ -1,4 +1,4 @@
-// App router v1.2.1 - cache bust for screenshot updates
+// App router v1.3.0 - force fresh preview
 import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
