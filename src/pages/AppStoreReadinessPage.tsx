@@ -176,13 +176,20 @@ Start free — no credit card required. Upgrade as your agency grows.
 
 Questions? Email support@focusos.app or visit focusos.app`;
 
+import ssCommandCenter from "@/assets/screenshots/ss-command-center.jpg";
+import ssEvvClockin from "@/assets/screenshots/ss-evv-clockin.jpg";
+import ssComplianceHub from "@/assets/screenshots/ss-compliance-hub.jpg";
+import ssBilling from "@/assets/screenshots/ss-billing.jpg";
+import ssScheduling from "@/assets/screenshots/ss-scheduling.jpg";
+import ssOffline from "@/assets/screenshots/ss-offline.jpg";
+
 const SCREENSHOT_PREVIEWS = [
-  { title: "Command Center", description: "Real-time dashboard with compliance score, alerts, and quick actions", color: "from-sky-500/20 to-cyan-500/20" },
-  { title: "EVV Clock-In", description: "GPS-verified electronic visit verification with offline support", color: "from-emerald-500/20 to-green-500/20" },
-  { title: "Compliance Hub", description: "DODD compliance monitoring, mock audits, and certification tracking", color: "from-rose-500/20 to-pink-500/20" },
-  { title: "Billing Dashboard", description: "Claims management, MCO billing, and revenue analytics", color: "from-amber-500/20 to-orange-500/20" },
-  { title: "Staff Scheduling", description: "AI-powered shift scheduling with caregiver matching", color: "from-violet-500/20 to-purple-500/20" },
-  { title: "Offline Mode", description: "Full functionality without internet — auto-syncs on reconnect", color: "from-slate-500/20 to-gray-500/20" },
+  { title: "Your Agency at a Glance", subtitle: "Command Center", description: "See your compliance score, real-time alerts, and staff overview — all in one place.", image: ssCommandCenter, storyStep: "1. Start Here" },
+  { title: "Verify Every Visit", subtitle: "EVV Clock-In", description: "GPS-verified clock-in/out with map confirmation. Meets Ohio Medicaid EVV mandates.", image: ssEvvClockin, storyStep: "2. Clock In" },
+  { title: "Stay Audit-Ready", subtitle: "Compliance Hub", description: "Track DODD compliance checklists, certification expiry, and audit readiness in real time.", image: ssComplianceHub, storyStep: "3. Stay Compliant" },
+  { title: "Maximize Revenue", subtitle: "Billing Dashboard", description: "Manage claims pipeline, track MCO payments, and reduce denials with smart analytics.", image: ssBilling, storyStep: "4. Get Paid" },
+  { title: "Smart Scheduling", subtitle: "AI Scheduling", description: "AI-powered shift scheduling with caregiver matching and availability tracking.", image: ssScheduling, storyStep: "5. Schedule Staff" },
+  { title: "Works Anywhere", subtitle: "Offline Mode", description: "Full functionality without internet. Sync queue auto-uploads when reconnected.", image: ssOffline, storyStep: "6. Go Offline" },
 ];
 
 const DEPLOY_STEPS = [
