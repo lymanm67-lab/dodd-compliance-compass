@@ -331,10 +331,10 @@ export default function AuthPage() {
   }
 
   const quickStats = [
-    { icon: Shield, value: "500+", label: "Agencies trust us" },
-    { icon: CheckCircle2, value: "98%", label: "Audit success rate" },
-    { icon: Users, value: "10k+", label: "Staff tracked" },
-    { icon: Clock, value: "24/7", label: "Compliance monitoring" }
+    { icon: Award, value: "#1", label: "Rated in Ohio" },
+    { icon: Shield, value: "85/100", label: "Competitive score" },
+    { icon: Zap, value: "AI", label: "Powered platform" },
+    { icon: Users, value: "6 MCOs", label: "Billing integrated" }
   ];
 
   const features = [
