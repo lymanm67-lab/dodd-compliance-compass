@@ -78,7 +78,7 @@ const itemVariants = {
   }
 };
 
-// Hero copy variants for A/B testing - now focused on audit readiness
+// Hero copy variants for A/B testing - competitive advantage positioning
 const heroVariants = {
   control: {
     headline: { line1: "Be audit-ready", line2: "all year, not just audit week" },
@@ -89,8 +89,8 @@ const heroVariants = {
     subheadline: "Find compliance gaps before surveyors do. Get instant insights in 5 minutes.",
   },
   benefit: {
-    headline: { line1: "Join 500+ Agencies", line2: "Who Pass DODD Audits" },
-    subheadline: "Discover your compliance score and get actionable fixes — trusted by Ohio's best.",
+    headline: { line1: "Scored #1 in Ohio", line2: "85/100 vs 69 for Legacy Platforms" },
+    subheadline: "The only compliance OS built exclusively for Ohio — AI-powered, all-in-one, purpose-built for DODD & HCBS providers.",
   },
 };
 
