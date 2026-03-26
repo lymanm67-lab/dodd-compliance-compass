@@ -537,23 +537,44 @@ export default function AppStoreReadinessPage() {
               <CardDescription>6 screenshots required for each device size — all complete</CardDescription>
             </CardHeader>
             <CardContent>
+              {/* Story flow indicator */}
+              <div className="flex items-center gap-2 mb-6 p-3 rounded-lg bg-primary/5 border border-primary/20">
+                <Sparkles className="h-4 w-4 text-primary shrink-0" />
+                <p className="text-xs text-muted-foreground">
+                  <strong className="text-foreground">Screenshot Story Flow:</strong> Each screenshot guides the user through a day in the life — from opening the dashboard to working offline in the field.
+                </p>
+              </div>
+
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {SCREENSHOT_PREVIEWS.map((ss, idx) => (
-                  <div key={idx} className={`rounded-xl border bg-gradient-to-br ${ss.color} p-4 aspect-[9/16] flex flex-col justify-between`}>
-                    <div>
-                      <Badge variant="outline" className="text-[10px] mb-2">Screen {idx + 1}</Badge>
-                      <h4 className="font-bold text-sm">{ss.title}</h4>
+                  <div key={idx} className="rounded-xl border bg-card overflow-hidden group hover:shadow-lg transition-shadow">
+                    <div className="relative aspect-[9/16] overflow-hidden">
+                      <img
+                        src={ss.image}
+                        alt={ss.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                        width={1080}
+                        height={1920}
+                      />
+                      <div className="absolute top-2 left-2">
+                        <Badge className="bg-primary/90 text-primary-foreground text-[10px]">{ss.storyStep}</Badge>
+                      </div>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">{ss.description}</p>
+                    <div className="p-3">
+                      <h4 className="font-bold text-sm">{ss.title}</h4>
+                      <p className="text-[10px] text-muted-foreground mt-0.5">{ss.description}</p>
+                    </div>
                   </div>
                 ))}
               </div>
+
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-lg bg-muted/30 text-center">
                   <Apple className="h-5 w-5 mx-auto mb-1" />
                   <div className="text-xs font-medium">iOS Screenshots</div>
                   <div className="text-[11px] text-muted-foreground">6.7" • 6.5" • iPad 12.9"</div>
-                  <Badge className="mt-1 bg-green-500/10 text-green-700 dark:text-green-400 text-[10px]">
+                  <Badge className="mt-1 bg-primary/10 text-primary text-[10px]">
                     <CheckCircle2 className="h-3 w-3 mr-1" /> All Sizes Ready
                   </Badge>
                 </div>
@@ -561,7 +582,7 @@ export default function AppStoreReadinessPage() {
                   <Smartphone className="h-5 w-5 mx-auto mb-1" />
                   <div className="text-xs font-medium">Android Screenshots</div>
                   <div className="text-[11px] text-muted-foreground">Phone • 7" Tablet • 10" Tablet</div>
-                  <Badge className="mt-1 bg-green-500/10 text-green-700 dark:text-green-400 text-[10px]">
+                  <Badge className="mt-1 bg-primary/10 text-primary text-[10px]">
                     <CheckCircle2 className="h-3 w-3 mr-1" /> All Sizes Ready
                   </Badge>
                 </div>
