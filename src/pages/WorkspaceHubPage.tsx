@@ -8,6 +8,7 @@ import {
   FileText,
   ClipboardList,
   ChevronRight,
+  WifiOff,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { SEOHead } from "@/components/SEOHead";
