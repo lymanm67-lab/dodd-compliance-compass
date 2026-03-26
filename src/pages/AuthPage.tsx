@@ -55,7 +55,8 @@ import {
   CheckCircle2,
   Clock,
   Quote,
-  CalendarCheck
+  CalendarCheck,
+  Award
 } from "lucide-react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
@@ -78,7 +79,7 @@ const itemVariants = {
   }
 };
 
-// Hero copy variants for A/B testing - now focused on audit readiness
+// Hero copy variants for A/B testing - competitive advantage positioning
 const heroVariants = {
   control: {
     headline: { line1: "Be audit-ready", line2: "all year, not just audit week" },
@@ -89,8 +90,8 @@ const heroVariants = {
     subheadline: "Find compliance gaps before surveyors do. Get instant insights in 5 minutes.",
   },
   benefit: {
-    headline: { line1: "Join 500+ Agencies", line2: "Who Pass DODD Audits" },
-    subheadline: "Discover your compliance score and get actionable fixes — trusted by Ohio's best.",
+    headline: { line1: "Scored #1 in Ohio", line2: "85/100 vs 69 for Legacy Platforms" },
+    subheadline: "The only compliance OS built exclusively for Ohio — AI-powered, all-in-one, purpose-built for DODD & HCBS providers.",
   },
 };
 
@@ -331,10 +332,10 @@ export default function AuthPage() {
   }
 
   const quickStats = [
-    { icon: Shield, value: "500+", label: "Agencies trust us" },
-    { icon: CheckCircle2, value: "98%", label: "Audit success rate" },
-    { icon: Users, value: "10k+", label: "Staff tracked" },
-    { icon: Clock, value: "24/7", label: "Compliance monitoring" }
+    { icon: Award, value: "#1", label: "Rated in Ohio" },
+    { icon: Shield, value: "85/100", label: "Competitive score" },
+    { icon: Zap, value: "AI", label: "Powered platform" },
+    { icon: Users, value: "6 MCOs", label: "Billing integrated" }
   ];
 
   const features = [

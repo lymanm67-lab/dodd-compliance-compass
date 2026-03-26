@@ -204,6 +204,9 @@ const DSPWageBenchmarksPage = lazy(() => import("./pages/seo/DSPWageBenchmarksPa
 const PlanOfCorrectionTemplatePage = lazy(() => import("./pages/seo/PlanOfCorrectionTemplatePage"));
 const OhioDODDBillingSoftwarePage = lazy(() => import("./pages/seo/OhioDODDBillingSoftwarePage"));
 const OhioEVVCompliancePage = lazy(() => import("./pages/seo/OhioEVVCompliancePage"));
+const OhioIDDSoftwarePage = lazy(() => import("./pages/seo/OhioIDDSoftwarePage"));
+const HomeHealthCompliancePage = lazy(() => import("./pages/seo/HomeHealthCompliancePage"));
+const TrainingAcademyPage = lazy(() => import("./pages/TrainingAcademyPage"));
 const ProviderTypeLandingPage = lazy(() => import("./pages/ProviderTypeLandingPage"));
 const ConsultingLandingPage = lazy(() => import("./pages/ConsultingLandingPage"));
 const RoleSelectorPage = lazy(() => import("./pages/RoleSelectorPage"));
@@ -270,7 +273,10 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     '/plan-of-correction-template',
     '/ohio-dodd-billing-software',
     '/ohio-evv-compliance',
-    '/receipt-scanning',
+     '/receipt-scanning',
+     '/ohio-idd-software',
+     '/ohio-home-health-compliance',
+     '/academy',
      '/consulting',
      '/book/',
      '/blog',
@@ -476,6 +482,9 @@ function AnimatedRoutes() {
                 <Route path="/plan-of-correction-template" element={<PlanOfCorrectionTemplatePage />} />
                 <Route path="/ohio-dodd-billing-software" element={<OhioDODDBillingSoftwarePage />} />
                 <Route path="/ohio-evv-compliance" element={<OhioEVVCompliancePage />} />
+                <Route path="/ohio-idd-software" element={<OhioIDDSoftwarePage />} />
+                <Route path="/ohio-home-health-compliance" element={<HomeHealthCompliancePage />} />
+                <Route path="/academy" element={<TrainingAcademyPage />} />
                 <Route path="/provider/:providerType" element={<ProviderTypeLandingPage />} />
                 <Route path="/expenses" element={<ExpenseTrackerPage />} />
                 <Route path="/client-acquisition" element={<ClientAcquisitionPage />} />
