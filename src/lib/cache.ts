@@ -27,7 +27,7 @@ export function isStandalonePwa() {
 }
 
 export function shouldRegisterServiceWorker() {
-  return isStandalonePwa();
+  return false;
 }
 
 export async function clearBrowserCaches(options: { unregisterServiceWorkers?: boolean } = {}) {
