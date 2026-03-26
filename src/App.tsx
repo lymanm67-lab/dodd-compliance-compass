@@ -482,6 +482,9 @@ function AnimatedRoutes() {
                 <Route path="/plan-of-correction-template" element={<PlanOfCorrectionTemplatePage />} />
                 <Route path="/ohio-dodd-billing-software" element={<OhioDODDBillingSoftwarePage />} />
                 <Route path="/ohio-evv-compliance" element={<OhioEVVCompliancePage />} />
+                <Route path="/ohio-idd-software" element={<OhioIDDSoftwarePage />} />
+                <Route path="/ohio-home-health-compliance" element={<HomeHealthCompliancePage />} />
+                <Route path="/academy" element={<TrainingAcademyPage />} />
                 <Route path="/provider/:providerType" element={<ProviderTypeLandingPage />} />
                 <Route path="/expenses" element={<ExpenseTrackerPage />} />
                 <Route path="/client-acquisition" element={<ClientAcquisitionPage />} />
