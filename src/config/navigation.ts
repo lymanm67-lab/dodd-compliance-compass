@@ -157,6 +157,8 @@ export const navCategories: NavCategory[] = [
       { href: "/user-guide", label: "Help", icon: BookOpen, iconColor: "text-gray-400" },
       { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
       { href: "/install", label: "Install App", icon: Download, iconColor: "text-green-400" },
+      { href: "/api-docs", label: "API Docs", icon: Code, iconColor: "text-violet-400" },
+      { href: "/app-store-readiness", label: "App Store", icon: AppWindow, iconColor: "text-blue-400" },
     ],
   },
 ];
