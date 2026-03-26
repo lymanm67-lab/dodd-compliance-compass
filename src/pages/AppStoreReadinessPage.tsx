@@ -177,13 +177,13 @@ Start free — no credit card required. Upgrade as your agency grows.
 
 Questions? Email support@focusos.app or visit focusos.app`;
 
-import ssExecutiveDashboard from "@/assets/screenshots/ss-executive-dashboard.png";
-import ssSnapshot from "@/assets/screenshots/ss-snapshot.png";
-import ssHrHub from "@/assets/screenshots/ss-hr-hub.png";
-import ssOutreach from "@/assets/screenshots/ss-outreach.png";
-import ssSuccession from "@/assets/screenshots/ss-succession.png";
-import ssSustain from "@/assets/screenshots/ss-sustain.png";
-import ssFirstClient from "@/assets/screenshots/ss-first-client.png";
+import ssExecutiveDashboard from "@/assets/screenshots/ss-executive-dashboard-light.png";
+import ssSnapshot from "@/assets/screenshots/ss-snapshot-light.png";
+import ssHrHub from "@/assets/screenshots/ss-hr-hub-light.png";
+import ssOutreach from "@/assets/screenshots/ss-outreach-light.png";
+import ssSuccession from "@/assets/screenshots/ss-succession-light.png";
+import ssSustain from "@/assets/screenshots/ss-sustain-light.png";
+import ssFirstClient from "@/assets/screenshots/ss-first-client-light.png";
 
 const SCREENSHOT_PREVIEWS = [
   // START — Agency overview & baseline
