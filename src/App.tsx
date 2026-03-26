@@ -192,6 +192,10 @@ const RouteOptimizationPage = lazy(() => import("./pages/RouteOptimizationPage")
 const SecurityCompliancePage = lazy(() => import("./pages/SecurityCompliancePage"));
 const APIDocumentationPage = lazy(() => import("./pages/APIDocumentationPage"));
 const OfflineManagementPage = lazy(() => import("./pages/OfflineManagementPage"));
+const MultiStateHubPage = lazy(() => import("./pages/MultiStateHubPage"));
+const OASISClinicalPage = lazy(() => import("./pages/OASISClinicalPage"));
+const AppStoreReadinessPage = lazy(() => import("./pages/AppStoreReadinessPage"));
+const ExecutiveDashboardPage = lazy(() => import("./pages/ExecutiveDashboardPage"));
 
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
