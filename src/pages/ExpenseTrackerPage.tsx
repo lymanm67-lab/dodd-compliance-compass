@@ -12,7 +12,9 @@ import {
   Volume2,
   Lock,
   FlaskConical,
-  PiggyBank
+  PiggyBank,
+  Play,
+  X
 } from "lucide-react";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
 import { ExpenseCategories } from "@/components/expenses/ExpenseCategories";
