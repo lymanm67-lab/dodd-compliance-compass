@@ -324,9 +324,9 @@ export const pagesSEO = {
     keywords: "community forum, provider community, HCBS discussion, compliance forum",
   },
   expenseTracker: {
-    title: "Expense Tracker",
-    description: "Track agency expenses, categorize spending, and manage receipts for financial compliance.",
-    keywords: "expense tracker, receipt scanning, financial tracking, agency expenses",
+    title: "Smart Expense Tracker & Receipt Scanner",
+    description: "AI-powered receipt scanning, budget builder, and financial reports for Ohio HCBS providers. Snap receipts, auto-categorize expenses, and generate P&L reports instantly.",
+    keywords: "HCBS expense tracking, receipt scanner, agency budget tool, provider expense management, financial reports, AI receipt scanning, DD agency expenses, home health expense tracker",
   },
   groupCoaching: {
     title: "Group Coaching Sessions",
