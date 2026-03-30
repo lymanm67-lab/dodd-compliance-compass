@@ -173,6 +173,55 @@ export default function ExpenseTrackerPage() {
           </p>
         </div>
 
+        {/* Video Overview Card */}
+        {!showVideo ? (
+          <Card className="mb-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20 cursor-pointer hover:border-primary/40 transition-colors" onClick={() => setShowVideo(true)}>
+            <CardContent className="py-4 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <Play className="h-5 w-5 text-primary ml-0.5" />
+              </div>
+              <div>
+                <p className="font-semibold text-sm text-foreground">Quick Start: Expense Tracker Overview</p>
+                <p className="text-xs text-muted-foreground">Learn how receipt scanning → budgets → reports work together • 2 min</p>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="mb-6 border-primary/20">
+            <CardContent className="py-4">
+              <div className="flex items-center justify-between mb-3">
+                <p className="font-semibold text-sm text-foreground">Expense Tracker Overview</p>
+                <Button variant="ghost" size="sm" onClick={() => setShowVideo(false)}>
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="aspect-video rounded-lg bg-muted overflow-hidden">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0"
+                  title="Expense Tracker Overview"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-3 text-center text-xs text-muted-foreground">
+                <div className="p-2 rounded-md bg-muted/50">
+                  <Receipt className="h-4 w-4 mx-auto mb-1 text-primary" />
+                  <span>Scan Receipts</span>
+                </div>
+                <div className="p-2 rounded-md bg-muted/50">
+                  <PiggyBank className="h-4 w-4 mx-auto mb-1 text-primary" />
+                  <span>Build Budgets</span>
+                </div>
+                <div className="p-2 rounded-md bg-muted/50">
+                  <TrendingUp className="h-4 w-4 mx-auto mb-1 text-primary" />
+                  <span>Live Reports</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid">
             <TabsTrigger value="scan" className="gap-2">
