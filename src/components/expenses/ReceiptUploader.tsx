@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { useAuth } from "@/hooks/useAuth";
+import { syncReceiptToBudget } from "@/lib/budgetSync";
 import { CategoryManager } from "./CategoryManager";
 
 interface ExtractedData {
