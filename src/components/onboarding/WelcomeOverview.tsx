@@ -216,42 +216,53 @@ export function WelcomeOverview({ onComplete, defaultExpanded = true }: WelcomeO
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
   const [hasCompleted, setHasCompleted] = useState(false);
+  const playbackRef = useRef<TTSPlayback | null>(null);
   const isSpeakingRef = useRef(false);
 
   const scene = WELCOME_SCENES[currentScene];
   const progress = ((currentScene + (isPlaying ? 0.5 : 0)) / WELCOME_SCENES.length) * 100;
 
   useEffect(() => {
-    return () => { window.speechSynthesis?.cancel(); };
+    // Prefetch first few scenes in background
+    prefetchAudio(WELCOME_SCENES.slice(0, 3).map(s => s.narration));
+    return () => {
+      playbackRef.current?.stop();
+      window.speechSynthesis?.cancel();
+    };
   }, []);
 
   const speakScene = useCallback(async (index: number) => {
+    playbackRef.current?.stop();
     window.speechSynthesis?.cancel();
-    await waitForVoices();
 
     const s = WELCOME_SCENES[index];
-    const utterance = createNaturalUtterance(s.narration);
     isSpeakingRef.current = true;
 
-    utterance.onstart = () => setIsPlaying(true);
-    utterance.onend = () => {
-      setIsPlaying(false);
-      if (!isSpeakingRef.current) return;
-      if (index < WELCOME_SCENES.length - 1) {
-        const next = index + 1;
-        setCurrentScene(next);
-        setTimeout(() => {
-          if (isSpeakingRef.current) speakScene(next);
-        }, 700);
-      } else {
-        isSpeakingRef.current = false;
-        setHasCompleted(true);
-        onComplete?.();
-      }
-    };
-    utterance.onerror = () => { setIsPlaying(false); isSpeakingRef.current = false; };
+    // Prefetch next 2 scenes
+    const upcoming = WELCOME_SCENES.slice(index + 1, index + 3).map(sc => sc.narration);
+    if (upcoming.length) prefetchAudio(upcoming);
 
-    window.speechSynthesis.speak(utterance);
+    const playback = await speakWithElevenLabs(s.narration, {
+      onStart: () => setIsPlaying(true),
+      onEnd: () => {
+        setIsPlaying(false);
+        if (!isSpeakingRef.current) return;
+        if (index < WELCOME_SCENES.length - 1) {
+          const next = index + 1;
+          setCurrentScene(next);
+          setTimeout(() => {
+            if (isSpeakingRef.current) speakScene(next);
+          }, 700);
+        } else {
+          isSpeakingRef.current = false;
+          setHasCompleted(true);
+          onComplete?.();
+        }
+      },
+      onError: () => { setIsPlaying(false); isSpeakingRef.current = false; },
+    });
+
+    playbackRef.current = playback;
   }, [onComplete]);
 
   const handlePlay = useCallback(async () => {
