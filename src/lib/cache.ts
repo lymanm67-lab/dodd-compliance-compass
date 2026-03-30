@@ -30,6 +30,17 @@ export function shouldRegisterServiceWorker() {
   return false;
 }
 
+export function isPreviewHost() {
+  const { hostname, search } = window.location;
+
+  return (
+    hostname.includes("id-preview--") ||
+    hostname.includes("lovableproject.com") ||
+    hostname.includes("lovable.app") ||
+    search.includes("__lovable_token")
+  );
+}
+
 export async function clearBrowserCaches(options: { unregisterServiceWorkers?: boolean } = {}) {
   const { unregisterServiceWorkers = false } = options;
 
@@ -73,4 +84,29 @@ export function navigateWithCacheBust(param = "__fresh") {
   const url = new URL(window.location.href);
   url.searchParams.set(param, Date.now().toString());
   window.location.replace(url.toString());
+}
+
+export function ensureFreshPreviewLoad(buildId?: string) {
+  if (!isPreviewHost()) return false;
+
+  const currentUrl = new URL(window.location.href);
+  const freshParam = currentUrl.searchParams.get("__fresh");
+  const buildParam = currentUrl.searchParams.get("__build");
+  const targetBuild = buildId ?? "preview";
+  const sessionKey = `__preview_fresh_load__:${targetBuild}`;
+
+  if (freshParam && buildParam === targetBuild) {
+    sessionStorage.setItem(sessionKey, "true");
+    return false;
+  }
+
+  if (sessionStorage.getItem(sessionKey) === "true") {
+    return false;
+  }
+
+  sessionStorage.setItem(sessionKey, "true");
+  currentUrl.searchParams.set("__fresh", Date.now().toString());
+  currentUrl.searchParams.set("__build", targetBuild);
+  window.location.replace(currentUrl.toString());
+  return true;
 }
