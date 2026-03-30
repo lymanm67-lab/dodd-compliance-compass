@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
@@ -8,7 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, Loader2, Lock, Trophy } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, Loader2, Lock, Trophy, Video } from "lucide-react";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
@@ -46,6 +47,7 @@ interface Enrollment {
 
 export default function CoachingPortalPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [homework, setHomework] = useState<Homework[]>([]);
@@ -309,6 +311,15 @@ export default function CoachingPortalPage() {
                 {!isLocked && (
                   <AccordionContent>
                     <div className="space-y-4 pl-8">
+                      {/* Enter Coaching Room button */}
+                      <Button
+                        size="sm"
+                        onClick={() => navigate(`/coaching-room/${enrollment.id}/${session.session_number}`)}
+                        className="gap-2"
+                      >
+                        <Video className="h-4 w-4" /> Enter Coaching Room
+                      </Button>
+
                       {session.description && (
                         <p className="text-sm text-muted-foreground">{session.description}</p>
                       )}

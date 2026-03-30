@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CheckCircle2, Circle, Copy, GraduationCap, Loader2, Plus, Trophy, Users } from "lucide-react";
+import { CheckCircle2, Circle, Copy, GraduationCap, Loader2, Plus, Trophy, Users, Video } from "lucide-react";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
@@ -33,6 +34,7 @@ interface ProgramInfo {
 
 export default function CoachingManagerPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [program, setProgram] = useState<ProgramInfo | null>(null);
   const [enrollments, setEnrollments] = useState<EnrollmentWithProgress[]>([]);
   const [loading, setLoading] = useState(true);
@@ -277,6 +279,14 @@ export default function CoachingManagerPage() {
                       </div>
                       <Progress value={pct} className="h-2" />
                       <p className="text-xs text-muted-foreground mt-1">{pct}% complete</p>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => navigate(`/coaching-room/${enrollment.id}/${enrollment.current_session}`)}
+                        className="mt-3 gap-2"
+                      >
+                        <Video className="h-4 w-4" /> Open Coaching Room
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
