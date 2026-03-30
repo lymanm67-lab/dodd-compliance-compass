@@ -1,6 +1,5 @@
 import {
   LayoutDashboard,
-  Target,
   GraduationCap,
   BarChart3,
   FolderOpen,
