@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, Loader2, Trophy } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, Loader2, Lock, Trophy } from "lucide-react";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
@@ -41,6 +41,7 @@ interface Enrollment {
   current_session: number;
   status: string;
   client_name: string | null;
+  enrolled_at: string | null;
 }
 
 export default function CoachingPortalPage() {
@@ -57,16 +58,47 @@ export default function CoachingPortalPage() {
     if (user) loadData();
   }, [user]);
 
+  async function tryAutoLink() {
+    if (!user?.email) return null;
+    
+    // Find enrollment by email with placeholder user_id
+    const { data: pendingEnrollment } = await supabase
+      .from("coaching_enrollments")
+      .select("*")
+      .eq("client_email", user.email)
+      .eq("client_user_id", "00000000-0000-0000-0000-000000000000")
+      .eq("status", "active")
+      .limit(1)
+      .single();
+
+    if (pendingEnrollment) {
+      // Link enrollment to this user
+      await supabase
+        .from("coaching_enrollments")
+        .update({ client_user_id: user.id })
+        .eq("id", pendingEnrollment.id);
+      
+      return { ...pendingEnrollment, client_user_id: user.id } as Enrollment;
+    }
+    return null;
+  }
+
   async function loadData() {
     try {
-      // Get enrollment
-      const { data: enrollData } = await supabase
+      // First try direct match by user_id
+      let { data: enrollData } = await supabase
         .from("coaching_enrollments")
         .select("*")
         .eq("client_user_id", user!.id)
         .eq("status", "active")
         .limit(1)
         .single();
+
+      // If not found, try auto-link by email
+      if (!enrollData) {
+        const linked = await tryAutoLink();
+        enrollData = linked as any;
+      }
 
       if (!enrollData) {
         setLoading(false);
@@ -181,7 +213,15 @@ export default function CoachingPortalPage() {
     );
   }
 
-  const totalHw = homework.length;
+  // Calculate which sessions are unlocked (weekly drip from enrollment date)
+  const enrolledAt = enrollment.enrolled_at ? new Date(enrollment.enrolled_at) : new Date();
+  const weeksSinceEnrollment = Math.floor((Date.now() - enrolledAt.getTime()) / (7 * 24 * 60 * 60 * 1000));
+  const unlockedSessions = Math.min(weeksSinceEnrollment + 1, sessions.length);
+
+  const totalHw = homework.filter(h => {
+    const session = sessions.find(s => s.id === h.session_id);
+    return session && session.session_number <= unlockedSessions;
+  }).length;
   const completedHw = progress.filter(p => p.completed).length;
   const progressPct = totalHw > 0 ? Math.round((completedHw / totalHw) * 100) : 0;
 
@@ -224,22 +264,27 @@ export default function CoachingPortalPage() {
               <span className="text-sm font-medium">{completedHw}/{totalHw} tasks</span>
             </div>
             <Progress value={progressPct} className="h-3" />
-            <p className="text-xs text-muted-foreground mt-2">{progressPct}% complete</p>
+            <p className="text-xs text-muted-foreground mt-2">
+              {progressPct}% complete · {unlockedSessions} of {sessions.length} sessions unlocked
+            </p>
           </CardContent>
         </Card>
 
         {/* Sessions */}
-        <Accordion type="single" collapsible defaultValue={`session-${enrollment.current_session}`}>
+        <Accordion type="single" collapsible defaultValue={`session-${Math.min(enrollment.current_session, unlockedSessions)}`}>
           {sessions.map((session) => {
+            const isLocked = session.session_number > unlockedSessions;
             const sessionHw = getSessionHomework(session.id);
             const sessionProg = getSessionProgress(session.id);
             const allDone = sessionProg === 100 && sessionHw.length > 0;
 
             return (
-              <AccordionItem key={session.id} value={`session-${session.session_number}`}>
-                <AccordionTrigger className="hover:no-underline">
-                  <div className="flex items-center gap-3 text-left">
-                    {allDone ? (
+              <AccordionItem key={session.id} value={`session-${session.session_number}`} disabled={isLocked}>
+                <AccordionTrigger className="hover:no-underline" disabled={isLocked}>
+                  <div className={`flex items-center gap-3 text-left ${isLocked ? "opacity-50" : ""}`}>
+                    {isLocked ? (
+                      <Lock className="h-5 w-5 text-muted-foreground shrink-0" />
+                    ) : allDone ? (
                       <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
                     ) : (
                       <Circle className="h-5 w-5 text-muted-foreground shrink-0" />
@@ -247,92 +292,100 @@ export default function CoachingPortalPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold">Session {session.session_number}</span>
-                        <Badge variant={allDone ? "default" : "secondary"} className={allDone ? "bg-emerald-500 text-xs" : "text-xs"}>
-                          {allDone ? "Complete" : `${sessionProg}%`}
-                        </Badge>
+                        {isLocked ? (
+                          <Badge variant="outline" className="text-xs">
+                            Unlocks Week {session.session_number}
+                          </Badge>
+                        ) : (
+                          <Badge variant={allDone ? "default" : "secondary"} className={allDone ? "bg-emerald-500 text-xs" : "text-xs"}>
+                            {allDone ? "Complete" : `${sessionProg}%`}
+                          </Badge>
+                        )}
                       </div>
                       <p className="text-sm text-muted-foreground">{session.title}</p>
                     </div>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent>
-                  <div className="space-y-4 pl-8">
-                    {session.description && (
-                      <p className="text-sm text-muted-foreground">{session.description}</p>
-                    )}
+                {!isLocked && (
+                  <AccordionContent>
+                    <div className="space-y-4 pl-8">
+                      {session.description && (
+                        <p className="text-sm text-muted-foreground">{session.description}</p>
+                      )}
 
-                    {session.topics && session.topics.length > 0 && (
-                      <div>
-                        <h4 className="text-sm font-medium mb-2 flex items-center gap-1.5">
-                          <BookOpen className="h-4 w-4" /> Topics Covered
-                        </h4>
-                        <ul className="text-sm text-muted-foreground space-y-1">
-                          {session.topics.map((t, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <span className="text-primary mt-0.5">•</span> {t}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                      {session.topics && session.topics.length > 0 && (
+                        <div>
+                          <h4 className="text-sm font-medium mb-2 flex items-center gap-1.5">
+                            <BookOpen className="h-4 w-4" /> Topics Covered
+                          </h4>
+                          <ul className="text-sm text-muted-foreground space-y-1">
+                            {session.topics.map((t, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <span className="text-primary mt-0.5">•</span> {t}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
-                    {session.pdf_filename && (
-                      <Button variant="outline" size="sm" className="gap-2">
-                        <FileText className="h-4 w-4" />
-                        Download Handout
-                      </Button>
-                    )}
+                      {session.pdf_filename && (
+                        <Button variant="outline" size="sm" className="gap-2">
+                          <FileText className="h-4 w-4" />
+                          Download Handout
+                        </Button>
+                      )}
 
-                    {sessionHw.length > 0 && (
-                      <div className="space-y-3">
-                        <h4 className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-                          📋 Homework Assignments
-                        </h4>
-                        {sessionHw.map((hw) => (
-                          <Card key={hw.id} className="border-l-4 border-l-emerald-500/50">
-                            <CardContent className="pt-4 pb-4 space-y-3">
-                              <div className="flex items-start gap-3">
-                                <Checkbox
-                                  checked={isHwCompleted(hw.id)}
-                                  onCheckedChange={(checked) => toggleHomework(hw.id, !!checked)}
-                                  disabled={savingId === hw.id}
-                                  className="mt-0.5"
-                                />
-                                <div className="flex-1 min-w-0">
-                                  <p className={`text-sm font-medium ${isHwCompleted(hw.id) ? "line-through text-muted-foreground" : ""}`}>
-                                    {hw.title}
-                                  </p>
-                                  {hw.description && (
-                                    <p className="text-xs text-muted-foreground mt-1">{hw.description}</p>
-                                  )}
+                      {sessionHw.length > 0 && (
+                        <div className="space-y-3">
+                          <h4 className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                            📋 Homework Assignments
+                          </h4>
+                          {sessionHw.map((hw) => (
+                            <Card key={hw.id} className="border-l-4 border-l-emerald-500/50">
+                              <CardContent className="pt-4 pb-4 space-y-3">
+                                <div className="flex items-start gap-3">
+                                  <Checkbox
+                                    checked={isHwCompleted(hw.id)}
+                                    onCheckedChange={(checked) => toggleHomework(hw.id, !!checked)}
+                                    disabled={savingId === hw.id}
+                                    className="mt-0.5"
+                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <p className={`text-sm font-medium ${isHwCompleted(hw.id) ? "line-through text-muted-foreground" : ""}`}>
+                                      {hw.title}
+                                    </p>
+                                    {hw.description && (
+                                      <p className="text-xs text-muted-foreground mt-1">{hw.description}</p>
+                                    )}
+                                  </div>
+                                  {savingId === hw.id && <Loader2 className="h-4 w-4 animate-spin" />}
                                 </div>
-                                {savingId === hw.id && <Loader2 className="h-4 w-4 animate-spin" />}
-                              </div>
-                              <div className="pl-7">
-                                <Textarea
-                                  placeholder="Add notes, reflections, or questions..."
-                                  value={notes[hw.id] || ""}
-                                  onChange={(e) => setNotes(prev => ({ ...prev, [hw.id]: e.target.value }))}
-                                  className="text-xs min-h-[60px]"
-                                  rows={2}
-                                />
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => saveNotes(hw.id)}
-                                  disabled={savingId === hw.id}
-                                  className="mt-1 text-xs"
-                                >
-                                  Save Notes
-                                </Button>
-                              </div>
-                            </CardContent>
-                          </Card>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </AccordionContent>
+                                <div className="pl-7">
+                                  <Textarea
+                                    placeholder="Add notes, reflections, or questions..."
+                                    value={notes[hw.id] || ""}
+                                    onChange={(e) => setNotes(prev => ({ ...prev, [hw.id]: e.target.value }))}
+                                    className="text-xs min-h-[60px]"
+                                    rows={2}
+                                  />
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => saveNotes(hw.id)}
+                                    disabled={savingId === hw.id}
+                                    className="mt-1 text-xs"
+                                  >
+                                    Save Notes
+                                  </Button>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </AccordionContent>
+                )}
               </AccordionItem>
             );
           })}

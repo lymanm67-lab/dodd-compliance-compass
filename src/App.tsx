@@ -215,6 +215,7 @@ const RoleThanksPage = lazy(() => import("./pages/RoleThanksPage"));
 const RoleAdminConfigPage = lazy(() => import("./pages/RoleAdminConfigPage"));
 const ResourceLeadMagnetPage = lazy(() => import("./pages/ResourceLeadMagnetPage"));
 const CoachingPortalPage = lazy(() => import("./pages/CoachingPortalPage"));
+const CoachingManagerPage = lazy(() => import("./pages/CoachingManagerPage"));
 
 // Lazy-loaded legal pages with named exports
 const TermsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
@@ -494,6 +495,7 @@ function AnimatedRoutes() {
                 <Route path="/consulting" element={<ConsultingLandingPage />} />
                 <Route path="/roadmap" element={<PlatformRoadmapPage />} />
                 <Route path="/coaching-portal" element={<CoachingPortalPage />} />
+                <Route path="/coaching-manager" element={<CoachingManagerPage />} />
                 
                 {/* ODH/ODJFS Integration */}
                 <Route path="/odh-licensure" element={<ODHLicensurePage />} />
