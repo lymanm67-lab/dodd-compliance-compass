@@ -433,6 +433,11 @@ export const pagesSEO = {
     description: "Expert articles on Ohio DODD compliance, DSP management, billing best practices, and provider agency operations from FocusOS.",
     keywords: "DODD compliance blog, Ohio DD provider articles, DSP management tips, compliance insights",
   },
+  expenseTracker: {
+    title: "Smart Expense Tracker & Receipt Scanner",
+    description: "AI-powered receipt scanning, budget builder, and financial reports for Ohio HCBS providers. Snap receipts, auto-categorize expenses, and generate P&L reports instantly.",
+    keywords: "HCBS expense tracking, receipt scanner, agency budget tool, provider expense management, financial reports, AI receipt scanning, DD agency expenses, home health expense tracker",
+  },
 };
 
 // Helper component for common page SEO patterns
