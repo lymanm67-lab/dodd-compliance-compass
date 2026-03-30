@@ -61,7 +61,7 @@ function hasAccessToTier(userTier: SubscriptionTier, requiredTier?: FeatureTier)
 
 export function AppSidebar() {
   const location = useLocation();
-  const { user, signOut } = useAuth();
+  const { user, signOut, isAdmin } = useAuth();
   const { isDemoMode } = useDemo();
   const { isPresentationMode, isPageVisibleInPresentation, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
