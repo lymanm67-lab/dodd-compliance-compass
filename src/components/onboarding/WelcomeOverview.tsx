@@ -279,6 +279,7 @@ export function WelcomeOverview({ onComplete, defaultExpanded = true }: WelcomeO
 
   const handleRestart = useCallback(() => {
     isSpeakingRef.current = false;
+    playbackRef.current?.stop();
     window.speechSynthesis?.cancel();
     setIsPlaying(false);
     setCurrentScene(0);
