@@ -34,6 +34,7 @@ interface ProgramInfo {
 
 export default function CoachingManagerPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [program, setProgram] = useState<ProgramInfo | null>(null);
   const [enrollments, setEnrollments] = useState<EnrollmentWithProgress[]>([]);
   const [loading, setLoading] = useState(true);
