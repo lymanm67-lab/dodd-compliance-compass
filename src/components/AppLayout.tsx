@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { AppHeader } from "@/components/AppHeader";
 import { AppSidebar } from "@/components/AppSidebar";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { DateTimeDisplay } from "@/components/DateTimeDisplay";
 import { PresentationModeBanner } from "@/components/PresentationModeBanner";
