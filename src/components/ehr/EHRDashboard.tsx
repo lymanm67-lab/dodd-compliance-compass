@@ -83,7 +83,7 @@ export function EHRDashboard() {
   };
 
   if (loading) {
-    return <div className="flex items-center justify-center p-8">Loading EHR data...</div>;
+    return <InlineLoadingState message="Loading EHR data..." />;
   }
 
   return (

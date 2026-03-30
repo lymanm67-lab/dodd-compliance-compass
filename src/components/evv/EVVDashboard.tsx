@@ -111,7 +111,7 @@ export function EVVDashboard() {
   };
 
   if (loading) {
-    return <div className="flex items-center justify-center p-8">Loading dashboard...</div>;
+    return <InlineLoadingState message="Loading dashboard..." />;
   }
 
   return (
