@@ -62,6 +62,7 @@ export const routeConfigs: RouteConfig[] = [
   { path: '/digital-labor', changefreq: 'monthly', priority: 0.8, category: 'features' },
   { path: '/waiver-comparison', changefreq: 'monthly', priority: 0.8, category: 'features' },
   { path: '/receipt-scanning', changefreq: 'monthly', priority: 0.8, category: 'features' },
+  { path: '/expenses', changefreq: 'weekly', priority: 0.8, category: 'features' },
 
   // Enterprise Features (Phase 1-4)
   { path: '/multi-location', changefreq: 'monthly', priority: 0.8, category: 'features' },

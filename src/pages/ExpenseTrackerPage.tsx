@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SEOHead } from "@/components/SEOHead";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -11,7 +12,9 @@ import {
   Volume2,
   Lock,
   FlaskConical,
-  PiggyBank
+  PiggyBank,
+  Play,
+  X
 } from "lucide-react";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
 import { ExpenseCategories } from "@/components/expenses/ExpenseCategories";
@@ -36,6 +39,7 @@ export default function ExpenseTrackerPage() {
   const [activeTab, setActiveTab] = useState("scan");
   const [providerType] = useState("general");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
 
   const handleDemoToggle = (enabled: boolean) => {
@@ -87,6 +91,12 @@ export default function ExpenseTrackerPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="Smart Expense Tracker & Receipt Scanner"
+        description="AI-powered receipt scanning, budget builder, and financial reports for Ohio HCBS providers."
+        keywords="HCBS expense tracking, receipt scanner, agency budget tool, provider expense management"
+        url="/expenses"
+      />
       <main className="container mx-auto px-4 py-8">
         {/* Demo Mode TTS Instructions */}
         <ExpenseTrackerTTSInstructions autoPlay={false} />
@@ -162,6 +172,55 @@ export default function ExpenseTrackerPage() {
               : "Track expenses • Upgrade for AI scanning"}
           </p>
         </div>
+
+        {/* Video Overview Card */}
+        {!showVideo ? (
+          <Card className="mb-6 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20 cursor-pointer hover:border-primary/40 transition-colors" onClick={() => setShowVideo(true)}>
+            <CardContent className="py-4 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <Play className="h-5 w-5 text-primary ml-0.5" />
+              </div>
+              <div>
+                <p className="font-semibold text-sm text-foreground">Quick Start: Expense Tracker Overview</p>
+                <p className="text-xs text-muted-foreground">Learn how receipt scanning → budgets → reports work together • 2 min</p>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="mb-6 border-primary/20">
+            <CardContent className="py-4">
+              <div className="flex items-center justify-between mb-3">
+                <p className="font-semibold text-sm text-foreground">Expense Tracker Overview</p>
+                <Button variant="ghost" size="sm" onClick={() => setShowVideo(false)}>
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="aspect-video rounded-lg bg-muted overflow-hidden">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0"
+                  title="Expense Tracker Overview"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-3 text-center text-xs text-muted-foreground">
+                <div className="p-2 rounded-md bg-muted/50">
+                  <Receipt className="h-4 w-4 mx-auto mb-1 text-primary" />
+                  <span>Scan Receipts</span>
+                </div>
+                <div className="p-2 rounded-md bg-muted/50">
+                  <PiggyBank className="h-4 w-4 mx-auto mb-1 text-primary" />
+                  <span>Build Budgets</span>
+                </div>
+                <div className="p-2 rounded-md bg-muted/50">
+                  <TrendingUp className="h-4 w-4 mx-auto mb-1 text-primary" />
+                  <span>Live Reports</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid">

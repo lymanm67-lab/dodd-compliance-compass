@@ -73,11 +73,11 @@ const featureGroups = [
     title: "AI-Powered Expense Tracking",
     icon: Receipt,
     color: "from-accent to-primary",
-    link: "/receipt-scanning",
+    link: "/expenses",
     features: [
       { icon: Sparkles, text: "Snap a receipt, AI extracts vendor, amount, date instantly" },
-      { icon: PieChart, text: "Provider-specific categories with tax guidance" },
-      { icon: FileText, text: "Generate P&L, Cash Flow reports in one click" }
+      { icon: PieChart, text: "Build budgets from templates, track actuals in real-time" },
+      { icon: FileText, text: "Generate P&L, Cash Flow reports — auto-refresh on new receipts" }
     ]
   },
   {
