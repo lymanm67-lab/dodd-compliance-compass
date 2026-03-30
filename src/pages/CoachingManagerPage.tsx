@@ -279,6 +279,14 @@ export default function CoachingManagerPage() {
                       </div>
                       <Progress value={pct} className="h-2" />
                       <p className="text-xs text-muted-foreground mt-1">{pct}% complete</p>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => navigate(`/coaching-room/${enrollment.id}/${enrollment.current_session}`)}
+                        className="mt-3 gap-2"
+                      >
+                        <Video className="h-4 w-4" /> Open Coaching Room
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
