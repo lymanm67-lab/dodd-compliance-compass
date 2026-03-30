@@ -484,6 +484,11 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           </div>
 
           {/* ═══════════════════════════════════════════════════════════════════
+              SMART ACTION ITEMS - Deadline-based priorities
+          ═══════════════════════════════════════════════════════════════════ */}
+          <SmartActionItems />
+
+          {/* ═══════════════════════════════════════════════════════════════════
               SECTION 2: YOUR JOURNEY - The Roadmap to Success
           ═══════════════════════════════════════════════════════════════════ */}
           <div className="mb-8" data-tour="command-journey">
