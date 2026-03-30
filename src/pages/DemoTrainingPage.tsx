@@ -44,6 +44,7 @@ import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { toast } from "@/hooks/use-toast";
+import { WelcomeOverview } from "@/components/onboarding/WelcomeOverview";
 
 // ─── Step definitions ─────────────────────────────────────────
 interface TrainingStep {
@@ -396,6 +397,8 @@ export default function DemoTrainingPage() {
 
         {/* Steps */}
         <div className="space-y-4">
+          {/* Step 0: Welcome Overview */}
+          <WelcomeOverview onComplete={() => setExpandedStep(1)} />
           {TRAINING_STEPS.map((step) => {
             const Icon = step.icon;
             const isExpanded = expandedStep === step.number;
