@@ -22,7 +22,7 @@ import { ReEngagementNudge } from "@/components/ReEngagementNudge";
 import { OnboardingTour } from "@/components/OnboardingTour";
 import { PushNotificationOptIn } from "@/components/PushNotificationOptIn";
 import { RateReviewPrompt } from "@/components/RateReviewPrompt";
-import { KeyboardShortcutsModal } from "@/components/KeyboardShortcutsModal";
+import { CommandPalette } from "@/components/CommandPalette";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { useSessionTimeout } from "@/hooks/useSessionTimeout";
