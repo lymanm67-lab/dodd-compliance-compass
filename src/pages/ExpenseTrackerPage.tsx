@@ -39,6 +39,7 @@ export default function ExpenseTrackerPage() {
   const [activeTab, setActiveTab] = useState("scan");
   const [providerType] = useState("general");
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
 
   const handleDemoToggle = (enabled: boolean) => {
