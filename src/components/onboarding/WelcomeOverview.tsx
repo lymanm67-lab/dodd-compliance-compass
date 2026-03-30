@@ -449,6 +449,7 @@ export function WelcomeOverview({ onComplete, defaultExpanded = true }: WelcomeO
                 onClick={() => {
                   setCurrentScene(i);
                   if (isPlaying) {
+                    playbackRef.current?.stop();
                     window.speechSynthesis?.cancel();
                     setTimeout(() => speakScene(i), 200);
                   }
