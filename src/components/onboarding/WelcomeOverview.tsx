@@ -268,6 +268,7 @@ export function WelcomeOverview({ onComplete, defaultExpanded = true }: WelcomeO
   const handlePlay = useCallback(async () => {
     if (isPlaying) {
       isSpeakingRef.current = false;
+      playbackRef.current?.stop();
       window.speechSynthesis?.cancel();
       setIsPlaying(false);
       return;
