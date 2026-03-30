@@ -164,7 +164,7 @@ export default function ExpenseTrackerPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
+          <TabsList className="grid w-full grid-cols-5 lg:w-auto lg:inline-grid">
             <TabsTrigger value="scan" className="gap-2">
               <Receipt className="h-4 w-4" />
               <span className="hidden sm:inline">Scan</span>
@@ -172,6 +172,10 @@ export default function ExpenseTrackerPage() {
             <TabsTrigger value="expenses" className="gap-2">
               <TrendingUp className="h-4 w-4" />
               <span className="hidden sm:inline">Expenses</span>
+            </TabsTrigger>
+            <TabsTrigger value="budget" className="gap-2">
+              <PiggyBank className="h-4 w-4" />
+              <span className="hidden sm:inline">Budget</span>
             </TabsTrigger>
             <TabsTrigger value="categories" className="gap-2">
               <FolderOpen className="h-4 w-4" />
