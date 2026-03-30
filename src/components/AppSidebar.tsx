@@ -126,6 +126,7 @@ export function AppSidebar() {
           <button
             onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }))}
             className="mx-2 mb-2 flex items-center gap-2 px-3 py-1.5 text-xs text-muted-foreground bg-sidebar-accent/50 hover:bg-sidebar-accent rounded-md border border-sidebar-border transition-colors"
+            data-tour="search-trigger"
           >
             <Search className="h-3.5 w-3.5" />
             <span className="flex-1 text-left">Search...</span>
