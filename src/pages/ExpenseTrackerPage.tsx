@@ -196,12 +196,14 @@ export default function ExpenseTrackerPage() {
                 </Button>
               </div>
               <div className="aspect-video rounded-lg bg-muted overflow-hidden">
-                <iframe
-                  className="w-full h-full"
-                  src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0"
+                <video
+                  className="w-full h-full object-cover"
+                  src="/expense-tracker-overview.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                   title="Expense Tracker Overview"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
                 />
               </div>
               <div className="mt-3 grid grid-cols-3 gap-3 text-center text-xs text-muted-foreground">
