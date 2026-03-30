@@ -970,6 +970,267 @@ export type Database = {
         }
         Relationships: []
       }
+      coaching_enrollments: {
+        Row: {
+          client_email: string | null
+          client_name: string | null
+          client_user_id: string
+          coach_id: string
+          current_session: number | null
+          enrolled_at: string | null
+          id: string
+          invite_code: string
+          program_id: string
+          status: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          client_email?: string | null
+          client_name?: string | null
+          client_user_id: string
+          coach_id: string
+          current_session?: number | null
+          enrolled_at?: string | null
+          id?: string
+          invite_code: string
+          program_id: string
+          status?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          client_email?: string | null
+          client_name?: string | null
+          client_user_id?: string
+          coach_id?: string
+          current_session?: number | null
+          enrolled_at?: string | null
+          id?: string
+          invite_code?: string
+          program_id?: string
+          status?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coaching_enrollments_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "coaching_programs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coaching_homework: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          session_id: string
+          sort_order: number | null
+          title: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          session_id: string
+          sort_order?: number | null
+          title: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          session_id?: string
+          sort_order?: number | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coaching_homework_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "coaching_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coaching_homework_progress: {
+        Row: {
+          completed: boolean | null
+          completed_at: string | null
+          created_at: string | null
+          enrollment_id: string
+          file_path: string | null
+          homework_id: string
+          id: string
+          notes: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string | null
+          enrollment_id: string
+          file_path?: string | null
+          homework_id: string
+          id?: string
+          notes?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string | null
+          enrollment_id?: string
+          file_path?: string | null
+          homework_id?: string
+          id?: string
+          notes?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coaching_homework_progress_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "coaching_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coaching_homework_progress_homework_id_fkey"
+            columns: ["homework_id"]
+            isOneToOne: false
+            referencedRelation: "coaching_homework"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coaching_programs: {
+        Row: {
+          coach_id: string
+          created_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean | null
+          title: string
+          total_sessions: number
+          updated_at: string | null
+        }
+        Insert: {
+          coach_id: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          title: string
+          total_sessions?: number
+          updated_at?: string | null
+        }
+        Update: {
+          coach_id?: string
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          title?: string
+          total_sessions?: number
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      coaching_session_notes: {
+        Row: {
+          coach_feedback: string | null
+          completed_at: string | null
+          created_at: string | null
+          enrollment_id: string
+          id: string
+          notes: string | null
+          session_completed: boolean | null
+          session_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          coach_feedback?: string | null
+          completed_at?: string | null
+          created_at?: string | null
+          enrollment_id: string
+          id?: string
+          notes?: string | null
+          session_completed?: boolean | null
+          session_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          coach_feedback?: string | null
+          completed_at?: string | null
+          created_at?: string | null
+          enrollment_id?: string
+          id?: string
+          notes?: string | null
+          session_completed?: boolean | null
+          session_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coaching_session_notes_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "coaching_enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coaching_session_notes_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "coaching_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      coaching_sessions: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          pdf_filename: string | null
+          program_id: string
+          session_number: number
+          title: string
+          topics: string[] | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          pdf_filename?: string | null
+          program_id: string
+          session_number: number
+          title: string
+          topics?: string[] | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          pdf_filename?: string | null
+          program_id?: string
+          session_number?: number
+          title?: string
+          topics?: string[] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coaching_sessions_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "coaching_programs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       community_directory_listings: {
         Row: {
           company: string | null
