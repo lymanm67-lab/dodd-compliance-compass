@@ -32,7 +32,7 @@ await renderMedia({
   composition,
   serveUrl: bundled,
   codec: "h264",
-  outputLocation: "/mnt/documents/expense-tracker-overview.mp4",
+  outputLocation: "/mnt/documents/focusos-onboarding-overview.mp4",
   puppeteerInstance: browser,
   muted: true,
   concurrency: 1,
