@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Users, Calendar, FileCheck, PenLine, WifiOff } from "lucide-react";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
