@@ -42,6 +42,7 @@ import { PushNotificationPrefs } from "@/components/dashboard/PushNotificationPr
 import { QuickStatsWidget } from "@/components/dashboard/QuickStatsWidget";
 import { MiniCalendarWidget } from "@/components/dashboard/MiniCalendarWidget";
 import { HowItWorksTTSBanner } from "@/components/dashboard/HowItWorksTTSBanner";
+import { SmartActionItems } from "@/components/dashboard/SmartActionItems";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
