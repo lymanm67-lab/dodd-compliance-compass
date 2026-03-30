@@ -116,8 +116,9 @@ export const navCategories: NavCategory[] = [
 
       // Finance & People
       { href: "/billing", label: "1. Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
-      { href: "/hr-hub", label: "2. HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
-      { href: "https://www.focusoshr.com", label: "3. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
+      { href: "/expenses", label: "2. Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Business" },
+      { href: "/hr-hub", label: "3. HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
+      { href: "https://www.focusoshr.com", label: "4. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
 
       // Daily Tools
       { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
