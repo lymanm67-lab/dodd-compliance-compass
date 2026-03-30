@@ -1,4 +1,4 @@
-// App router v1.3.0 - force fresh preview
+// App router v1.3.1 - runtime keyed to build ID for fresh preview remounts
 import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -72,6 +72,7 @@ const LegalPages = lazy(() => import("./pages/LegalPages").then(m => ({ default:
 const IPDocumentationPage = lazy(() => import("./pages/IPDocumentationPage"));
 const TrademarkTrackingPage = lazy(() => import("./pages/TrademarkTrackingPage"));
 import { TrademarkSplashScreen } from "./components/TrademarkSplashScreen";
+declare const __APP_BUILD_ID__: string;
 
 // Legacy/Other pages
 const SnapshotPage = lazy(() => import("./pages/SnapshotPage"));
@@ -540,7 +541,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <TrademarkSplashScreen />
-        <BrowserRouter>
+        <BrowserRouter key={__APP_BUILD_ID__}>
           <TooltipProvider>
             <AnalyticsProvider>
               <AuthProvider>
