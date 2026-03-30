@@ -288,6 +288,7 @@ export function WelcomeOverview({ onComplete, defaultExpanded = true }: WelcomeO
   }, []);
 
   const handleSkip = useCallback(() => {
+    playbackRef.current?.stop();
     window.speechSynthesis?.cancel();
     setIsPlaying(false);
     if (currentScene < WELCOME_SCENES.length - 1) {
