@@ -113,6 +113,7 @@ const AdminEmailAnalyticsPage = lazy(() => import("./pages/AdminEmailAnalyticsPa
 const AdminMultiStatePage = lazy(() => import("./pages/AdminMultiStatePage"));
 const AdminLandingPagesPage = lazy(() => import("./pages/AdminLandingPagesPage"));
 const AdminOnboardingGuidePage = lazy(() => import("./pages/AdminOnboardingGuidePage"));
+const AdminCommandCenter = lazy(() => import("./pages/AdminCommandCenter"));
 const ScaleEffectBlueprintPage = lazy(() => import("./pages/ScaleEffectBlueprintPage"));
 const SubscriptionSuccessPage = lazy(() => import("./pages/SubscriptionSuccessPage"));
 const WebinarPage = lazy(() => import("./pages/WebinarPage"));
@@ -438,6 +439,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/expansion" element={<ProtectedAdminRoute><AdminMultiStatePage /></ProtectedAdminRoute>} />
                 <Route path="/admin/landing-pages" element={<ProtectedAdminRoute><AdminLandingPagesPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/onboarding-guide" element={<ProtectedAdminRoute><AdminOnboardingGuidePage /></ProtectedAdminRoute>} />
+                <Route path="/admin/command-center" element={<ProtectedAdminRoute><AdminCommandCenter /></ProtectedAdminRoute>} />
                 
                 {/* Public pages */}
                 {/* /welcome is handled as an authenticated route above */}
