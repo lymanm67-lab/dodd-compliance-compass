@@ -720,7 +720,8 @@ export function OnboardingWizard({ onComplete, isRetake = false, editingProfileI
             Welcome to FocusOS™
           </CardTitle>
           <CardDescription className="space-y-2">
-            <span className="block text-base">The Compliance Operating System for Ohio HCBS Providers</span>
+            <span className="block text-base font-medium text-primary/80">Who are you? — Define your agency identity</span>
+            <span className="block text-sm">The Compliance Operating System for Ohio HCBS Providers</span>
             {providerConfig && (
               <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium ${providerConfig.bgColor} ${providerConfig.color} mt-2 shadow-sm`}>
                 <providerConfig.icon className="w-4 h-4" />
