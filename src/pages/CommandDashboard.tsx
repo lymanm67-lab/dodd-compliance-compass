@@ -619,7 +619,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           )}
 
           {/* Quick Actions - Collapsible */}
-          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6" data-demo="quick-actions-section">
+          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6" data-demo="quick-actions-section" data-tour="quick-actions">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-lg font-semibold text-foreground">Quick Actions</h2>
               <CollapsibleTrigger asChild>
