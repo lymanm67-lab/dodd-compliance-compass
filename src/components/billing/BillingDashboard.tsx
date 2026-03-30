@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DollarSign, CheckCircle2, AlertTriangle, TrendingUp, Clock } from "lucide-react";
