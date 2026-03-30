@@ -28,6 +28,7 @@ import { useDemo } from "@/contexts/DemoContext";
 import { demoExpenses, demoExpenseSummary, demoExpenseCategories } from "@/data/demoExpenseData";
 import { toast } from "sonner";
 import { ExpenseTrackerTTSInstructions } from "@/components/ExpenseTrackerTTSInstructions";
+import { BudgetBuilder } from "@/components/expenses/BudgetBuilder";
 
 export default function ExpenseTrackerPage() {
   const { user, loading } = useAuth();
