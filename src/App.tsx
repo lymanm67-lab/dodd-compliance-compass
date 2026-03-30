@@ -566,12 +566,14 @@ const App = () => (
                             <HIPAAComplianceGate>
                               <AnimatedRoutes />
                             </HIPAAComplianceGate>
-                            <FloGlobalCoach />
-                            <ExitIntentPopup />
-                            <ReEngagementNudge />
-                            <OnboardingTour />
-                            <PushNotificationOptIn />
-                            <RateReviewPrompt />
+                            <Suspense fallback={null}>
+                              <FloGlobalCoach />
+                              <ExitIntentPopup />
+                              <ReEngagementNudge />
+                              <OnboardingTour />
+                              <PushNotificationOptIn />
+                              <RateReviewPrompt />
+                            </Suspense>
                             <CommandPalette />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
