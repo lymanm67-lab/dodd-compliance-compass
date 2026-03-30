@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { useAuth } from "@/hooks/useAuth";
+import { syncReceiptToBudget } from "@/lib/budgetSync";
 import { CategoryManager } from "./CategoryManager";
 
 interface ExtractedData {
@@ -534,6 +535,17 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
 
       if (insertError) throw insertError;
       
+      // Phase 4: Auto-sync to budget actuals
+      const catName = queuedReceipt.selectedCategoryId
+        ? categories.find(c => c.id === queuedReceipt.selectedCategoryId)?.name || ed.category_suggestion
+        : ed.category_suggestion;
+      await syncReceiptToBudget(
+        user.id,
+        catName || null,
+        ed.total_amount,
+        ed.receipt_date || new Date().toISOString().split("T")[0]
+      );
+
       // Remove from queue
       setReceiptQueue(prev => prev.filter(r => r.id !== queuedReceipt.id));
       toast.success(`Saved: ${ed.vendor_name} — $${ed.total_amount}`);
@@ -632,8 +644,19 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
 
       if (insertError) throw insertError;
 
-      toast.success("Receipt saved successfully!");
-      speakText("Receipt saved. You can view it in your Expenses tab.");
+      // Phase 4: Auto-sync to budget actuals
+      const categoryName = selectedCategoryId 
+        ? categories.find(c => c.id === selectedCategoryId)?.name || extractedData.category_suggestion
+        : extractedData.category_suggestion;
+      await syncReceiptToBudget(
+        user.id,
+        categoryName || null,
+        extractedData.total_amount,
+        extractedData.receipt_date || new Date().toISOString().split("T")[0]
+      );
+
+      toast.success("Receipt saved & budget updated!");
+      speakText("Receipt saved and budget updated automatically.");
       
       if (onReceiptProcessed) {
         onReceiptProcessed(extractedData, fileName);

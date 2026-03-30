@@ -64,6 +64,32 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
     }
   }, [user, period]);
 
+  // Phase 4: Real-time refresh when new expenses land
+  useEffect(() => {
+    if (!user) return;
+
+    const channel = supabase
+      .channel("expense-receipts-realtime")
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "expense_receipts",
+          filter: `user_id=eq.${user.id}`,
+        },
+        () => {
+          // Auto-refresh reports when a new receipt is saved
+          fetchReportData();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, period]);
+
   const fetchReportData = async () => {
     setLoading(true);
     try {
