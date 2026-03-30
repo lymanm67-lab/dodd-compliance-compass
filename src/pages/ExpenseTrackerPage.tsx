@@ -59,7 +59,7 @@ export default function ExpenseTrackerPage() {
   const hasExportsAccess = hasFeatureAccess("expense_tracker_exports") || isDemoMode;
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <AuthLoadingState variant="dashboard" />;
   }
 
   // Allow access in demo mode without auth

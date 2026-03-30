@@ -327,7 +327,7 @@ export default function ODHLicensurePage() {
               const displayLicenses = isDemoMode ? DEMO_ODH_LICENSES as any[] : licenses;
               
               if (isLoading && !isDemoMode) {
-                return <div className="text-center py-8 text-muted-foreground">Loading...</div>;
+                return <InlineLoadingState message="Loading licenses..." />;
               }
               
               if (displayLicenses.length === 0) {

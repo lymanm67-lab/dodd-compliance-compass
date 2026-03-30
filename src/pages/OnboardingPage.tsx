@@ -113,11 +113,7 @@ export default function OnboardingPage() {
 
   // Show loading state
   if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
-      </div>
-    );
+    return <AuthLoadingState variant="minimal" />;
   }
 
   // Show wizard if needed

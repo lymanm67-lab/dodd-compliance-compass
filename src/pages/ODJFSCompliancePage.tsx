@@ -383,7 +383,7 @@ export default function ODJFSCompliancePage() {
               
               <TabsContent value={activeTab}>
                 {isLoading ? (
-                  <div className="text-center py-8 text-muted-foreground">Loading...</div>
+                  <InlineLoadingState message="Loading compliance events..." />
                 ) : filteredEvents.length === 0 ? (
                   <div className="text-center py-12">
                     <Calendar className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
