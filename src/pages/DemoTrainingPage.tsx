@@ -149,11 +149,11 @@ const TRAINING_STEPS: TrainingStep[] = [
     borderColor: "border-indigo-500/30",
     route: "/sustaining-agency",
     features: [
+      { label: "Leadership", href: "/leadership", icon: Compass, iconColor: "text-indigo-500" },
       { label: "Growth Playbook", href: "/sustaining-agency", icon: BarChart3, iconColor: "text-teal-500" },
       { label: "Client Acquisition", href: "/client-acquisition", icon: UserSearch, iconColor: "text-lime-500" },
       { label: "Outreach Pipeline", href: "/outreach", icon: Mail, iconColor: "text-blue-500" },
       { label: "Referral CRM", href: "/referral-management", icon: Users, iconColor: "text-pink-500" },
-      { label: "Leadership", href: "/leadership", icon: Compass, iconColor: "text-indigo-500" },
     ],
     ttsScript: `Step 6: Growth and Outreach. Once your agency is stable, it's time to grow. The Growth Playbook teaches you how to scale from 1 to 5 to 20 clients and beyond. Client Acquisition helps you find and onboard new individuals. The Outreach Pipeline automates your lead follow-up with email, SMS, and voice sequences. The Referral C-R-M tracks your referral sources and relationships. And the Leadership module helps you develop your management skills and build a team that can operate without you.`,
   },
