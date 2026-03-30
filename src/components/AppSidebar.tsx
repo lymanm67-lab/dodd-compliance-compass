@@ -61,7 +61,7 @@ function hasAccessToTier(userTier: SubscriptionTier, requiredTier?: FeatureTier)
 
 export function AppSidebar() {
   const location = useLocation();
-  const { user, signOut } = useAuth();
+  const { user, signOut, isAdmin } = useAuth();
   const { isDemoMode } = useDemo();
   const { isPresentationMode, isPageVisibleInPresentation, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
@@ -75,8 +75,11 @@ export function AppSidebar() {
   const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
   const { hasNew: hasNewChangelog, markSeen: markChangelogSeen } = useChangelogBadge();
 
-  // Filter navigation categories based on presentation mode AND provider type
+  // Filter navigation categories based on presentation mode, provider type, AND admin role
   const filteredCategories = navCategories.map(category => {
+    // Hide admin-only categories from non-admins
+    if (category.adminOnly && !isAdmin) return null;
+
     if (category.href) {
       if (!isPageVisibleInPresentation(category.href)) return null;
       if (!isRouteVisibleForProvider(category.href, effectiveProviderType)) return null;
