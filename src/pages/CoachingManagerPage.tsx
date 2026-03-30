@@ -1,0 +1,290 @@
+import { useState, useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { CheckCircle2, Circle, Copy, GraduationCap, Loader2, Plus, Trophy, Users } from "lucide-react";
+import { toast } from "sonner";
+import { Helmet } from "react-helmet-async";
+
+interface EnrollmentWithProgress {
+  id: string;
+  client_name: string | null;
+  client_email: string | null;
+  invite_code: string;
+  status: string;
+  current_session: number;
+  enrolled_at: string;
+  completedTasks: number;
+  totalTasks: number;
+}
+
+interface ProgramInfo {
+  id: string;
+  title: string;
+  total_sessions: number;
+}
+
+export default function CoachingManagerPage() {
+  const { user } = useAuth();
+  const [program, setProgram] = useState<ProgramInfo | null>(null);
+  const [enrollments, setEnrollments] = useState<EnrollmentWithProgress[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [newEmail, setNewEmail] = useState("");
+  const [creating, setCreating] = useState(false);
+
+  useEffect(() => {
+    if (user) loadData();
+  }, [user]);
+
+  async function loadData() {
+    try {
+      // Get coach's program
+      const { data: programs } = await supabase
+        .from("coaching_programs")
+        .select("*")
+        .eq("coach_id", user!.id)
+        .eq("is_active", true)
+        .limit(1);
+
+      if (!programs || programs.length === 0) {
+        setLoading(false);
+        return;
+      }
+      const prog = programs[0] as ProgramInfo;
+      setProgram(prog);
+
+      // Get enrollments
+      const { data: enrollData } = await supabase
+        .from("coaching_enrollments")
+        .select("*")
+        .eq("coach_id", user!.id)
+        .order("enrolled_at", { ascending: false });
+
+      if (!enrollData) {
+        setLoading(false);
+        return;
+      }
+
+      // Get all homework for this program
+      const { data: sessionsData } = await supabase
+        .from("coaching_sessions")
+        .select("id")
+        .eq("program_id", prog.id);
+      
+      const sessionIds = (sessionsData || []).map((s: any) => s.id);
+      
+      const { data: hwData } = await supabase
+        .from("coaching_homework")
+        .select("id, session_id")
+        .in("session_id", sessionIds.length > 0 ? sessionIds : ["none"]);
+      
+      const totalTasks = (hwData || []).length;
+
+      // Get progress for each enrollment
+      const enriched: EnrollmentWithProgress[] = await Promise.all(
+        enrollData.map(async (e: any) => {
+          const { data: progData } = await supabase
+            .from("coaching_homework_progress")
+            .select("completed")
+            .eq("enrollment_id", e.id);
+          
+          const completedTasks = (progData || []).filter((p: any) => p.completed).length;
+          
+          return {
+            ...e,
+            completedTasks,
+            totalTasks,
+          };
+        })
+      );
+
+      setEnrollments(enriched);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function createInvite() {
+    if (!program || !newName || !newEmail) {
+      toast.error("Name and email are required");
+      return;
+    }
+    setCreating(true);
+    try {
+      const inviteCode = `${newName.split(" ")[0].toUpperCase()}-ALA-${Date.now().toString(36).toUpperCase()}`;
+      
+      const { error } = await supabase.from("coaching_enrollments").insert({
+        program_id: program.id,
+        client_user_id: "00000000-0000-0000-0000-000000000000",
+        coach_id: user!.id,
+        invite_code: inviteCode,
+        client_name: newName,
+        client_email: newEmail,
+        status: "active",
+        current_session: 1,
+      });
+
+      if (error) throw error;
+      
+      toast.success(`Invite created for ${newName}! They'll auto-link when they sign up with ${newEmail}`);
+      setNewName("");
+      setNewEmail("");
+      setInviteOpen(false);
+      loadData();
+    } catch (err: any) {
+      toast.error(err.message || "Failed to create invite");
+    } finally {
+      setCreating(false);
+    }
+  }
+
+  function copyPortalLink() {
+    const url = `${window.location.origin}/coaching-portal`;
+    navigator.clipboard.writeText(url);
+    toast.success("Portal link copied!");
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!program) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6">
+        <Card className="max-w-md w-full text-center">
+          <CardContent className="pt-8 pb-8 space-y-4">
+            <GraduationCap className="h-12 w-12 mx-auto text-muted-foreground" />
+            <h2 className="text-xl font-semibold">No Coaching Program Found</h2>
+            <p className="text-muted-foreground text-sm">
+              You don't have an active coaching program set up yet.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <Helmet>
+        <title>Coaching Manager | FocusOS</title>
+      </Helmet>
+      <div className="max-w-5xl mx-auto p-4 md:p-6 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+              <Users className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold">Coaching Manager</h1>
+              <p className="text-muted-foreground text-sm">{program.title} · {enrollments.length} client{enrollments.length !== 1 ? "s" : ""}</p>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={copyPortalLink} className="gap-2">
+              <Copy className="h-4 w-4" /> Copy Portal Link
+            </Button>
+            <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
+              <DialogTrigger asChild>
+                <Button size="sm" className="gap-2">
+                  <Plus className="h-4 w-4" /> Invite Client
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Invite New Coaching Client</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <div>
+                    <Label>Client Name</Label>
+                    <Input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Donika Christian" />
+                  </div>
+                  <div>
+                    <Label>Client Email</Label>
+                    <Input value={newEmail} onChange={e => setNewEmail(e.target.value)} placeholder="client@email.com" type="email" />
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    When the client signs up for FocusOS using this email, they'll automatically see their coaching portal with homework assignments.
+                  </p>
+                  <Button onClick={createInvite} disabled={creating} className="w-full">
+                    {creating ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                    Create Enrollment
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </div>
+
+        {/* Client Cards */}
+        {enrollments.length === 0 ? (
+          <Card>
+            <CardContent className="pt-8 pb-8 text-center">
+              <p className="text-muted-foreground">No clients enrolled yet. Click "Invite Client" to get started.</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid gap-4">
+            {enrollments.map((enrollment) => {
+              const pct = enrollment.totalTasks > 0 ? Math.round((enrollment.completedTasks / enrollment.totalTasks) * 100) : 0;
+              const isLinked = enrollment.id && !enrollment.id.startsWith("00000000");
+              
+              return (
+                <Card key={enrollment.id}>
+                  <CardContent className="pt-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                          <GraduationCap className="h-5 w-5 text-primary" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold">{enrollment.client_name || "Unknown"}</h3>
+                          <p className="text-sm text-muted-foreground">{enrollment.client_email}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Badge variant={enrollment.status === "active" ? "default" : "secondary"}>
+                          {enrollment.status}
+                        </Badge>
+                        <Badge variant="outline" className="text-xs">
+                          Session {enrollment.current_session}/{program.total_sessions}
+                        </Badge>
+                      </div>
+                    </div>
+                    <div className="mt-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-muted-foreground flex items-center gap-1.5">
+                          <Trophy className="h-4 w-4 text-amber-500" />
+                          Homework Progress
+                        </span>
+                        <span className="text-sm font-medium">{enrollment.completedTasks}/{enrollment.totalTasks}</span>
+                      </div>
+                      <Progress value={pct} className="h-2" />
+                      <p className="text-xs text-muted-foreground mt-1">{pct}% complete</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
