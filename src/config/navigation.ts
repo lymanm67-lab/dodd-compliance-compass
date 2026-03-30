@@ -123,11 +123,11 @@ export const navCategories: NavCategory[] = [
       { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
 
       // Growth — strategy first, then execution
-      { href: "/sustaining-agency", label: "1. Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
-      { href: "/client-acquisition", label: "2. Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
-      { href: "/outreach", label: "3. Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
-      { href: "/referral-management", label: "4. Referral CRM", icon: UserPlus, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
-      { href: "/leadership", label: "5. Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
+      { href: "/leadership", label: "1. Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
+      { href: "/sustaining-agency", label: "2. Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
+      { href: "/client-acquisition", label: "3. Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
+      { href: "/outreach", label: "4. Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
+      { href: "/referral-management", label: "5. Referral CRM", icon: UserPlus, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
 
       // Enterprise — overview first, then scaling tools
       { href: "/executive-dashboard", label: "1. Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
