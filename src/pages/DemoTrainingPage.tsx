@@ -44,6 +44,7 @@ import { InteractiveHighlight } from "@/components/InteractiveHighlight";
 import { getTourConfigForRoute } from "@/config/pageTourTargets";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 import { toast } from "@/hooks/use-toast";
+import { WelcomeOverview } from "@/components/onboarding/WelcomeOverview";
 
 // ─── Step definitions ─────────────────────────────────────────
 interface TrainingStep {
