@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
+import { speakWithElevenLabs, prefetchAudio, type TTSPlayback } from "@/lib/elevenlabsTTS";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Illustrations
