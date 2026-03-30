@@ -535,6 +535,17 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
 
       if (insertError) throw insertError;
       
+      // Phase 4: Auto-sync to budget actuals
+      const catName = queuedReceipt.selectedCategoryId
+        ? categories.find(c => c.id === queuedReceipt.selectedCategoryId)?.name || ed.category_suggestion
+        : ed.category_suggestion;
+      await syncReceiptToBudget(
+        user.id,
+        catName || null,
+        ed.total_amount,
+        ed.receipt_date || new Date().toISOString().split("T")[0]
+      );
+
       // Remove from queue
       setReceiptQueue(prev => prev.filter(r => r.id !== queuedReceipt.id));
       toast.success(`Saved: ${ed.vendor_name} — $${ed.total_amount}`);
