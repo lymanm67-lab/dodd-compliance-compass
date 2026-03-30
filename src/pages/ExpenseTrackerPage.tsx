@@ -88,6 +88,12 @@ export default function ExpenseTrackerPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="Smart Expense Tracker & Receipt Scanner"
+        description="AI-powered receipt scanning, budget builder, and financial reports for Ohio HCBS providers."
+        keywords="HCBS expense tracking, receipt scanner, agency budget tool, provider expense management"
+        url="/expenses"
+      />
       <main className="container mx-auto px-4 py-8">
         {/* Demo Mode TTS Instructions */}
         <ExpenseTrackerTTSInstructions autoPlay={false} />
