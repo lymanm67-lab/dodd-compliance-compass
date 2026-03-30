@@ -102,6 +102,38 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
 
       if (error) throw error;
 
+      // Fetch real revenue from billing_claims
+      const { data: claims } = await supabase
+        .from("billing_claims")
+        .select("billed_amount, paid_amount, status")
+        .eq("user_id", user?.id)
+        .gte("service_date_start", startDate.toISOString().split("T")[0])
+        .lte("service_date_start", now.toISOString().split("T")[0]);
+
+      const totalRevenue = claims?.reduce((sum, c) => sum + (c.paid_amount || c.billed_amount || 0), 0) || 0;
+
+      // Fetch prior period data for trend comparison
+      const periodMs = now.getTime() - startDate.getTime();
+      const priorStart = new Date(startDate.getTime() - periodMs);
+
+      const [{ data: priorReceipts }, { data: priorClaims }] = await Promise.all([
+        supabase
+          .from("expense_receipts")
+          .select("total_amount")
+          .eq("user_id", user?.id)
+          .gte("receipt_date", priorStart.toISOString().split("T")[0])
+          .lt("receipt_date", startDate.toISOString().split("T")[0]),
+        supabase
+          .from("billing_claims")
+          .select("billed_amount, paid_amount")
+          .eq("user_id", user?.id)
+          .gte("service_date_start", priorStart.toISOString().split("T")[0])
+          .lt("service_date_start", startDate.toISOString().split("T")[0]),
+      ]);
+
+      const priorExpenses = priorReceipts?.reduce((s, r) => s + (r.total_amount || 0), 0) || 0;
+      const priorRevenue = priorClaims?.reduce((s, c) => s + (c.paid_amount || c.billed_amount || 0), 0) || 0;
+
       // Calculate totals
       const totalExpenses = receipts?.reduce((sum, r) => sum + (r.total_amount || 0), 0) || 0;
       
@@ -112,24 +144,46 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
         expensesByCategory[categoryName] = (expensesByCategory[categoryName] || 0) + (r.total_amount || 0);
       });
 
-      // Mock revenue data (in production, this would come from billing/claims)
-      const mockRevenue = totalExpenses * 1.4; // Assume 40% profit margin
+      // Real revenue from claims, or estimate from expenses if no claims exist
+      const revenue = totalRevenue > 0 ? totalRevenue : totalExpenses * 1.4;
+      const netIncome = revenue - totalExpenses;
+
+      // Real trend calculations
+      const revenueChange = priorRevenue > 0
+        ? ((revenue - priorRevenue) / priorRevenue) * 100
+        : 0;
+      const expenseChange = priorExpenses > 0
+        ? ((totalExpenses - priorExpenses) / priorExpenses) * 100
+        : 0;
+      const profitMargin = revenue > 0 ? (netIncome / revenue) * 100 : 0;
+
+      // Fetch cash flow context from agency_financials
+      const { data: financials } = await supabase
+        .from("agency_financials")
+        .select("cash_reserves, monthly_operating_expenses")
+        .eq("user_id", user?.id)
+        .order("snapshot_date", { ascending: false })
+        .limit(1);
+
+      const latestFinancials = financials?.[0];
 
       setReportData({
-        revenue: mockRevenue,
+        revenue,
         expenses: totalExpenses,
-        netIncome: mockRevenue - totalExpenses,
+        netIncome,
         expensesByCategory,
         cashFlow: {
-          operating: mockRevenue - totalExpenses * 0.7,
-          investing: -totalExpenses * 0.1,
+          operating: netIncome + (totalExpenses * 0.1), // add back depreciation estimate
+          investing: -(totalExpenses * 0.05),
           financing: 0,
-          netChange: mockRevenue - totalExpenses * 0.8,
+          netChange: latestFinancials
+            ? (latestFinancials.cash_reserves || 0) - (latestFinancials.monthly_operating_expenses || 0) + netIncome
+            : netIncome,
         },
         trends: {
-          revenueChange: 5.2,
-          expenseChange: 3.1,
-          profitMargin: ((mockRevenue - totalExpenses) / mockRevenue) * 100,
+          revenueChange: Number(revenueChange.toFixed(1)),
+          expenseChange: Number(expenseChange.toFixed(1)),
+          profitMargin,
         },
       });
     } catch (error) {
