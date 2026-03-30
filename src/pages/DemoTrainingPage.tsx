@@ -455,7 +455,24 @@ export default function DemoTrainingPage() {
                     <div className="grid gap-3 sm:grid-cols-2">
                       {step.features.map((feature) => {
                         const FIcon = feature.icon;
-                        return (
+                        const isExternal = feature.href.startsWith("http");
+                        return isExternal ? (
+                          <a
+                            key={feature.href}
+                            href={feature.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-3 p-3 rounded-lg border border-border/50 bg-background/50 hover:bg-background hover:shadow-sm transition-all text-left group"
+                          >
+                            <div className="p-2 rounded-lg bg-muted shrink-0">
+                              <FIcon className={cn("h-4 w-4", feature.iconColor)} />
+                            </div>
+                            <span className="text-sm font-medium group-hover:text-foreground">
+                              {feature.label}
+                            </span>
+                            <ChevronRight className="h-4 w-4 text-muted-foreground ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                          </a>
+                        ) : (
                           <button
                             key={feature.href}
                             onClick={() => navigate(feature.href)}
