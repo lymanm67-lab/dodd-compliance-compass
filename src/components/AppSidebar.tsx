@@ -15,6 +15,7 @@ import {
   LogOut,
   Filter,
   EyeOff,
+  Search,
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -121,6 +122,16 @@ export function AppSidebar() {
           </Link>
           <SidebarTrigger className="flex-shrink-0" />
         </div>
+        {!isCollapsed && (
+          <button
+            onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }))}
+            className="mx-2 mb-2 flex items-center gap-2 px-3 py-1.5 text-xs text-muted-foreground bg-sidebar-accent/50 hover:bg-sidebar-accent rounded-md border border-sidebar-border transition-colors"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <span className="flex-1 text-left">Search...</span>
+            <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-background/80 border border-border/50 rounded">⌘K</kbd>
+          </button>
+        )}
       </SidebarHeader>
 
       {/* Navigation */}

@@ -42,6 +42,7 @@ import { PushNotificationPrefs } from "@/components/dashboard/PushNotificationPr
 import { QuickStatsWidget } from "@/components/dashboard/QuickStatsWidget";
 import { MiniCalendarWidget } from "@/components/dashboard/MiniCalendarWidget";
 import { HowItWorksTTSBanner } from "@/components/dashboard/HowItWorksTTSBanner";
+import { SmartActionItems } from "@/components/dashboard/SmartActionItems";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -481,6 +482,11 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
               <MiniCalendarWidget />
             )}
           </div>
+
+          {/* ═══════════════════════════════════════════════════════════════════
+              SMART ACTION ITEMS - Deadline-based priorities
+          ═══════════════════════════════════════════════════════════════════ */}
+          <SmartActionItems />
 
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 2: YOUR JOURNEY - The Roadmap to Success

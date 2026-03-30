@@ -16,13 +16,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
-import { FloGlobalCoach } from "@/components/FloGlobalCoach";
-import { ExitIntentPopup } from "@/components/ExitIntentPopup";
-import { ReEngagementNudge } from "@/components/ReEngagementNudge";
-import { OnboardingTour } from "@/components/OnboardingTour";
-import { PushNotificationOptIn } from "@/components/PushNotificationOptIn";
-import { RateReviewPrompt } from "@/components/RateReviewPrompt";
-import { KeyboardShortcutsModal } from "@/components/KeyboardShortcutsModal";
+const FloGlobalCoach = lazy(() => import("@/components/FloGlobalCoach").then(m => ({ default: m.FloGlobalCoach })));
+const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup").then(m => ({ default: m.ExitIntentPopup })));
+const ReEngagementNudge = lazy(() => import("@/components/ReEngagementNudge").then(m => ({ default: m.ReEngagementNudge })));
+const OnboardingTour = lazy(() => import("@/components/OnboardingTour").then(m => ({ default: m.OnboardingTour })));
+const PushNotificationOptIn = lazy(() => import("@/components/PushNotificationOptIn").then(m => ({ default: m.PushNotificationOptIn })));
+const RateReviewPrompt = lazy(() => import("@/components/RateReviewPrompt").then(m => ({ default: m.RateReviewPrompt })));
+import { CommandPalette } from "@/components/CommandPalette";
 import { HIPAAComplianceGate } from "@/components/HIPAAComplianceGate";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { useSessionTimeout } from "@/hooks/useSessionTimeout";
@@ -566,13 +566,15 @@ const App = () => (
                             <HIPAAComplianceGate>
                               <AnimatedRoutes />
                             </HIPAAComplianceGate>
-                            <FloGlobalCoach />
-                            <ExitIntentPopup />
-                            <ReEngagementNudge />
-                            <OnboardingTour />
-                            <PushNotificationOptIn />
-                            <RateReviewPrompt />
-                            <KeyboardShortcutsModal />
+                            <Suspense fallback={null}>
+                              <FloGlobalCoach />
+                              <ExitIntentPopup />
+                              <ReEngagementNudge />
+                              <OnboardingTour />
+                              <PushNotificationOptIn />
+                              <RateReviewPrompt />
+                            </Suspense>
+                            <CommandPalette />
                           </PresentationProvider>
                         </ProviderSelectionProvider>
                       </DemoProvider>
