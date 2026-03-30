@@ -43,6 +43,7 @@ import { QuickStatsWidget } from "@/components/dashboard/QuickStatsWidget";
 import { MiniCalendarWidget } from "@/components/dashboard/MiniCalendarWidget";
 import { HowItWorksTTSBanner } from "@/components/dashboard/HowItWorksTTSBanner";
 import { SmartActionItems } from "@/components/dashboard/SmartActionItems";
+import { DashboardTour } from "@/components/DashboardTour";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
@@ -432,12 +433,13 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
         onComplete={refetchProvider} 
       />
       <PageTooltipOverlay pageId="dashboard" />
+      <DashboardTour />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 1: HEADER - Welcome & Context
           ═══════════════════════════════════════════════════════════════════ */}
-          <div className="flex flex-col gap-2 mb-6">
+          <div className="flex flex-col gap-2 mb-6" data-tour="command-center">
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
@@ -619,7 +621,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           )}
 
           {/* Quick Actions - Collapsible */}
-          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6" data-demo="quick-actions-section">
+          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6" data-demo="quick-actions-section" data-tour="quick-actions">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-lg font-semibold text-foreground">Quick Actions</h2>
               <CollapsibleTrigger asChild>
