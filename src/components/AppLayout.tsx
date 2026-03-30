@@ -60,7 +60,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             <DateTimeDisplay />
           </div>
           
-          <main className="flex-1" role="main" aria-label="Main content">
+          <main className="flex-1 pb-16 md:pb-0" role="main" aria-label="Main content">
             <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded">
               Skip to main content
             </a>
@@ -69,6 +69,9 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
           </main>
         </div>
+        
+        {/* Mobile Bottom Tab Bar */}
+        <MobileBottomNav />
       </div>
     </SidebarProvider>
   );
