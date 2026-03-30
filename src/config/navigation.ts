@@ -166,6 +166,23 @@ export const navCategories: NavCategory[] = [
       { href: "/app-store-readiness", label: "App Store", icon: AppWindow, iconColor: "text-blue-400" },
     ],
   },
+  // ── ADMIN (role-gated) ─────────────────────────────
+  {
+    label: "Admin",
+    icon: Shield,
+    iconColor: "text-red-400",
+    adminOnly: true,
+    items: [
+      { href: "/admin/command-center", label: "Command Center", icon: Gauge, iconColor: "text-sky-400" },
+      { href: "/admin", label: "Dashboard", icon: LayoutDashboard, iconColor: "text-emerald-400" },
+      { href: "/admin/leads", label: "Leads", icon: UserSearch, iconColor: "text-lime-500" },
+      { href: "/admin/analytics", label: "Analytics", icon: BarChart3, iconColor: "text-violet-400" },
+      { href: "/admin/email-analytics", label: "Email Analytics", icon: Mail, iconColor: "text-blue-400" },
+      { href: "/admin/ab-testing", label: "A/B Testing", icon: Activity, iconColor: "text-amber-400" },
+      { href: "/admin/funnel", label: "Funnel", icon: FolderOpen, iconColor: "text-cyan-400" },
+      { href: "/admin/role-config", label: "Role Config", icon: Shield, iconColor: "text-red-400" },
+    ],
+  },
 ];
 
 // Secondary help links for footer or overflow
