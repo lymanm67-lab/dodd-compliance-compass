@@ -507,53 +507,76 @@ export function ReportGenerators({ period }: ReportGeneratorsProps) {
     setLoading(true);
     try {
       const { startDate, endDate } = getDateRange();
-      
-      const { data: expenses } = await supabase
-        .from("expense_receipts")
-        .select("*, expense_categories(name)")
+      const startStr = startDate.toISOString().split("T")[0];
+      const endStr = endDate.toISOString().split("T")[0];
+
+      // Fetch active budgets that overlap with the selected period
+      const { data: budgets } = await supabase
+        .from("budgets")
+        .select("id, name, period_start, period_end")
         .eq("user_id", user?.id)
-        .gte("receipt_date", startDate.toISOString().split("T")[0]);
+        .eq("is_active", true)
+        .lte("period_start", endStr)
+        .gte("period_end", startStr)
+        .limit(1);
 
-      // Group by category
-      const categoryTotals = new Map<string, number>();
-      expenses?.forEach(exp => {
-        const cat = (exp.expense_categories as any)?.name || "Other";
-        categoryTotals.set(cat, (categoryTotals.get(cat) || 0) + (exp.total_amount || 0));
-      });
+      if (budgets && budgets.length > 0) {
+        const budget = budgets[0];
 
-      // Create budget comparisons (using estimated budgets based on actuals)
-      const budgetResults: BudgetData[] = Array.from(categoryTotals.entries()).map(([category, actual]) => {
-        const budgeted = actual * 1.1; // Assume budget was 10% higher
-        const variance = budgeted - actual;
-        return {
-          category,
-          budgeted,
-          actual,
-          variance,
-          variancePercent: budgeted > 0 ? (variance / budgeted) * 100 : 0
-        };
-      });
+        // Fetch budget categories with planned amounts
+        const { data: categories } = await supabase
+          .from("budget_categories")
+          .select("category_name, planned_amount, actual_amount")
+          .eq("budget_id", budget.id)
+          .order("sort_order");
 
-      if (budgetResults.length === 0) {
-        // Demo data
+        // Also fetch real expense totals grouped by category for the period
+        const { data: expenses } = await supabase
+          .from("expense_receipts")
+          .select("total_amount, expense_categories(name)")
+          .eq("user_id", user?.id)
+          .gte("receipt_date", startStr)
+          .lte("receipt_date", endStr);
+
+        const expenseTotals = new Map<string, number>();
+        expenses?.forEach(exp => {
+          const cat = (exp.expense_categories as any)?.name || "Other";
+          expenseTotals.set(cat, (expenseTotals.get(cat) || 0) + (exp.total_amount || 0));
+        });
+
+        const budgetResults: BudgetData[] = (categories || []).map(cat => {
+          // Try to match actual spending from receipts, fall back to stored actual_amount
+          const actual = expenseTotals.get(cat.category_name) ?? cat.actual_amount ?? 0;
+          const budgeted = cat.planned_amount;
+          const variance = budgeted - actual;
+          return {
+            category: cat.category_name,
+            budgeted,
+            actual,
+            variance,
+            variancePercent: budgeted > 0 ? (variance / budgeted) * 100 : 0,
+          };
+        });
+
+        setBudgetData(budgetResults);
+        setIsUsingDemoData(prev => ({ ...prev, "budget": false }));
+      } else {
+        // No budget created — show demo data with hint
         setBudgetData([
           { category: "Payroll", budgeted: 45000, actual: 42000, variance: 3000, variancePercent: 6.7 },
           { category: "Rent/Facilities", budgeted: 5000, actual: 5000, variance: 0, variancePercent: 0 },
           { category: "Vehicle/Transportation", budgeted: 3000, actual: 3800, variance: -800, variancePercent: -26.7 },
           { category: "Insurance", budgeted: 2500, actual: 2400, variance: 100, variancePercent: 4.0 },
           { category: "Training", budgeted: 1500, actual: 800, variance: 700, variancePercent: 46.7 },
-          { category: "Supplies", budgeted: 2000, actual: 2200, variance: -200, variancePercent: -10.0 }
+          { category: "Supplies", budgeted: 2000, actual: 2200, variance: -200, variancePercent: -10.0 },
         ]);
         setIsUsingDemoData(prev => ({ ...prev, "budget": true }));
-      } else {
-        setBudgetData(budgetResults);
-        setIsUsingDemoData(prev => ({ ...prev, "budget": false }));
       }
     } catch (error) {
       console.error("Error fetching budget data:", error);
       setBudgetData([
         { category: "Payroll", budgeted: 45000, actual: 42000, variance: 3000, variancePercent: 6.7 },
-        { category: "Vehicle", budgeted: 3000, actual: 3800, variance: -800, variancePercent: -26.7 }
+        { category: "Vehicle", budgeted: 3000, actual: 3800, variance: -800, variancePercent: -26.7 },
       ]);
       setIsUsingDemoData(prev => ({ ...prev, "budget": true }));
     } finally {
