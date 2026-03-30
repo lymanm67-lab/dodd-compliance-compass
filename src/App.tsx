@@ -499,6 +499,7 @@ function AnimatedRoutes() {
                 <Route path="/roadmap" element={<PlatformRoadmapPage />} />
                 <Route path="/coaching-portal" element={<CoachingPortalPage />} />
                 <Route path="/coaching-manager" element={<CoachingManagerPage />} />
+                <Route path="/coaching-room/:enrollmentId/:sessionNum" element={<CoachingRoomPage />} />
                 
                 {/* ODH/ODJFS Integration */}
                 <Route path="/odh-licensure" element={<ODHLicensurePage />} />
