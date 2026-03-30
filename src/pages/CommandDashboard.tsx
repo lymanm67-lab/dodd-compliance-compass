@@ -43,6 +43,7 @@ import { QuickStatsWidget } from "@/components/dashboard/QuickStatsWidget";
 import { MiniCalendarWidget } from "@/components/dashboard/MiniCalendarWidget";
 import { HowItWorksTTSBanner } from "@/components/dashboard/HowItWorksTTSBanner";
 import { SmartActionItems } from "@/components/dashboard/SmartActionItems";
+import { DashboardTour } from "@/components/DashboardTour";
 import {
   SitePrepItemState,
   StaffTrainingStatus,
