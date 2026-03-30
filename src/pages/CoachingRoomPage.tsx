@@ -1,0 +1,460 @@
+import { useState, useEffect, useCallback } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Video, Monitor, MessageSquare, CheckCircle2, Loader2,
+  ExternalLink, Copy, Play, Square, BookOpen, Send
+} from "lucide-react";
+import { toast } from "sonner";
+import { Helmet } from "react-helmet-async";
+
+interface SessionData {
+  id: string;
+  session_number: number;
+  title: string;
+  description: string | null;
+  topics: string[] | null;
+}
+
+interface SessionNote {
+  id: string;
+  notes: string | null;
+  coach_feedback: string | null;
+  session_completed: boolean;
+  zoom_meeting_url: string | null;
+  page_share_code: string | null;
+}
+
+interface EnrollmentData {
+  id: string;
+  client_name: string | null;
+  client_email: string | null;
+  program_id: string;
+  coach_id: string;
+}
+
+export default function CoachingRoomPage() {
+  const { enrollmentId, sessionNum } = useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [enrollment, setEnrollment] = useState<EnrollmentData | null>(null);
+  const [session, setSession] = useState<SessionData | null>(null);
+  const [sessionNote, setSessionNote] = useState<SessionNote | null>(null);
+  const [coachFeedback, setCoachFeedback] = useState("");
+  const [clientNotes, setClientNotes] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [generatingZoom, setGeneratingZoom] = useState(false);
+  const [isCoach, setIsCoach] = useState(false);
+  const [shareActive, setShareActive] = useState(false);
+  const [shareCode, setShareCode] = useState("");
+
+  useEffect(() => {
+    if (user && enrollmentId && sessionNum) loadRoom();
+  }, [user, enrollmentId, sessionNum]);
+
+  async function loadRoom() {
+    try {
+      // Get enrollment
+      const { data: enrollData } = await supabase
+        .from("coaching_enrollments")
+        .select("*")
+        .eq("id", enrollmentId)
+        .single();
+
+      if (!enrollData) {
+        toast.error("Enrollment not found");
+        navigate("/coaching-portal");
+        return;
+      }
+      setEnrollment(enrollData as EnrollmentData);
+      setIsCoach(enrollData.coach_id === user!.id);
+
+      // Get session
+      const { data: sessData } = await supabase
+        .from("coaching_sessions")
+        .select("*")
+        .eq("program_id", enrollData.program_id)
+        .eq("session_number", parseInt(sessionNum!))
+        .single();
+
+      if (!sessData) {
+        toast.error("Session not found");
+        return;
+      }
+      setSession(sessData as SessionData);
+
+      // Get or create session note
+      let { data: noteData } = await supabase
+        .from("coaching_session_notes")
+        .select("*")
+        .eq("enrollment_id", enrollmentId)
+        .eq("session_id", sessData.id)
+        .single();
+
+      if (!noteData) {
+        const { data: newNote } = await supabase
+          .from("coaching_session_notes")
+          .insert({
+            enrollment_id: enrollmentId,
+            session_id: sessData.id,
+            session_completed: false,
+          })
+          .select()
+          .single();
+        noteData = newNote;
+      }
+
+      if (noteData) {
+        setSessionNote(noteData as SessionNote);
+        setCoachFeedback((noteData as any).coach_feedback || "");
+        setClientNotes((noteData as any).notes || "");
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function generateZoomLink() {
+    setGeneratingZoom(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-zoom-meeting", {
+        body: {
+          topic: `Coaching: Session ${sessionNum} - ${session?.title || ""}`,
+          duration: 60,
+          agenda: `Coaching session with ${enrollment?.client_name || "client"}`,
+        },
+      });
+
+      if (error) throw error;
+
+      const zoomUrl = data?.join_url || data?.joinUrl;
+      if (!zoomUrl) throw new Error("No Zoom link returned");
+
+      await supabase
+        .from("coaching_session_notes")
+        .update({ zoom_meeting_url: zoomUrl })
+        .eq("id", sessionNote?.id);
+
+      setSessionNote(prev => prev ? { ...prev, zoom_meeting_url: zoomUrl } : null);
+      toast.success("Zoom meeting created!");
+    } catch (err: any) {
+      console.error(err);
+      toast.error("Failed to create Zoom meeting. Check Zoom integration.");
+    } finally {
+      setGeneratingZoom(false);
+    }
+  }
+
+  async function saveNotes() {
+    if (!sessionNote) return;
+    setSaving(true);
+    try {
+      const updates: any = {};
+      if (isCoach) {
+        updates.coach_feedback = coachFeedback;
+      } else {
+        updates.notes = clientNotes;
+      }
+
+      await supabase
+        .from("coaching_session_notes")
+        .update(updates)
+        .eq("id", sessionNote.id);
+
+      toast.success("Notes saved!");
+    } catch {
+      toast.error("Failed to save");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function markComplete() {
+    if (!sessionNote) return;
+    setSaving(true);
+    try {
+      await supabase
+        .from("coaching_session_notes")
+        .update({
+          session_completed: true,
+          completed_at: new Date().toISOString(),
+          coach_feedback: coachFeedback,
+        })
+        .eq("id", sessionNote.id);
+
+      setSessionNote(prev => prev ? { ...prev, session_completed: true } : null);
+      toast.success("Session marked complete! 🎉");
+    } catch {
+      toast.error("Failed to update");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function startScreenShare() {
+    try {
+      const code = `COACH-${Date.now().toString(36).toUpperCase()}`;
+
+      const { error } = await supabase.from("page_share_sessions").insert({
+        share_code: code,
+        presenter_user_id: user!.id,
+        current_path: "/coaching-portal",
+        is_active: true,
+      });
+
+      if (error) throw error;
+
+      // Save the share code to session notes
+      await supabase
+        .from("coaching_session_notes")
+        .update({ page_share_code: code })
+        .eq("id", sessionNote?.id);
+
+      setShareCode(code);
+      setShareActive(true);
+      setSessionNote(prev => prev ? { ...prev, page_share_code: code } : null);
+      toast.success(`Screen share started! Code: ${code}`);
+    } catch (err: any) {
+      toast.error("Failed to start screen share");
+    }
+  }
+
+  async function stopScreenShare() {
+    try {
+      await supabase
+        .from("page_share_sessions")
+        .update({ is_active: false })
+        .eq("share_code", shareCode);
+      setShareActive(false);
+      toast.success("Screen share stopped");
+    } catch {
+      toast.error("Failed to stop");
+    }
+  }
+
+  function copyShareLink() {
+    const code = sessionNote?.page_share_code || shareCode;
+    const url = `${window.location.origin}/join-page-share/${code}`;
+    navigator.clipboard.writeText(url);
+    toast.success("Share link copied!");
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!session || !enrollment) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6">
+        <p className="text-muted-foreground">Session not found.</p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <Helmet>
+        <title>Session {sessionNum}: {session.title} | Coaching Room</title>
+      </Helmet>
+      <div className="max-w-5xl mx-auto p-4 md:p-6 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <Badge variant="outline">Session {session.session_number}</Badge>
+              {sessionNote?.session_completed && (
+                <Badge className="bg-emerald-500 text-white">✓ Complete</Badge>
+              )}
+              <Badge variant="secondary">{isCoach ? "Coach View" : "Client View"}</Badge>
+            </div>
+            <h1 className="text-2xl font-bold">{session.title}</h1>
+            <p className="text-muted-foreground text-sm">
+              {isCoach ? `Client: ${enrollment.client_name}` : "Your coaching session"}
+            </p>
+          </div>
+          <Button variant="outline" size="sm" onClick={() => navigate(isCoach ? "/coaching-manager" : "/coaching-portal")}>
+            ← Back to {isCoach ? "Manager" : "Portal"}
+          </Button>
+        </div>
+
+        {/* Action Bar */}
+        <div className="flex flex-wrap gap-3">
+          {/* Zoom */}
+          {sessionNote?.zoom_meeting_url ? (
+            <Button
+              onClick={() => window.open(sessionNote.zoom_meeting_url!, "_blank")}
+              className="gap-2"
+            >
+              <Video className="h-4 w-4" /> Join Zoom Call
+              <ExternalLink className="h-3 w-3" />
+            </Button>
+          ) : isCoach ? (
+            <Button onClick={generateZoomLink} disabled={generatingZoom} className="gap-2">
+              {generatingZoom ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
+              Generate Zoom Link
+            </Button>
+          ) : null}
+
+          {/* Screen Share */}
+          {isCoach && (
+            shareActive ? (
+              <div className="flex gap-2">
+                <Button variant="destructive" onClick={stopScreenShare} className="gap-2">
+                  <Square className="h-4 w-4" /> Stop Sharing
+                </Button>
+                <Button variant="outline" onClick={copyShareLink} className="gap-2">
+                  <Copy className="h-4 w-4" /> Copy Link
+                </Button>
+              </div>
+            ) : (
+              <Button variant="outline" onClick={startScreenShare} className="gap-2">
+                <Monitor className="h-4 w-4" /> Share Screen Walkthrough
+              </Button>
+            )
+          )}
+
+          {/* Join existing share (client view) */}
+          {!isCoach && sessionNote?.page_share_code && (
+            <Button
+              variant="outline"
+              onClick={() => navigate(`/join-page-share/${sessionNote.page_share_code}`)}
+              className="gap-2"
+            >
+              <Monitor className="h-4 w-4" /> Join Coach's Screen
+            </Button>
+          )}
+
+          {/* Mark Complete (coach only) */}
+          {isCoach && !sessionNote?.session_completed && (
+            <Button variant="outline" onClick={markComplete} disabled={saving} className="gap-2 text-emerald-600 border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950">
+              <CheckCircle2 className="h-4 w-4" /> Mark Session Complete
+            </Button>
+          )}
+        </div>
+
+        {/* Main Content */}
+        <Tabs defaultValue="session" className="space-y-4">
+          <TabsList>
+            <TabsTrigger value="session" className="gap-1.5">
+              <BookOpen className="h-4 w-4" /> Session Content
+            </TabsTrigger>
+            <TabsTrigger value="notes" className="gap-1.5">
+              <MessageSquare className="h-4 w-4" /> Notes & Feedback
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="session" className="space-y-4">
+            {session.description && (
+              <Card>
+                <CardContent className="pt-6">
+                  <p className="text-sm text-muted-foreground leading-relaxed">{session.description}</p>
+                </CardContent>
+              </Card>
+            )}
+
+            {session.topics && session.topics.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">Topics to Cover</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2">
+                    {session.topics.map((topic, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm">
+                        <span className="text-primary mt-0.5 font-bold">{i + 1}.</span>
+                        <span className="text-muted-foreground">{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+
+          <TabsContent value="notes" className="space-y-4">
+            {/* Coach Feedback */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-primary" />
+                  {isCoach ? "Your Feedback to Client" : "Coach Feedback"}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {isCoach ? (
+                  <div className="space-y-3">
+                    <Textarea
+                      value={coachFeedback}
+                      onChange={(e) => setCoachFeedback(e.target.value)}
+                      placeholder="Write feedback, action items, or encouragement for your client..."
+                      className="min-h-[120px]"
+                    />
+                    <Button onClick={saveNotes} disabled={saving} size="sm" className="gap-2">
+                      {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                      Save Feedback
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="rounded-lg bg-muted/50 p-4">
+                    {sessionNote?.coach_feedback ? (
+                      <p className="text-sm whitespace-pre-wrap">{sessionNote.coach_feedback}</p>
+                    ) : (
+                      <p className="text-sm text-muted-foreground italic">No feedback yet. Your coach will add notes during or after the session.</p>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Client Notes */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base flex items-center gap-2">
+                  <BookOpen className="h-4 w-4 text-emerald-500" />
+                  {isCoach ? "Client's Notes" : "Your Session Notes"}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {!isCoach ? (
+                  <div className="space-y-3">
+                    <Textarea
+                      value={clientNotes}
+                      onChange={(e) => setClientNotes(e.target.value)}
+                      placeholder="Take notes during your session, jot down key takeaways..."
+                      className="min-h-[120px]"
+                    />
+                    <Button onClick={saveNotes} disabled={saving} size="sm" variant="outline" className="gap-2">
+                      {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                      Save Notes
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="rounded-lg bg-muted/50 p-4">
+                    {sessionNote?.notes ? (
+                      <p className="text-sm whitespace-pre-wrap">{sessionNote.notes}</p>
+                    ) : (
+                      <p className="text-sm text-muted-foreground italic">Client hasn't added notes yet.</p>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </>
+  );
+}
