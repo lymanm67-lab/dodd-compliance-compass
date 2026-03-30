@@ -9,7 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, Loader2, Lock, Trophy } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, Loader2, Lock, Trophy, Video } from "lucide-react";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
