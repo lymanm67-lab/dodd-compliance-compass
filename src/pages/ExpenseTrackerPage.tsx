@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SEOHead } from "@/components/SEOHead";
+import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -58,7 +59,7 @@ export default function ExpenseTrackerPage() {
   const hasExportsAccess = hasFeatureAccess("expense_tracker_exports") || isDemoMode;
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <AuthLoadingState variant="dashboard" />;
   }
 
   // Allow access in demo mode without auth

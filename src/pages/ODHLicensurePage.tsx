@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 import { SEOHead } from "@/components/SEOHead";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -327,7 +328,7 @@ export default function ODHLicensurePage() {
               const displayLicenses = isDemoMode ? DEMO_ODH_LICENSES as any[] : licenses;
               
               if (isLoading && !isDemoMode) {
-                return <div className="text-center py-8 text-muted-foreground">Loading...</div>;
+                return <InlineLoadingState message="Loading licenses..." />;
               }
               
               if (displayLicenses.length === 0) {

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Badge } from "@/components/ui/badge";
 import { FileHeart, Users, ClipboardList, FileText, Activity } from "lucide-react";
 import { EHRDashboard } from "@/components/ehr/EHRDashboard";
@@ -15,7 +16,7 @@ export default function EHRPage() {
   const [activeTab, setActiveTab] = useState("dashboard");
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <AuthLoadingState variant="dashboard" />;
   }
 
   if (!user) {

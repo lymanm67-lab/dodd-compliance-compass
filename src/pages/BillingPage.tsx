@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -27,7 +28,7 @@ export default function BillingPage() {
   const [activeTab, setActiveTab] = useState("dashboard");
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <AuthLoadingState variant="dashboard" />;
   }
 
   if (!user && !isDemoMode) {

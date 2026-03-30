@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -110,7 +111,7 @@ export function EVVDashboard() {
   };
 
   if (loading) {
-    return <div className="flex items-center justify-center p-8">Loading dashboard...</div>;
+    return <InlineLoadingState message="Loading dashboard..." />;
   }
 
   return (
