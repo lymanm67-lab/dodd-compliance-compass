@@ -15,6 +15,7 @@ import {
   LogOut,
   Filter,
   EyeOff,
+  Search,
 } from "lucide-react";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
