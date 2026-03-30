@@ -47,6 +47,7 @@ interface Enrollment {
 
 export default function CoachingPortalPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [homework, setHomework] = useState<Homework[]>([]);
