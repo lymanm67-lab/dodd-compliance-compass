@@ -1147,9 +1147,11 @@ export type Database = {
           enrollment_id: string
           id: string
           notes: string | null
+          page_share_code: string | null
           session_completed: boolean | null
           session_id: string
           updated_at: string | null
+          zoom_meeting_url: string | null
         }
         Insert: {
           coach_feedback?: string | null
@@ -1158,9 +1160,11 @@ export type Database = {
           enrollment_id: string
           id?: string
           notes?: string | null
+          page_share_code?: string | null
           session_completed?: boolean | null
           session_id: string
           updated_at?: string | null
+          zoom_meeting_url?: string | null
         }
         Update: {
           coach_feedback?: string | null
@@ -1169,9 +1173,11 @@ export type Database = {
           enrollment_id?: string
           id?: string
           notes?: string | null
+          page_share_code?: string | null
           session_completed?: boolean | null
           session_id?: string
           updated_at?: string | null
+          zoom_meeting_url?: string | null
         }
         Relationships: [
           {
