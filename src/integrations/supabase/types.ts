@@ -802,6 +802,92 @@ export type Database = {
         }
         Relationships: []
       }
+      budget_categories: {
+        Row: {
+          actual_amount: number
+          budget_id: string
+          category_name: string
+          created_at: string
+          id: string
+          planned_amount: number
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          actual_amount?: number
+          budget_id: string
+          category_name: string
+          created_at?: string
+          id?: string
+          planned_amount?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          actual_amount?: number
+          budget_id?: string
+          category_name?: string
+          created_at?: string
+          id?: string
+          planned_amount?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_categories_budget_id_fkey"
+            columns: ["budget_id"]
+            isOneToOne: false
+            referencedRelation: "budgets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      budgets: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          notes: string | null
+          period_end: string
+          period_start: string
+          period_type: string
+          provider_type: string
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string | null
+          period_end: string
+          period_start: string
+          period_type?: string
+          provider_type?: string
+          total_amount?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string | null
+          period_end?: string
+          period_start?: string
+          period_type?: string
+          provider_type?: string
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       business_cards: {
         Row: {
           bio: string | null
