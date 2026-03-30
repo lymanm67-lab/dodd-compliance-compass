@@ -22,7 +22,9 @@ import {
   Video,
   VideoOff,
   Circle,
-  Folder
+  Folder,
+  Layers,
+  Copy
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,7 +43,6 @@ interface ExtractedData {
   line_items?: Array<{ description: string; quantity?: number; unit_price?: number; price?: number; total?: number }>;
   confidence: number;
   notes?: string;
-  // Extended invoice fields
   amount_due?: number;
   amount_paid?: number;
   balance_due?: number;
@@ -60,6 +61,16 @@ interface ExpenseCategory {
   tax_deductible?: boolean;
 }
 
+interface QueuedReceipt {
+  id: string;
+  file: File;
+  previewUrl: string;
+  status: "queued" | "processing" | "done" | "error";
+  extractedData?: ExtractedData;
+  selectedCategoryId?: string | null;
+  duplicateWarning?: string | null;
+}
+
 interface ReceiptUploaderProps {
   providerType?: string;
   onReceiptProcessed?: (data: ExtractedData, filePath: string) => void;
@@ -76,6 +87,12 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
   const [uploadProgress, setUploadProgress] = useState(0);
   const [categories, setCategories] = useState<ExpenseCategory[]>([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [duplicateWarning, setDuplicateWarning] = useState<string | null>(null);
+  
+  // Batch scanning state
+  const [batchMode, setBatchMode] = useState(false);
+  const [receiptQueue, setReceiptQueue] = useState<QueuedReceipt[]>([]);
+  const [processingQueue, setProcessingQueue] = useState(false);
   
   // Webcam state
   const [isWebcamActive, setIsWebcamActive] = useState(false);
@@ -112,14 +129,61 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     };
   }, []);
 
+  // --- Duplicate Detection ---
+  const checkForDuplicate = async (vendor: string, amount: number, date?: string): Promise<string | null> => {
+    if (!user?.id) return null;
+    
+    try {
+      let query = supabase
+        .from("expense_receipts")
+        .select("id, vendor_name, total_amount, receipt_date, created_at")
+        .eq("user_id", user.id)
+        .ilike("vendor_name", vendor)
+        .eq("total_amount", amount);
+
+      if (date) {
+        // Check for receipts with the same date
+        query = query.eq("receipt_date", date);
+      } else {
+        // If no date from receipt, check within last 48 hours
+        const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+        query = query.gte("created_at", cutoff);
+      }
+
+      const { data } = await query.limit(1);
+      
+      if (data && data.length > 0) {
+        const match = data[0];
+        const matchDate = match.receipt_date || match.created_at?.split("T")[0];
+        return `Possible duplicate: ${match.vendor_name} — $${match.total_amount} on ${matchDate}`;
+      }
+    } catch (e) {
+      console.error("Duplicate check error:", e);
+    }
+    return null;
+  };
+
+  // --- Auto-select category from AI suggestion ---
+  const autoSelectCategory = (suggestion?: string) => {
+    if (!suggestion || categories.length === 0) return;
+    
+    const normalized = suggestion.toLowerCase().trim();
+    const match = categories.find(
+      cat => cat.name.toLowerCase() === normalized || 
+             cat.name.toLowerCase().includes(normalized) ||
+             normalized.includes(cat.name.toLowerCase())
+    );
+    if (match) {
+      setSelectedCategoryId(match.id);
+    }
+  };
+
   const startWebcam = async () => {
     try {
       setWebcamError(null);
       setIsWebcamLoading(true);
-      // Show the video element first so it's available in the DOM
       setIsWebcamActive(true);
       
-      // Small delay to ensure video element is rendered
       await new Promise(resolve => setTimeout(resolve, 100));
       
       const stream = await navigator.mediaDevices.getUserMedia({ 
@@ -135,7 +199,6 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         
-        // Wait for video to be ready with dimensions
         await new Promise<void>((resolve, reject) => {
           const video = videoRef.current!;
           const timeout = setTimeout(() => {
@@ -149,24 +212,13 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
             video.removeEventListener('error', onError);
           };
           
-          const onLoadedMetadata = () => {
-            cleanup();
-            resolve();
-          };
-          
-          const onError = () => {
-            cleanup();
-            reject(new Error('Video failed to load'));
-          };
+          const onLoadedMetadata = () => { cleanup(); resolve(); };
+          const onError = () => { cleanup(); reject(new Error('Video failed to load')); };
           
           video.addEventListener('loadedmetadata', onLoadedMetadata);
           video.addEventListener('error', onError);
           
-          // If already loaded, resolve immediately
-          if (video.readyState >= 1 && video.videoWidth > 0) {
-            cleanup();
-            resolve();
-          }
+          if (video.readyState >= 1 && video.videoWidth > 0) { cleanup(); resolve(); }
         });
         
         await videoRef.current.play();
@@ -175,15 +227,16 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
       }
       
       setIsWebcamLoading(false);
-      speakText("Webcam ready. Hold your receipt in front of the camera with good lighting, then click capture.");
+      const msg = batchMode 
+        ? "Batch mode active. Capture multiple receipts — the camera stays open between scans."
+        : "Webcam ready. Hold your receipt in front of the camera with good lighting, then click capture.";
+      speakText(msg);
     } catch (error) {
       console.error("Webcam error:", error);
       setWebcamError("Could not access webcam. Please check permissions or use file upload instead.");
       toast.error("Could not access webcam");
       setIsWebcamLoading(false);
       setIsWebcamActive(false);
-      
-      // Clean up any partial stream
       if (streamRef.current) {
         streamRef.current.getTracks().forEach(track => track.stop());
         streamRef.current = null;
@@ -212,13 +265,11 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     const video = videoRef.current;
     const canvas = canvasRef.current;
     
-    // Ensure video has valid dimensions before capturing
     if (!video.videoWidth || !video.videoHeight) {
       toast.error("Video not ready yet. Please wait a moment and try again.");
       return;
     }
     
-    // Set canvas size to video size
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     
@@ -228,22 +279,34 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
       return;
     }
     
-    // Draw the video frame to canvas
     ctx.drawImage(video, 0, 0);
     
-    // Convert to blob/file
     canvas.toBlob((blob) => {
       if (!blob) {
-        toast.error("Failed to capture image. Please ensure the webcam is working and try again.");
+        toast.error("Failed to capture image.");
         return;
       }
       
       const file = new File([blob], `receipt-${Date.now()}.jpg`, { type: "image/jpeg" });
-      setSelectedFile(file);
-      setPreviewUrl(canvas.toDataURL("image/jpeg"));
-      stopWebcam();
+      const dataUrl = canvas.toDataURL("image/jpeg");
       
-      toast.success("Receipt captured! Click 'Extract Receipt Data' to process.");
+      if (batchMode) {
+        // In batch mode: add to queue, keep camera open
+        const queuedReceipt: QueuedReceipt = {
+          id: crypto.randomUUID(),
+          file,
+          previewUrl: dataUrl,
+          status: "queued",
+        };
+        setReceiptQueue(prev => [...prev, queuedReceipt]);
+        toast.success(`Receipt #${receiptQueue.length + 1} captured! Keep scanning or click "Process All".`);
+      } else {
+        // Single mode: original behavior
+        setSelectedFile(file);
+        setPreviewUrl(dataUrl);
+        stopWebcam();
+        toast.success("Receipt captured! Click 'Extract Receipt Data' to process.");
+      }
     }, "image/jpeg", 0.95);
   };
 
@@ -251,67 +314,102 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     const file = event.target.files?.[0];
     if (!file) return;
 
-    // Validate file type
     const validTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
     if (!validTypes.includes(file.type)) {
       toast.error("Please upload a JPG, PNG, WebP, or PDF file");
       return;
     }
 
-    // Validate file size (10MB max)
     if (file.size > 10 * 1024 * 1024) {
       toast.error("File size must be less than 10MB");
       return;
     }
 
-    setSelectedFile(file);
-    setExtractedData(null);
-
-    // Create preview for images
-    if (file.type.startsWith("image/")) {
+    if (batchMode) {
       const reader = new FileReader();
-      reader.onload = (e) => setPreviewUrl(e.target?.result as string);
+      reader.onload = (e) => {
+        const queuedReceipt: QueuedReceipt = {
+          id: crypto.randomUUID(),
+          file,
+          previewUrl: e.target?.result as string,
+          status: "queued",
+        };
+        setReceiptQueue(prev => [...prev, queuedReceipt]);
+        toast.success(`Receipt added to queue (${receiptQueue.length + 1} total)`);
+      };
       reader.readAsDataURL(file);
     } else {
-      setPreviewUrl(null);
+      setSelectedFile(file);
+      setExtractedData(null);
+      setDuplicateWarning(null);
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = (e) => setPreviewUrl(e.target?.result as string);
+        reader.readAsDataURL(file);
+      } else {
+        setPreviewUrl(null);
+      }
     }
-  }, []);
+  }, [batchMode, receiptQueue.length]);
+
+  // --- Process single receipt (shared logic) ---
+  const processReceiptFile = async (file: File): Promise<{ data: ExtractedData | null; duplicate: string | null }> => {
+    const base64 = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => resolve(e.target?.result as string);
+      reader.readAsDataURL(file);
+    });
+
+    const { data, error } = await supabase.functions.invoke("parse-receipt", {
+      body: { imageBase64: base64, providerType }
+    });
+
+    if (error) throw error;
+
+    if (data.success && data.data) {
+      const extracted = data.data as ExtractedData;
+      
+      // Check for duplicates
+      const dupWarning = await checkForDuplicate(
+        extracted.vendor_name,
+        extracted.total_amount,
+        extracted.receipt_date
+      );
+      
+      return { data: extracted, duplicate: dupWarning };
+    } else {
+      throw new Error(data.error || "Failed to extract receipt data");
+    }
+  };
 
   const processReceipt = async () => {
     if (!selectedFile) return;
 
     setIsProcessing(true);
     setUploadProgress(10);
+    setDuplicateWarning(null);
 
     try {
-      // Convert file to base64
-      const base64 = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target?.result as string);
-        reader.readAsDataURL(selectedFile);
-      });
-
       setUploadProgress(30);
-
-      // Call AI parsing function
-      const { data, error } = await supabase.functions.invoke("parse-receipt", {
-        body: { imageBase64: base64, providerType }
-      });
-
+      const result = await processReceiptFile(selectedFile);
       setUploadProgress(70);
 
-      if (error) throw error;
-
-      if (data.success && data.data) {
-        setExtractedData(data.data);
+      if (result.data) {
+        setExtractedData(result.data);
+        setDuplicateWarning(result.duplicate);
+        autoSelectCategory(result.data.category_suggestion);
         setUploadProgress(100);
 
-        // Speak confirmation with category guidance
-        const confidence = Math.round(data.data.confidence * 100);
-        const guidance = `Receipt from ${data.data.vendor_name} detected. Total amount: $${data.data.total_amount}. 
-          Suggested category: ${data.data.category_suggestion}. 
+        const confidence = Math.round(result.data.confidence * 100);
+        let guidance = `Receipt from ${result.data.vendor_name} detected. Total amount: $${result.data.total_amount}. 
+          Suggested category: ${result.data.category_suggestion}. 
           Confidence: ${confidence} percent. 
           ${confidence < 80 ? "Please review the extracted data for accuracy." : "Looking good! Verify and save when ready."}`;
+        
+        if (result.duplicate) {
+          guidance += ` Warning: this may be a duplicate receipt.`;
+        }
         
         speakText(guidance);
         setIsSpeaking(true);
@@ -319,10 +417,8 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
         toast.success("Receipt processed successfully!");
         
         if (onReceiptProcessed) {
-          onReceiptProcessed(data.data, ""); // File path will be set after upload
+          onReceiptProcessed(result.data, "");
         }
-      } else {
-        throw new Error(data.error || "Failed to extract receipt data");
       }
     } catch (error) {
       console.error("Receipt processing error:", error);
@@ -333,12 +429,152 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     }
   };
 
+  // --- Batch processing ---
+  const processAllQueued = async () => {
+    if (receiptQueue.length === 0) return;
+    
+    setProcessingQueue(true);
+    stopWebcam();
+    
+    let processed = 0;
+    let errors = 0;
+    
+    for (let i = 0; i < receiptQueue.length; i++) {
+      const receipt = receiptQueue[i];
+      if (receipt.status !== "queued") continue;
+      
+      setReceiptQueue(prev => prev.map(r => 
+        r.id === receipt.id ? { ...r, status: "processing" as const } : r
+      ));
+      
+      try {
+        const result = await processReceiptFile(receipt.file);
+        
+        // Auto-select category
+        let autoCategoryId: string | null = null;
+        if (result.data?.category_suggestion) {
+          const normalized = result.data.category_suggestion.toLowerCase().trim();
+          const match = categories.find(
+            cat => cat.name.toLowerCase() === normalized || 
+                   cat.name.toLowerCase().includes(normalized) ||
+                   normalized.includes(cat.name.toLowerCase())
+          );
+          if (match) autoCategoryId = match.id;
+        }
+        
+        setReceiptQueue(prev => prev.map(r => 
+          r.id === receipt.id ? { 
+            ...r, 
+            status: "done" as const, 
+            extractedData: result.data || undefined,
+            selectedCategoryId: autoCategoryId,
+            duplicateWarning: result.duplicate
+          } : r
+        ));
+        processed++;
+      } catch (error) {
+        console.error(`Error processing receipt ${i + 1}:`, error);
+        setReceiptQueue(prev => prev.map(r => 
+          r.id === receipt.id ? { ...r, status: "error" as const } : r
+        ));
+        errors++;
+      }
+    }
+    
+    setProcessingQueue(false);
+    const msg = `Batch complete: ${processed} processed${errors > 0 ? `, ${errors} failed` : ""}. Review and save.`;
+    toast.success(msg);
+    speakText(msg);
+  };
+
+  const saveQueuedReceipt = async (queuedReceipt: QueuedReceipt) => {
+    if (!queuedReceipt.extractedData || !user?.id) return;
+    
+    const ed = queuedReceipt.extractedData;
+    
+    try {
+      const fileExt = queuedReceipt.file.name.split('.').pop();
+      const fileName = `${user.id}/${Date.now()}-${queuedReceipt.id.slice(0, 8)}.${fileExt}`;
+      
+      const { error: uploadError } = await supabase.storage
+        .from("receipts")
+        .upload(fileName, queuedReceipt.file);
+
+      if (uploadError) throw uploadError;
+
+      const { error: insertError } = await supabase
+        .from("expense_receipts")
+        .insert({
+          user_id: user.id,
+          file_name: queuedReceipt.file.name,
+          file_path: fileName,
+          file_size: queuedReceipt.file.size,
+          file_type: queuedReceipt.file.type,
+          vendor_name: ed.vendor_name,
+          amount: ed.amount,
+          tax_amount: ed.tax_amount,
+          total_amount: ed.total_amount,
+          receipt_date: ed.receipt_date,
+          payment_method: ed.payment_method,
+          confidence_score: ed.confidence,
+          raw_extracted_data: JSON.parse(JSON.stringify(ed)),
+          provider_type: providerType,
+          category_id: queuedReceipt.selectedCategoryId,
+          status: "processed",
+          amount_due: ed.amount_due,
+          amount_paid: ed.amount_paid,
+          balance_due: ed.balance_due,
+          due_date: ed.due_date,
+          account_number: ed.account_number,
+          invoice_number: ed.invoice_number,
+          po_number: ed.po_number,
+          payment_terms: ed.payment_terms,
+          line_items: ed.line_items ? JSON.parse(JSON.stringify(ed.line_items)) : null,
+        });
+
+      if (insertError) throw insertError;
+      
+      // Remove from queue
+      setReceiptQueue(prev => prev.filter(r => r.id !== queuedReceipt.id));
+      toast.success(`Saved: ${ed.vendor_name} — $${ed.total_amount}`);
+      
+      if (onReceiptProcessed) {
+        onReceiptProcessed(ed, fileName);
+      }
+    } catch (error) {
+      console.error("Save error:", error);
+      toast.error(error instanceof Error ? error.message : "Failed to save receipt");
+    }
+  };
+
+  const saveAllProcessed = async () => {
+    const processed = receiptQueue.filter(r => r.status === "done" && r.extractedData);
+    if (processed.length === 0) return;
+    
+    setIsSaving(true);
+    let saved = 0;
+    
+    for (const receipt of processed) {
+      await saveQueuedReceipt(receipt);
+      saved++;
+    }
+    
+    setIsSaving(false);
+    toast.success(`${saved} receipt(s) saved!`);
+    speakText(`${saved} receipts saved to your expense tracker.`);
+  };
+
+  const removeFromQueue = (id: string) => {
+    setReceiptQueue(prev => prev.filter(r => r.id !== id));
+  };
+
   const clearSelection = () => {
     setSelectedFile(null);
     setPreviewUrl(null);
     setExtractedData(null);
     setUploadProgress(0);
     setSelectedCategoryId(null);
+    setDuplicateWarning(null);
     stopSpeaking();
     setIsSpeaking(false);
     stopWebcam();
@@ -355,7 +591,6 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     setIsSaving(true);
 
     try {
-      // Upload file to storage
       const fileExt = selectedFile.name.split('.').pop();
       const fileName = `${user.id}/${Date.now()}.${fileExt}`;
       
@@ -365,7 +600,6 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
 
       if (uploadError) throw uploadError;
 
-      // Save receipt data to database
       const { error: insertError } = await supabase
         .from("expense_receipts")
         .insert({
@@ -385,7 +619,6 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           provider_type: providerType,
           category_id: selectedCategoryId,
           status: "processed",
-          // Extended invoice fields
           amount_due: extractedData.amount_due,
           amount_paid: extractedData.amount_paid,
           balance_due: extractedData.balance_due,
@@ -438,10 +671,14 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
     return { variant: "destructive" as const, label: "Manual Review Required" };
   };
 
+  const totalQueued = receiptQueue.filter(r => r.status === "queued").length;
+  const totalProcessed = receiptQueue.filter(r => r.status === "done").length;
+  const totalErrors = receiptQueue.filter(r => r.status === "error").length;
+
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+        <CardTitle className="flex items-center gap-2 flex-wrap">
           <Receipt className="h-5 w-5 text-primary" />
           Receipt Scanner
           <Badge variant="outline" className="ml-2">
@@ -452,6 +689,26 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
         <CardDescription>
           Capture with webcam, take a photo, or upload a receipt file
         </CardDescription>
+        {/* Batch mode toggle */}
+        <div className="flex items-center gap-2 pt-2">
+          <Button
+            variant={batchMode ? "default" : "outline"}
+            size="sm"
+            onClick={() => {
+              setBatchMode(!batchMode);
+              if (!batchMode) {
+                toast.info("Batch mode: Capture multiple receipts, then process all at once");
+              }
+            }}
+            className="gap-2"
+          >
+            <Layers className="h-4 w-4" />
+            {batchMode ? "Batch Mode ON" : "Batch Mode"}
+          </Button>
+          {batchMode && receiptQueue.length > 0 && (
+            <Badge variant="secondary">{receiptQueue.length} in queue</Badge>
+          )}
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Hidden canvas for webcam capture */}
@@ -474,7 +731,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           className="hidden"
         />
 
-        {/* Webcam View - always render when active or loading so video element exists */}
+        {/* Webcam View */}
         {(isWebcamActive || isWebcamLoading) && (
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -489,7 +746,6 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                 muted
                 className={`w-full aspect-video object-cover ${isWebcamLoading ? 'opacity-0' : 'opacity-100'}`}
               />
-              {/* Loading overlay */}
               {isWebcamLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted">
                   <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
@@ -497,9 +753,8 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                   <p className="text-sm text-muted-foreground">Please allow camera access if prompted</p>
                 </div>
               )}
-              {/* Capture button - only show when ready */}
               {!isWebcamLoading && (
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 items-center">
                   <Button
                     size="lg"
                     onClick={captureFromWebcam}
@@ -507,6 +762,9 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                   >
                     <Circle className="h-8 w-8 fill-current" />
                   </Button>
+                  {batchMode && receiptQueue.length > 0 && (
+                    <Badge className="bg-primary text-primary-foreground">{receiptQueue.length} captured</Badge>
+                  )}
                 </div>
               )}
               <Button
@@ -517,11 +775,28 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
               >
                 <X className="h-4 w-4" />
               </Button>
+              {batchMode && (
+                <Badge className="absolute top-2 left-2 bg-primary/90 text-primary-foreground">
+                  <Layers className="h-3 w-3 mr-1" />
+                  Batch Mode
+                </Badge>
+              )}
             </div>
             {!isWebcamLoading && (
-              <p className="text-sm text-muted-foreground text-center">
-                Hold the receipt flat, ensure good lighting, then click the capture button
-              </p>
+              <div className="text-center space-y-2">
+                <p className="text-sm text-muted-foreground">
+                  {batchMode 
+                    ? "Capture each receipt — camera stays open. Click \"Process All\" when done."
+                    : "Hold the receipt flat, ensure good lighting, then click the capture button"
+                  }
+                </p>
+                {batchMode && receiptQueue.length > 0 && (
+                  <Button onClick={() => { stopWebcam(); processAllQueued(); }} className="gap-2">
+                    <Sparkles className="h-4 w-4" />
+                    Process All ({receiptQueue.length})
+                  </Button>
+                )}
+              </div>
             )}
           </motion.div>
         )}
@@ -534,9 +809,91 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
           </div>
         )}
 
-        {!selectedFile && !isWebcamActive && !isWebcamLoading ? (
+        {/* Batch Queue Display */}
+        {batchMode && receiptQueue.length > 0 && !isWebcamActive && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="space-y-3"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="font-medium text-sm">Receipt Queue ({receiptQueue.length})</h3>
+              <div className="flex gap-2">
+                {totalQueued > 0 && !processingQueue && (
+                  <Button size="sm" onClick={processAllQueued} className="gap-1">
+                    <Sparkles className="h-3 w-3" />
+                    Process All ({totalQueued})
+                  </Button>
+                )}
+                {totalProcessed > 0 && !processingQueue && (
+                  <Button size="sm" variant="default" onClick={saveAllProcessed} disabled={isSaving} className="gap-1">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Save All ({totalProcessed})
+                  </Button>
+                )}
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[400px] overflow-y-auto">
+              {receiptQueue.map((receipt, idx) => (
+                <div key={receipt.id} className="relative bg-muted rounded-lg p-2 space-y-2">
+                  <div className="relative">
+                    <img
+                      src={receipt.previewUrl}
+                      alt={`Receipt ${idx + 1}`}
+                      className="w-full h-24 object-cover rounded"
+                    />
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="absolute top-0 right-0 h-6 w-6 bg-background/70"
+                      onClick={() => removeFromQueue(receipt.id)}
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                    <Badge
+                      className={`absolute bottom-1 left-1 text-[10px] ${
+                        receipt.status === "done" ? "bg-green-500/90" :
+                        receipt.status === "processing" ? "bg-blue-500/90" :
+                        receipt.status === "error" ? "bg-red-500/90" :
+                        "bg-muted-foreground/70"
+                      } text-white`}
+                    >
+                      {receipt.status === "done" ? "✓ Done" :
+                       receipt.status === "processing" ? "Processing..." :
+                       receipt.status === "error" ? "Error" :
+                       `#${idx + 1}`}
+                    </Badge>
+                  </div>
+                  
+                  {receipt.extractedData && (
+                    <div className="text-xs space-y-0.5">
+                      <p className="font-medium truncate">{receipt.extractedData.vendor_name}</p>
+                      <p className="text-muted-foreground">${receipt.extractedData.total_amount?.toFixed(2)}</p>
+                      {receipt.duplicateWarning && (
+                        <div className="flex items-center gap-1 text-amber-500">
+                          <Copy className="h-3 w-3 shrink-0" />
+                          <span className="truncate text-[10px]">Possible duplicate</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            
+            {processingQueue && (
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Processing receipts... ({totalProcessed}/{receiptQueue.length})
+              </div>
+            )}
+          </motion.div>
+        )}
+
+        {/* Single mode capture buttons */}
+        {!selectedFile && !isWebcamActive && !isWebcamLoading && (!batchMode || receiptQueue.length === 0) ? (
           <div className="space-y-4">
-            {/* Desktop: Webcam capture option */}
             <div className="flex flex-col gap-3">
               <Button
                 variant="default"
@@ -544,10 +901,15 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                 onClick={startWebcam}
               >
                 <Video className="h-6 w-6" />
-                <span className="text-sm font-medium">Use Webcam to Capture Receipt</span>
+                <span className="text-sm font-medium">
+                  {batchMode ? "Batch Capture with Webcam" : "Use Webcam to Capture Receipt"}
+                </span>
               </Button>
               <p className="text-xs text-muted-foreground text-center">
-                Best for desktop — hold your paper receipt up to the webcam
+                {batchMode 
+                  ? "Camera stays open — snap multiple receipts in rapid succession"
+                  : "Best for desktop — hold your paper receipt up to the webcam"
+                }
               </p>
             </div>
             
@@ -579,7 +941,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
               </Button>
             </div>
           </div>
-        ) : !isWebcamActive && selectedFile && (
+        ) : !isWebcamActive && selectedFile && !batchMode && (
           <AnimatePresence mode="wait">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -643,6 +1005,17 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-4"
                 >
+                  {/* Duplicate Warning */}
+                  {duplicateWarning && (
+                    <div className="flex items-start gap-2 p-3 bg-amber-500/10 border border-amber-500/30 rounded-md">
+                      <Copy className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
+                      <div>
+                        <p className="text-sm font-medium text-amber-700 dark:text-amber-300">Possible Duplicate Detected</p>
+                        <p className="text-xs text-amber-600 dark:text-amber-400">{duplicateWarning}</p>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className={`h-5 w-5 ${getConfidenceColor(extractedData.confidence)}`} />
@@ -676,7 +1049,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                     <div className="space-y-1 col-span-2">
                       <Label className="text-xs text-muted-foreground flex items-center gap-1">
                         <Folder className="h-3 w-3" />
-                        Category
+                        Category {selectedCategoryId && <Badge variant="outline" className="text-[10px] ml-1">Auto-matched</Badge>}
                       </Label>
                       <Select 
                         value={selectedCategoryId || ""} 
