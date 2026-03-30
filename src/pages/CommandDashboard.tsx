@@ -437,7 +437,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
           {/* ═══════════════════════════════════════════════════════════════════
               SECTION 1: HEADER - Welcome & Context
           ═══════════════════════════════════════════════════════════════════ */}
-          <div className="flex flex-col gap-2 mb-6">
+          <div className="flex flex-col gap-2 mb-6" data-tour="command-center">
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
