@@ -267,6 +267,10 @@ export default function ExpenseTrackerPage() {
             <ExpenseList />
           </TabsContent>
 
+          <TabsContent value="budget">
+            <BudgetBuilder />
+          </TabsContent>
+
           <TabsContent value="categories">
             <ExpenseCategories 
               providerType={providerType}
