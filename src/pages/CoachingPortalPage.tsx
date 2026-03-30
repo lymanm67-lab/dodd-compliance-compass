@@ -311,6 +311,15 @@ export default function CoachingPortalPage() {
                 {!isLocked && (
                   <AccordionContent>
                     <div className="space-y-4 pl-8">
+                      {/* Enter Coaching Room button */}
+                      <Button
+                        size="sm"
+                        onClick={() => navigate(`/coaching-room/${enrollment.id}/${session.session_number}`)}
+                        className="gap-2"
+                      >
+                        <Video className="h-4 w-4" /> Enter Coaching Room
+                      </Button>
+
                       {session.description && (
                         <p className="text-sm text-muted-foreground">{session.description}</p>
                       )}
