@@ -122,17 +122,17 @@ export const navCategories: NavCategory[] = [
       // Daily Tools
       { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
 
-      // Growth — client pipeline & revenue
-      { href: "/client-acquisition", label: "1. Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
-      { href: "/outreach", label: "2. Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
-      { href: "/referral-management", label: "3. Referral CRM", icon: UserPlus, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
-      { href: "/sustaining-agency", label: "4. Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
+      // Growth — strategy first, then execution
+      { href: "/sustaining-agency", label: "1. Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
+      { href: "/client-acquisition", label: "2. Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
+      { href: "/outreach", label: "3. Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
+      { href: "/referral-management", label: "4. Referral CRM", icon: UserPlus, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
       { href: "/leadership", label: "5. Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
 
-      // Enterprise — scaling tools
-      { href: "/scheduling", label: "1. Scheduling", icon: Calendar, iconColor: "text-cyan-400", tier: "professional", group: "Enterprise" },
-      { href: "/multi-location", label: "2. Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
-      { href: "/executive-dashboard", label: "3. Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
+      // Enterprise — overview first, then scaling tools
+      { href: "/executive-dashboard", label: "1. Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
+      { href: "/scheduling", label: "2. Scheduling", icon: Calendar, iconColor: "text-cyan-400", tier: "professional", group: "Enterprise" },
+      { href: "/multi-location", label: "3. Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
       { href: "/report-builder", label: "4. Report Builder", icon: FileBarChart, iconColor: "text-sky-400", tier: "professional", group: "Enterprise" },
       { href: "/route-optimization", label: "5. Route Optimization", icon: Navigation, iconColor: "text-green-400", tier: "professional", group: "Enterprise" },
       { href: "/offline-management", label: "6. Offline Mode", icon: WifiOff, iconColor: "text-slate-400", group: "Enterprise" },
