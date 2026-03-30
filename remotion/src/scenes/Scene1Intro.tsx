@@ -5,75 +5,97 @@ export const Scene1Intro: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleScale = spring({ frame, fps, config: { damping: 15, stiffness: 120 } });
-  const titleY = interpolate(titleScale, [0, 1], [80, 0]);
+  const logoScale = spring({ frame, fps, config: { damping: 12, stiffness: 100 } });
+  const logoRotate = interpolate(logoScale, [0, 1], [-15, 0]);
 
-  const subtitleOpacity = interpolate(frame, [20, 45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const subtitleY = interpolate(frame, [20, 45], [30, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const titleSpring = spring({ frame: frame - 8, fps, config: { damping: 15, stiffness: 120 } });
+  const titleY = interpolate(titleSpring, [0, 1], [60, 0]);
 
-  const badgeScale = spring({ frame: frame - 35, fps, config: { damping: 12 } });
+  const subOpacity = interpolate(frame, [25, 50], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const subY = interpolate(frame, [25, 50], [25, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
-  const iconSpring = spring({ frame: frame - 10, fps, config: { damping: 10, stiffness: 80 } });
-  const iconRotate = interpolate(iconSpring, [0, 1], [-90, 0]);
-  const iconScale = interpolate(iconSpring, [0, 1], [0, 1]);
+  const badgeScale = spring({ frame: frame - 40, fps, config: { damping: 10 } });
 
-  // Floating receipt icon
-  const receiptY = Math.sin(frame * 0.08) * 8;
+  const pillars = ["Compliance", "Operations", "Growth", "Training"];
+  const pulse = Math.sin(frame * 0.06) * 4;
 
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-      {/* Animated receipt icon */}
+      {/* Shield icon */}
       <div
         style={{
-          transform: `scale(${iconScale}) rotate(${iconRotate}deg) translateY(${receiptY}px)`,
-          marginBottom: 30,
-          fontSize: 90,
+          transform: `scale(${logoScale}) rotate(${logoRotate}deg) translateY(${pulse}px)`,
+          marginBottom: 24,
+          fontSize: 100,
           lineHeight: 1,
         }}
       >
-        🧾
+        🛡️
       </div>
 
-      {/* Title */}
       <h1
         style={{
           fontFamily: FONTS.display,
-          fontSize: 82,
-          fontWeight: 700,
+          fontSize: 92,
+          fontWeight: 800,
           color: COLORS.white,
           textAlign: "center",
-          transform: `translateY(${titleY}px) scale(${titleScale})`,
-          lineHeight: 1.1,
+          transform: `translateY(${titleY}px) scale(${titleSpring})`,
+          lineHeight: 1.05,
           margin: 0,
+          letterSpacing: -2,
         }}
       >
-        Smart Expense
-        <br />
-        <span style={{ color: COLORS.emerald }}>Tracker</span>
+        Focus<span style={{ color: COLORS.primary }}>OS</span>
       </h1>
 
-      {/* Subtitle */}
       <p
         style={{
           fontFamily: FONTS.body,
-          fontSize: 32,
+          fontSize: 34,
           color: COLORS.muted,
           textAlign: "center",
-          opacity: subtitleOpacity,
-          transform: `translateY(${subtitleY}px)`,
-          marginTop: 20,
+          opacity: subOpacity,
+          transform: `translateY(${subY}px)`,
+          marginTop: 16,
           fontWeight: 400,
         }}
       >
-        AI-powered financial intelligence for HCBS providers
+        Your DODD Compliance Command Center
       </p>
+
+      {/* Feature pillars */}
+      <div style={{ display: "flex", gap: 16, marginTop: 40 }}>
+        {pillars.map((label, i) => {
+          const s = spring({ frame: frame - 50 - i * 8, fps, config: { damping: 14 } });
+          const colors = [COLORS.primary, COLORS.accent, COLORS.purple, COLORS.amber];
+          return (
+            <div
+              key={label}
+              style={{
+                transform: `scale(${s})`,
+                background: `${colors[i]}20`,
+                border: `1px solid ${colors[i]}40`,
+                borderRadius: 20,
+                padding: "8px 22px",
+                fontFamily: FONTS.body,
+                fontSize: 18,
+                fontWeight: 600,
+                color: colors[i],
+              }}
+            >
+              {label}
+            </div>
+          );
+        })}
+      </div>
 
       {/* Badge */}
       <div
         style={{
-          marginTop: 30,
+          marginTop: 36,
           transform: `scale(${badgeScale})`,
-          background: `linear-gradient(135deg, ${COLORS.emerald}, ${COLORS.emerald}cc)`,
+          background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryGlow})`,
           borderRadius: 30,
           padding: "10px 28px",
           display: "flex",
@@ -81,16 +103,9 @@ export const Scene1Intro: React.FC = () => {
           gap: 10,
         }}
       >
-        <span style={{ fontSize: 20 }}>✨</span>
-        <span
-          style={{
-            fontFamily: FONTS.body,
-            fontSize: 20,
-            fontWeight: 600,
-            color: COLORS.white,
-          }}
-        >
-          4 Features • 1 Workflow
+        <span style={{ fontSize: 18 }}>⚡</span>
+        <span style={{ fontFamily: FONTS.body, fontSize: 18, fontWeight: 600, color: COLORS.white }}>
+          Built for Ohio HCBS Providers
         </span>
       </div>
     </AbsoluteFill>
