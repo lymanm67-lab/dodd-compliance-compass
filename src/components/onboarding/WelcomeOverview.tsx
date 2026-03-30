@@ -114,14 +114,15 @@ const WELCOME_SCENES: Scene[] = [
     title: "Operations → Business",
     narration:
       "The Business group handles your money and people. Finance covers claims, M-C-O contracts, remittances, and service code tracking " +
-      "across all six Ohio managed care organizations. The HR Hub consolidates staffing, onboarding, certifications, and team management. " +
+      "across all six Ohio managed care organizations. The Expense Tracker lets you scan receipts with A-I, build budgets from templates, " +
+      "and generate P-and-L and cash flow reports that update in real time. The HR Hub consolidates staffing, onboarding, certifications, and team management. " +
       "FocusOS-HR is our dedicated human resources platform for deeper workforce management. " +
       "And the Workspace gives you a document vault and file storage all in one place.",
     icon: DollarSign,
     iconColor: "text-emerald-500",
     bgGradient: "from-emerald-500/15 via-green-500/5 to-transparent",
     image: imgBusiness,
-    bullets: ["Finance & MCO Billing", "HR Hub & staffing", "FocusOSHR™", "Workspace & documents"],
+    bullets: ["Finance & MCO Billing", "Expense Tracker (AI receipts + budgets)", "HR Hub & staffing", "FocusOSHR™", "Workspace & documents"],
   },
   // 7. OPERATIONS — GROWTH (~15s)
   {
