@@ -39,4 +39,4 @@ await renderMedia({
 });
 
 await browser.close({ silent: false });
-console.log("Done! Output: /mnt/documents/expense-tracker-overview.mp4");
+console.log("Done! Output: /mnt/documents/focusos-onboarding-overview.mp4");
