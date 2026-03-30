@@ -433,6 +433,7 @@ To exit Demo Mode, simply click the X button on the green demo banner. Your real
         onComplete={refetchProvider} 
       />
       <PageTooltipOverlay pageId="dashboard" />
+      <DashboardTour />
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl">
           {/* ═══════════════════════════════════════════════════════════════════
