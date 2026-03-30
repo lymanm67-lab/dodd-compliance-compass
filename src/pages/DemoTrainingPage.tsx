@@ -397,6 +397,8 @@ export default function DemoTrainingPage() {
 
         {/* Steps */}
         <div className="space-y-4">
+          {/* Step 0: Welcome Overview */}
+          <WelcomeOverview onComplete={() => setExpandedStep(1)} />
           {TRAINING_STEPS.map((step) => {
             const Icon = step.icon;
             const isExpanded = expandedStep === step.number;
