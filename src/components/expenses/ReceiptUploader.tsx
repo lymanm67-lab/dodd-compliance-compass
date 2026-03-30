@@ -633,8 +633,19 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
 
       if (insertError) throw insertError;
 
-      toast.success("Receipt saved successfully!");
-      speakText("Receipt saved. You can view it in your Expenses tab.");
+      // Phase 4: Auto-sync to budget actuals
+      const categoryName = selectedCategoryId 
+        ? categories.find(c => c.id === selectedCategoryId)?.name || extractedData.category_suggestion
+        : extractedData.category_suggestion;
+      await syncReceiptToBudget(
+        user.id,
+        categoryName || null,
+        extractedData.total_amount,
+        extractedData.receipt_date || new Date().toISOString().split("T")[0]
+      );
+
+      toast.success("Receipt saved & budget updated!");
+      speakText("Receipt saved and budget updated automatically.");
       
       if (onReceiptProcessed) {
         onReceiptProcessed(extractedData, fileName);
