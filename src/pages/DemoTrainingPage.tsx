@@ -293,7 +293,10 @@ export default function DemoTrainingPage() {
                     App Onboarding
                   </h1>
                 </div>
-                <p className="text-sm sm:text-base text-primary-foreground/80 line-clamp-2">
+                <p className="text-sm sm:text-base font-medium text-white/90">
+                  Here's how to use the platform — your guided walkthrough
+                </p>
+                <p className="text-xs sm:text-sm text-primary-foreground/70">
                   Learn the platform in 7 steps — from setup to succession
                 </p>
               </div>

@@ -146,6 +146,7 @@ export default function OnboardingPage() {
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h1 className="text-3xl font-bold">Agency Setup Complete</h1>
+            <p className="text-lg font-medium text-primary/80">Who are you? — Define your agency identity</p>
             <p className="text-muted-foreground max-w-lg mx-auto">
               Your agency profiles are configured. You can manage existing profiles, add new ones for different businesses, or retake the setup.
             </p>
