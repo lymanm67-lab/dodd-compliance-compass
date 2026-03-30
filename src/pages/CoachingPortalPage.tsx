@@ -96,7 +96,8 @@ export default function CoachingPortalPage() {
 
       // If not found, try auto-link by email
       if (!enrollData) {
-        enrollData = await tryAutoLink();
+        const linked = await tryAutoLink();
+        enrollData = linked as any;
       }
 
       if (!enrollData) {
