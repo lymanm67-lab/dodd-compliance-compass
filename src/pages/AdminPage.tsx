@@ -616,6 +616,9 @@ export default function AdminPage() {
             </CardContent>
           </Card>
 
+          {/* Admin Invitations */}
+          <AdminInviteManager />
+
           {/* Consulting Clients Section */}
           <ConsultingClientAdmin />
 
