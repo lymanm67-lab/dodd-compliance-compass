@@ -22,6 +22,7 @@ import {
 import { ConsultingClientAdmin } from "@/components/ConsultingClientAdmin";
 import { SEOReviewAlert, SEOMaintenanceCard } from "@/components/admin/SEOReviewAlert";
 import { DODDChangesAdmin } from "@/components/admin/DODDChangesAdmin";
+import { AdminInviteManager } from "@/components/admin/AdminInviteManager";
 import { TrainingVideosAdmin } from "@/components/admin/TrainingVideosAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -614,6 +615,9 @@ export default function AdminPage() {
               )}
             </CardContent>
           </Card>
+
+          {/* Admin Invitations */}
+          <AdminInviteManager />
 
           {/* Consulting Clients Section */}
           <ConsultingClientAdmin />

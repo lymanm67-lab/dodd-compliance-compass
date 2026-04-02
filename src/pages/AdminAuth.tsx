@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Lock, Mail, ArrowRight, Loader2, ArrowLeft, CheckCircle, AlertTriangle } from "lucide-react";
@@ -101,6 +102,13 @@ export default function AdminAuth() {
         toast.success("Login successful!");
         // The useEffect will handle redirect once isAdmin is confirmed
       } else {
+        // Check if email has been invited
+        const { data: isInvited, error: inviteError } = await supabase.rpc("is_email_invited", { _email: email });
+        if (inviteError || !isInvited) {
+          toast.error("This email has not been invited. Admin signup is invite-only.");
+          return;
+        }
+
         // Check if password has been breached before signup
         setCheckingBreach(true);
         setBreachWarning(null);
@@ -128,7 +136,13 @@ export default function AdminAuth() {
           return;
         }
 
-        toast.success("Account created! Please contact an administrator to grant admin access.");
+        // Mark invitation as accepted
+        await supabase
+          .from("admin_invitations" as any)
+          .update({ accepted_at: new Date().toISOString() })
+          .eq("email", email.toLowerCase());
+
+        toast.success("Account created! An administrator will grant you access shortly.");
         setIsLogin(true);
       }
     } finally {
