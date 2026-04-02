@@ -235,7 +235,31 @@ export default function AuthPage() {
       try {
         await Promise.all([
           supabase.functions.invoke("signup-notification", { body: { email: signupEmail, firstName, lastName, agencyName } }),
-          supabase.functions.invoke("send-welcome-email", { body: { email: signupEmail, firstName, agencyName, type: "welcome" } }),
+          supabase.functions.invoke("send-transactional-email", {
+            body: {
+              templateName: "signup-welcome",
+              recipientEmail: signupEmail,
+              idempotencyKey: `signup-welcome-${signupEmail}-${Date.now()}`,
+              templateData: {
+                firstName,
+                agencyName,
+                coachingUrl: "https://dodd-compliance-compass.lovable.app/group-coaching",
+              },
+            },
+          }),
+          // Send admin notification copy
+          supabase.functions.invoke("send-transactional-email", {
+            body: {
+              templateName: "signup-welcome",
+              recipientEmail: "info@focuseddriven.com",
+              idempotencyKey: `signup-admin-notify-${signupEmail}-${Date.now()}`,
+              templateData: {
+                firstName,
+                agencyName,
+                coachingUrl: "https://dodd-compliance-compass.lovable.app/group-coaching",
+              },
+            },
+          }),
           // Track conversion from behavioral segments
           supabase.functions.invoke("track-signup-conversion", { body: { email: signupEmail, conversionType: "signup" } }),
         ]);
