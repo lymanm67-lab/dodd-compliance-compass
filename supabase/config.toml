@@ -1,220 +1,151 @@
 project_id = "wsnrbiavnlmjxadarsbd"
 
-[functions.send-notification]
-verify_jwt = true
-
-[functions.evaluate-idea]
-verify_jwt = false
-
-[functions.training-reminder]
-verify_jwt = false
-
-[functions.compliance-ai]
-verify_jwt = false
-
-[functions.transcribe-audio]
-verify_jwt = false
-
-[functions.consultation-request]
-verify_jwt = false
-
-[functions.scheduled-reminders]
-verify_jwt = false
-
-[functions.signup-notification]
-verify_jwt = false
-
-[functions.custom-auth-email]
-verify_jwt = false
-
-[functions.push-notifications]
-verify_jwt = true
-
-[functions.certification-reminders]
-verify_jwt = false
-
-[functions.iwill-reminders]
-verify_jwt = false
-
-[functions.send-email-reminder]
-verify_jwt = false
-
-[functions.snapshot-completion-email]
-verify_jwt = false
-
-[functions.consultation-followup]
-verify_jwt = false
-
-[functions.process-followups]
-verify_jwt = false
-
-[functions.snapshot-results-email]
-verify_jwt = false
-
-[functions.site-prep-reminders]
-verify_jwt = false
-
-[functions.scrape-dodd]
-verify_jwt = false
-
-[functions.send-idea-reminders]
-verify_jwt = false
-
-[functions.create-checkout]
-verify_jwt = false
-
-[functions.check-subscription]
-verify_jwt = false
-
-[functions.customer-portal]
-verify_jwt = false
-
-[functions.stripe-webhook]
-verify_jwt = false
-
-[functions.site-visit-reminder]
-verify_jwt = false
-
-[functions.poc-deadline-reminders]
-verify_jwt = false
-
-[functions.dodd-change-notifications]
-verify_jwt = false
-
-[functions.dodd-digest]
-verify_jwt = false
-
-[functions.journal-reminder]
-verify_jwt = false
-
-[functions.send-welcome-email]
-verify_jwt = false
-
-[functions.send-compliance-alert]
-verify_jwt = false
-
-[functions.cleanup-expired-invitations]
-verify_jwt = false
-
-[functions.export-user-data]
-verify_jwt = true
-
-[functions.scrape-dodd-training]
-verify_jwt = false
-
-[functions.send-training-event-reminders]
-verify_jwt = false
-
-[functions.weekly-compliance-digest]
-verify_jwt = false
-
-[functions.youth-referral-notification]
-verify_jwt = false
-
-[functions.track-email-click]
-verify_jwt = false
-
-[functions.email-followup-automation]
-verify_jwt = false
-
-[functions.track-email-open]
-verify_jwt = false
-
-[functions.behavioral-segmentation]
-verify_jwt = false
-
-[functions.track-signup-conversion]
-verify_jwt = false
-
-[functions.expansion-reminders]
-verify_jwt = false
-
-[functions.parse-receipt]
-verify_jwt = false
-
-[functions.send-campaign]
-verify_jwt = false
-
-[functions.scan-salary-data]
-verify_jwt = false
-
-[functions.first30-calendar-feed]
-verify_jwt = false
-
-[functions.create-zoom-meeting]
-verify_jwt = false
-
-[functions.coaching-enrollment-confirmation]
-verify_jwt = false
-
-[functions.generate-content]
-verify_jwt = false
-
-[functions.blog-feed]
-verify_jwt = false
-
-[functions.scheduled-content-gen]
-verify_jwt = false
-
-[functions.video-generate]
-verify_jwt = false
-
-[functions.video-poll]
-verify_jwt = false
-
-[functions.generate-video-script]
-verify_jwt = false
-
-[functions.generate-transcript]
-verify_jwt = false
-
-[functions.generate-image]
-verify_jwt = false
-
-[functions.generate-scene-clip]
-verify_jwt = false
-
-[functions.poll-scene-clip]
-verify_jwt = false
-
-[functions.stitch-video]
-verify_jwt = false
-
-[functions.youtube-auth]
-verify_jwt = false
-
-[functions.youtube-upload]
-verify_jwt = false
-
-[functions.video-studio]
-verify_jwt = false
-
-[functions.video-webhook]
-verify_jwt = false
-
-[functions.weekly-marketing-agent]
-verify_jwt = false
-
-[functions.publish-social]
-verify_jwt = false
-
-[functions.twilio-outreach]
-verify_jwt = false
-
-[functions.process-outreach]
-verify_jwt = false
-
-[functions.process-email-queue]
-verify_jwt = true
-
-[functions.send-transactional-email]
-verify_jwt = false
-
-[functions.preview-transactional-email]
-verify_jwt = false
-
-[functions.handle-email-unsubscribe]
-verify_jwt = false
-
-[functions.handle-email-suppression]
-verify_jwt = false
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.behavioral-segmentation]
+    verify_jwt = false
+  [functions.blog-feed]
+    verify_jwt = false
+  [functions.certification-reminders]
+    verify_jwt = false
+  [functions.check-subscription]
+    verify_jwt = false
+  [functions.cleanup-expired-invitations]
+    verify_jwt = false
+  [functions.coaching-enrollment-confirmation]
+    verify_jwt = false
+  [functions.compliance-ai]
+    verify_jwt = false
+  [functions.consultation-followup]
+    verify_jwt = false
+  [functions.consultation-request]
+    verify_jwt = false
+  [functions.create-checkout]
+    verify_jwt = false
+  [functions.create-zoom-meeting]
+    verify_jwt = false
+  [functions.custom-auth-email]
+    verify_jwt = false
+  [functions.customer-portal]
+    verify_jwt = false
+  [functions.dodd-change-notifications]
+    verify_jwt = false
+  [functions.dodd-digest]
+    verify_jwt = false
+  [functions.email-followup-automation]
+    verify_jwt = false
+  [functions.evaluate-idea]
+    verify_jwt = false
+  [functions.expansion-reminders]
+    verify_jwt = false
+  [functions.export-user-data]
+    verify_jwt = true
+  [functions.first30-calendar-feed]
+    verify_jwt = false
+  [functions.generate-content]
+    verify_jwt = false
+  [functions.generate-image]
+    verify_jwt = false
+  [functions.generate-scene-clip]
+    verify_jwt = false
+  [functions.generate-transcript]
+    verify_jwt = false
+  [functions.generate-video-script]
+    verify_jwt = false
+  [functions.handle-email-suppression]
+    verify_jwt = false
+  [functions.handle-email-unsubscribe]
+    verify_jwt = false
+  [functions.iwill-reminders]
+    verify_jwt = false
+  [functions.journal-reminder]
+    verify_jwt = false
+  [functions.parse-receipt]
+    verify_jwt = false
+  [functions.poc-deadline-reminders]
+    verify_jwt = false
+  [functions.poll-scene-clip]
+    verify_jwt = false
+  [functions.preview-transactional-email]
+    verify_jwt = false
+  [functions.process-email-queue]
+    verify_jwt = true
+  [functions.process-followups]
+    verify_jwt = false
+  [functions.process-outreach]
+    verify_jwt = false
+  [functions.publish-social]
+    verify_jwt = false
+  [functions.push-notifications]
+    verify_jwt = true
+  [functions.scan-salary-data]
+    verify_jwt = false
+  [functions.scheduled-content-gen]
+    verify_jwt = false
+  [functions.scheduled-reminders]
+    verify_jwt = false
+  [functions.scrape-dodd]
+    verify_jwt = false
+  [functions.scrape-dodd-training]
+    verify_jwt = false
+  [functions.send-campaign]
+    verify_jwt = false
+  [functions.send-compliance-alert]
+    verify_jwt = false
+  [functions.send-email-reminder]
+    verify_jwt = false
+  [functions.send-idea-reminders]
+    verify_jwt = false
+  [functions.send-notification]
+    verify_jwt = true
+  [functions.send-training-event-reminders]
+    verify_jwt = false
+  [functions.send-transactional-email]
+    verify_jwt = false
+  [functions.send-welcome-email]
+    verify_jwt = false
+  [functions.signup-notification]
+    verify_jwt = false
+  [functions.site-prep-reminders]
+    verify_jwt = false
+  [functions.site-visit-reminder]
+    verify_jwt = false
+  [functions.snapshot-completion-email]
+    verify_jwt = false
+  [functions.snapshot-results-email]
+    verify_jwt = false
+  [functions.stitch-video]
+    verify_jwt = false
+  [functions.stripe-webhook]
+    verify_jwt = false
+  [functions.track-email-click]
+    verify_jwt = false
+  [functions.track-email-open]
+    verify_jwt = false
+  [functions.track-signup-conversion]
+    verify_jwt = false
+  [functions.training-reminder]
+    verify_jwt = false
+  [functions.transcribe-audio]
+    verify_jwt = false
+  [functions.twilio-outreach]
+    verify_jwt = false
+  [functions.video-generate]
+    verify_jwt = false
+  [functions.video-poll]
+    verify_jwt = false
+  [functions.video-studio]
+    verify_jwt = false
+  [functions.video-webhook]
+    verify_jwt = false
+  [functions.weekly-compliance-digest]
+    verify_jwt = false
+  [functions.weekly-marketing-agent]
+    verify_jwt = false
+  [functions.youth-referral-notification]
+    verify_jwt = false
+  [functions.youtube-auth]
+    verify_jwt = false
+  [functions.youtube-upload]
+    verify_jwt = false
