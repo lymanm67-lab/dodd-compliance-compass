@@ -620,6 +620,9 @@ export default function AdminPage() {
           {/* Admin Invitations */}
           <AdminInviteManager />
 
+          {/* Coaching Training PDFs */}
+          <CoachingPDFManager />
+
           {/* Consulting Clients Section */}
           <ConsultingClientAdmin />
 
