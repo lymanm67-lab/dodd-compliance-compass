@@ -340,7 +340,21 @@ export default function CoachingPortalPage() {
                       )}
 
                       {session.pdf_filename && (
-                        <Button variant="outline" size="sm" className="gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="gap-2"
+                          onClick={async () => {
+                            const { data, error } = await supabase.storage
+                              .from("coaching-handouts")
+                              .createSignedUrl(`handouts/${session.pdf_filename}`, 300);
+                            if (error || !data?.signedUrl) {
+                              toast.error("Handout not available yet. Check back soon!");
+                              return;
+                            }
+                            window.open(data.signedUrl, "_blank");
+                          }}
+                        >
                           <FileText className="h-4 w-4" />
                           Download Handout
                         </Button>
