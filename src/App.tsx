@@ -515,6 +515,7 @@ function AnimatedRoutes() {
                 <Route path="/ip-documentation" element={<IPDocumentationPage />} />
                 <Route path="/trademark-tracking" element={<TrademarkTrackingPage />} />
                 <Route path="/security-documentation" element={<SecurityDocumentationPage />} />
+                <Route path="/unsubscribe" element={<UnsubscribePage />} />
                 
                 {/* Role Selector */}
                 <Route path="/role" element={<RoleSelectorPage />} />
