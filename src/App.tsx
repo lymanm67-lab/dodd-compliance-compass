@@ -70,6 +70,7 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 // Legal pages
 const LegalPages = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
 const IPDocumentationPage = lazy(() => import("./pages/IPDocumentationPage"));
+const UnsubscribePage = lazy(() => import("./pages/Unsubscribe"));
 const TrademarkTrackingPage = lazy(() => import("./pages/TrademarkTrackingPage"));
 import { TrademarkSplashScreen } from "./components/TrademarkSplashScreen";
 declare const __APP_BUILD_ID__: string;
