@@ -3,7 +3,7 @@ import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users } from "lucide-react";
+import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users, BookOpen } from "lucide-react";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
@@ -23,6 +23,7 @@ import { demoBillingData } from "@/data/demoComplianceData";
 import { BillingTTSInstructions } from "@/components/billing/BillingTTSInstructions";
 import { DSPRetentionPayment } from "@/components/billing/DSPRetentionPayment";
 import { BillingScenarios } from "@/components/billing/BillingScenarios";
+import { WaiverBilling } from "@/components/billing/WaiverBilling";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
@@ -183,7 +184,7 @@ export default function BillingPage() {
         {!isDemoMode && <BillingDemoBanner />}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-10">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-11">
             <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Dashboard
@@ -207,6 +208,10 @@ export default function BillingPage() {
             <TabsTrigger value="remittances" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <CreditCard className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Remit
+            </TabsTrigger>
+            <TabsTrigger value="waiver" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+              <BookOpen className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Waiver
             </TabsTrigger>
             <TabsTrigger value="scenarios" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
@@ -259,6 +264,10 @@ export default function BillingPage() {
 
           <TabsContent value="remittances">
             <RemittanceTracker />
+          </TabsContent>
+
+          <TabsContent value="waiver">
+            <WaiverBilling />
           </TabsContent>
 
           <TabsContent value="scenarios">
