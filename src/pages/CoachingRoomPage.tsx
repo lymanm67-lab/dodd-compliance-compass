@@ -101,14 +101,16 @@ export default function CoachingRoomPage() {
   const [showGuide, setShowGuide] = useState(false);
 
   const roomGuideSteps = [
-    { title: "Generate Zoom Link", desc: "Click \"Generate Zoom Link\" to create a Zoom meeting. Once created, both you and your client will see a \"Join Zoom Call\" button.", icon: Video, color: "text-blue-400" },
-    { title: "Share Screen Walkthrough", desc: "Click \"Share Screen Walkthrough\" to broadcast your screen to the client in real-time. Copy the share link for them to follow along.", icon: Monitor, color: "text-purple-400" },
-    { title: "Review Session Content", desc: "Use the \"Session Content\" tab to see the topics to cover and session description for this session.", icon: BookOpen, color: "text-emerald-400" },
-    { title: "Exchange Notes & Feedback", desc: "Switch to \"Notes & Feedback\" to write private coach feedback or view the client's notes. Both save automatically.", icon: MessageSquare, color: "text-amber-400" },
-    { title: "Mark Session Complete", desc: "When finished, click \"Mark Session Complete\" to record the session as done and update the client's progress.", icon: CheckCircle2, color: "text-green-400" },
+    { step: 1, title: "Generate Zoom Link", desc: "Click \"Generate Zoom Link\" button above. Fill in the date, time, and duration. The link is automatically emailed to your client with dual-timezone details (EST/CST).", icon: Video, color: "text-blue-400", gradient: "from-blue-500/20 to-indigo-500/20" },
+    { step: 2, title: "Join Zoom Call", desc: "Once generated, click \"Join Zoom Call\" to enter the meeting. Your client receives the same link via email and can join from there.", icon: ExternalLink, color: "text-cyan-400", gradient: "from-cyan-500/20 to-blue-500/20" },
+    { step: 3, title: "Share Your Screen", desc: "Click \"Share Screen\" to broadcast your FocusOS walkthrough to the client. Copy the share link so they can follow along in real-time.", icon: Monitor, color: "text-purple-400", gradient: "from-purple-500/20 to-pink-500/20" },
+    { step: 4, title: "Cover Session Topics", desc: "Use the \"Session Content\" tab below. Click each topic to expand coaching notes. Pace yourself using the time badges — aim for ~1 hour total.", icon: BookOpen, color: "text-emerald-400", gradient: "from-emerald-500/20 to-teal-500/20" },
+    { step: 5, title: "Take Notes & Give Feedback", desc: "Switch to \"Notes & Feedback\" tab. Write coaching observations and feedback. Your client can also add their own notes — both save automatically.", icon: MessageSquare, color: "text-amber-400", gradient: "from-amber-500/20 to-orange-500/20" },
+    { step: 6, title: "Assign Homework", desc: "Before ending, expand the last topic (Recap & Homework). Review the session summary, assign homework items, and preview what's coming in the next session.", icon: FileText, color: "text-pink-400", gradient: "from-pink-500/20 to-rose-500/20" },
+    { step: 7, title: "Mark Session Complete", desc: "Click \"Mark Complete\" to finalize. This updates the client's progress, unlocks the next session, and records the completion in the Review Room.", icon: CheckCircle2, color: "text-green-400", gradient: "from-green-500/20 to-emerald-500/20" },
   ];
 
-  const coachingRoomScript = `Welcome to the Coaching Room. This is your live session space for conducting coaching with your client. Here's how it works. At the top, you'll see the session title, session number, and whether you're in Coach View or Client View. Use the action bar buttons to manage your session. Click Generate Zoom Link to create a new Zoom meeting for this session. Once generated, both you and your client will see a Join Zoom Call button. Use Share Screen Walkthrough to broadcast your screen to the client in real-time. Click Mark Session Complete when the session is finished. Below the action bar, you have two tabs. Session Content shows the topics to cover and session description. Notes and Feedback lets you exchange notes with your client. As the coach, you can write private feedback. The client can add their own notes. Both are saved automatically. That's your Coaching Room overview.`;
+  const coachingRoomScript = `Here's your step-by-step guide for going live with your coaching session. Step 1: Generate a Zoom Link. Click the Generate Zoom Link button at the top. Fill in the date, time, and duration. The link is automatically emailed to your client with both EST and CST times. Step 2: Join Zoom Call. Once the link is generated, click Join Zoom Call to enter the meeting. Your client gets the same link by email. Step 3: Share Your Screen. Click Share Screen to broadcast your FocusOS walkthrough. Copy the share link so your client can follow along in real-time. Step 4: Cover the Session Topics. Use the Session Content tab below. Click each topic to expand the coaching notes. Pace yourself using the time badges — aim for about one hour total. Step 5: Take Notes and Give Feedback. Switch to the Notes and Feedback tab. Write your coaching observations. Your client can add their own notes too — both save automatically. Step 6: Assign Homework. Before ending, expand the last topic for the Recap and Homework section. Review the summary, assign homework, and preview what's coming next session. Step 7: Mark Session Complete. Click Mark Complete to finalize. This updates the client's progress, unlocks the next session, and records everything in the Review Room. That's it — you're ready to go live!`;
 
   const toggleNarration = () => {
     setShowGuide(true);
@@ -525,39 +527,41 @@ export default function CoachingRoomPage() {
           </div>
         </div>
 
-        {/* ─── How-to-Use Guide ─── */}
+        {/* ─── Going Live Step-by-Step Guide ─── */}
         {showGuide && (
           <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-background to-indigo-500/5 shadow-lg">
             <CardContent className="pt-5 pb-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-lg flex items-center gap-2">
-                  <Lightbulb className="h-5 w-5 text-amber-500" />
-                  How to Use Coaching Room
+                  <Rocket className="h-5 w-5 text-primary" />
+                  Going Live — Step-by-Step
                 </h3>
                 <Button variant="ghost" size="sm" onClick={() => { setShowGuide(false); stopSpeaking(); setNarrating(false); }}>
                   ✕
                 </Button>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                {roomGuideSteps.map((step, i) => {
+              <div className="space-y-2">
+                {roomGuideSteps.map((step) => {
                   const StepIcon = step.icon;
                   return (
-                    <div key={i} className="flex flex-col items-center text-center p-3 rounded-xl bg-card border border-border/50 hover:shadow-md transition-shadow">
-                      <div className={cn("w-10 h-10 rounded-full bg-gradient-to-br flex items-center justify-center mb-2", 
-                        i === 0 ? "from-blue-500/20 to-indigo-500/20" :
-                        i === 1 ? "from-purple-500/20 to-pink-500/20" :
-                        i === 2 ? "from-emerald-500/20 to-teal-500/20" :
-                        i === 3 ? "from-amber-500/20 to-orange-500/20" :
-                        "from-green-500/20 to-emerald-500/20"
-                      )}>
-                        <StepIcon className={cn("h-5 w-5", step.color)} />
+                    <div key={step.step} className="flex items-start gap-3 p-3 rounded-xl bg-card border border-border/50 hover:shadow-md transition-shadow group">
+                      <div className={cn("w-9 h-9 rounded-full bg-gradient-to-br flex items-center justify-center flex-shrink-0 relative", step.gradient)}>
+                        <span className="text-xs font-bold text-foreground">{step.step}</span>
                       </div>
-                      <p className="font-medium text-sm">{step.title}</p>
-                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{step.desc}</p>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-0.5">
+                          <StepIcon className={cn("h-4 w-4 flex-shrink-0", step.color)} />
+                          <p className="font-medium text-sm">{step.title}</p>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{step.desc}</p>
+                      </div>
                     </div>
                   );
                 })}
               </div>
+              <p className="text-xs text-muted-foreground mt-3 text-center italic">
+                💡 Tip: Click "How to Use" again to hear these steps narrated aloud
+              </p>
             </CardContent>
           </Card>
         )}
