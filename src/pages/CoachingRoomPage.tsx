@@ -193,14 +193,30 @@ export default function CoachingRoomPage() {
     }
   }
 
+  function openZoomDialog() {
+    setZoomSubject(`Coaching: Session ${sessionNum} - ${session?.title || ""}`);
+    setZoomDate(new Date());
+    setZoomTime("10:00");
+    setZoomDuration(60);
+    setZoomDialogOpen(true);
+  }
+
   async function generateZoomLink() {
+    if (!zoomDate || !zoomSubject.trim()) {
+      toast.error("Please fill in the subject and select a date.");
+      return;
+    }
     setGeneratingZoom(true);
     try {
+      const [hours, minutes] = zoomTime.split(":").map(Number);
+      const startDate = new Date(zoomDate);
+      startDate.setHours(hours, minutes, 0, 0);
+
       const { data, error } = await supabase.functions.invoke("create-zoom-meeting", {
         body: {
-          topic: `Coaching: Session ${sessionNum} - ${session?.title || ""}`,
-          start_time: new Date().toISOString(),
-          duration: 60,
+          topic: zoomSubject,
+          start_time: startDate.toISOString(),
+          duration: zoomDuration,
           agenda: `Coaching session with ${enrollment?.client_name || "client"}`,
         },
       });
@@ -216,6 +232,7 @@ export default function CoachingRoomPage() {
         .eq("id", sessionNote?.id);
 
       setSessionNote(prev => prev ? { ...prev, zoom_meeting_url: zoomUrl } : null);
+      setZoomDialogOpen(false);
       toast.success("Zoom meeting created!");
     } catch (err: any) {
       console.error(err);
