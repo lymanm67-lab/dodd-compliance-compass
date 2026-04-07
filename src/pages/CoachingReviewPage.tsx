@@ -61,7 +61,9 @@ const CoachingReviewPage = () => {
   const [selectedSession, setSelectedSession] = useState<number | null>(null);
   const [loadingRecordings, setLoadingRecordings] = useState<Record<number, boolean>>({});
   const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
+  const [coachFeedback, setCoachFeedback] = useState<Record<string, string>>({});
   const [savingNote, setSavingNote] = useState(false);
+  const [savingFeedback, setSavingFeedback] = useState(false);
   const [isCoach, setIsCoach] = useState(false);
 
   useEffect(() => {
@@ -138,11 +140,14 @@ const CoachingReviewPage = () => {
 
       setSessions(merged);
 
-      // Populate review notes from existing notes
+      // Populate review notes and coach feedback from existing notes
+      const feedbackMap: Record<string, string> = {};
       (notesData || []).forEach((n) => {
         if (n.notes) notesMap[n.session_id] = n.notes;
+        if (n.coach_feedback) feedbackMap[n.session_id] = n.coach_feedback;
       });
       setReviewNotes(notesMap);
+      setCoachFeedback(feedbackMap);
     } catch (err) {
       console.error(err);
       toast.error("Failed to load review data");
@@ -161,7 +166,6 @@ const CoachingReviewPage = () => {
           .update({ notes: noteText })
           .eq("id", noteId);
       } else {
-        // Find the session to get its id
         const session = sessions.find(s => s.id === sessionId);
         if (!session) return;
         const { data } = await supabase
@@ -181,12 +185,86 @@ const CoachingReviewPage = () => {
           ));
         }
       }
-      toast.success("Notes saved!");
+
+      // Send email notification to coach (only if client is saving)
+      if (!isCoach && noteText.trim()) {
+        const session = sessions.find(s => s.id === sessionId);
+        try {
+          await supabase.functions.invoke("notify-client-notes", {
+            body: {
+              client_name: enrollment?.client_name || "Client",
+              session_title: session?.title || "Session",
+              session_number: session?.session_number || 0,
+              notes_text: noteText,
+              type: "client_notes",
+            },
+          });
+        } catch (emailErr) {
+          console.error("Email notification failed:", emailErr);
+        }
+      }
+
+      toast.success("Notes saved & coach notified!");
     } catch (err) {
       console.error(err);
       toast.error("Failed to save notes");
     } finally {
       setSavingNote(false);
+    }
+  };
+
+  const saveCoachFeedback = async (sessionId: string, noteId?: string) => {
+    setSavingFeedback(true);
+    try {
+      const feedbackText = coachFeedback[sessionId] || "";
+      if (noteId) {
+        await supabase
+          .from("coaching_session_notes")
+          .update({ coach_feedback: feedbackText })
+          .eq("id", noteId);
+      } else {
+        const { data } = await supabase
+          .from("coaching_session_notes")
+          .insert({
+            enrollment_id: enrollmentId!,
+            session_id: sessionId,
+            coach_feedback: feedbackText,
+          })
+          .select()
+          .single();
+        if (data) {
+          setSessions(prev => prev.map(s =>
+            s.id === sessionId
+              ? { ...s, note: { id: data.id, notes: data.notes, coach_feedback: data.coach_feedback, session_completed: data.session_completed || false, completed_at: data.completed_at, zoom_meeting_url: data.zoom_meeting_url } }
+              : s
+          ));
+        }
+      }
+
+      // Send email notification about coach response
+      if (feedbackText.trim()) {
+        const session = sessions.find(s => s.id === sessionId);
+        try {
+          await supabase.functions.invoke("notify-client-notes", {
+            body: {
+              client_name: enrollment?.client_name || "Client",
+              session_title: session?.title || "Session",
+              session_number: session?.session_number || 0,
+              notes_text: feedbackText,
+              type: "coach_response",
+            },
+          });
+        } catch (emailErr) {
+          console.error("Email notification failed:", emailErr);
+        }
+      }
+
+      toast.success("Response saved & notification sent!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to save response");
+    } finally {
+      setSavingFeedback(false);
     }
   };
 
@@ -485,13 +563,33 @@ const CoachingReviewPage = () => {
                   <Card>
                     <CardHeader>
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <FileText className="h-4 w-4" /> Coach Feedback
+                        <FileText className="h-4 w-4" /> Coach Feedback & Response
                       </CardTitle>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                        {detail.note?.coach_feedback || "No feedback recorded yet."}
-                      </p>
+                    <CardContent className="space-y-3">
+                      {isCoach ? (
+                        <>
+                          <Textarea
+                            placeholder="Respond to client notes, answer questions, or add feedback..."
+                            className="min-h-[120px] text-sm"
+                            value={coachFeedback[detail.id] || ""}
+                            onChange={(e) => setCoachFeedback(prev => ({ ...prev, [detail.id]: e.target.value }))}
+                          />
+                          <Button
+                            size="sm"
+                            onClick={() => saveCoachFeedback(detail.id, detail.note?.id)}
+                            disabled={savingFeedback}
+                            className="gap-2"
+                          >
+                            {savingFeedback ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                            Send Response
+                          </Button>
+                        </>
+                      ) : (
+                        <p className="text-sm text-muted-foreground whitespace-pre-wrap">
+                          {detail.note?.coach_feedback || "No feedback recorded yet. Your coach will respond here."}
+                        </p>
+                      )}
                     </CardContent>
                   </Card>
                 </div>
