@@ -12,6 +12,7 @@ import { Plus, Search, Edit, Trash2, FileText, CheckCircle2, Clock, AlertTriangl
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { FieldTooltip, BILLING_TOOLTIPS } from "@/components/billing/FieldTooltip";
 
 export function ClaimsManager() {
   const { user } = useAuth();
@@ -180,7 +181,7 @@ export function ClaimsManager() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Claim Number</Label>
+                      <Label>Claim Number <FieldTooltip content={BILLING_TOOLTIPS.claimNumber} /></Label>
                       <Input
                         value={formData.claim_number}
                         onChange={(e) => setFormData({ ...formData, claim_number: e.target.value })}
@@ -188,7 +189,7 @@ export function ClaimsManager() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Payer Type</Label>
+                      <Label>Payer Type <FieldTooltip content={BILLING_TOOLTIPS.payerType} /></Label>
                       <Select value={formData.payer_type} onValueChange={(v) => setFormData({ ...formData, payer_type: v })}>
                         <SelectTrigger>
                           <SelectValue />
@@ -219,7 +220,7 @@ export function ClaimsManager() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Service Code *</Label>
+                      <Label>Service Code * <FieldTooltip content={BILLING_TOOLTIPS.serviceCode} /></Label>
                       <Select value={formData.service_code} onValueChange={(v) => {
                         const service = serviceCodes.find(s => s.code === v);
                         setFormData({ 
@@ -241,7 +242,7 @@ export function ClaimsManager() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label>MCO Name</Label>
+                      <Label>MCO Name <FieldTooltip content={BILLING_TOOLTIPS.mcoName} /></Label>
                       <Select value={formData.mco_name} onValueChange={(v) => setFormData({ ...formData, mco_name: v })}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select MCO" />
@@ -257,7 +258,7 @@ export function ClaimsManager() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label>Units *</Label>
+                      <Label>Units * <FieldTooltip content={BILLING_TOOLTIPS.units} /></Label>
                       <Input
                         type="number"
                         step="0.25"
@@ -267,7 +268,7 @@ export function ClaimsManager() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Unit Rate ($) *</Label>
+                      <Label>Unit Rate ($) * <FieldTooltip content={BILLING_TOOLTIPS.unitRate} /></Label>
                       <Input
                         type="number"
                         step="0.01"
