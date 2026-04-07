@@ -13,11 +13,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
+import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import {
   Video, Monitor, MessageSquare, CheckCircle2, Loader2,
-  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX, CalendarIcon, Clock
+  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX, CalendarIcon, Clock,
+  Sparkles, Target, Users, Rocket, Shield, Megaphone, GraduationCap, Award, Lightbulb,
+  ArrowLeft, Headphones, FileText, Timer, Zap
 } from "lucide-react";
 import { toast } from "sonner";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
@@ -48,6 +51,16 @@ interface EnrollmentData {
   coach_id: string;
 }
 
+const sessionIcons = [Target, Shield, Zap, Award, Users, Megaphone, GraduationCap, Rocket];
+const topicColors = [
+  "from-blue-500 to-indigo-500",
+  "from-indigo-500 to-purple-500",
+  "from-purple-500 to-pink-500",
+  "from-emerald-500 to-teal-500",
+  "from-amber-500 to-orange-500",
+  "from-cyan-500 to-blue-500",
+];
+
 export default function CoachingRoomPage() {
   const { enrollmentId, sessionNum } = useParams();
   const { user } = useAuth();
@@ -69,7 +82,6 @@ export default function CoachingRoomPage() {
   const [shareActive, setShareActive] = useState(false);
   const [shareCode, setShareCode] = useState("");
 
-  // Coaching notes per topic keyed by "s{sessionNum}-t{topicIndex}"
   const sessionCoachingNotes: Record<string, string> = {
     "s1-t0": "Walk the client through the Command Center dashboard. Show how each widget connects to a different module. Emphasize this is their daily starting point.",
     "s1-t1": "Guide them step-by-step through the Agency Setup Wizard. Ensure they select the correct provider type — this affects everything downstream.",
@@ -89,11 +101,11 @@ export default function CoachingRoomPage() {
   const [showGuide, setShowGuide] = useState(false);
 
   const roomGuideSteps = [
-    { title: "Generate Zoom Link", desc: "Click \"Generate Zoom Link\" to create a Zoom meeting. Once created, both you and your client will see a \"Join Zoom Call\" button." },
-    { title: "Share Screen Walkthrough", desc: "Click \"Share Screen Walkthrough\" to broadcast your screen to the client in real-time. Copy the share link for them to follow along." },
-    { title: "Review Session Content", desc: "Use the \"Session Content\" tab to see the topics to cover and session description for this session." },
-    { title: "Exchange Notes & Feedback", desc: "Switch to \"Notes & Feedback\" to write private coach feedback or view the client's notes. Both save automatically." },
-    { title: "Mark Session Complete", desc: "When finished, click \"Mark Session Complete\" to record the session as done and update the client's progress." },
+    { title: "Generate Zoom Link", desc: "Click \"Generate Zoom Link\" to create a Zoom meeting. Once created, both you and your client will see a \"Join Zoom Call\" button.", icon: Video, color: "text-blue-400" },
+    { title: "Share Screen Walkthrough", desc: "Click \"Share Screen Walkthrough\" to broadcast your screen to the client in real-time. Copy the share link for them to follow along.", icon: Monitor, color: "text-purple-400" },
+    { title: "Review Session Content", desc: "Use the \"Session Content\" tab to see the topics to cover and session description for this session.", icon: BookOpen, color: "text-emerald-400" },
+    { title: "Exchange Notes & Feedback", desc: "Switch to \"Notes & Feedback\" to write private coach feedback or view the client's notes. Both save automatically.", icon: MessageSquare, color: "text-amber-400" },
+    { title: "Mark Session Complete", desc: "When finished, click \"Mark Session Complete\" to record the session as done and update the client's progress.", icon: CheckCircle2, color: "text-green-400" },
   ];
 
   const coachingRoomScript = `Welcome to the Coaching Room. This is your live session space for conducting coaching with your client. Here's how it works. At the top, you'll see the session title, session number, and whether you're in Coach View or Client View. Use the action bar buttons to manage your session. Click Generate Zoom Link to create a new Zoom meeting for this session. Once generated, both you and your client will see a Join Zoom Call button. Use Share Screen Walkthrough to broadcast your screen to the client in real-time. Click Mark Session Complete when the session is finished. Below the action bar, you have two tabs. Session Content shows the topics to cover and session description. Notes and Feedback lets you exchange notes with your client. As the coach, you can write private feedback. The client can add their own notes. Both are saved automatically. That's your Coaching Room overview.`;
@@ -121,7 +133,6 @@ export default function CoachingRoomPage() {
 
   async function loadRoom() {
     try {
-      // Get enrollment
       const { data: enrollData } = await supabase
         .from("coaching_enrollments")
         .select("*")
@@ -136,7 +147,6 @@ export default function CoachingRoomPage() {
       setEnrollment(enrollData as EnrollmentData);
       setIsCoach(enrollData.coach_id === user!.id);
 
-      // Get session
       const { data: sessData } = await supabase
         .from("coaching_sessions")
         .select("*")
@@ -150,7 +160,6 @@ export default function CoachingRoomPage() {
       }
       setSession(sessData as SessionData);
 
-      // Get or create session note
       let { data: noteData } = await supabase
         .from("coaching_session_notes")
         .select("*")
@@ -291,7 +300,6 @@ export default function CoachingRoomPage() {
 
       if (error) throw error;
 
-      // Save the share code to session notes
       await supabase
         .from("coaching_session_notes")
         .update({ page_share_code: code })
@@ -342,166 +350,298 @@ export default function CoachingRoomPage() {
     );
   }
 
+  const SessionIcon = sessionIcons[(session.session_number - 1) % sessionIcons.length];
+  const progressPct = session.session_number ? Math.round((session.session_number / 8) * 100) : 0;
+
   return (
     <>
       <Helmet>
         <title>Session {sessionNum}: {session.title} | Coaching Room</title>
       </Helmet>
       <div className="max-w-5xl mx-auto p-4 md:p-6 space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Badge variant="outline">Session {session.session_number}</Badge>
-              {sessionNote?.session_completed && (
-                <Badge className="bg-emerald-500 text-white">✓ Complete</Badge>
+
+        {/* ─── Hero Header ─── */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-6 md:p-8 text-white">
+          {/* Decorative circles */}
+          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
+          <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-white/10 blur-xl" />
+
+          {/* Top row: nav buttons */}
+          <div className="relative flex flex-wrap items-center gap-2 mb-5">
+            <Button
+              size="sm"
+              variant="secondary"
+              className="gap-1.5 bg-white/15 hover:bg-white/25 text-white border-0 backdrop-blur-sm"
+              onClick={toggleNarration}
+            >
+              {narrating ? <VolumeX className="h-3.5 w-3.5" /> : <Headphones className="h-3.5 w-3.5" />}
+              How to Use
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              className="gap-1.5 bg-white/15 hover:bg-white/25 text-white border-0 backdrop-blur-sm"
+              onClick={() => navigate(`/coaching-review/${enrollmentId}`)}
+            >
+              <FileText className="h-3.5 w-3.5" /> Review Room
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              className="gap-1.5 bg-white/15 hover:bg-white/25 text-white border-0 backdrop-blur-sm"
+              onClick={() => navigate(isCoach ? "/coaching-manager" : "/coaching-portal")}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to {isCoach ? "Manager" : "Portal"}
+            </Button>
+
+            {/* Action buttons on the right */}
+            <div className="flex gap-2 ml-auto flex-wrap">
+              {sessionNote?.zoom_meeting_url ? (
+                <Button
+                  size="sm"
+                  onClick={() => window.open(sessionNote.zoom_meeting_url!, "_blank")}
+                  className="gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white border-0"
+                >
+                  <Video className="h-3.5 w-3.5" /> Join Zoom <ExternalLink className="h-3 w-3" />
+                </Button>
+              ) : isCoach ? (
+                <Button size="sm" onClick={openZoomDialog} className="gap-1.5 bg-blue-500 hover:bg-blue-400 text-white border-0">
+                  <Video className="h-3.5 w-3.5" /> Generate Zoom Link
+                </Button>
+              ) : null}
+
+              {isCoach && (
+                shareActive ? (
+                  <>
+                    <Button size="sm" onClick={stopScreenShare} className="gap-1.5 bg-red-500 hover:bg-red-600 text-white border-0">
+                      <Square className="h-3.5 w-3.5" /> Stop Sharing
+                    </Button>
+                    <Button size="sm" onClick={copyShareLink} className="gap-1.5 bg-white/15 hover:bg-white/25 text-white border-0">
+                      <Copy className="h-3.5 w-3.5" /> Copy Link
+                    </Button>
+                  </>
+                ) : (
+                  <Button size="sm" onClick={startScreenShare} className="gap-1.5 bg-purple-500 hover:bg-purple-400 text-white border-0">
+                    <Monitor className="h-3.5 w-3.5" /> Share Screen
+                  </Button>
+                )
               )}
-              <Badge variant="secondary">{isCoach ? "Coach View" : "Client View"}</Badge>
+
+              {!isCoach && sessionNote?.page_share_code && (
+                <Button
+                  size="sm"
+                  onClick={() => navigate(`/join-page-share/${sessionNote.page_share_code}`)}
+                  className="gap-1.5 bg-purple-500 hover:bg-purple-400 text-white border-0"
+                >
+                  <Monitor className="h-3.5 w-3.5" /> Join Coach's Screen
+                </Button>
+              )}
+
+              {isCoach && !sessionNote?.session_completed && (
+                <Button size="sm" onClick={markComplete} disabled={saving} className="gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white border-0">
+                  <CheckCircle2 className="h-3.5 w-3.5" /> Mark Complete
+                </Button>
+              )}
             </div>
-            <h1 className="text-2xl font-bold">{session.title}</h1>
-            <p className="text-muted-foreground text-sm">
-              {isCoach ? `Client: ${enrollment.client_name}` : "Your coaching session"}
-            </p>
           </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={toggleNarration} className="gap-2">
-              {narrating ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-              {narrating ? "Stop" : "How to Use"}
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => navigate(`/coaching-review/${enrollmentId}`)}>
-              📋 Review Room
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => navigate(isCoach ? "/coaching-manager" : "/coaching-portal")}>
-              ← Back to {isCoach ? "Manager" : "Portal"}
-            </Button>
+
+          {/* Session title area */}
+          <div className="relative flex items-start gap-4">
+            <div className="hidden sm:flex w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm items-center justify-center flex-shrink-0">
+              <SessionIcon className="h-7 w-7 text-white" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <Badge className="bg-white/20 text-white border-0 backdrop-blur-sm">
+                  Session {session.session_number}
+                </Badge>
+                {sessionNote?.session_completed && (
+                  <Badge className="bg-emerald-400/30 text-emerald-100 border-0">
+                    <CheckCircle2 className="h-3 w-3 mr-1" /> Complete
+                  </Badge>
+                )}
+                <Badge className={cn(
+                  "border-0 backdrop-blur-sm",
+                  isCoach ? "bg-amber-400/30 text-amber-100" : "bg-cyan-400/30 text-cyan-100"
+                )}>
+                  {isCoach ? "🎓 Coach View" : "📚 Client View"}
+                </Badge>
+              </div>
+              <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{session.title}</h1>
+              <p className="text-blue-100 text-sm mt-1">
+                {isCoach ? (
+                  <span className="flex items-center gap-1.5">
+                    <Users className="h-3.5 w-3.5" /> Client: {enrollment.client_name}
+                  </span>
+                ) : "Your coaching session"}
+              </p>
+            </div>
+          </div>
+
+          {/* Progress bar */}
+          <div className="relative mt-5">
+            <div className="flex items-center justify-between text-xs text-blue-200 mb-1.5">
+              <span>Program Progress</span>
+              <span>{progressPct}% — Session {session.session_number} of 8</span>
+            </div>
+            <div className="h-2 rounded-full bg-white/20 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-300 transition-all duration-500"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
           </div>
         </div>
 
-        {/* Step-by-Step Guide */}
+        {/* ─── How-to-Use Guide ─── */}
         {showGuide && (
-          <Card className="border-primary/20 bg-primary/5">
+          <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-background to-indigo-500/5 shadow-lg">
             <CardContent className="pt-5 pb-5">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-lg">How to Use Coaching Room</h3>
+                <h3 className="font-semibold text-lg flex items-center gap-2">
+                  <Lightbulb className="h-5 w-5 text-amber-500" />
+                  How to Use Coaching Room
+                </h3>
                 <Button variant="ghost" size="sm" onClick={() => { setShowGuide(false); stopSpeaking(); setNarrating(false); }}>
                   ✕
                 </Button>
               </div>
-              <ol className="space-y-3">
-                {roomGuideSteps.map((step, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">{i + 1}</span>
-                    <div>
-                      <p className="font-medium">{step.title}</p>
-                      <p className="text-sm text-muted-foreground">{step.desc}</p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {roomGuideSteps.map((step, i) => {
+                  const StepIcon = step.icon;
+                  return (
+                    <div key={i} className="flex flex-col items-center text-center p-3 rounded-xl bg-card border border-border/50 hover:shadow-md transition-shadow">
+                      <div className={cn("w-10 h-10 rounded-full bg-gradient-to-br flex items-center justify-center mb-2", 
+                        i === 0 ? "from-blue-500/20 to-indigo-500/20" :
+                        i === 1 ? "from-purple-500/20 to-pink-500/20" :
+                        i === 2 ? "from-emerald-500/20 to-teal-500/20" :
+                        i === 3 ? "from-amber-500/20 to-orange-500/20" :
+                        "from-green-500/20 to-emerald-500/20"
+                      )}>
+                        <StepIcon className={cn("h-5 w-5", step.color)} />
+                      </div>
+                      <p className="font-medium text-sm">{step.title}</p>
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{step.desc}</p>
                     </div>
-                  </li>
-                ))}
-              </ol>
+                  );
+                })}
+              </div>
             </CardContent>
           </Card>
         )}
 
-        {/* Action Bar */}
-        <div className="flex flex-wrap gap-3">
-          {/* Zoom */}
-          {sessionNote?.zoom_meeting_url ? (
-            <Button
-              onClick={() => window.open(sessionNote.zoom_meeting_url!, "_blank")}
-              className="gap-2"
-            >
-              <Video className="h-4 w-4" /> Join Zoom Call
-              <ExternalLink className="h-3 w-3" />
-            </Button>
-          ) : isCoach ? (
-            <Button onClick={openZoomDialog} className="gap-2">
-              <Video className="h-4 w-4" /> Generate Zoom Link
-            </Button>
-          ) : null}
-
-          {/* Screen Share */}
-          {isCoach && (
-            shareActive ? (
-              <div className="flex gap-2">
-                <Button variant="destructive" onClick={stopScreenShare} className="gap-2">
-                  <Square className="h-4 w-4" /> Stop Sharing
-                </Button>
-                <Button variant="outline" onClick={copyShareLink} className="gap-2">
-                  <Copy className="h-4 w-4" /> Copy Link
-                </Button>
+        {/* ─── Quick Stats ─── */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <Card className="border-l-4 border-l-blue-500 bg-gradient-to-br from-blue-500/5 to-transparent">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                <BookOpen className="h-5 w-5 text-blue-500" />
               </div>
-            ) : (
-              <Button variant="outline" onClick={startScreenShare} className="gap-2">
-                <Monitor className="h-4 w-4" /> Share Screen Walkthrough
-              </Button>
-            )
-          )}
-
-          {/* Join existing share (client view) */}
-          {!isCoach && sessionNote?.page_share_code && (
-            <Button
-              variant="outline"
-              onClick={() => navigate(`/join-page-share/${sessionNote.page_share_code}`)}
-              className="gap-2"
-            >
-              <Monitor className="h-4 w-4" /> Join Coach's Screen
-            </Button>
-          )}
-
-          {/* Mark Complete (coach only) */}
-          {isCoach && !sessionNote?.session_completed && (
-            <Button variant="outline" onClick={markComplete} disabled={saving} className="gap-2 text-emerald-600 border-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950">
-              <CheckCircle2 className="h-4 w-4" /> Mark Session Complete
-            </Button>
-          )}
+              <div>
+                <p className="text-xs text-muted-foreground">Topics</p>
+                <p className="text-lg font-bold">{session.topics?.length || 0}</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="border-l-4 border-l-emerald-500 bg-gradient-to-br from-emerald-500/5 to-transparent">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                <Timer className="h-5 w-5 text-emerald-500" />
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Duration</p>
+                <p className="text-lg font-bold">1 Hour</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="border-l-4 border-l-amber-500 bg-gradient-to-br from-amber-500/5 to-transparent">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                <Sparkles className="h-5 w-5 text-amber-500" />
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Status</p>
+                <p className="text-lg font-bold">{sessionNote?.session_completed ? "Done" : "Live"}</p>
+              </div>
+            </CardContent>
+          </Card>
+          <Card className="border-l-4 border-l-purple-500 bg-gradient-to-br from-purple-500/5 to-transparent">
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                <Zap className="h-5 w-5 text-purple-500" />
+              </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Per Topic</p>
+                <p className="text-lg font-bold">~{session.topics?.length ? Math.round(60 / session.topics.length) : 0}m</p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Main Content */}
+        {/* ─── Main Tabs ─── */}
         <Tabs defaultValue="session" className="space-y-4">
-          <TabsList>
-            <TabsTrigger value="session" className="gap-1.5">
+          <TabsList className="bg-muted/50 p-1 h-auto">
+            <TabsTrigger value="session" className="gap-1.5 data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-indigo-600 data-[state=active]:text-white">
               <BookOpen className="h-4 w-4" /> Session Content
             </TabsTrigger>
-            <TabsTrigger value="notes" className="gap-1.5">
+            <TabsTrigger value="notes" className="gap-1.5 data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-pink-600 data-[state=active]:text-white">
               <MessageSquare className="h-4 w-4" /> Notes & Feedback
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="session" className="space-y-4">
             {session.description && (
-              <Card>
+              <Card className="bg-gradient-to-br from-indigo-500/5 via-background to-blue-500/5 border-indigo-500/20">
                 <CardContent className="pt-6">
-                  <p className="text-sm text-muted-foreground leading-relaxed">{session.description}</p>
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <FileText className="h-4 w-4 text-indigo-500" />
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{session.description}</p>
+                  </div>
                 </CardContent>
               </Card>
             )}
 
             {session.topics && session.topics.length > 0 && (
-              <Card>
-                <CardHeader>
+              <Card className="shadow-lg">
+                <CardHeader className="pb-3">
                   <CardTitle className="text-base flex items-center justify-between">
-                    <span>Topics to Cover</span>
-                    <Badge variant="outline" className="text-xs font-normal">⏱ 1 hour session</Badge>
+                    <span className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-primary" />
+                      Topics to Cover
+                    </span>
+                    <Badge className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white border-0 text-xs font-normal gap-1">
+                      <Timer className="h-3 w-3" /> 1 hour session
+                    </Badge>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <Accordion type="multiple" className="space-y-1">
+                  <Accordion type="multiple" className="space-y-2">
                     {session.topics.map((topic, i) => {
                       const noteKey = `s${session.session_number}-t${i}`;
                       const coachNote = sessionCoachingNotes[noteKey] || "Coaching note for this topic will appear here. Use the Notes & Feedback tab to add session-specific guidance.";
                       const timeAlloc = session.topics ? `~${Math.round(60 / session.topics.length)} min` : "";
+                      const colorClass = topicColors[i % topicColors.length];
                       return (
-                        <AccordionItem key={i} value={`topic-${i}`} className="border rounded-lg px-3">
+                        <AccordionItem key={i} value={`topic-${i}`} className="border rounded-xl px-4 hover:shadow-md transition-shadow">
                           <AccordionTrigger className="text-sm hover:no-underline py-3">
-                            <div className="flex items-center gap-2">
-                              <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">{i + 1}</span>
-                              <span className="text-left">{topic}</span>
-                              <Badge variant="secondary" className="text-xs ml-auto mr-2">{timeAlloc}</Badge>
+                            <div className="flex items-center gap-3">
+                              <span className={cn("flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br text-white flex items-center justify-center text-xs font-bold", colorClass)}>
+                                {i + 1}
+                              </span>
+                              <span className="text-left font-medium">{topic}</span>
+                              <Badge variant="outline" className="text-xs ml-auto mr-2 gap-1">
+                                <Clock className="h-3 w-3" /> {timeAlloc}
+                              </Badge>
                             </div>
                           </AccordionTrigger>
-                          <AccordionContent className="pb-3 pt-0 pl-8">
-                            <div className="bg-muted/50 rounded-md p-3 text-sm text-muted-foreground">
-                              <p className="font-medium text-foreground text-xs uppercase tracking-wide mb-1">Coaching Note</p>
+                          <AccordionContent className="pb-4 pt-0 pl-10">
+                            <div className="bg-gradient-to-br from-muted/80 to-muted/40 rounded-lg p-4 text-sm text-muted-foreground border border-border/50">
+                              <p className="font-medium text-foreground text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
+                                Coaching Note
+                              </p>
                               {coachNote.split("\n").map((line, li) => {
                                 const trimmed = line.trim();
                                 if (!trimmed) return <br key={li} />;
@@ -525,10 +665,12 @@ export default function CoachingRoomPage() {
 
           <TabsContent value="notes" className="space-y-4">
             {/* Coach Feedback */}
-            <Card>
+            <Card className="border-l-4 border-l-purple-500 shadow-md">
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-primary" />
+                  <div className="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center">
+                    <MessageSquare className="h-4 w-4 text-purple-500" />
+                  </div>
                   {isCoach ? "Your Feedback to Client" : "Coach Feedback"}
                 </CardTitle>
               </CardHeader>
@@ -539,19 +681,21 @@ export default function CoachingRoomPage() {
                       value={coachFeedback}
                       onChange={(e) => setCoachFeedback(e.target.value)}
                       placeholder="Write feedback, action items, or encouragement for your client..."
-                      className="min-h-[120px]"
+                      className="min-h-[120px] border-purple-500/20 focus-visible:ring-purple-500/30"
                     />
-                    <Button onClick={saveNotes} disabled={saving} size="sm" className="gap-2">
+                    <Button onClick={saveNotes} disabled={saving} size="sm" className="gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700">
                       {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                       Save Feedback
                     </Button>
                   </div>
                 ) : (
-                  <div className="rounded-lg bg-muted/50 p-4">
+                  <div className="rounded-lg bg-gradient-to-br from-purple-500/5 to-indigo-500/5 p-4 border border-purple-500/10">
                     {sessionNote?.coach_feedback ? (
                       <p className="text-sm whitespace-pre-wrap">{sessionNote.coach_feedback}</p>
                     ) : (
-                      <p className="text-sm text-muted-foreground italic">No feedback yet. Your coach will add notes during or after the session.</p>
+                      <p className="text-sm text-muted-foreground italic flex items-center gap-2">
+                        <MessageSquare className="h-4 w-4" /> No feedback yet. Your coach will add notes during or after the session.
+                      </p>
                     )}
                   </div>
                 )}
@@ -559,10 +703,12 @@ export default function CoachingRoomPage() {
             </Card>
 
             {/* Client Notes */}
-            <Card>
+            <Card className="border-l-4 border-l-emerald-500 shadow-md">
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-emerald-500" />
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                    <BookOpen className="h-4 w-4 text-emerald-500" />
+                  </div>
                   {isCoach ? "Client's Notes" : "Your Session Notes"}
                 </CardTitle>
               </CardHeader>
@@ -573,19 +719,21 @@ export default function CoachingRoomPage() {
                       value={clientNotes}
                       onChange={(e) => setClientNotes(e.target.value)}
                       placeholder="Take notes during your session, jot down key takeaways..."
-                      className="min-h-[120px]"
+                      className="min-h-[120px] border-emerald-500/20 focus-visible:ring-emerald-500/30"
                     />
-                    <Button onClick={saveNotes} disabled={saving} size="sm" variant="outline" className="gap-2">
+                    <Button onClick={saveNotes} disabled={saving} size="sm" variant="outline" className="gap-2 border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/5">
                       {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                       Save Notes
                     </Button>
                   </div>
                 ) : (
-                  <div className="rounded-lg bg-muted/50 p-4">
+                  <div className="rounded-lg bg-gradient-to-br from-emerald-500/5 to-teal-500/5 p-4 border border-emerald-500/10">
                     {sessionNote?.notes ? (
                       <p className="text-sm whitespace-pre-wrap">{sessionNote.notes}</p>
                     ) : (
-                      <p className="text-sm text-muted-foreground italic">Client hasn't added notes yet.</p>
+                      <p className="text-sm text-muted-foreground italic flex items-center gap-2">
+                        <BookOpen className="h-4 w-4" /> Client hasn't added notes yet.
+                      </p>
                     )}
                   </div>
                 )}
@@ -600,7 +748,10 @@ export default function CoachingRoomPage() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Video className="h-5 w-5 text-primary" /> Schedule Zoom Meeting
+              <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                <Video className="h-4 w-4 text-blue-500" />
+              </div>
+              Schedule Zoom Meeting
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
@@ -639,7 +790,7 @@ export default function CoachingRoomPage() {
                 <Input type="number" value={zoomDuration} onChange={e => setZoomDuration(Number(e.target.value))} min={15} max={180} step={15} />
               </div>
             </div>
-            <Button onClick={generateZoomLink} disabled={generatingZoom} className="w-full gap-2">
+            <Button onClick={generateZoomLink} disabled={generatingZoom} className="w-full gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
               {generatingZoom ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
               Create Zoom Meeting
             </Button>
