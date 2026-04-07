@@ -266,6 +266,10 @@ export default function BillingPage() {
             <RemittanceTracker />
           </TabsContent>
 
+          <TabsContent value="waiver">
+            <WaiverBilling />
+          </TabsContent>
+
           <TabsContent value="scenarios">
             <BillingScenarios />
           </TabsContent>
