@@ -54,68 +54,68 @@ export default function BillingPage() {
         </div>
 
         {/* Finance Sub-Tools Quick Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
           <Link to="/evv" className="group">
-            <Card className="border-green-500/20 bg-green-500/5 hover:bg-green-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <Smartphone className="w-5 h-5 text-green-400" />
+            <Card className="border-green-500/20 bg-gradient-to-br from-green-500/10 to-green-600/5 hover:from-green-500/20 hover:to-green-600/10 transition-all cursor-pointer h-full">
+              <CardContent className="py-6 flex flex-col items-center text-center gap-3">
+                <div className="w-14 h-14 rounded-2xl bg-green-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Smartphone className="w-7 h-7 text-green-400" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-green-300 group-hover:text-green-200 transition-colors">EVV System</h3>
-                  <p className="text-xs text-muted-foreground truncate">Electronic visit verification</p>
+                <div>
+                  <h3 className="text-sm font-bold text-green-300 group-hover:text-green-200 transition-colors">EVV System</h3>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Electronic visit verification</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
           <Link to="/payroll-integrations" className="group">
-            <Card className="border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-                  <DollarSign className="w-5 h-5 text-emerald-400" />
+            <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 to-emerald-600/5 hover:from-emerald-500/20 hover:to-emerald-600/10 transition-all cursor-pointer h-full">
+              <CardContent className="py-6 flex flex-col items-center text-center gap-3">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DollarSign className="w-7 h-7 text-emerald-400" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-emerald-300 group-hover:text-emerald-200 transition-colors">Payroll Sync</h3>
-                  <p className="text-xs text-muted-foreground truncate">QuickBooks & Gusto</p>
+                <div>
+                  <h3 className="text-sm font-bold text-emerald-300 group-hover:text-emerald-200 transition-colors">Payroll Sync</h3>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">QuickBooks & Gusto</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
           <Link to="/expenses" className="group">
-            <Card className="border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
-                  <Receipt className="w-5 h-5 text-amber-400" />
+            <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/10 to-amber-600/5 hover:from-amber-500/20 hover:to-amber-600/10 transition-all cursor-pointer h-full">
+              <CardContent className="py-6 flex flex-col items-center text-center gap-3">
+                <div className="w-14 h-14 rounded-2xl bg-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Receipt className="w-7 h-7 text-amber-400" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-amber-300 group-hover:text-amber-200 transition-colors">Expense Tracker</h3>
-                  <p className="text-xs text-muted-foreground truncate">AI receipt scanning & P&L</p>
+                <div>
+                  <h3 className="text-sm font-bold text-amber-300 group-hover:text-amber-200 transition-colors">Expense Tracker</h3>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">AI receipt scanning & P&L</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
           <Link to="/capital" className="group">
-            <Card className="border-cyan-500/20 bg-cyan-500/5 hover:bg-cyan-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center">
-                  <DollarSign className="w-5 h-5 text-cyan-400" />
+            <Card className="border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 to-cyan-600/5 hover:from-cyan-500/20 hover:to-cyan-600/10 transition-all cursor-pointer h-full">
+              <CardContent className="py-6 flex flex-col items-center text-center gap-3">
+                <div className="w-14 h-14 rounded-2xl bg-cyan-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DollarSign className="w-7 h-7 text-cyan-400" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-cyan-300 group-hover:text-cyan-200 transition-colors">FocusOS Capital</h3>
-                  <p className="text-xs text-muted-foreground truncate">Credit, funding & cash flow</p>
+                <div>
+                  <h3 className="text-sm font-bold text-cyan-300 group-hover:text-cyan-200 transition-colors">FocusOS Capital</h3>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">Credit, funding & cash flow</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
-          <button onClick={() => setActiveTab("retention")} className="group text-left">
-            <Card className="border-rose-500/20 bg-rose-500/5 hover:bg-rose-500/10 transition-colors cursor-pointer h-full">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-rose-500/20 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-rose-400" />
+          <button onClick={() => setActiveTab("retention")} className="group text-left col-span-2 sm:col-span-1">
+            <Card className="border-rose-500/20 bg-gradient-to-br from-rose-500/10 to-rose-600/5 hover:from-rose-500/20 hover:to-rose-600/10 transition-all cursor-pointer h-full">
+              <CardContent className="py-6 flex flex-col items-center text-center gap-3">
+                <div className="w-14 h-14 rounded-2xl bg-rose-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Users className="w-7 h-7 text-rose-400" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-rose-300 group-hover:text-rose-200 transition-colors">DSP Retention Pay</h3>
-                  <p className="text-xs text-muted-foreground truncate">DODD quarterly incentive</p>
+                <div>
+                  <h3 className="text-sm font-bold text-rose-300 group-hover:text-rose-200 transition-colors">DSP Retention Pay</h3>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">DODD quarterly incentive</p>
                 </div>
               </CardContent>
             </Card>
