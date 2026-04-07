@@ -3,7 +3,11 @@ import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users, BookOpen, BarChart3 } from "lucide-react";
+import { 
+  DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, 
+  Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users, 
+  BookOpen, BarChart3, ArrowRight, Landmark
+} from "lucide-react";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
@@ -26,6 +30,24 @@ import { BillingScenarios } from "@/components/billing/BillingScenarios";
 import { WaiverBilling } from "@/components/billing/WaiverBilling";
 import { WeeklyProviderReports } from "@/components/billing/WeeklyProviderReports";
 
+const quickLinks = [
+  { id: "evv", label: "EVV System", desc: "Electronic visit verification", icon: Smartphone, color: "green", href: "/evv" },
+  { id: "payroll-link", label: "Payroll Sync", desc: "QuickBooks & Gusto", icon: DollarSign, color: "emerald", href: "/payroll-integrations" },
+  { id: "expenses-link", label: "Expense Tracker", desc: "AI receipt scanning & P&L", icon: Receipt, color: "amber", href: "/expenses" },
+  { id: "capital", label: "FocusOS Capital", desc: "Credit, funding & cash flow", icon: Landmark, color: "cyan", href: "/capital" },
+  { id: "retention", label: "DSP Retention Pay", desc: "DODD quarterly incentive", icon: Users, color: "rose", tab: "retention" },
+  { id: "waiver", label: "Waiver Billing", desc: "Ohio DODD claims & eMBS", icon: BookOpen, color: "blue", tab: "waiver" },
+] as const;
+
+const colorMap: Record<string, { border: string; bg: string; hover: string; iconBg: string; iconText: string; title: string; titleHover: string }> = {
+  green:   { border: "border-green-500/20", bg: "bg-green-500/5", hover: "hover:bg-green-500/10", iconBg: "bg-green-500/20", iconText: "text-green-400", title: "text-green-300", titleHover: "group-hover:text-green-200" },
+  emerald: { border: "border-emerald-500/20", bg: "bg-emerald-500/5", hover: "hover:bg-emerald-500/10", iconBg: "bg-emerald-500/20", iconText: "text-emerald-400", title: "text-emerald-300", titleHover: "group-hover:text-emerald-200" },
+  amber:   { border: "border-amber-500/20", bg: "bg-amber-500/5", hover: "hover:bg-amber-500/10", iconBg: "bg-amber-500/20", iconText: "text-amber-400", title: "text-amber-300", titleHover: "group-hover:text-amber-200" },
+  cyan:    { border: "border-cyan-500/20", bg: "bg-cyan-500/5", hover: "hover:bg-cyan-500/10", iconBg: "bg-cyan-500/20", iconText: "text-cyan-400", title: "text-cyan-300", titleHover: "group-hover:text-cyan-200" },
+  rose:    { border: "border-rose-500/20", bg: "bg-rose-500/5", hover: "hover:bg-rose-500/10", iconBg: "bg-rose-500/20", iconText: "text-rose-400", title: "text-rose-300", titleHover: "group-hover:text-rose-200" },
+  blue:    { border: "border-blue-500/20", bg: "bg-blue-500/5", hover: "hover:bg-blue-500/10", iconBg: "bg-blue-500/20", iconText: "text-blue-400", title: "text-blue-300", titleHover: "group-hover:text-blue-200" },
+};
+
 export default function BillingPage() {
   const { user, loading } = useAuth();
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
@@ -41,242 +63,144 @@ export default function BillingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="container mx-auto px-4 py-8">
-        <div className="mb-6 text-center sm:text-left">
-          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
-            <DollarSign className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Finance & Billing</h1>
-            <Badge variant="default" className="bg-blue-500 text-xs sm:text-sm">Pro</Badge>
-          </div>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Claims, MCO contracts, remittance, EVV, payroll, and expense tracking
-          </p>
-        </div>
+      <main className="container mx-auto px-4 py-8 space-y-8">
 
-        {/* Finance Sub-Tools Quick Links */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
-          <Link to="/evv" className="group">
-            <Card className="border-green-500/20 bg-green-500/5 hover:bg-green-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <Smartphone className="w-5 h-5 text-green-400" />
+        {/* ── Hero Header ── */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/10 via-blue-500/5 to-cyan-500/5 border border-primary/20 p-6 sm:p-8">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+          <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-primary/20 flex items-center justify-center flex-shrink-0">
+                <DollarSign className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2.5 mb-1">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Finance & Billing</h1>
+                  <Badge className="bg-primary/20 text-primary border-primary/30 text-[10px] sm:text-xs">Pro</Badge>
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-green-300 group-hover:text-green-200 transition-colors">EVV System</h3>
-                  <p className="text-xs text-muted-foreground truncate">Electronic visit verification</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/payroll-integrations" className="group">
-            <Card className="border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-                  <DollarSign className="w-5 h-5 text-emerald-400" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-emerald-300 group-hover:text-emerald-200 transition-colors">Payroll Sync</h3>
-                  <p className="text-xs text-muted-foreground truncate">QuickBooks & Gusto</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/expenses" className="group">
-            <Card className="border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
-                  <Receipt className="w-5 h-5 text-amber-400" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-amber-300 group-hover:text-amber-200 transition-colors">Expense Tracker</h3>
-                  <p className="text-xs text-muted-foreground truncate">AI receipt scanning & P&L</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/capital" className="group">
-            <Card className="border-cyan-500/20 bg-cyan-500/5 hover:bg-cyan-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center">
-                  <DollarSign className="w-5 h-5 text-cyan-400" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-cyan-300 group-hover:text-cyan-200 transition-colors">FocusOS Capital</h3>
-                  <p className="text-xs text-muted-foreground truncate">Credit, funding & cash flow</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-          <button onClick={() => setActiveTab("retention")} className="group text-left">
-            <Card className="border-rose-500/20 bg-rose-500/5 hover:bg-rose-500/10 transition-colors cursor-pointer h-full">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-rose-500/20 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-rose-400" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-rose-300 group-hover:text-rose-200 transition-colors">DSP Retention Pay</h3>
-                  <p className="text-xs text-muted-foreground truncate">DODD quarterly incentive</p>
-                </div>
-              </CardContent>
-            </Card>
-          </button>
-          <button onClick={() => setActiveTab("waiver")} className="group text-left">
-            <Card className="border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 transition-colors cursor-pointer h-full">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <BookOpen className="w-5 h-5 text-blue-400" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-blue-300 group-hover:text-blue-200 transition-colors">Waiver Billing</h3>
-                  <p className="text-xs text-muted-foreground truncate">Ohio DODD claims & eMBS</p>
-                </div>
-              </CardContent>
-            </Card>
-          </button>
-        </div>
+                <p className="text-sm text-muted-foreground">
+                  Claims, MCO contracts, remittance, EVV, payroll & expense tracking
+                </p>
+              </div>
+            </div>
 
-        {/* Demo Mode TTS Instructions */}
-        <BillingTTSInstructions autoPlay={false} />
-
-        {/* Demo Mode Toggle */}
-        <div className={`p-3 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-          isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/30 border-border'
-        }`}>
-          <div className="flex items-center gap-2 min-w-0">
-            <FlaskConical className={`h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0 ${isDemoMode ? 'text-gold' : 'text-muted-foreground'}`} />
-            <span className={`text-xs sm:text-sm truncate ${isDemoMode ? 'font-medium text-gold' : 'text-muted-foreground'}`}>
-              {isDemoMode ? (
-                <>
-                  <span className="sm:hidden">Demo Active</span>
-                  <span className="hidden sm:inline">Demo Mode - {demoBillingData.claims.length} sample claims</span>
-                </>
-              ) : (
-                <>
-                  <span className="sm:hidden">Try demo mode</span>
-                  <span className="hidden sm:inline">Enable demo mode to explore billing features</span>
-                </>
+            {/* Demo toggle — compact */}
+            <div className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border transition-colors ${
+              isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/20 border-border/50'
+            }`}>
+              <FlaskConical className={`h-4 w-4 flex-shrink-0 ${isDemoMode ? 'text-gold' : 'text-muted-foreground'}`} />
+              <span className={`text-xs ${isDemoMode ? 'font-medium text-gold' : 'text-muted-foreground'}`}>
+                {isDemoMode ? 'Demo Active' : 'Demo'}
+              </span>
+              <Switch
+                checked={isDemoMode}
+                onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
+                className="data-[state=checked]:bg-gold scale-90"
+              />
+              {isDemoMode && (
+                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={disableDemoMode}>
+                  <X className="h-3 w-3" />
+                </Button>
               )}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">Demo</span>
-            <Switch 
-              checked={isDemoMode} 
-              onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
-              className="data-[state=checked]:bg-gold"
-            />
+            </div>
           </div>
         </div>
 
-        {/* Demo Mode Banner with Actions */}
+        {/* Demo banner */}
         {isDemoMode && (
           <Card className="bg-gradient-to-r from-gold/10 to-amber-500/10 border-gold/30">
             <CardContent className="py-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-2">
                   <FlaskConical className="h-4 w-4 text-gold flex-shrink-0" />
-                  <span className="text-sm text-gold font-medium truncate">
-                    Sample billing data loaded
+                  <span className="text-sm text-gold font-medium">
+                    {demoBillingData.claims.length} sample claims loaded
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
-                    <RefreshCw className="h-3 w-3 sm:mr-1" />
-                    <span className="hidden sm:inline">Refresh</span>
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={disableDemoMode}>
-                    <X className="h-3 w-3 sm:mr-1" />
-                    <span className="hidden sm:inline">Exit</span>
-                  </Button>
-                </div>
+                <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
+                  <RefreshCw className="h-3 w-3 mr-1" /> Refresh
+                </Button>
               </div>
             </CardContent>
           </Card>
         )}
 
-        {/* Legacy Demo Banner - kept for backward compatibility */}
         {!isDemoMode && <BillingDemoBanner />}
 
+        {/* TTS Instructions */}
+        <BillingTTSInstructions autoPlay={false} />
+
+        {/* ── Quick Links ── */}
+        <div>
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">Quick Access</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {quickLinks.map((item) => {
+              const c = colorMap[item.color];
+              const Icon = item.icon;
+              const inner = (
+                <Card className={`${c.border} ${c.bg} ${c.hover} transition-all cursor-pointer h-full group`}>
+                  <CardContent className="py-4 px-3 flex items-center gap-3">
+                    <div className={`w-9 h-9 rounded-lg ${c.iconBg} flex items-center justify-center flex-shrink-0`}>
+                      <Icon className={`w-4.5 h-4.5 ${c.iconText}`} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className={`text-xs font-semibold ${c.title} ${c.titleHover} transition-colors leading-tight`}>{item.label}</h3>
+                      <p className="text-[10px] text-muted-foreground truncate mt-0.5">{item.desc}</p>
+                    </div>
+                    <ArrowRight className={`w-3 h-3 ${c.iconText} opacity-0 group-hover:opacity-60 transition-opacity flex-shrink-0`} />
+                  </CardContent>
+                </Card>
+              );
+
+              if ('href' in item && item.href) {
+                return <Link key={item.id} to={item.href}>{inner}</Link>;
+              }
+              return (
+                <button key={item.id} onClick={() => setActiveTab(item.tab!)} className="text-left">
+                  {inner}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ── Main Tabs ── */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-10">
-            <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Dashboard
-            </TabsTrigger>
-            <TabsTrigger value="claims" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Claims
-            </TabsTrigger>
-            <TabsTrigger value="automation" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <Zap className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              837P
-            </TabsTrigger>
-            <TabsTrigger value="mco" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <Building2 className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              MCO
-            </TabsTrigger>
-            <TabsTrigger value="remittances" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <CreditCard className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Remit
-            </TabsTrigger>
-            <TabsTrigger value="reports" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Reports
-            </TabsTrigger>
-            <TabsTrigger value="scenarios" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Scenarios
-            </TabsTrigger>
-            <TabsTrigger value="expenses" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <Receipt className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Expenses
-            </TabsTrigger>
-            <TabsTrigger value="payroll" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <Briefcase className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Payroll
-            </TabsTrigger>
-            <TabsTrigger value="api" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <Link2 className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              API
-            </TabsTrigger>
-          </TabsList>
+          <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
+            <TabsList className="inline-flex h-auto gap-1 p-1 bg-muted/30 rounded-xl">
+              {[
+                { value: "dashboard", icon: TrendingUp, label: "Dashboard" },
+                { value: "claims",    icon: FileText,   label: "Claims" },
+                { value: "automation",icon: Zap,        label: "837P" },
+                { value: "mco",       icon: Building2,  label: "MCO" },
+                { value: "remittances",icon: CreditCard, label: "Remittance" },
+                { value: "reports",   icon: BarChart3,  label: "Reports" },
+                { value: "scenarios", icon: FileText,   label: "Scenarios" },
+                { value: "expenses",  icon: Receipt,    label: "Expenses" },
+                { value: "payroll",   icon: Briefcase,  label: "Payroll" },
+                { value: "api",       icon: Link2,      label: "API" },
+              ].map((tab) => (
+                <TabsTrigger
+                  key={tab.value}
+                  value={tab.value}
+                  className="text-xs px-3 py-2 gap-1.5 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm whitespace-nowrap"
+                >
+                  <tab.icon className="h-3.5 w-3.5" />
+                  {tab.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
 
-          <TabsContent value="dashboard">
-            <BillingDashboard />
-          </TabsContent>
-
-          <TabsContent value="waiver">
-            <WaiverBilling />
-          </TabsContent>
-
-          <TabsContent value="retention">
-            <DSPRetentionPayment />
-          </TabsContent>
-
-          <TabsContent value="claims">
-            <ClaimsManager />
-          </TabsContent>
-
-          <TabsContent value="automation">
-            <MCOClaimsAutomation />
-          </TabsContent>
-
-          <TabsContent value="mco">
-            <MCOManager />
-          </TabsContent>
-
-          <TabsContent value="remittances">
-            <RemittanceTracker />
-          </TabsContent>
-
-          <TabsContent value="reports">
-            <WeeklyProviderReports />
-          </TabsContent>
-
-          <TabsContent value="scenarios">
-            <BillingScenarios />
-          </TabsContent>
-
+          <TabsContent value="dashboard"><BillingDashboard /></TabsContent>
+          <TabsContent value="waiver"><WaiverBilling /></TabsContent>
+          <TabsContent value="retention"><DSPRetentionPayment /></TabsContent>
+          <TabsContent value="claims"><ClaimsManager /></TabsContent>
+          <TabsContent value="automation"><MCOClaimsAutomation /></TabsContent>
+          <TabsContent value="mco"><MCOManager /></TabsContent>
+          <TabsContent value="remittances"><RemittanceTracker /></TabsContent>
+          <TabsContent value="reports"><WeeklyProviderReports /></TabsContent>
+          <TabsContent value="scenarios"><BillingScenarios /></TabsContent>
           <TabsContent value="expenses">
             <div className="grid lg:grid-cols-2 gap-6">
               <ReceiptUploader providerType="general" />
@@ -291,14 +215,8 @@ export default function BillingPage() {
               </Link>
             </div>
           </TabsContent>
-
-          <TabsContent value="payroll">
-            <PayrollIntegration />
-          </TabsContent>
-
-          <TabsContent value="api">
-            <BillingAPIConnect />
-          </TabsContent>
+          <TabsContent value="payroll"><PayrollIntegration /></TabsContent>
+          <TabsContent value="api"><BillingAPIConnect /></TabsContent>
         </Tabs>
       </main>
     </div>
