@@ -152,14 +152,17 @@ export default function BillingPage() {
                 </Card>
               );
 
-              if ('href' in item && item.href) {
+              if ('href' in item) {
                 return <Link key={item.id} to={item.href}>{inner}</Link>;
               }
-              return (
-                <button key={item.id} onClick={() => setActiveTab(item.tab!)} className="text-left">
-                  {inner}
-                </button>
-              );
+              if ('tab' in item) {
+                return (
+                  <button key={item.id} onClick={() => setActiveTab(item.tab)} className="text-left">
+                    {inner}
+                  </button>
+                );
+              }
+              return null;
             })}
           </div>
         </div>
