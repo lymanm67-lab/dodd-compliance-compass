@@ -104,6 +104,19 @@ export default function BillingPage() {
               </CardContent>
             </Card>
           </Link>
+          <button onClick={() => setActiveTab("retention")} className="group text-left">
+            <Card className="border-rose-500/20 bg-rose-500/5 hover:bg-rose-500/10 transition-colors cursor-pointer h-full">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-rose-500/20 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-rose-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-rose-300 group-hover:text-rose-200 transition-colors">DSP Retention Pay</h3>
+                  <p className="text-xs text-muted-foreground truncate">DODD quarterly incentive</p>
+                </div>
+              </CardContent>
+            </Card>
+          </button>
         </div>
 
         {/* Demo Mode TTS Instructions */}
