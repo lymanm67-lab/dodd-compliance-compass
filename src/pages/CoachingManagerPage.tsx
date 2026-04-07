@@ -10,8 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CheckCircle2, Circle, Copy, GraduationCap, Loader2, Plus, Trophy, Users, Video } from "lucide-react";
+import { CheckCircle2, Circle, Copy, GraduationCap, Loader2, Plus, Trophy, Users, Video, Volume2, VolumeX } from "lucide-react";
 import { toast } from "sonner";
+import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { Helmet } from "react-helmet-async";
 
 interface EnrollmentWithProgress {
@@ -42,6 +43,25 @@ export default function CoachingManagerPage() {
   const [newName, setNewName] = useState("");
   const [newEmail, setNewEmail] = useState("");
   const [creating, setCreating] = useState(false);
+  const [narrating, setNarrating] = useState(false);
+
+  const coachingManagerScript = `Welcome to the Coaching Manager. This is your command center for managing coaching clients and tracking their progress through the Agency Launch Accelerator program. Here's how to use it. First, click Invite Client to enroll a new client. Enter their name and email address. When they sign up for FocusOS using that email, they'll automatically see their coaching portal with homework assignments. Second, use the Copy Portal Link button to share the coaching portal URL with clients. Third, each client card shows their enrollment status, current session number, and homework completion progress. You can click Open Coaching Room to launch a live session with video, screen sharing, and collaborative notes. The coaching room supports Zoom integration, real-time page sharing, and bidirectional notes between coach and client. That's your Coaching Manager overview. Start by inviting your first client.`;
+
+  const toggleNarration = () => {
+    if (narrating || isSpeaking()) {
+      stopSpeaking();
+      setNarrating(false);
+    } else {
+      setNarrating(true);
+      speakText(coachingManagerScript);
+      const checkInterval = setInterval(() => {
+        if (!isSpeaking()) {
+          setNarrating(false);
+          clearInterval(checkInterval);
+        }
+      }, 500);
+    }
+  };
 
   useEffect(() => {
     if (user) loadData();
@@ -228,6 +248,10 @@ export default function CoachingManagerPage() {
             </div>
           </div>
           <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={toggleNarration} className="gap-2">
+              {narrating ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              {narrating ? "Stop" : "How to Use"}
+            </Button>
             <Button variant="outline" size="sm" onClick={copyPortalLink} className="gap-2">
               <Copy className="h-4 w-4" /> Copy Portal Link
             </Button>
