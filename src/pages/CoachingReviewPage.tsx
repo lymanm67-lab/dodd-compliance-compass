@@ -166,7 +166,6 @@ const CoachingReviewPage = () => {
           .update({ notes: noteText })
           .eq("id", noteId);
       } else {
-        // Find the session to get its id
         const session = sessions.find(s => s.id === sessionId);
         if (!session) return;
         const { data } = await supabase
@@ -186,12 +185,86 @@ const CoachingReviewPage = () => {
           ));
         }
       }
-      toast.success("Notes saved!");
+
+      // Send email notification to coach (only if client is saving)
+      if (!isCoach && noteText.trim()) {
+        const session = sessions.find(s => s.id === sessionId);
+        try {
+          await supabase.functions.invoke("notify-client-notes", {
+            body: {
+              client_name: enrollment?.client_name || "Client",
+              session_title: session?.title || "Session",
+              session_number: session?.session_number || 0,
+              notes_text: noteText,
+              type: "client_notes",
+            },
+          });
+        } catch (emailErr) {
+          console.error("Email notification failed:", emailErr);
+        }
+      }
+
+      toast.success("Notes saved & coach notified!");
     } catch (err) {
       console.error(err);
       toast.error("Failed to save notes");
     } finally {
       setSavingNote(false);
+    }
+  };
+
+  const saveCoachFeedback = async (sessionId: string, noteId?: string) => {
+    setSavingFeedback(true);
+    try {
+      const feedbackText = coachFeedback[sessionId] || "";
+      if (noteId) {
+        await supabase
+          .from("coaching_session_notes")
+          .update({ coach_feedback: feedbackText })
+          .eq("id", noteId);
+      } else {
+        const { data } = await supabase
+          .from("coaching_session_notes")
+          .insert({
+            enrollment_id: enrollmentId!,
+            session_id: sessionId,
+            coach_feedback: feedbackText,
+          })
+          .select()
+          .single();
+        if (data) {
+          setSessions(prev => prev.map(s =>
+            s.id === sessionId
+              ? { ...s, note: { id: data.id, notes: data.notes, coach_feedback: data.coach_feedback, session_completed: data.session_completed || false, completed_at: data.completed_at, zoom_meeting_url: data.zoom_meeting_url } }
+              : s
+          ));
+        }
+      }
+
+      // Send email notification about coach response
+      if (feedbackText.trim()) {
+        const session = sessions.find(s => s.id === sessionId);
+        try {
+          await supabase.functions.invoke("notify-client-notes", {
+            body: {
+              client_name: enrollment?.client_name || "Client",
+              session_title: session?.title || "Session",
+              session_number: session?.session_number || 0,
+              notes_text: feedbackText,
+              type: "coach_response",
+            },
+          });
+        } catch (emailErr) {
+          console.error("Email notification failed:", emailErr);
+        }
+      }
+
+      toast.success("Response saved & notification sent!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to save response");
+    } finally {
+      setSavingFeedback(false);
     }
   };
 
