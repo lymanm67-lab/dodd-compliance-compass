@@ -13,7 +13,7 @@ import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
 import { RemittanceTracker } from "@/components/billing/RemittanceTracker";
 import { BillingAPIConnect } from "@/components/billing/BillingAPIConnect";
-import { BillingDemoBanner } from "@/components/billing/BillingDemoBanner";
+
 import { MCOClaimsAutomation } from "@/components/billing/MCOClaimsAutomation";
 import { PayrollIntegration } from "@/components/billing/PayrollIntegration";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
