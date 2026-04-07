@@ -57,7 +57,7 @@ const CoachingEnrollmentEmail = ({ name, signupUrl }: CoachingEnrollmentProps) =
 
         <Section style={buttonSection}>
           <Button
-            href={signupUrl || 'https://dodd-compliance-compass.lovable.app/auth'}
+            href={signupUrl || 'https://focusosapp.com/auth'}
             style={button}
           >
             Create Your Account & Access Coaching →
@@ -85,7 +85,7 @@ export const template = {
   component: CoachingEnrollmentEmail,
   subject: "You're Enrolled! Access Your Coaching Portal",
   displayName: 'Coaching enrollment invitation',
-  previewData: { name: 'Donika', signupUrl: 'https://dodd-compliance-compass.lovable.app/auth' },
+  previewData: { name: 'Donika', signupUrl: 'https://focusosapp.com/auth' },
 } satisfies TemplateEntry
 
 const primaryColor = '#1e56c1'

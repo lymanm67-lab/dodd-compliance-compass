@@ -50,7 +50,7 @@ const ClientWelcomeEmail = ({ name, loginUrl }: ClientWelcomeProps) => (
 
         <Section style={buttonSection}>
           <Button
-            href={loginUrl || 'https://dodd-compliance-compass.lovable.app/auth'}
+            href={loginUrl || 'https://focusosapp.com/auth'}
             style={button}
           >
             Create Your Account →
@@ -83,7 +83,7 @@ export const template = {
   component: ClientWelcomeEmail,
   subject: 'Welcome to FocusOS — Your Account is Ready',
   displayName: 'Client welcome & onboarding',
-  previewData: { name: 'Donika', loginUrl: 'https://dodd-compliance-compass.lovable.app/auth' },
+  previewData: { name: 'Donika', loginUrl: 'https://focusosapp.com/auth' },
 } satisfies TemplateEntry
 
 // Styles — FocusOS brand: Royal Blue primary (#2563eb mapped from HSL 225 73% 45%)
