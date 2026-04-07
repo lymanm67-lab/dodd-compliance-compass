@@ -23,6 +23,7 @@ import { demoBillingData } from "@/data/demoComplianceData";
 import { BillingTTSInstructions } from "@/components/billing/BillingTTSInstructions";
 import { DSPRetentionPayment } from "@/components/billing/DSPRetentionPayment";
 import { BillingScenarios } from "@/components/billing/BillingScenarios";
+import { WaiverBilling } from "@/components/billing/WaiverBilling";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
