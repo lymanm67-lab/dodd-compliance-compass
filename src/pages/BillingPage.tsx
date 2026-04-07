@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { demoBillingData } from "@/data/demoComplianceData";
 import { BillingTTSInstructions } from "@/components/billing/BillingTTSInstructions";
+import { DSPRetentionPayment } from "@/components/billing/DSPRetentionPayment";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
