@@ -8,9 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowLeft, CheckCircle2, Circle, Clock, FileText, MessageSquare,
-  Play, Video, BarChart3, BookOpen, Calendar, Loader2, ExternalLink
+  Play, Video, BarChart3, BookOpen, Calendar, Loader2, ExternalLink, Send, HelpCircle
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -59,6 +60,9 @@ const CoachingReviewPage = () => {
   const [loading, setLoading] = useState(true);
   const [selectedSession, setSelectedSession] = useState<number | null>(null);
   const [loadingRecordings, setLoadingRecordings] = useState<Record<number, boolean>>({});
+  const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
+  const [savingNote, setSavingNote] = useState(false);
+  const [isCoach, setIsCoach] = useState(false);
 
   useEffect(() => {
     if (user && enrollmentId) loadData();
