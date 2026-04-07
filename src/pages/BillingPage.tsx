@@ -6,14 +6,14 @@ import { Switch } from "@/components/ui/switch";
 import { 
   DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, 
   Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users, 
-  BookOpen, BarChart3, ArrowRight, Landmark
+  BookOpen, BarChart3, ArrowRight, Landmark, Layers
 } from "lucide-react";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
 import { RemittanceTracker } from "@/components/billing/RemittanceTracker";
 import { BillingAPIConnect } from "@/components/billing/BillingAPIConnect";
-import { BillingDemoBanner } from "@/components/billing/BillingDemoBanner";
+
 import { MCOClaimsAutomation } from "@/components/billing/MCOClaimsAutomation";
 import { PayrollIntegration } from "@/components/billing/PayrollIntegration";
 import { ReceiptUploader } from "@/components/expenses/ReceiptUploader";
@@ -39,14 +39,7 @@ const quickLinks = [
   { id: "waiver", label: "Waiver Billing", desc: "Ohio DODD claims & eMBS", icon: BookOpen, color: "blue", tab: "waiver" },
 ] as const;
 
-const colorMap: Record<string, { border: string; bg: string; hover: string; iconBg: string; iconText: string; title: string; titleHover: string }> = {
-  green:   { border: "border-green-500/20", bg: "bg-green-500/5", hover: "hover:bg-green-500/10", iconBg: "bg-green-500/20", iconText: "text-green-400", title: "text-green-300", titleHover: "group-hover:text-green-200" },
-  emerald: { border: "border-emerald-500/20", bg: "bg-emerald-500/5", hover: "hover:bg-emerald-500/10", iconBg: "bg-emerald-500/20", iconText: "text-emerald-400", title: "text-emerald-300", titleHover: "group-hover:text-emerald-200" },
-  amber:   { border: "border-amber-500/20", bg: "bg-amber-500/5", hover: "hover:bg-amber-500/10", iconBg: "bg-amber-500/20", iconText: "text-amber-400", title: "text-amber-300", titleHover: "group-hover:text-amber-200" },
-  cyan:    { border: "border-cyan-500/20", bg: "bg-cyan-500/5", hover: "hover:bg-cyan-500/10", iconBg: "bg-cyan-500/20", iconText: "text-cyan-400", title: "text-cyan-300", titleHover: "group-hover:text-cyan-200" },
-  rose:    { border: "border-rose-500/20", bg: "bg-rose-500/5", hover: "hover:bg-rose-500/10", iconBg: "bg-rose-500/20", iconText: "text-rose-400", title: "text-rose-300", titleHover: "group-hover:text-rose-200" },
-  blue:    { border: "border-blue-500/20", bg: "bg-blue-500/5", hover: "hover:bg-blue-500/10", iconBg: "bg-blue-500/20", iconText: "text-blue-400", title: "text-blue-300", titleHover: "group-hover:text-blue-200" },
-};
+import { colorMap } from "@/lib/colorMap";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
@@ -172,16 +165,14 @@ export default function BillingPage() {
           <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
             <TabsList className="inline-flex h-auto gap-1 p-1 bg-muted/30 rounded-xl">
               {[
-                { value: "dashboard", icon: TrendingUp, label: "Dashboard" },
-                { value: "claims",    icon: FileText,   label: "Claims" },
-                { value: "automation",icon: Zap,        label: "837P" },
-                { value: "mco",       icon: Building2,  label: "MCO" },
-                { value: "remittances",icon: CreditCard, label: "Remittance" },
-                { value: "reports",   icon: BarChart3,  label: "Reports" },
-                { value: "scenarios", icon: FileText,   label: "Scenarios" },
-                { value: "expenses",  icon: Receipt,    label: "Expenses" },
-                { value: "payroll",   icon: Briefcase,  label: "Payroll" },
-                { value: "api",       icon: Link2,      label: "API" },
+                { value: "dashboard",      icon: TrendingUp, label: "Dashboard" },
+                { value: "claims-pipeline", icon: Layers,     label: "Claims Pipeline" },
+                { value: "mco",            icon: Building2,  label: "MCO" },
+                { value: "reports",        icon: BarChart3,  label: "Reports" },
+                { value: "scenarios",      icon: FileText,   label: "Scenarios" },
+                { value: "expenses",       icon: Receipt,    label: "Expenses" },
+                { value: "payroll",        icon: Briefcase,  label: "Payroll" },
+                { value: "api",            icon: Link2,      label: "API" },
               ].map((tab) => (
                 <TabsTrigger
                   key={tab.value}
@@ -198,10 +189,25 @@ export default function BillingPage() {
           <TabsContent value="dashboard"><BillingDashboard /></TabsContent>
           <TabsContent value="waiver"><WaiverBilling /></TabsContent>
           <TabsContent value="retention"><DSPRetentionPayment /></TabsContent>
-          <TabsContent value="claims"><ClaimsManager /></TabsContent>
-          <TabsContent value="automation"><MCOClaimsAutomation /></TabsContent>
+          <TabsContent value="claims-pipeline">
+            <Tabs defaultValue="claims" className="space-y-4">
+              <TabsList className="bg-muted/20">
+                <TabsTrigger value="claims" className="text-xs gap-1.5">
+                  <FileText className="h-3.5 w-3.5" /> Claims
+                </TabsTrigger>
+                <TabsTrigger value="automation" className="text-xs gap-1.5">
+                  <Zap className="h-3.5 w-3.5" /> 837P Generator
+                </TabsTrigger>
+                <TabsTrigger value="remittances" className="text-xs gap-1.5">
+                  <CreditCard className="h-3.5 w-3.5" /> Remittance
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="claims"><ClaimsManager /></TabsContent>
+              <TabsContent value="automation"><MCOClaimsAutomation /></TabsContent>
+              <TabsContent value="remittances"><RemittanceTracker /></TabsContent>
+            </Tabs>
+          </TabsContent>
           <TabsContent value="mco"><MCOManager /></TabsContent>
-          <TabsContent value="remittances"><RemittanceTracker /></TabsContent>
           <TabsContent value="reports"><WeeklyProviderReports /></TabsContent>
           <TabsContent value="scenarios"><BillingScenarios /></TabsContent>
           <TabsContent value="expenses">
