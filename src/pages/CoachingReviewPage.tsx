@@ -324,147 +324,202 @@ const CoachingReviewPage = () => {
         <title>Coaching Review Room | FocusOS</title>
       </Helmet>
       <div className="container mx-auto px-4 py-6 max-w-6xl space-y-6">
-        {/* Header */}
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-          <div>
-            <h1 className="text-2xl font-bold">Post-Coaching Review Room</h1>
-            <p className="text-muted-foreground text-sm">
-              {enrollment?.client_name || "Client"} — {(enrollment as any)?.coaching_programs?.title || "Program"}
-            </p>
+        {/* Hero Header */}
+        <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-6 text-white shadow-lg">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA4KSIvPjwvc3ZnPg==')] opacity-60" />
+          <div className="relative flex items-center gap-4">
+            <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="text-white/80 hover:text-white hover:bg-white/10">
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+            <div className="flex-1">
+              <h1 className="text-2xl font-bold tracking-tight">📋 Post-Coaching Review Room</h1>
+              <p className="text-white/70 text-sm mt-1">
+                {enrollment?.client_name || "Client"} — {(enrollment as any)?.coaching_programs?.title || "Program"}
+              </p>
+            </div>
+            <div className="hidden md:flex items-center gap-3">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 text-center">
+                <p className="text-2xl font-bold">{completedCount}/{totalCount}</p>
+                <p className="text-xs text-white/60">Sessions</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 text-center">
+                <p className="text-2xl font-bold">{Math.round(progressPct)}%</p>
+                <p className="text-xs text-white/60">Progress</p>
+              </div>
+            </div>
+          </div>
+          <div className="relative mt-4">
+            <Progress value={progressPct} className="h-2 bg-white/20" />
           </div>
         </div>
 
         <Tabs defaultValue="dashboard" className="space-y-4">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="dashboard" className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4" /> Progress Dashboard
+          <TabsList className="grid w-full grid-cols-3 bg-muted/50 p-1 rounded-xl">
+            <TabsTrigger value="dashboard" className="flex items-center gap-2 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-500 data-[state=active]:to-indigo-500 data-[state=active]:text-white data-[state=active]:shadow-md transition-all">
+              <BarChart3 className="h-4 w-4" /> Progress
             </TabsTrigger>
-            <TabsTrigger value="timeline" className="flex items-center gap-2">
-              <Clock className="h-4 w-4" /> Session Timeline
+            <TabsTrigger value="timeline" className="flex items-center gap-2 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-indigo-500 data-[state=active]:to-purple-500 data-[state=active]:text-white data-[state=active]:shadow-md transition-all">
+              <Clock className="h-4 w-4" /> Timeline
             </TabsTrigger>
-            <TabsTrigger value="detail" className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4" /> Session Detail
+            <TabsTrigger value="detail" className="flex items-center gap-2 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-pink-500 data-[state=active]:text-white data-[state=active]:shadow-md transition-all">
+              <BookOpen className="h-4 w-4" /> Detail
             </TabsTrigger>
           </TabsList>
 
           {/* ── PROGRESS DASHBOARD ── */}
-          <TabsContent value="dashboard" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-primary" />
-                  Overall Progress
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span>{completedCount} of {totalCount} sessions completed</span>
-                  <span className="font-semibold">{Math.round(progressPct)}%</span>
-                </div>
-                <Progress value={progressPct} className="h-3" />
-              </CardContent>
-            </Card>
+          <TabsContent value="dashboard" className="space-y-6">
+            {/* Stat Cards Row */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-blue-600/10">
+                <CardContent className="p-4 text-center">
+                  <BarChart3 className="h-6 w-6 mx-auto mb-2 text-blue-500" />
+                  <p className="text-2xl font-bold text-blue-600">{totalCount}</p>
+                  <p className="text-xs text-muted-foreground">Total Sessions</p>
+                </CardContent>
+              </Card>
+              <Card className="border-green-500/20 bg-gradient-to-br from-green-500/5 to-green-600/10">
+                <CardContent className="p-4 text-center">
+                  <CheckCircle2 className="h-6 w-6 mx-auto mb-2 text-green-500" />
+                  <p className="text-2xl font-bold text-green-600">{completedCount}</p>
+                  <p className="text-xs text-muted-foreground">Completed</p>
+                </CardContent>
+              </Card>
+              <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-amber-600/10">
+                <CardContent className="p-4 text-center">
+                  <FileText className="h-6 w-6 mx-auto mb-2 text-amber-500" />
+                  <p className="text-2xl font-bold text-amber-600">
+                    {sessions.reduce((acc, s) => acc + (s.homework?.length || 0), 0)}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Homework Items</p>
+                </CardContent>
+              </Card>
+              <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-purple-600/10">
+                <CardContent className="p-4 text-center">
+                  <Video className="h-6 w-6 mx-auto mb-2 text-purple-500" />
+                  <p className="text-2xl font-bold text-purple-600">
+                    {sessions.filter(s => s.note?.zoom_meeting_url).length}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Recordings</p>
+                </CardContent>
+              </Card>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {sessions.map((s, i) => {
-                const hwTotal = s.homework?.length || 0;
-                const hwDone = s.homework?.filter((h) => h.progress?.completed).length || 0;
-                return (
-                  <Card
-                    key={s.id}
-                    className={`cursor-pointer transition-all hover:shadow-md ${
-                      s.note?.session_completed
-                        ? "border-green-500/40 bg-green-500/5"
-                        : "border-border"
-                    }`}
-                    onClick={() => setSelectedSession(i)}
-                  >
-                    <CardContent className="p-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <Badge variant={s.note?.session_completed ? "default" : "secondary"}>
-                          Session {s.session_number}
-                        </Badge>
-                        {s.note?.session_completed ? (
-                          <CheckCircle2 className="h-5 w-5 text-green-500" />
-                        ) : (
-                          <Circle className="h-5 w-5 text-muted-foreground" />
+            {/* Session Cards Grid */}
+            <div>
+              <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                <BookOpen className="h-5 w-5 text-primary" /> Sessions Overview
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {sessions.map((s, i) => {
+                  const hwTotal = s.homework?.length || 0;
+                  const hwDone = s.homework?.filter((h) => h.progress?.completed).length || 0;
+                  const colors = [
+                    "from-blue-500/10 to-blue-600/5 border-blue-500/20 hover:border-blue-500/40",
+                    "from-indigo-500/10 to-indigo-600/5 border-indigo-500/20 hover:border-indigo-500/40",
+                    "from-purple-500/10 to-purple-600/5 border-purple-500/20 hover:border-purple-500/40",
+                    "from-pink-500/10 to-pink-600/5 border-pink-500/20 hover:border-pink-500/40",
+                    "from-teal-500/10 to-teal-600/5 border-teal-500/20 hover:border-teal-500/40",
+                    "from-amber-500/10 to-amber-600/5 border-amber-500/20 hover:border-amber-500/40",
+                  ];
+                  const colorClass = colors[i % colors.length];
+                  return (
+                    <Card
+                      key={s.id}
+                      className={`cursor-pointer transition-all hover:shadow-lg hover:-translate-y-0.5 bg-gradient-to-br ${colorClass}`}
+                      onClick={() => setSelectedSession(i)}
+                    >
+                      <CardContent className="p-4 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <Badge variant={s.note?.session_completed ? "default" : "secondary"} className={s.note?.session_completed ? "bg-green-500 hover:bg-green-600" : ""}>
+                            Session {s.session_number}
+                          </Badge>
+                          {s.note?.session_completed ? (
+                            <CheckCircle2 className="h-5 w-5 text-green-500" />
+                          ) : (
+                            <Circle className="h-5 w-5 text-muted-foreground/40" />
+                          )}
+                        </div>
+                        <p className="font-semibold text-sm line-clamp-2">{s.title}</p>
+                        {s.note?.completed_at && (
+                          <p className="text-xs text-muted-foreground flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            {format(new Date(s.note.completed_at), "MMM d, yyyy")}
+                          </p>
                         )}
-                      </div>
-                      <p className="font-medium text-sm line-clamp-1">{s.title}</p>
-                      {s.note?.completed_at && (
-                        <p className="text-xs text-muted-foreground">
-                          <Calendar className="inline h-3 w-3 mr-1" />
-                          {format(new Date(s.note.completed_at), "MMM d, yyyy")}
-                        </p>
-                      )}
-                      {hwTotal > 0 && (
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <FileText className="h-3 w-3" />
-                          Homework: {hwDone}/{hwTotal}
+                        <div className="flex flex-wrap gap-1.5">
+                          {hwTotal > 0 && (
+                            <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                              📝 {hwDone}/{hwTotal}
+                            </Badge>
+                          )}
+                          {s.note?.zoom_meeting_url && (
+                            <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-purple-600 border-purple-300">
+                              🎥 Recording
+                            </Badge>
+                          )}
+                          {s.note?.notes && (
+                            <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-blue-600 border-blue-300">
+                              💬 Notes
+                            </Badge>
+                          )}
                         </div>
-                      )}
-                      {s.note?.zoom_meeting_url && (
-                        <div className="flex items-center gap-1 text-xs text-primary">
-                          <Video className="h-3 w-3" /> Recording available
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                );
-              })}
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
             </div>
           </TabsContent>
 
           {/* ── SESSION TIMELINE ── */}
           <TabsContent value="timeline" className="space-y-0">
-            <div className="relative pl-6 border-l-2 border-primary/20 space-y-6">
+            <div className="relative pl-8 border-l-2 border-gradient space-y-6" style={{ borderImage: "linear-gradient(to bottom, #3b82f6, #8b5cf6, #ec4899) 1" }}>
               {sessions.map((s, i) => (
-                <div key={s.id} className="relative">
+                <div key={s.id} className="relative group">
                   <div
-                    className={`absolute -left-[calc(1.5rem+1px)] w-4 h-4 rounded-full border-2 ${
+                    className={`absolute -left-[calc(2rem+5px)] w-5 h-5 rounded-full border-2 shadow-md transition-transform group-hover:scale-125 ${
                       s.note?.session_completed
-                        ? "bg-green-500 border-green-500"
-                        : "bg-background border-muted-foreground"
+                        ? "bg-green-500 border-green-400 shadow-green-500/30"
+                        : "bg-background border-muted-foreground/40"
                     }`}
                   />
                   <Card
-                    className="cursor-pointer hover:shadow-md transition-all"
+                    className="cursor-pointer hover:shadow-lg transition-all hover:-translate-y-0.5 border-l-4 border-l-transparent hover:border-l-primary"
                     onClick={() => setSelectedSession(i)}
                   >
-                    <CardContent className="p-4">
-                      <div className="flex items-center justify-between mb-1">
-                        <div className="flex items-center gap-2">
-                          <Badge variant="outline">Session {s.session_number}</Badge>
-                          <span className="font-semibold text-sm">{s.title}</span>
+                    <CardContent className="p-5">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-3">
+                          <Badge className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white border-0">
+                            Session {s.session_number}
+                          </Badge>
+                          <span className="font-semibold">{s.title}</span>
                         </div>
                         {s.note?.completed_at && (
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-xs text-muted-foreground bg-muted/50 px-2 py-1 rounded-full">
                             {format(new Date(s.note.completed_at), "MMM d, yyyy")}
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap gap-2 mt-2">
+                      <div className="flex flex-wrap gap-2 mt-3">
                         {s.note?.session_completed && (
-                          <Badge className="bg-green-500/10 text-green-600 border-green-500/20">
+                          <Badge className="bg-green-500/10 text-green-600 border-green-500/30">
                             <CheckCircle2 className="h-3 w-3 mr-1" /> Completed
                           </Badge>
                         )}
                         {s.note?.notes && (
-                          <Badge variant="secondary">
-                            <MessageSquare className="h-3 w-3 mr-1" /> Has Notes
+                          <Badge className="bg-blue-500/10 text-blue-600 border-blue-500/30">
+                            <MessageSquare className="h-3 w-3 mr-1" /> Client Notes
                           </Badge>
                         )}
                         {s.note?.coach_feedback && (
-                          <Badge variant="secondary">
-                            <FileText className="h-3 w-3 mr-1" /> Coach Feedback
+                          <Badge className="bg-purple-500/10 text-purple-600 border-purple-500/30">
+                            <FileText className="h-3 w-3 mr-1" /> Coach Response
                           </Badge>
                         )}
                         {s.note?.zoom_meeting_url && (
-                          <Badge variant="secondary">
-                            <Video className="h-3 w-3 mr-1" /> Zoom
+                          <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/30">
+                            <Video className="h-3 w-3 mr-1" /> Recording
                           </Badge>
                         )}
                       </div>
@@ -476,76 +531,83 @@ const CoachingReviewPage = () => {
           </TabsContent>
 
           {/* ── SESSION DETAIL ── */}
-          <TabsContent value="detail" className="space-y-4">
+          <TabsContent value="detail" className="space-y-5">
             {!detail ? (
-              <Card>
-                <CardContent className="p-8 text-center text-muted-foreground">
-                  <BookOpen className="h-12 w-12 mx-auto mb-3 opacity-40" />
-                  <p>Select a session from the Dashboard or Timeline to view details.</p>
+              <Card className="border-dashed border-2">
+                <CardContent className="p-12 text-center">
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500/10 to-purple-500/10 flex items-center justify-center">
+                    <BookOpen className="h-8 w-8 text-primary/40" />
+                  </div>
+                  <p className="text-muted-foreground font-medium">Select a session from the Dashboard or Timeline to view details.</p>
                 </CardContent>
               </Card>
             ) : (
               <>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-xl font-bold">
-                      Session {detail.session_number}: {detail.title}
-                    </h2>
-                    {detail.note?.completed_at && (
-                      <p className="text-sm text-muted-foreground">
-                        Completed {format(new Date(detail.note.completed_at), "MMMM d, yyyy 'at' h:mm a")}
-                      </p>
-                    )}
+                {/* Session Header */}
+                <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border p-5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="flex items-center gap-3 mb-1">
+                        <Badge className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white border-0 shadow-sm">
+                          Session {detail.session_number}
+                        </Badge>
+                        <Badge variant={detail.note?.session_completed ? "default" : "secondary"} className={detail.note?.session_completed ? "bg-green-500 hover:bg-green-600" : ""}>
+                          {detail.note?.session_completed ? "✓ Completed" : "In Progress"}
+                        </Badge>
+                      </div>
+                      <h2 className="text-xl font-bold mt-2">{detail.title}</h2>
+                      {detail.note?.completed_at && (
+                        <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {format(new Date(detail.note.completed_at), "MMMM d, yyyy 'at' h:mm a")}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  <Badge variant={detail.note?.session_completed ? "default" : "secondary"}>
-                    {detail.note?.session_completed ? "Completed" : "Not Completed"}
-                  </Badge>
                 </div>
 
+                {/* Description */}
                 {detail.description && (
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="text-sm">Session Description</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground">{detail.description}</p>
+                  <Card className="border-l-4 border-l-blue-500">
+                    <CardContent className="p-4">
+                      <p className="text-sm text-muted-foreground leading-relaxed">{detail.description}</p>
                     </CardContent>
                   </Card>
                 )}
 
                 {/* Topics Covered */}
                 {detail.topics && detail.topics.length > 0 && (
-                  <Card>
-                    <CardHeader>
+                  <Card className="border-l-4 border-l-indigo-500">
+                    <CardHeader className="pb-2">
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <BookOpen className="h-4 w-4" /> Topics Covered
+                        <BookOpen className="h-4 w-4 text-indigo-500" /> Topics Covered
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <ul className="space-y-2">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                         {detail.topics.map((t, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm">
-                            <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-500 shrink-0" />
-                            {t}
-                          </li>
+                          <div key={idx} className="flex items-start gap-2 text-sm bg-indigo-500/5 rounded-lg p-2.5">
+                            <CheckCircle2 className="h-4 w-4 mt-0.5 text-indigo-500 shrink-0" />
+                            <span>{t}</span>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
                     </CardContent>
                   </Card>
                 )}
 
-                {/* Notes & Questions */}
+                {/* Notes & Feedback Side by Side */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Card>
-                    <CardHeader>
+                  <Card className="border-l-4 border-l-blue-500">
+                    <CardHeader className="pb-2">
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <MessageSquare className="h-4 w-4" /> My Notes & Questions
+                        <MessageSquare className="h-4 w-4 text-blue-500" /> My Notes & Questions
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
                       <Textarea
                         placeholder="Add your notes, questions, or reflections about this session..."
-                        className="min-h-[120px] text-sm"
+                        className="min-h-[120px] text-sm border-blue-500/20 focus:border-blue-500/40"
                         value={reviewNotes[detail.id] || ""}
                         onChange={(e) => setReviewNotes(prev => ({ ...prev, [detail.id]: e.target.value }))}
                       />
@@ -553,17 +615,17 @@ const CoachingReviewPage = () => {
                         size="sm"
                         onClick={() => saveReviewNote(detail.id, detail.note?.id)}
                         disabled={savingNote}
-                        className="gap-2"
+                        className="gap-2 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 shadow-sm"
                       >
                         {savingNote ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                        Save Notes
+                        Save & Notify Coach
                       </Button>
                     </CardContent>
                   </Card>
-                  <Card>
-                    <CardHeader>
+                  <Card className="border-l-4 border-l-purple-500">
+                    <CardHeader className="pb-2">
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <FileText className="h-4 w-4" /> Coach Feedback & Response
+                        <FileText className="h-4 w-4 text-purple-500" /> Coach Feedback & Response
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3">
@@ -571,7 +633,7 @@ const CoachingReviewPage = () => {
                         <>
                           <Textarea
                             placeholder="Respond to client notes, answer questions, or add feedback..."
-                            className="min-h-[120px] text-sm"
+                            className="min-h-[120px] text-sm border-purple-500/20 focus:border-purple-500/40"
                             value={coachFeedback[detail.id] || ""}
                             onChange={(e) => setCoachFeedback(prev => ({ ...prev, [detail.id]: e.target.value }))}
                           />
@@ -579,16 +641,18 @@ const CoachingReviewPage = () => {
                             size="sm"
                             onClick={() => saveCoachFeedback(detail.id, detail.note?.id)}
                             disabled={savingFeedback}
-                            className="gap-2"
+                            className="gap-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-sm"
                           >
                             {savingFeedback ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                             Send Response
                           </Button>
                         </>
                       ) : (
-                        <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                          {detail.note?.coach_feedback || "No feedback recorded yet. Your coach will respond here."}
-                        </p>
+                        <div className={`rounded-lg p-4 text-sm ${detail.note?.coach_feedback ? "bg-purple-500/5 border border-purple-500/20" : "bg-muted/30"}`}>
+                          <p className="text-muted-foreground whitespace-pre-wrap">
+                            {detail.note?.coach_feedback || "No feedback recorded yet. Your coach will respond here."}
+                          </p>
+                        </div>
                       )}
                     </CardContent>
                   </Card>
@@ -596,24 +660,24 @@ const CoachingReviewPage = () => {
 
                 {/* Homework */}
                 {detail.homework && detail.homework.length > 0 && (
-                  <Card>
-                    <CardHeader>
+                  <Card className="border-l-4 border-l-amber-500">
+                    <CardHeader className="pb-2">
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <FileText className="h-4 w-4" /> Homework Assignments
+                        <FileText className="h-4 w-4 text-amber-500" /> Homework Assignments
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <Accordion type="multiple">
                         {detail.homework.map((hw) => (
                           <AccordionItem key={hw.id} value={hw.id}>
-                            <AccordionTrigger className="text-sm">
+                            <AccordionTrigger className="text-sm hover:no-underline">
                               <div className="flex items-center gap-2">
                                 {hw.progress?.completed ? (
                                   <CheckCircle2 className="h-4 w-4 text-green-500" />
                                 ) : (
-                                  <Circle className="h-4 w-4 text-muted-foreground" />
+                                  <Circle className="h-4 w-4 text-amber-400" />
                                 )}
-                                {hw.title}
+                                <span className="font-medium">{hw.title}</span>
                               </div>
                             </AccordionTrigger>
                             <AccordionContent className="text-sm space-y-2">
@@ -621,13 +685,13 @@ const CoachingReviewPage = () => {
                                 <p className="text-muted-foreground">{hw.description}</p>
                               )}
                               {hw.progress?.completed && hw.progress.completed_at && (
-                                <p className="text-xs text-green-600">
-                                  Completed {format(new Date(hw.progress.completed_at), "MMM d, yyyy")}
+                                <p className="text-xs text-green-600 bg-green-500/10 inline-block px-2 py-1 rounded-full">
+                                  ✓ Completed {format(new Date(hw.progress.completed_at), "MMM d, yyyy")}
                                 </p>
                               )}
                               {hw.progress?.notes && (
-                                <div className="bg-muted/50 p-3 rounded-lg">
-                                  <p className="text-xs font-medium mb-1">Client Notes:</p>
+                                <div className="bg-muted/50 p-3 rounded-lg border">
+                                  <p className="text-xs font-medium mb-1 text-muted-foreground">Client Notes:</p>
                                   <p className="text-xs">{hw.progress.notes}</p>
                                 </div>
                               )}
@@ -640,42 +704,48 @@ const CoachingReviewPage = () => {
                 )}
 
                 {/* Zoom Recordings */}
-                <Card>
-                  <CardHeader>
+                <Card className="border-l-4 border-l-teal-500">
+                  <CardHeader className="pb-2">
                     <CardTitle className="text-sm flex items-center gap-2">
-                      <Video className="h-4 w-4" /> Session Recording
+                      <Video className="h-4 w-4 text-teal-500" /> Session Recording
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
                     {!detail.note?.zoom_meeting_url ? (
-                      <p className="text-sm text-muted-foreground">No Zoom meeting was linked to this session.</p>
+                      <div className="text-center py-4">
+                        <Video className="h-8 w-8 mx-auto mb-2 text-muted-foreground/30" />
+                        <p className="text-sm text-muted-foreground">No Zoom meeting linked to this session.</p>
+                      </div>
                     ) : !detail.recordings ? (
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => fetchRecordings(selectedSession!)}
                         disabled={loadingRecordings[selectedSession!]}
+                        className="gap-2 border-teal-500/30 text-teal-600 hover:bg-teal-500/5"
                       >
                         {loadingRecordings[selectedSession!] ? (
-                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                          <Loader2 className="h-4 w-4 animate-spin" />
                         ) : (
-                          <Play className="h-4 w-4 mr-2" />
+                          <Play className="h-4 w-4" />
                         )}
                         Load Recordings
                       </Button>
                     ) : detail.recordings.length === 0 ? (
                       <p className="text-sm text-muted-foreground">
-                        No cloud recordings found. Ensure Zoom cloud recording is enabled in your account settings.
+                        No cloud recordings found. Ensure Zoom cloud recording is enabled.
                       </p>
                     ) : (
                       <div className="space-y-3">
                         {detail.recordings.map((rec) => (
                           <div
                             key={rec.id}
-                            className="flex items-center justify-between p-3 bg-muted/50 rounded-lg"
+                            className="flex items-center justify-between p-3 bg-teal-500/5 rounded-lg border border-teal-500/20"
                           >
                             <div className="flex items-center gap-3">
-                              <Play className="h-5 w-5 text-primary" />
+                              <div className="w-8 h-8 rounded-full bg-teal-500/10 flex items-center justify-center">
+                                <Play className="h-4 w-4 text-teal-500" />
+                              </div>
                               <div>
                                 <p className="text-sm font-medium capitalize">
                                   {rec.recording_type.replace(/_/g, " ")}
@@ -690,8 +760,9 @@ const CoachingReviewPage = () => {
                               variant="outline"
                               size="sm"
                               onClick={() => window.open(rec.play_url, "_blank")}
+                              className="gap-1 border-teal-500/30 text-teal-600 hover:bg-teal-500/10"
                             >
-                              <ExternalLink className="h-4 w-4 mr-1" /> Watch
+                              <ExternalLink className="h-4 w-4" /> Watch
                             </Button>
                           </div>
                         ))}
@@ -700,14 +771,15 @@ const CoachingReviewPage = () => {
                   </CardContent>
                 </Card>
 
-                {/* Navigation between sessions */}
-                <div className="flex justify-between">
+                {/* Session Navigation */}
+                <div className="flex justify-between pt-2">
                   <Button
                     variant="outline"
                     disabled={selectedSession === 0}
                     onClick={() => setSelectedSession((prev) => (prev !== null ? prev - 1 : 0))}
+                    className="gap-2"
                   >
-                    ← Previous Session
+                    <ArrowLeft className="h-4 w-4" /> Previous
                   </Button>
                   <Button
                     variant="outline"
@@ -717,8 +789,9 @@ const CoachingReviewPage = () => {
                         prev !== null ? prev + 1 : 0
                       )
                     }
+                    className="gap-2"
                   >
-                    Next Session →
+                    Next <ArrowLeft className="h-4 w-4 rotate-180" />
                   </Button>
                 </div>
               </>
