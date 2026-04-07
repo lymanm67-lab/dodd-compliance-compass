@@ -327,6 +327,31 @@ export default function CoachingRoomPage() {
           </div>
         </div>
 
+        {/* Step-by-Step Guide */}
+        {showGuide && (
+          <Card className="border-primary/20 bg-primary/5">
+            <CardContent className="pt-5 pb-5">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-semibold text-lg">How to Use Coaching Room</h3>
+                <Button variant="ghost" size="sm" onClick={() => { setShowGuide(false); stopSpeaking(); setNarrating(false); }}>
+                  ✕
+                </Button>
+              </div>
+              <ol className="space-y-3">
+                {roomGuideSteps.map((step, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">{i + 1}</span>
+                    <div>
+                      <p className="font-medium">{step.title}</p>
+                      <p className="text-sm text-muted-foreground">{step.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Action Bar */}
         <div className="flex flex-wrap gap-3">
           {/* Zoom */}
