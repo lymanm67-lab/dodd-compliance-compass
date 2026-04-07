@@ -57,6 +57,7 @@ export default function CoachingManagerPage() {
   const coachingManagerScript = `Welcome to the Coaching Manager. This is your command center for managing coaching clients and tracking their progress through the Agency Launch Accelerator program. Here's how to use it. First, click Invite Client to enroll a new client. Enter their name and email address. When they sign up for FocusOS using that email, they'll automatically see their coaching portal with homework assignments. Second, use the Copy Portal Link button to share the coaching portal URL with clients. Third, each client card shows their enrollment status, current session number, and homework completion progress. You can click Open Coaching Room to launch a live session with video, screen sharing, and collaborative notes. The coaching room supports Zoom integration, real-time page sharing, and bidirectional notes between coach and client. That's your Coaching Manager overview. Start by inviting your first client.`;
 
   const toggleNarration = () => {
+    setShowGuide(true);
     if (narrating || isSpeaking()) {
       stopSpeaking();
       setNarrating(false);
