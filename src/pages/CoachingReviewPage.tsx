@@ -83,6 +83,10 @@ const CoachingReviewPage = () => {
         return;
       }
       setEnrollment(enrollData);
+      setIsCoach(enrollData.coach_id === user!.id);
+
+      // Pre-populate review notes from existing session notes
+      const notesMap: Record<string, string> = {};
 
       // Get all sessions for this program
       const { data: sessionsData } = await supabase
