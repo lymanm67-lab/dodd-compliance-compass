@@ -1,0 +1,1 @@
+UPDATE coaching_sessions SET topics = array_append(topics, 'Close & Assign Homework') WHERE NOT ('Close & Assign Homework' = ANY(COALESCE(topics, '{}')));
