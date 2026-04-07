@@ -7,10 +7,17 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 import {
   Video, Monitor, MessageSquare, CheckCircle2, Loader2,
-  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX
+  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX, CalendarIcon, Clock
 } from "lucide-react";
 import { toast } from "sonner";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
