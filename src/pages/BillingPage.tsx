@@ -243,6 +243,10 @@ export default function BillingPage() {
             <RemittanceTracker />
           </TabsContent>
 
+          <TabsContent value="retention">
+            <DSPRetentionPayment />
+          </TabsContent>
+
           <TabsContent value="payroll">
             <PayrollIntegration />
           </TabsContent>
