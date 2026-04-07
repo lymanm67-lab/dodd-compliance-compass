@@ -209,6 +209,10 @@ export default function BillingPage() {
               <CreditCard className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Remit
             </TabsTrigger>
+            <TabsTrigger value="waiver" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+              <BookOpen className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Waiver
+            </TabsTrigger>
             <TabsTrigger value="scenarios" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Scenarios
