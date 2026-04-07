@@ -190,7 +190,7 @@ const CoachingReviewPage = () => {
     }
   };
 
-
+  const fetchRecordings = async (sessionIndex: number) => {
     const session = sessions[sessionIndex];
     if (!session?.note?.zoom_meeting_url) return;
 
