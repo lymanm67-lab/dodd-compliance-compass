@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -55,6 +56,33 @@ export default function CoachingRoomPage() {
   const [isCoach, setIsCoach] = useState(false);
   const [shareActive, setShareActive] = useState(false);
   const [shareCode, setShareCode] = useState("");
+
+  // Coaching notes per topic keyed by "s{sessionNum}-t{topicIndex}"
+  const sessionCoachingNotes: Record<string, string> = {
+    "s1-t0": "Walk the client through the Command Center dashboard. Show how each widget connects to a different module. Emphasize this is their daily starting point.",
+    "s1-t1": "Guide them step-by-step through the Agency Setup Wizard. Ensure they select the correct provider type — this affects everything downstream.",
+    "s1-t2": "Explain the difference between provider types (Residential, Day Services, Vocational, etc.) and how the platform adapts based on their selection.",
+    "s1-t3": "Open the First 30 Days roadmap together. Highlight the first week's milestones and set expectations for pacing.",
+    "s1-t4": "Tour the full sidebar navigation. Show START → LEARN → SUSTAIN → EXIT lifecycle. Point out where key tools live.",
+    "s2-t0": "Review Ohio Administrative Code requirements specific to their provider type. Use the compliance module to show which rules apply.",
+    "s2-t1": "Walk through the document vault. Show how to upload, categorize, and track expiration dates for required documents.",
+    "s2-t2": "Demonstrate the compliance calendar. Set up their first recurring compliance deadlines together.",
+    "s3-t0": "Help them understand the EVV system and why it matters for Medicaid billing compliance.",
+    "s3-t1": "Show how to add staff members, set roles, and manage caregiver profiles in the system.",
+    "s3-t2": "Walk through creating their first billing claim. Explain service codes, units, and rates.",
+    "s4-t0": "Review their budget template. Help them input realistic revenue projections and operating expenses.",
+    "s4-t1": "Explain the Survival Index metric and what a healthy score looks like for a new agency.",
+    "s4-t2": "Show the funding readiness assessment and discuss potential funding sources.",
+    "s5-t0": "Set up their first marketing campaign using the content tools. Focus on local outreach strategies.",
+    "s5-t1": "Walk through the lead management pipeline. Show how to track referral sources and conversions.",
+    "s6-t0": "Demonstrate the training course builder. Help them create their first staff training module.",
+    "s6-t1": "Review certification tracking. Set up alerts for upcoming credential expirations.",
+    "s7-t0": "Conduct a mock audit readiness scan. Walk through each finding and create action items.",
+    "s7-t1": "Review their compliance score. Identify the top 3 areas needing improvement before launch.",
+    "s8-t0": "Celebrate their progress! Review the full First 30 Days checklist and what they've accomplished.",
+    "s8-t1": "Create a 90-day post-launch action plan together. Set measurable goals for client census, revenue, and compliance.",
+    "s8-t2": "Discuss ongoing support options — community directory, resource library, and future coaching sessions.",
+  };
   const [narrating, setNarrating] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
 
@@ -430,17 +458,36 @@ export default function CoachingRoomPage() {
             {session.topics && session.topics.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Topics to Cover</CardTitle>
+                  <CardTitle className="text-base flex items-center justify-between">
+                    <span>Topics to Cover</span>
+                    <Badge variant="outline" className="text-xs font-normal">⏱ 1 hour session</Badge>
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2">
-                    {session.topics.map((topic, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm">
-                        <span className="text-primary mt-0.5 font-bold">{i + 1}.</span>
-                        <span className="text-muted-foreground">{topic}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Accordion type="multiple" className="space-y-1">
+                    {session.topics.map((topic, i) => {
+                      const noteKey = `s${session.session_number}-t${i}`;
+                      const coachNote = sessionCoachingNotes[noteKey] || "Coaching note for this topic will appear here. Use the Notes & Feedback tab to add session-specific guidance.";
+                      const timeAlloc = session.topics ? `~${Math.round(60 / session.topics.length)} min` : "";
+                      return (
+                        <AccordionItem key={i} value={`topic-${i}`} className="border rounded-lg px-3">
+                          <AccordionTrigger className="text-sm hover:no-underline py-3">
+                            <div className="flex items-center gap-2">
+                              <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">{i + 1}</span>
+                              <span className="text-left">{topic}</span>
+                              <Badge variant="secondary" className="text-xs ml-auto mr-2">{timeAlloc}</Badge>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pb-3 pt-0 pl-8">
+                            <div className="bg-muted/50 rounded-md p-3 text-sm text-muted-foreground">
+                              <p className="font-medium text-foreground text-xs uppercase tracking-wide mb-1">Coaching Note</p>
+                              {coachNote}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      );
+                    })}
+                  </Accordion>
                 </CardContent>
               </Card>
             )}
