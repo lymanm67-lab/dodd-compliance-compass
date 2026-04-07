@@ -9,9 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Video, Monitor, MessageSquare, CheckCircle2, Loader2,
-  ExternalLink, Copy, Play, Square, BookOpen, Send
+  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX
 } from "lucide-react";
 import { toast } from "sonner";
+import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { Helmet } from "react-helmet-async";
 
 interface SessionData {
