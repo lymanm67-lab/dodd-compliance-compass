@@ -368,6 +368,9 @@ export default function CoachingRoomPage() {
               {narrating ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               {narrating ? "Stop" : "How to Use"}
             </Button>
+            <Button variant="outline" size="sm" onClick={() => navigate(`/coaching-review/${enrollmentId}`)}>
+              📋 Review Room
+            </Button>
             <Button variant="outline" size="sm" onClick={() => navigate(isCoach ? "/coaching-manager" : "/coaching-portal")}>
               ← Back to {isCoach ? "Manager" : "Portal"}
             </Button>
