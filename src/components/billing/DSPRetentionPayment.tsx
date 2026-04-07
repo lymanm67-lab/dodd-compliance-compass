@@ -558,7 +558,7 @@ export function DSPRetentionPayment() {
               <CardContent>
                 <div className="space-y-3">
                   {[
-                    { step: 1, title: "Log into eMBS", desc: "Access the eMBS application with your provider credentials" },
+                    { step: 1, title: "Log into eMBS", desc: "Access the eMBS application with your provider credentials", link: "https://embs.odjfs.state.oh.us" },
                     { step: 2, title: "Navigate to Employee Retention Payment tab", desc: "Select the 'Employee Retention Payment' tab within the application" },
                     { step: 3, title: "Opt-in during the designated window", desc: "Complete opt-in before the quarterly deadline (see timeline)" },
                     { step: 4, title: "Sign the attestation", desc: "Attest that funds will be used per program requirements and that you'll comply with reporting" },
