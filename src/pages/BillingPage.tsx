@@ -165,16 +165,14 @@ export default function BillingPage() {
           <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
             <TabsList className="inline-flex h-auto gap-1 p-1 bg-muted/30 rounded-xl">
               {[
-                { value: "dashboard", icon: TrendingUp, label: "Dashboard" },
-                { value: "claims",    icon: FileText,   label: "Claims" },
-                { value: "automation",icon: Zap,        label: "837P" },
-                { value: "mco",       icon: Building2,  label: "MCO" },
-                { value: "remittances",icon: CreditCard, label: "Remittance" },
-                { value: "reports",   icon: BarChart3,  label: "Reports" },
-                { value: "scenarios", icon: FileText,   label: "Scenarios" },
-                { value: "expenses",  icon: Receipt,    label: "Expenses" },
-                { value: "payroll",   icon: Briefcase,  label: "Payroll" },
-                { value: "api",       icon: Link2,      label: "API" },
+                { value: "dashboard",      icon: TrendingUp, label: "Dashboard" },
+                { value: "claims-pipeline", icon: Layers,     label: "Claims Pipeline" },
+                { value: "mco",            icon: Building2,  label: "MCO" },
+                { value: "reports",        icon: BarChart3,  label: "Reports" },
+                { value: "scenarios",      icon: FileText,   label: "Scenarios" },
+                { value: "expenses",       icon: Receipt,    label: "Expenses" },
+                { value: "payroll",        icon: Briefcase,  label: "Payroll" },
+                { value: "api",            icon: Link2,      label: "API" },
               ].map((tab) => (
                 <TabsTrigger
                   key={tab.value}
@@ -191,10 +189,25 @@ export default function BillingPage() {
           <TabsContent value="dashboard"><BillingDashboard /></TabsContent>
           <TabsContent value="waiver"><WaiverBilling /></TabsContent>
           <TabsContent value="retention"><DSPRetentionPayment /></TabsContent>
-          <TabsContent value="claims"><ClaimsManager /></TabsContent>
-          <TabsContent value="automation"><MCOClaimsAutomation /></TabsContent>
+          <TabsContent value="claims-pipeline">
+            <Tabs defaultValue="claims" className="space-y-4">
+              <TabsList className="bg-muted/20">
+                <TabsTrigger value="claims" className="text-xs gap-1.5">
+                  <FileText className="h-3.5 w-3.5" /> Claims
+                </TabsTrigger>
+                <TabsTrigger value="automation" className="text-xs gap-1.5">
+                  <Zap className="h-3.5 w-3.5" /> 837P Generator
+                </TabsTrigger>
+                <TabsTrigger value="remittances" className="text-xs gap-1.5">
+                  <CreditCard className="h-3.5 w-3.5" /> Remittance
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="claims"><ClaimsManager /></TabsContent>
+              <TabsContent value="automation"><MCOClaimsAutomation /></TabsContent>
+              <TabsContent value="remittances"><RemittanceTracker /></TabsContent>
+            </Tabs>
+          </TabsContent>
           <TabsContent value="mco"><MCOManager /></TabsContent>
-          <TabsContent value="remittances"><RemittanceTracker /></TabsContent>
           <TabsContent value="reports"><WeeklyProviderReports /></TabsContent>
           <TabsContent value="scenarios"><BillingScenarios /></TabsContent>
           <TabsContent value="expenses">
