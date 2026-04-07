@@ -456,18 +456,30 @@ const CoachingReviewPage = () => {
                   </Card>
                 )}
 
-                {/* Notes & Feedback */}
+                {/* Notes & Questions */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Card>
                     <CardHeader>
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <MessageSquare className="h-4 w-4" /> Client Notes
+                        <MessageSquare className="h-4 w-4" /> My Notes & Questions
                       </CardTitle>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                        {detail.note?.notes || "No notes recorded."}
-                      </p>
+                    <CardContent className="space-y-3">
+                      <Textarea
+                        placeholder="Add your notes, questions, or reflections about this session..."
+                        className="min-h-[120px] text-sm"
+                        value={reviewNotes[detail.id] || ""}
+                        onChange={(e) => setReviewNotes(prev => ({ ...prev, [detail.id]: e.target.value }))}
+                      />
+                      <Button
+                        size="sm"
+                        onClick={() => saveReviewNote(detail.id, detail.note?.id)}
+                        disabled={savingNote}
+                        className="gap-2"
+                      >
+                        {savingNote ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                        Save Notes
+                      </Button>
                     </CardContent>
                   </Card>
                   <Card>
@@ -478,7 +490,7 @@ const CoachingReviewPage = () => {
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                        {detail.note?.coach_feedback || "No feedback recorded."}
+                        {detail.note?.coach_feedback || "No feedback recorded yet."}
                       </p>
                     </CardContent>
                   </Card>
