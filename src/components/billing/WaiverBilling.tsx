@@ -457,11 +457,13 @@ const billingTopics = [
 
 const quickReference = [
   { label: "Filing Deadline", value: "350 days from service date", icon: Clock },
-  { label: "Payment Cycle", value: "15 days after approval", icon: Timer },
+  { label: "Payment Cycle", value: "15 days after processing", icon: Timer },
+  { label: "Submit By", value: "Wed 12 PM (noon) EST", icon: Clock },
   { label: "Billing System", value: "eMBS", icon: Monitor },
-  { label: "Authorization System", value: "PAWS", icon: Shield },
+  { label: "Authorization", value: "PAWS (read-only)", icon: Shield },
+  { label: "Doc Retention", value: "6 years minimum", icon: BookOpen },
   { label: "EVV Required", value: "Personal care & home health", icon: CheckCircle2 },
-  { label: "OT Threshold (IP)", value: "40 hrs / 160 units per week", icon: Clock },
+  { label: "Direct Deposit", value: "ohiopays.ohio.gov", icon: CreditCard },
 ];
 
 // ---------- COMPONENT ----------
