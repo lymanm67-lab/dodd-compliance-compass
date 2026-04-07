@@ -563,13 +563,33 @@ const CoachingReviewPage = () => {
                   <Card>
                     <CardHeader>
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <FileText className="h-4 w-4" /> Coach Feedback
+                        <FileText className="h-4 w-4" /> Coach Feedback & Response
                       </CardTitle>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                        {detail.note?.coach_feedback || "No feedback recorded yet."}
-                      </p>
+                    <CardContent className="space-y-3">
+                      {isCoach ? (
+                        <>
+                          <Textarea
+                            placeholder="Respond to client notes, answer questions, or add feedback..."
+                            className="min-h-[120px] text-sm"
+                            value={coachFeedback[detail.id] || ""}
+                            onChange={(e) => setCoachFeedback(prev => ({ ...prev, [detail.id]: e.target.value }))}
+                          />
+                          <Button
+                            size="sm"
+                            onClick={() => saveCoachFeedback(detail.id, detail.note?.id)}
+                            disabled={savingFeedback}
+                            className="gap-2"
+                          >
+                            {savingFeedback ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                            Send Response
+                          </Button>
+                        </>
+                      ) : (
+                        <p className="text-sm text-muted-foreground whitespace-pre-wrap">
+                          {detail.note?.coach_feedback || "No feedback recorded yet. Your coach will respond here."}
+                        </p>
+                      )}
                     </CardContent>
                   </Card>
                 </div>
