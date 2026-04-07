@@ -233,6 +233,38 @@ export default function CoachingRoomPage() {
       setSessionNote(prev => prev ? { ...prev, zoom_meeting_url: zoomUrl } : null);
       setZoomDialogOpen(false);
       toast.success("Zoom meeting created!");
+
+      // Auto-send Zoom link email to client with EST/CST times
+      if (enrollment?.client_email && enrollment?.client_name) {
+        try {
+          const [h, m] = zoomTime.split(":").map(Number);
+          const estHour = h;
+          const cstHour = h - 1 < 0 ? 23 : h - 1; // CST is 1 hour behind EST
+          const formatTime = (hour: number, min: number) => {
+            const period = hour >= 12 ? "PM" : "AM";
+            const displayHour = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
+            return `${displayHour}:${min.toString().padStart(2, "0")} ${period}`;
+          };
+          const estTime = `${formatTime(estHour, m)} EST`;
+          const cstTime = `${formatTime(cstHour, m)} CST`;
+
+          await supabase.functions.invoke("send-coaching-reminder", {
+            body: {
+              client_email: enrollment.client_email,
+              client_name: enrollment.client_name,
+              zoom_url: zoomUrl,
+              session_time_est: estTime,
+              session_time_cst: cstTime,
+              session_title: session?.title || "",
+              session_number: parseInt(sessionNum || "1"),
+            },
+          });
+          toast.success(`Zoom link emailed to ${enrollment.client_name}!`);
+        } catch (emailErr) {
+          console.error("Failed to email zoom link:", emailErr);
+          toast.error("Zoom created but failed to email the link to client.");
+        }
+      }
     } catch (err: any) {
       console.error(err);
       toast.error("Failed to create Zoom meeting. Check Zoom integration.");
