@@ -6,7 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { 
   DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, 
   Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users, 
-  BookOpen, BarChart3, ArrowRight, Landmark
+  BookOpen, BarChart3, ArrowRight, Landmark, Layers
 } from "lucide-react";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
@@ -39,14 +39,7 @@ const quickLinks = [
   { id: "waiver", label: "Waiver Billing", desc: "Ohio DODD claims & eMBS", icon: BookOpen, color: "blue", tab: "waiver" },
 ] as const;
 
-const colorMap: Record<string, { border: string; bg: string; hover: string; iconBg: string; iconText: string; title: string; titleHover: string }> = {
-  green:   { border: "border-green-500/20", bg: "bg-green-500/5", hover: "hover:bg-green-500/10", iconBg: "bg-green-500/20", iconText: "text-green-400", title: "text-green-300", titleHover: "group-hover:text-green-200" },
-  emerald: { border: "border-emerald-500/20", bg: "bg-emerald-500/5", hover: "hover:bg-emerald-500/10", iconBg: "bg-emerald-500/20", iconText: "text-emerald-400", title: "text-emerald-300", titleHover: "group-hover:text-emerald-200" },
-  amber:   { border: "border-amber-500/20", bg: "bg-amber-500/5", hover: "hover:bg-amber-500/10", iconBg: "bg-amber-500/20", iconText: "text-amber-400", title: "text-amber-300", titleHover: "group-hover:text-amber-200" },
-  cyan:    { border: "border-cyan-500/20", bg: "bg-cyan-500/5", hover: "hover:bg-cyan-500/10", iconBg: "bg-cyan-500/20", iconText: "text-cyan-400", title: "text-cyan-300", titleHover: "group-hover:text-cyan-200" },
-  rose:    { border: "border-rose-500/20", bg: "bg-rose-500/5", hover: "hover:bg-rose-500/10", iconBg: "bg-rose-500/20", iconText: "text-rose-400", title: "text-rose-300", titleHover: "group-hover:text-rose-200" },
-  blue:    { border: "border-blue-500/20", bg: "bg-blue-500/5", hover: "hover:bg-blue-500/10", iconBg: "bg-blue-500/20", iconText: "text-blue-400", title: "text-blue-300", titleHover: "group-hover:text-blue-200" },
-};
+import { colorMap } from "@/lib/colorMap";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
