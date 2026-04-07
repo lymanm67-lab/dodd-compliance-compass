@@ -138,8 +138,37 @@ export default function CoachingManagerPage() {
       });
 
       if (error) throw error;
+
+      // Send enrollment invitation email to the client
+      const signupUrl = `${window.location.origin}/auth`;
+      try {
+        await supabase.functions.invoke('send-transactional-email', {
+          body: {
+            templateName: 'coaching-enrollment',
+            recipientEmail: newEmail,
+            idempotencyKey: `coaching-enroll-${inviteCode}`,
+            templateData: { name: newName, signupUrl },
+          },
+        });
+      } catch (emailErr) {
+        console.error("Failed to send enrollment email:", emailErr);
+      }
+
+      // Send admin notification
+      try {
+        await supabase.functions.invoke('send-transactional-email', {
+          body: {
+            templateName: 'coaching-enrollment-notification',
+            recipientEmail: 'info@focuseddriven.com',
+            idempotencyKey: `coaching-enroll-notify-${inviteCode}`,
+            templateData: { clientName: newName, clientEmail: newEmail, inviteCode },
+          },
+        });
+      } catch (emailErr) {
+        console.error("Failed to send admin notification:", emailErr);
+      }
       
-      toast.success(`Invite created for ${newName}! They'll auto-link when they sign up with ${newEmail}`);
+      toast.success(`Invite created for ${newName}! Enrollment email sent to ${newEmail}`);
       setNewName("");
       setNewEmail("");
       setInviteOpen(false);
