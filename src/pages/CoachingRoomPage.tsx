@@ -592,6 +592,58 @@ export default function CoachingRoomPage() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Zoom Scheduling Dialog */}
+      <Dialog open={zoomDialogOpen} onOpenChange={setZoomDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Video className="h-5 w-5 text-primary" /> Schedule Zoom Meeting
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label>Subject</Label>
+              <Input value={zoomSubject} onChange={e => setZoomSubject(e.target.value)} placeholder="Coaching session topic" />
+            </div>
+            <div>
+              <Label>Date</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !zoomDate && "text-muted-foreground")}>
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {zoomDate ? format(zoomDate, "PPP") : "Pick a date"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={zoomDate}
+                    onSelect={setZoomDate}
+                    initialFocus
+                    className={cn("p-3 pointer-events-auto")}
+                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> Time</Label>
+                <Input type="time" value={zoomTime} onChange={e => setZoomTime(e.target.value)} />
+              </div>
+              <div>
+                <Label>Duration (min)</Label>
+                <Input type="number" value={zoomDuration} onChange={e => setZoomDuration(Number(e.target.value))} min={15} max={180} step={15} />
+              </div>
+            </div>
+            <Button onClick={generateZoomLink} disabled={generatingZoom} className="w-full gap-2">
+              {generatingZoom ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
+              Create Zoom Meeting
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
