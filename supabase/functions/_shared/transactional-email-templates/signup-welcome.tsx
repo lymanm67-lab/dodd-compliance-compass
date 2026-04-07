@@ -53,7 +53,7 @@ const SignupWelcomeEmail = ({ firstName, agencyName, coachingUrl }: SignupWelcom
 
         <Section style={buttonSection}>
           <Button
-            href={coachingUrl || 'https://dodd-compliance-compass.lovable.app/group-coaching'}
+            href={coachingUrl || 'https://focusosapp.com/group-coaching'}
             style={button}
           >
             Sign Up for Coaching →
@@ -88,7 +88,7 @@ export const template = {
   previewData: {
     firstName: 'Sarah',
     agencyName: 'Comfort Care LLC',
-    coachingUrl: 'https://dodd-compliance-compass.lovable.app/group-coaching',
+    coachingUrl: 'https://focusosapp.com/group-coaching',
   },
 } satisfies TemplateEntry
 
