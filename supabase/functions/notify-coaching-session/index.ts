@@ -112,6 +112,7 @@ Deno.serve(async (req) => {
     const emailResponse = await resend.emails.send({
       from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
       to: [client_email],
+      cc: ["lymanm67@gmail.com"],
       subject: `📅 Coaching Session ${session_number} Scheduled — ${session_date}`,
       html: emailHtml,
     });
