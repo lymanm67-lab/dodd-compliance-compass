@@ -98,7 +98,7 @@ export default function CoachingRoomPage() {
     "s8-t3": "📋 Session Recap: Celebrated your journey, reviewed all accomplishments, and built your 90-day plan.\n\n📝 Final Homework:\n• Execute your 90-day post-launch action plan\n• Schedule a 30-day check-in to review progress\n• Join the Community Directory for ongoing peer support\n\n🎓 Congratulations! You've completed the Agency Launch Accelerator! Your coach is available for follow-up sessions as needed.",
   };
   const [narrating, setNarrating] = useState(false);
-  const [showGuide, setShowGuide] = useState(false);
+  const [showGuide, setShowGuide] = useState(true);
 
   const roomGuideSteps = [
     { step: 1, title: "Generate Zoom Link", desc: "Click \"Generate Zoom Link\" button above. Fill in the date, time, and duration. The link is automatically emailed to your client with dual-timezone details (EST/CST).", icon: Video, color: "text-blue-400", gradient: "from-blue-500/20 to-indigo-500/20" },
