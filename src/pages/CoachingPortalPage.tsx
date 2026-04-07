@@ -87,7 +87,7 @@ export default function CoachingPortalPage() {
 
   async function loadData() {
     try {
-      // First try direct match by user_id
+      // First try direct match by user_id (as client)
       let { data: enrollData } = await supabase
         .from("coaching_enrollments")
         .select("*")
@@ -100,6 +100,27 @@ export default function CoachingPortalPage() {
       if (!enrollData) {
         const linked = await tryAutoLink();
         enrollData = linked as any;
+      }
+
+      // If still not found, check if user is the coach — show full program access
+      if (!enrollData) {
+        const { data: coachEnroll } = await supabase
+          .from("coaching_enrollments")
+          .select("*")
+          .eq("coach_id", user!.id)
+          .eq("status", "active")
+          .limit(1)
+          .single();
+
+        if (coachEnroll) {
+          // Create a virtual enrollment for coach view with all sessions unlocked
+          enrollData = {
+            ...coachEnroll,
+            client_user_id: user!.id,
+            client_name: "Coach View",
+            current_session: 99, // unlock all sessions for coach
+          } as any;
+        }
       }
 
       if (!enrollData) {
