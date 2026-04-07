@@ -129,6 +129,7 @@ export default function CoachingRoomPage() {
       const { data, error } = await supabase.functions.invoke("create-zoom-meeting", {
         body: {
           topic: `Coaching: Session ${sessionNum} - ${session?.title || ""}`,
+          start_time: new Date().toISOString(),
           duration: 60,
           agenda: `Coaching session with ${enrollment?.client_name || "client"}`,
         },
