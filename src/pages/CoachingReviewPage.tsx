@@ -137,6 +137,12 @@ const CoachingReviewPage = () => {
       });
 
       setSessions(merged);
+
+      // Populate review notes from existing notes
+      (notesData || []).forEach((n) => {
+        if (n.notes) notesMap[n.session_id] = n.notes;
+      });
+      setReviewNotes(notesMap);
     } catch (err) {
       console.error(err);
       toast.error("Failed to load review data");
