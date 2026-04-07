@@ -125,7 +125,7 @@ export default function BillingPage() {
           </Card>
         )}
 
-        {!isDemoMode && <BillingDemoBanner />}
+        
 
         {/* TTS Instructions */}
         <BillingTTSInstructions autoPlay={false} />
