@@ -8,6 +8,19 @@ import {
   FileText, Info, Calculator, Building2, Clock, HelpCircle, Shield, 
   Mail, BookOpen, Lightbulb, XCircle, Target, ListChecks
 } from "lucide-react";
+import { TextToSpeech } from "@/components/TextToSpeech";
+
+const dspRetentionTTSScript = `Welcome to the D-S-P Retention Payment section. This guide covers Ohio's Direct Support Professional Retention Payment Initiative, a county board-funded quarterly incentive program.
+
+Here's what you need to know. The program was launched through House Bill 45 in December 2022 and approved by C-M-S retroactive to July 1, 2022. Each quarter, eligible providers receive a payment equal to 6.5 percent of their eligible claims paid during that quarter. The program is funded by county boards of developmental disabilities with a federal Medicaid match, totaling approximately 143 million dollars per year.
+
+Eligible services include Homemaker Personal Care, On-Site On-Call, Shared Living, Transportation, Adult Day Support, Career Planning, Group Employment Support, Vocational Habilitation, and Individual Employment Support.
+
+For agency providers, at least 82 percent of the retention payment must go directly to D-S-Ps as additional compensation. Agencies may withhold up to 18 percent for implementation costs such as payroll expenses, training, recruitment, and employee incentives. Payment must be distributed to eligible D-S-Ps by the 15th day of the third month of the quarter.
+
+To participate, agency providers must opt in through e-M-B-S during the designated two-week window each quarter, then submit attestation data confirming how funds were distributed. Independent providers are automatically enrolled and receive 6.5 percent of their eligible billing.
+
+Use the tabs below to explore the payment timeline, eligibility requirements, how-to-apply steps, F-A-Qs, and more.`;
 
 // ---------- DATA ----------
 
@@ -274,7 +287,8 @@ export function DSPRetentionPayment() {
                 </CardDescription>
               </div>
             </div>
-            <div className="flex gap-2 flex-wrap">
+            <div className="flex gap-2 flex-wrap items-center">
+              <TextToSpeech text={dspRetentionTTSScript} variant="button" label="Listen to Overview" />
               <Badge className="bg-green-500/20 text-green-400 border-green-500/30">Active Program</Badge>
               <Badge variant="outline" className="text-xs">~$143M/year</Badge>
             </div>
