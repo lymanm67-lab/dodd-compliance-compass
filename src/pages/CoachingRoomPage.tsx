@@ -60,6 +60,11 @@ export default function CoachingRoomPage() {
   const [clientNotes, setClientNotes] = useState("");
   const [saving, setSaving] = useState(false);
   const [generatingZoom, setGeneratingZoom] = useState(false);
+  const [zoomDialogOpen, setZoomDialogOpen] = useState(false);
+  const [zoomSubject, setZoomSubject] = useState("");
+  const [zoomDate, setZoomDate] = useState<Date>();
+  const [zoomTime, setZoomTime] = useState("10:00");
+  const [zoomDuration, setZoomDuration] = useState(60);
   const [isCoach, setIsCoach] = useState(false);
   const [shareActive, setShareActive] = useState(false);
   const [shareCode, setShareCode] = useState("");
