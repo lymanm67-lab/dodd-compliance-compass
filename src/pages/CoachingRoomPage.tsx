@@ -7,10 +7,17 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
 import {
   Video, Monitor, MessageSquare, CheckCircle2, Loader2,
-  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX
+  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX, CalendarIcon, Clock
 } from "lucide-react";
 import { toast } from "sonner";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
@@ -53,6 +60,11 @@ export default function CoachingRoomPage() {
   const [clientNotes, setClientNotes] = useState("");
   const [saving, setSaving] = useState(false);
   const [generatingZoom, setGeneratingZoom] = useState(false);
+  const [zoomDialogOpen, setZoomDialogOpen] = useState(false);
+  const [zoomSubject, setZoomSubject] = useState("");
+  const [zoomDate, setZoomDate] = useState<Date>();
+  const [zoomTime, setZoomTime] = useState("10:00");
+  const [zoomDuration, setZoomDuration] = useState(60);
   const [isCoach, setIsCoach] = useState(false);
   const [shareActive, setShareActive] = useState(false);
   const [shareCode, setShareCode] = useState("");
@@ -181,14 +193,30 @@ export default function CoachingRoomPage() {
     }
   }
 
+  function openZoomDialog() {
+    setZoomSubject(`Coaching: Session ${sessionNum} - ${session?.title || ""}`);
+    setZoomDate(new Date());
+    setZoomTime("10:00");
+    setZoomDuration(60);
+    setZoomDialogOpen(true);
+  }
+
   async function generateZoomLink() {
+    if (!zoomDate || !zoomSubject.trim()) {
+      toast.error("Please fill in the subject and select a date.");
+      return;
+    }
     setGeneratingZoom(true);
     try {
+      const [hours, minutes] = zoomTime.split(":").map(Number);
+      const startDate = new Date(zoomDate);
+      startDate.setHours(hours, minutes, 0, 0);
+
       const { data, error } = await supabase.functions.invoke("create-zoom-meeting", {
         body: {
-          topic: `Coaching: Session ${sessionNum} - ${session?.title || ""}`,
-          start_time: new Date().toISOString(),
-          duration: 60,
+          topic: zoomSubject,
+          start_time: startDate.toISOString(),
+          duration: zoomDuration,
           agenda: `Coaching session with ${enrollment?.client_name || "client"}`,
         },
       });
@@ -204,6 +232,7 @@ export default function CoachingRoomPage() {
         .eq("id", sessionNote?.id);
 
       setSessionNote(prev => prev ? { ...prev, zoom_meeting_url: zoomUrl } : null);
+      setZoomDialogOpen(false);
       toast.success("Zoom meeting created!");
     } catch (err: any) {
       console.error(err);
@@ -392,9 +421,8 @@ export default function CoachingRoomPage() {
               <ExternalLink className="h-3 w-3" />
             </Button>
           ) : isCoach ? (
-            <Button onClick={generateZoomLink} disabled={generatingZoom} className="gap-2">
-              {generatingZoom ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
-              Generate Zoom Link
+            <Button onClick={openZoomDialog} className="gap-2">
+              <Video className="h-4 w-4" /> Generate Zoom Link
             </Button>
           ) : null}
 
@@ -564,6 +592,58 @@ export default function CoachingRoomPage() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Zoom Scheduling Dialog */}
+      <Dialog open={zoomDialogOpen} onOpenChange={setZoomDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Video className="h-5 w-5 text-primary" /> Schedule Zoom Meeting
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label>Subject</Label>
+              <Input value={zoomSubject} onChange={e => setZoomSubject(e.target.value)} placeholder="Coaching session topic" />
+            </div>
+            <div>
+              <Label>Date</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !zoomDate && "text-muted-foreground")}>
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {zoomDate ? format(zoomDate, "PPP") : "Pick a date"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={zoomDate}
+                    onSelect={setZoomDate}
+                    initialFocus
+                    className={cn("p-3 pointer-events-auto")}
+                    disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> Time</Label>
+                <Input type="time" value={zoomTime} onChange={e => setZoomTime(e.target.value)} />
+              </div>
+              <div>
+                <Label>Duration (min)</Label>
+                <Input type="number" value={zoomDuration} onChange={e => setZoomDuration(Number(e.target.value))} min={15} max={180} step={15} />
+              </div>
+            </div>
+            <Button onClick={generateZoomLink} disabled={generatingZoom} className="w-full gap-2">
+              {generatingZoom ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
+              Create Zoom Meeting
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
