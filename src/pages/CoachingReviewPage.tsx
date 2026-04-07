@@ -140,11 +140,14 @@ const CoachingReviewPage = () => {
 
       setSessions(merged);
 
-      // Populate review notes from existing notes
+      // Populate review notes and coach feedback from existing notes
+      const feedbackMap: Record<string, string> = {};
       (notesData || []).forEach((n) => {
         if (n.notes) notesMap[n.session_id] = n.notes;
+        if (n.coach_feedback) feedbackMap[n.session_id] = n.coach_feedback;
       });
       setReviewNotes(notesMap);
+      setCoachFeedback(feedbackMap);
     } catch (err) {
       console.error(err);
       toast.error("Failed to load review data");
