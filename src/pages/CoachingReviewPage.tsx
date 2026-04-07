@@ -61,7 +61,9 @@ const CoachingReviewPage = () => {
   const [selectedSession, setSelectedSession] = useState<number | null>(null);
   const [loadingRecordings, setLoadingRecordings] = useState<Record<number, boolean>>({});
   const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
+  const [coachFeedback, setCoachFeedback] = useState<Record<string, string>>({});
   const [savingNote, setSavingNote] = useState(false);
+  const [savingFeedback, setSavingFeedback] = useState(false);
   const [isCoach, setIsCoach] = useState(false);
 
   useEffect(() => {
