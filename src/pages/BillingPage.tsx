@@ -261,6 +261,10 @@ export default function BillingPage() {
             <RemittanceTracker />
           </TabsContent>
 
+          <TabsContent value="scenarios">
+            <BillingScenarios />
+          </TabsContent>
+
           <TabsContent value="retention">
             <DSPRetentionPayment />
           </TabsContent>
