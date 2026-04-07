@@ -83,10 +83,8 @@ export function TextToSpeech({ text, className, variant = "icon", label = "Liste
       setIsLoading(false);
       setIsPlaying(false);
       setIsPaused(false);
-      toast({
-        title: "Playback Error",
+      toast.error("Playback Error", {
         description: "Failed to read the text. Please try again.",
-        variant: "destructive",
       });
     };
 
