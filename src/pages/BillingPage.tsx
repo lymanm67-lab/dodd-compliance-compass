@@ -3,7 +3,7 @@ import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users, BookOpen } from "lucide-react";
+import { DollarSign, FileText, Building2, CreditCard, TrendingUp, Link2, Zap, Briefcase, Receipt, FlaskConical, RefreshCw, X, Smartphone, Users, BookOpen, BarChart3 } from "lucide-react";
 import { BillingDashboard } from "@/components/billing/BillingDashboard";
 import { ClaimsManager } from "@/components/billing/ClaimsManager";
 import { MCOManager } from "@/components/billing/MCOManager";
@@ -24,6 +24,7 @@ import { BillingTTSInstructions } from "@/components/billing/BillingTTSInstructi
 import { DSPRetentionPayment } from "@/components/billing/DSPRetentionPayment";
 import { BillingScenarios } from "@/components/billing/BillingScenarios";
 import { WaiverBilling } from "@/components/billing/WaiverBilling";
+import { WeeklyProviderReports } from "@/components/billing/WeeklyProviderReports";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
