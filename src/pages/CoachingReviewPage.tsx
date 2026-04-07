@@ -304,6 +304,15 @@ const CoachingReviewPage = () => {
     }
   };
 
+  // Auto-fetch recordings when a session with a Zoom URL is selected
+  useEffect(() => {
+    if (selectedSession === null) return;
+    const session = sessions[selectedSession];
+    if (session?.note?.zoom_meeting_url && !session.recordings && !loadingRecordings[selectedSession]) {
+      fetchRecordings(selectedSession);
+    }
+  }, [selectedSession, sessions]);
+
   const completedCount = sessions.filter((s) => s.note?.session_completed).length;
   const totalCount = sessions.length;
   const progressPct = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
