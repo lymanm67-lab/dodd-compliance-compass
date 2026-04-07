@@ -151,7 +151,46 @@ const CoachingReviewPage = () => {
     }
   };
 
-  const fetchRecordings = async (sessionIndex: number) => {
+  const saveReviewNote = async (sessionId: string, noteId?: string) => {
+    setSavingNote(true);
+    try {
+      const noteText = reviewNotes[sessionId] || "";
+      if (noteId) {
+        await supabase
+          .from("coaching_session_notes")
+          .update({ notes: noteText })
+          .eq("id", noteId);
+      } else {
+        // Find the session to get its id
+        const session = sessions.find(s => s.id === sessionId);
+        if (!session) return;
+        const { data } = await supabase
+          .from("coaching_session_notes")
+          .insert({
+            enrollment_id: enrollmentId!,
+            session_id: sessionId,
+            notes: noteText,
+          })
+          .select()
+          .single();
+        if (data) {
+          setSessions(prev => prev.map(s =>
+            s.id === sessionId
+              ? { ...s, note: { id: data.id, notes: data.notes, coach_feedback: data.coach_feedback, session_completed: data.session_completed || false, completed_at: data.completed_at, zoom_meeting_url: data.zoom_meeting_url } }
+              : s
+          ));
+        }
+      }
+      toast.success("Notes saved!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to save notes");
+    } finally {
+      setSavingNote(false);
+    }
+  };
+
+
     const session = sessions[sessionIndex];
     if (!session?.note?.zoom_meeting_url) return;
 
