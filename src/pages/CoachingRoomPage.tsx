@@ -55,6 +55,25 @@ export default function CoachingRoomPage() {
   const [isCoach, setIsCoach] = useState(false);
   const [shareActive, setShareActive] = useState(false);
   const [shareCode, setShareCode] = useState("");
+  const [narrating, setNarrating] = useState(false);
+
+  const coachingRoomScript = `Welcome to the Coaching Room. This is your live session space for conducting coaching with your client. Here's how it works. At the top, you'll see the session title, session number, and whether you're in Coach View or Client View. Use the action bar buttons to manage your session. Click Generate Zoom Link to create a new Zoom meeting for this session. Once generated, both you and your client will see a Join Zoom Call button. Use Share Screen Walkthrough to broadcast your screen to the client in real-time. Click Mark Session Complete when the session is finished. Below the action bar, you have two tabs. Session Content shows the topics to cover and session description. Notes and Feedback lets you exchange notes with your client. As the coach, you can write private feedback. The client can add their own notes. Both are saved automatically. That's your Coaching Room overview.`;
+
+  const toggleNarration = () => {
+    if (narrating || isSpeaking()) {
+      stopSpeaking();
+      setNarrating(false);
+    } else {
+      setNarrating(true);
+      speakText(coachingRoomScript);
+      const checkInterval = setInterval(() => {
+        if (!isSpeaking()) {
+          setNarrating(false);
+          clearInterval(checkInterval);
+        }
+      }, 500);
+    }
+  };
 
   useEffect(() => {
     if (user && enrollmentId && sessionNum) loadRoom();
