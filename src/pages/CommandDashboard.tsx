@@ -35,6 +35,8 @@ import { RiskAssessmentCard } from "@/components/dashboard/RiskAssessmentCard";
 import { StatsGridWidget, useComplianceStats } from "@/components/dashboard/StatsGridWidget";
 import { BillingToolsWidget } from "@/components/dashboard/BillingToolsWidget";
 import { RecentActivityWidget } from "@/components/dashboard/RecentActivityWidget";
+import { GettingStartedChecklist } from "@/components/dashboard/GettingStartedChecklist";
+import { NotificationCenter } from "@/components/dashboard/NotificationCenter";
 import {
   sitePrepItems,
 } from "@/complianceModels";
@@ -291,6 +293,12 @@ export default function CommandDashboard() {
           <DashboardTTSInstructions />
           <HowItWorksTTSBanner />
           <DemoDataSummaryDashboard variant="full" className="mb-6" />
+
+          {/* GETTING STARTED + NOTIFICATIONS */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+            <GettingStartedChecklist />
+            <NotificationCenter />
+          </div>
 
           {/* TODAY'S PRIORITIES */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
