@@ -8,6 +8,7 @@ import {
   ArrowRight, XCircle, Monitor, ClipboardList, Calendar, Phone,
   BarChart3, Download, Search, Info, Lightbulb, Timer
 } from "lucide-react";
+import { TextToSpeech } from "@/components/TextToSpeech";
 
 // ---------- BILLING CYCLE TIMELINE ----------
 
@@ -393,6 +394,12 @@ export function WeeklyProviderReports() {
                         <Badge variant="secondary" className="text-[9px] px-1.5 py-0 capitalize">{report.category === "friday" ? "📅 Fri" : report.category === "monday" ? "📅 Mon" : report.category}</Badge>
                       </div>
                       <p className="text-[10px] text-muted-foreground font-normal line-clamp-1">{report.summary}</p>
+                    </div>
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <TextToSpeech
+                        text={`${report.name} report. ${report.summary} Available: ${report.availableWhen}. Why it matters: ${report.whyItMatters}. What to look for: ${report.whatToLookFor.join(". ")}`}
+                        className="h-7 w-7"
+                      />
                     </div>
                   </div>
                 </AccordionTrigger>

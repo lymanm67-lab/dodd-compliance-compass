@@ -9,6 +9,7 @@ import {
   CreditCard, Truck, BookOpen, Lightbulb, XCircle, Mail, Monitor,
   ClipboardList, Banknote, UserCheck, Stethoscope, Timer
 } from "lucide-react";
+import { TextToSpeech } from "@/components/TextToSpeech";
 
 // ---------- WAIVER BILLING TOPICS ----------
 
@@ -563,13 +564,19 @@ export function WaiverBilling() {
             {filteredTopics.map((topic) => (
               <AccordionItem key={topic.id} value={topic.id} className="border rounded-lg overflow-hidden">
                 <AccordionTrigger className="px-4 py-3 hover:no-underline hover:bg-muted/30">
-                  <div className="flex items-center gap-3 text-left">
+                  <div className="flex items-center gap-3 text-left flex-1">
                     <div className={`w-9 h-9 rounded-lg bg-${topic.color}-500/20 flex items-center justify-center flex-shrink-0`}>
                       <topic.icon className={`w-5 h-5 text-${topic.color}-400`} />
                     </div>
-                    <div>
+                    <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold">{topic.title}</p>
                       <p className="text-[10px] text-muted-foreground font-normal line-clamp-1">{topic.summary}</p>
+                    </div>
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <TextToSpeech
+                        text={`${topic.title}. ${topic.summary}. Key facts: ${topic.keyFacts.join(". ")}. Steps: ${topic.steps.map(s => `${s.step}: ${s.detail}`).join(". ")}. Pitfalls to avoid: ${topic.pitfalls.join(". ")}`}
+                        className="h-7 w-7"
+                      />
                     </div>
                   </div>
                 </AccordionTrigger>
