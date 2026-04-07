@@ -9,9 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Video, Monitor, MessageSquare, CheckCircle2, Loader2,
-  ExternalLink, Copy, Play, Square, BookOpen, Send
+  ExternalLink, Copy, Play, Square, BookOpen, Send, Volume2, VolumeX
 } from "lucide-react";
 import { toast } from "sonner";
+import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { Helmet } from "react-helmet-async";
 
 interface SessionData {
@@ -54,6 +55,25 @@ export default function CoachingRoomPage() {
   const [isCoach, setIsCoach] = useState(false);
   const [shareActive, setShareActive] = useState(false);
   const [shareCode, setShareCode] = useState("");
+  const [narrating, setNarrating] = useState(false);
+
+  const coachingRoomScript = `Welcome to the Coaching Room. This is your live session space for conducting coaching with your client. Here's how it works. At the top, you'll see the session title, session number, and whether you're in Coach View or Client View. Use the action bar buttons to manage your session. Click Generate Zoom Link to create a new Zoom meeting for this session. Once generated, both you and your client will see a Join Zoom Call button. Use Share Screen Walkthrough to broadcast your screen to the client in real-time. Click Mark Session Complete when the session is finished. Below the action bar, you have two tabs. Session Content shows the topics to cover and session description. Notes and Feedback lets you exchange notes with your client. As the coach, you can write private feedback. The client can add their own notes. Both are saved automatically. That's your Coaching Room overview.`;
+
+  const toggleNarration = () => {
+    if (narrating || isSpeaking()) {
+      stopSpeaking();
+      setNarrating(false);
+    } else {
+      setNarrating(true);
+      speakText(coachingRoomScript);
+      const checkInterval = setInterval(() => {
+        if (!isSpeaking()) {
+          setNarrating(false);
+          clearInterval(checkInterval);
+        }
+      }, 500);
+    }
+  };
 
   useEffect(() => {
     if (user && enrollmentId && sessionNum) loadRoom();
@@ -286,9 +306,15 @@ export default function CoachingRoomPage() {
               {isCoach ? `Client: ${enrollment.client_name}` : "Your coaching session"}
             </p>
           </div>
-          <Button variant="outline" size="sm" onClick={() => navigate(isCoach ? "/coaching-manager" : "/coaching-portal")}>
-            ← Back to {isCoach ? "Manager" : "Portal"}
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={toggleNarration} className="gap-2">
+              {narrating ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              {narrating ? "Stop" : "How to Use"}
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => navigate(isCoach ? "/coaching-manager" : "/coaching-portal")}>
+              ← Back to {isCoach ? "Manager" : "Portal"}
+            </Button>
+          </div>
         </div>
 
         {/* Action Bar */}
