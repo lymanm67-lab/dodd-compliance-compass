@@ -9,7 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpen, CheckCircle2, Circle, FileText, GraduationCap, Loader2, Lock, Trophy, Video } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, ClipboardList, FileText, GraduationCap, Loader2, Lock, Trophy, Video } from "lucide-react";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
@@ -264,16 +264,27 @@ export default function CoachingPortalPage() {
       </Helmet>
       <div className="max-w-4xl mx-auto p-4 md:p-6 space-y-6">
         {/* Header */}
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-            <GraduationCap className="h-6 w-6 text-primary" />
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+              <GraduationCap className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold">Agency Launch Accelerator</h1>
+              <p className="text-muted-foreground text-sm">
+                Welcome{enrollment.client_name ? `, ${enrollment.client_name}` : ""}! Complete your assignments below.
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-2xl font-bold">Agency Launch Accelerator</h1>
-            <p className="text-muted-foreground text-sm">
-              Welcome{enrollment.client_name ? `, ${enrollment.client_name}` : ""}! Complete your assignments below.
-            </p>
-          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate(`/coaching-review/${enrollment.id}`)}
+            className="gap-2 shrink-0"
+          >
+            <ClipboardList className="h-4 w-4" />
+            Review Past Sessions
+          </Button>
         </div>
 
         {/* Progress Overview */}

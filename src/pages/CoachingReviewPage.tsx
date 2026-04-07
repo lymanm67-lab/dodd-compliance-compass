@@ -8,9 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowLeft, CheckCircle2, Circle, Clock, FileText, MessageSquare,
-  Play, Video, BarChart3, BookOpen, Calendar, Loader2, ExternalLink
+  Play, Video, BarChart3, BookOpen, Calendar, Loader2, ExternalLink, Send, HelpCircle
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -59,6 +60,9 @@ const CoachingReviewPage = () => {
   const [loading, setLoading] = useState(true);
   const [selectedSession, setSelectedSession] = useState<number | null>(null);
   const [loadingRecordings, setLoadingRecordings] = useState<Record<number, boolean>>({});
+  const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
+  const [savingNote, setSavingNote] = useState(false);
+  const [isCoach, setIsCoach] = useState(false);
 
   useEffect(() => {
     if (user && enrollmentId) loadData();
@@ -79,6 +83,10 @@ const CoachingReviewPage = () => {
         return;
       }
       setEnrollment(enrollData);
+      setIsCoach(enrollData.coach_id === user!.id);
+
+      // Pre-populate review notes from existing session notes
+      const notesMap: Record<string, string> = {};
 
       // Get all sessions for this program
       const { data: sessionsData } = await supabase
@@ -129,11 +137,56 @@ const CoachingReviewPage = () => {
       });
 
       setSessions(merged);
+
+      // Populate review notes from existing notes
+      (notesData || []).forEach((n) => {
+        if (n.notes) notesMap[n.session_id] = n.notes;
+      });
+      setReviewNotes(notesMap);
     } catch (err) {
       console.error(err);
       toast.error("Failed to load review data");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const saveReviewNote = async (sessionId: string, noteId?: string) => {
+    setSavingNote(true);
+    try {
+      const noteText = reviewNotes[sessionId] || "";
+      if (noteId) {
+        await supabase
+          .from("coaching_session_notes")
+          .update({ notes: noteText })
+          .eq("id", noteId);
+      } else {
+        // Find the session to get its id
+        const session = sessions.find(s => s.id === sessionId);
+        if (!session) return;
+        const { data } = await supabase
+          .from("coaching_session_notes")
+          .insert({
+            enrollment_id: enrollmentId!,
+            session_id: sessionId,
+            notes: noteText,
+          })
+          .select()
+          .single();
+        if (data) {
+          setSessions(prev => prev.map(s =>
+            s.id === sessionId
+              ? { ...s, note: { id: data.id, notes: data.notes, coach_feedback: data.coach_feedback, session_completed: data.session_completed || false, completed_at: data.completed_at, zoom_meeting_url: data.zoom_meeting_url } }
+              : s
+          ));
+        }
+      }
+      toast.success("Notes saved!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to save notes");
+    } finally {
+      setSavingNote(false);
     }
   };
 
@@ -403,18 +456,30 @@ const CoachingReviewPage = () => {
                   </Card>
                 )}
 
-                {/* Notes & Feedback */}
+                {/* Notes & Questions */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Card>
                     <CardHeader>
                       <CardTitle className="text-sm flex items-center gap-2">
-                        <MessageSquare className="h-4 w-4" /> Client Notes
+                        <MessageSquare className="h-4 w-4" /> My Notes & Questions
                       </CardTitle>
                     </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                        {detail.note?.notes || "No notes recorded."}
-                      </p>
+                    <CardContent className="space-y-3">
+                      <Textarea
+                        placeholder="Add your notes, questions, or reflections about this session..."
+                        className="min-h-[120px] text-sm"
+                        value={reviewNotes[detail.id] || ""}
+                        onChange={(e) => setReviewNotes(prev => ({ ...prev, [detail.id]: e.target.value }))}
+                      />
+                      <Button
+                        size="sm"
+                        onClick={() => saveReviewNote(detail.id, detail.note?.id)}
+                        disabled={savingNote}
+                        className="gap-2"
+                      >
+                        {savingNote ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                        Save Notes
+                      </Button>
                     </CardContent>
                   </Card>
                   <Card>
@@ -425,7 +490,7 @@ const CoachingReviewPage = () => {
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground whitespace-pre-wrap">
-                        {detail.note?.coach_feedback || "No feedback recorded."}
+                        {detail.note?.coach_feedback || "No feedback recorded yet."}
                       </p>
                     </CardContent>
                   </Card>
