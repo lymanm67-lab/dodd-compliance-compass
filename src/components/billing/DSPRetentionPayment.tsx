@@ -40,18 +40,6 @@ const eligibleServices = [
 ];
 
 const paymentTimeline = [
-  // SFY 2023 (Historical)
-  { period: "Apr – Jun 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "1/18/23", dspBy: "3/15/23", dataBy: "4/15/23", status: "completed" },
-  { period: "Jul – Sep 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "1/25/23", dspBy: "3/15/23", dataBy: "4/15/23", status: "completed" },
-  { period: "Oct – Dec 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "2/1/23", dspBy: "3/15/23", dataBy: "4/15/23", status: "completed" },
-  { period: "Jan – Mar 2023", optInStart: "4/3/23", optInEnd: "4/18/23", processed: "5/3/23", dspBy: "6/15/23", dataBy: "7/15/23", status: "completed" },
-  { period: "Apr – Jun 2023", optInStart: "7/3/23", optInEnd: "7/16/23", processed: "8/2/23", dspBy: "9/15/23", dataBy: "10/15/23", status: "completed" },
-  { period: "Jul – Sep 2023", optInStart: "10/2/23", optInEnd: "10/16/23", processed: "11/1/23", dspBy: "12/15/23", dataBy: "1/15/24", status: "completed" },
-  // SFY 2024
-  { period: "Oct – Dec 2023", optInStart: "1/2/24", optInEnd: "1/16/24", processed: "2/1/24", dspBy: "3/15/24", dataBy: "4/15/24", status: "completed" },
-  { period: "Jan – Mar 2024", optInStart: "4/1/24", optInEnd: "4/15/24", processed: "5/1/24", dspBy: "6/15/24", dataBy: "7/15/24", status: "completed" },
-  { period: "Apr – Jun 2024", optInStart: "7/1/24", optInEnd: "7/15/24", processed: "8/1/24", dspBy: "9/15/24", dataBy: "10/15/24", status: "completed" },
-  { period: "Jul – Sep 2024", optInStart: "10/1/24", optInEnd: "10/15/24", processed: "11/1/24", dspBy: "12/15/24", dataBy: "1/15/25", status: "completed" },
   // SFY 2025
   { period: "Oct – Dec 2024", optInStart: "1/2/25", optInEnd: "1/15/25", processed: "2/1/25", dspBy: "3/15/25", dataBy: "4/15/25", status: "completed" },
   { period: "Jan – Mar 2025", optInStart: "4/1/25", optInEnd: "4/15/25", processed: "5/1/25", dspBy: "6/15/25", dataBy: "7/15/25", status: "completed" },
@@ -63,6 +51,8 @@ const paymentTimeline = [
   // SFY 2027 (Upcoming)
   { period: "Apr – Jun 2026", optInStart: "7/1/26", optInEnd: "7/15/26", processed: "8/1/26", dspBy: "9/15/26", dataBy: "10/15/26", status: "upcoming" },
   { period: "Jul – Sep 2026", optInStart: "10/1/26", optInEnd: "10/15/26", processed: "11/1/26", dspBy: "12/15/26", dataBy: "1/15/27", status: "upcoming" },
+  { period: "Oct – Dec 2026", optInStart: "1/2/27", optInEnd: "1/15/27", processed: "2/1/27", dspBy: "3/15/27", dataBy: "4/15/27", status: "upcoming" },
+  { period: "Jan – Mar 2027", optInStart: "4/1/27", optInEnd: "4/15/27", processed: "5/1/27", dspBy: "6/15/27", dataBy: "7/15/27", status: "upcoming" },
 ];
 
 const eligibilityRequirements = {
