@@ -369,14 +369,16 @@ export function DSPRetentionPayment() {
                   <Clock className="w-5 h-5 text-blue-400" />
                   Payment Timeline (All Quarters)
                 </CardTitle>
-                <CardDescription className="text-xs">Historical opt-in windows and payment dates</CardDescription>
+                <CardDescription className="text-xs">Quarterly opt-in windows and payment dates — SFY 2023 through SFY 2027</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead>
                       <tr className="border-b border-border/50">
+                        <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Status</th>
                         <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Period</th>
+                        <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Opt-In Window</th>
                         <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Processed</th>
                         <th className="text-left py-2 pr-2 font-medium text-muted-foreground">DSP By</th>
                         <th className="text-left py-2 font-medium text-muted-foreground">Data By</th>
@@ -384,8 +386,14 @@ export function DSPRetentionPayment() {
                     </thead>
                     <tbody>
                       {paymentTimeline.map((row) => (
-                        <tr key={row.period} className="border-b border-border/20">
+                        <tr key={row.period} className={`border-b border-border/20 ${row.status === 'current' ? 'bg-primary/5' : row.status === 'upcoming' ? 'bg-muted/20' : ''}`}>
+                          <td className="py-2 pr-2">
+                            {row.status === 'completed' && <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-green-400 border-green-500/30">Done</Badge>}
+                            {row.status === 'current' && <Badge className="text-[9px] px-1.5 py-0 bg-primary text-primary-foreground">Current</Badge>}
+                            {row.status === 'upcoming' && <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-amber-400 border-amber-500/30">Upcoming</Badge>}
+                          </td>
                           <td className="py-2 pr-2 font-medium">{row.period}</td>
+                          <td className="py-2 pr-2 text-muted-foreground">{row.optInStart} – {row.optInEnd}</td>
                           <td className="py-2 pr-2 text-muted-foreground">{row.processed}</td>
                           <td className="py-2 pr-2 text-muted-foreground">{row.dspBy}</td>
                           <td className="py-2 text-muted-foreground">{row.dataBy}</td>
@@ -394,9 +402,15 @@ export function DSPRetentionPayment() {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-2 italic">
-                  *Payment dates are approximate. DSP payments must be issued by the listed date.
-                </p>
+                <div className="mt-3 space-y-1">
+                  <p className="text-[10px] text-muted-foreground italic">
+                    *Dates for SFY 2025–2027 are projected based on the established quarterly pattern. Actual dates may vary slightly — check eMBS for confirmed windows.
+                  </p>
+                  <p className="text-[10px] text-amber-400/80 flex items-start gap-1">
+                    <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                    The DODD retention payment pages are currently undergoing restructuring. Monitor eMBS and Memo Monday newsletters for the latest official dates.
+                  </p>
+                </div>
               </CardContent>
             </Card>
           </div>
