@@ -571,7 +571,14 @@ export function DSPRetentionPayment() {
                         {item.step}
                       </div>
                       <div>
-                        <p className="text-sm font-medium">{item.title}</p>
+                        <p className="text-sm font-medium">
+                          {item.title}
+                          {(item as any).link && (
+                            <a href={(item as any).link} target="_blank" rel="noopener noreferrer" className="ml-2 text-xs text-primary hover:underline inline-flex items-center gap-1">
+                              Login to eMBS <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </p>
                         <p className="text-xs text-muted-foreground">{item.desc}</p>
                       </div>
                     </div>
