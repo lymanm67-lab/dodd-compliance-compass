@@ -248,6 +248,15 @@ export default function CoachingPortalPage() {
   const completedHw = progress.filter(p => p.completed).length;
   const progressPct = totalHw > 0 ? Math.round((completedHw / totalHw) * 100) : 0;
 
+  const getSessionHomework = (sessionId: string) => homework.filter(h => h.session_id === sessionId);
+  const isHwCompleted = (hwId: string) => progress.find(p => p.homework_id === hwId)?.completed || false;
+  const getSessionProgress = (sessionId: string) => {
+    const sessionHw = getSessionHomework(sessionId);
+    if (sessionHw.length === 0) return 0;
+    const done = sessionHw.filter(h => isHwCompleted(h.id)).length;
+    return Math.round((done / sessionHw.length) * 100);
+  };
+
   const getSessionIcon = (num: number) => {
     const icons = [Target, BookOpen, FileText, Star, Rocket, Sparkles, MessageSquare, Trophy];
     const Icon = icons[(num - 1) % icons.length];
