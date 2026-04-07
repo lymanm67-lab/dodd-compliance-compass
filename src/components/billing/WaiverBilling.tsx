@@ -581,7 +581,7 @@ export function WaiverBilling() {
 
         {/* CLAIM PROCESS TAB */}
         <TabsContent value="claim-process" className="space-y-4">
-          {["submitting-claims", "billing-agent", "fix-billing", "mrc"].map((id) => {
+          {["billing-claims-overview", "submitting-claims", "billing-agent", "fix-billing", "mrc", "service-documentation"].map((id) => {
             const topic = billingTopics.find(t => t.id === id);
             if (!topic) return null;
             return (
@@ -603,7 +603,7 @@ export function WaiverBilling() {
 
         {/* EVV & PAWS TAB */}
         <TabsContent value="evv-paws" className="space-y-4">
-          {["evv", "paws"].map((id) => {
+          {["evv", "paws", "paws-exception-reports"].map((id) => {
             const topic = billingTopics.find(t => t.id === id);
             if (!topic) return null;
             return (
