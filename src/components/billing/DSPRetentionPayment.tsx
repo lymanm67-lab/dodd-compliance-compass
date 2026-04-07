@@ -558,7 +558,7 @@ export function DSPRetentionPayment() {
               <CardContent>
                 <div className="space-y-3">
                   {[
-                    { step: 1, title: "Log into eMBS", desc: "Access the eMBS application with your provider credentials" },
+                    { step: 1, title: "Log into eMBS", desc: "Access the eMBS application with your provider credentials", link: "https://embs.odjfs.state.oh.us" },
                     { step: 2, title: "Navigate to Employee Retention Payment tab", desc: "Select the 'Employee Retention Payment' tab within the application" },
                     { step: 3, title: "Opt-in during the designated window", desc: "Complete opt-in before the quarterly deadline (see timeline)" },
                     { step: 4, title: "Sign the attestation", desc: "Attest that funds will be used per program requirements and that you'll comply with reporting" },
@@ -571,7 +571,14 @@ export function DSPRetentionPayment() {
                         {item.step}
                       </div>
                       <div>
-                        <p className="text-sm font-medium">{item.title}</p>
+                        <p className="text-sm font-medium">
+                          {item.title}
+                          {(item as any).link && (
+                            <a href={(item as any).link} target="_blank" rel="noopener noreferrer" className="ml-2 text-xs text-primary hover:underline inline-flex items-center gap-1">
+                              Login to eMBS <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </p>
                         <p className="text-xs text-muted-foreground">{item.desc}</p>
                       </div>
                     </div>
