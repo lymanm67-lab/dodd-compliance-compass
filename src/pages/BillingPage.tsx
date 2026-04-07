@@ -190,9 +190,13 @@ export default function BillingPage() {
               <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Dashboard
             </TabsTrigger>
-            <TabsTrigger value="expenses" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <Receipt className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Expenses
+            <TabsTrigger value="waiver" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+              <BookOpen className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Waiver
+            </TabsTrigger>
+            <TabsTrigger value="retention" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+              <Users className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              DSP Pay
             </TabsTrigger>
             <TabsTrigger value="claims" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
@@ -210,10 +214,6 @@ export default function BillingPage() {
               <CreditCard className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Remit
             </TabsTrigger>
-            <TabsTrigger value="waiver" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <BookOpen className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Waiver
-            </TabsTrigger>
             <TabsTrigger value="reports" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Reports
@@ -222,9 +222,9 @@ export default function BillingPage() {
               <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Scenarios
             </TabsTrigger>
-            <TabsTrigger value="retention" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
-              <Users className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              DSP Pay
+            <TabsTrigger value="expenses" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+              <Receipt className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              Expenses
             </TabsTrigger>
             <TabsTrigger value="payroll" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <Briefcase className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
@@ -240,19 +240,12 @@ export default function BillingPage() {
             <BillingDashboard />
           </TabsContent>
 
-          <TabsContent value="expenses">
-            <div className="grid lg:grid-cols-2 gap-6">
-              <ReceiptUploader providerType="general" />
-              <FinancialReports />
-            </div>
-            <div className="mt-4 text-center">
-              <Link to="/expenses">
-                <Button variant="outline">
-                  <Receipt className="h-4 w-4 mr-2" />
-                  Open Full Expense Tracker
-                </Button>
-              </Link>
-            </div>
+          <TabsContent value="waiver">
+            <WaiverBilling />
+          </TabsContent>
+
+          <TabsContent value="retention">
+            <DSPRetentionPayment />
           </TabsContent>
 
           <TabsContent value="claims">
@@ -271,10 +264,6 @@ export default function BillingPage() {
             <RemittanceTracker />
           </TabsContent>
 
-          <TabsContent value="waiver">
-            <WaiverBilling />
-          </TabsContent>
-
           <TabsContent value="reports">
             <WeeklyProviderReports />
           </TabsContent>
@@ -283,8 +272,19 @@ export default function BillingPage() {
             <BillingScenarios />
           </TabsContent>
 
-          <TabsContent value="retention">
-            <DSPRetentionPayment />
+          <TabsContent value="expenses">
+            <div className="grid lg:grid-cols-2 gap-6">
+              <ReceiptUploader providerType="general" />
+              <FinancialReports />
+            </div>
+            <div className="mt-4 text-center">
+              <Link to="/expenses">
+                <Button variant="outline">
+                  <Receipt className="h-4 w-4 mr-2" />
+                  Open Full Expense Tracker
+                </Button>
+              </Link>
+            </div>
           </TabsContent>
 
           <TabsContent value="payroll">
