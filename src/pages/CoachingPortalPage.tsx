@@ -248,14 +248,22 @@ export default function CoachingPortalPage() {
   const completedHw = progress.filter(p => p.completed).length;
   const progressPct = totalHw > 0 ? Math.round((completedHw / totalHw) * 100) : 0;
 
-  const getSessionHomework = (sessionId: string) => homework.filter(h => h.session_id === sessionId);
-  const isHwCompleted = (hwId: string) => progress.find(p => p.homework_id === hwId)?.completed || false;
-  const getSessionProgress = (sessionId: string) => {
-    const sessionHw = getSessionHomework(sessionId);
-    if (sessionHw.length === 0) return 0;
-    const done = sessionHw.filter(h => isHwCompleted(h.id)).length;
-    return Math.round((done / sessionHw.length) * 100);
+  const getSessionIcon = (num: number) => {
+    const icons = [Target, BookOpen, FileText, Star, Rocket, Sparkles, MessageSquare, Trophy];
+    const Icon = icons[(num - 1) % icons.length];
+    return Icon;
   };
+
+  const sessionColors = [
+    "from-blue-500 to-indigo-500",
+    "from-indigo-500 to-purple-500",
+    "from-purple-500 to-pink-500",
+    "from-pink-500 to-rose-500",
+    "from-teal-500 to-cyan-500",
+    "from-amber-500 to-orange-500",
+    "from-green-500 to-emerald-500",
+    "from-red-500 to-pink-500",
+  ];
 
   return (
     <>
@@ -263,39 +271,92 @@ export default function CoachingPortalPage() {
         <title>Coaching Portal | FocusOS</title>
       </Helmet>
       <div className="max-w-4xl mx-auto p-4 md:p-6 space-y-6">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-              <GraduationCap className="h-6 w-6 text-primary" />
+        {/* Hero Header */}
+        <div className="relative overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-6 text-white shadow-lg">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA4KSIvPjwvc3ZnPg==')] opacity-60" />
+          <div className="relative">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center shadow-inner">
+                  <GraduationCap className="h-7 w-7 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-2xl font-bold tracking-tight">🚀 Agency Launch Accelerator</h1>
+                  <p className="text-white/70 text-sm mt-1">
+                    Welcome{enrollment.client_name ? `, ${enrollment.client_name}` : ""}! Complete your assignments below.
+                  </p>
+                </div>
+              </div>
             </div>
-            <div>
-              <h1 className="text-2xl font-bold">Agency Launch Accelerator</h1>
-              <p className="text-muted-foreground text-sm">
-                Welcome{enrollment.client_name ? `, ${enrollment.client_name}` : ""}! Complete your assignments below.
-              </p>
+
+            {/* Action Buttons Row — inside header */}
+            <div className="flex flex-wrap gap-3 mt-4">
+              <Button
+                size="sm"
+                onClick={() => {
+                  const currentIdx = Math.min(enrollment.current_session, unlockedSessions) - 1;
+                  const session = sessions[currentIdx >= 0 ? currentIdx : 0];
+                  if (session) navigate(`/coaching-room/${enrollment.id}/${session.session_number}`);
+                }}
+                className="gap-2 bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm shadow-md"
+              >
+                <Video className="h-4 w-4" /> 🎯 Enter Coaching Room
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => navigate(`/coaching-review/${enrollment.id}`)}
+                className="gap-2 bg-white/10 hover:bg-white/20 text-white border-white/20 backdrop-blur-sm"
+              >
+                <ClipboardList className="h-4 w-4" /> 📋 Review Past Sessions
+              </Button>
             </div>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => navigate(`/coaching-review/${enrollment.id}`)}
-            className="gap-2 shrink-0"
-          >
-            <ClipboardList className="h-4 w-4" />
-            Review Past Sessions
-          </Button>
         </div>
 
-        {/* Progress Overview */}
-        <Card>
-          <CardContent className="pt-6">
+        {/* Stats Row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-blue-600/10">
+            <CardContent className="p-4 text-center">
+              <Target className="h-5 w-5 mx-auto mb-1.5 text-blue-500" />
+              <p className="text-xl font-bold text-blue-600">{sessions.length}</p>
+              <p className="text-[11px] text-muted-foreground">Total Sessions</p>
+            </CardContent>
+          </Card>
+          <Card className="border-green-500/20 bg-gradient-to-br from-green-500/5 to-green-600/10">
+            <CardContent className="p-4 text-center">
+              <CheckCircle2 className="h-5 w-5 mx-auto mb-1.5 text-green-500" />
+              <p className="text-xl font-bold text-green-600">{completedHw}</p>
+              <p className="text-[11px] text-muted-foreground">Tasks Done</p>
+            </CardContent>
+          </Card>
+          <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-amber-600/10">
+            <CardContent className="p-4 text-center">
+              <Rocket className="h-5 w-5 mx-auto mb-1.5 text-amber-500" />
+              <p className="text-xl font-bold text-amber-600">{unlockedSessions}</p>
+              <p className="text-[11px] text-muted-foreground">Unlocked</p>
+            </CardContent>
+          </Card>
+          <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-purple-600/10">
+            <CardContent className="p-4 text-center">
+              <Trophy className="h-5 w-5 mx-auto mb-1.5 text-purple-500" />
+              <p className="text-xl font-bold text-purple-600">{progressPct}%</p>
+              <p className="text-[11px] text-muted-foreground">Progress</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Progress Bar */}
+        <Card className="border-l-4 border-l-amber-500">
+          <CardContent className="pt-5 pb-5">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Trophy className="h-5 w-5 text-amber-500" />
                 <span className="font-semibold">Overall Progress</span>
               </div>
-              <span className="text-sm font-medium">{completedHw}/{totalHw} tasks</span>
+              <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/30">
+                {completedHw}/{totalHw} tasks
+              </Badge>
             </div>
             <Progress value={progressPct} className="h-3" />
             <p className="text-xs text-muted-foreground mt-2">
@@ -311,94 +372,103 @@ export default function CoachingPortalPage() {
             const sessionHw = getSessionHomework(session.id);
             const sessionProg = getSessionProgress(session.id);
             const allDone = sessionProg === 100 && sessionHw.length > 0;
+            const SessionIcon = getSessionIcon(session.session_number);
+            const colorGrad = sessionColors[(session.session_number - 1) % sessionColors.length];
 
             return (
-              <AccordionItem key={session.id} value={`session-${session.session_number}`} disabled={isLocked}>
-                <AccordionTrigger className="hover:no-underline" disabled={isLocked}>
+              <AccordionItem key={session.id} value={`session-${session.session_number}`} disabled={isLocked} className="border rounded-lg mb-3 overflow-hidden">
+                <AccordionTrigger className="hover:no-underline px-4" disabled={isLocked}>
                   <div className={`flex items-center gap-3 text-left ${isLocked ? "opacity-50" : ""}`}>
                     {isLocked ? (
-                      <Lock className="h-5 w-5 text-muted-foreground shrink-0" />
-                    ) : allDone ? (
-                      <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0" />
+                      <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center shrink-0">
+                        <Lock className="h-4 w-4 text-muted-foreground" />
+                      </div>
                     ) : (
-                      <Circle className="h-5 w-5 text-muted-foreground shrink-0" />
-                    )}
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold">Session {session.session_number}</span>
-                        {isLocked ? (
-                          <Badge variant="outline" className="text-xs">
-                            Unlocks Week {session.session_number}
-                          </Badge>
+                      <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${colorGrad} flex items-center justify-center shrink-0 shadow-sm`}>
+                        {allDone ? (
+                          <CheckCircle2 className="h-4 w-4 text-white" />
                         ) : (
-                          <Badge variant={allDone ? "default" : "secondary"} className={allDone ? "bg-emerald-500 text-xs" : "text-xs"}>
-                            {allDone ? "Complete" : `${sessionProg}%`}
-                          </Badge>
+                          <SessionIcon className="h-4 w-4 text-white" />
                         )}
                       </div>
-                      <p className="text-sm text-muted-foreground">{session.title}</p>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-semibold">Session {session.session_number}</span>
+                        {isLocked ? (
+                          <Badge variant="outline" className="text-[10px]">
+                            🔒 Unlocks Week {session.session_number}
+                          </Badge>
+                        ) : allDone ? (
+                          <Badge className="bg-green-500 text-white text-[10px] border-0">✓ Complete</Badge>
+                        ) : (
+                          <Badge variant="secondary" className="text-[10px]">{sessionProg}%</Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-muted-foreground truncate">{session.title}</p>
                     </div>
                   </div>
                 </AccordionTrigger>
                 {!isLocked && (
                   <AccordionContent>
-                    <div className="space-y-4 pl-8">
-                      {/* Enter Coaching Room button */}
-                      <Button
-                        size="sm"
-                        onClick={() => navigate(`/coaching-room/${enrollment.id}/${session.session_number}`)}
-                        className="gap-2"
-                      >
-                        <Video className="h-4 w-4" /> Enter Coaching Room
-                      </Button>
+                    <div className="space-y-4 px-4 pb-2">
+                      {/* Session Action Buttons */}
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          size="sm"
+                          onClick={() => navigate(`/coaching-room/${enrollment.id}/${session.session_number}`)}
+                          className={`gap-2 bg-gradient-to-r ${colorGrad} text-white border-0 shadow-sm hover:opacity-90`}
+                        >
+                          <Video className="h-4 w-4" /> Enter Coaching Room
+                        </Button>
+                        {session.pdf_filename && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="gap-2"
+                            onClick={async () => {
+                              const { data, error } = await supabase.storage
+                                .from("coaching-handouts")
+                                .createSignedUrl(`handouts/${session.pdf_filename}`, 300);
+                              if (error || !data?.signedUrl) {
+                                toast.error("Handout not available yet. Check back soon!");
+                                return;
+                              }
+                              window.open(data.signedUrl, "_blank");
+                            }}
+                          >
+                            <Download className="h-4 w-4" />
+                            Download Handout
+                          </Button>
+                        )}
+                      </div>
 
                       {session.description && (
-                        <p className="text-sm text-muted-foreground">{session.description}</p>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{session.description}</p>
                       )}
 
                       {session.topics && session.topics.length > 0 && (
-                        <div>
-                          <h4 className="text-sm font-medium mb-2 flex items-center gap-1.5">
+                        <div className="bg-gradient-to-br from-indigo-500/5 to-purple-500/5 rounded-lg p-4 border border-indigo-500/10">
+                          <h4 className="text-sm font-semibold mb-2 flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400">
                             <BookOpen className="h-4 w-4" /> Topics Covered
                           </h4>
-                          <ul className="text-sm text-muted-foreground space-y-1">
+                          <ul className="text-sm text-muted-foreground space-y-1.5">
                             {session.topics.map((t, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <span className="text-primary mt-0.5">•</span> {t}
+                                <span className="text-indigo-500 mt-0.5">•</span> {t}
                               </li>
                             ))}
                           </ul>
                         </div>
                       )}
 
-                      {session.pdf_filename && (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="gap-2"
-                          onClick={async () => {
-                            const { data, error } = await supabase.storage
-                              .from("coaching-handouts")
-                              .createSignedUrl(`handouts/${session.pdf_filename}`, 300);
-                            if (error || !data?.signedUrl) {
-                              toast.error("Handout not available yet. Check back soon!");
-                              return;
-                            }
-                            window.open(data.signedUrl, "_blank");
-                          }}
-                        >
-                          <FileText className="h-4 w-4" />
-                          Download Handout
-                        </Button>
-                      )}
-
                       {sessionHw.length > 0 && (
                         <div className="space-y-3">
-                          <h4 className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-                            📋 Homework Assignments
+                          <h4 className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                            <Sparkles className="h-4 w-4" /> Homework Assignments
                           </h4>
                           {sessionHw.map((hw) => (
-                            <Card key={hw.id} className="border-l-4 border-l-emerald-500/50">
+                            <Card key={hw.id} className="border-l-4 border-l-emerald-500/50 hover:shadow-sm transition-shadow">
                               <CardContent className="pt-4 pb-4 space-y-3">
                                 <div className="flex items-start gap-3">
                                   <Checkbox
@@ -415,14 +485,14 @@ export default function CoachingPortalPage() {
                                       <p className="text-xs text-muted-foreground mt-1">{hw.description}</p>
                                     )}
                                   </div>
-                                  {savingId === hw.id && <Loader2 className="h-4 w-4 animate-spin" />}
+                                  {savingId === hw.id && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
                                 </div>
                                 <div className="pl-7">
                                   <Textarea
                                     placeholder="Add notes, reflections, or questions..."
                                     value={notes[hw.id] || ""}
                                     onChange={(e) => setNotes(prev => ({ ...prev, [hw.id]: e.target.value }))}
-                                    className="text-xs min-h-[60px]"
+                                    className="text-xs min-h-[60px] border-emerald-500/20 focus:border-emerald-500/40"
                                     rows={2}
                                   />
                                   <Button
@@ -430,9 +500,9 @@ export default function CoachingPortalPage() {
                                     size="sm"
                                     onClick={() => saveNotes(hw.id)}
                                     disabled={savingId === hw.id}
-                                    className="mt-1 text-xs"
+                                    className="mt-1 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-500/5"
                                   >
-                                    Save Notes
+                                    💾 Save Notes
                                   </Button>
                                 </div>
                               </CardContent>
