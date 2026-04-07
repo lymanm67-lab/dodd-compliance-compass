@@ -527,39 +527,41 @@ export default function CoachingRoomPage() {
           </div>
         </div>
 
-        {/* ─── How-to-Use Guide ─── */}
+        {/* ─── Going Live Step-by-Step Guide ─── */}
         {showGuide && (
           <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-background to-indigo-500/5 shadow-lg">
             <CardContent className="pt-5 pb-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-lg flex items-center gap-2">
-                  <Lightbulb className="h-5 w-5 text-amber-500" />
-                  How to Use Coaching Room
+                  <Rocket className="h-5 w-5 text-primary" />
+                  Going Live — Step-by-Step
                 </h3>
                 <Button variant="ghost" size="sm" onClick={() => { setShowGuide(false); stopSpeaking(); setNarrating(false); }}>
                   ✕
                 </Button>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                {roomGuideSteps.map((step, i) => {
+              <div className="space-y-2">
+                {roomGuideSteps.map((step) => {
                   const StepIcon = step.icon;
                   return (
-                    <div key={i} className="flex flex-col items-center text-center p-3 rounded-xl bg-card border border-border/50 hover:shadow-md transition-shadow">
-                      <div className={cn("w-10 h-10 rounded-full bg-gradient-to-br flex items-center justify-center mb-2", 
-                        i === 0 ? "from-blue-500/20 to-indigo-500/20" :
-                        i === 1 ? "from-purple-500/20 to-pink-500/20" :
-                        i === 2 ? "from-emerald-500/20 to-teal-500/20" :
-                        i === 3 ? "from-amber-500/20 to-orange-500/20" :
-                        "from-green-500/20 to-emerald-500/20"
-                      )}>
-                        <StepIcon className={cn("h-5 w-5", step.color)} />
+                    <div key={step.step} className="flex items-start gap-3 p-3 rounded-xl bg-card border border-border/50 hover:shadow-md transition-shadow group">
+                      <div className={cn("w-9 h-9 rounded-full bg-gradient-to-br flex items-center justify-center flex-shrink-0 relative", step.gradient)}>
+                        <span className="text-xs font-bold text-foreground">{step.step}</span>
                       </div>
-                      <p className="font-medium text-sm">{step.title}</p>
-                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{step.desc}</p>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-0.5">
+                          <StepIcon className={cn("h-4 w-4 flex-shrink-0", step.color)} />
+                          <p className="font-medium text-sm">{step.title}</p>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{step.desc}</p>
+                      </div>
                     </div>
                   );
                 })}
               </div>
+              <p className="text-xs text-muted-foreground mt-3 text-center italic">
+                💡 Tip: Click "How to Use" again to hear these steps narrated aloud
+              </p>
             </CardContent>
           </Card>
         )}
