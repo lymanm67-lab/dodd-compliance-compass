@@ -421,9 +421,8 @@ export default function CoachingRoomPage() {
               <ExternalLink className="h-3 w-3" />
             </Button>
           ) : isCoach ? (
-            <Button onClick={generateZoomLink} disabled={generatingZoom} className="gap-2">
-              {generatingZoom ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
-              Generate Zoom Link
+            <Button onClick={openZoomDialog} className="gap-2">
+              <Video className="h-4 w-4" /> Generate Zoom Link
             </Button>
           ) : null}
 
