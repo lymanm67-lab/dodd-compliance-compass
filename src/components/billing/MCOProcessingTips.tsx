@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Building2, Clock, AlertTriangle, ExternalLink } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { TextToSpeech } from "@/components/TextToSpeech";
 
 const MCO_DATA = [
   {
@@ -68,9 +69,15 @@ export function MCOProcessingTips() {
           {MCO_DATA.map((mco) => (
             <AccordionItem key={mco.name} value={mco.name}>
               <AccordionTrigger className="text-sm py-2">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-1">
                   <div className={`w-2 h-2 rounded-full ${mco.color}`} />
-                  {mco.name}
+                  <span className="flex-1">{mco.name}</span>
+                  <div onClick={(e) => e.stopPropagation()}>
+                    <TextToSpeech
+                      text={`${mco.name}. Timely filing deadline: ${mco.timely}. Key requirements: ${mco.quirks.join(". ")}. Common denials: ${mco.commonDenials.join(". ")}`}
+                      className="h-6 w-6"
+                    />
+                  </div>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="space-y-2 text-xs">

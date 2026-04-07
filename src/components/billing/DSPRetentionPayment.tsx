@@ -809,7 +809,14 @@ export function DSPRetentionPayment() {
               <Accordion type="single" collapsible className="w-full">
                 {faqs.map((faq, i) => (
                   <AccordionItem key={i} value={`faq-${i}`}>
-                    <AccordionTrigger className="text-sm text-left">{faq.q}</AccordionTrigger>
+                    <AccordionTrigger className="text-sm text-left">
+                      <div className="flex items-center gap-2 flex-1">
+                        <span className="flex-1">{faq.q}</span>
+                        <div onClick={(e) => e.stopPropagation()}>
+                          <TextToSpeech text={`${faq.q} ${faq.a}`} className="h-7 w-7" />
+                        </div>
+                      </div>
+                    </AccordionTrigger>
                     <AccordionContent className="text-sm text-muted-foreground">
                       {faq.a}
                     </AccordionContent>
