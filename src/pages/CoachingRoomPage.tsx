@@ -502,7 +502,16 @@ export default function CoachingRoomPage() {
                           <AccordionContent className="pb-3 pt-0 pl-8">
                             <div className="bg-muted/50 rounded-md p-3 text-sm text-muted-foreground">
                               <p className="font-medium text-foreground text-xs uppercase tracking-wide mb-1">Coaching Note</p>
-                              {coachNote}
+                              {coachNote.split("\n").map((line, li) => {
+                                const trimmed = line.trim();
+                                if (!trimmed) return <br key={li} />;
+                                const isBoldLine = /^(📋|📝|🔮|🎓)/.test(trimmed);
+                                return (
+                                  <p key={li} className={isBoldLine ? "font-bold text-foreground mt-2" : ""}>
+                                    {trimmed}
+                                  </p>
+                                );
+                              })}
                             </div>
                           </AccordionContent>
                         </AccordionItem>
