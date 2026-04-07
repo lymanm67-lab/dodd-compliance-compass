@@ -184,7 +184,7 @@ export default function BillingPage() {
         {!isDemoMode && <BillingDemoBanner />}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-10">
+          <TabsList className="flex flex-wrap h-auto gap-1 w-full lg:w-auto lg:inline-grid lg:grid-cols-11">
             <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
               <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
               Dashboard
