@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { Volume2, VolumeX, Pause, Play, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
@@ -31,20 +31,16 @@ export function TextToSpeech({ text, className, variant = "icon", label = "Liste
 
   const speak = useCallback(() => {
     if (!text.trim()) {
-      toast({
-        title: "No text to read",
+      toast.error("No text to read", {
         description: "There is no content available to read aloud.",
-        variant: "destructive",
       });
       return;
     }
 
     // Check if speech synthesis is supported
     if (!window.speechSynthesis) {
-      toast({
-        title: "Not Supported",
+      toast.error("Not Supported", {
         description: "Text-to-speech is not supported in your browser.",
-        variant: "destructive",
       });
       return;
     }

@@ -64,8 +64,7 @@ export function NotificationCenter() {
       // Check expiring certifications
       const { data: certs } = await supabase
         .from("staff_certifications")
-        .select("id, certification_name, expiration_date, staff_name")
-        .eq("user_id", user.id)
+        .select("id, expiration_date, staff_id, certification_type_id")
         .gte("expiration_date", new Date().toISOString())
         .order("expiration_date", { ascending: true })
         .limit(10);
@@ -76,7 +75,7 @@ export function NotificationCenter() {
           items.push({
             id: `cert-${cert.id}`,
             type: daysUntil <= 7 ? "critical" : "warning",
-            title: `${cert.staff_name}: ${cert.certification_name} expiring`,
+            title: `Certification expiring soon`,
             description: `Expires ${format(parseISO(cert.expiration_date), "MMM d")}`,
             source: "Credentials",
             date: cert.expiration_date,
