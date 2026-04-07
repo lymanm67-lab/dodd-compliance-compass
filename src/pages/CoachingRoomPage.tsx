@@ -430,17 +430,36 @@ export default function CoachingRoomPage() {
             {session.topics && session.topics.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base">Topics to Cover</CardTitle>
+                  <CardTitle className="text-base flex items-center justify-between">
+                    <span>Topics to Cover</span>
+                    <Badge variant="outline" className="text-xs font-normal">⏱ 1 hour session</Badge>
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2">
-                    {session.topics.map((topic, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm">
-                        <span className="text-primary mt-0.5 font-bold">{i + 1}.</span>
-                        <span className="text-muted-foreground">{topic}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Accordion type="multiple" className="space-y-1">
+                    {session.topics.map((topic, i) => {
+                      const noteKey = `s${session.session_number}-t${i}`;
+                      const coachNote = sessionCoachingNotes[noteKey] || "Coaching note for this topic will appear here. Use the Notes & Feedback tab to add session-specific guidance.";
+                      const timeAlloc = session.topics ? `~${Math.round(60 / session.topics.length)} min` : "";
+                      return (
+                        <AccordionItem key={i} value={`topic-${i}`} className="border rounded-lg px-3">
+                          <AccordionTrigger className="text-sm hover:no-underline py-3">
+                            <div className="flex items-center gap-2">
+                              <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">{i + 1}</span>
+                              <span className="text-left">{topic}</span>
+                              <Badge variant="secondary" className="text-xs ml-auto mr-2">{timeAlloc}</Badge>
+                            </div>
+                          </AccordionTrigger>
+                          <AccordionContent className="pb-3 pt-0 pl-8">
+                            <div className="bg-muted/50 rounded-md p-3 text-sm text-muted-foreground">
+                              <p className="font-medium text-foreground text-xs uppercase tracking-wide mb-1">Coaching Note</p>
+                              {coachNote}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      );
+                    })}
+                  </Accordion>
                 </CardContent>
               </Card>
             )}
