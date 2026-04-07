@@ -44,6 +44,15 @@ export default function CoachingManagerPage() {
   const [newEmail, setNewEmail] = useState("");
   const [creating, setCreating] = useState(false);
   const [narrating, setNarrating] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+
+  const guideSteps = [
+    { title: "Invite a Client", desc: "Click \"Invite Client\" to enroll a new coaching client. Enter their name and email. When they sign up for FocusOS with that email, they'll automatically see their coaching portal." },
+    { title: "Share the Portal Link", desc: "Click \"Copy Portal Link\" to copy the coaching portal URL. Send it to your client so they can access their sessions and homework." },
+    { title: "Track Client Progress", desc: "Each client card shows their enrollment status, current session number, and homework completion percentage." },
+    { title: "Launch a Coaching Room", desc: "Click \"Open Coaching Room\" on any client card to start a live session with Zoom video, screen sharing, and collaborative notes." },
+    { title: "Monitor Homework", desc: "Review each client's homework progress bar to see how many assignments they've completed across all sessions." },
+  ];
 
   const coachingManagerScript = `Welcome to the Coaching Manager. This is your command center for managing coaching clients and tracking their progress through the Agency Launch Accelerator program. Here's how to use it. First, click Invite Client to enroll a new client. Enter their name and email address. When they sign up for FocusOS using that email, they'll automatically see their coaching portal with homework assignments. Second, use the Copy Portal Link button to share the coaching portal URL with clients. Third, each client card shows their enrollment status, current session number, and homework completion progress. You can click Open Coaching Room to launch a live session with video, screen sharing, and collaborative notes. The coaching room supports Zoom integration, real-time page sharing, and bidirectional notes between coach and client. That's your Coaching Manager overview. Start by inviting your first client.`;
 
