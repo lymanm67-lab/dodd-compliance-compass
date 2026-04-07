@@ -27,12 +27,29 @@ const eligibleServices = [
 ];
 
 const paymentTimeline = [
-  { period: "Apr – Jun 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "1/18/23", dspBy: "3/15/23", dataBy: "4/15/23" },
-  { period: "Jul – Sep 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "1/25/23", dspBy: "3/15/23", dataBy: "4/15/23" },
-  { period: "Oct – Dec 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "2/1/23", dspBy: "3/15/23", dataBy: "4/15/23" },
-  { period: "Jan – Mar 2023", optInStart: "4/3/23", optInEnd: "4/18/23", processed: "5/3/23", dspBy: "6/15/23", dataBy: "7/15/23" },
-  { period: "Apr – Jun 2023", optInStart: "7/3/23", optInEnd: "7/16/23", processed: "8/2/23", dspBy: "9/15/23", dataBy: "10/15/23" },
-  { period: "Jul – Sep 2023", optInStart: "10/2/23", optInEnd: "10/16/23", processed: "11/1/23", dspBy: "12/15/23", dataBy: "1/15/24" },
+  // SFY 2023 (Historical)
+  { period: "Apr – Jun 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "1/18/23", dspBy: "3/15/23", dataBy: "4/15/23", status: "completed" },
+  { period: "Jul – Sep 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "1/25/23", dspBy: "3/15/23", dataBy: "4/15/23", status: "completed" },
+  { period: "Oct – Dec 2022", optInStart: "1/3/23", optInEnd: "1/16/23", processed: "2/1/23", dspBy: "3/15/23", dataBy: "4/15/23", status: "completed" },
+  { period: "Jan – Mar 2023", optInStart: "4/3/23", optInEnd: "4/18/23", processed: "5/3/23", dspBy: "6/15/23", dataBy: "7/15/23", status: "completed" },
+  { period: "Apr – Jun 2023", optInStart: "7/3/23", optInEnd: "7/16/23", processed: "8/2/23", dspBy: "9/15/23", dataBy: "10/15/23", status: "completed" },
+  { period: "Jul – Sep 2023", optInStart: "10/2/23", optInEnd: "10/16/23", processed: "11/1/23", dspBy: "12/15/23", dataBy: "1/15/24", status: "completed" },
+  // SFY 2024
+  { period: "Oct – Dec 2023", optInStart: "1/2/24", optInEnd: "1/16/24", processed: "2/1/24", dspBy: "3/15/24", dataBy: "4/15/24", status: "completed" },
+  { period: "Jan – Mar 2024", optInStart: "4/1/24", optInEnd: "4/15/24", processed: "5/1/24", dspBy: "6/15/24", dataBy: "7/15/24", status: "completed" },
+  { period: "Apr – Jun 2024", optInStart: "7/1/24", optInEnd: "7/15/24", processed: "8/1/24", dspBy: "9/15/24", dataBy: "10/15/24", status: "completed" },
+  { period: "Jul – Sep 2024", optInStart: "10/1/24", optInEnd: "10/15/24", processed: "11/1/24", dspBy: "12/15/24", dataBy: "1/15/25", status: "completed" },
+  // SFY 2025
+  { period: "Oct – Dec 2024", optInStart: "1/2/25", optInEnd: "1/15/25", processed: "2/1/25", dspBy: "3/15/25", dataBy: "4/15/25", status: "completed" },
+  { period: "Jan – Mar 2025", optInStart: "4/1/25", optInEnd: "4/15/25", processed: "5/1/25", dspBy: "6/15/25", dataBy: "7/15/25", status: "completed" },
+  // SFY 2026
+  { period: "Apr – Jun 2025", optInStart: "7/1/25", optInEnd: "7/15/25", processed: "8/1/25", dspBy: "9/15/25", dataBy: "10/15/25", status: "completed" },
+  { period: "Jul – Sep 2025", optInStart: "10/1/25", optInEnd: "10/15/25", processed: "11/1/25", dspBy: "12/15/25", dataBy: "1/15/26", status: "completed" },
+  { period: "Oct – Dec 2025", optInStart: "1/2/26", optInEnd: "1/15/26", processed: "2/1/26", dspBy: "3/15/26", dataBy: "4/15/26", status: "completed" },
+  { period: "Jan – Mar 2026", optInStart: "4/1/26", optInEnd: "4/15/26", processed: "5/1/26", dspBy: "6/15/26", dataBy: "7/15/26", status: "current" },
+  // SFY 2027 (Upcoming)
+  { period: "Apr – Jun 2026", optInStart: "7/1/26", optInEnd: "7/15/26", processed: "8/1/26", dspBy: "9/15/26", dataBy: "10/15/26", status: "upcoming" },
+  { period: "Jul – Sep 2026", optInStart: "10/1/26", optInEnd: "10/15/26", processed: "11/1/26", dspBy: "12/15/26", dataBy: "1/15/27", status: "upcoming" },
 ];
 
 const eligibilityRequirements = {
@@ -352,14 +369,16 @@ export function DSPRetentionPayment() {
                   <Clock className="w-5 h-5 text-blue-400" />
                   Payment Timeline (All Quarters)
                 </CardTitle>
-                <CardDescription className="text-xs">Historical opt-in windows and payment dates</CardDescription>
+                <CardDescription className="text-xs">Quarterly opt-in windows and payment dates — SFY 2023 through SFY 2027</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <thead>
                       <tr className="border-b border-border/50">
+                        <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Status</th>
                         <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Period</th>
+                        <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Opt-In Window</th>
                         <th className="text-left py-2 pr-2 font-medium text-muted-foreground">Processed</th>
                         <th className="text-left py-2 pr-2 font-medium text-muted-foreground">DSP By</th>
                         <th className="text-left py-2 font-medium text-muted-foreground">Data By</th>
@@ -367,8 +386,14 @@ export function DSPRetentionPayment() {
                     </thead>
                     <tbody>
                       {paymentTimeline.map((row) => (
-                        <tr key={row.period} className="border-b border-border/20">
+                        <tr key={row.period} className={`border-b border-border/20 ${row.status === 'current' ? 'bg-primary/5' : row.status === 'upcoming' ? 'bg-muted/20' : ''}`}>
+                          <td className="py-2 pr-2">
+                            {row.status === 'completed' && <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-green-400 border-green-500/30">Done</Badge>}
+                            {row.status === 'current' && <Badge className="text-[9px] px-1.5 py-0 bg-primary text-primary-foreground">Current</Badge>}
+                            {row.status === 'upcoming' && <Badge variant="outline" className="text-[9px] px-1.5 py-0 text-amber-400 border-amber-500/30">Upcoming</Badge>}
+                          </td>
                           <td className="py-2 pr-2 font-medium">{row.period}</td>
+                          <td className="py-2 pr-2 text-muted-foreground">{row.optInStart} – {row.optInEnd}</td>
                           <td className="py-2 pr-2 text-muted-foreground">{row.processed}</td>
                           <td className="py-2 pr-2 text-muted-foreground">{row.dspBy}</td>
                           <td className="py-2 text-muted-foreground">{row.dataBy}</td>
@@ -377,9 +402,15 @@ export function DSPRetentionPayment() {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-2 italic">
-                  *Payment dates are approximate. DSP payments must be issued by the listed date.
-                </p>
+                <div className="mt-3 space-y-1">
+                  <p className="text-[10px] text-muted-foreground italic">
+                    *Dates for SFY 2025–2027 are projected based on the established quarterly pattern. Actual dates may vary slightly — check eMBS for confirmed windows.
+                  </p>
+                  <p className="text-[10px] text-amber-400/80 flex items-start gap-1">
+                    <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                    The DODD retention payment pages are currently undergoing restructuring. Monitor eMBS and Memo Monday newsletters for the latest official dates.
+                  </p>
+                </div>
               </CardContent>
             </Card>
           </div>
