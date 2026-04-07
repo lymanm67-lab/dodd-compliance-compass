@@ -44,10 +44,20 @@ export default function CoachingManagerPage() {
   const [newEmail, setNewEmail] = useState("");
   const [creating, setCreating] = useState(false);
   const [narrating, setNarrating] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+
+  const guideSteps = [
+    { title: "Invite a Client", desc: "Click \"Invite Client\" to enroll a new coaching client. Enter their name and email. When they sign up for FocusOS with that email, they'll automatically see their coaching portal." },
+    { title: "Share the Portal Link", desc: "Click \"Copy Portal Link\" to copy the coaching portal URL. Send it to your client so they can access their sessions and homework." },
+    { title: "Track Client Progress", desc: "Each client card shows their enrollment status, current session number, and homework completion percentage." },
+    { title: "Launch a Coaching Room", desc: "Click \"Open Coaching Room\" on any client card to start a live session with Zoom video, screen sharing, and collaborative notes." },
+    { title: "Monitor Homework", desc: "Review each client's homework progress bar to see how many assignments they've completed across all sessions." },
+  ];
 
   const coachingManagerScript = `Welcome to the Coaching Manager. This is your command center for managing coaching clients and tracking their progress through the Agency Launch Accelerator program. Here's how to use it. First, click Invite Client to enroll a new client. Enter their name and email address. When they sign up for FocusOS using that email, they'll automatically see their coaching portal with homework assignments. Second, use the Copy Portal Link button to share the coaching portal URL with clients. Third, each client card shows their enrollment status, current session number, and homework completion progress. You can click Open Coaching Room to launch a live session with video, screen sharing, and collaborative notes. The coaching room supports Zoom integration, real-time page sharing, and bidirectional notes between coach and client. That's your Coaching Manager overview. Start by inviting your first client.`;
 
   const toggleNarration = () => {
+    setShowGuide(true);
     if (narrating || isSpeaking()) {
       stopSpeaking();
       setNarrating(false);
@@ -286,6 +296,31 @@ export default function CoachingManagerPage() {
             </Dialog>
           </div>
         </div>
+
+        {/* Step-by-Step Guide */}
+        {showGuide && (
+          <Card className="border-primary/20 bg-primary/5">
+            <CardContent className="pt-5 pb-5">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-semibold text-lg">How to Use Coaching Manager</h3>
+                <Button variant="ghost" size="sm" onClick={() => { setShowGuide(false); stopSpeaking(); setNarrating(false); }}>
+                  ✕
+                </Button>
+              </div>
+              <ol className="space-y-3">
+                {guideSteps.map((step, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">{i + 1}</span>
+                    <div>
+                      <p className="font-medium">{step.title}</p>
+                      <p className="text-sm text-muted-foreground">{step.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Client Cards */}
         {enrollments.length === 0 ? (

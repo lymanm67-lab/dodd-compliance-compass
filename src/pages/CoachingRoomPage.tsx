@@ -56,10 +56,20 @@ export default function CoachingRoomPage() {
   const [shareActive, setShareActive] = useState(false);
   const [shareCode, setShareCode] = useState("");
   const [narrating, setNarrating] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+
+  const roomGuideSteps = [
+    { title: "Generate Zoom Link", desc: "Click \"Generate Zoom Link\" to create a Zoom meeting. Once created, both you and your client will see a \"Join Zoom Call\" button." },
+    { title: "Share Screen Walkthrough", desc: "Click \"Share Screen Walkthrough\" to broadcast your screen to the client in real-time. Copy the share link for them to follow along." },
+    { title: "Review Session Content", desc: "Use the \"Session Content\" tab to see the topics to cover and session description for this session." },
+    { title: "Exchange Notes & Feedback", desc: "Switch to \"Notes & Feedback\" to write private coach feedback or view the client's notes. Both save automatically." },
+    { title: "Mark Session Complete", desc: "When finished, click \"Mark Session Complete\" to record the session as done and update the client's progress." },
+  ];
 
   const coachingRoomScript = `Welcome to the Coaching Room. This is your live session space for conducting coaching with your client. Here's how it works. At the top, you'll see the session title, session number, and whether you're in Coach View or Client View. Use the action bar buttons to manage your session. Click Generate Zoom Link to create a new Zoom meeting for this session. Once generated, both you and your client will see a Join Zoom Call button. Use Share Screen Walkthrough to broadcast your screen to the client in real-time. Click Mark Session Complete when the session is finished. Below the action bar, you have two tabs. Session Content shows the topics to cover and session description. Notes and Feedback lets you exchange notes with your client. As the coach, you can write private feedback. The client can add their own notes. Both are saved automatically. That's your Coaching Room overview.`;
 
   const toggleNarration = () => {
+    setShowGuide(true);
     if (narrating || isSpeaking()) {
       stopSpeaking();
       setNarrating(false);
@@ -316,6 +326,31 @@ export default function CoachingRoomPage() {
             </Button>
           </div>
         </div>
+
+        {/* Step-by-Step Guide */}
+        {showGuide && (
+          <Card className="border-primary/20 bg-primary/5">
+            <CardContent className="pt-5 pb-5">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-semibold text-lg">How to Use Coaching Room</h3>
+                <Button variant="ghost" size="sm" onClick={() => { setShowGuide(false); stopSpeaking(); setNarrating(false); }}>
+                  ✕
+                </Button>
+              </div>
+              <ol className="space-y-3">
+                {roomGuideSteps.map((step, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">{i + 1}</span>
+                    <div>
+                      <p className="font-medium">{step.title}</p>
+                      <p className="text-sm text-muted-foreground">{step.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Action Bar */}
         <div className="flex flex-wrap gap-3">
