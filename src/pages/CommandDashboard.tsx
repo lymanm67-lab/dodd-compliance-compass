@@ -295,21 +295,7 @@ export default function CommandDashboard() {
           <HowItWorksTTSBanner />
           <DemoDataSummaryDashboard variant="full" />
 
-          {/* ─── 2. SETUP & ONBOARDING ─── */}
-          <GettingStartedChecklist />
-
-          {/* ─── 3. TODAY'S FOCUS ─── */}
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Today's Focus</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <NotificationCenter />
-              <TodayDigestWidget />
-            </div>
-          </div>
-
-          <SmartActionItems />
-
-          {/* ─── 4. QUICK ACTIONS ─── */}
+          {/* ─── 2. QUICK ACTIONS (most-used, top of page) ─── */}
           <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} data-demo="quick-actions-section" data-tour="quick-actions">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Quick Actions</h2>
@@ -345,6 +331,21 @@ export default function CommandDashboard() {
               </div>
             </CollapsibleContent>
           </Collapsible>
+
+          {/* ─── 3. SETUP & TODAY'S FOCUS (balanced 2-col) ─── */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <GettingStartedChecklist />
+            <NotificationCenter />
+          </div>
+
+          {/* ─── 4. TODAY'S PRIORITIES ─── */}
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Today's Priorities</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <TodayDigestWidget />
+              <SmartActionItems />
+            </div>
+          </div>
 
           {/* ─── 5. OPERATIONAL PULSE ─── */}
           <div>
