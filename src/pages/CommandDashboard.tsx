@@ -260,9 +260,10 @@ export default function CommandDashboard() {
       <PageTooltipOverlay pageId="dashboard" />
       <DashboardTour />
       <div className="py-6 px-4">
-        <div className="container mx-auto max-w-6xl">
-          {/* HEADER */}
-          <div className="flex flex-col gap-2 mb-6" data-tour="command-center">
+        <div className="container mx-auto max-w-6xl space-y-6">
+
+          {/* ─── 1. WELCOME & HEADER ─── */}
+          <div className="flex flex-col gap-2" data-tour="command-center">
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
@@ -284,45 +285,80 @@ export default function CommandDashboard() {
             </div>
           </div>
 
+          {/* Demo banners (contextual, auto-hide) */}
           <DemoModeActivationTip
             description="sample billing metrics, compliance data, and operational tools"
             onTTSClick={speakDemoInstruction}
             isTTSSpeaking={isDemoInstructionSpeaking}
-            className="mb-6"
           />
           <DashboardTTSInstructions />
           <HowItWorksTTSBanner />
-          <DemoDataSummaryDashboard variant="full" className="mb-6" />
+          <DemoDataSummaryDashboard variant="full" />
 
-          {/* GETTING STARTED + NOTIFICATIONS */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-            <GettingStartedChecklist />
-            <NotificationCenter />
-          </div>
+          {/* ─── 2. SETUP & ONBOARDING ─── */}
+          <GettingStartedChecklist />
 
-          {/* TODAY'S PRIORITIES */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-            <TodayDigestWidget />
-            {pushNotifVisible ? (
-              <PushNotificationPrefs onVisibilityChange={setPushNotifVisible} />
-            ) : (
-              <MiniCalendarWidget />
-            )}
+          {/* ─── 3. TODAY'S FOCUS ─── */}
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Today's Focus</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <NotificationCenter />
+              <TodayDigestWidget />
+            </div>
           </div>
 
           <SmartActionItems />
 
-          {/* SUCCESS JOURNEY */}
-          <div className="mb-8" data-tour="command-journey">
-            <SuccessJourney variant="full" />
+          {/* ─── 4. QUICK ACTIONS ─── */}
+          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} data-demo="quick-actions-section" data-tour="quick-actions">
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Quick Actions</h2>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
+                  {quickActionsOpen ? <><ChevronUp className="h-4 w-4" /><span className="text-sm">Minimize</span></> : <><ChevronDown className="h-4 w-4" /><span className="text-sm">Expand</span></>}
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+            <CollapsibleContent>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {quickActions.map((action, idx) => (
+                  <Link key={action.href} to={action.href} data-demo={idx === 0 ? "quick-action" : undefined}>
+                    <Card className={cn(
+                      "transition-all cursor-pointer h-full border-0 shadow-lg relative",
+                      action.completed ? "opacity-60 grayscale hover:opacity-80 hover:grayscale-0" : "hover:scale-105",
+                      action.shadow
+                    )}>
+                      {action.completed && (
+                        <Badge className="absolute -top-2 -right-2 bg-traffic-green text-white text-xs shadow-md z-10">
+                          <CheckCircle2 className="h-3 w-3 mr-1" />Done
+                        </Badge>
+                      )}
+                      <CardContent className="p-4 flex flex-col items-center text-center">
+                        <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gradient-to-br", action.gradient)}>
+                          <action.icon className="h-6 w-6 text-white" />
+                        </div>
+                        <span className="text-sm font-medium text-foreground">{action.label}</span>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+
+          {/* ─── 5. OPERATIONAL PULSE ─── */}
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Operational Pulse</h2>
+            <div className="space-y-4">
+              <StatsGridWidget />
+              <RiskAssessmentCard riskLevel={riskLevel} />
+              <RecentActivityWidget />
+            </div>
           </div>
 
-          {/* RISK ASSESSMENT */}
-          <RiskAssessmentCard riskLevel={riskLevel} />
-
-          {/* SNAPSHOT RESULTS */}
+          {/* ─── 6. COMPLIANCE & SNAPSHOT ─── */}
           {snapshotResults && (
-            <Card className="mb-6 border-2 border-accent/30" data-demo="snapshot-card">
+            <Card className="border-2 border-accent/30" data-demo="snapshot-card">
               <CardHeader className="pb-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
                   <div className="min-w-0">
@@ -374,53 +410,25 @@ export default function CommandDashboard() {
             </Card>
           )}
 
-          {/* QUICK ACTIONS */}
-          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} className="mb-6" data-demo="quick-actions-section" data-tour="quick-actions">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-semibold text-foreground">Quick Actions</h2>
-              <CollapsibleTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
-                  {quickActionsOpen ? <><ChevronUp className="h-4 w-4" /><span className="text-sm">Minimize</span></> : <><ChevronDown className="h-4 w-4" /><span className="text-sm">Expand</span></>}
-                </Button>
-              </CollapsibleTrigger>
+          {/* ─── 7. GROWTH & TOOLS ─── */}
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Growth & Tools</h2>
+            <div className="space-y-4">
+              <SuccessJourney variant="full" />
+              <BillingToolsWidget />
             </div>
-            <CollapsibleContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {quickActions.map((action, idx) => (
-                  <Link key={action.href} to={action.href} data-demo={idx === 0 ? "quick-action" : undefined}>
-                    <Card className={cn(
-                      "transition-all cursor-pointer h-full border-0 shadow-lg relative",
-                      action.completed ? "opacity-60 grayscale hover:opacity-80 hover:grayscale-0" : "hover:scale-105",
-                      action.shadow
-                    )}>
-                      {action.completed && (
-                        <Badge className="absolute -top-2 -right-2 bg-traffic-green text-white text-xs shadow-md z-10">
-                          <CheckCircle2 className="h-3 w-3 mr-1" />Done
-                        </Badge>
-                      )}
-                      <CardContent className="p-4 flex flex-col items-center text-center">
-                        <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gradient-to-br", action.gradient)}>
-                          <action.icon className="h-6 w-6 text-white" />
-                        </div>
-                        <span className="text-sm font-medium text-foreground">{action.label}</span>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            </CollapsibleContent>
-          </Collapsible>
+          </div>
 
-          {/* STATS GRID */}
-          <StatsGridWidget />
+          {/* Push / Calendar secondary widgets */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {pushNotifVisible ? (
+              <PushNotificationPrefs onVisibilityChange={setPushNotifVisible} />
+            ) : (
+              <MiniCalendarWidget />
+            )}
+          </div>
 
-          {/* RECENT ACTIVITY */}
-          <RecentActivityWidget />
-
-          {/* BILLING TOOLS */}
-          <BillingToolsWidget />
-
-          {/* SUBSCRIPTION STATUS */}
+          {/* ─── 8. ACCOUNT ─── */}
           <SubscriptionStatusCard />
         </div>
       </div>
