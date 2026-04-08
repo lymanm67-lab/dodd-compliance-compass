@@ -339,10 +339,13 @@ export default function CommandDashboard() {
             <TodayDigestWidget />
           </div>
 
-          {/* ─── 4. TODAY'S PRIORITIES ─── */}
+          {/* ─── 4. TODAY'S PRIORITIES & RISK ─── */}
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Today's Priorities</h2>
-            <SmartActionItems />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <SmartActionItems />
+              <RiskAssessmentCard riskLevel={riskLevel} />
+            </div>
           </div>
 
           {/* ─── 5. OPERATIONAL PULSE ─── */}
@@ -350,7 +353,6 @@ export default function CommandDashboard() {
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Operational Pulse</h2>
             <div className="space-y-4">
               <StatsGridWidget />
-              <RiskAssessmentCard riskLevel={riskLevel} />
               <RecentActivityWidget />
             </div>
           </div>
