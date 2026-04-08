@@ -420,17 +420,15 @@ export default function CommandDashboard() {
             </div>
           </div>
 
-          {/* Push / Calendar secondary widgets */}
+          {/* Push / Calendar alongside Subscription */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {pushNotifVisible ? (
               <PushNotificationPrefs onVisibilityChange={setPushNotifVisible} />
             ) : (
               <MiniCalendarWidget />
             )}
+            <SubscriptionStatusCard />
           </div>
-
-          {/* ─── 8. ACCOUNT ─── */}
-          <SubscriptionStatusCard />
         </div>
       </div>
 
