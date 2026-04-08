@@ -332,19 +332,17 @@ export default function CommandDashboard() {
             </CollapsibleContent>
           </Collapsible>
 
-          {/* ─── 3. SETUP & TODAY'S FOCUS (balanced 2-col) ─── */}
+          {/* ─── 3. SETUP & TODAY'S FOCUS ─── */}
+          <GettingStartedChecklist />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <GettingStartedChecklist />
             <NotificationCenter />
+            <TodayDigestWidget />
           </div>
 
           {/* ─── 4. TODAY'S PRIORITIES ─── */}
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Today's Priorities</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <TodayDigestWidget />
-              <SmartActionItems />
-            </div>
+            <SmartActionItems />
           </div>
 
           {/* ─── 5. OPERATIONAL PULSE ─── */}
