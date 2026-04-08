@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Layout } from "@/components/Layout";
@@ -37,6 +38,7 @@ import { BillingToolsWidget } from "@/components/dashboard/BillingToolsWidget";
 import { RecentActivityWidget } from "@/components/dashboard/RecentActivityWidget";
 import { GettingStartedChecklist } from "@/components/dashboard/GettingStartedChecklist";
 import { NotificationCenter } from "@/components/dashboard/NotificationCenter";
+import { motion } from "framer-motion";
 import {
   sitePrepItems,
 } from "@/complianceModels";
@@ -65,6 +67,9 @@ import {
   Scale,
   ChevronDown,
   ChevronUp,
+  LayoutDashboard,
+  Settings2,
+  TrendingUp,
 } from "lucide-react";
 import { format, parseISO } from "date-fns";
 
@@ -99,10 +104,22 @@ const statusConfig = {
 
 type ResultsMap = Record<string, TrafficLight>;
 
+// Stagger animation container
+const staggerContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
+
+const staggerItem = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+};
+
 export default function CommandDashboard() {
   const [quickActionsOpen, setQuickActionsOpen] = useState(true);
   const [wizardOpen, setWizardOpen] = useState(false);
   const [pushNotifVisible, setPushNotifVisible] = useState(true);
+  const [activeTab, setActiveTab] = useLocalStorage("command-center-tab", "overview");
   const { itemStates: sitePrepStates, refetch: refetchSitePrep } = useSitePrepProgress();
   const { providerType, isLoading: isProviderLoading, refetch: refetchProvider } = useProviderType();
   const { riskLevel, sitePrepStats } = useComplianceStats();
@@ -262,8 +279,14 @@ export default function CommandDashboard() {
       <div className="py-6 px-4">
         <div className="container mx-auto max-w-6xl space-y-6">
 
-          {/* ─── 1. WELCOME & HEADER ─── */}
-          <div className="flex flex-col gap-2" data-tour="command-center">
+          {/* ─── HEADER ─── */}
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="flex flex-col gap-2"
+            data-tour="command-center"
+          >
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2">
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
@@ -283,9 +306,9 @@ export default function CommandDashboard() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Demo banners (contextual, auto-hide) */}
+          {/* Demo banners */}
           <DemoModeActivationTip
             description="sample billing metrics, compliance data, and operational tools"
             onTTSClick={speakDemoInstruction}
@@ -295,138 +318,207 @@ export default function CommandDashboard() {
           <HowItWorksTTSBanner />
           <DemoDataSummaryDashboard variant="full" />
 
-          {/* ─── 2. QUICK ACTIONS (most-used, top of page) ─── */}
-          <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} data-demo="quick-actions-section" data-tour="quick-actions">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Quick Actions</h2>
-              <CollapsibleTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
-                  {quickActionsOpen ? <><ChevronUp className="h-4 w-4" /><span className="text-sm">Minimize</span></> : <><ChevronDown className="h-4 w-4" /><span className="text-sm">Expand</span></>}
-                </Button>
-              </CollapsibleTrigger>
-            </div>
-            <CollapsibleContent>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {quickActions.map((action, idx) => (
-                  <Link key={action.href} to={action.href} data-demo={idx === 0 ? "quick-action" : undefined}>
-                    <Card className={cn(
-                      "transition-all cursor-pointer h-full border-0 shadow-lg relative",
-                      action.completed ? "opacity-60 grayscale hover:opacity-80 hover:grayscale-0" : "hover:scale-105",
-                      action.shadow
-                    )}>
-                      {action.completed && (
-                        <Badge className="absolute -top-2 -right-2 bg-traffic-green text-white text-xs shadow-md z-10">
-                          <CheckCircle2 className="h-3 w-3 mr-1" />Done
-                        </Badge>
-                      )}
-                      <CardContent className="p-4 flex flex-col items-center text-center">
-                        <div className={cn("w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gradient-to-br", action.gradient)}>
-                          <action.icon className="h-6 w-6 text-white" />
-                        </div>
-                        <span className="text-sm font-medium text-foreground">{action.label}</span>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
+          {/* ─── GETTING STARTED (always visible above tabs) ─── */}
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.35 }}>
+            <GettingStartedChecklist />
+          </motion.div>
+
+          {/* ─── QUICK ACTIONS ─── */}
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.35 }}>
+            <Collapsible open={quickActionsOpen} onOpenChange={setQuickActionsOpen} data-demo="quick-actions-section" data-tour="quick-actions">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Quick Actions</h2>
+                <CollapsibleTrigger asChild>
+                  <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
+                    {quickActionsOpen ? <><ChevronUp className="h-4 w-4" /><span className="text-sm">Minimize</span></> : <><ChevronDown className="h-4 w-4" /><span className="text-sm">Expand</span></>}
+                  </Button>
+                </CollapsibleTrigger>
               </div>
-            </CollapsibleContent>
-          </Collapsible>
+              <CollapsibleContent>
+                <motion.div
+                  className="grid grid-cols-2 md:grid-cols-4 gap-4"
+                  variants={staggerContainer}
+                  initial="hidden"
+                  animate="show"
+                >
+                  {quickActions.map((action, idx) => (
+                    <motion.div key={action.href} variants={staggerItem}>
+                      <Link to={action.href} data-demo={idx === 0 ? "quick-action" : undefined}>
+                        <Card className={cn(
+                          "transition-all duration-200 cursor-pointer h-full border-0 shadow-lg relative group",
+                          action.completed ? "opacity-60 grayscale hover:opacity-80 hover:grayscale-0" : "hover:scale-105 hover:shadow-xl",
+                          action.shadow
+                        )}>
+                          {action.completed && (
+                            <Badge className="absolute -top-2 -right-2 bg-traffic-green text-white text-xs shadow-md z-10">
+                              <CheckCircle2 className="h-3 w-3 mr-1" />Done
+                            </Badge>
+                          )}
+                          <CardContent className="p-4 flex flex-col items-center text-center">
+                            <div className={cn(
+                              "w-12 h-12 rounded-xl flex items-center justify-center mb-3 bg-gradient-to-br transition-transform duration-200 group-hover:scale-110",
+                              action.gradient
+                            )}>
+                              <action.icon className="h-6 w-6 text-white" />
+                            </div>
+                            <span className="text-sm font-medium text-foreground">{action.label}</span>
+                          </CardContent>
+                        </Card>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </CollapsibleContent>
+            </Collapsible>
+          </motion.div>
 
-          {/* ─── 3. SETUP & TODAY'S FOCUS ─── */}
-          <GettingStartedChecklist />
-          <NotificationCenter />
-          <TodayDigestWidget />
+          {/* ─── TABBED DASHBOARD SECTIONS ─── */}
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.35 }}>
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="w-full grid grid-cols-4 h-11 mb-4">
+                <TabsTrigger value="overview" className="gap-1.5 text-xs sm:text-sm">
+                  <LayoutDashboard className="h-4 w-4 hidden sm:block" />
+                  Overview
+                </TabsTrigger>
+                <TabsTrigger value="operations" className="gap-1.5 text-xs sm:text-sm">
+                  <Settings2 className="h-4 w-4 hidden sm:block" />
+                  Operations
+                </TabsTrigger>
+                <TabsTrigger value="compliance" className="gap-1.5 text-xs sm:text-sm">
+                  <Shield className="h-4 w-4 hidden sm:block" />
+                  Compliance
+                </TabsTrigger>
+                <TabsTrigger value="growth" className="gap-1.5 text-xs sm:text-sm">
+                  <TrendingUp className="h-4 w-4 hidden sm:block" />
+                  Growth
+                </TabsTrigger>
+              </TabsList>
 
-          {/* ─── 4. TODAY'S PRIORITIES & RISK ─── */}
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Today's Priorities</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <SmartActionItems />
-              <RiskAssessmentCard riskLevel={riskLevel} />
-            </div>
-          </div>
+              {/* ── OVERVIEW TAB ── */}
+              <TabsContent value="overview">
+                <motion.div className="space-y-4" variants={staggerContainer} initial="hidden" animate="show" key="overview">
+                  <motion.div variants={staggerItem}>
+                    <NotificationCenter />
+                  </motion.div>
+                  <motion.div variants={staggerItem}>
+                    <TodayDigestWidget />
+                  </motion.div>
+                  <motion.div variants={staggerItem} className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <SmartActionItems />
+                    <RiskAssessmentCard riskLevel={riskLevel} />
+                  </motion.div>
+                </motion.div>
+              </TabsContent>
 
-          {/* ─── 5. OPERATIONAL PULSE ─── */}
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Operational Pulse</h2>
-            <div className="space-y-4">
-              <StatsGridWidget />
-              <RecentActivityWidget />
-            </div>
-          </div>
+              {/* ── OPERATIONS TAB ── */}
+              <TabsContent value="operations">
+                <motion.div className="space-y-4" variants={staggerContainer} initial="hidden" animate="show" key="operations">
+                  <motion.div variants={staggerItem}>
+                    <StatsGridWidget />
+                  </motion.div>
+                  <motion.div variants={staggerItem}>
+                    <RecentActivityWidget />
+                  </motion.div>
+                  <motion.div variants={staggerItem}>
+                    <BillingToolsWidget />
+                  </motion.div>
+                </motion.div>
+              </TabsContent>
 
-          {/* ─── 6. COMPLIANCE & SNAPSHOT ─── */}
-          {snapshotResults && (
-            <Card className="border-2 border-accent/30" data-demo="snapshot-card">
-              <CardHeader className="pb-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
-                  <div className="min-w-0">
-                    <CardTitle className="text-xl flex items-center gap-2">
-                      <Shield className="h-5 w-5 text-accent flex-shrink-0" />
-                      <span className="truncate">Your FocusOS Snapshot</span>
-                    </CardTitle>
-                    {formattedSnapshotDate && (
-                      <p className="text-sm text-muted-foreground mt-1">Taken on {formattedSnapshotDate}</p>
-                    )}
-                  </div>
-                  <div className="flex items-center justify-center gap-1.5">
-                    <SnapshotPDFExport results={snapshotResults} snapshotDate={snapshotDate} />
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button variant="outline" size="icon" className="h-8 w-8" asChild>
-                          <Link to="/snapshot"><RotateCcw className="h-4 w-4" /></Link>
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>Retake</TooltipContent>
-                    </Tooltip>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
-                  {domains.map(domain => {
-                    const status = snapshotResults[domain.id] || "red";
-                    const config = statusConfig[status];
-                    const Icon = iconMap[domain.scaleKey] || Building2;
-                    return (
-                      <div key={domain.id} className={cn("p-4 rounded-xl border-0 shadow-md transition-all hover:scale-105 hover:shadow-lg", config.bgClass)}>
-                        <div className="flex items-center gap-2 mb-3">
-                          <div className={cn("p-1.5 rounded-lg", config.iconBg)}>
-                            <Icon className="h-4 w-4 text-white" />
+              {/* ── COMPLIANCE TAB ── */}
+              <TabsContent value="compliance">
+                <motion.div className="space-y-4" variants={staggerContainer} initial="hidden" animate="show" key="compliance">
+                  <motion.div variants={staggerItem}>
+                    <RiskAssessmentCard riskLevel={riskLevel} />
+                  </motion.div>
+
+                  {snapshotResults && (
+                    <motion.div variants={staggerItem}>
+                      <Card className="border-2 border-accent/30" data-demo="snapshot-card">
+                        <CardHeader className="pb-3">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
+                            <div className="min-w-0">
+                              <CardTitle className="text-xl flex items-center gap-2">
+                                <Shield className="h-5 w-5 text-accent flex-shrink-0" />
+                                <span className="truncate">Your FocusOS Snapshot</span>
+                              </CardTitle>
+                              {formattedSnapshotDate && (
+                                <p className="text-sm text-muted-foreground mt-1">Taken on {formattedSnapshotDate}</p>
+                              )}
+                            </div>
+                            <div className="flex items-center justify-center gap-1.5">
+                              <SnapshotPDFExport results={snapshotResults} snapshotDate={snapshotDate} />
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button variant="outline" size="icon" className="h-8 w-8" asChild>
+                                    <Link to="/snapshot"><RotateCcw className="h-4 w-4" /></Link>
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>Retake</TooltipContent>
+                              </Tooltip>
+                            </div>
                           </div>
-                          <span className="font-semibold text-sm text-foreground">{domain.scaleKey}</span>
-                        </div>
-                        <Badge className={config.badgeClass}>{config.label}</Badge>
-                      </div>
-                    );
-                  })}
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  <AlertTriangle className="h-4 w-4 inline mr-1" />
-                  This is a conversation starter, not a formal audit.
-                </p>
-              </CardContent>
-            </Card>
-          )}
+                        </CardHeader>
+                        <CardContent>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-4">
+                            {domains.map(domain => {
+                              const status = snapshotResults[domain.id] || "red";
+                              const config = statusConfig[status];
+                              const Icon = iconMap[domain.scaleKey] || Building2;
+                              return (
+                                <motion.div
+                                  key={domain.id}
+                                  className={cn("p-4 rounded-xl border-0 shadow-md transition-all hover:scale-105 hover:shadow-lg cursor-default", config.bgClass)}
+                                  whileHover={{ scale: 1.05, y: -2 }}
+                                  transition={{ type: "spring", stiffness: 300 }}
+                                >
+                                  <div className="flex items-center gap-2 mb-3">
+                                    <div className={cn("p-1.5 rounded-lg", config.iconBg)}>
+                                      <Icon className="h-4 w-4 text-white" />
+                                    </div>
+                                    <span className="font-semibold text-sm text-foreground">{domain.scaleKey}</span>
+                                  </div>
+                                  <Badge className={config.badgeClass}>{config.label}</Badge>
+                                </motion.div>
+                              );
+                            })}
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            <AlertTriangle className="h-4 w-4 inline mr-1" />
+                            This is a conversation starter, not a formal audit.
+                          </p>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  )}
 
-          {/* ─── 7. GROWTH & TOOLS ─── */}
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-3">Growth & Tools</h2>
-            <div className="space-y-4">
-              <SuccessJourney variant="full" />
-              <BillingToolsWidget />
-            </div>
-          </div>
+                  <motion.div variants={staggerItem}>
+                    <SmartActionItems />
+                  </motion.div>
+                </motion.div>
+              </TabsContent>
 
-          {/* Push / Calendar alongside Subscription */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {pushNotifVisible ? (
-              <PushNotificationPrefs onVisibilityChange={setPushNotifVisible} />
-            ) : (
-              <MiniCalendarWidget />
-            )}
-            <SubscriptionStatusCard />
-          </div>
+              {/* ── GROWTH TAB ── */}
+              <TabsContent value="growth">
+                <motion.div className="space-y-4" variants={staggerContainer} initial="hidden" animate="show" key="growth">
+                  <motion.div variants={staggerItem}>
+                    <SuccessJourney variant="full" />
+                  </motion.div>
+                  <motion.div variants={staggerItem}>
+                    <BillingToolsWidget />
+                  </motion.div>
+                  <motion.div variants={staggerItem} className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {pushNotifVisible ? (
+                      <PushNotificationPrefs onVisibilityChange={setPushNotifVisible} />
+                    ) : (
+                      <MiniCalendarWidget />
+                    )}
+                    <SubscriptionStatusCard />
+                  </motion.div>
+                </motion.div>
+              </TabsContent>
+            </Tabs>
+          </motion.div>
         </div>
       </div>
 
