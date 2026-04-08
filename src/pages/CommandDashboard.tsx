@@ -334,10 +334,8 @@ export default function CommandDashboard() {
 
           {/* ─── 3. SETUP & TODAY'S FOCUS ─── */}
           <GettingStartedChecklist />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <NotificationCenter />
-            <TodayDigestWidget />
-          </div>
+          <NotificationCenter />
+          <TodayDigestWidget />
 
           {/* ─── 4. TODAY'S PRIORITIES & RISK ─── */}
           <div>
