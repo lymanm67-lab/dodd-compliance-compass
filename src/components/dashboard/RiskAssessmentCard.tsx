@@ -41,7 +41,7 @@ export function RiskAssessmentCard({ riskLevel }: RiskAssessmentCardProps) {
   const { Icon } = config;
 
   return (
-    <Card className={cn("mb-6 border-0 shadow-lg overflow-hidden", config.gradient)}>
+    <Card className={cn("h-full border-0 shadow-lg overflow-hidden", config.gradient)}>
       <div className={cn("h-1", config.bar)} />
       <CardContent className="py-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
