@@ -4538,6 +4538,39 @@ export type Database = {
         }
         Relationships: []
       }
+      focus_challenge_progress: {
+        Row: {
+          challenge_day: number
+          completed: boolean | null
+          completed_at: string | null
+          created_at: string
+          id: string
+          notes: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          challenge_day: number
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          challenge_day?: number
+          completed?: boolean | null
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       focus_daily_resets: {
         Row: {
           coaching_prompt: string | null
@@ -4627,6 +4660,45 @@ export type Database = {
           },
         ]
       }
+      focus_priority_tasks: {
+        Row: {
+          category: string
+          created_at: string
+          due_date: string | null
+          id: string
+          notes: string | null
+          sort_order: number | null
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          notes?: string | null
+          sort_order?: number | null
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          notes?: string | null
+          sort_order?: number | null
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       focus_sessions: {
         Row: {
           completed: boolean | null
@@ -4672,6 +4744,96 @@ export type Database = {
           task_importance?: string | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      focus_shutdown_logs: {
+        Row: {
+          closing_reflection: string | null
+          completed_tasks: string[] | null
+          created_at: string
+          first_tomorrow: string | null
+          focus_rating: number | null
+          id: string
+          note_to_self: string | null
+          shutdown_date: string
+          top_distraction: string | null
+          unfinished_tasks: string[] | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          closing_reflection?: string | null
+          completed_tasks?: string[] | null
+          created_at?: string
+          first_tomorrow?: string | null
+          focus_rating?: number | null
+          id?: string
+          note_to_self?: string | null
+          shutdown_date?: string
+          top_distraction?: string | null
+          unfinished_tasks?: string[] | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          closing_reflection?: string | null
+          completed_tasks?: string[] | null
+          created_at?: string
+          first_tomorrow?: string | null
+          focus_rating?: number | null
+          id?: string
+          note_to_self?: string | null
+          shutdown_date?: string
+          top_distraction?: string | null
+          unfinished_tasks?: string[] | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      focus_weekly_resets: {
+        Row: {
+          best_time_block: string | null
+          compliance_risks: string | null
+          created_at: string
+          focus_goal: string | null
+          id: string
+          top_distraction_pattern: string | null
+          unfinished_items: string[] | null
+          updated_at: string
+          user_id: string
+          week_start: string
+          wellbeing_goal: string | null
+          wins: string[] | null
+        }
+        Insert: {
+          best_time_block?: string | null
+          compliance_risks?: string | null
+          created_at?: string
+          focus_goal?: string | null
+          id?: string
+          top_distraction_pattern?: string | null
+          unfinished_items?: string[] | null
+          updated_at?: string
+          user_id: string
+          week_start: string
+          wellbeing_goal?: string | null
+          wins?: string[] | null
+        }
+        Update: {
+          best_time_block?: string | null
+          compliance_risks?: string | null
+          created_at?: string
+          focus_goal?: string | null
+          id?: string
+          top_distraction_pattern?: string | null
+          unfinished_items?: string[] | null
+          updated_at?: string
+          user_id?: string
+          week_start?: string
+          wellbeing_goal?: string | null
+          wins?: string[] | null
         }
         Relationships: []
       }

@@ -7,9 +7,29 @@ import { FocusAssessment } from "@/components/focus-mode/FocusAssessment";
 import { DailyFocusReset } from "@/components/focus-mode/DailyFocusReset";
 import { DeepWorkSprint } from "@/components/focus-mode/DeepWorkSprint";
 import { RefocusNow } from "@/components/focus-mode/RefocusNow";
+import { CompliancePriorityBoard } from "@/components/focus-mode/CompliancePriorityBoard";
+import { InterruptionTracker } from "@/components/focus-mode/InterruptionTracker";
+import { EndOfDayShutdown } from "@/components/focus-mode/EndOfDayShutdown";
+import { WeeklyReset } from "@/components/focus-mode/WeeklyReset";
+import { ThirtyDayChallenge } from "@/components/focus-mode/ThirtyDayChallenge";
+import { FocusSettings } from "@/components/focus-mode/FocusSettings";
 import { motion } from "framer-motion";
-import { Brain, Target, Timer, RotateCcw } from "lucide-react";
+import { Brain, Target, Timer, RotateCcw, Shield, AlertTriangle, Moon, CalendarDays, Flame, Settings } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+
+const tabs = [
+  { value: "assessment", label: "Assessment", icon: Brain },
+  { value: "dashboard", label: "Daily Reset", icon: Target },
+  { value: "sprint", label: "Deep Work", icon: Timer },
+  { value: "refocus", label: "Refocus", icon: RotateCcw },
+  { value: "priorities", label: "Priorities", icon: Shield },
+  { value: "interruptions", label: "Interruptions", icon: AlertTriangle },
+  { value: "shutdown", label: "Shutdown", icon: Moon },
+  { value: "weekly", label: "Weekly", icon: CalendarDays },
+  { value: "challenge", label: "30-Day", icon: Flame },
+  { value: "settings", label: "Settings", icon: Settings },
+];
 
 export default function AgencyFocusModePage() {
   const { user } = useAuth();
@@ -63,24 +83,24 @@ export default function AgencyFocusModePage() {
         {/* Main Content */}
         <div className="max-w-6xl mx-auto px-4 py-6">
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="bg-white/[0.06] border border-white/10 h-11 mb-6 grid grid-cols-4 w-full max-w-xl">
-              <TabsTrigger value="assessment" className="data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 text-white/60 text-xs gap-1.5">
-                <Brain className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Assessment</span>
-              </TabsTrigger>
-              <TabsTrigger value="dashboard" className="data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 text-white/60 text-xs gap-1.5">
-                <Target className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Daily Reset</span>
-              </TabsTrigger>
-              <TabsTrigger value="sprint" className="data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 text-white/60 text-xs gap-1.5">
-                <Timer className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Deep Work</span>
-              </TabsTrigger>
-              <TabsTrigger value="refocus" className="data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 text-white/60 text-xs gap-1.5">
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Refocus</span>
-              </TabsTrigger>
-            </TabsList>
+            <ScrollArea className="w-full mb-6">
+              <TabsList className="bg-white/[0.06] border border-white/10 h-11 inline-flex w-auto min-w-full">
+                {tabs.map(t => {
+                  const Icon = t.icon;
+                  return (
+                    <TabsTrigger
+                      key={t.value}
+                      value={t.value}
+                      className="data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 text-white/60 text-xs gap-1.5 px-3 whitespace-nowrap"
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      <span className="hidden sm:inline">{t.label}</span>
+                    </TabsTrigger>
+                  );
+                })}
+              </TabsList>
+              <ScrollBar orientation="horizontal" className="h-1.5" />
+            </ScrollArea>
 
             <TabsContent value="assessment">
               <FocusAssessment onComplete={() => { setHasAssessment(true); setActiveTab("dashboard"); }} />
@@ -93,6 +113,24 @@ export default function AgencyFocusModePage() {
             </TabsContent>
             <TabsContent value="refocus">
               <RefocusNow />
+            </TabsContent>
+            <TabsContent value="priorities">
+              <CompliancePriorityBoard />
+            </TabsContent>
+            <TabsContent value="interruptions">
+              <InterruptionTracker />
+            </TabsContent>
+            <TabsContent value="shutdown">
+              <EndOfDayShutdown />
+            </TabsContent>
+            <TabsContent value="weekly">
+              <WeeklyReset />
+            </TabsContent>
+            <TabsContent value="challenge">
+              <ThirtyDayChallenge />
+            </TabsContent>
+            <TabsContent value="settings">
+              <FocusSettings />
             </TabsContent>
           </Tabs>
         </div>
