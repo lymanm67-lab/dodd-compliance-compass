@@ -38,6 +38,7 @@ import { BillingToolsWidget } from "@/components/dashboard/BillingToolsWidget";
 import { RecentActivityWidget } from "@/components/dashboard/RecentActivityWidget";
 import { GettingStartedChecklist } from "@/components/dashboard/GettingStartedChecklist";
 import { NotificationCenter } from "@/components/dashboard/NotificationCenter";
+import { FocusStatusWidget } from "@/components/dashboard/FocusStatusWidget";
 import { motion } from "framer-motion";
 import {
   sitePrepItems,
@@ -405,7 +406,10 @@ export default function CommandDashboard() {
                   </motion.div>
                   <motion.div variants={staggerItem} className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <SmartActionItems />
-                    <RiskAssessmentCard riskLevel={riskLevel} />
+                    <div className="space-y-4">
+                      <FocusStatusWidget />
+                      <RiskAssessmentCard riskLevel={riskLevel} />
+                    </div>
                   </motion.div>
                 </motion.div>
               </TabsContent>

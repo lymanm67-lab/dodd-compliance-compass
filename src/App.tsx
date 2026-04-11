@@ -17,6 +17,7 @@ import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
 const FloGlobalCoach = lazy(() => import("@/components/FloGlobalCoach").then(m => ({ default: m.FloGlobalCoach })));
+const FloatingRefocusButton = lazy(() => import("@/components/FloatingRefocusButton").then(m => ({ default: m.FloatingRefocusButton })));
 const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup").then(m => ({ default: m.ExitIntentPopup })));
 const ReEngagementNudge = lazy(() => import("@/components/ReEngagementNudge").then(m => ({ default: m.ReEngagementNudge })));
 const OnboardingTour = lazy(() => import("@/components/OnboardingTour").then(m => ({ default: m.OnboardingTour })));
@@ -303,7 +304,14 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
   
-  return <AppLayout>{children}</AppLayout>;
+  return (
+    <AppLayout>
+      {children}
+      <Suspense fallback={null}>
+        <FloatingRefocusButton />
+      </Suspense>
+    </AppLayout>
+  );
 }
 
 // Animated routes wrapper component
