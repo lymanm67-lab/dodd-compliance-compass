@@ -1,0 +1,244 @@
+import { useState } from "react";
+import { AppLayout } from "@/components/AppLayout";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase, Edit, Eye, Upload } from "lucide-react";
+import { toast } from "sonner";
+
+interface Employee {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  department: string;
+  position: string;
+  status: "active" | "inactive" | "onboarding" | "terminated";
+  hireDate: string;
+  location: string;
+  manager: string;
+}
+
+const sampleEmployees: Employee[] = [
+  { id: "1", firstName: "Maria", lastName: "Gonzalez", email: "maria@agency.com", phone: "(614) 555-0101", department: "Direct Care", position: "DSP Lead", status: "active", hireDate: "2024-03-15", location: "Columbus HQ", manager: "Sarah Johnson" },
+  { id: "2", firstName: "James", lastName: "Williams", email: "james@agency.com", phone: "(614) 555-0102", department: "Direct Care", position: "DSP", status: "active", hireDate: "2024-06-01", location: "Columbus HQ", manager: "Maria Gonzalez" },
+  { id: "3", firstName: "Aisha", lastName: "Patel", email: "aisha@agency.com", phone: "(614) 555-0103", department: "Administration", position: "QA Lead", status: "active", hireDate: "2023-11-20", location: "Cleveland Office", manager: "Sarah Johnson" },
+  { id: "4", firstName: "David", lastName: "Chen", email: "david@agency.com", phone: "(614) 555-0104", department: "Direct Care", position: "DSP", status: "onboarding", hireDate: "2026-04-01", location: "Columbus HQ", manager: "Maria Gonzalez" },
+  { id: "5", firstName: "Lisa", lastName: "Thompson", email: "lisa@agency.com", phone: "(614) 555-0105", department: "Finance", position: "Billing Specialist", status: "active", hireDate: "2024-01-10", location: "Columbus HQ", manager: "Sarah Johnson" },
+];
+
+const statusColors: Record<string, string> = {
+  active: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  inactive: "bg-muted text-muted-foreground",
+  onboarding: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+  terminated: "bg-red-500/10 text-red-400 border-red-500/20",
+};
+
+export default function EmployeeRecordsPage() {
+  const [search, setSearch] = useState("");
+  const [filterDept, setFilterDept] = useState("all");
+  const [showAddDialog, setShowAddDialog] = useState(false);
+  const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
+
+  const filtered = sampleEmployees.filter(e => {
+    const matchesSearch = `${e.firstName} ${e.lastName} ${e.email} ${e.position}`.toLowerCase().includes(search.toLowerCase());
+    const matchesDept = filterDept === "all" || e.department === filterDept;
+    return matchesSearch && matchesDept;
+  });
+
+  const departments = [...new Set(sampleEmployees.map(e => e.department))];
+
+  return (
+    <AppLayout>
+      <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
+              <Users className="h-7 w-7 text-primary" />
+              Employee Records
+            </h1>
+            <p className="text-muted-foreground mt-1">Centralized employee profiles, job history & document management</p>
+          </div>
+          <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
+            <DialogTrigger asChild>
+              <Button><Plus className="h-4 w-4 mr-2" />Add Employee</Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-lg">
+              <DialogHeader>
+                <DialogTitle>Add New Employee</DialogTitle>
+                <DialogDescription>Create a new employee profile</DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div><Label>First Name</Label><Input placeholder="First name" /></div>
+                  <div><Label>Last Name</Label><Input placeholder="Last name" /></div>
+                </div>
+                <div><Label>Email</Label><Input type="email" placeholder="employee@agency.com" /></div>
+                <div><Label>Phone</Label><Input placeholder="(614) 555-0000" /></div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div><Label>Department</Label>
+                    <Select><SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
+                      <SelectContent>{departments.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </div>
+                  <div><Label>Position</Label><Input placeholder="Job title" /></div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div><Label>Hire Date</Label><Input type="date" /></div>
+                  <div><Label>Location</Label><Input placeholder="Office location" /></div>
+                </div>
+                <Button onClick={() => { setShowAddDialog(false); toast.success("Employee added successfully"); }}>Save Employee</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { label: "Total Employees", value: sampleEmployees.length, color: "text-primary" },
+            { label: "Active", value: sampleEmployees.filter(e => e.status === "active").length, color: "text-emerald-400" },
+            { label: "Onboarding", value: sampleEmployees.filter(e => e.status === "onboarding").length, color: "text-amber-400" },
+            { label: "Departments", value: departments.length, color: "text-violet-400" },
+          ].map(s => (
+            <Card key={s.label} className="bg-card border-border">
+              <CardContent className="p-4">
+                <p className="text-sm text-muted-foreground">{s.label}</p>
+                <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input placeholder="Search employees..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
+          </div>
+          <Select value={filterDept} onValueChange={setFilterDept}>
+            <SelectTrigger className="w-[180px]"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Departments</SelectItem>
+              {departments.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Employee Table */}
+        <Card className="bg-card border-border">
+          <CardContent className="p-0">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Employee</TableHead>
+                  <TableHead>Department</TableHead>
+                  <TableHead>Position</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Hire Date</TableHead>
+                  <TableHead>Location</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filtered.map(emp => (
+                  <TableRow key={emp.id}>
+                    <TableCell>
+                      <div>
+                        <p className="font-medium text-foreground">{emp.firstName} {emp.lastName}</p>
+                        <p className="text-xs text-muted-foreground">{emp.email}</p>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">{emp.department}</TableCell>
+                    <TableCell className="text-muted-foreground">{emp.position}</TableCell>
+                    <TableCell><Badge variant="outline" className={statusColors[emp.status]}>{emp.status}</Badge></TableCell>
+                    <TableCell className="text-muted-foreground">{emp.hireDate}</TableCell>
+                    <TableCell className="text-muted-foreground">{emp.location}</TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex gap-1 justify-end">
+                        <Button variant="ghost" size="icon" onClick={() => setSelectedEmployee(emp)}><Eye className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+
+        {/* Employee Detail Dialog */}
+        <Dialog open={!!selectedEmployee} onOpenChange={() => setSelectedEmployee(null)}>
+          <DialogContent className="max-w-2xl">
+            {selectedEmployee && (
+              <>
+                <DialogHeader>
+                  <DialogTitle>{selectedEmployee.firstName} {selectedEmployee.lastName}</DialogTitle>
+                  <DialogDescription>{selectedEmployee.position} — {selectedEmployee.department}</DialogDescription>
+                </DialogHeader>
+                <Tabs defaultValue="info">
+                  <TabsList>
+                    <TabsTrigger value="info">Profile</TabsTrigger>
+                    <TabsTrigger value="history">Job History</TabsTrigger>
+                    <TabsTrigger value="documents">Documents</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="info" className="space-y-3 mt-4">
+                    <div className="grid grid-cols-2 gap-4">
+                      {[
+                        { icon: Mail, label: "Email", value: selectedEmployee.email },
+                        { icon: Phone, label: "Phone", value: selectedEmployee.phone },
+                        { icon: MapPin, label: "Location", value: selectedEmployee.location },
+                        { icon: Calendar, label: "Hire Date", value: selectedEmployee.hireDate },
+                        { icon: Briefcase, label: "Manager", value: selectedEmployee.manager },
+                        { icon: Users, label: "Department", value: selectedEmployee.department },
+                      ].map(item => (
+                        <div key={item.label} className="flex items-center gap-2">
+                          <item.icon className="h-4 w-4 text-muted-foreground" />
+                          <div>
+                            <p className="text-xs text-muted-foreground">{item.label}</p>
+                            <p className="text-sm text-foreground">{item.value}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </TabsContent>
+                  <TabsContent value="history" className="mt-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
+                        <Briefcase className="h-4 w-4 text-primary" />
+                        <div>
+                          <p className="text-sm font-medium text-foreground">{selectedEmployee.position}</p>
+                          <p className="text-xs text-muted-foreground">{selectedEmployee.hireDate} — Present</p>
+                        </div>
+                      </div>
+                    </div>
+                  </TabsContent>
+                  <TabsContent value="documents" className="mt-4">
+                    <div className="space-y-3">
+                      {["I-9 Verification", "W-4 Form", "Background Check", "Training Certificates"].map(doc => (
+                        <div key={doc} className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
+                          <div className="flex items-center gap-2">
+                            <FileText className="h-4 w-4 text-muted-foreground" />
+                            <span className="text-sm text-foreground">{doc}</span>
+                          </div>
+                          <Button variant="ghost" size="sm"><Upload className="h-3 w-3 mr-1" />Upload</Button>
+                        </div>
+                      ))}
+                    </div>
+                  </TabsContent>
+                </Tabs>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
+      </div>
+    </AppLayout>
+  );
+}
