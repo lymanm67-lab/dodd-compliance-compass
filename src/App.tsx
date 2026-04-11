@@ -89,6 +89,7 @@ const ExpenseTrackerPage = lazy(() => import("./pages/ExpenseTrackerPage"));
 const ReceiptScanningLandingPage = lazy(() => import("./pages/ReceiptScanningLandingPage"));
 const ClientAcquisitionPage = lazy(() => import("./pages/ClientAcquisition"));
 const OTSTrackingPage = lazy(() => import("./pages/OTSTrackingPage"));
+const AgencyFocusModePage = lazy(() => import("./pages/AgencyFocusModePage"));
 
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
@@ -403,6 +404,7 @@ function AnimatedRoutes() {
                 <Route path="/oasis-clinical" element={<OASISClinicalPage />} />
                 <Route path="/app-store-readiness" element={<AppStoreReadinessPage />} />
                 <Route path="/executive-dashboard" element={<ExecutiveDashboardPage />} />
+                <Route path="/agency-focus-mode" element={<AgencyFocusModePage />} />
                 <Route path="/capital" element={<FocusOSCapitalPage />} />
                 <Route path="/outreach" element={<OutreachPipelinePage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />
