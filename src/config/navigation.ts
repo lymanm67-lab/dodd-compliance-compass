@@ -139,7 +139,11 @@ export const navCategories: NavCategory[] = [
       { href: "/benefits-admin", label: "6. Benefits Admin", icon: HeartPulse, iconColor: "text-rose-400", tier: "professional", group: "Business" },
       { href: "/e-signatures", label: "7. E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional", group: "Business" },
       { href: "/onboarding-workflows", label: "8. Onboarding", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional", group: "Business" },
-      { href: "/native-integrations", label: "9. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
+      { href: "/employee-records", label: "9. Employee Records", icon: Users, iconColor: "text-blue-400", tier: "growth", group: "Business" },
+      { href: "/pto-management", label: "10. PTO & Leave", icon: Calendar, iconColor: "text-sky-400", tier: "growth", group: "Business" },
+      { href: "/performance-reviews", label: "11. Performance Reviews", icon: Award, iconColor: "text-amber-400", tier: "professional", group: "Business" },
+      { href: "/org-chart", label: "12. Org Chart", icon: Users, iconColor: "text-indigo-400", tier: "growth", group: "Business" },
+      { href: "/native-integrations", label: "13. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
       { href: "https://www.focusoshr.com", label: "10. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
 
       // Daily Tools

@@ -212,6 +212,12 @@ const BenefitsAdminPage = lazy(() => import("./pages/BenefitsAdminPage"));
 const NativeMobilePage = lazy(() => import("./pages/NativeMobilePage"));
 const MarketplacePage = lazy(() => import("./pages/MarketplacePage"));
 
+// Score gap features
+const EmployeeRecordsPage = lazy(() => import("./pages/EmployeeRecordsPage"));
+const PTOManagementPage = lazy(() => import("./pages/PTOManagementPage"));
+const PerformanceReviewsPage = lazy(() => import("./pages/PerformanceReviewsPage"));
+const OrgChartPage = lazy(() => import("./pages/OrgChartPage"));
+
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
 const DODDComplianceSoftwarePage = lazy(() => import("./pages/seo/DODDComplianceSoftwarePage"));
@@ -431,6 +437,10 @@ function AnimatedRoutes() {
                 <Route path="/benefits-admin" element={<BenefitsAdminPage />} />
                 <Route path="/native-mobile" element={<NativeMobilePage />} />
                 <Route path="/marketplace" element={<MarketplacePage />} />
+                <Route path="/employee-records" element={<EmployeeRecordsPage />} />
+                <Route path="/pto-management" element={<PTOManagementPage />} />
+                <Route path="/performance-reviews" element={<PerformanceReviewsPage />} />
+                <Route path="/org-chart" element={<OrgChartPage />} />
                 <Route path="/capital" element={<FocusOSCapitalPage />} />
                 <Route path="/outreach" element={<OutreachPipelinePage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />
