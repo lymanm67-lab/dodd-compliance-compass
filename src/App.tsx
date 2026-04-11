@@ -304,7 +304,14 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
   
-  return <AppLayout>{children}</AppLayout>;
+  return (
+    <AppLayout>
+      {children}
+      <Suspense fallback={null}>
+        <FloatingRefocusButton />
+      </Suspense>
+    </AppLayout>
+  );
 }
 
 // Animated routes wrapper component
