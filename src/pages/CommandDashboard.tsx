@@ -406,7 +406,10 @@ export default function CommandDashboard() {
                   </motion.div>
                   <motion.div variants={staggerItem} className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <SmartActionItems />
-                    <RiskAssessmentCard riskLevel={riskLevel} />
+                    <div className="space-y-4">
+                      <FocusStatusWidget />
+                      <RiskAssessmentCard riskLevel={riskLevel} />
+                    </div>
                   </motion.div>
                 </motion.div>
               </TabsContent>
