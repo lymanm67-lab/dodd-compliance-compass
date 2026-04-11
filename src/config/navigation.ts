@@ -164,6 +164,8 @@ export const navCategories: NavCategory[] = [
       { href: "/multi-state", label: "1. Multi-State Hub", icon: Globe, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
       { href: "/oasis-clinical", label: "2. OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
       { href: "/security-compliance", label: "3. SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
+      { href: "/native-mobile", label: "4. Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
+      { href: "/marketplace", label: "5. Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
     ],
   },
   // ── EXIT ───────────────────────────────────────────
