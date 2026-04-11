@@ -20,7 +20,7 @@ const interruptionTypes = [
   { id: "emotional_stress", label: "Emotional Stress", icon: Heart, color: "text-red-400" },
 ];
 
-type Interruption = { id: string; interruption_type: string; created_at: string };
+type Interruption = { id: string; category: string; created_at: string };
 
 export function InterruptionTracker() {
   const { user } = useAuth();
