@@ -4502,6 +4502,179 @@ export type Database = {
         }
         Relationships: []
       }
+      focus_assessments: {
+        Row: {
+          answers: Json
+          completed_at: string
+          created_at: string
+          id: string
+          primary_distraction_type: string
+          recommended_plan: string | null
+          scores: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          completed_at?: string
+          created_at?: string
+          id?: string
+          primary_distraction_type: string
+          recommended_plan?: string | null
+          scores?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          completed_at?: string
+          created_at?: string
+          id?: string
+          primary_distraction_type?: string
+          recommended_plan?: string | null
+          scores?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      focus_daily_resets: {
+        Row: {
+          coaching_prompt: string | null
+          completed: boolean | null
+          created_at: string
+          critical_compliance_task: string | null
+          delegate_task: string | null
+          eliminate_task: string | null
+          id: string
+          leadership_task: string | null
+          reset_date: string
+          stress_level: number | null
+          top_priorities: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          coaching_prompt?: string | null
+          completed?: boolean | null
+          created_at?: string
+          critical_compliance_task?: string | null
+          delegate_task?: string | null
+          eliminate_task?: string | null
+          id?: string
+          leadership_task?: string | null
+          reset_date?: string
+          stress_level?: number | null
+          top_priorities?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          coaching_prompt?: string | null
+          completed?: boolean | null
+          created_at?: string
+          critical_compliance_task?: string | null
+          delegate_task?: string | null
+          eliminate_task?: string | null
+          id?: string
+          leadership_task?: string | null
+          reset_date?: string
+          stress_level?: number | null
+          top_priorities?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      focus_interruptions: {
+        Row: {
+          action_taken: string | null
+          category: string
+          created_at: string
+          id: string
+          notes: string | null
+          occurred_at: string
+          session_id: string | null
+          user_id: string
+        }
+        Insert: {
+          action_taken?: string | null
+          category: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          occurred_at?: string
+          session_id?: string | null
+          user_id: string
+        }
+        Update: {
+          action_taken?: string | null
+          category?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          occurred_at?: string
+          session_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "focus_interruptions_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "focus_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      focus_sessions: {
+        Row: {
+          completed: boolean | null
+          created_at: string
+          duration_minutes: number
+          ended_at: string | null
+          id: string
+          interruption_notes: string | null
+          next_step: string | null
+          session_type: string | null
+          started_at: string
+          task_description: string
+          task_importance: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean | null
+          created_at?: string
+          duration_minutes: number
+          ended_at?: string | null
+          id?: string
+          interruption_notes?: string | null
+          next_step?: string | null
+          session_type?: string | null
+          started_at?: string
+          task_description: string
+          task_importance?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean | null
+          created_at?: string
+          duration_minutes?: number
+          ended_at?: string | null
+          id?: string
+          interruption_notes?: string | null
+          next_step?: string | null
+          session_type?: string | null
+          started_at?: string
+          task_description?: string
+          task_importance?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       founding_members: {
         Row: {
           created_at: string
