@@ -53,7 +53,6 @@ import {
   FileSignature,
   ClipboardPlus,
   HeartPulse,
-  Smartphone,
   Store,
   Plug,
   type LucideIcon,
