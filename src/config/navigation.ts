@@ -130,8 +130,7 @@ export const navCategories: NavCategory[] = [
       { href: "https://www.focusoshr.com", label: "4. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
 
       // Daily Tools
-      { href: "/agency-focus-mode", label: "1. Agency Focus Mode", icon: Brain, iconColor: "text-amber-400", tier: "growth", group: "Tools" },
-      { href: "/workspace", label: "2. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
+      { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
 
       // Growth — strategy first, then execution
       { href: "/leadership", label: "1. Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
