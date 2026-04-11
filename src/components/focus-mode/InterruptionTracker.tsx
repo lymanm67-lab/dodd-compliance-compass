@@ -57,7 +57,7 @@ export function InterruptionTracker() {
   // Weekly patterns
   const typeCounts: Record<string, number> = {};
   interruptions.forEach(i => {
-    typeCounts[i.interruption_type] = (typeCounts[i.interruption_type] || 0) + 1;
+    typeCounts[i.category] = (typeCounts[i.category] || 0) + 1;
   });
   const sortedTypes = Object.entries(typeCounts).sort((a, b) => b[1] - a[1]);
   const maxCount = sortedTypes.length > 0 ? sortedTypes[0][1] : 1;
