@@ -33,7 +33,7 @@ export function InterruptionTracker() {
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
     supabase
       .from("focus_interruptions")
-      .select("id, interruption_type, created_at")
+      .select("id, category, created_at")
       .eq("user_id", user.id)
       .gte("created_at", sevenDaysAgo.toISOString())
       .order("created_at", { ascending: false })
@@ -45,8 +45,8 @@ export function InterruptionTracker() {
     setLogging(type);
     const { data } = await supabase.from("focus_interruptions").insert({
       user_id: user.id,
-      interruption_type: type,
-    }).select("id, interruption_type, created_at").single();
+      category: type,
+    }).select("id, category, created_at").single();
     if (data) {
       setInterruptions([data, ...interruptions]);
       toast.success("Interruption logged");
