@@ -144,7 +144,7 @@ export const navCategories: NavCategory[] = [
       { href: "/performance-reviews", label: "11. Performance Reviews", icon: Award, iconColor: "text-amber-400", tier: "professional", group: "Business" },
       { href: "/org-chart", label: "12. Org Chart", icon: Users, iconColor: "text-indigo-400", tier: "growth", group: "Business" },
       { href: "/native-integrations", label: "13. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
-      { href: "https://www.focusoshr.com", label: "10. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
+      { href: "https://www.focusoshr.com", label: "14. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
 
       // Daily Tools
       { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
