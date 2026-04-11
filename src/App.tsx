@@ -202,6 +202,16 @@ const OASISClinicalPage = lazy(() => import("./pages/OASISClinicalPage"));
 const AppStoreReadinessPage = lazy(() => import("./pages/AppStoreReadinessPage"));
 const ExecutiveDashboardPage = lazy(() => import("./pages/ExecutiveDashboardPage"));
 
+// Competitive gap features
+const PayrollProcessingPage = lazy(() => import("./pages/PayrollProcessingPage"));
+const EmployeePortalPage = lazy(() => import("./pages/EmployeePortalPage"));
+const NativeIntegrationsPage = lazy(() => import("./pages/NativeIntegrationsPage"));
+const DocumentESignaturesPage = lazy(() => import("./pages/DocumentESignaturesPage"));
+const OnboardingWorkflowsPage = lazy(() => import("./pages/OnboardingWorkflowsPage"));
+const BenefitsAdminPage = lazy(() => import("./pages/BenefitsAdminPage"));
+const NativeMobilePage = lazy(() => import("./pages/NativeMobilePage"));
+const MarketplacePage = lazy(() => import("./pages/MarketplacePage"));
+
 // SEO Landing Pages
 const OhioDODDAuditChecklistPage = lazy(() => import("./pages/seo/OhioDODDAuditChecklistPage"));
 const DODDComplianceSoftwarePage = lazy(() => import("./pages/seo/DODDComplianceSoftwarePage"));
@@ -413,6 +423,14 @@ function AnimatedRoutes() {
                 <Route path="/app-store-readiness" element={<AppStoreReadinessPage />} />
                 <Route path="/executive-dashboard" element={<ExecutiveDashboardPage />} />
                 <Route path="/agency-focus-mode" element={<AgencyFocusModePage />} />
+                <Route path="/payroll-processing" element={<PayrollProcessingPage />} />
+                <Route path="/employee-portal" element={<EmployeePortalPage />} />
+                <Route path="/native-integrations" element={<NativeIntegrationsPage />} />
+                <Route path="/e-signatures" element={<DocumentESignaturesPage />} />
+                <Route path="/onboarding-workflows" element={<OnboardingWorkflowsPage />} />
+                <Route path="/benefits-admin" element={<BenefitsAdminPage />} />
+                <Route path="/native-mobile" element={<NativeMobilePage />} />
+                <Route path="/marketplace" element={<MarketplacePage />} />
                 <Route path="/capital" element={<FocusOSCapitalPage />} />
                 <Route path="/outreach" element={<OutreachPipelinePage />} />
                 <Route path="/content-agent" element={<ContentAgentPage />} />

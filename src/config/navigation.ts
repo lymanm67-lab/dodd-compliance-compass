@@ -48,6 +48,13 @@ import {
   AppWindow,
   Gauge,
   Brain,
+  Wallet,
+  UserCheck,
+  FileSignature,
+  ClipboardPlus,
+  HeartPulse,
+  Store,
+  Plug,
   type LucideIcon,
 } from "lucide-react";
 
@@ -125,9 +132,15 @@ export const navCategories: NavCategory[] = [
 
       // Finance & People
       { href: "/billing", label: "1. Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
-      { href: "/expenses", label: "2. Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Business" },
-      { href: "/hr-hub", label: "3. HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
-      { href: "https://www.focusoshr.com", label: "4. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
+      { href: "/payroll-processing", label: "2. Payroll Processing", icon: Wallet, iconColor: "text-green-400", tier: "professional", group: "Business" },
+      { href: "/expenses", label: "3. Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Business" },
+      { href: "/hr-hub", label: "4. HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
+      { href: "/employee-portal", label: "5. Employee Portal", icon: UserCheck, iconColor: "text-sky-400", tier: "growth", group: "Business" },
+      { href: "/benefits-admin", label: "6. Benefits Admin", icon: HeartPulse, iconColor: "text-rose-400", tier: "professional", group: "Business" },
+      { href: "/e-signatures", label: "7. E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional", group: "Business" },
+      { href: "/onboarding-workflows", label: "8. Onboarding", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional", group: "Business" },
+      { href: "/native-integrations", label: "9. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
+      { href: "https://www.focusoshr.com", label: "10. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
 
       // Daily Tools
       { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
@@ -151,6 +164,8 @@ export const navCategories: NavCategory[] = [
       { href: "/multi-state", label: "1. Multi-State Hub", icon: Globe, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
       { href: "/oasis-clinical", label: "2. OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
       { href: "/security-compliance", label: "3. SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
+      { href: "/native-mobile", label: "4. Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
+      { href: "/marketplace", label: "5. Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
     ],
   },
   // ── EXIT ───────────────────────────────────────────
