@@ -302,7 +302,39 @@ serve(async (req) => {
 
     await supabase.from("marketing_agent_runs").update({ blog_topic: emailContent.topic, email_subject: emailContent.subject }).eq("id", runId);
 
-    const emailHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head><body style="margin:0;padding:0;background:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"><div style="max-width:600px;margin:0 auto;padding:20px;"><div style="background:#1a1a2e;padding:24px 32px;border-radius:12px 12px 0 0;text-align:center;"><h1 style="color:#fff;margin:0;font-size:22px;">FocusOS™</h1><p style="color:#a0a0b0;margin:8px 0 0;font-size:14px;">${emailContent.preview_text}</p></div><div style="background:#ffffff;padding:32px;border-radius:0 0 12px 12px;"><h2 style="color:#1a1a2e;margin:0 0 12px;font-size:20px;">${emailContent.headline}</h2><p style="color:#555;line-height:1.6;margin:0 0 24px;">${emailContent.body_text}</p><div style="text-align:center;margin:24px 0;"><a href="${emailContent.cta_url}" style="display:inline-block;background:#6366f1;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:600;">${emailContent.cta_text}</a></div><hr style="border:none;border-top:1px solid #e5e5ea;margin:24px 0;"><p style="color:#888;font-size:12px;text-align:center;">FocusOS™ — The Compliance Operating System for Ohio DD Providers</p></div></div></body></html>`;
+    const emailHtml = `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background:#f0f2f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="max-width:600px;margin:0 auto;padding:20px;">
+    <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+      <!-- Hero Header -->
+      <div style="background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#1e56c1 100%);padding:40px 32px;text-align:center;">
+        <div style="display:inline-block;width:56px;height:56px;background:rgba(255,255,255,0.15);border-radius:16px;line-height:56px;font-size:28px;margin-bottom:16px;border:2px solid rgba(255,255,255,0.2);">⚡</div>
+        <h1 style="margin:0;font-size:26px;color:#fff;font-weight:800;letter-spacing:-0.5px;">FocusOS™</h1>
+        <p style="margin:10px 0 0;color:rgba(255,255,255,0.7);font-size:14px;line-height:1.5;max-width:400px;display:inline-block;">${emailContent.preview_text}</p>
+      </div>
+      <!-- Content -->
+      <div style="padding:32px;">
+        <h2 style="color:#0f172a;margin:0 0 16px;font-size:22px;font-weight:700;line-height:1.3;">${emailContent.headline}</h2>
+        <div style="height:4px;width:48px;background:linear-gradient(90deg,#1e56c1,#3b82f6);border-radius:4px;margin-bottom:20px;"></div>
+        <p style="color:#4b5563;line-height:1.7;margin:0 0 28px;font-size:15px;">${emailContent.body_text}</p>
+        <div style="text-align:center;margin:32px 0;">
+          <a href="${emailContent.cta_url}" style="display:inline-block;background:linear-gradient(135deg,#1e56c1,#1e3a5f);color:#fff;padding:16px 40px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(30,86,193,0.4);">${emailContent.cta_text}</a>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div style="background:linear-gradient(135deg,#f8fafc,#f1f5f9);padding:24px 32px;border-top:1px solid #e5e7eb;text-align:center;">
+        <div style="display:inline-block;width:32px;height:32px;background:linear-gradient(135deg,#1e56c1,#1e3a5f);border-radius:8px;line-height:32px;font-size:16px;margin-bottom:10px;">⚡</div>
+        <p style="margin:0;font-size:13px;color:#6b7280;font-weight:600;">FocusOS™ — The Compliance OS for Ohio DD Providers</p>
+        <p style="margin:8px 0 0;font-size:11px;color:#9ca3af;">
+          <a href="https://focusosapp.com" style="color:#6b7280;text-decoration:underline;">focusosapp.com</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
 
     // Create campaign
     const { data: campaign, error: campErr } = await supabase.from("email_campaigns").insert({
