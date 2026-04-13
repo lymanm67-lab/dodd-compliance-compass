@@ -15,7 +15,6 @@ function escapeHtml(unsafe: string | undefined | null): string {
 
 async function sendEmail(to: string, subject: string, html: string) {
   console.log(`Sending email to ${to} with subject: ${subject}`);
-  
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -23,7 +22,7 @@ async function sendEmail(to: string, subject: string, html: string) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
+      from: "FocusOS™ <notifications@focusOSapp.com>",
       to: [to],
       subject,
       html,
@@ -59,58 +58,125 @@ serve(async (req) => {
     const safeName = escapeHtml(userName || "Leader");
     const safeDay = escapeHtml(reminderDay || "Sunday");
 
-    const emailHtml = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="utf-8">
-        <title>Weekly Transformation Journal Reminder</title>
-      </head>
-      <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <div style="background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); padding: 30px; border-radius: 10px 10px 0 0;">
-          <h1 style="color: white; margin: 0;">📓 Transformation Journal Reminder</h1>
-          <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0;">Your weekly reflection check-in</p>
-        </div>
+    const emailHtml = `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background:#f0f2f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="max-width:600px;margin:0 auto;padding:20px;">
+    <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+      
+      <!-- Hero Header -->
+      <div style="background:linear-gradient(135deg,#92400e 0%,#b45309 40%,#f59e0b 100%);padding:40px 32px;text-align:center;">
+        <div style="display:inline-block;width:64px;height:64px;background:rgba(255,255,255,0.15);border-radius:20px;line-height:64px;font-size:32px;margin-bottom:16px;border:2px solid rgba(255,255,255,0.25);">📓</div>
+        <h1 style="margin:0;font-size:24px;color:#fff;font-weight:800;">Transformation Journal</h1>
+        <p style="margin:8px 0 0;color:rgba(255,255,255,0.8);font-size:14px;">Your weekly reflection check-in</p>
+      </div>
+      
+      <div style="padding:32px;">
+        <p style="color:#4b5563;font-size:15px;margin:0 0 20px;line-height:1.6;">
+          Hi <strong style="color:#92400e;">${safeName}</strong>,
+        </p>
+        <p style="color:#4b5563;font-size:15px;margin:0 0 28px;line-height:1.6;">
+          It's ${safeDay} — time for your weekly transformation journal entry! Taking a few minutes to reflect on your barriers and actions can accelerate your leadership growth.
+        </p>
         
-        <div style="background: #f9fafb; padding: 30px; border-radius: 0 0 10px 10px;">
-          <p>Hi ${safeName},</p>
-          
-          <p>It's ${safeDay} - time for your weekly transformation journal entry! Taking a few minutes to reflect on your barriers and actions can accelerate your leadership growth.</p>
-          
-          <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 20px 0;">
-            <strong>Remember the Bridge to Action™ Framework:</strong><br>
-            Transform your <span style="color: #dc2626;">I CAN'T™</span> barriers into <span style="color: #16a34a;">I WILL™</span> actions!
-          </div>
-          
-          <h3 style="color: #1f2937;">This Week's Reflection Questions:</h3>
-          <ul style="color: #4b5563;">
-            <li><strong>Barrier:</strong> What held you back this week?</li>
-            <li><strong>Action:</strong> What step did you take to overcome it?</li>
-            <li><strong>Reflection:</strong> What did you learn from this experience?</li>
-          </ul>
-          
-          <div style="text-align: center; margin-top: 30px;">
-            <a href="https://focusdrivencompliance.lovable.app/leader-clarity" 
-               style="display: inline-block; background: linear-gradient(135deg, #f59e0b, #ea580c); color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-              Open My Journal
-            </a>
-          </div>
-          
-          <p style="margin-top: 30px; color: #6b7280; font-size: 14px;">
-            <strong>I CAN'T™ → Bridge to Action™ → I WILL™</strong><br>
-            <em>Inaction, Cost, Authority, Need, Trust</em> → <em>Intention, Worthiness, Integrity, Learning, Leverage</em>
-          </p>
-          
-          <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;">
-          
-          <p style="color: #6b7280; font-size: 12px;">
-            This reminder was sent because you enabled weekly journal reminders.
-            <br>To disable reminders, visit your journal settings in the app.
-          </p>
+        <!-- Bridge to Action Framework -->
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:linear-gradient(135deg,#fefce8,#fef9c3);border-radius:14px;border:1px solid #fde68a;margin-bottom:28px;overflow:hidden;">
+          <tr>
+            <td style="width:6px;background:linear-gradient(180deg,#f59e0b,#ea580c);"></td>
+            <td style="padding:20px;">
+              <table cellpadding="0" cellspacing="0" border="0"><tr>
+                <td style="width:40px;height:40px;background:linear-gradient(135deg,#f59e0b,#ea580c);border-radius:50%;text-align:center;line-height:40px;font-size:20px;">🌉</td>
+                <td style="padding-left:14px;">
+                  <div style="font-weight:700;color:#92400e;font-size:15px;margin-bottom:4px;">Bridge to Action™ Framework</div>
+                  <div style="color:#a16207;font-size:14px;line-height:1.5;">
+                    Transform your <span style="background:#fef2f2;color:#dc2626;padding:2px 8px;border-radius:4px;font-weight:700;">I CAN'T™</span> barriers into <span style="background:#f0fdf4;color:#16a34a;padding:2px 8px;border-radius:4px;font-weight:700;">I WILL™</span> actions!
+                  </div>
+                </td>
+              </tr></table>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Reflection Questions -->
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom:28px;">
+          <tr><td style="padding-bottom:14px;">
+            <table cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="width:40px;height:40px;background:linear-gradient(135deg,#7c3aed,#6d28d9);border-radius:12px;text-align:center;line-height:40px;font-size:20px;">🤔</td>
+              <td style="padding-left:12px;font-size:17px;font-weight:700;color:#1f2937;">This Week's Reflection</td>
+            </tr></table>
+          </td></tr>
+          <tr><td>
+            <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+              <tr>
+                <td style="padding:16px 20px;border-bottom:1px solid #f3f4f6;">
+                  <table cellpadding="0" cellspacing="0" border="0"><tr>
+                    <td style="width:28px;height:28px;background:#fef2f2;border-radius:50%;text-align:center;line-height:28px;font-size:14px;">🔴</td>
+                    <td style="padding-left:12px;">
+                      <div style="font-weight:600;color:#1f2937;font-size:14px;">Barrier</div>
+                      <div style="color:#6b7280;font-size:13px;margin-top:2px;">What held you back this week?</div>
+                    </td>
+                  </tr></table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 20px;border-bottom:1px solid #f3f4f6;">
+                  <table cellpadding="0" cellspacing="0" border="0"><tr>
+                    <td style="width:28px;height:28px;background:#f0fdf4;border-radius:50%;text-align:center;line-height:28px;font-size:14px;">🟢</td>
+                    <td style="padding-left:12px;">
+                      <div style="font-weight:600;color:#1f2937;font-size:14px;">Action</div>
+                      <div style="color:#6b7280;font-size:13px;margin-top:2px;">What step did you take to overcome it?</div>
+                    </td>
+                  </tr></table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 20px;">
+                  <table cellpadding="0" cellspacing="0" border="0"><tr>
+                    <td style="width:28px;height:28px;background:#eff6ff;border-radius:50%;text-align:center;line-height:28px;font-size:14px;">💎</td>
+                    <td style="padding-left:12px;">
+                      <div style="font-weight:600;color:#1f2937;font-size:14px;">Reflection</div>
+                      <div style="color:#6b7280;font-size:13px;margin-top:2px;">What did you learn from this experience?</div>
+                    </td>
+                  </tr></table>
+                </td>
+              </tr>
+            </table>
+          </td></tr>
+        </table>
+
+        <!-- CTA -->
+        <div style="text-align:center;margin-bottom:28px;">
+          <a href="https://dodd-compliance-compass.lovable.app/leader-clarity" 
+             style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#ea580c);color:white;padding:16px 40px;text-decoration:none;border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(245,158,11,0.4);">
+            Open My Journal →
+          </a>
+          <p style="margin:12px 0 0;font-size:12px;color:#9ca3af;">Takes just 5 minutes to reflect & grow</p>
         </div>
-      </body>
-      </html>
-    `;
+
+        <!-- ICANT → IWILL Framework -->
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:linear-gradient(135deg,#f8fafc,#f1f5f9);border-radius:12px;border:1px solid #e2e8f0;">
+          <tr><td style="padding:18px 20px;text-align:center;">
+            <div style="font-size:13px;color:#64748b;line-height:1.6;">
+              <strong style="color:#dc2626;">I CAN'T™</strong> → <strong style="color:#f59e0b;">Bridge to Action™</strong> → <strong style="color:#16a34a;">I WILL™</strong>
+            </div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:6px;">
+              <em>Inaction, Cost, Authority, Need, Trust</em> → <em>Intention, Worthiness, Integrity, Learning, Leverage</em>
+            </div>
+          </td></tr>
+        </table>
+      </div>
+
+      <!-- Footer -->
+      <div style="background:linear-gradient(135deg,#f8fafc,#f1f5f9);padding:24px 32px;border-top:1px solid #e5e7eb;text-align:center;">
+        <div style="display:inline-block;width:32px;height:32px;background:linear-gradient(135deg,#1e56c1,#1e3a5f);border-radius:8px;line-height:32px;font-size:16px;margin-bottom:10px;">⚡</div>
+        <p style="margin:0;font-size:12px;color:#9ca3af;">FocusOS™ by Focused & Driven Compliance Group</p>
+        <p style="margin:6px 0 0;font-size:11px;color:#cbd5e1;">You're receiving this because you enabled weekly journal reminders.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
 
     await sendEmail(email, "📓 Weekly Transformation Journal Reminder", emailHtml);
     console.log(`Journal reminder sent successfully to ${email}`);
