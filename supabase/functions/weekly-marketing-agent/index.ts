@@ -348,7 +348,7 @@ serve(async (req) => {
         const batch = pending.slice(i, i + 10);
         await Promise.allSettled(batch.map(async (r) => {
           try {
-            await resend.emails.send({ from: "FocusOS™ <notifications@compliancecompassapp.com>", to: [r.email], subject: emailContent.subject, html: emailHtml });
+            await resend.emails.send({ from: "FocusOS™ <notifications@focusOSapp.com>", to: [r.email], subject: emailContent.subject, html: emailHtml });
             await supabase.from("email_campaign_recipients").update({ status: "sent", sent_at: new Date().toISOString() }).eq("id", r.id);
             sentCount++;
           } catch (e: unknown) {

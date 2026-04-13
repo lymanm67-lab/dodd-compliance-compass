@@ -74,7 +74,7 @@ serve(async (req: Request) => {
     if (test_email) {
       const resendTest = new Resend(Deno.env.get("RESEND_API_KEY"));
       await resendTest.emails.send({
-        from: "FocusOS™ <notifications@compliancecompassapp.com>",
+        from: "FocusOS™ <notifications@focusOSapp.com>",
         to: [test_email],
         subject: "As promised — your replay + free FocusOS access 🎁",
         html: buildEmailHtml(null),
@@ -110,7 +110,7 @@ serve(async (req: Request) => {
     for (const reg of registrants) {
       try {
         await resend.emails.send({
-          from: "FocusOS™ <notifications@compliancecompassapp.com>",
+          from: "FocusOS™ <notifications@focusOSapp.com>",
           to: [reg.email],
           subject: "As promised — your replay + free FocusOS access 🎁",
           html: buildEmailHtml(reg.name),

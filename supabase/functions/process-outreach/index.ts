@@ -199,7 +199,7 @@ serve(async (req: Request) => {
           if (!resendKey) throw new Error("RESEND_API_KEY not configured");
           const resend = new Resend(resendKey);
           await resend.emails.send({
-            from: "FocusOS™ <notifications@compliancecompassapp.com>",
+            from: "FocusOS™ <notifications@focusOSapp.com>",
             to: [lead.email],
             subject: replaceTags(step.subject) || "Follow-up from FocusOS™",
             html: replaceTags(step.body) || "",
