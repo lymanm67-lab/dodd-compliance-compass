@@ -175,9 +175,9 @@ Deno.serve(async (req) => {
     }
 
     const emailResponse = await resend.emails.send({
-      from: "FocusOS™ <notifications@focuseddrivencompliance.com>",
+      from: "FocusOS™ <notifications@focusOSapp.com>",
       to: [client_email],
-      cc: ["lymanm67@gmail.com"],
+      cc: ["info@focuseddriven.com"],
       subject,
       html: emailHtml,
     });
