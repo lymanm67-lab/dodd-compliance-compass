@@ -519,6 +519,47 @@ export default function CoachingRoomPage() {
                 )}>
                   {isCoach ? "🎓 Coach View" : "📚 Client View"}
                 </Badge>
+                {/* Live status indicator */}
+                <Badge
+                  className={cn(
+                    "border-0 backdrop-blur-sm gap-1.5 flex items-center",
+                    sessionNote?.zoom_meeting_url
+                      ? "bg-emerald-400/30 text-emerald-100"
+                      : "bg-white/15 text-white/80"
+                  )}
+                  title={
+                    sessionNote?.updated_at
+                      ? `Last started: ${new Date(sessionNote.updated_at).toLocaleString()}`
+                      : "No session activity yet"
+                  }
+                >
+                  <span className="relative flex h-2 w-2">
+                    {sessionNote?.zoom_meeting_url && (
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+                    )}
+                    <span
+                      className={cn(
+                        "relative inline-flex rounded-full h-2 w-2",
+                        sessionNote?.zoom_meeting_url ? "bg-emerald-300" : "bg-white/50"
+                      )}
+                    />
+                  </span>
+                  {sessionNote?.zoom_meeting_url ? "Zoom Live" : "Zoom Not Set"}
+                  {sessionNote?.updated_at && (
+                    <span className="text-[10px] opacity-80 ml-1 hidden sm:inline">
+                      · started {(() => {
+                        const diff = Date.now() - new Date(sessionNote.updated_at!).getTime();
+                        const mins = Math.floor(diff / 60000);
+                        if (mins < 1) return "just now";
+                        if (mins < 60) return `${mins}m ago`;
+                        const hrs = Math.floor(mins / 60);
+                        if (hrs < 24) return `${hrs}h ago`;
+                        const days = Math.floor(hrs / 24);
+                        return `${days}d ago`;
+                      })()}
+                    </span>
+                  )}
+                </Badge>
               </div>
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{session.title}</h1>
               <p className="text-blue-100 text-sm mt-1">
