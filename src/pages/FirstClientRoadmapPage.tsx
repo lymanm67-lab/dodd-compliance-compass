@@ -9,6 +9,7 @@ import { useProviderType } from "@/hooks/useProviderType";
 import { PROVIDER_TYPE_CONFIG } from "@/constants/providerTypes";
 import { getRoadmapForProvider } from "@/data/firstClientRoadmap";
 import { Helmet } from "react-helmet-async";
+import { AdminOnly } from "@/components/AdminOnly";
 
 export default function FirstClientRoadmapPage() {
   const { providerType } = useProviderType();
@@ -160,11 +161,13 @@ export default function FirstClientRoadmapPage() {
               <p className="font-semibold text-foreground">Need a printable version?</p>
               <p className="text-sm text-muted-foreground">Download the full 30-day roadmap as a document to share with your team.</p>
             </div>
-            <Button variant="outline" size="sm" className="gap-2 shrink-0" asChild>
-              <a href="/admin/onboarding-guide" target="_blank">
-                <Download className="h-4 w-4" /> View Guides
-              </a>
-            </Button>
+            <AdminOnly>
+              <Button variant="outline" size="sm" className="gap-2 shrink-0" asChild>
+                <a href="/admin/onboarding-guide" target="_blank">
+                  <Download className="h-4 w-4" /> View Guides
+                </a>
+              </Button>
+            </AdminOnly>
           </CardContent>
         </Card>
       </div>
