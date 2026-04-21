@@ -430,6 +430,22 @@ export default function CoachingRoomPage() {
 
             {/* Action buttons on the right */}
             <div className="flex gap-2 ml-auto flex-wrap">
+              <Button
+                size="sm"
+                onClick={() => {
+                  if (sessionNote?.zoom_meeting_url) {
+                    window.open(sessionNote.zoom_meeting_url, "_blank");
+                  } else if (isCoach) {
+                    openZoomDialog();
+                  } else {
+                    toast.info("Your coach hasn't started the live session yet.");
+                  }
+                }}
+                className="gap-1.5 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white border-0 shadow-lg animate-pulse"
+              >
+                <Video className="h-3.5 w-3.5" /> Enter Live Coaching Now
+              </Button>
+
               {sessionNote?.zoom_meeting_url ? (
                 <Button
                   size="sm"
@@ -443,6 +459,7 @@ export default function CoachingRoomPage() {
                   <Video className="h-3.5 w-3.5" /> Generate Zoom Link
                 </Button>
               ) : null}
+
 
               {isCoach && (
                 shareActive ? (
