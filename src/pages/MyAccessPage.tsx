@@ -224,6 +224,45 @@ export default function MyAccessPage() {
         </CardContent>
       </Card>
 
+      {/* Recent admin access attempts */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <History className="h-5 w-5" /> Recent admin access attempts
+          </CardTitle>
+          <CardDescription>
+            Logged automatically when this account tries to open an admin-only
+            page. Visible only to you and FocusOS administrators.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {!attempts || attempts.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No admin access attempts recorded for your account.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {attempts.map((a) => (
+                <div
+                  key={a.id}
+                  className="flex items-start justify-between gap-3 rounded-md border bg-card px-3 py-2 text-sm"
+                >
+                  <div className="min-w-0">
+                    <div className="font-mono text-xs truncate">{a.attempted_path}</div>
+                    <div className="text-xs text-muted-foreground">
+                      Reason: {a.reason}
+                    </div>
+                  </div>
+                  <span className="text-xs text-muted-foreground shrink-0">
+                    {new Date(a.created_at).toLocaleString()}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Module permissions */}
       <Card>
         <CardHeader>
