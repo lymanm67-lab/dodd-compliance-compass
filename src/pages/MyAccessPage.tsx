@@ -153,21 +153,6 @@ export default function MyAccessPage() {
               value={new Date(enterprise.expires_at).toLocaleString()}
             />
           )}
-          <Row
-            label="Subscription tier"
-            value={subscription?.subscription_tier ?? "—"}
-          />
-          <Row
-            label="Stripe subscribed"
-            value={subscription?.subscribed ? "Yes" : "No"}
-            ok={!!subscription?.subscribed}
-          />
-          {subscription?.subscription_end && (
-            <Row
-              label="Subscription end"
-              value={new Date(subscription.subscription_end).toLocaleString()}
-            />
-          )}
         </CardContent>
       </Card>
 
