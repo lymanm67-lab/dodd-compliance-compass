@@ -102,11 +102,11 @@ const MAIN_CATEGORIES = [
     gradientTo: "to-indigo-500/10",
     badgeBg: "bg-blue-500/20",
     badgeText: "text-blue-300",
-    topics: ["employee-evaluations", "investigations", "due-process", "documentation"],
+    topics: ["employee-evaluations", "documentation", "investigations", "due-process", "file-management"],
     highlights: [
       { icon: ClipboardCheck, label: "Evaluations", color: "text-blue-400" },
       { icon: FileCheck, label: "Documentation", color: "text-indigo-400" },
-      { icon: Scale, label: "Due Process", color: "text-cyan-400" }
+      { icon: Scale, label: "Due Process & Records", color: "text-cyan-400" }
     ]
   },
   {
@@ -169,6 +169,7 @@ const TOPIC_FORM_MAPPING: Record<string, { category: "hiring" | "performance" | 
   "investigations": [{ category: "performance", label: "Documentation Forms" }],
   "due-process": [{ category: "performance", label: "Discipline Forms" }],
   "documentation": [{ category: "performance", label: "Documentation Forms" }],
+  "file-management": [{ category: "performance", label: "Records & Retention Forms" }],
   "hr-policies": [{ category: "policy", label: "Policy Templates" }],
   "sop-creation": [{ category: "policy", label: "Policy Templates" }],
   "termination": [{ category: "policy", label: "Separation Forms" }]
