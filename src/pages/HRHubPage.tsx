@@ -63,6 +63,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { SEOHead } from "@/components/SEOHead";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
+import { useAuth } from "@/hooks/useAuth";
 
 // Basic topics available at Professional tier
 const BASIC_TOPICS = ["background-checks", "recruiting", "interviewing", "hr-policies"];
