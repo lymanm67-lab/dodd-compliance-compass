@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { Helmet } from "react-helmet-async";
+import { useCoachingSessionReminders } from "@/hooks/useCoachingSessionReminders";
 
 interface SessionWithNotes {
   id: string;
