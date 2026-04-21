@@ -175,15 +175,24 @@ Deno.serve(async (req) => {
     }
 
     const emailResponse = await resend.emails.send({
-      from: "FocusOS™ <notifications@focusOSapp.com>",
+      from: "FocusOS™ <notifications@notify.montgomerytrustvault.com>",
       to: [client_email],
-      cc: ["info@focuseddriven.com"],
+      cc: ["info@focuseddriven.com", "lymanm67@gmail.com"],
       subject,
       html: emailHtml,
     });
 
+    if ((emailResponse as any)?.error) {
+      console.error("Resend error:", (emailResponse as any).error);
+      return new Response(
+        JSON.stringify({ success: false, error: (emailResponse as any).error }),
+        { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    console.log("Email sent successfully:", emailResponse?.data?.id || emailResponse?.id);
     return new Response(
-      JSON.stringify({ success: true, email_id: emailResponse?.id }),
+      JSON.stringify({ success: true, email_id: emailResponse?.data?.id || emailResponse?.id }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (error) {
