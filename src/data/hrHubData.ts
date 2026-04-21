@@ -1202,16 +1202,37 @@ export interface QuickReferenceItem {
 
 export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickReferenceItem)[]; note?: string; references?: { label: string; url: string }[]; collapsible?: boolean }> = [
   {
-    title: "Investigation Timeline",
+    title: "Step 1: Background Checks Timeline",
+    items: [
+      { text: "Before hire: BCI/FBI fingerprint submission", reference: "OAC 5123-2-02", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" },
+      { text: "Within 30 days: Rapback enrollment", reference: "Ohio AG Rapback", referenceUrl: "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck/Retained-Applicant-Fingerprint-Database-(Rapback)" },
+      { text: "Ongoing: Monitor for Rapback alerts", reference: "BCI Portal", referenceUrl: "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck" },
+      { text: "Per policy: Renewal background checks", reference: "OAC 5123-2-02", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" }
+    ]
+  },
+  {
+    title: "Step 2: New Hire Checklist",
+    items: [
+      "Offer letter signed & returned",
+      { text: "Background check cleared (BCI/FBI)", reference: "WebCheck", referenceUrl: "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck" },
+      { text: "I-9 completed within 3 business days", reference: "USCIS I-9", referenceUrl: "https://www.uscis.gov/i-9" },
+      { text: "W-4 and state tax forms completed", reference: "IRS W-4", referenceUrl: "https://www.irs.gov/forms-pubs/about-form-w-4" },
+      "Direct deposit authorization",
+      "Emergency contact information",
+      { text: "Orientation training scheduled", reference: "DODD DSP", referenceUrl: "https://dodd.ohio.gov/forms-and-rules/training" }
+    ]
+  },
+  {
+    title: "Step 3: Investigation Timeline",
     items: [
       "Day 1: Receive complaint, secure evidence, separate parties if needed",
       "Day 2-5: Interview complainant, respondent, and witnesses",
       "Day 6-8: Review documentation, assess credibility, reach conclusions",
-      "Day 9-10: Document findings, determine action, communicate results"
+      { text: "Day 9-10: Document findings, determine action, communicate results", reference: "OAC 5123-17-02", referenceUrl: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" }
     ]
   },
   {
-    title: "Progressive Discipline Steps",
+    title: "Step 4: Progressive Discipline Steps",
     items: [
       "Step 1: Verbal Coaching (documented)",
       "Step 2: Memo of Expectations (MOE)",
@@ -1222,28 +1243,7 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
     note: "Verbal Coaching and MOE do NOT go into the employee's personnel file. Only Written Warning, Final Warning, and Termination documentation are placed in the permanent file. Written and Final Warnings are active for 12 months—they remain in the file but cannot be used against an employee for promotions, transfers, or pay increases after that period. Exception: Serious offenses (violence, harassment, etc.) remain active for the duration of employment."
   },
   {
-    title: "Background Check Timeline",
-    items: [
-      "Before hire: BCI/FBI fingerprint submission",
-      "Within 30 days: Rapback enrollment",
-      "Ongoing: Monitor for Rapback alerts",
-      "Per policy: Renewal background checks"
-    ]
-  },
-  {
-    title: "New Hire Checklist",
-    items: [
-      "Offer letter signed & returned",
-      "Background check cleared (BCI/FBI)",
-      "I-9 completed within 3 business days",
-      "W-4 and state tax forms completed",
-      "Direct deposit authorization",
-      "Emergency contact information",
-      "Orientation training scheduled"
-    ]
-  },
-  {
-    title: "Exit Interview Essentials",
+    title: "Step 5: Exit Interview Essentials",
     items: [
       "Conduct interview during notice period",
       "Ask about reasons for leaving",
@@ -1254,7 +1254,7 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
     ]
   },
   {
-    title: "Record Retention Requirements",
+    title: "Step 6: Record Retention Requirements",
     items: [
       "Personnel Files: 7 years after separation",
       "Background Checks: 7 years (store separately)",

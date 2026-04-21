@@ -554,7 +554,7 @@ export default function HRHubPage() {
             <div className="grid md:grid-cols-3 gap-3">
               {HR_QUICK_REFERENCE.map((guide, idx) => {
                 // Special styling for Record Retention Requirements
-                const isRecordRetention = guide.title === "Record Retention Requirements";
+                const isRecordRetention = guide.title.includes("Record Retention");
                 const colors = ["text-emerald-400", "text-blue-400", "text-violet-400", "text-amber-400", "text-cyan-400", "text-rose-400"];
                 const bgColors = ["bg-emerald-500/10", "bg-blue-500/10", "bg-violet-500/10", "bg-amber-500/10", "bg-cyan-500/10", "bg-rose-500/10"];
                 const cardColor = isRecordRetention ? "text-orange-400" : colors[idx % colors.length];
