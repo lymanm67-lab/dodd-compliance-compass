@@ -194,6 +194,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "Aetna Better Health of Ohio",
     portalUrl: "https://www.aetnabetterhealth.com/ohio/providers",
     enrollmentUrl: "https://www.aetnabetterhealth.com/ohio/providers/join-network",
+    enrollmentPaths: [
+      {
+        label: "Join the Network",
+        url: "https://www.aetnabetterhealth.com/ohio/providers/join-network",
+        description: "Submit the Network Interest Form for Ohio Medicaid providers",
+      },
+      {
+        label: "Availity Portal Setup",
+        url: "https://apps.availity.com/availity/web/public.elegant.registration",
+        description: "Create your Availity account for claims, eligibility, and authorizations",
+      },
+      {
+        label: "Behavioral Health",
+        url: "https://www.aetnabetterhealth.com/ohio/providers/join-network",
+        description: "Mental health and substance use treatment provider enrollment",
+      },
+    ],
     phone: "1-855-364-0974",
     email: "OHContracting@aetna.com",
     timeline: "60–90 days",
