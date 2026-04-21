@@ -220,6 +220,7 @@ export const navCategories: NavCategory[] = [
       { href: "/admin/ab-testing", label: "A/B Testing", icon: Activity, iconColor: "text-amber-400" },
       { href: "/admin/funnel", label: "Funnel", icon: FolderOpen, iconColor: "text-cyan-400" },
       { href: "/admin/role-config", label: "Role Config", icon: Shield, iconColor: "text-red-400" },
+      { href: "/admin/role-audit-log", label: "Role Audit Log", icon: History, iconColor: "text-amber-400" },
       { href: "/coaching-manager", label: "Coaching Manager", icon: GraduationCap, iconColor: "text-amber-400" },
       { href: "/api-docs", label: "API Docs", icon: Code, iconColor: "text-violet-400" },
       { href: "/app-store-readiness", label: "App Store", icon: AppWindow, iconColor: "text-blue-400" },
