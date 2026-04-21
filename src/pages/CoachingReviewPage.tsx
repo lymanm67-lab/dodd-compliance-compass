@@ -58,6 +58,7 @@ const CoachingReviewPage = () => {
   const { enrollmentId } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
+  useCoachingSessionReminders();
   const [sessions, setSessions] = useState<SessionWithNotes[]>([]);
   const [enrollment, setEnrollment] = useState<any>(null);
   const [loading, setLoading] = useState(true);
