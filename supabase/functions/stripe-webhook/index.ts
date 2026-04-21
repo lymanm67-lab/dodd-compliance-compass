@@ -17,6 +17,61 @@ const logStep = (step: string, details?: any) => {
   console.log(`[STRIPE-WEBHOOK] ${step}${detailsStr}`);
 };
 
+/**
+ * Grant Enterprise-level access to a paid user by upserting an active row
+ * in `consulting_clients`. This is the canonical "paid user" gate used by
+ * `check-subscription` (returns tier: "enterprise" when active).
+ *
+ * - No admin role is granted.
+ * - Triggered for ANY paid Stripe subscription tier.
+ * - Idempotent: safe to call repeatedly; updates expires_at to match the
+ *   current Stripe period end.
+ */
+async function grantEnterpriseAccessByEmail(
+  email: string,
+  expiresAtISO: string | null,
+  source: string,
+) {
+  if (!email) return;
+  // Find the auth user by email
+  const { data: usersList, error: listErr } = await supabase.auth.admin.listUsers();
+  if (listErr) {
+    logStep("grantEnterpriseAccess: listUsers failed", { error: listErr.message });
+    return;
+  }
+  const authUser = usersList.users.find(
+    (u) => u.email?.toLowerCase() === email.toLowerCase(),
+  );
+  if (!authUser) {
+    logStep("grantEnterpriseAccess: no auth user yet for email (will rely on check-subscription)", { email });
+    return;
+  }
+
+  const { error: upsertErr } = await supabase
+    .from("consulting_clients")
+    .upsert(
+      {
+        user_id: authUser.id,
+        is_active: true,
+        granted_at: new Date().toISOString(),
+        expires_at: expiresAtISO,
+        notes: `Auto-granted Enterprise access from ${source}`,
+      },
+      { onConflict: "user_id" },
+    );
+
+  if (upsertErr) {
+    logStep("grantEnterpriseAccess: upsert failed", { error: upsertErr.message, email });
+  } else {
+    logStep("grantEnterpriseAccess: upserted consulting_clients row", {
+      email,
+      userId: authUser.id,
+      expiresAtISO,
+      source,
+    });
+  }
+}
+
 serve(async (req) => {
   const signature = req.headers.get("stripe-signature");
   const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
