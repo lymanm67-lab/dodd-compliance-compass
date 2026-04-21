@@ -130,21 +130,11 @@ export const navCategories: NavCategory[] = [
       { href: "/digital-labor", label: "2. Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
       { href: "/site-prep", label: "3. Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
 
-      // Finance & People
+      // Finance
       { href: "/billing", label: "1. Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
       { href: "/payroll-processing", label: "2. Payroll Processing", icon: Wallet, iconColor: "text-green-400", tier: "professional", group: "Business" },
       { href: "/expenses", label: "3. Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Business" },
-      { href: "/hr-hub", label: "4. HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Business" },
-      { href: "/employee-portal", label: "5. Employee Portal", icon: UserCheck, iconColor: "text-sky-400", tier: "growth", group: "Business" },
-      { href: "/benefits-admin", label: "6. Benefits Admin", icon: HeartPulse, iconColor: "text-rose-400", tier: "professional", group: "Business" },
-      { href: "/e-signatures", label: "7. E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional", group: "Business" },
-      { href: "/onboarding-workflows", label: "8. Onboarding", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional", group: "Business" },
-      { href: "/employee-records", label: "9. Employee Records", icon: Users, iconColor: "text-blue-400", tier: "growth", group: "Business" },
-      { href: "/pto-management", label: "10. PTO & Leave", icon: Calendar, iconColor: "text-sky-400", tier: "growth", group: "Business" },
-      { href: "/performance-reviews", label: "11. Performance Reviews", icon: Award, iconColor: "text-amber-400", tier: "professional", group: "Business" },
-      { href: "/org-chart", label: "12. Org Chart", icon: Users, iconColor: "text-indigo-400", tier: "growth", group: "Business" },
-      { href: "/native-integrations", label: "13. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
-      { href: "https://www.focusoshr.com", label: "14. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Business" },
+      { href: "/native-integrations", label: "4. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
 
       // Daily Tools
       { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
