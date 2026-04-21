@@ -757,7 +757,10 @@ export default function HRHubPage() {
                   </div>
                 );
               })}
-            </div>
+                  </div>
+                </>
+              );
+            })()}
           </CardContent>
         </Card>
 
