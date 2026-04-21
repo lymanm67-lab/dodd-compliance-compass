@@ -156,6 +156,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "UnitedHealthcare Community Plan",
     portalUrl: "https://www.uhccommunityplan.com/oh/providers",
     enrollmentUrl: "https://www.uhcprovider.com/en/new-user.html",
+    enrollmentPaths: [
+      {
+        label: "Request Participation",
+        url: "https://www.uhcprovider.com/en/resource-library/join-our-network/medicaid-cs-join.html",
+        description: "Start a new Medicaid network participation request via UHC's Join Our Network tool",
+      },
+      {
+        label: "Create One Healthcare ID",
+        url: "https://www.uhcprovider.com/en/new-user.html",
+        description: "Required portal account before submitting credentialing or claims",
+      },
+      {
+        label: "Community & State (Medicaid)",
+        url: "https://www.uhccommunityplan.com/oh/providers",
+        description: "Ohio Community Plan provider resources, rates, and policies",
+      },
+    ],
     phone: "1-800-895-2017",
     timeline: "60–90 days",
     prerequisites: [
