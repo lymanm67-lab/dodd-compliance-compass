@@ -566,32 +566,76 @@ export default function HRHubPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="pt-0">
-            {/* Clickable Table of Contents */}
-            <div className="mb-4 pb-3 border-b border-white/10">
-              <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-2">Jump to</p>
-              <div className="flex flex-wrap gap-1.5">
-                {HR_QUICK_REFERENCE.map((guide, idx) => {
-                  const isRR = guide.title.includes("Record Retention");
-                  const tocColors = ["text-emerald-400 hover:bg-emerald-500/20 border-emerald-500/30", "text-blue-400 hover:bg-blue-500/20 border-blue-500/30", "text-violet-400 hover:bg-violet-500/20 border-violet-500/30", "text-amber-400 hover:bg-amber-500/20 border-amber-500/30", "text-cyan-400 hover:bg-cyan-500/20 border-cyan-500/30", "text-rose-400 hover:bg-rose-500/20 border-rose-500/30"];
-                  const chipColor = isRR ? "text-orange-400 hover:bg-orange-500/20 border-orange-500/30" : tocColors[idx % tocColors.length];
-                  return (
-                    <a
-                      key={idx}
-                      href={`#qr-step-${idx + 1}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById(`qr-step-${idx + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                      }}
-                      className={cn("text-[11px] px-2.5 py-1 rounded-full border bg-white/5 transition-colors", chipColor)}
-                    >
-                      {guide.title}
-                    </a>
-                  );
-                })}
-              </div>
+            {/* Search box */}
+            <div className="mb-3 relative">
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
+              <input
+                type="text"
+                value={qrSearch}
+                onChange={(e) => setQrSearch(e.target.value)}
+                placeholder='Search guides — try "I-9", "Rapback", "training"…'
+                className="w-full bg-white/5 border border-white/10 rounded-md text-xs pl-8 pr-8 py-2 text-white placeholder:text-muted-foreground focus:outline-none focus:border-cyan-500/50"
+                aria-label="Search Quick Reference Guides"
+              />
+              {qrSearch && (
+                <button
+                  onClick={() => setQrSearch("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-white"
+                  aria-label="Clear search"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
-            <div className="grid md:grid-cols-3 gap-3">
-              {HR_QUICK_REFERENCE.map((guide, idx) => {
+            {(() => {
+              const q = qrSearch.trim().toLowerCase();
+              const matchText = (s: string) => s.toLowerCase().includes(q);
+              const itemText = (item: any) => (typeof item === 'object' ? item.text : item) as string;
+              const guideMatches = (g: typeof HR_QUICK_REFERENCE[number]) => {
+                if (!q) return true;
+                if (matchText(g.title)) return true;
+                if (g.note && matchText(g.note)) return true;
+                if (g.items.some((it) => matchText(itemText(it)))) return true;
+                if (g.references?.some((r) => matchText(r.label))) return true;
+                return false;
+              };
+              const filteredIndices = HR_QUICK_REFERENCE
+                .map((g, i) => ({ g, i }))
+                .filter(({ g }) => guideMatches(g));
+
+              return (
+                <>
+                  {/* Clickable Table of Contents */}
+                  <div className="mb-4 pb-3 border-b border-white/10">
+                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-2">
+                      {q ? `${filteredIndices.length} match${filteredIndices.length === 1 ? '' : 'es'}` : 'Jump to'}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {filteredIndices.map(({ g: guide, i: idx }) => {
+                        const isRR = guide.title.includes("Record Retention");
+                        const tocColors = ["text-emerald-400 hover:bg-emerald-500/20 border-emerald-500/30", "text-blue-400 hover:bg-blue-500/20 border-blue-500/30", "text-violet-400 hover:bg-violet-500/20 border-violet-500/30", "text-amber-400 hover:bg-amber-500/20 border-amber-500/30", "text-cyan-400 hover:bg-cyan-500/20 border-cyan-500/30", "text-rose-400 hover:bg-rose-500/20 border-rose-500/30"];
+                        const chipColor = isRR ? "text-orange-400 hover:bg-orange-500/20 border-orange-500/30" : tocColors[idx % tocColors.length];
+                        return (
+                          <a
+                            key={idx}
+                            href={`#qr-step-${idx + 1}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              document.getElementById(`qr-step-${idx + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }}
+                            className={cn("text-[11px] px-2.5 py-1 rounded-full border bg-white/5 transition-colors", chipColor)}
+                          >
+                            {guide.title}
+                          </a>
+                        );
+                      })}
+                      {filteredIndices.length === 0 && (
+                        <span className="text-[11px] text-muted-foreground italic">No guides match "{qrSearch}"</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="grid md:grid-cols-3 gap-3">
+                    {filteredIndices.map(({ g: guide, i: idx }) => {
                 // Special styling for Record Retention Requirements
                 const isRecordRetention = guide.title.includes("Record Retention");
                 const colors = ["text-emerald-400", "text-blue-400", "text-violet-400", "text-amber-400", "text-cyan-400", "text-rose-400"];
