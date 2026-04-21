@@ -26,6 +26,7 @@ import {
 import { useMCOCredentialing, MCOCredential, OHIO_MCOS } from "@/hooks/useMCOCredentialing";
 import { format, differenceInDays } from "date-fns";
 import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
+import { MCOEnrollmentSteps } from "@/components/credentialing/MCOEnrollmentSteps";
 import { DEMO_MCO_CREDENTIALS } from "@/data/odhOdjfsDemoData";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
