@@ -1,0 +1,460 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  ClipboardList,
+  Megaphone,
+  FileSearch,
+  Users,
+  ShieldCheck,
+  UserPlus,
+  TrendingUp,
+  AlertTriangle,
+  DoorOpen,
+  Play,
+  Pause,
+  Square,
+  CheckCircle2,
+} from "lucide-react";
+import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
+import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
+
+interface LifecycleStep {
+  id: string;
+  number: number;
+  title: string;
+  icon: typeof ClipboardList;
+  iconColor: string;
+  overview: string;
+  scenarios: string[];
+  pitfalls: string[];
+}
+
+const STEPS: LifecycleStep[] = [
+  {
+    id: "requirements",
+    number: 1,
+    title: "Job Requirements",
+    icon: ClipboardList,
+    iconColor: "text-sky-500",
+    overview:
+      "Define the role before you ever post it. Document essential functions, certifications (CPR, First Aid, BCI/FBI background eligibility), physical demands, and DODD-compliant qualifications. A clear job description is your first line of defense in any wrongful-hire or wrongful-termination claim.",
+    scenarios: [
+      "You need a DSP for a 24-hour group home — define overnight awake vs. sleep shift requirements upfront.",
+      "Adding a QIDP role — list the required bachelor's degree, one year of DD experience, and supervisory responsibilities.",
+      "Hiring for a waiver-only home — clarify that the candidate must complete DODD initial training within 30 days.",
+    ],
+    pitfalls: [
+      "Copying a generic job description from the internet without DODD-specific language.",
+      "Omitting physical requirements (lifting, transferring) that later become ADA disputes.",
+      "Failing to specify which certifications must be current at hire vs. obtained during onboarding.",
+    ],
+  },
+  {
+    id: "sourcing",
+    number: 2,
+    title: "Sourcing & Posting",
+    icon: Megaphone,
+    iconColor: "text-violet-500",
+    overview:
+      "Post to multiple channels — Indeed, ZipRecruiter, county DD board job pages, local community colleges, and your own referral program. Track source-of-hire to know which channels actually produce reliable DSPs vs. high-turnover noise.",
+    scenarios: [
+      "Launching a $250 referral bonus paid after 90 days of employment.",
+      "Partnering with a local nursing program for STNA-trained candidates.",
+      "Using a paid Indeed sponsored post for hard-to-fill overnight shifts.",
+    ],
+    pitfalls: [
+      "Discriminatory language (e.g., 'young, energetic') that violates EEOC guidelines.",
+      "Not tracking source-of-hire, so you keep paying for channels that don't convert.",
+      "Posting wages too low to compete with fast food or retail in your zip code.",
+    ],
+  },
+  {
+    id: "screening",
+    number: 3,
+    title: "Application Screening",
+    icon: FileSearch,
+    iconColor: "text-amber-500",
+    overview:
+      "Use a consistent rubric for every applicant. Screen for: completed application, valid driver's license (if driving clients), high school diploma/GED, no disqualifying convictions per ORC 5123.081, and reliable contact information. Document every yes/no decision.",
+    scenarios: [
+      "Auto-decline applicants who skip the criminal history disclosure question.",
+      "Flag candidates with gaps over 6 months for follow-up phone screens.",
+      "Move candidates who pre-qualify to a 15-minute phone screen within 48 hours.",
+    ],
+    pitfalls: [
+      "Inconsistent screening criteria across recruiters, leading to disparate impact claims.",
+      "Auto-rejecting based on a single arrest without checking ORC disqualification list.",
+      "Letting applications sit more than 5 days — top candidates get hired elsewhere.",
+    ],
+  },
+  {
+    id: "interviewing",
+    number: 4,
+    title: "Interviewing",
+    icon: Users,
+    iconColor: "text-emerald-500",
+    overview:
+      "Use behavioral, scenario-based questions tied directly to DSP duties. Have at least two interviewers when possible. Ask the same core questions of every candidate to defend hiring decisions if challenged. Document interview notes the same day.",
+    scenarios: [
+      "'Tell me about a time you de-escalated an upset person.' Score on STAR responses.",
+      "Working interview / shadow shift to observe interaction with individuals served.",
+      "Panel interview with QIDP and house manager for QIDP-track candidates.",
+    ],
+    pitfalls: [
+      "Asking illegal questions (age, marital status, disability, religion).",
+      "Skipping documentation — verbal-only interviews are indefensible in wrongful-termination suits.",
+      "Hiring on 'gut feel' instead of the rubric, creating inconsistent quality.",
+    ],
+  },
+  {
+    id: "background",
+    number: 5,
+    title: "Background Checks",
+    icon: ShieldCheck,
+    iconColor: "text-rose-500",
+    overview:
+      "DODD requires BCI and FBI fingerprint checks, abuser registry checks (Ohio Nurse Aide Registry, OIG, SAM.gov, sex offender registry), and a Database Review per OAC 5123-2-02. Re-check the abuser registries every 5 years. Never let a DSP work unsupervised before the BCI clears.",
+    scenarios: [
+      "BCI returns a hit — pull the disqualifying offense list and document the determination.",
+      "Out-of-state candidate — order both Ohio BCI and FBI prints; FBI takes 4-8 weeks.",
+      "Re-checking a 5-year employee on the abuser registry as part of annual compliance.",
+    ],
+    pitfalls: [
+      "Letting a new hire start direct care before BCI clears — automatic citation.",
+      "Forgetting the 5-year database re-check, common Tier 1 audit finding.",
+      "Not running SAM.gov exclusion check — Medicaid billing for an excluded employee triggers recoupment.",
+    ],
+  },
+  {
+    id: "onboarding",
+    number: 6,
+    title: "Onboarding",
+    icon: UserPlus,
+    iconColor: "text-cyan-500",
+    overview:
+      "Within the first 30 days complete: I-9, W-4, direct deposit, signed job description, employee handbook acknowledgment, HIPAA training, abuse/neglect/exploitation training, CPR/First Aid certification, and shadow shifts with a senior DSP. Issue a personnel file checklist.",
+    scenarios: [
+      "Day 1: paperwork, badge, handbook signing, HIPAA + ANE training.",
+      "Days 2-5: 16 hours of shadow shifts with a senior DSP, signed off on each ISP.",
+      "Day 30: 30-day check-in to verify all initial training is complete and documented.",
+    ],
+    pitfalls: [
+      "Missing I-9 within 3 business days of start — federal violation per employee.",
+      "Training completed but not documented in the personnel file — counts as not completed in audits.",
+      "Skipping the ISP-specific orientation, leading to incident reports in week one.",
+    ],
+  },
+  {
+    id: "performance",
+    number: 7,
+    title: "Performance Management",
+    icon: TrendingUp,
+    iconColor: "text-indigo-500",
+    overview:
+      "Conduct a 90-day review and at minimum an annual review thereafter. Tie reviews to objective metrics: attendance, documentation timeliness, ISP-goal completion, and incident-free days. Provide written feedback so corrective action later is defensible.",
+    scenarios: [
+      "90-day review with go/no-go decision before benefits eligibility.",
+      "Quarterly check-ins for any DSP with attendance issues or open coaching items.",
+      "Annual review tied to a merit-raise decision and renewed training plan.",
+    ],
+    pitfalls: [
+      "Only doing reviews when something goes wrong — pattern of selective documentation.",
+      "Vague feedback like 'needs to do better' instead of specific, measurable expectations.",
+      "Skipping the 90-day review and then trying to terminate at month 6 — much weaker case.",
+    ],
+  },
+  {
+    id: "corrective",
+    number: 8,
+    title: "Corrective Action",
+    icon: AlertTriangle,
+    iconColor: "text-orange-500",
+    overview:
+      "Use progressive discipline: verbal warning → written warning → final warning → termination. Skip steps only for gross misconduct (abuse, theft, falsifying documentation). Every step must be in writing, signed by the employee (or witnessed refusal), and placed in the personnel file.",
+    scenarios: [
+      "Three no-call-no-shows in 60 days — written warning with attendance plan.",
+      "Late documentation pattern — verbal warning followed by retraining sign-off.",
+      "Confirmed abuse allegation — immediate suspension pending investigation, no progressive steps.",
+    ],
+    pitfalls: [
+      "Verbal warning never documented — counts as if it never happened.",
+      "Inconsistent discipline across employees — creates discrimination liability.",
+      "Letting infractions slide for months, then 'piling on' at termination.",
+    ],
+  },
+  {
+    id: "termination",
+    number: 9,
+    title: "Termination & Offboarding",
+    icon: DoorOpen,
+    iconColor: "text-slate-500",
+    overview:
+      "Have a witness present. Provide final paycheck per Ohio law, COBRA paperwork, return of keys/badges/PPE. File the termination report with DODD if mandated abuse/neglect was substantiated. Update the abuser registry submission within required timeframes. Lock all system and EHR access same day.",
+    scenarios: [
+      "Voluntary resignation — exit interview, two-week notice acknowledged in writing.",
+      "Substantiated abuse — DODD MUI report filed, abuser registry submission within timeframe.",
+      "Layoff due to lost contract — separation agreement with severance and release.",
+    ],
+    pitfalls: [
+      "Not removing EHR/system access same day — HIPAA breach risk.",
+      "Failing to file DODD-required abuser registry submission, jeopardizing your certification.",
+      "No witness during the termination meeting, creating he-said/she-said disputes.",
+    ],
+  },
+];
+
+type Section = "overview" | "scenarios" | "pitfalls";
+
+export default function HRLifecyclePage() {
+  const { progress, upsertStep, getStep, completedCount } = useHRLifecycleProgress();
+  const [activeStep, setActiveStep] = useState(STEPS[0].id);
+  const [speakingKey, setSpeakingKey] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    return () => stopSpeaking();
+  }, []);
+
+  // Hydrate notes drafts from saved progress
+  useEffect(() => {
+    const drafts: Record<string, string> = {};
+    progress.forEach((p) => {
+      if (p.notes) drafts[p.step_id] = p.notes;
+    });
+    setNotesDraft((prev) => ({ ...drafts, ...prev }));
+  }, [progress]);
+
+  const handleSpeak = (key: string, text: string) => {
+    if (speakingKey === key && !paused) {
+      pauseSpeaking();
+      setPaused(true);
+      return;
+    }
+    if (speakingKey === key && paused) {
+      resumeSpeaking();
+      setPaused(false);
+      return;
+    }
+    stopSpeaking();
+    setSpeakingKey(key);
+    setPaused(false);
+    speakText(text);
+  };
+
+  const handleStop = () => {
+    stopSpeaking();
+    setSpeakingKey(null);
+    setPaused(false);
+  };
+
+  const buildSectionText = (step: LifecycleStep, section: Section) => {
+    if (section === "overview") {
+      return `Step ${step.number}: ${step.title}. ${step.overview}`;
+    }
+    if (section === "scenarios") {
+      return `Common scenarios for ${step.title}. ${step.scenarios.join(" Next scenario. ")}`;
+    }
+    return `Pitfalls to avoid in ${step.title}. ${step.pitfalls.join(" Next pitfall. ")}`;
+  };
+
+  const overallPct = Math.round((completedCount / STEPS.length) * 100);
+
+  return (
+    <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
+      <div className="space-y-2">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">HR Lifecycle</h1>
+        <p className="text-muted-foreground">
+          The full hiring cycle, step by step — from job requirements through termination. Listen to
+          overviews, real-world scenarios, and pitfalls to avoid.
+        </p>
+      </div>
+
+      <Card>
+        <CardContent className="pt-6 space-y-2">
+          <div className="flex items-center justify-between text-sm">
+            <span className="font-medium">Your progress</span>
+            <span className="text-muted-foreground">
+              {completedCount} of {STEPS.length} steps
+            </span>
+          </div>
+          <Progress value={overallPct} />
+        </CardContent>
+      </Card>
+
+      <Tabs value={activeStep} onValueChange={setActiveStep} className="w-full">
+        <TabsList className="grid grid-cols-3 md:grid-cols-9 w-full h-auto gap-1">
+          {STEPS.map((step) => {
+            const done = getStep(step.id)?.completed;
+            return (
+              <TabsTrigger
+                key={step.id}
+                value={step.id}
+                className="flex flex-col items-center gap-1 py-2 text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >
+                <div className="flex items-center gap-1">
+                  <span className="font-bold">{step.number}</span>
+                  {done && <CheckCircle2 className="h-3 w-3 text-emerald-500" />}
+                </div>
+                <span className="hidden md:inline truncate max-w-[90px]">{step.title}</span>
+              </TabsTrigger>
+            );
+          })}
+        </TabsList>
+
+        {STEPS.map((step) => {
+          const Icon = step.icon;
+          const stepProgress = getStep(step.id);
+          const isComplete = stepProgress?.completed ?? false;
+          const sections: Section[] = ["overview", "scenarios", "pitfalls"];
+
+          return (
+            <TabsContent key={step.id} value={step.id} className="mt-6 space-y-4">
+              <Card>
+                <CardHeader>
+                  <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div className="flex items-center gap-3">
+                      <div className={`p-2 rounded-lg bg-muted ${step.iconColor}`}>
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-2xl">
+                          Step {step.number}: {step.title}
+                        </CardTitle>
+                        <CardDescription>
+                          {isComplete ? (
+                            <Badge variant="outline" className="text-emerald-600 border-emerald-600 mt-1">
+                              <CheckCircle2 className="h-3 w-3 mr-1" /> Complete
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="mt-1">In progress</Badge>
+                          )}
+                        </CardDescription>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Checkbox
+                        id={`done-${step.id}`}
+                        checked={isComplete}
+                        onCheckedChange={(checked) =>
+                          upsertStep.mutate({
+                            step_id: step.id,
+                            completed: !!checked,
+                            notes: notesDraft[step.id] ?? stepProgress?.notes ?? null,
+                          })
+                        }
+                      />
+                      <label htmlFor={`done-${step.id}`} className="text-sm cursor-pointer">
+                        Mark complete
+                      </label>
+                    </div>
+                  </div>
+                </CardHeader>
+              </Card>
+
+              {sections.map((section) => {
+                const key = `${step.id}-${section}`;
+                const isActive = speakingKey === key;
+                const text = buildSectionText(step, section);
+                const labels: Record<Section, string> = {
+                  overview: "Overview",
+                  scenarios: "Real-World Scenarios",
+                  pitfalls: "Pitfalls to Avoid",
+                };
+
+                return (
+                  <Card key={section}>
+                    <CardHeader className="flex flex-row items-center justify-between gap-4 pb-3">
+                      <CardTitle className="text-lg">{labels[section]}</CardTitle>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant={isActive ? "default" : "outline"}
+                          onClick={() => handleSpeak(key, text)}
+                        >
+                          {isActive && !paused ? (
+                            <><Pause className="h-4 w-4 mr-1" /> Pause</>
+                          ) : (
+                            <><Play className="h-4 w-4 mr-1" /> {isActive && paused ? "Resume" : "Listen"}</>
+                          )}
+                        </Button>
+                        {isActive && (
+                          <Button size="sm" variant="ghost" onClick={handleStop}>
+                            <Square className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      {section === "overview" && (
+                        <p className="text-sm leading-relaxed text-muted-foreground">{step.overview}</p>
+                      )}
+                      {section === "scenarios" && (
+                        <ul className="space-y-2">
+                          {step.scenarios.map((s, i) => (
+                            <li key={i} className="text-sm flex gap-2">
+                              <span className="text-emerald-500 font-bold">→</span>
+                              <span className="text-muted-foreground">{s}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {section === "pitfalls" && (
+                        <ul className="space-y-2">
+                          {step.pitfalls.map((p, i) => (
+                            <li key={i} className="text-sm flex gap-2">
+                              <AlertTriangle className="h-4 w-4 text-orange-500 shrink-0 mt-0.5" />
+                              <span className="text-muted-foreground">{p}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </CardContent>
+                  </Card>
+                );
+              })}
+
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg">Your notes for this step</CardTitle>
+                  <CardDescription>
+                    Track decisions, links to documents, or follow-up items. Saved per step.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Textarea
+                    value={notesDraft[step.id] ?? ""}
+                    onChange={(e) =>
+                      setNotesDraft((prev) => ({ ...prev, [step.id]: e.target.value }))
+                    }
+                    placeholder="e.g., Updated job description Q2 — added overnight awake-shift requirement…"
+                    rows={4}
+                  />
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      upsertStep.mutate({
+                        step_id: step.id,
+                        completed: isComplete,
+                        notes: notesDraft[step.id] ?? "",
+                      })
+                    }
+                    disabled={upsertStep.isPending}
+                  >
+                    Save notes
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          );
+        })}
+      </Tabs>
+    </div>
+  );
+}
