@@ -655,19 +655,19 @@ export default function HRHubPage() {
                         </TooltipContent>
                       </Tooltip>
                     )}
-                    {/* Show references inline only for non-Record Retention cards */}
-                    {!isRecordRetention && guide.references && (
+                    {/* Source links — exact compliance resources for this step */}
+                    {guide.references && guide.references.length > 0 && (
                       <div className="mt-2 pt-2 border-t border-white/10 space-y-1">
-                        <span className="text-[10px] text-muted-foreground">References:</span>
+                        <span className={cn("text-[10px] font-semibold uppercase tracking-wider", cardColor)}>Source links</span>
                         {guide.references.map((ref, refIdx) => (
-                          <a 
+                          <a
                             key={refIdx}
-                            href={ref.url} 
-                            target="_blank" 
+                            href={ref.url}
+                            target="_blank"
                             rel="noopener noreferrer"
-                            className="block text-[10px] text-amber-400 hover:text-amber-300 hover:underline"
+                            className="block text-[10px] text-amber-400 hover:text-amber-300 hover:underline truncate"
                           >
-                            {ref.label}
+                            ↗ {ref.label}
                           </a>
                         ))}
                       </div>
