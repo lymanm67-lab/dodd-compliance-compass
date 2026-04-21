@@ -13,10 +13,12 @@ import { template as clientWelcome } from './client-welcome.tsx'
 import { template as signupWelcome } from './signup-welcome.tsx'
 import { template as coachingEnrollment } from './coaching-enrollment.tsx'
 import { template as coachingEnrollmentNotification } from './coaching-enrollment-notification.tsx'
+import { template as coachingZoomLink } from './coaching-zoom-link.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
   'signup-welcome': signupWelcome,
   'coaching-enrollment': coachingEnrollment,
   'coaching-enrollment-notification': coachingEnrollmentNotification,
+  'coaching-zoom-link': coachingZoomLink,
 }
