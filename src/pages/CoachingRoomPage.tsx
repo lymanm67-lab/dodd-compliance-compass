@@ -69,6 +69,7 @@ export default function CoachingRoomPage() {
   const { enrollmentId, sessionNum } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
+  useCoachingSessionReminders();
   const [loading, setLoading] = useState(true);
   const [enrollment, setEnrollment] = useState<EnrollmentData | null>(null);
   const [session, setSession] = useState<SessionData | null>(null);
