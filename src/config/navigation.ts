@@ -199,6 +199,7 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-gray-400",
     items: [
       { href: "/profile", label: "Profile", icon: User, iconColor: "text-sky-400" },
+      { href: "/my-access", label: "My Access", icon: Shield, iconColor: "text-purple-400" },
       { href: "/user-guide", label: "Help", icon: BookOpen, iconColor: "text-gray-400" },
       { href: "/notifications", label: "Notifications", icon: Bell, iconColor: "text-yellow-400" },
       { href: "/install", label: "Install App", icon: Download, iconColor: "text-green-400" },
