@@ -288,15 +288,7 @@ serve(async (req) => {
         break;
       }
 
-      case "checkout.session.completed": {
-        const session = event.data.object as Stripe.Checkout.Session;
-        logStep("Checkout completed", { 
-          sessionId: session.id,
-          customerId: session.customer,
-          subscriptionId: session.subscription 
-        });
-        break;
-      }
+      // (checkout.session.completed handled above)
 
       default:
         logStep("Unhandled event type", { type: event.type });
