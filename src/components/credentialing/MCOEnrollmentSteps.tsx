@@ -466,7 +466,7 @@ export function MCOEnrollmentSteps() {
                     </span>
                   )}
                 </div>
-                <div>
+
                 {plan.enrollmentPaths && plan.enrollmentPaths.length > 0 && (
                   <div>
                     <h4 className="font-semibold text-sm mb-2 flex items-center gap-1.5">
