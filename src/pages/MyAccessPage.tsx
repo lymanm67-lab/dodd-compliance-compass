@@ -5,7 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ROLE_LABELS, ROLE_PERMISSIONS } from "@/components/RoleGate";
-import { Check, X, Copy, Shield, User as UserIcon, Lock, Crown } from "lucide-react";
+import { Check, X, Copy, Shield, User as UserIcon, Lock, Crown, Mail, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
 export default function MyAccessPage() {
@@ -46,6 +47,15 @@ export default function MyAccessPage() {
     );
   }
 
+  const enterpriseActive = !!enterprise?.is_active;
+  const accessLevel = isAdmin
+    ? "Administrator"
+    : enterpriseActive
+    ? "Enterprise"
+    : roles.length > 0
+    ? ROLE_LABELS[roles[0]]
+    : "Standard user";
+
   return (
     <div className="container mx-auto p-4 md:p-6 max-w-5xl space-y-6">
       <div className="space-y-2">
@@ -54,10 +64,66 @@ export default function MyAccessPage() {
           My Access
         </h1>
         <p className="text-muted-foreground">
-          Internal audit view of the current user's identity, roles, and feature
-          permissions.
+          A plain-language summary of what your account can do, plus how to
+          request more access if you need it.
         </p>
       </div>
+
+      {/* Summary banner */}
+      <Card className={isAdmin ? "border-primary/40 bg-primary/5" : "border-border"}>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            {isAdmin ? <Crown className="h-5 w-5 text-primary" /> : <UserIcon className="h-5 w-5" />}
+            You are signed in as: {accessLevel}
+          </CardTitle>
+          <CardDescription>
+            {isAdmin
+              ? "You have full administrator access — including the Admin section, role configuration, analytics, leads, and audit logs."
+              : enterpriseActive
+              ? "You have full Enterprise access to every customer-facing module: Command Center, Compliance, Finance, HR, Operations, Coaching, and all premium tools. Administrative tools (used by FocusOS staff) are not available."
+              : "You have standard customer access. Some premium modules may be locked behind a higher subscription tier. Administrative tools are not available."}
+          </CardDescription>
+        </CardHeader>
+      </Card>
+
+      {/* Request admin access — only shown to non-admins */}
+      {!isAdmin && (
+        <Card className="border-amber-500/30 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Shield className="h-5 w-5 text-amber-600" />
+              Need admin access?
+            </CardTitle>
+            <CardDescription>
+              Admin access is reserved for FocusOS staff and is granted by
+              invitation only. Customers do not normally need it — every
+              business feature is already included with your subscription.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <p className="font-medium">If you believe you should have admin access, follow these steps:</p>
+            <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
+              <li>Confirm with your agency owner that admin access is actually required for your task — most management tools live inside the standard dashboard.</li>
+              <li>Email <span className="font-mono text-foreground">support@focusosapp.com</span> from the address tied to this account ({user.email}) and describe what you need to do.</li>
+              <li>A FocusOS administrator will review the request and either grant access or point you to the right module.</li>
+            </ol>
+            <div className="flex flex-wrap gap-2 pt-2">
+              <Button asChild>
+                <a href={`mailto:support@focusosapp.com?subject=Admin%20access%20request%20-%20${encodeURIComponent(user.email ?? "")}&body=${encodeURIComponent(
+                  `Hi FocusOS team,\n\nI'd like to request admin access for my account.\n\nAccount email: ${user.email}\nUser ID: ${user.id}\nReason:\n\nThanks!`
+                )}`}>
+                  <Mail className="h-4 w-4 mr-2" /> Email support
+                </a>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link to="/command-center">
+                  Back to dashboard <ArrowRight className="h-4 w-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Identity */}
       <Card>
