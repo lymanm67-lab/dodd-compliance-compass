@@ -17,6 +17,61 @@ const logStep = (step: string, details?: any) => {
   console.log(`[STRIPE-WEBHOOK] ${step}${detailsStr}`);
 };
 
+/**
+ * Grant Enterprise-level access to a paid user by upserting an active row
+ * in `consulting_clients`. This is the canonical "paid user" gate used by
+ * `check-subscription` (returns tier: "enterprise" when active).
+ *
+ * - No admin role is granted.
+ * - Triggered for ANY paid Stripe subscription tier.
+ * - Idempotent: safe to call repeatedly; updates expires_at to match the
+ *   current Stripe period end.
+ */
+async function grantEnterpriseAccessByEmail(
+  email: string,
+  expiresAtISO: string | null,
+  source: string,
+) {
+  if (!email) return;
+  // Find the auth user by email
+  const { data: usersList, error: listErr } = await supabase.auth.admin.listUsers();
+  if (listErr) {
+    logStep("grantEnterpriseAccess: listUsers failed", { error: listErr.message });
+    return;
+  }
+  const authUser = usersList.users.find(
+    (u) => u.email?.toLowerCase() === email.toLowerCase(),
+  );
+  if (!authUser) {
+    logStep("grantEnterpriseAccess: no auth user yet for email (will rely on check-subscription)", { email });
+    return;
+  }
+
+  const { error: upsertErr } = await supabase
+    .from("consulting_clients")
+    .upsert(
+      {
+        user_id: authUser.id,
+        is_active: true,
+        granted_at: new Date().toISOString(),
+        expires_at: expiresAtISO,
+        notes: `Auto-granted Enterprise access from ${source}`,
+      },
+      { onConflict: "user_id" },
+    );
+
+  if (upsertErr) {
+    logStep("grantEnterpriseAccess: upsert failed", { error: upsertErr.message, email });
+  } else {
+    logStep("grantEnterpriseAccess: upserted consulting_clients row", {
+      email,
+      userId: authUser.id,
+      expiresAtISO,
+      source,
+    });
+  }
+}
+
 serve(async (req) => {
   const signature = req.headers.get("stripe-signature");
   const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
@@ -51,25 +106,107 @@ serve(async (req) => {
       case "customer.subscription.created":
       case "customer.subscription.updated": {
         const subscription = event.data.object as Stripe.Subscription;
-        logStep("Subscription event", { 
+        logStep("Subscription event", {
           subscriptionId: subscription.id,
           status: subscription.status,
-          customerId: subscription.customer 
+          customerId: subscription.customer,
         });
-        
-        // You could store subscription data in your database here
-        // For now, we rely on check-subscription to query Stripe directly
+
+        // Grant Enterprise access on any paid/active subscription (any tier)
+        if (subscription.status === "active" || subscription.status === "trialing") {
+          try {
+            const customer = await stripe.customers.retrieve(
+              subscription.customer as string,
+            ) as Stripe.Customer;
+            if (customer && !customer.deleted && customer.email) {
+              const expiresAtISO = new Date(
+                subscription.current_period_end * 1000,
+              ).toISOString();
+              await grantEnterpriseAccessByEmail(
+                customer.email,
+                expiresAtISO,
+                `stripe-webhook:${event.type}`,
+              );
+            }
+          } catch (e) {
+            const msg = e instanceof Error ? e.message : String(e);
+            logStep("ERROR granting enterprise access from subscription event", { message: msg });
+          }
+        }
+        break;
+      }
+
+      case "checkout.session.completed": {
+        const session = event.data.object as Stripe.Checkout.Session;
+        logStep("Checkout completed", {
+          sessionId: session.id,
+          customerId: session.customer,
+          subscriptionId: session.subscription,
+        });
+
+        // For subscription checkouts, grant Enterprise access immediately
+        if (session.mode === "subscription" && session.subscription) {
+          try {
+            const subscription = await stripe.subscriptions.retrieve(
+              session.subscription as string,
+            );
+            const email =
+              session.customer_details?.email ||
+              session.customer_email ||
+              (typeof session.customer === "string"
+                ? ((await stripe.customers.retrieve(session.customer)) as Stripe.Customer).email
+                : null);
+            if (email) {
+              const expiresAtISO = new Date(
+                subscription.current_period_end * 1000,
+              ).toISOString();
+              await grantEnterpriseAccessByEmail(
+                email,
+                expiresAtISO,
+                "stripe-webhook:checkout.session.completed",
+              );
+            }
+          } catch (e) {
+            const msg = e instanceof Error ? e.message : String(e);
+            logStep("ERROR granting enterprise access from checkout.session.completed", { message: msg });
+          }
+        }
         break;
       }
 
       case "customer.subscription.deleted": {
         const subscription = event.data.object as Stripe.Subscription;
-        logStep("Subscription cancelled", { 
+        logStep("Subscription cancelled", {
           subscriptionId: subscription.id,
-          customerId: subscription.customer 
+          customerId: subscription.customer,
         });
-        
-        // Optionally send a cancellation email or update local state
+
+        // Revoke Enterprise access when subscription is fully cancelled
+        try {
+          const customer = await stripe.customers.retrieve(
+            subscription.customer as string,
+          ) as Stripe.Customer;
+          if (customer && !customer.deleted && customer.email) {
+            const { data: usersList } = await supabase.auth.admin.listUsers();
+            const authUser = usersList?.users.find(
+              (u) => u.email?.toLowerCase() === customer.email!.toLowerCase(),
+            );
+            if (authUser) {
+              const { error } = await supabase
+                .from("consulting_clients")
+                .update({ is_active: false, notes: "Auto-revoked: subscription cancelled" })
+                .eq("user_id", authUser.id);
+              if (error) {
+                logStep("Failed to deactivate consulting_clients row", { error: error.message });
+              } else {
+                logStep("Deactivated Enterprise access for cancelled subscription", { email: customer.email });
+              }
+            }
+          }
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : String(e);
+          logStep("ERROR revoking enterprise access on subscription.deleted", { message: msg });
+        }
         break;
       }
 
@@ -151,15 +288,7 @@ serve(async (req) => {
         break;
       }
 
-      case "checkout.session.completed": {
-        const session = event.data.object as Stripe.Checkout.Session;
-        logStep("Checkout completed", { 
-          sessionId: session.id,
-          customerId: session.customer,
-          subscriptionId: session.subscription 
-        });
-        break;
-      }
+      // (checkout.session.completed handled above)
 
       default:
         logStep("Unhandled event type", { type: event.type });
