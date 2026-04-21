@@ -234,6 +234,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "AmeriHealth Caritas Ohio",
     portalUrl: "https://www.amerihealthcaritasoh.com/provider/",
     enrollmentUrl: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+    enrollmentPaths: [
+      {
+        label: "Medical / Behavioral",
+        url: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+        description: "Physicians, behavioral health, and group practice enrollment",
+      },
+      {
+        label: "Facility / Hospital",
+        url: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+        description: "Hospital, ancillary, and facility-based provider enrollment",
+      },
+      {
+        label: "HCBS / Waiver",
+        url: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+        description: "Home & community-based and waiver providers (site visit may apply)",
+      },
+    ],
     phone: "1-833-764-8070",
     email: "OHProviderNetwork@amerihealthcaritas.com",
     timeline: "75–120 days",
