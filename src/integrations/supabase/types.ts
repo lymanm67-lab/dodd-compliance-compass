@@ -151,6 +151,39 @@ export type Database = {
           },
         ]
       }
+      admin_access_attempts: {
+        Row: {
+          attempted_path: string
+          created_at: string
+          email: string | null
+          id: string
+          reason: string
+          user_agent: string | null
+          user_id: string
+          user_roles: string[]
+        }
+        Insert: {
+          attempted_path: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          reason?: string
+          user_agent?: string | null
+          user_id: string
+          user_roles?: string[]
+        }
+        Update: {
+          attempted_path?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          reason?: string
+          user_agent?: string | null
+          user_id?: string
+          user_roles?: string[]
+        }
+        Relationships: []
+      }
       admin_invitations: {
         Row: {
           accepted_at: string | null

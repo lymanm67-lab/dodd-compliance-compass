@@ -1,16 +1,34 @@
-import { ReactNode } from "react";
-import { Navigate, Link } from "react-router-dom";
+import { ReactNode, useEffect, useRef } from "react";
+import { Navigate, Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Loader2, ShieldAlert, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { supabase } from "@/integrations/supabase/client";
 
 interface ProtectedAdminRouteProps {
   children: ReactNode;
 }
 
 export function ProtectedAdminRoute({ children }: ProtectedAdminRouteProps) {
-  const { user, isAdmin, loading } = useAuth();
+  const { user, roles, isAdmin, loading } = useAuth();
+  const location = useLocation();
+  const loggedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (loading || !user || isAdmin) return;
+    const key = `${user.id}:${location.pathname}`;
+    if (loggedRef.current === key) return;
+    loggedRef.current = key;
+    void supabase.from("admin_access_attempts").insert({
+      user_id: user.id,
+      email: user.email ?? null,
+      attempted_path: location.pathname,
+      reason: "missing_admin_role",
+      user_roles: roles ?? [],
+      user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
+    });
+  }, [loading, user, isAdmin, roles, location.pathname]);
 
   if (loading) {
     return (
