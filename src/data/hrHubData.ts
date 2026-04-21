@@ -1240,7 +1240,12 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
       "Step 4: Final written warning / PIP",
       "Step 5: Termination"
     ],
-    note: "Verbal Coaching and MOE do NOT go into the employee's personnel file. Only Written Warning, Final Warning, and Termination documentation are placed in the permanent file. Written and Final Warnings are active for 12 months—they remain in the file but cannot be used against an employee for promotions, transfers, or pay increases after that period. Exception: Serious offenses (violence, harassment, etc.) remain active for the duration of employment."
+    note: "Verbal Coaching and MOE do NOT go into the employee's personnel file. Only Written Warning, Final Warning, and Termination documentation are placed in the permanent file. Written and Final Warnings are active for 12 months—they remain in the file but cannot be used against an employee for promotions, transfers, or pay increases after that period. Exception: Serious offenses (violence, harassment, etc.) remain active for the duration of employment.",
+    references: [
+      { label: "EEOC – Discipline & Discharge", url: "https://www.eeoc.gov/employers/small-business/3-discipline-and-discharge" },
+      { label: "Ohio Civil Rights Commission", url: "https://crc.ohio.gov/" },
+      { label: "DOL – Discrimination Topics", url: "https://www.dol.gov/general/topic/discrimination" }
+    ]
   },
   {
     title: "Step 5: Exit Interview Essentials",
@@ -1251,6 +1256,11 @@ export const HR_QUICK_REFERENCE: Array<{ title: string; items: (string | QuickRe
       "Document improvement suggestions",
       "Review final pay & benefits",
       "Collect company property & keys"
+    ],
+    references: [
+      { label: "Ohio Final Paycheck Law (ORC 4113.15)", url: "https://codes.ohio.gov/ohio-revised-code/section-4113.15" },
+      { label: "DOL – State Payday Requirements", url: "https://www.dol.gov/agencies/whd/state/payday" },
+      { label: "SHRM – Exit Interview Toolkit", url: "https://www.shrm.org/topics-tools/tools/toolkits/conducting-exit-interviews" }
     ]
   },
   {
