@@ -154,12 +154,34 @@ export const navCategories: NavCategory[] = [
       { href: "/route-optimization", label: "5. Route Optimization", icon: Navigation, iconColor: "text-green-400", tier: "professional", group: "Enterprise" },
       { href: "/offline-management", label: "6. Offline Mode", icon: WifiOff, iconColor: "text-slate-400", group: "Enterprise" },
 
+      // HR moved to dedicated top-level group below.
+
       // Expansion — multi-state & advanced
       { href: "/multi-state", label: "1. Multi-State Hub", icon: Globe, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
       { href: "/oasis-clinical", label: "2. OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
       { href: "/security-compliance", label: "3. SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
       { href: "/native-mobile", label: "4. Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
       { href: "/marketplace", label: "5. Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
+    ],
+  },
+  // ── HR ─────────────────────────────────────────────
+  {
+    label: "HR",
+    icon: Users,
+    iconColor: "text-purple-400",
+    phase: "Sustain",
+    items: [
+      { href: "/hr-lifecycle", label: "1. Hiring Lifecycle", icon: ClipboardList, iconColor: "text-sky-400", tier: "professional" },
+      { href: "/hr-hub", label: "2. HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
+      { href: "/onboarding-workflows", label: "3. Onboarding Workflows", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional" },
+      { href: "/employee-records", label: "4. Employee Records", icon: Users, iconColor: "text-blue-400", tier: "growth" },
+      { href: "/employee-portal", label: "5. Employee Portal", icon: UserCheck, iconColor: "text-sky-400", tier: "growth" },
+      { href: "/performance-reviews", label: "6. Performance Reviews", icon: Award, iconColor: "text-amber-400", tier: "professional" },
+      { href: "/pto-management", label: "7. PTO & Leave", icon: Calendar, iconColor: "text-sky-400", tier: "growth" },
+      { href: "/benefits-admin", label: "8. Benefits Admin", icon: HeartPulse, iconColor: "text-rose-400", tier: "professional" },
+      { href: "/e-signatures", label: "9. E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional" },
+      { href: "/org-chart", label: "10. Org Chart", icon: Users, iconColor: "text-indigo-400", tier: "growth" },
+      { href: "https://www.focusoshr.com", label: "11. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional" },
     ],
   },
   // ── EXIT ───────────────────────────────────────────
