@@ -572,6 +572,14 @@ const CoachingReviewPage = () => {
                         </p>
                       )}
                     </div>
+                    <Button
+                      onClick={() => navigate(`/coaching-room/${enrollmentId}/${detail.session_number}`)}
+                      className="gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white border-0 shadow-md"
+                    >
+                      <Video className="h-4 w-4" />
+                      Open Coaching Room
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </Button>
                   </div>
                 </div>
 
