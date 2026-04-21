@@ -9,6 +9,8 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import {
   ArrowLeft, CheckCircle2, Circle, Clock, FileText, MessageSquare,
   Play, Video, BarChart3, BookOpen, Calendar, Loader2, ExternalLink, Send, HelpCircle
@@ -65,6 +67,24 @@ const CoachingReviewPage = () => {
   const [savingNote, setSavingNote] = useState(false);
   const [savingFeedback, setSavingFeedback] = useState(false);
   const [isCoach, setIsCoach] = useState(false);
+  const [openInNewTab, setOpenInNewTab] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("coaching_room_open_new_tab") === "true";
+  });
+
+  const updateOpenInNewTab = (val: boolean) => {
+    setOpenInNewTab(val);
+    localStorage.setItem("coaching_room_open_new_tab", String(val));
+  };
+
+  const openCoachingRoom = (sessionNumber: number) => {
+    const url = `/coaching-room/${enrollmentId}/${sessionNumber}`;
+    if (openInNewTab) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      navigate(url);
+    }
+  };
 
   useEffect(() => {
     if (user && enrollmentId) loadData();
@@ -347,6 +367,16 @@ const CoachingReviewPage = () => {
               </p>
             </div>
             <div className="hidden md:flex items-center gap-3">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2 flex items-center gap-2">
+                <Switch
+                  id="open-new-tab"
+                  checked={openInNewTab}
+                  onCheckedChange={updateOpenInNewTab}
+                />
+                <Label htmlFor="open-new-tab" className="text-xs text-white/90 cursor-pointer whitespace-nowrap">
+                  Open room in new tab
+                </Label>
+              </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 text-center">
                 <p className="text-2xl font-bold">{completedCount}/{totalCount}</p>
                 <p className="text-xs text-white/60">Sessions</p>
@@ -573,7 +603,7 @@ const CoachingReviewPage = () => {
                       )}
                     </div>
                     <Button
-                      onClick={() => navigate(`/coaching-room/${enrollmentId}/${detail.session_number}`)}
+                      onClick={() => openCoachingRoom(detail.session_number)}
                       className="gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white border-0 shadow-md"
                     >
                       <Video className="h-4 w-4" />
