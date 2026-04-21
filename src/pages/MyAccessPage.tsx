@@ -27,6 +27,21 @@ export default function MyAccessPage() {
     },
   });
 
+  const { data: attempts } = useQuery({
+    queryKey: ["my-admin-access-attempts", user?.id],
+    enabled: !!user?.id,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("admin_access_attempts")
+        .select("id, attempted_path, reason, created_at")
+        .eq("user_id", user!.id)
+        .order("created_at", { ascending: false })
+        .limit(10);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
 
   const copy = (label: string, value: string) => {
     navigator.clipboard.writeText(value);
