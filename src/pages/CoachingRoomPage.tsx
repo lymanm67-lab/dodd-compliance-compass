@@ -25,6 +25,7 @@ import {
 import { toast } from "sonner";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { Helmet } from "react-helmet-async";
+import { multiZoneLabel, getLocalTimezone } from "@/lib/timezone";
 
 interface SessionData {
   id: string;
@@ -886,6 +887,22 @@ export default function CoachingRoomPage() {
                 <Input type="number" value={zoomDuration} onChange={e => setZoomDuration(Number(e.target.value))} min={15} max={180} step={15} />
               </div>
             </div>
+            {zoomDate && zoomTime && (() => {
+              const [h, m] = zoomTime.split(":").map(Number);
+              const preview = new Date(zoomDate);
+              preview.setHours(h || 0, m || 0, 0, 0);
+              const z = multiZoneLabel(preview);
+              return (
+                <div className="rounded-md border bg-muted/40 px-3 py-2 text-xs space-y-0.5">
+                  <div className="font-medium text-foreground">
+                    Your time ({getLocalTimezone()}): <span className="tabular-nums">{z.local}</span>
+                  </div>
+                  <div className="text-muted-foreground tabular-nums">
+                    EST {z.est} · CST {z.cst}
+                  </div>
+                </div>
+              );
+            })()}
             <Button onClick={generateZoomLink} disabled={generatingZoom} className="w-full gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
               {generatingZoom ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
               Create Zoom Meeting
