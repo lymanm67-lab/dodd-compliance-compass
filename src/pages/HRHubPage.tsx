@@ -48,6 +48,7 @@ import {
 import { HRTopicCard } from "@/components/hr-hub/HRTopicCard";
 import { HRDecisionTree } from "@/components/hr-hub/HRDecisionTree";
 import { TerminationLetterTemplates } from "@/components/hr-hub/TerminationLetterTemplates";
+import { BackgroundCheckHowTo } from "@/components/hr-hub/BackgroundCheckHowTo";
 import { HRFormsTemplates } from "@/components/hr-hub/HRFormsTemplates";
 import { HR_HUB_TOPICS, HR_QUICK_REFERENCE } from "@/data/hrHubData";
 import { createNaturalUtterance, waitForVoices, addNaturalPauses } from "@/lib/speechUtils";
