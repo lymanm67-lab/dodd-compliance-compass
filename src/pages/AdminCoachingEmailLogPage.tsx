@@ -74,6 +74,8 @@ export default function AdminCoachingEmailLogPage() {
       if (!resendZoomUrl.trim()) {
         throw new Error("Enter a Zoom URL above before resending.");
       }
+      // Donika's standing coaching time: 11:00 AM CST / 12:00 PM EST
+      const isDonika = (resendName || "").trim().toLowerCase().startsWith("donika");
       const { data, error } = await supabase.functions.invoke("send-coaching-reminder", {
         body: {
           client_email: recipient,
@@ -81,6 +83,8 @@ export default function AdminCoachingEmailLogPage() {
           zoom_url: resendZoomUrl,
           session_title: "Platform Orientation & Agency Setup",
           session_number: 1,
+          session_time_cst: isDonika ? "11:00 AM CST" : undefined,
+          session_time_est: isDonika ? "12:00 PM EST" : undefined,
         },
       });
       if (error) throw error;
