@@ -754,6 +754,8 @@ export default function HRHubPage() {
                         ))}
                       </div>
                     )}
+                    {/* Step 1: detailed how-to instructions */}
+                    {idx === 0 && <BackgroundCheckHowTo />}
                   </div>
                 );
               })}
