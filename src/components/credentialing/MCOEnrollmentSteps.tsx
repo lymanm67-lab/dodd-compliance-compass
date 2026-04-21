@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText } from "lucide-react";
+import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText, Volume2, Square } from "lucide-react";
+import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 
 interface MCOEnrollmentPlan {
   id: string;
@@ -158,16 +159,53 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
 
 export function MCOEnrollmentSteps() {
   const [openItem, setOpenItem] = useState<string | undefined>(undefined);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#enrollment-steps") {
+      setOpenItem(ENROLLMENT_PLANS[0].id);
+      setTimeout(() => {
+        document.getElementById("enrollment-steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    }
+    return () => stopSpeaking();
+  }, []);
+
+  useEffect(() => {
+    if (!openItem) {
+      stopSpeaking();
+      setSpeakingId(null);
+    }
+  }, [openItem]);
+
+  const handleSpeak = (plan: MCOEnrollmentPlan) => {
+    if (speakingId === plan.id && isSpeaking()) {
+      stopSpeaking();
+      setSpeakingId(null);
+      return;
+    }
+    stopSpeaking();
+    const script = [
+      `Enrollment walkthrough for ${plan.name}.`,
+      `Estimated timeline: ${plan.timeline}.`,
+      `Prerequisites. ${plan.prerequisites.join(". ")}.`,
+      `Enrollment steps. ${plan.steps.map((s, i) => `Step ${i + 1}. ${s}`).join(" ")}`,
+      plan.tips?.length ? `Pro tip. ${plan.tips.join(" ")}` : "",
+    ].filter(Boolean).join(" ");
+    speakText(script);
+    setSpeakingId(plan.id);
+  };
 
   return (
-    <Card>
+    <Card id="enrollment-steps">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <ClipboardList className="h-5 w-5 text-primary" />
           How to Enroll in Each MCO Plan
         </CardTitle>
         <CardDescription>
-          Step-by-step enrollment walkthroughs for all 6 Ohio Medicaid Managed Care Organizations
+          Step-by-step enrollment walkthroughs for all 6 Ohio Medicaid Managed Care Organizations.
+          Open any plan and tap <span className="inline-flex items-center gap-1 font-medium"><Volume2 className="h-3 w-3" />Listen</span> for a narrated walkthrough.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -190,6 +228,18 @@ export function MCOEnrollmentSteps() {
                 </div>
               </AccordionTrigger>
               <AccordionContent className="space-y-4 pt-2">
+                <Button
+                  size="sm"
+                  variant={speakingId === plan.id ? "destructive" : "secondary"}
+                  onClick={() => handleSpeak(plan)}
+                  className="gap-1.5"
+                >
+                  {speakingId === plan.id ? (
+                    <><Square className="h-3.5 w-3.5" />Stop Walkthrough</>
+                  ) : (
+                    <><Volume2 className="h-3.5 w-3.5" />Listen to Walkthrough</>
+                  )}
+                </Button>
                 <div>
                   <h4 className="font-semibold text-sm mb-2 flex items-center gap-1.5">
                     <FileText className="h-4 w-4 text-muted-foreground" />
