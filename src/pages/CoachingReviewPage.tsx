@@ -367,6 +367,16 @@ const CoachingReviewPage = () => {
               </p>
             </div>
             <div className="hidden md:flex items-center gap-3">
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg px-3 py-2 flex items-center gap-2">
+                <Switch
+                  id="open-new-tab"
+                  checked={openInNewTab}
+                  onCheckedChange={updateOpenInNewTab}
+                />
+                <Label htmlFor="open-new-tab" className="text-xs text-white/90 cursor-pointer whitespace-nowrap">
+                  Open room in new tab
+                </Label>
+              </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-2 text-center">
                 <p className="text-2xl font-bold">{completedCount}/{totalCount}</p>
                 <p className="text-xs text-white/60">Sessions</p>
