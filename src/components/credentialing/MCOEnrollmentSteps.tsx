@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText } from "lucide-react";
+import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText, Volume2, Square } from "lucide-react";
+import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 
 interface MCOEnrollmentPlan {
   id: string;
