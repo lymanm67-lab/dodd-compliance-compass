@@ -41,6 +41,8 @@ interface SessionNote {
   session_completed: boolean;
   zoom_meeting_url: string | null;
   page_share_code: string | null;
+  updated_at: string | null;
+  created_at: string | null;
 }
 
 interface EnrollmentData {
