@@ -600,62 +600,85 @@ export default function HRHubPage() {
                 
                 return (
                   <div key={idx} id={`qr-step-${idx + 1}`} className={cn("space-y-2 p-3 rounded-lg scroll-mt-24", cardBgColor)}>
-                    <div className="flex items-center gap-2">
-                      <h5 className={cn("text-xs font-semibold", cardColor)}>{guide.title}</h5>
-                      {/* References moved to tooltip for Record Retention */}
-                      {isRecordRetention && guide.references && guide.references.length > 0 && (
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <button className="text-orange-400 hover:text-orange-300 transition-colors">
-                              <Info className="w-3.5 h-3.5" />
-                            </button>
-                          </TooltipTrigger>
-                          <TooltipContent side="right" className="max-w-xs text-xs">
-                            <div className="space-y-1.5">
-                              <p className="font-medium text-foreground">References</p>
-                              {guide.references.map((ref, refIdx) => (
-                                <a
-                                  key={refIdx}
-                                  href={ref.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-orange-400 transition-colors"
-                                >
-                                  <span>{ref.label}</span>
-                                </a>
-                              ))}
-                            </div>
-                          </TooltipContent>
-                        </Tooltip>
-                      )}
+                    <div className="flex items-center gap-2 justify-between">
+                      <div className="flex items-center gap-2">
+                        <h5 className={cn("text-xs font-semibold", cardColor)}>{guide.title}</h5>
+                        {/* References moved to tooltip for Record Retention */}
+                        {isRecordRetention && guide.references && guide.references.length > 0 && (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <button className="text-orange-400 hover:text-orange-300 transition-colors">
+                                <Info className="w-3.5 h-3.5" />
+                              </button>
+                            </TooltipTrigger>
+                            <TooltipContent side="right" className="max-w-xs text-xs">
+                              <div className="space-y-1.5">
+                                <p className="font-medium text-foreground">References</p>
+                                {guide.references.map((ref, refIdx) => (
+                                  <a
+                                    key={refIdx}
+                                    href={ref.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-orange-400 transition-colors"
+                                  >
+                                    <span>{ref.label}</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </TooltipContent>
+                          </Tooltip>
+                        )}
+                      </div>
+                      {(() => {
+                        const total = guide.items.length;
+                        const done = guide.items.filter((_, i) => isQrItemDone(idx, i)).length;
+                        return (
+                          <span className={cn("text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5", done === total ? cardColor : "text-muted-foreground")}>
+                            {done}/{total}
+                          </span>
+                        );
+                      })()}
                     </div>
-                    <ol className="space-y-1">
+                    <ul className="space-y-1.5">
                       {guide.items.map((item, itemIdx) => {
                         const isObject = typeof item === 'object';
                         const text = isObject ? item.text : item;
                         const reference = isObject ? item.reference : undefined;
                         const referenceUrl = isObject ? item.referenceUrl : undefined;
-                        
+                        const checked = isQrItemDone(idx, itemIdx);
+
                         return (
-                          <li key={itemIdx} className="text-xs text-white flex items-start gap-1.5">
-                            <span className={cn("font-medium shrink-0", cardColor)}>{itemIdx + 1}.</span>
-                            <span>
+                          <li key={itemIdx} className="text-xs text-white flex items-start gap-2">
+                            <Checkbox
+                              id={`qr-${idx}-${itemIdx}`}
+                              checked={checked}
+                              onCheckedChange={(v) => toggleQrItem(idx, itemIdx, v === true)}
+                              className="mt-0.5 shrink-0"
+                            />
+                            <label
+                              htmlFor={`qr-${idx}-${itemIdx}`}
+                              className={cn("cursor-pointer flex-1", checked && "line-through opacity-60")}
+                            >
+                              <span className={cn("font-medium mr-1", cardColor)}>{itemIdx + 1}.</span>
                               {text}
                               {reference && referenceUrl && (
-                                <a 
-                                  href={referenceUrl} 
-                                  target="_blank" 
+                                <a
+                                  href={referenceUrl}
+                                  target="_blank"
                                   rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
                                   className="ml-1 text-amber-400 hover:text-amber-300 hover:underline text-[10px]"
                                 >
                                   ({reference})
                                 </a>
                               )}
-                            </span>
+                            </label>
                           </li>
                         );
                       })}
-                    </ol>
+                    </ul>
+
                     {guide.note && (
                       <Tooltip>
                         <TooltipTrigger asChild>
