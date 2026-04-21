@@ -135,6 +135,7 @@ const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const SustainingAgencyPage = lazy(() => import("./pages/SustainingAgencyPage"));
 const ConsultantDashboardPage = lazy(() => import("./pages/ConsultantDashboardPage"));
 const HRHubPage = lazy(() => import("./pages/HRHubPage"));
+const HRLifecyclePage = lazy(() => import("./pages/HRLifecyclePage"));
 const StaffingToolsPage = lazy(() => import("./pages/StaffingToolsPage"));
 const SuccessionPlanningPage = lazy(() => import("./pages/SuccessionPlanningPage"));
 const BillableServicesPage = lazy(() => import("./pages/BillableServicesPage"));
@@ -395,6 +396,7 @@ function AnimatedRoutes() {
                 <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/hr-hub" element={<HRHubPage />} />
+                <Route path="/hr-lifecycle" element={<HRLifecyclePage />} />
                 <Route path="/staffing-tools" element={<StaffingToolsPage />} />
                 <Route path="/paperwork-playbook" element={<PaperworkPlaybookPage />} />
                 <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
