@@ -215,6 +215,33 @@ serve(async (req) => {
       isFoundingMember,
     });
 
+    // Backfill: ensure any paid Stripe user (any tier) has an active
+    // consulting_clients row so Enterprise-level access stays in sync even
+    // when the Stripe webhook didn't fire (e.g. legacy users, manual orgs).
+    // No admin role is granted.
+    try {
+      const { error: ccErr } = await supabaseClient
+        .from("consulting_clients")
+        .upsert(
+          {
+            user_id: user.id,
+            is_active: true,
+            granted_at: new Date().toISOString(),
+            expires_at: subscriptionEnd,
+            notes: `Auto-granted Enterprise access from check-subscription (tier: ${tier})`,
+          },
+          { onConflict: "user_id" },
+        );
+      if (ccErr) {
+        logStep("Warning: failed to upsert consulting_clients backfill", { error: ccErr.message });
+      } else {
+        logStep("Backfilled consulting_clients row for paid user", { userId: user.id, tier });
+      }
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      logStep("Warning: consulting_clients backfill threw", { message: msg });
+    }
+
     return new Response(JSON.stringify({
       subscribed: true,
       tier,
