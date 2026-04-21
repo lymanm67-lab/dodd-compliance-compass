@@ -25,6 +25,8 @@ import {
 import { toast } from "sonner";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { Helmet } from "react-helmet-async";
+import { multiZoneLabel, getLocalTimezone } from "@/lib/timezone";
+import { useCoachingSessionReminders } from "@/hooks/useCoachingSessionReminders";
 
 interface SessionData {
   id: string;
