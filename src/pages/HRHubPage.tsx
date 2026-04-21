@@ -194,6 +194,17 @@ export default function HRHubPage() {
   const [isLoadingTTS, setIsLoadingTTS] = useState(false);
   const { hasFeatureAccess, loading: subLoading } = useSubscription();
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+  const { user } = useAuth();
+  const { progress: qrProgress, upsertStep: upsertQrStep } = useHRLifecycleProgress();
+  const isQrItemDone = (stepIdx: number, itemIdx: number) =>
+    qrProgress.some((p) => p.step_id === `qr-step-${stepIdx + 1}-item-${itemIdx}` && p.completed);
+  const toggleQrItem = (stepIdx: number, itemIdx: number, completed: boolean) => {
+    if (!user) {
+      toast.error("Sign in to save checklist progress");
+      return;
+    }
+    upsertQrStep.mutate({ step_id: `qr-step-${stepIdx + 1}-item-${itemIdx}`, completed });
+  };
 
   const hasBasicHR = hasFeatureAccess("sustaining_hr_hub_basic") || isDemoMode;
   const hasFullHR = hasFeatureAccess("sustaining_hr_hub_full") || isDemoMode;
