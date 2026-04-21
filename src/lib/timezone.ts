@@ -5,7 +5,6 @@
 export const EST_TZ = "America/New_York";
 export const CST_TZ = "America/Chicago";
 
-/** Returns the viewer's IANA timezone (e.g. "America/Denver"). */
 export function getLocalTimezone(): string {
   try {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
@@ -14,7 +13,6 @@ export function getLocalTimezone(): string {
   }
 }
 
-/** Short timezone abbreviation for the viewer (e.g. "MDT", "PST"). */
 export function getLocalTimezoneAbbr(date: Date = new Date()): string {
   try {
     const parts = new Intl.DateTimeFormat("en-US", {
@@ -27,10 +25,6 @@ export function getLocalTimezoneAbbr(date: Date = new Date()): string {
   }
 }
 
-/**
- * Format a Date in a specific timezone as "h:mm AM/PM TZ".
- * Pass `tz` to override; defaults to viewer's local timezone.
- */
 export function formatTimeInTz(
   date: Date | string,
   tz: string = getLocalTimezone(),
@@ -58,7 +52,6 @@ export function formatTimeInTz(
   return label ? `${time} ${label}` : time;
 }
 
-/** Format date + time together in a target timezone (e.g. "Apr 22, 11:00 AM CDT"). */
 export function formatDateTimeInTz(
   date: Date | string,
   tz: string = getLocalTimezone(),
@@ -75,22 +68,14 @@ export function formatDateTimeInTz(
   }).format(d);
 }
 
-/**
- * Build a Date from a "YYYY-MM-DD" date and "HH:MM" time interpreted in
- * a specific timezone (default EST). Useful for converting an emailed
- * "11 AM CST" session time into the viewer's local time.
- */
 export function dateTimeInTz(
   dateStr: string,
   timeStr: string,
   tz: string = EST_TZ,
 ): Date {
-  // Strategy: build an ISO without offset, then offset-correct using Intl.
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = timeStr.split(":").map(Number);
-  // Start with a UTC guess
   const utcGuess = Date.UTC(y, (m || 1) - 1, d || 1, hh || 0, mm || 0, 0);
-  // Find the offset of `tz` at that instant
   const tzString = new Intl.DateTimeFormat("en-US", {
     timeZone: tz,
     hour12: false,
@@ -114,7 +99,6 @@ export function dateTimeInTz(
   return new Date(utcGuess - offset);
 }
 
-/** Convenience: render the same instant in viewer-local + EST + CST. */
 export function multiZoneLabel(date: Date | string): {
   local: string;
   est: string;

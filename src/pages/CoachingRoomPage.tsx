@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { Helmet } from "react-helmet-async";
 import { multiZoneLabel, getLocalTimezone } from "@/lib/timezone";
+import { useCoachingSessionReminders } from "@/hooks/useCoachingSessionReminders";
 
 interface SessionData {
   id: string;
@@ -68,6 +69,7 @@ export default function CoachingRoomPage() {
   const { enrollmentId, sessionNum } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
+  useCoachingSessionReminders();
   const [loading, setLoading] = useState(true);
   const [enrollment, setEnrollment] = useState<EnrollmentData | null>(null);
   const [session, setSession] = useState<SessionData | null>(null);
