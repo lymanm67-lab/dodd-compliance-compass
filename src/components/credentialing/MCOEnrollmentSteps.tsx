@@ -78,6 +78,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "CareSource",
     portalUrl: "https://www.caresource.com/providers/",
     enrollmentUrl: "https://www.caresource.com/providers/tools-resources/join-our-network/ohio/",
+    enrollmentPaths: [
+      {
+        label: "Medical / Behavioral",
+        url: "https://www.caresource.com/providers/tools-resources/join-our-network/ohio/",
+        description: "Physicians, behavioral health, and group practices joining the Ohio Medicaid network",
+      },
+      {
+        label: "Ancillary / Facility",
+        url: "https://www.caresource.com/providers/tools-resources/join-our-network/ohio/",
+        description: "Hospitals, ancillary providers, and facility-based services",
+      },
+      {
+        label: "Waiver / HCBS",
+        url: "https://www.caresource.com/providers/tools-resources/provider-portal/ohio/",
+        description: "MyCare Ohio waiver and home & community-based service providers",
+      },
+    ],
     phone: "1-800-488-0134",
     timeline: "45–90 days",
     prerequisites: [
