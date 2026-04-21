@@ -403,6 +403,9 @@ export default function MCOCredentialingPage() {
           })}
         </div>
 
+        {/* Enrollment Walkthroughs */}
+        <MCOEnrollmentSteps />
+
         {/* CAQH Section */}
         <Card>
           <CardHeader>
