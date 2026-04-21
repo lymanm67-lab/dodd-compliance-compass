@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ROLE_LABELS, ROLE_PERMISSIONS } from "@/components/RoleGate";
-import { Check, X, Copy, Shield, User as UserIcon, Lock, Crown, Mail, ArrowRight } from "lucide-react";
+import { Check, X, Copy, Shield, User as UserIcon, Lock, Crown, Mail, ArrowRight, History } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
