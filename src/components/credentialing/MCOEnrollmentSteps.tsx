@@ -6,11 +6,18 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText, Volume2, Square, SkipBack, SkipForward, Gauge } from "lucide-react";
 import { createNaturalUtterance, stopSpeaking } from "@/lib/speechUtils";
 
+interface EnrollmentPath {
+  label: string;
+  url: string;
+  description?: string;
+}
+
 interface MCOEnrollmentPlan {
   id: string;
   name: string;
   portalUrl: string;
   enrollmentUrl: string;
+  enrollmentPaths?: EnrollmentPath[];
   phone: string;
   email?: string;
   timeline: string;
@@ -25,6 +32,28 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "Buckeye Health Plan",
     portalUrl: "https://www.buckeyehealthplan.com/providers.html",
     enrollmentUrl: "https://www.buckeyehealthplan.com/providers/become-a-provider.html",
+    enrollmentPaths: [
+      {
+        label: "Waiver-Only",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/waiver-only-join-our-network-form.html",
+        description: "Individual or agency providing only MyCare home & community-based waiver services",
+      },
+      {
+        label: "Individual / Solo",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/individual-solo-join-our-network-form.html",
+        description: "Medical, behavioral health, or pharmacist billing under own TIN/SSN with Type 1 NPI",
+      },
+      {
+        label: "Facility / Agency",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/facility-agency-join-our-network-form.html",
+        description: "Hospitals, ancillary facilities, or agencies billing under a Type 2 NPI",
+      },
+      {
+        label: "Group",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/group-join-our-network-form.html",
+        description: "Multi-provider group practice billing under a group Tax ID",
+      },
+    ],
     phone: "1-866-246-4358",
     email: "OHProviderRelations@centene.com",
     timeline: "60–90 days",
@@ -49,6 +78,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "CareSource",
     portalUrl: "https://www.caresource.com/providers/",
     enrollmentUrl: "https://www.caresource.com/providers/tools-resources/join-our-network/ohio/",
+    enrollmentPaths: [
+      {
+        label: "Medical / Behavioral",
+        url: "https://www.caresource.com/providers/tools-resources/join-our-network/ohio/",
+        description: "Physicians, behavioral health, and group practices joining the Ohio Medicaid network",
+      },
+      {
+        label: "Ancillary / Facility",
+        url: "https://www.caresource.com/providers/tools-resources/join-our-network/ohio/",
+        description: "Hospitals, ancillary providers, and facility-based services",
+      },
+      {
+        label: "Waiver / HCBS",
+        url: "https://www.caresource.com/providers/tools-resources/provider-portal/ohio/",
+        description: "MyCare Ohio waiver and home & community-based service providers",
+      },
+    ],
     phone: "1-800-488-0134",
     timeline: "45–90 days",
     prerequisites: [
@@ -71,6 +117,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "Molina Healthcare",
     portalUrl: "https://www.molinahealthcare.com/providers/",
     enrollmentUrl: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+    enrollmentPaths: [
+      {
+        label: "Medicaid / MyCare",
+        url: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+        description: "Ohio Medicaid managed care and MyCare Ohio dual-eligible providers",
+      },
+      {
+        label: "HCBS / Waiver",
+        url: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+        description: "Home & community-based service and waiver providers (site visit required)",
+      },
+      {
+        label: "Behavioral Health",
+        url: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+        description: "Mental health, substance use, and SMI/SED treatment providers",
+      },
+    ],
     phone: "1-855-322-4079",
     timeline: "60–120 days",
     prerequisites: [
@@ -93,6 +156,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "UnitedHealthcare Community Plan",
     portalUrl: "https://www.uhccommunityplan.com/oh/providers",
     enrollmentUrl: "https://www.uhcprovider.com/en/new-user.html",
+    enrollmentPaths: [
+      {
+        label: "Request Participation",
+        url: "https://www.uhcprovider.com/en/resource-library/join-our-network/medicaid-cs-join.html",
+        description: "Start a new Medicaid network participation request via UHC's Join Our Network tool",
+      },
+      {
+        label: "Create One Healthcare ID",
+        url: "https://www.uhcprovider.com/en/new-user.html",
+        description: "Required portal account before submitting credentialing or claims",
+      },
+      {
+        label: "Community & State (Medicaid)",
+        url: "https://www.uhccommunityplan.com/oh/providers",
+        description: "Ohio Community Plan provider resources, rates, and policies",
+      },
+    ],
     phone: "1-800-895-2017",
     timeline: "60–90 days",
     prerequisites: [
@@ -114,6 +194,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "Aetna Better Health of Ohio",
     portalUrl: "https://www.aetnabetterhealth.com/ohio/providers",
     enrollmentUrl: "https://www.aetnabetterhealth.com/ohio/providers/join-network",
+    enrollmentPaths: [
+      {
+        label: "Join the Network",
+        url: "https://www.aetnabetterhealth.com/ohio/providers/join-network",
+        description: "Submit the Network Interest Form for Ohio Medicaid providers",
+      },
+      {
+        label: "Availity Portal Setup",
+        url: "https://apps.availity.com/availity/web/public.elegant.registration",
+        description: "Create your Availity account for claims, eligibility, and authorizations",
+      },
+      {
+        label: "Behavioral Health",
+        url: "https://www.aetnabetterhealth.com/ohio/providers/join-network",
+        description: "Mental health and substance use treatment provider enrollment",
+      },
+    ],
     phone: "1-855-364-0974",
     email: "OHContracting@aetna.com",
     timeline: "60–90 days",
@@ -137,6 +234,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "AmeriHealth Caritas Ohio",
     portalUrl: "https://www.amerihealthcaritasoh.com/provider/",
     enrollmentUrl: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+    enrollmentPaths: [
+      {
+        label: "Medical / Behavioral",
+        url: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+        description: "Physicians, behavioral health, and group practice enrollment",
+      },
+      {
+        label: "Facility / Hospital",
+        url: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+        description: "Hospital, ancillary, and facility-based provider enrollment",
+      },
+      {
+        label: "HCBS / Waiver",
+        url: "https://www.amerihealthcaritasoh.com/provider/resources/join.aspx",
+        description: "Home & community-based and waiver providers (site visit may apply)",
+      },
+    ],
     phone: "1-833-764-8070",
     email: "OHProviderNetwork@amerihealthcaritas.com",
     timeline: "75–120 days",
@@ -352,6 +466,40 @@ export function MCOEnrollmentSteps() {
                     </span>
                   )}
                 </div>
+
+                {plan.enrollmentPaths && plan.enrollmentPaths.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1.5">
+                      <ExternalLink className="h-4 w-4 text-primary" />
+                      Choose Your Enrollment Path
+                    </h4>
+                    <p className="text-xs text-muted-foreground mb-3">
+                      Pick the form that matches your provider type — links open the exact enrollment page on {plan.name}'s site.
+                    </p>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                      {plan.enrollmentPaths.map((path, i) => (
+                        <a
+                          key={i}
+                          href={path.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group rounded-md border bg-background p-3 hover:border-primary hover:bg-primary/5 transition-colors"
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <span className="font-semibold text-sm text-foreground group-hover:text-primary">
+                              {path.label}
+                            </span>
+                            <ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
+                          </div>
+                          {path.description && (
+                            <p className="text-xs text-muted-foreground leading-snug">{path.description}</p>
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <h4 className="font-semibold text-sm mb-2 flex items-center gap-1.5">
                     <FileText className="h-4 w-4 text-muted-foreground" />
