@@ -190,6 +190,7 @@ const PAGE_INTRO_TTS = `Welcome to the HR Hub, your comprehensive resource for h
 export default function HRHubPage() {
   const [activeTab, setActiveTab] = useState("hiring");
   const [resourceTab, setResourceTab] = useState("topics");
+  const [qrSearch, setQrSearch] = useState("");
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isLoadingTTS, setIsLoadingTTS] = useState(false);
   const { hasFeatureAccess, loading: subLoading } = useSubscription();
