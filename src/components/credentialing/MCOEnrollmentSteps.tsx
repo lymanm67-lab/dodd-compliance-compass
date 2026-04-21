@@ -117,6 +117,23 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "Molina Healthcare",
     portalUrl: "https://www.molinahealthcare.com/providers/",
     enrollmentUrl: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+    enrollmentPaths: [
+      {
+        label: "Medicaid / MyCare",
+        url: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+        description: "Ohio Medicaid managed care and MyCare Ohio dual-eligible providers",
+      },
+      {
+        label: "HCBS / Waiver",
+        url: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+        description: "Home & community-based service and waiver providers (site visit required)",
+      },
+      {
+        label: "Behavioral Health",
+        url: "https://www.molinahealthcare.com/providers/oh/medicaid/forms/contracting.aspx",
+        description: "Mental health, substance use, and SMI/SED treatment providers",
+      },
+    ],
     phone: "1-855-322-4079",
     timeline: "60–120 days",
     prerequisites: [
