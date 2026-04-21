@@ -467,6 +467,40 @@ export function MCOEnrollmentSteps() {
                   )}
                 </div>
                 <div>
+                {plan.enrollmentPaths && plan.enrollmentPaths.length > 0 && (
+                  <div>
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1.5">
+                      <ExternalLink className="h-4 w-4 text-primary" />
+                      Choose Your Enrollment Path
+                    </h4>
+                    <p className="text-xs text-muted-foreground mb-3">
+                      Pick the form that matches your provider type — links open the exact enrollment page on {plan.name}'s site.
+                    </p>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                      {plan.enrollmentPaths.map((path, i) => (
+                        <a
+                          key={i}
+                          href={path.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group rounded-md border bg-background p-3 hover:border-primary hover:bg-primary/5 transition-colors"
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <span className="font-semibold text-sm text-foreground group-hover:text-primary">
+                              {path.label}
+                            </span>
+                            <ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary shrink-0" />
+                          </div>
+                          {path.description && (
+                            <p className="text-xs text-muted-foreground leading-snug">{path.description}</p>
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div>
                   <h4 className="font-semibold text-sm mb-2 flex items-center gap-1.5">
                     <FileText className="h-4 w-4 text-muted-foreground" />
                     Prerequisites
