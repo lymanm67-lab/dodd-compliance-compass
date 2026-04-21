@@ -209,14 +209,6 @@ serve(async (req) => {
         }
         break;
       }
-        logStep("Subscription cancelled", { 
-          subscriptionId: subscription.id,
-          customerId: subscription.customer 
-        });
-        
-        // Optionally send a cancellation email or update local state
-        break;
-      }
 
       case "customer.subscription.trial_will_end": {
         const subscription = event.data.object as Stripe.Subscription;
