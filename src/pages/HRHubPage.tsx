@@ -561,7 +561,7 @@ export default function HRHubPage() {
                 const cardBgColor = isRecordRetention ? "bg-orange-500/10" : bgColors[idx % bgColors.length];
                 
                 return (
-                  <div key={idx} className={cn("space-y-2 p-3 rounded-lg", cardBgColor)}>
+                  <div key={idx} id={`qr-step-${idx + 1}`} className={cn("space-y-2 p-3 rounded-lg scroll-mt-24", cardBgColor)}>
                     <div className="flex items-center gap-2">
                       <h5 className={cn("text-xs font-semibold", cardColor)}>{guide.title}</h5>
                       {/* References moved to tooltip for Record Retention */}
