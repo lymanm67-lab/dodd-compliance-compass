@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { Loader2, ShieldAlert } from "lucide-react";
+import { Loader2, ShieldAlert, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -28,6 +28,12 @@ export function ProtectedAdminRoute({ children }: ProtectedAdminRouteProps) {
   // Signed in but NOT an admin (e.g. Enterprise user) → show explicit access denied,
   // do NOT bounce them to the admin login screen.
   if (!isAdmin) {
+    const supportSubject = encodeURIComponent("Admin access request");
+    const supportBody = encodeURIComponent(
+      `Hi FocusOS team,\n\nI tried to open an admin-only page but my account is missing the "admin" role.\n\nAccount email: ${user.email ?? "(unknown)"}\nUser ID: ${user.id}\n\nReason I need admin access:\n\nThanks!`
+    );
+    const supportHref = `mailto:support@focusosapp.com?subject=${supportSubject}&body=${supportBody}`;
+
     return (
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="max-w-md w-full">
@@ -37,13 +43,25 @@ export function ProtectedAdminRoute({ children }: ProtectedAdminRouteProps) {
             </div>
             <CardTitle className="text-center">Admin access required</CardTitle>
             <CardDescription className="text-center">
-              This page is restricted to platform administrators. Your current account
-              does not have the required role.
+              This page is restricted to platform administrators.
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col gap-2">
+          <CardContent className="flex flex-col gap-3">
+            <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm">
+              <p className="font-medium text-foreground">Reason: missing <code className="font-mono text-xs">admin</code> role</p>
+              <p className="text-muted-foreground mt-1">
+                Signed in as <span className="font-medium text-foreground">{user.email ?? user.id}</span>.
+                This account does not have the <code className="font-mono text-xs">admin</code> role
+                in <code className="font-mono text-xs">user_roles</code>, which is required to view this page.
+              </p>
+            </div>
             <Button asChild>
               <Link to="/dashboard">Back to dashboard</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href={supportHref}>
+                <Mail className="h-4 w-4 mr-2" /> Contact support
+              </a>
             </Button>
             <Button variant="ghost" asChild>
               <Link to="/my-access">View my access</Link>
