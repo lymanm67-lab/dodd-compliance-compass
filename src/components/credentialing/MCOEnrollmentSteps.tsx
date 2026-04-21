@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText, Volume2, Square } from "lucide-react";
-import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
+import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText, Volume2, Square, SkipBack, SkipForward, Gauge } from "lucide-react";
+import { createNaturalUtterance, stopSpeaking } from "@/lib/speechUtils";
 
 interface MCOEnrollmentPlan {
   id: string;
@@ -157,9 +157,37 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
   },
 ];
 
+const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
+
+function buildSentences(plan: MCOEnrollmentPlan): string[] {
+  const sentences: string[] = [
+    `Enrollment walkthrough for ${plan.name}.`,
+    `Estimated timeline: ${plan.timeline}.`,
+    `Prerequisites:`,
+    ...plan.prerequisites.map((p) => p.replace(/\.$/, "") + "."),
+    `Enrollment steps:`,
+    ...plan.steps.map((s, i) => `Step ${i + 1}. ${s.replace(/\.$/, "")}.`),
+  ];
+  if (plan.tips?.length) {
+    sentences.push("Pro tip.");
+    plan.tips.forEach((t) => sentences.push(t.replace(/\.$/, "") + "."));
+  }
+  return sentences;
+}
+
 export function MCOEnrollmentSteps() {
   const [openItem, setOpenItem] = useState<string | undefined>(undefined);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [sentenceIndex, setSentenceIndex] = useState(0);
+  const [rate, setRate] = useState(1);
+  const sentencesRef = useRef<string[]>([]);
+  const indexRef = useRef(0);
+  const rateRef = useRef(1);
+  const cancelledRef = useRef(false);
+
+  useEffect(() => {
+    rateRef.current = rate;
+  }, [rate]);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.location.hash === "#enrollment-steps") {
@@ -168,32 +196,72 @@ export function MCOEnrollmentSteps() {
         document.getElementById("enrollment-steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 150);
     }
-    return () => stopSpeaking();
+    return () => {
+      cancelledRef.current = true;
+      stopSpeaking();
+    };
   }, []);
 
   useEffect(() => {
     if (!openItem) {
+      cancelledRef.current = true;
       stopSpeaking();
       setSpeakingId(null);
     }
   }, [openItem]);
 
-  const handleSpeak = (plan: MCOEnrollmentPlan) => {
-    if (speakingId === plan.id && isSpeaking()) {
+  const playFrom = (i: number) => {
+    if (i < 0 || i >= sentencesRef.current.length) {
       stopSpeaking();
       setSpeakingId(null);
       return;
     }
+    cancelledRef.current = false;
+    indexRef.current = i;
+    setSentenceIndex(i);
+    window.speechSynthesis.cancel();
+    const utterance = createNaturalUtterance(sentencesRef.current[i]);
+    utterance.rate = (utterance.rate || 1) * rateRef.current;
+    utterance.onend = () => {
+      if (cancelledRef.current) return;
+      const next = indexRef.current + 1;
+      if (next < sentencesRef.current.length) {
+        playFrom(next);
+      } else {
+        setSpeakingId(null);
+      }
+    };
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const handleSpeak = (plan: MCOEnrollmentPlan) => {
+    if (speakingId === plan.id) {
+      cancelledRef.current = true;
+      stopSpeaking();
+      setSpeakingId(null);
+      return;
+    }
+    cancelledRef.current = true;
     stopSpeaking();
-    const script = [
-      `Enrollment walkthrough for ${plan.name}.`,
-      `Estimated timeline: ${plan.timeline}.`,
-      `Prerequisites. ${plan.prerequisites.join(". ")}.`,
-      `Enrollment steps. ${plan.steps.map((s, i) => `Step ${i + 1}. ${s}`).join(" ")}`,
-      plan.tips?.length ? `Pro tip. ${plan.tips.join(" ")}` : "",
-    ].filter(Boolean).join(" ");
-    speakText(script);
+    sentencesRef.current = buildSentences(plan);
     setSpeakingId(plan.id);
+    setTimeout(() => playFrom(0), 50);
+  };
+
+  const handlePrev = () => {
+    if (indexRef.current > 0) playFrom(indexRef.current - 1);
+  };
+
+  const handleNext = () => {
+    if (indexRef.current < sentencesRef.current.length - 1) playFrom(indexRef.current + 1);
+  };
+
+  const handleRateChange = (newRate: number) => {
+    setRate(newRate);
+    rateRef.current = newRate;
+    if (speakingId) {
+      playFrom(indexRef.current);
+    }
   };
 
   return (
@@ -228,18 +296,62 @@ export function MCOEnrollmentSteps() {
                 </div>
               </AccordionTrigger>
               <AccordionContent className="space-y-4 pt-2">
-                <Button
-                  size="sm"
-                  variant={speakingId === plan.id ? "destructive" : "secondary"}
-                  onClick={() => handleSpeak(plan)}
-                  className="gap-1.5"
-                >
-                  {speakingId === plan.id ? (
-                    <><Square className="h-3.5 w-3.5" />Stop Walkthrough</>
-                  ) : (
-                    <><Volume2 className="h-3.5 w-3.5" />Listen to Walkthrough</>
+                <div className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/30 p-2">
+                  <Button
+                    size="sm"
+                    variant={speakingId === plan.id ? "destructive" : "secondary"}
+                    onClick={() => handleSpeak(plan)}
+                    className="gap-1.5"
+                  >
+                    {speakingId === plan.id ? (
+                      <><Square className="h-3.5 w-3.5" />Stop</>
+                    ) : (
+                      <><Volume2 className="h-3.5 w-3.5" />Listen to Walkthrough</>
+                    )}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={handlePrev}
+                    disabled={speakingId !== plan.id || sentenceIndex <= 0}
+                    className="gap-1"
+                    aria-label="Previous sentence"
+                  >
+                    <SkipBack className="h-3.5 w-3.5" />
+                    Prev
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={handleNext}
+                    disabled={speakingId !== plan.id || sentenceIndex >= sentencesRef.current.length - 1}
+                    className="gap-1"
+                    aria-label="Next sentence"
+                  >
+                    Next
+                    <SkipForward className="h-3.5 w-3.5" />
+                  </Button>
+                  <div className="flex items-center gap-1 ml-auto">
+                    <Gauge className="h-3.5 w-3.5 text-muted-foreground" />
+                    {SPEED_OPTIONS.map((s) => (
+                      <Button
+                        key={s}
+                        size="sm"
+                        variant={rate === s ? "default" : "ghost"}
+                        onClick={() => handleRateChange(s)}
+                        className="h-7 px-2 text-xs"
+                        aria-label={`Playback speed ${s}x`}
+                      >
+                        {s}x
+                      </Button>
+                    ))}
+                  </div>
+                  {speakingId === plan.id && sentencesRef.current.length > 0 && (
+                    <span className="w-full text-xs text-muted-foreground">
+                      Sentence {sentenceIndex + 1} of {sentencesRef.current.length}
+                    </span>
                   )}
-                </Button>
+                </div>
                 <div>
                   <h4 className="font-semibold text-sm mb-2 flex items-center gap-1.5">
                     <FileText className="h-4 w-4 text-muted-foreground" />
