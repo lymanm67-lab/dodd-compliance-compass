@@ -169,6 +169,7 @@ const TOPIC_FORM_MAPPING: Record<string, { category: "hiring" | "performance" | 
   "investigations": [{ category: "performance", label: "Documentation Forms" }],
   "due-process": [{ category: "performance", label: "Discipline Forms" }],
   "documentation": [{ category: "performance", label: "Documentation Forms" }],
+  "file-management": [{ category: "performance", label: "Records & Retention Forms" }],
   "hr-policies": [{ category: "policy", label: "Policy Templates" }],
   "sop-creation": [{ category: "policy", label: "Policy Templates" }],
   "termination": [{ category: "policy", label: "Separation Forms" }]
