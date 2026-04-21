@@ -32,6 +32,28 @@ const ENROLLMENT_PLANS: MCOEnrollmentPlan[] = [
     name: "Buckeye Health Plan",
     portalUrl: "https://www.buckeyehealthplan.com/providers.html",
     enrollmentUrl: "https://www.buckeyehealthplan.com/providers/become-a-provider.html",
+    enrollmentPaths: [
+      {
+        label: "Waiver-Only",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/waiver-only-join-our-network-form.html",
+        description: "Individual or agency providing only MyCare home & community-based waiver services",
+      },
+      {
+        label: "Individual / Solo",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/individual-solo-join-our-network-form.html",
+        description: "Medical, behavioral health, or pharmacist billing under own TIN/SSN with Type 1 NPI",
+      },
+      {
+        label: "Facility / Agency",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/facility-agency-join-our-network-form.html",
+        description: "Hospitals, ancillary facilities, or agencies billing under a Type 2 NPI",
+      },
+      {
+        label: "Group",
+        url: "https://www.buckeyehealthplan.com/providers/become-a-provider/group-join-our-network-form.html",
+        description: "Multi-provider group practice billing under a group Tax ID",
+      },
+    ],
     phone: "1-866-246-4358",
     email: "OHProviderRelations@centene.com",
     timeline: "60–90 days",
