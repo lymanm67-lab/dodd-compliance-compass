@@ -88,10 +88,10 @@ export default function MyAccessPage() {
 
       {/* Request admin access — only shown to non-admins */}
       {!isAdmin && (
-        <Card className="border-amber-500/30 bg-amber-500/5">
+        <Card className="border-warning/40 bg-warning/5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Shield className="h-5 w-5 text-amber-600" />
+              <Shield className="h-5 w-5 text-warning" />
               Need admin access?
             </CardTitle>
             <CardDescription>
