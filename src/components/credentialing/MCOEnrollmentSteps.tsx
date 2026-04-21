@@ -6,11 +6,18 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ExternalLink, ClipboardList, Phone, Mail, Clock, FileText, Volume2, Square, SkipBack, SkipForward, Gauge } from "lucide-react";
 import { createNaturalUtterance, stopSpeaking } from "@/lib/speechUtils";
 
+interface EnrollmentPath {
+  label: string;
+  url: string;
+  description?: string;
+}
+
 interface MCOEnrollmentPlan {
   id: string;
   name: string;
   portalUrl: string;
   enrollmentUrl: string;
+  enrollmentPaths?: EnrollmentPath[];
   phone: string;
   email?: string;
   timeline: string;
