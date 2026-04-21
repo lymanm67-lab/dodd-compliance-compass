@@ -238,6 +238,7 @@ const CoachingPortalPage = lazy(() => import("./pages/CoachingPortalPage"));
 const CoachingManagerPage = lazy(() => import("./pages/CoachingManagerPage"));
 const CoachingRoomPage = lazy(() => import("./pages/CoachingRoomPage"));
 const CoachingReviewPage = lazy(() => import("./pages/CoachingReviewPage"));
+const AdminCoachingEmailLogPage = lazy(() => import("./pages/AdminCoachingEmailLogPage"));
 
 // Lazy-loaded legal pages with named exports
 const TermsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
@@ -481,6 +482,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/landing-pages" element={<ProtectedAdminRoute><AdminLandingPagesPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/onboarding-guide" element={<ProtectedAdminRoute><AdminOnboardingGuidePage /></ProtectedAdminRoute>} />
                 <Route path="/admin/command-center" element={<ProtectedAdminRoute><AdminCommandCenter /></ProtectedAdminRoute>} />
+                <Route path="/admin/coaching-email-log" element={<ProtectedAdminRoute><AdminCoachingEmailLogPage /></ProtectedAdminRoute>} />
                 
                 {/* Public pages */}
                 {/* /welcome is handled as an authenticated route above */}
