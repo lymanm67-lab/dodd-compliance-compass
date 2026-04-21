@@ -26,19 +26,6 @@ export default function MyAccessPage() {
     },
   });
 
-  const { data: subscription } = useQuery({
-    queryKey: ["my-subscription", user?.id],
-    enabled: !!user?.id,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("subscribers")
-        .select("*")
-        .eq("user_id", user!.id)
-        .maybeSingle();
-      if (error) throw error;
-      return data;
-    },
-  });
 
   const copy = (label: string, value: string) => {
     navigator.clipboard.writeText(value);
