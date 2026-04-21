@@ -446,7 +446,7 @@ export default function CoachingRoomPage() {
                     toast.info("Your coach hasn't started the live session yet.");
                   }
                 }}
-                className="gap-1.5 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white border-0 shadow-lg animate-pulse"
+                className="gap-1.5 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white border-0 shadow-lg"
               >
                 <Video className="h-3.5 w-3.5" /> Enter Live Coaching Now
               </Button>
