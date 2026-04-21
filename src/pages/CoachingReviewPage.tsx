@@ -67,6 +67,24 @@ const CoachingReviewPage = () => {
   const [savingNote, setSavingNote] = useState(false);
   const [savingFeedback, setSavingFeedback] = useState(false);
   const [isCoach, setIsCoach] = useState(false);
+  const [openInNewTab, setOpenInNewTab] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("coaching_room_open_new_tab") === "true";
+  });
+
+  const updateOpenInNewTab = (val: boolean) => {
+    setOpenInNewTab(val);
+    localStorage.setItem("coaching_room_open_new_tab", String(val));
+  };
+
+  const openCoachingRoom = (sessionNumber: number) => {
+    const url = `/coaching-room/${enrollmentId}/${sessionNumber}`;
+    if (openInNewTab) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      navigate(url);
+    }
+  };
 
   useEffect(() => {
     if (user && enrollmentId) loadData();
