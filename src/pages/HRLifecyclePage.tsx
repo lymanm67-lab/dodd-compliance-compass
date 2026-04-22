@@ -213,6 +213,11 @@ const STEPS: LifecycleStep[] = [
       "Vague feedback like 'needs to do better' instead of specific, measurable expectations.",
       "Skipping the 90-day review and then trying to terminate at month 6 — much weaker case.",
     ],
+    links: [
+      { label: "HR Hub – Quick Reference Step 5", to: "/hr-hub#qr-step-5", kind: "internal", description: "Performance review framework" },
+      { label: "HR Forms – Performance review templates", to: "/hr-hub?tab=forms", kind: "internal" },
+      { label: "Compliance Calendar", to: "/compliance", kind: "internal", description: "Schedule annual reviews" },
+    ],
   },
   {
     id: "corrective",
