@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -13,6 +13,61 @@ import {
 } from "@/lib/pathwayInstructions";
 
 const PATHWAY_BANNER_EXPANDED_KEY = "pathwayBannerExpanded";
+
+/**
+ * Tween a number from its previous value to the target over `duration` ms.
+ * Cancels in-flight animations when the target changes.
+ */
+function useCountUp(target: number, duration = 600): number {
+  const [value, setValue] = useState(target);
+  const fromRef = useRef(target);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const from = fromRef.current;
+    const to = target;
+    if (from === to) return;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      // easeOutCubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = Math.round(from + (to - from) * eased);
+      setValue(current);
+      if (t < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        fromRef.current = to;
+      }
+    };
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      fromRef.current = to;
+    };
+  }, [target, duration]);
+
+  return value;
+}
+
+/** Returns true briefly each time `value` changes — used to flash UI. */
+function usePulseOnChange(value: number, duration = 600): boolean {
+  const [pulsing, setPulsing] = useState(false);
+  const firstRef = useRef(true);
+  useEffect(() => {
+    if (firstRef.current) {
+      firstRef.current = false;
+      return;
+    }
+    setPulsing(true);
+    const id = window.setTimeout(() => setPulsing(false), duration);
+    return () => window.clearTimeout(id);
+  }, [value, duration]);
+  return pulsing;
+}
 
 /**
  * PathwayBanner
@@ -92,6 +147,11 @@ export function PathwayBanner() {
 
   const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
+  // Animated displayed values that count up/down toward the real values.
+  const displayedDone = useCountUp(doneCount);
+  const displayedPct = useCountUp(pct);
+  const pulse = usePulseOnChange(doneCount);
+
   if (!instruction || dismissed) return null;
 
   const handleDismiss = () => {
@@ -140,10 +200,18 @@ export function PathwayBanner() {
               <PopoverTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 hover:bg-primary/20 transition-colors px-1.5 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  className={`inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 hover:bg-primary/20 transition-all px-1.5 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary/40 ${
+                    pulse ? "scale-110 bg-primary/20 ring-2 ring-primary/40" : "scale-100"
+                  }`}
                   aria-label={`${doneCount} of ${totalCount} pathway steps complete — view list`}
                 >
-                  {doneCount}/{totalCount} done
+                  <span
+                    key={displayedDone}
+                    className="inline-block tabular-nums animate-fade-in"
+                  >
+                    {displayedDone}
+                  </span>
+                  /{totalCount} done
                 </button>
               </PopoverTrigger>
               <PopoverContent align="start" className="w-80 p-0">
@@ -212,8 +280,8 @@ export function PathwayBanner() {
             title={`${pct}% complete — click the chip above for details`}
           >
             <div
-              className="h-full bg-primary transition-all duration-500 ease-out"
-              style={{ width: `${pct}%` }}
+              className="h-full bg-primary transition-all duration-700 ease-out"
+              style={{ width: `${displayedPct}%` }}
             />
           </div>
           {expanded && (
