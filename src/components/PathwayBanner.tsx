@@ -7,6 +7,7 @@ import {
   findInstructionForPath,
   isStepManuallyDone,
   PATHWAY_BANNER_DISMISS_KEY,
+  PATHWAY_INSTRUCTIONS,
   setStepManuallyDone,
 } from "@/lib/pathwayInstructions";
 
