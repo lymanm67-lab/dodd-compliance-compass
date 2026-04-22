@@ -89,6 +89,11 @@ const STEPS: LifecycleStep[] = [
       "Not tracking source-of-hire, so you keep paying for channels that don't convert.",
       "Posting wages too low to compete with fast food or retail in your zip code.",
     ],
+    links: [
+      { label: "EEOC – Job Advertisement Guidance", to: "https://www.eeoc.gov/employers/small-business/3-who-protected-employment-discrimination", kind: "external" },
+      { label: "Indeed for Employers", to: "https://www.indeed.com/hire", kind: "external" },
+      { label: "Ohio County DD Boards directory", to: "/county-board-portal", kind: "internal" },
+    ],
   },
   {
     id: "screening",
