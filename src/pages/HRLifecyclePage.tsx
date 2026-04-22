@@ -116,9 +116,9 @@ const STEPS: LifecycleStep[] = [
       "Letting applications sit more than 5 days — top candidates get hired elsewhere.",
     ],
     links: [
-      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external" },
-      { label: "HR Hub – Quick Reference Step 2", to: "/hr-hub#qr-step-2", kind: "internal", description: "Screening checklist" },
-      { label: "BMV License Verification (Ohio)", to: "https://services.dps.ohio.gov/BMVOnlineServices", kind: "external" },
+      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external", preview: "Use during application screening to confirm a candidate's prior offenses don't automatically disqualify them from DODD-funded direct care." },
+      { label: "HR Hub – Quick Reference Step 2", to: "/hr-hub#qr-step-2", kind: "internal", description: "Screening checklist", preview: "Application screening rubric: minimum qualifications, license verification, gaps in employment, and red-flag follow-up questions." },
+      { label: "BMV License Verification (Ohio)", to: "https://services.dps.ohio.gov/BMVOnlineServices", kind: "external", preview: "Ohio BMV portal for verifying that a candidate's driver's license is valid and unrestricted before assigning transportation duties." },
     ],
   },
   {
