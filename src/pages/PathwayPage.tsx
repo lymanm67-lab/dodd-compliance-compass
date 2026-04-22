@@ -388,6 +388,7 @@ export default function PathwayPage() {
                     <Link
                       key={step.id}
                       to={step.to}
+                      onClick={handleGuardedNav(step.to)}
                       className={cn(
                         "flex items-center justify-between gap-3 p-3 rounded-md border transition-colors group",
                         step.done
