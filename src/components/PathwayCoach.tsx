@@ -53,16 +53,18 @@ export function PathwayCoach() {
     };
   }, [location.pathname]);
 
-  // Reset the per-step dismiss flag when the active step changes.
+  // Reset the per-step dismiss flag + sync manual-done when the active step changes.
   useEffect(() => {
     if (!activeStepId) {
       setDismissed(false);
+      setManualDoneState(false);
       return;
     }
     try {
       setDismissed(
         window.sessionStorage.getItem(DISMISS_KEY_PREFIX + activeStepId) === "true"
       );
+      setManualDoneState(isStepManuallyDone(activeStepId));
     } catch {
       setDismissed(false);
     }
