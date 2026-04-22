@@ -456,6 +456,46 @@ export default function HRLifecyclePage() {
               Stop
             </Button>
           )}
+
+          {/* Voice gender selector — only meaningful when both genders exist */}
+          {(availableGenders.female || availableGenders.male) && (
+            <div className="flex items-center gap-2 sm:ml-auto">
+              <label
+                htmlFor="hr-voice-gender"
+                className="text-xs text-muted-foreground whitespace-nowrap"
+              >
+                Narrator voice
+              </label>
+              <Select
+                value={voiceGender}
+                onValueChange={(v) => {
+                  const next = v as VoiceGender;
+                  setVoiceGender(next);
+                  // If currently speaking, restart with new voice from the same text
+                  if (speakingKey) {
+                    handleStop();
+                  }
+                }}
+              >
+                <SelectTrigger
+                  id="hr-voice-gender"
+                  className="h-8 w-[140px] text-xs"
+                  aria-label="Select narrator voice"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="auto">Auto (best)</SelectItem>
+                  <SelectItem value="female" disabled={!availableGenders.female}>
+                    Female{!availableGenders.female ? " (unavailable)" : ""}
+                  </SelectItem>
+                  <SelectItem value="male" disabled={!availableGenders.male}>
+                    Male{!availableGenders.male ? " (unavailable)" : ""}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          )}
         </div>
       </div>
 
