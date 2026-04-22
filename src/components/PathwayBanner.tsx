@@ -145,10 +145,18 @@ export function PathwayBanner() {
               <PopoverTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 hover:bg-primary/20 transition-colors px-1.5 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  className={`inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 hover:bg-primary/20 transition-all px-1.5 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary/40 ${
+                    pulse ? "scale-110 bg-primary/20 ring-2 ring-primary/40" : "scale-100"
+                  }`}
                   aria-label={`${doneCount} of ${totalCount} pathway steps complete — view list`}
                 >
-                  {doneCount}/{totalCount} done
+                  <span
+                    key={displayedDone}
+                    className="inline-block tabular-nums animate-fade-in"
+                  >
+                    {displayedDone}
+                  </span>
+                  /{totalCount} done
                 </button>
               </PopoverTrigger>
               <PopoverContent align="start" className="w-80 p-0">
