@@ -362,7 +362,7 @@ export default function HRLifecyclePage() {
     stopSpeaking();
     setSpeakingKey(key);
     setPaused(false);
-    speakText(text);
+    speakText(text, voiceGender);
   };
 
   const handleStop = () => {
