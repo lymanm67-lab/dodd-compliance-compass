@@ -158,6 +158,7 @@ export const PATHWAY_INSTRUCTIONS: PathwayInstruction[] = [
 export const PATHWAY_ACTIVE_KEY = "pathwayActiveStep";
 export const PATHWAY_DISMISS_KEY_PREFIX = "pathwayCoachDismissed:";
 export const PATHWAY_BANNER_DISMISS_KEY = "pathwayBannerDismissed";
+export const PATHWAY_MANUAL_DONE_PREFIX = "pathwayManualDone:";
 
 /** Find the first instruction matching a given pathname. */
 export function findInstructionForPath(
@@ -171,4 +172,31 @@ export function findInstructionById(
   stepId: string
 ): PathwayInstruction | undefined {
   return PATHWAY_INSTRUCTIONS.find((i) => i.stepId === stepId);
+}
+
+/** Check if a step has been manually marked done by the user. */
+export function isStepManuallyDone(stepId: string): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(PATHWAY_MANUAL_DONE_PREFIX + stepId) === "true";
+  } catch {
+    return false;
+  }
+}
+
+/** Mark a step as manually done (or undo). Dispatches an event for same-tab listeners. */
+export function setStepManuallyDone(stepId: string, done: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (done) {
+      window.localStorage.setItem(PATHWAY_MANUAL_DONE_PREFIX + stepId, "true");
+    } else {
+      window.localStorage.removeItem(PATHWAY_MANUAL_DONE_PREFIX + stepId);
+    }
+    window.dispatchEvent(
+      new CustomEvent("pathway:manual-done-changed", { detail: { stepId, done } })
+    );
+  } catch {
+    // ignore
+  }
 }
