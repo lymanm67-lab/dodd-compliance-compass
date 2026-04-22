@@ -682,6 +682,28 @@ export default function HRHubPage() {
                     <div className="flex items-center gap-2 justify-between">
                       <div className="flex items-center gap-2">
                         <h5 className={cn("text-xs font-semibold", cardColor)}>{guide.title}</h5>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button
+                              type="button"
+                              onClick={async (e) => {
+                                e.stopPropagation();
+                                const url = `${window.location.origin}${window.location.pathname}#qr-step-${idx + 1}`;
+                                try {
+                                  await navigator.clipboard.writeText(url);
+                                  toast.success(`Link to "${guide.title}" copied`);
+                                } catch {
+                                  toast.error("Could not copy link");
+                                }
+                              }}
+                              className={cn("opacity-60 hover:opacity-100 transition-opacity", cardColor)}
+                              aria-label={`Copy link to ${guide.title}`}
+                            >
+                              <Link2 className="w-3.5 h-3.5" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent side="top" className="text-xs">Copy link to this step</TooltipContent>
+                        </Tooltip>
                         {/* References moved to tooltip for Record Retention */}
                         {isRecordRetention && guide.references && guide.references.length > 0 && (
                           <Tooltip>
