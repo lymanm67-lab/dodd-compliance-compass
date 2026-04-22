@@ -577,7 +577,7 @@ function AnimatedRoutes() {
                 
                 {/* Legacy redirects */}
                 <Route path="/dashboard" element={<Navigate to="/" replace />} />
-                <Route path="/command-center" element={<Navigate to="/" replace />} />
+                <Route path="/command-center" element={<CommandCenterRedirect />} />
                 <Route path="/compliance-report" element={<Navigate to="/report" replace />} />
                 <Route path="/install" element={<InstallPage />} />
                 <Route path="/scale" element={<Navigate to="/welcome" replace />} />
