@@ -36,8 +36,8 @@ type Phase = {
   steps: PhaseStep[];
 };
 
-const HR_STEPS = [
-  { id: "requirements", number: 1, title: "Job Requirements" },
+const HR_STEPS: { id: string; number: number; title: string; resumeTo?: string }[] = [
+  { id: "requirements", number: 1, title: "Job Requirements", resumeTo: "/hr-hub?tab=forms" },
   { id: "sourcing", number: 2, title: "Sourcing & Posting" },
   { id: "screening", number: 3, title: "Application Screening" },
   { id: "interviewing", number: 4, title: "Interviewing" },
