@@ -454,6 +454,18 @@ export default function PathwayPage() {
                           key={step.id}
                           to={step.to}
                           onClick={(e) => {
+                            // Tell the floating PathwayCoach which step the user
+                            // is now working on so it can show contextual help
+                            // and a one-click way back.
+                            try {
+                              window.localStorage.setItem("pathwayActiveStep", step.id);
+                              // Reset any previous "hide" choice for this step.
+                              window.sessionStorage.removeItem(
+                                "pathwayCoachDismissed:" + step.id
+                              );
+                            } catch {
+                              // ignore (private browsing / quota)
+                            }
                             if (step.id === "start-command") {
                               try {
                                 window.localStorage.setItem("commandCenterVisited", "true");
