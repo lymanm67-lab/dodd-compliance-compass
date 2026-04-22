@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Check, CheckCircle2, ChevronDown, ChevronUp, MapPin, X } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, ChevronUp, Circle, MapPin, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   findInstructionForPath,
@@ -62,26 +63,34 @@ export function PathwayBanner() {
 
   // Lightweight progress: count steps done via client-side signals only
   // (manual-done flag + any instruction.doneKey set in localStorage).
-  const { doneCount, totalCount } = useMemo(() => {
+  const { doneCount, totalCount, stepStatuses } = useMemo(() => {
     const total = PATHWAY_INSTRUCTIONS.length;
-    if (typeof window === "undefined") return { doneCount: 0, totalCount: total };
-    let done = 0;
-    for (const i of PATHWAY_INSTRUCTIONS) {
-      try {
-        if (isStepManuallyDone(i.stepId)) {
-          done += 1;
-          continue;
+    const statuses = PATHWAY_INSTRUCTIONS.map((i) => {
+      let done = false;
+      if (typeof window !== "undefined") {
+        try {
+          if (isStepManuallyDone(i.stepId)) done = true;
+          else if (i.doneKey && window.localStorage.getItem(i.doneKey) === "true") done = true;
+        } catch {
+          // ignore
         }
-        if (i.doneKey && window.localStorage.getItem(i.doneKey) === "true") {
-          done += 1;
-        }
-      } catch {
-        // ignore
       }
-    }
-    return { doneCount: done, totalCount: total };
+      return {
+        stepId: i.stepId,
+        label: i.label,
+        path: i.pathnames[0],
+        done,
+      };
+    });
+    return {
+      doneCount: statuses.filter((s) => s.done).length,
+      totalCount: total,
+      stepStatuses: statuses,
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progressVersion, manualDone]);
+
+  const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
   if (!instruction || dismissed) return null;
 
@@ -127,12 +136,61 @@ export function PathwayBanner() {
             <span className="text-[10px] uppercase tracking-wide font-semibold text-primary">
               My Pathway · {instruction.label}
             </span>
-            <span
-              className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded"
-              title={`${doneCount} of ${totalCount} pathway steps marked done`}
-            >
-              {doneCount}/{totalCount} done
-            </span>
+            <Popover>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 hover:bg-primary/20 transition-colors px-1.5 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  aria-label={`${doneCount} of ${totalCount} pathway steps complete — view list`}
+                >
+                  {doneCount}/{totalCount} done
+                </button>
+              </PopoverTrigger>
+              <PopoverContent align="start" className="w-80 p-0">
+                <div className="p-3 border-b">
+                  <p className="text-sm font-semibold">My Pathway progress</p>
+                  <p className="text-xs text-muted-foreground">
+                    {doneCount} of {totalCount} steps complete · {pct}%
+                  </p>
+                  <div className="mt-2 h-1.5 w-full rounded-full bg-primary/10 overflow-hidden">
+                    <div
+                      className="h-full bg-primary transition-all duration-500 ease-out"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+                <ul className="max-h-64 overflow-y-auto py-1">
+                  {stepStatuses.map((s) => (
+                    <li key={s.stepId}>
+                      <Link
+                        to={s.path}
+                        className="flex items-start gap-2 px-3 py-1.5 text-xs hover:bg-muted/60 transition-colors"
+                      >
+                        {s.done ? (
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        ) : (
+                          <Circle className="h-3.5 w-3.5 text-muted-foreground shrink-0 mt-0.5" />
+                        )}
+                        <span className={s.done ? "text-foreground" : "text-muted-foreground"}>
+                          {s.label}
+                          <span className="block text-[10px] text-muted-foreground/80">
+                            {s.done ? "Done · click to review" : `Open ${s.path}`}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <div className="p-2 border-t">
+                  <Button asChild size="sm" variant="outline" className="w-full">
+                    <Link to="/pathway">
+                      <ArrowLeft className="h-3.5 w-3.5 mr-1.5" />
+                      Open My Pathway map
+                    </Link>
+                  </Button>
+                </div>
+              </PopoverContent>
+            </Popover>
             {manualDone && (
               <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-600">
                 <CheckCircle2 className="h-3 w-3" /> Done
@@ -147,17 +205,15 @@ export function PathwayBanner() {
           <div
             className="mt-1 mb-1.5 h-1 w-full max-w-xs rounded-full bg-primary/10 overflow-hidden"
             role="progressbar"
-            aria-valuenow={totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0}
+            aria-valuenow={pct}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label="My Pathway completion"
-            title={`${totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0}% complete`}
+            title={`${pct}% complete — click the chip above for details`}
           >
             <div
               className="h-full bg-primary transition-all duration-500 ease-out"
-              style={{
-                width: `${totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0}%`,
-              }}
+              style={{ width: `${pct}%` }}
             />
           </div>
           {expanded && (
