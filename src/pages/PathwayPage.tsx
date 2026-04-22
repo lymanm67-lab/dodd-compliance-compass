@@ -98,6 +98,7 @@ const getPathname = (to: string) => {
 const isKnownRoute = (to: string) => KNOWN_ROUTES.has(getPathname(to));
 
 export default function PathwayPage() {
+  const navigate = useNavigate();
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
 
   // Pull agency startup progress to drive Start + Sustain checks
