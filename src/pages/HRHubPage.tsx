@@ -194,6 +194,26 @@ export default function HRHubPage() {
   const [resourceTab, setResourceTab] = useState("topics");
   const [qrSearch, setQrSearch] = useState("");
   const [activeQrStep, setActiveQrStep] = useState<number | null>(null);
+  const location = useLocation();
+
+  // Scroll to QR step when arriving with a #qr-step-N hash (e.g., from HR Lifecycle links)
+  useEffect(() => {
+    const hash = location.hash;
+    if (!hash || !hash.startsWith("#qr-step-")) return;
+    const id = hash.slice(1);
+    // Wait for QR sections to render before scrolling
+    const tryScroll = (attemptsLeft: number) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        const n = parseInt(id.replace("qr-step-", ""), 10);
+        if (!Number.isNaN(n)) setActiveQrStep(n);
+      } else if (attemptsLeft > 0) {
+        setTimeout(() => tryScroll(attemptsLeft - 1), 100);
+      }
+    };
+    tryScroll(15);
+  }, [location.hash, location.key]);
 
   // Scroll-spy: highlight the TOC chip for the QR step currently in view
   useEffect(() => {
