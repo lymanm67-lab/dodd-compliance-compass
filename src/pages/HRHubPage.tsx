@@ -24,6 +24,7 @@ import {
   AlertTriangle,
   ClipboardCheck,
   Info,
+  Link2,
   FlaskConical,
   RefreshCw,
   X,
