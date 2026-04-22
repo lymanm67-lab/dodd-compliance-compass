@@ -114,6 +114,24 @@ export default function PathwayPage() {
     return window.localStorage.getItem("commandCenterVisited") === "true";
   });
 
+  // Re-check the flag whenever this page becomes visible (e.g. after navigating back).
+  useEffect(() => {
+    const sync = () => {
+      try {
+        setCommandCenterVisited(window.localStorage.getItem("commandCenterVisited") === "true");
+      } catch {
+        // ignore
+      }
+    };
+    sync();
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.removeEventListener("focus", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
   // Pull agency startup progress to drive Start + Sustain checks
   const { data: agencySteps = [] } = useQuery({
     queryKey: ["pathway-agency-startup-progress"],
