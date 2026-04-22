@@ -576,6 +576,9 @@ export default function HRHubPage() {
           </Card>
         )}
 
+        {/* Quick-Start Checklist — guided first-tools sequence */}
+        <HRQuickStartChecklist />
+
         {/* HR Sub-Tools Quick Links — ordered by employee lifecycle: Recruit → Onboard → Certify → Organize → Benchmark */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <Link to="/staffing-tools" className="group">
