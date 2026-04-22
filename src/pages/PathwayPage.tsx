@@ -102,6 +102,10 @@ const isKnownRoute = (to: string) => KNOWN_ROUTES.has(getPathname(to));
 
 export default function PathwayPage() {
   const navigate = useNavigate();
+  const [collapsedPhases, setCollapsedPhases] = useState<Record<string, boolean>>({});
+  const togglePhase = useCallback((id: string) => {
+    setCollapsedPhases((prev) => ({ ...prev, [id]: !prev[id] }));
+  }, []);
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
 
   // Pull agency startup progress to drive Start + Sustain checks
