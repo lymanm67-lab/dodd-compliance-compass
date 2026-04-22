@@ -20,9 +20,19 @@ import {
   Pause,
   Square,
   CheckCircle2,
+  ExternalLink,
+  ArrowRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
+
+type StepLink = {
+  label: string;
+  to: string;
+  kind: "internal" | "external";
+  description?: string;
+};
 
 interface LifecycleStep {
   id: string;
@@ -33,6 +43,7 @@ interface LifecycleStep {
   overview: string;
   scenarios: string[];
   pitfalls: string[];
+  links: StepLink[];
 }
 
 const STEPS: LifecycleStep[] = [
