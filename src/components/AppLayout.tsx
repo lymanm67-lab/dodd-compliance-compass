@@ -73,6 +73,9 @@ export function AppLayout({ children }: AppLayoutProps) {
         
         {/* Mobile Bottom Tab Bar */}
         <MobileBottomNav />
+
+        {/* Floating helper for users navigating from My Pathway */}
+        <PathwayCoach />
       </div>
     </SidebarProvider>
   );
