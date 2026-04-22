@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ChevronDown, ChevronUp, ListChecks, Lightbulb, FileText, RefreshCw, ArrowRight, Compass } from "lucide-react";
+import { ChevronDown, ChevronUp, ListChecks, Lightbulb, FileText, RefreshCw, ArrowRight, Compass, Target } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TrafficLight } from "@/components/TrafficLight";
+import { logCTAClick } from "@/lib/ctaTracking";
 import {
   domains,
   getQuestionsByDomain,
@@ -221,6 +222,41 @@ export default function ComplianceDashboardPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* CTA: 5 Persona Types Architecture Assessment */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+            <CardContent className="py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <Target className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-sm">5 Persona Types Architecture Assessment</h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Discover your agency's compliance architecture in 2 minutes
+                  </p>
+                </div>
+              </div>
+              <div className="sm:ml-auto flex gap-2">
+                <Button
+                  asChild
+                  size="sm"
+                  onClick={() => logCTAClick('persona-assessment-cta', { source: 'compliance-dashboard', placement: 'top' })}
+                >
+                  <Link to="/snapshot?source=persona-cta">
+                    Start Assessment
+                    <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                  </Link>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
 
         {/* Domain cards */}
         {loading ? (
