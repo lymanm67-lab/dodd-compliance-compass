@@ -235,6 +235,11 @@ export default function ComplianceDashboardPage() {
               const status = domainStatuses[domain.id];
               const isOpen = !!expanded[domain.id];
               const recommendation = getRecommendation(domain.id, status);
+              const advisor = getAdvisorCTA(domain.id, status);
+              const blueprintLink = getBlueprintLink(domain.id, status);
+              const advisorHref = advisor
+                ? `${advisor.path}?service=${encodeURIComponent(advisor.service ?? domain.id)}&domain=${encodeURIComponent(domain.id)}&status=${status}`
+                : null;
               const checklist = getChecklistByStatus(domain.id, status);
               const questions = getQuestionsByDomain(domain.id);
               const answeredCount = answersMap
@@ -318,6 +323,33 @@ export default function ComplianceDashboardPage() {
                               <h4 className="text-sm font-semibold">Recommendation</h4>
                             </div>
                             <p className="text-sm leading-relaxed">{recommendation}</p>
+                            {(advisor || blueprintLink) && (
+                              <div className="flex flex-col sm:flex-row gap-2 mt-3">
+                                {advisor && advisorHref && (
+                                  <Button
+                                    asChild
+                                    size="sm"
+                                    className={cn(
+                                      "justify-center",
+                                      status === "red" && "bg-traffic-red hover:bg-traffic-red/90 text-white",
+                                      status === "yellow" && "bg-traffic-yellow hover:bg-traffic-yellow/90 text-black",
+                                      status === "green" && "bg-traffic-green hover:bg-traffic-green/90 text-white",
+                                    )}
+                                  >
+                                    <Link to={advisorHref}>
+                                      {advisor.label}
+                                      <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                                    </Link>
+                                  </Button>
+                                )}
+                                <Button asChild size="sm" variant="outline" className="justify-center">
+                                  <Link to={blueprintLink}>
+                                    <Compass className="mr-1.5 h-3.5 w-3.5" />
+                                    SCALE Effect Blueprint
+                                  </Link>
+                                </Button>
+                              </div>
+                            )}
                           </div>
                         )}
 
