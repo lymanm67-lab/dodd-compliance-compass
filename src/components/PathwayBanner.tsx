@@ -92,6 +92,11 @@ export function PathwayBanner() {
 
   const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
+  // Animated displayed values that count up/down toward the real values.
+  const displayedDone = useCountUp(doneCount);
+  const displayedPct = useCountUp(pct);
+  const pulse = usePulseOnChange(doneCount);
+
   if (!instruction || dismissed) return null;
 
   const handleDismiss = () => {
