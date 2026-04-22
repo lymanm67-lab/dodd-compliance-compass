@@ -481,6 +481,46 @@ export default function HRLifecyclePage() {
                 );
               })}
 
+              {step.links && step.links.length > 0 && (
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <ArrowRight className="h-4 w-4 text-primary" />
+                      Related resources
+                    </CardTitle>
+                    <CardDescription>
+                      Jump straight to the in-app tools or official sources for this step.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                      {step.links.map((lnk, i) => {
+                        const content = (
+                          <div className="flex items-start justify-between gap-3 p-3 rounded-md border border-border bg-card hover:bg-accent/40 hover:border-primary/50 transition-colors h-full">
+                            <div className="min-w-0">
+                              <div className="text-sm font-medium truncate">{lnk.label}</div>
+                              {lnk.description && (
+                                <div className="text-xs text-muted-foreground mt-0.5">{lnk.description}</div>
+                              )}
+                            </div>
+                            {lnk.kind === "external" ? (
+                              <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                            ) : (
+                              <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                            )}
+                          </div>
+                        );
+                        return lnk.kind === "external" ? (
+                          <a key={i} href={lnk.to} target="_blank" rel="noopener noreferrer">{content}</a>
+                        ) : (
+                          <Link key={i} to={lnk.to}>{content}</Link>
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
               <Card>
                 <CardHeader className="pb-3">
                   <CardTitle className="text-lg">Your notes for this step</CardTitle>
