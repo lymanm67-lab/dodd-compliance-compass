@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
+import { useJourneyCompletion } from "@/hooks/useJourneyCompletion";
 import {
   Rocket,
   Users,
@@ -107,6 +108,7 @@ export default function PathwayPage() {
     setCollapsedPhases((prev) => ({ ...prev, [id]: !prev[id] }));
   }, []);
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
+  const { completionStatus } = useJourneyCompletion();
 
   // Pull agency startup progress to drive Start + Sustain checks
   const { data: agencySteps = [] } = useQuery({
@@ -144,7 +146,7 @@ export default function PathwayPage() {
         accent: "text-emerald-500",
         steps: [
           { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") },
-          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: hasAgencyStep("snapshot") },
+          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") },
           { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 },
           { id: "start-command", label: "Open Command Center", to: "/command-center", done: false },
         ],
@@ -182,7 +184,7 @@ export default function PathwayPage() {
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount]);
+  }, [hrProgress, agencySteps, agencyDoneCount, completionStatus.snapshot]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
