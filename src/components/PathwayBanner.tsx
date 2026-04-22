@@ -25,6 +25,7 @@ export function PathwayBanner() {
   const [dismissed, setDismissed] = useState(false);
   const [expanded, setExpanded] = useState(true);
   const [manualDone, setManualDoneState] = useState(false);
+  const [progressVersion, setProgressVersion] = useState(0);
 
   const instruction = useMemo(
     () => findInstructionForPath(location.pathname),
@@ -47,6 +48,40 @@ export function PathwayBanner() {
       setDismissed(false);
     }
   }, [instruction]);
+
+  // Refresh progress when manual-done flags change in this tab or another.
+  useEffect(() => {
+    const bump = () => setProgressVersion((v) => v + 1);
+    window.addEventListener("pathway:manual-done-changed", bump);
+    window.addEventListener("storage", bump);
+    return () => {
+      window.removeEventListener("pathway:manual-done-changed", bump);
+      window.removeEventListener("storage", bump);
+    };
+  }, []);
+
+  // Lightweight progress: count steps done via client-side signals only
+  // (manual-done flag + any instruction.doneKey set in localStorage).
+  const { doneCount, totalCount } = useMemo(() => {
+    const total = PATHWAY_INSTRUCTIONS.length;
+    if (typeof window === "undefined") return { doneCount: 0, totalCount: total };
+    let done = 0;
+    for (const i of PATHWAY_INSTRUCTIONS) {
+      try {
+        if (isStepManuallyDone(i.stepId)) {
+          done += 1;
+          continue;
+        }
+        if (i.doneKey && window.localStorage.getItem(i.doneKey) === "true") {
+          done += 1;
+        }
+      } catch {
+        // ignore
+      }
+    }
+    return { doneCount: done, totalCount: total };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progressVersion, manualDone]);
 
   if (!instruction || dismissed) return null;
 
