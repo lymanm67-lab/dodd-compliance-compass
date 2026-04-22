@@ -295,6 +295,7 @@ export default function PathwayPage() {
               {/* Distinct, full-width on mobile, prominent resume CTA */}
               <Link
                 to={resumeStep.step.to || HR_HUB_DEFAULT}
+                onClick={handleGuardedNav(resumeStep.step.to || HR_HUB_DEFAULT)}
                 className={cn(
                   "group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
                   "rounded-xl border-2 border-primary/60 bg-primary/10 hover:bg-primary/15",
