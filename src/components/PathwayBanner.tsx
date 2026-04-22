@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ChevronDown, ChevronUp, MapPin, X } from "lucide-react";
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, ChevronUp, MapPin, X } from "lucide-react";
+import { toast } from "sonner";
 import {
   findInstructionForPath,
+  isStepManuallyDone,
   PATHWAY_BANNER_DISMISS_KEY,
+  setStepManuallyDone,
 } from "@/lib/pathwayInstructions";
 
 const PATHWAY_BANNER_EXPANDED_KEY = "pathwayBannerExpanded";
@@ -12,25 +15,22 @@ const PATHWAY_BANNER_EXPANDED_KEY = "pathwayBannerExpanded";
 /**
  * PathwayBanner
  *
- * A permanent inline banner shown at the top of any page that maps to a
- * My Pathway step — even if the user did NOT arrive via /pathway. Lists the
- * exact actions to complete on this page and provides a one-click way back
- * to /pathway.
- *
- * Dismissible per-session via sessionStorage so it doesn't nag once the user
- * has read it.
+ * Permanent inline banner shown at the top of any page that maps to a
+ * My Pathway step. Lists the actions to complete and provides a one-click
+ * way back to /pathway plus a manual "Mark this step done" button.
  */
 export function PathwayBanner() {
   const location = useLocation();
   const [dismissed, setDismissed] = useState(false);
   const [expanded, setExpanded] = useState(true);
+  const [manualDone, setManualDoneState] = useState(false);
 
   const instruction = useMemo(
     () => findInstructionForPath(location.pathname),
     [location.pathname]
   );
 
-  // Re-read dismiss + expanded state per route
+  // Re-read dismiss + expanded + manual-done state per route
   useEffect(() => {
     if (!instruction) return;
     try {
@@ -41,6 +41,7 @@ export function PathwayBanner() {
       );
       const exp = window.localStorage.getItem(PATHWAY_BANNER_EXPANDED_KEY);
       setExpanded(exp === null ? true : exp === "true");
+      setManualDoneState(isStepManuallyDone(instruction.stepId));
     } catch {
       setDismissed(false);
     }
@@ -70,6 +71,15 @@ export function PathwayBanner() {
     }
   };
 
+  const handleMarkDone = () => {
+    const next = !manualDone;
+    setStepManuallyDone(instruction.stepId, next);
+    setManualDoneState(next);
+    toast.success(
+      next ? `"${instruction.label}" marked done` : `"${instruction.label}" marked not done`
+    );
+  };
+
   return (
     <div className="border-b border-primary/30 bg-primary/5">
       <div className="container max-w-7xl mx-auto px-4 py-3 flex items-start gap-3">
@@ -81,6 +91,11 @@ export function PathwayBanner() {
             <span className="text-[10px] uppercase tracking-wide font-semibold text-primary">
               My Pathway · {instruction.label}
             </span>
+            {manualDone && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-600">
+                <CheckCircle2 className="h-3 w-3" /> Done
+              </span>
+            )}
             {!expanded && (
               <span className="text-xs text-muted-foreground truncate">
                 — {instruction.steps.length} step{instruction.steps.length === 1 ? "" : "s"} to complete
@@ -101,6 +116,14 @@ export function PathwayBanner() {
           )}
         </div>
         <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
+          <Button
+            size="sm"
+            variant={manualDone ? "outline" : "secondary"}
+            onClick={handleMarkDone}
+          >
+            <Check className="h-4 w-4 mr-1.5" />
+            {manualDone ? "Mark not done" : "Mark this step done"}
+          </Button>
           <Button asChild size="sm" variant="default">
             <Link to="/pathway">
               <ArrowLeft className="h-4 w-4 mr-1.5" />

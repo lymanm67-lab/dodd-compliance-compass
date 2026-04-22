@@ -3,11 +3,14 @@ import { Link, useLocation } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, CheckCircle2, X, MapPin } from "lucide-react";
+import { ArrowLeft, Check, CheckCircle2, X, MapPin } from "lucide-react";
+import { toast } from "sonner";
 import {
   PATHWAY_INSTRUCTIONS,
   PATHWAY_ACTIVE_KEY as ACTIVE_KEY,
   PATHWAY_DISMISS_KEY_PREFIX as DISMISS_KEY_PREFIX,
+  isStepManuallyDone,
+  setStepManuallyDone,
 } from "@/lib/pathwayInstructions";
 
 /**
@@ -30,6 +33,7 @@ export function PathwayCoach() {
   const location = useLocation();
   const [activeStepId, setActiveStepId] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState(false);
+  const [manualDone, setManualDoneState] = useState(false);
 
   // Re-read the active step on route changes (and on focus, in case another tab set it).
   useEffect(() => {
@@ -49,16 +53,18 @@ export function PathwayCoach() {
     };
   }, [location.pathname]);
 
-  // Reset the per-step dismiss flag when the active step changes.
+  // Reset the per-step dismiss flag + sync manual-done when the active step changes.
   useEffect(() => {
     if (!activeStepId) {
       setDismissed(false);
+      setManualDoneState(false);
       return;
     }
     try {
       setDismissed(
         window.sessionStorage.getItem(DISMISS_KEY_PREFIX + activeStepId) === "true"
       );
+      setManualDoneState(isStepManuallyDone(activeStepId));
     } catch {
       setDismissed(false);
     }
@@ -95,6 +101,16 @@ export function PathwayCoach() {
       // ignore
     }
     setActiveStepId(null);
+  };
+
+  const handleMarkDone = () => {
+    if (!instruction) return;
+    const next = !manualDone;
+    setStepManuallyDone(instruction.stepId, next);
+    setManualDoneState(next);
+    toast.success(
+      next ? `"${instruction.label}" marked done` : `"${instruction.label}" marked not done`
+    );
   };
 
   return (
@@ -135,28 +151,39 @@ export function PathwayCoach() {
             ))}
           </ol>
 
-          {instruction.doneKey && (
+          {(instruction.doneKey || manualDone) && (
             <div className="flex items-center gap-1.5 text-xs text-emerald-600 mb-3">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              <span>This step is now marked done on My Pathway.</span>
+              <span>This step is marked done on My Pathway.</span>
             </div>
           )}
 
-          <div className="flex items-center gap-2">
-            <Button asChild size="sm" className="flex-1" onClick={handleClear}>
-              <Link to="/pathway">
-                <ArrowLeft className="h-4 w-4 mr-1.5" />
-                Back to My Pathway
-              </Link>
-            </Button>
+          <div className="flex flex-col gap-2">
             <Button
-              variant="outline"
               size="sm"
-              onClick={handleDismiss}
-              className="shrink-0"
+              variant={manualDone ? "outline" : "secondary"}
+              onClick={handleMarkDone}
+              className="w-full"
             >
-              Hide
+              <Check className="h-4 w-4 mr-1.5" />
+              {manualDone ? "Mark not done" : "Mark this step done"}
             </Button>
+            <div className="flex items-center gap-2">
+              <Button asChild size="sm" className="flex-1" onClick={handleClear}>
+                <Link to="/pathway">
+                  <ArrowLeft className="h-4 w-4 mr-1.5" />
+                  Back to My Pathway
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleDismiss}
+                className="shrink-0"
+              >
+                Hide
+              </Button>
+            </div>
           </div>
         </div>
       </Card>

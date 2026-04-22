@@ -151,12 +151,34 @@ export default function PathwayPage() {
   const hasAgencyStep = (key: string) =>
     agencySteps.some((s) => s.step_id?.toLowerCase().includes(key) && s.completed);
 
+  // Track manual-done flags so the "Mark this step done" button (in PathwayBanner /
+  // PathwayCoach) reflects on the map immediately.
+  const [manualDoneVersion, setManualDoneVersion] = useState(0);
+  useEffect(() => {
+    const bump = () => setManualDoneVersion((v) => v + 1);
+    window.addEventListener("pathway:manual-done-changed", bump);
+    window.addEventListener("storage", bump);
+    return () => {
+      window.removeEventListener("pathway:manual-done-changed", bump);
+      window.removeEventListener("storage", bump);
+    };
+  }, []);
+  const manualDone = useCallback((id: string) => {
+    try {
+      return window.localStorage.getItem("pathwayManualDone:" + id) === "true";
+    } catch {
+      return false;
+    }
+    // manualDoneVersion intentionally read via closure to refresh on bump
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [manualDoneVersion]);
+
   const phases: Phase[] = useMemo(() => {
     const hireSteps: PhaseStep[] = HR_STEPS.map((s) => ({
       id: `hire-${s.id}`,
       label: `${s.number}. ${s.title}`,
       to: resolveHrStepRoute(s),
-      done: !!hrProgress.find((p) => p.step_id === s.id && p.completed),
+      done: !!hrProgress.find((p) => p.step_id === s.id && p.completed) || manualDone(`hire-${s.id}`),
     }));
 
     return [
@@ -167,10 +189,10 @@ export default function PathwayPage() {
         icon: Rocket,
         accent: "text-emerald-500",
         steps: [
-          { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") },
-          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") },
-          { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 },
-          { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited },
+          { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") || manualDone("start-welcome") },
+          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot") },
+          { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 || manualDone("start-startup") },
+          { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited || manualDone("start-command") },
         ],
       },
       {
@@ -188,11 +210,11 @@ export default function PathwayPage() {
         icon: TrendingUp,
         accent: "text-violet-500",
         steps: [
-          { id: "sustain-compliance", label: "Compliance Hub", to: "/compliance", done: false },
-          { id: "sustain-billing", label: "Finance & Billing", to: "/billing", done: false },
-          { id: "sustain-workspace", label: "Daily Workspace", to: "/workspace", done: false },
-          { id: "sustain-growth", label: "Growth Playbook", to: "/sustaining-agency", done: false },
-          { id: "sustain-leadership", label: "Leadership Tools", to: "/leadership", done: false },
+          { id: "sustain-compliance", label: "Compliance Hub", to: "/compliance", done: manualDone("sustain-compliance") },
+          { id: "sustain-billing", label: "Finance & Billing", to: "/billing", done: manualDone("sustain-billing") },
+          { id: "sustain-workspace", label: "Daily Workspace", to: "/workspace", done: manualDone("sustain-workspace") },
+          { id: "sustain-growth", label: "Growth Playbook", to: "/sustaining-agency", done: manualDone("sustain-growth") },
+          { id: "sustain-leadership", label: "Leadership Tools", to: "/leadership", done: manualDone("sustain-leadership") },
         ],
       },
       {
@@ -202,11 +224,11 @@ export default function PathwayPage() {
         icon: Heart,
         accent: "text-rose-500",
         steps: [
-          { id: "exit-succession", label: "Succession Planning", to: "/succession-planning", done: false },
+          { id: "exit-succession", label: "Succession Planning", to: "/succession-planning", done: manualDone("exit-succession") },
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount, completionStatus.snapshot, commandCenterVisited]);
+  }, [hrProgress, agencySteps, agencyDoneCount, completionStatus.snapshot, commandCenterVisited, manualDone]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
