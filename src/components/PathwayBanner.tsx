@@ -127,6 +127,12 @@ export function PathwayBanner() {
             <span className="text-[10px] uppercase tracking-wide font-semibold text-primary">
               My Pathway · {instruction.label}
             </span>
+            <span
+              className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded"
+              title={`${doneCount} of ${totalCount} pathway steps marked done`}
+            >
+              {doneCount}/{totalCount} done
+            </span>
             {manualDone && (
               <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-600">
                 <CheckCircle2 className="h-3 w-3" /> Done
