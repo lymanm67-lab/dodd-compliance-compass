@@ -109,6 +109,10 @@ export default function PathwayPage() {
   }, []);
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
   const { completionStatus } = useJourneyCompletion();
+  const [commandCenterVisited, setCommandCenterVisited] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.localStorage.getItem("commandCenterVisited") === "true";
+  });
 
   // Pull agency startup progress to drive Start + Sustain checks
   const { data: agencySteps = [] } = useQuery({
@@ -148,7 +152,7 @@ export default function PathwayPage() {
           { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") },
           { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") },
           { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 },
-          { id: "start-command", label: "Open Command Center", to: "/command-center", done: false },
+          { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited },
         ],
       },
       {
@@ -184,7 +188,7 @@ export default function PathwayPage() {
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount, completionStatus.snapshot]);
+  }, [hrProgress, agencySteps, agencyDoneCount, completionStatus.snapshot, commandCenterVisited]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
@@ -431,7 +435,17 @@ export default function PathwayPage() {
                         <Link
                           key={step.id}
                           to={step.to}
-                          onClick={handleGuardedNav(step.to)}
+                          onClick={(e) => {
+                            if (step.id === "start-command") {
+                              try {
+                                window.localStorage.setItem("commandCenterVisited", "true");
+                              } catch {
+                                // ignore
+                              }
+                              setCommandCenterVisited(true);
+                            }
+                            handleGuardedNav(step.to)(e);
+                          }}
                           className={cn(
                             "flex items-center justify-between gap-3 p-3 rounded-md border transition-colors group",
                             step.done
