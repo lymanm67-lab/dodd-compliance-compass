@@ -216,9 +216,9 @@ const STEPS: LifecycleStep[] = [
       "Skipping the 90-day review and then trying to terminate at month 6 — much weaker case.",
     ],
     links: [
-      { label: "HR Hub – Quick Reference Step 5", to: "/hr-hub#qr-step-5", kind: "internal", description: "Performance review framework" },
-      { label: "HR Forms – Performance review templates", to: "/hr-hub?tab=forms", kind: "internal" },
-      { label: "Compliance Calendar", to: "/compliance", kind: "internal", description: "Schedule annual reviews" },
+      { label: "HR Hub – Quick Reference Step 5", to: "/hr-hub#qr-step-5", kind: "internal", description: "Performance review framework", preview: "Framework for 90-day, 6-month, and annual reviews with measurable criteria, goal-setting templates, and DODD-aligned competencies." },
+      { label: "HR Forms – Performance review templates", to: "/hr-hub?tab=forms", kind: "internal", preview: "Editable performance review forms — DSP, lead, and supervisor versions — including signature and acknowledgment sections." },
+      { label: "Compliance Calendar", to: "/compliance", kind: "internal", description: "Schedule annual reviews", preview: "Calendar view that auto-schedules annual reviews, license renewals, and DODD-required recurrence dates with reminders." },
     ],
   },
   {
