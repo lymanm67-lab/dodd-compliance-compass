@@ -78,6 +78,7 @@ declare const __APP_BUILD_ID__: string;
 
 // Legacy/Other pages
 const SnapshotPage = lazy(() => import("./pages/SnapshotPage"));
+const ComplianceDashboardPage = lazy(() => import("./pages/ComplianceDashboardPage"));
 const ResourcesPage = lazy(() => import("./pages/ResourcesPage"));
 const IdeaEvaluatorPage = lazy(() => import("./pages/IdeaEvaluatorPage"));
 const SavedIdeasPage = lazy(() => import("./pages/SavedIdeasPage"));
@@ -495,6 +496,7 @@ function AnimatedRoutes() {
                 {/* Public pages */}
                 {/* /welcome is handled as an authenticated route above */}
                 <Route path="/snapshot" element={<SnapshotPage />} />
+                <Route path="/compliance-dashboard" element={<ComplianceDashboardPage />} />
                 <Route path="/scale-effect-blueprint" element={<ScaleEffectBlueprintPage />} />
                 <Route path="/evaluate" element={<IdeaEvaluatorPage />} />
                 <Route path="/idea-evaluator" element={<Navigate to="/evaluate" replace />} />
