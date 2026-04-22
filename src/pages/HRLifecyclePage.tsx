@@ -28,7 +28,16 @@ import {
   Volume2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
+import {
+  speakText,
+  stopSpeaking,
+  pauseSpeaking,
+  resumeSpeaking,
+  waitForVoices,
+  getAvailableGenders,
+  type VoiceGender,
+} from "@/lib/speechUtils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 
 type StepLink = {
