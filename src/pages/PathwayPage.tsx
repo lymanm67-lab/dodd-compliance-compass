@@ -71,6 +71,32 @@ const HR_STEPS: { id: string; number: number; title: string; resumeTo?: string }
 const resolveHrStepRoute = (s: { id: string; resumeTo?: string }) =>
   s.resumeTo ?? HR_HUB_FALLBACKS[s.id] ?? HR_HUB_DEFAULT;
 
+// Known top-level routes registered in src/App.tsx. We only validate the pathname,
+// query strings (e.g. ?tab=forms) are stripped before lookup.
+const KNOWN_ROUTES: ReadonlySet<string> = new Set([
+  "/welcome",
+  "/snapshot",
+  "/start-agency",
+  "/command-center",
+  "/hr-hub",
+  "/hr-lifecycle",
+  "/compliance",
+  "/billing",
+  "/workspace",
+  "/sustaining-agency",
+  "/leadership",
+  "/succession-planning",
+]);
+
+const PATHWAY_FALLBACK_ROUTE = "/hr-lifecycle";
+
+const getPathname = (to: string) => {
+  const [path] = to.split(/[?#]/);
+  return path || "/";
+};
+
+const isKnownRoute = (to: string) => KNOWN_ROUTES.has(getPathname(to));
+
 export default function PathwayPage() {
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
 
