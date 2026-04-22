@@ -74,7 +74,7 @@ export default function PathwayPage() {
     const hireSteps: PhaseStep[] = HR_STEPS.map((s) => ({
       id: `hire-${s.id}`,
       label: `${s.number}. ${s.title}`,
-      to: "/hr-lifecycle",
+      to: s.resumeTo ?? "/hr-lifecycle",
       done: !!hrProgress.find((p) => p.step_id === s.id && p.completed),
     }));
 
