@@ -214,6 +214,51 @@ export default function PathwayPage() {
     }
   }, [resumeStep]);
 
+  // Dev-only: warn if any pathway step points at a route not registered in App.tsx.
+  useEffect(() => {
+    if (import.meta.env.PROD) return;
+    const broken: { phase: string; label: string; to: string }[] = [];
+    phases.forEach((phase) => {
+      phase.steps.forEach((step) => {
+        if (!isKnownRoute(step.to)) {
+          broken.push({ phase: phase.title, label: step.label, to: step.to });
+        }
+      });
+    });
+    if (broken.length > 0) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        "[PathwayPage] Detected pathway steps pointing at unknown routes. " +
+          `Clicks will fall back to ${PATHWAY_FALLBACK_ROUTE}.`,
+        broken,
+      );
+    }
+  }, [phases]);
+
+  // Guarded navigation: if a step's `to` doesn't match any registered route,
+  // intercept the click and route the user to the safe HR Lifecycle fallback
+  // instead of letting React Router land on the catch-all 404.
+  const handleGuardedNav = useCallback(
+    (to: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+      // Allow modifier-clicks / middle-click to behave normally (new tab etc.)
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+      if (!isKnownRoute(to)) {
+        e.preventDefault();
+        if (!import.meta.env.PROD) {
+          // eslint-disable-next-line no-console
+          console.warn(
+            `[PathwayPage] Blocked navigation to unknown route "${to}". ` +
+              `Falling back to ${PATHWAY_FALLBACK_ROUTE}.`,
+          );
+        }
+        navigate(PATHWAY_FALLBACK_ROUTE);
+      }
+    },
+    [navigate],
+  );
+
   return (
     <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-6xl">
       <div className="space-y-2">
