@@ -192,6 +192,32 @@ export default function HRHubPage() {
   const [activeTab, setActiveTab] = useState("hiring");
   const [resourceTab, setResourceTab] = useState("topics");
   const [qrSearch, setQrSearch] = useState("");
+  const [activeQrStep, setActiveQrStep] = useState<number | null>(null);
+
+  // Scroll-spy: highlight the TOC chip for the QR step currently in view
+  useEffect(() => {
+    const sections = HR_QUICK_REFERENCE
+      .map((_, i) => document.getElementById(`qr-step-${i + 1}`))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          const id = visible[0].target.id; // qr-step-N
+          const n = parseInt(id.replace("qr-step-", ""), 10);
+          if (!Number.isNaN(n)) setActiveQrStep(n);
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, [qrSearch]);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isLoadingTTS, setIsLoadingTTS] = useState(false);
   const { hasFeatureAccess, loading: subLoading } = useSubscription();
@@ -616,6 +642,7 @@ export default function HRHubPage() {
                         const isRR = guide.title.includes("Record Retention");
                         const tocColors = ["text-emerald-400 hover:bg-emerald-500/20 border-emerald-500/30", "text-blue-400 hover:bg-blue-500/20 border-blue-500/30", "text-violet-400 hover:bg-violet-500/20 border-violet-500/30", "text-amber-400 hover:bg-amber-500/20 border-amber-500/30", "text-cyan-400 hover:bg-cyan-500/20 border-cyan-500/30", "text-rose-400 hover:bg-rose-500/20 border-rose-500/30"];
                         const chipColor = isRR ? "text-orange-400 hover:bg-orange-500/20 border-orange-500/30" : tocColors[idx % tocColors.length];
+                        const isActive = activeQrStep === idx + 1 && !q;
                         return (
                           <a
                             key={idx}
@@ -624,7 +651,12 @@ export default function HRHubPage() {
                               e.preventDefault();
                               document.getElementById(`qr-step-${idx + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                             }}
-                            className={cn("text-[11px] px-2.5 py-1 rounded-full border bg-white/5 transition-colors", chipColor)}
+                            aria-current={isActive ? "true" : undefined}
+                            className={cn(
+                              "text-[11px] px-2.5 py-1 rounded-full border bg-white/5 transition-colors",
+                              chipColor,
+                              isActive && "ring-2 ring-offset-1 ring-offset-background ring-current bg-white/10 font-semibold"
+                            )}
                           >
                             {guide.title}
                           </a>
