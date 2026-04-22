@@ -144,6 +144,22 @@ export function PathwayBanner() {
               </span>
             )}
           </div>
+          <div
+            className="mt-1 mb-1.5 h-1 w-full max-w-xs rounded-full bg-primary/10 overflow-hidden"
+            role="progressbar"
+            aria-valuenow={totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="My Pathway completion"
+            title={`${totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0}% complete`}
+          >
+            <div
+              className="h-full bg-primary transition-all duration-500 ease-out"
+              style={{
+                width: `${totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0}%`,
+              }}
+            />
+          </div>
           {expanded && (
             <>
               <p className="text-xs font-medium text-muted-foreground mb-1">
