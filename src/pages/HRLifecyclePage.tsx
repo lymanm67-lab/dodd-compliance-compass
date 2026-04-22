@@ -261,6 +261,12 @@ const STEPS: LifecycleStep[] = [
       "Failing to file DODD-required abuser registry submission, jeopardizing your certification.",
       "No witness during the termination meeting, creating he-said/she-said disputes.",
     ],
+    links: [
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal" },
+      { label: "MUI Reporting (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/major-unusual-incident-mui", kind: "external" },
+      { label: "Ohio Final Paycheck law", to: "https://codes.ohio.gov/ohio-revised-code/section-4113.15", kind: "external" },
+      { label: "Documents – Personnel files", to: "/documents", kind: "internal" },
+    ],
   },
 ];
 
