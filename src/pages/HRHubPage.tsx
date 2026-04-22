@@ -117,27 +117,6 @@ const MAIN_CATEGORIES = [
     ]
   },
   {
-    id: "policies",
-    label: "Policies & Procedures",
-    shortLabel: "Policies",
-    description: "HR policies, SOP creation, and compliance frameworks",
-    icon: Shield,
-    color: "text-violet-400",
-    bgColor: "bg-violet-500/10",
-    borderColor: "border-violet-500/50",
-    gradientFrom: "from-violet-500/20",
-    gradientTo: "to-purple-500/10",
-    badgeBg: "bg-violet-500/20",
-    badgeText: "text-violet-300",
-    topics: ["hr-policies", "sop-creation", "termination"],
-    highlights: [
-      { icon: ClipboardCheck, label: "Policies", color: "text-violet-400" },
-      { icon: FileText, label: "SOPs", color: "text-purple-400" },
-      { icon: UserMinus, label: "Termination", color: "text-pink-400" }
-    ]
-  }
-  ,
-  {
     id: "engagement",
     label: "Staff Engagement",
     shortLabel: "Engagement",
@@ -155,6 +134,26 @@ const MAIN_CATEGORIES = [
       { icon: Sparkles, label: "Recognition", color: "text-rose-400" },
       { icon: TrendingUp, label: "Retention", color: "text-pink-400" },
       { icon: Users, label: "Career Growth", color: "text-fuchsia-400" }
+    ]
+  },
+  {
+    id: "policies",
+    label: "Policies & Procedures",
+    shortLabel: "Policies",
+    description: "HR policies, SOP creation, and compliance frameworks",
+    icon: Shield,
+    color: "text-violet-400",
+    bgColor: "bg-violet-500/10",
+    borderColor: "border-violet-500/50",
+    gradientFrom: "from-violet-500/20",
+    gradientTo: "to-purple-500/10",
+    badgeBg: "bg-violet-500/20",
+    badgeText: "text-violet-300",
+    topics: ["hr-policies", "sop-creation", "termination"],
+    highlights: [
+      { icon: ClipboardCheck, label: "Policies", color: "text-violet-400" },
+      { icon: FileText, label: "SOPs", color: "text-purple-400" },
+      { icon: UserMinus, label: "Termination", color: "text-pink-400" }
     ]
   }
 ];
@@ -537,21 +536,8 @@ export default function HRHubPage() {
           </Card>
         )}
 
-        {/* HR Sub-Tools Quick Links */}
+        {/* HR Sub-Tools Quick Links — ordered by employee lifecycle: Recruit → Onboard → Certify → Organize → Benchmark */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <Link to="/staff-onboarding" className="group">
-            <Card className="border-green-500/20 bg-green-500/5 hover:bg-green-500/10 transition-colors cursor-pointer">
-              <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <UserPlus className="w-5 h-5 text-green-400" />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-green-300 group-hover:text-green-200 transition-colors">Staff Onboarding</h3>
-                  <p className="text-xs text-muted-foreground truncate">New hire checklists & setup</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
           <Link to="/staffing-tools" className="group">
             <Card className="border-indigo-500/20 bg-indigo-500/5 hover:bg-indigo-500/10 transition-colors cursor-pointer">
               <CardContent className="py-4 flex items-center gap-3">
@@ -561,6 +547,19 @@ export default function HRHubPage() {
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-indigo-300 group-hover:text-indigo-200 transition-colors">Staffing Tools</h3>
                   <p className="text-xs text-muted-foreground truncate">Salary benchmarks & recruitment</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+          <Link to="/staff-onboarding" className="group">
+            <Card className="border-green-500/20 bg-green-500/5 hover:bg-green-500/10 transition-colors cursor-pointer">
+              <CardContent className="py-4 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
+                  <UserPlus className="w-5 h-5 text-green-400" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-green-300 group-hover:text-green-200 transition-colors">Staff Onboarding</h3>
+                  <p className="text-xs text-muted-foreground truncate">New hire checklists & setup</p>
                 </div>
               </CardContent>
             </Card>
