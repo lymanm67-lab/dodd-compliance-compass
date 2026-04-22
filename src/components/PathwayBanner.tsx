@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MapPin, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, MapPin, X } from "lucide-react";
 import {
   findInstructionForPath,
   PATHWAY_BANNER_DISMISS_KEY,
 } from "@/lib/pathwayInstructions";
+
+const PATHWAY_BANNER_EXPANDED_KEY = "pathwayBannerExpanded";
 
 /**
  * PathwayBanner
