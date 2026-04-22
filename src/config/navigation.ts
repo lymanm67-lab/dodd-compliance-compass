@@ -107,13 +107,6 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-sky-400",
     phase: "Start",
   },
-  {
-    label: "Agency Focus Mode",
-    href: "/agency-focus-mode",
-    icon: Brain,
-    iconColor: "text-amber-400",
-    phase: "Start",
-  },
   // ── LEARN ──────────────────────────────────────────
   {
     label: "Learn & Grow",
@@ -171,6 +164,13 @@ export const navCategories: NavCategory[] = [
       { href: "/native-mobile", label: "4. Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
       { href: "/marketplace", label: "5. Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
     ],
+  },
+  {
+    label: "Agency Focus Mode",
+    href: "/agency-focus-mode",
+    icon: Brain,
+    iconColor: "text-amber-400",
+    phase: "Sustain",
   },
   // ── HR ─────────────────────────────────────────────
   {
