@@ -435,7 +435,17 @@ export default function PathwayPage() {
                         <Link
                           key={step.id}
                           to={step.to}
-                          onClick={handleGuardedNav(step.to)}
+                          onClick={(e) => {
+                            if (step.id === "start-command") {
+                              try {
+                                window.localStorage.setItem("commandCenterVisited", "true");
+                              } catch {
+                                // ignore
+                              }
+                              setCommandCenterVisited(true);
+                            }
+                            handleGuardedNav(step.to)(e);
+                          }}
                           className={cn(
                             "flex items-center justify-between gap-3 p-3 rounded-md border transition-colors group",
                             step.done
