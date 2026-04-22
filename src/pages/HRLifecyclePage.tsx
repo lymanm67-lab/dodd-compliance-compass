@@ -279,6 +279,15 @@ export default function HRLifecyclePage() {
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
+  const tabsListRef = useRef<HTMLDivElement>(null);
+
+  const jumpToStep = (stepId: string) => {
+    setActiveStep(stepId);
+    requestAnimationFrame(() => {
+      tabsListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
 
   useEffect(() => {
     return () => stopSpeaking();
