@@ -1471,24 +1471,24 @@ export default function SnapshotPage() {
               transition={{ duration: 0.3, ease: "easeInOut" }}
             >
               <Card className="mb-8 border-t-4 border-t-accent">
-                <CardHeader>
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
-                      <Icon className="h-7 w-7 text-primary" />
+                <CardHeader className="px-4 sm:px-6 py-4 sm:py-6">
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                      <Icon className="h-5 w-5 sm:h-7 sm:w-7 text-primary" />
                     </div>
-                    <div>
-                      <CardTitle className="text-2xl font-display">
+                    <div className="min-w-0">
+                      <CardTitle className="text-lg sm:text-2xl font-display leading-tight">
                         {currentDomain.title}
                       </CardTitle>
-                      <CardDescription className="text-base mt-1">
+                      <CardDescription className="text-xs sm:text-base mt-0.5 sm:mt-1">
                         <span className="font-semibold text-accent">{currentDomain.scaleKey}</span>
-                        {" — "}{currentDomain.description}
+                        <span className="hidden sm:inline">{" — "}{currentDomain.description}</span>
                       </CardDescription>
                     </div>
                   </div>
                 </CardHeader>
                 
-                <CardContent className="space-y-6">
+                <CardContent className="space-y-4 sm:space-y-6 px-4 sm:px-6 pb-24 sm:pb-6">
               {domainQuestions.map((question, qIndex) => {
                 const currentAnswer = answers[question.id];
                 const isUnanswered = !currentAnswer;
@@ -1497,7 +1497,7 @@ export default function SnapshotPage() {
                   <div 
                     key={question.id}
                     ref={(el) => { questionRefs.current[question.id] = el; }}
-                    className={`p-6 rounded-lg border transition-all ${
+                    className={`p-4 sm:p-6 rounded-lg border transition-all ${
                       currentAnswer 
                         ? "bg-muted/30 border-border" 
                         : "bg-card border-border/50"
@@ -1505,20 +1505,23 @@ export default function SnapshotPage() {
                   >
                     <div className="mb-4">
                       <div className="flex items-start gap-2">
-                        <p className="font-medium text-foreground mb-1">
-                          {qIndex + 1}. {question.text}
+                        <span className="inline-flex shrink-0 items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-semibold mt-0.5">
+                          {qIndex + 1}
+                        </span>
+                        <p className="font-medium text-foreground leading-snug flex-1">
+                          {question.text}
                         </p>
                         {isUnanswered && (
-                          <span className="text-xs bg-[hsl(var(--traffic-yellow))]/20 text-[hsl(var(--traffic-yellow))] px-2 py-0.5 rounded-full whitespace-nowrap">
+                          <span className="text-[10px] sm:text-xs bg-[hsl(var(--traffic-yellow))]/20 text-[hsl(var(--traffic-yellow))] px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
                             Required
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-muted-foreground mt-2 ml-8">
                         {question.hint}
                       </p>
                       {question.oacReference && (
-                        <p className="text-xs text-muted-foreground/70 mt-1">
+                        <p className="text-xs text-muted-foreground/70 mt-1 ml-8">
                           Reference: {question.oacReference}
                         </p>
                       )}
@@ -1527,53 +1530,59 @@ export default function SnapshotPage() {
                     <RadioGroup
                       value={currentAnswer || ""}
                       onValueChange={(value) => handleAnswer(question.id, value as TrafficLight)}
-                      className="flex flex-col sm:flex-row gap-3"
+                      className="flex flex-col sm:flex-row gap-2 sm:gap-3"
                       data-demo="traffic-light"
                     >
-                      <div className="flex items-center space-x-2">
+                      <Label
+                        htmlFor={`${question.id}-green`}
+                        className={`flex items-center gap-3 cursor-pointer text-sm rounded-md border min-h-[48px] px-3 py-2 transition-colors flex-1 ${
+                          currentAnswer === "green"
+                            ? "bg-[hsl(var(--traffic-green))]/10 border-[hsl(var(--traffic-green))]/50"
+                            : "border-border hover:bg-muted/50"
+                        }`}
+                      >
                         <RadioGroupItem 
                           value="green" 
                           id={`${question.id}-green`}
                           className="border-[hsl(var(--traffic-green))] text-[hsl(var(--traffic-green))]"
                         />
-                        <Label 
-                          htmlFor={`${question.id}-green`}
-                          className="flex items-center gap-2 cursor-pointer text-sm"
-                        >
-                          <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
-                          <span>In place and documented</span>
-                        </Label>
-                      </div>
+                        <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0" />
+                        <span>In place and documented</span>
+                      </Label>
                       
-                      <div className="flex items-center space-x-2">
+                      <Label
+                        htmlFor={`${question.id}-yellow`}
+                        className={`flex items-center gap-3 cursor-pointer text-sm rounded-md border min-h-[48px] px-3 py-2 transition-colors flex-1 ${
+                          currentAnswer === "yellow"
+                            ? "bg-[hsl(var(--traffic-yellow))]/10 border-[hsl(var(--traffic-yellow))]/50"
+                            : "border-border hover:bg-muted/50"
+                        }`}
+                      >
                         <RadioGroupItem 
                           value="yellow" 
                           id={`${question.id}-yellow`}
                           className="border-[hsl(var(--traffic-yellow))] text-[hsl(var(--traffic-yellow))]"
                         />
-                        <Label 
-                          htmlFor={`${question.id}-yellow`}
-                          className="flex items-center gap-2 cursor-pointer text-sm"
-                        >
-                          <Circle className="h-4 w-4 text-[hsl(var(--traffic-yellow))]" />
-                          <span>In progress or inconsistent</span>
-                        </Label>
-                      </div>
+                        <Circle className="h-4 w-4 text-[hsl(var(--traffic-yellow))] shrink-0" />
+                        <span>In progress or inconsistent</span>
+                      </Label>
                       
-                      <div className="flex items-center space-x-2">
+                      <Label
+                        htmlFor={`${question.id}-red`}
+                        className={`flex items-center gap-3 cursor-pointer text-sm rounded-md border min-h-[48px] px-3 py-2 transition-colors flex-1 ${
+                          currentAnswer === "red"
+                            ? "bg-[hsl(var(--traffic-red))]/10 border-[hsl(var(--traffic-red))]/50"
+                            : "border-border hover:bg-muted/50"
+                        }`}
+                      >
                         <RadioGroupItem 
                           value="red" 
                           id={`${question.id}-red`}
                           className="border-[hsl(var(--traffic-red))] text-[hsl(var(--traffic-red))]"
                         />
-                        <Label 
-                          htmlFor={`${question.id}-red`}
-                          className="flex items-center gap-2 cursor-pointer text-sm"
-                        >
-                          <AlertCircle className="h-4 w-4 text-[hsl(var(--traffic-red))]" />
-                          <span>Not in place or unsure</span>
-                        </Label>
-                      </div>
+                        <AlertCircle className="h-4 w-4 text-[hsl(var(--traffic-red))] shrink-0" />
+                        <span>Not in place or unsure</span>
+                      </Label>
                     </RadioGroup>
                   </div>
                 );
@@ -1622,8 +1631,8 @@ export default function SnapshotPage() {
             </Card>
           )}
 
-          {/* Navigation */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          {/* Navigation — desktop / tablet */}
+          <div className="hidden sm:flex flex-row items-center justify-between gap-4">
             <div className="flex gap-2">
               <Button
                 variant="outline"
@@ -1660,6 +1669,52 @@ export default function SnapshotPage() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               ) : null}
+            </div>
+          </div>
+
+          {/* Navigation — mobile sticky bottom bar */}
+          <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handlePrevDomain}
+                disabled={currentDomainIndex === 0}
+                className="shrink-0 px-3"
+                aria-label="Previous section"
+              >
+                Back
+              </Button>
+              {currentDomainIndex < domains.length - 1 ? (
+                <Button
+                  onClick={handleNextDomain}
+                  className="flex-1"
+                  size="sm"
+                >
+                  Next Section
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={(e) => handleCalculate(e)}
+                  disabled={!allDomainsComplete}
+                  className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90"
+                  size="sm"
+                >
+                  Calculate
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              )}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleReset}
+                className="text-muted-foreground shrink-0 px-2"
+                aria-label="Start over"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </Button>
             </div>
           </div>
 
