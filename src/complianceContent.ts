@@ -15,11 +15,23 @@ export interface ComplianceQuestion {
   oacReference?: string;
 }
 
+export interface AdvisorCTA {
+  label: string;
+  /** App route the user should land on. Use /consultation by default. */
+  path: string;
+  /** Optional descriptor of the service (used as ?service= query param). */
+  service?: string;
+}
+
 export interface RecommendationSet {
   domainId: string;
   forGreen: string;
   forYellow: string;
   forRed: string;
+  /** Per-status CTA pointing the user to the right advisor service. */
+  advisor: Record<TrafficLight, AdvisorCTA>;
+  /** Hash anchor on /scale-effect-blueprint that highlights this domain's section. */
+  blueprintFocus: string;
 }
 
 export interface ChecklistItem {
@@ -220,30 +232,60 @@ export const recommendations: RecommendationSet[] = [
     forGreen: "Your organizational structure is solid. The SCALE Effect Blueprint can help you leverage this foundation to scale your impact while maintaining compliance.",
     forYellow: "Your structure needs some attention. Focused Driven Compliance Advisors can help you build a policy framework that survives any audit.",
     forRed: "Structural gaps put your agency at risk. Let's schedule a Structure Assessment to identify critical documentation needs before your next survey.",
+    advisor: {
+      green: { label: "Scale your foundation", path: "/consultation", service: "structure-scale" },
+      yellow: { label: "Talk to a Compliance Advisor", path: "/consultation", service: "structure-policy-framework" },
+      red: { label: "Book a Structure Assessment", path: "/consultation", service: "structure-assessment" },
+    },
+    blueprintFocus: "structure",
   },
   {
     domainId: "compliance",
     forGreen: "Your compliance systems are working well. Consider the SCALE Effect Blueprint to optimize your processes and reduce administrative burden.",
     forYellow: "Some compliance gaps need addressing. Our Compliance Audit Prep service can help you close these gaps before surveyors find them.",
     forRed: "Significant compliance risks detected. Contact Focused Driven Compliance Advisors immediately for a comprehensive compliance remediation plan.",
+    advisor: {
+      green: { label: "Optimize your compliance ops", path: "/consultation", service: "compliance-optimization" },
+      yellow: { label: "Get Compliance Audit Prep", path: "/consultation", service: "compliance-audit-prep" },
+      red: { label: "Request a Remediation Plan", path: "/consultation", service: "compliance-remediation" },
+    },
+    blueprintFocus: "compliance",
   },
   {
     domainId: "accountability",
     forGreen: "Strong accountability systems in place. The 5 Persona Types Architecture Assessment can help your leaders maximize team performance.",
     forYellow: "Accountability documentation needs improvement. Our HR Compliance Package includes templates and systems to track staff performance.",
     forRed: "Critical accountability gaps found. This is often cited in surveys. Let us help you build supervision and performance systems that work.",
+    advisor: {
+      green: { label: "Take the 5 Persona Assessment", path: "/consultation", service: "persona-assessment" },
+      yellow: { label: "Get the HR Compliance Package", path: "/consultation", service: "hr-compliance-package" },
+      red: { label: "Build a Supervision System", path: "/consultation", service: "accountability-system-build" },
+    },
+    blueprintFocus: "accountability",
   },
   {
     domainId: "leadership",
     forGreen: "Your leadership pipeline is healthy. Take the 5 Persona Types Architecture Assessment to further develop your leadership team's strengths.",
     forYellow: "Leadership development opportunities exist. The SCALE Effect Blueprint includes leadership frameworks tailored for DODD agencies.",
     forRed: "Leadership infrastructure needs attention. Succession planning protects your agency. Let's talk about building your leadership bench.",
+    advisor: {
+      green: { label: "Develop your leaders", path: "/leadership", service: "leadership-development" },
+      yellow: { label: "See Leadership Frameworks", path: "/leadership", service: "leadership-frameworks" },
+      red: { label: "Plan Leadership Succession", path: "/consultation", service: "leadership-succession" },
+    },
+    blueprintFocus: "leadership",
   },
   {
     domainId: "excellence",
     forGreen: "You're delivering excellent outcomes. The SCALE Effect Blueprint can help you document and replicate your success across all programs.",
     forYellow: "Quality improvement systems need strengthening. Our Excellence Framework helps you measure what matters and improve continuously.",
     forRed: "Service quality metrics need immediate attention. Individual outcomes drive everything. Let us help you build person-centered excellence systems.",
+    advisor: {
+      green: { label: "Replicate what's working", path: "/consultation", service: "excellence-replication" },
+      yellow: { label: "Get the Excellence Framework", path: "/consultation", service: "excellence-framework" },
+      red: { label: "Build Person-Centered Systems", path: "/consultation", service: "excellence-person-centered" },
+    },
+    blueprintFocus: "excellence",
   },
 ];
 
@@ -309,6 +351,17 @@ export const getRecommendation = (domainId: string, status: TrafficLight): strin
     case "red":
       return rec.forRed;
   }
+};
+
+export const getAdvisorCTA = (domainId: string, status: TrafficLight): AdvisorCTA | null => {
+  const rec = recommendations.find((r) => r.domainId === domainId);
+  return rec?.advisor[status] ?? null;
+};
+
+export const getBlueprintLink = (domainId: string, status: TrafficLight): string => {
+  const rec = recommendations.find((r) => r.domainId === domainId);
+  const focus = rec?.blueprintFocus ?? domainId;
+  return `/scale-effect-blueprint?focus=${encodeURIComponent(focus)}&${encodeURIComponent(domainId)}=${status}`;
 };
 
 export const getChecklistByDomain = (domainId: string): ChecklistItem[] => {
