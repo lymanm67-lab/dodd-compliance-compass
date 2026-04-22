@@ -36,6 +36,24 @@ type Phase = {
   steps: PhaseStep[];
 };
 
+// Default landing for any HR step if no explicit resumeTo is set
+// and as a final fallback when no progress data is available yet.
+const HR_HUB_DEFAULT = "/hr-hub?tab=forms";
+
+// Per-step HR Hub tab fallback, used when `resumeTo` is missing.
+// Keeps the Continue CTA pointed at the most relevant tab for that lifecycle step.
+const HR_HUB_FALLBACKS: Record<string, string> = {
+  requirements: "/hr-hub?tab=forms",
+  sourcing: "/hr-hub?tab=recruiting",
+  screening: "/hr-hub?tab=recruiting",
+  interviewing: "/hr-hub?tab=recruiting",
+  background: "/hr-hub?tab=compliance",
+  onboarding: "/hr-hub?tab=onboarding",
+  performance: "/hr-hub?tab=performance",
+  corrective: "/hr-hub?tab=performance",
+  termination: "/hr-hub?tab=offboarding",
+};
+
 const HR_STEPS: { id: string; number: number; title: string; resumeTo?: string }[] = [
   { id: "requirements", number: 1, title: "Job Requirements", resumeTo: "/hr-hub?tab=forms" },
   { id: "sourcing", number: 2, title: "Sourcing & Posting" },
@@ -47,6 +65,11 @@ const HR_STEPS: { id: string; number: number; title: string; resumeTo?: string }
   { id: "corrective", number: 8, title: "Corrective Action" },
   { id: "termination", number: 9, title: "Termination & Offboarding" },
 ];
+
+// Resolve the best route for an HR step:
+// 1. explicit resumeTo, 2. per-step HR hub tab, 3. global HR hub default.
+const resolveHrStepRoute = (s: { id: string; resumeTo?: string }) =>
+  s.resumeTo ?? HR_HUB_FALLBACKS[s.id] ?? HR_HUB_DEFAULT;
 
 export default function PathwayPage() {
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
@@ -74,7 +97,7 @@ export default function PathwayPage() {
     const hireSteps: PhaseStep[] = HR_STEPS.map((s) => ({
       id: `hire-${s.id}`,
       label: `${s.number}. ${s.title}`,
-      to: s.resumeTo ?? "/hr-lifecycle",
+      to: resolveHrStepRoute(s),
       done: !!hrProgress.find((p) => p.step_id === s.id && p.completed),
     }));
 
@@ -199,7 +222,7 @@ export default function PathwayPage() {
             <div className="space-y-3 pt-2">
               {/* Distinct, full-width on mobile, prominent resume CTA */}
               <Link
-                to={resumeStep.step.to}
+                to={resumeStep.step.to || HR_HUB_DEFAULT}
                 className={cn(
                   "group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
                   "rounded-xl border-2 border-primary/60 bg-primary/10 hover:bg-primary/15",
