@@ -79,7 +79,15 @@ function usePulseOnChange(value: number, duration = 600): boolean {
 export function PathwayBanner() {
   const location = useLocation();
   const [dismissed, setDismissed] = useState(false);
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      const v = window.localStorage.getItem(PATHWAY_BANNER_EXPANDED_KEY);
+      return v === null ? true : v === "true";
+    } catch {
+      return true;
+    }
+  });
   const [manualDone, setManualDoneState] = useState(false);
   const [progressVersion, setProgressVersion] = useState(0);
 
