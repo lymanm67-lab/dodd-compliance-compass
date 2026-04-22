@@ -63,26 +63,34 @@ export function PathwayBanner() {
 
   // Lightweight progress: count steps done via client-side signals only
   // (manual-done flag + any instruction.doneKey set in localStorage).
-  const { doneCount, totalCount } = useMemo(() => {
+  const { doneCount, totalCount, stepStatuses } = useMemo(() => {
     const total = PATHWAY_INSTRUCTIONS.length;
-    if (typeof window === "undefined") return { doneCount: 0, totalCount: total };
-    let done = 0;
-    for (const i of PATHWAY_INSTRUCTIONS) {
-      try {
-        if (isStepManuallyDone(i.stepId)) {
-          done += 1;
-          continue;
+    const statuses = PATHWAY_INSTRUCTIONS.map((i) => {
+      let done = false;
+      if (typeof window !== "undefined") {
+        try {
+          if (isStepManuallyDone(i.stepId)) done = true;
+          else if (i.doneKey && window.localStorage.getItem(i.doneKey) === "true") done = true;
+        } catch {
+          // ignore
         }
-        if (i.doneKey && window.localStorage.getItem(i.doneKey) === "true") {
-          done += 1;
-        }
-      } catch {
-        // ignore
       }
-    }
-    return { doneCount: done, totalCount: total };
+      return {
+        stepId: i.stepId,
+        label: i.label,
+        path: i.pathnames[0],
+        done,
+      };
+    });
+    return {
+      doneCount: statuses.filter((s) => s.done).length,
+      totalCount: total,
+      stepStatuses: statuses,
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progressVersion, manualDone]);
+
+  const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
 
   if (!instruction || dismissed) return null;
 
