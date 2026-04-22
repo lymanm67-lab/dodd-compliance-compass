@@ -113,6 +113,11 @@ const STEPS: LifecycleStep[] = [
       "Auto-rejecting based on a single arrest without checking ORC disqualification list.",
       "Letting applications sit more than 5 days — top candidates get hired elsewhere.",
     ],
+    links: [
+      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external" },
+      { label: "HR Hub – Quick Reference Step 2", to: "/hr-hub#qr-step-2", kind: "internal", description: "Screening checklist" },
+      { label: "BMV License Verification (Ohio)", to: "https://services.dps.ohio.gov/BMVOnlineServices", kind: "external" },
+    ],
   },
   {
     id: "interviewing",
