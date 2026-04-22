@@ -51,6 +51,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { HRTopicCard } from "@/components/hr-hub/HRTopicCard";
+import { HRQuickStartChecklist } from "@/components/hr-hub/HRQuickStartChecklist";
 import { HRDecisionTree } from "@/components/hr-hub/HRDecisionTree";
 import { TerminationLetterTemplates } from "@/components/hr-hub/TerminationLetterTemplates";
 import { BackgroundCheckHowTo } from "@/components/hr-hub/BackgroundCheckHowTo";
@@ -575,6 +576,9 @@ export default function HRHubPage() {
             </CardContent>
           </Card>
         )}
+
+        {/* Quick-Start Checklist — guided first-tools sequence */}
+        <HRQuickStartChecklist />
 
         {/* HR Sub-Tools Quick Links — ordered by employee lifecycle: Recruit → Onboard → Certify → Organize → Benchmark */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
