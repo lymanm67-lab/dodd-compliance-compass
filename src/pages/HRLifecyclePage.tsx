@@ -264,10 +264,10 @@ const STEPS: LifecycleStep[] = [
       "No witness during the termination meeting, creating he-said/she-said disputes.",
     ],
     links: [
-      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal" },
-      { label: "MUI Reporting (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/major-unusual-incident-mui", kind: "external" },
-      { label: "Ohio Final Paycheck law", to: "https://codes.ohio.gov/ohio-revised-code/section-4113.15", kind: "external" },
-      { label: "Documents – Personnel files", to: "/documents", kind: "internal" },
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", preview: "Final termination letter templates with state-required language for last paycheck, COBRA, return of property, and benefits cutoff." },
+      { label: "MUI Reporting (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/major-unusual-incident-mui", kind: "external", preview: "DODD Major Unusual Incident reporting portal — required when termination relates to substantiated abuse, neglect, or exploitation." },
+      { label: "Ohio Final Paycheck law", to: "https://codes.ohio.gov/ohio-revised-code/section-4113.15", kind: "external", preview: "ORC 4113.15 — Ohio statute on final wage payment timing and unclaimed wage handling. Read before issuing the last paycheck." },
+      { label: "Documents – Personnel files", to: "/documents", kind: "internal", preview: "Centralized personnel file vault — keep separation paperwork, exit checklist, and access-revocation logs together for audit defensibility." },
     ],
   },
 ];
