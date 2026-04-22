@@ -24,6 +24,8 @@ import {
   CheckCircle2,
   ExternalLink,
   ArrowRight,
+  Headphones,
+  Volume2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
