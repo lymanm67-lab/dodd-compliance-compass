@@ -214,25 +214,38 @@ export default function PathwayPage() {
     }
   }, [resumeStep]);
 
-  // Dev-only: warn if any pathway step points at a route not registered in App.tsx.
+  // Dev-only: log a validation summary of every pathway step's route and
+  // warn loudly if any point at routes not registered in App.tsx.
   useEffect(() => {
     if (import.meta.env.PROD) return;
-    const broken: { phase: string; label: string; to: string }[] = [];
-    phases.forEach((phase) => {
-      phase.steps.forEach((step) => {
-        if (!isKnownRoute(step.to)) {
-          broken.push({ phase: phase.title, label: step.label, to: step.to });
-        }
-      });
-    });
+
+    const rows = phases.flatMap((phase) =>
+      phase.steps.map((step) => {
+        const ok = isKnownRoute(step.to);
+        return {
+          phase: phase.title,
+          step: step.label,
+          to: step.to,
+          status: ok ? "✅ pass" : "❌ fail → fallback",
+        };
+      }),
+    );
+    const broken = rows.filter((r) => r.status.startsWith("❌"));
+
+    /* eslint-disable no-console */
+    console.groupCollapsed(
+      `[PathwayPage] Route validation — ${rows.length - broken.length}/${rows.length} passed`,
+    );
+    console.table(rows);
     if (broken.length > 0) {
-      // eslint-disable-next-line no-console
       console.warn(
-        "[PathwayPage] Detected pathway steps pointing at unknown routes. " +
+        `${broken.length} step(s) point at unknown routes. ` +
           `Clicks will fall back to ${PATHWAY_FALLBACK_ROUTE}.`,
         broken,
       );
     }
+    console.groupEnd();
+    /* eslint-enable no-console */
   }, [phases]);
 
   // Guarded navigation: if a step's `to` doesn't match any registered route,
