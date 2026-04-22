@@ -28,7 +28,16 @@ import {
   Volume2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
+import {
+  speakText,
+  stopSpeaking,
+  pauseSpeaking,
+  resumeSpeaking,
+  waitForVoices,
+  getAvailableGenders,
+  type VoiceGender,
+} from "@/lib/speechUtils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 
 type StepLink = {
@@ -285,6 +294,39 @@ export default function HRLifecyclePage() {
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
   const tabsListRef = useRef<HTMLDivElement>(null);
 
+  // Voice gender preference (persisted across sessions)
+  const VOICE_KEY = "hr-lifecycle:voice-gender";
+  const [voiceGender, setVoiceGender] = useState<VoiceGender>(() => {
+    if (typeof window === "undefined") return "auto";
+    const saved = window.localStorage.getItem(VOICE_KEY);
+    return saved === "female" || saved === "male" || saved === "auto" ? saved : "auto";
+  });
+  const [availableGenders, setAvailableGenders] = useState<{ female: boolean; male: boolean }>({
+    female: true,
+    male: true,
+  });
+
+  // Detect which voice genders are actually available on this device
+  useEffect(() => {
+    let cancelled = false;
+    waitForVoices().then(() => {
+      if (cancelled) return;
+      setAvailableGenders(getAvailableGenders());
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Persist voice choice
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(VOICE_KEY, voiceGender);
+    } catch {
+      // ignore storage errors
+    }
+  }, [voiceGender]);
+
   const jumpToStep = (stepId: string) => {
     setActiveStep(stepId);
     requestAnimationFrame(() => {
@@ -320,7 +362,7 @@ export default function HRLifecyclePage() {
     stopSpeaking();
     setSpeakingKey(key);
     setPaused(false);
-    speakText(text);
+    speakText(text, voiceGender);
   };
 
   const handleStop = () => {
@@ -413,6 +455,46 @@ export default function HRLifecyclePage() {
               <Square className="h-4 w-4 mr-2" />
               Stop
             </Button>
+          )}
+
+          {/* Voice gender selector — only meaningful when both genders exist */}
+          {(availableGenders.female || availableGenders.male) && (
+            <div className="flex items-center gap-2 sm:ml-auto">
+              <label
+                htmlFor="hr-voice-gender"
+                className="text-xs text-muted-foreground whitespace-nowrap"
+              >
+                Narrator voice
+              </label>
+              <Select
+                value={voiceGender}
+                onValueChange={(v) => {
+                  const next = v as VoiceGender;
+                  setVoiceGender(next);
+                  // If currently speaking, restart with new voice from the same text
+                  if (speakingKey) {
+                    handleStop();
+                  }
+                }}
+              >
+                <SelectTrigger
+                  id="hr-voice-gender"
+                  className="h-8 w-[140px] text-xs"
+                  aria-label="Select narrator voice"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="auto">Auto (best)</SelectItem>
+                  <SelectItem value="female" disabled={!availableGenders.female}>
+                    Female{!availableGenders.female ? " (unavailable)" : ""}
+                  </SelectItem>
+                  <SelectItem value="male" disabled={!availableGenders.male}>
+                    Male{!availableGenders.male ? " (unavailable)" : ""}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           )}
         </div>
       </div>
