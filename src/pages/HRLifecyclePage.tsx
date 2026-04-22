@@ -69,8 +69,8 @@ const STEPS: LifecycleStep[] = [
       "Failing to specify which certifications must be current at hire vs. obtained during onboarding.",
     ],
     links: [
-      { label: "HR Hub – Quick Reference Step 1", to: "/hr-hub#qr-step-1", kind: "internal", description: "Hiring & onboarding checklist", preview: "Step-by-step checklist covering job descriptions, postings, screening, BCI/FBI, onboarding paperwork, and DODD-required initial training." },
       { label: "HR Forms & Templates", to: "/hr-hub?tab=forms", kind: "internal", description: "Job description templates", preview: "Editable DSP, House Manager, QIDP and Admin job description templates with DODD-aligned duties, qualifications, and physical requirements." },
+      { label: "HR Hub – Quick Reference Step 1", to: "/hr-hub#qr-step-1", kind: "internal", description: "Hiring & onboarding checklist", preview: "Step-by-step checklist covering job descriptions, postings, screening, BCI/FBI, onboarding paperwork, and DODD-required initial training." },
       { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external", preview: "Ohio Revised Code listing the offenses that automatically disqualify a person from working as a DSP or in any DODD-certified role." },
     ],
   },
