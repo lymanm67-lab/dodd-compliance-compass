@@ -7,6 +7,7 @@ import {
   findInstructionForPath,
   isStepManuallyDone,
   PATHWAY_BANNER_DISMISS_KEY,
+  PATHWAY_INSTRUCTIONS,
   setStepManuallyDone,
 } from "@/lib/pathwayInstructions";
 
@@ -24,6 +25,7 @@ export function PathwayBanner() {
   const [dismissed, setDismissed] = useState(false);
   const [expanded, setExpanded] = useState(true);
   const [manualDone, setManualDoneState] = useState(false);
+  const [progressVersion, setProgressVersion] = useState(0);
 
   const instruction = useMemo(
     () => findInstructionForPath(location.pathname),
@@ -46,6 +48,40 @@ export function PathwayBanner() {
       setDismissed(false);
     }
   }, [instruction]);
+
+  // Refresh progress when manual-done flags change in this tab or another.
+  useEffect(() => {
+    const bump = () => setProgressVersion((v) => v + 1);
+    window.addEventListener("pathway:manual-done-changed", bump);
+    window.addEventListener("storage", bump);
+    return () => {
+      window.removeEventListener("pathway:manual-done-changed", bump);
+      window.removeEventListener("storage", bump);
+    };
+  }, []);
+
+  // Lightweight progress: count steps done via client-side signals only
+  // (manual-done flag + any instruction.doneKey set in localStorage).
+  const { doneCount, totalCount } = useMemo(() => {
+    const total = PATHWAY_INSTRUCTIONS.length;
+    if (typeof window === "undefined") return { doneCount: 0, totalCount: total };
+    let done = 0;
+    for (const i of PATHWAY_INSTRUCTIONS) {
+      try {
+        if (isStepManuallyDone(i.stepId)) {
+          done += 1;
+          continue;
+        }
+        if (i.doneKey && window.localStorage.getItem(i.doneKey) === "true") {
+          done += 1;
+        }
+      } catch {
+        // ignore
+      }
+    }
+    return { doneCount: done, totalCount: total };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progressVersion, manualDone]);
 
   if (!instruction || dismissed) return null;
 
@@ -90,6 +126,12 @@ export function PathwayBanner() {
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
             <span className="text-[10px] uppercase tracking-wide font-semibold text-primary">
               My Pathway · {instruction.label}
+            </span>
+            <span
+              className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded"
+              title={`${doneCount} of ${totalCount} pathway steps marked done`}
+            >
+              {doneCount}/{totalCount} done
             </span>
             {manualDone && (
               <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-600">
