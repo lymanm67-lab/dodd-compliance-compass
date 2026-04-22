@@ -190,11 +190,11 @@ const STEPS: LifecycleStep[] = [
       "Skipping the ISP-specific orientation, leading to incident reports in week one.",
     ],
     links: [
-      { label: "HR Hub – Quick Reference Step 4", to: "/hr-hub#qr-step-4", kind: "internal", description: "Onboarding checklist" },
-      { label: "HR Forms – I-9, W-4, Handbook", to: "/hr-hub?tab=forms", kind: "internal" },
-      { label: "Training Academy", to: "/training-academy", kind: "internal", description: "ANE, HIPAA, CPR/First Aid" },
-      { label: "USCIS Form I-9", to: "https://www.uscis.gov/i-9", kind: "external" },
-      { label: "DODD Initial Training requirements", to: "https://dodd.ohio.gov/wps/portal/gov/dodd/your-career/training-and-development", kind: "external" },
+      { label: "HR Hub – Quick Reference Step 4", to: "/hr-hub#qr-step-4", kind: "internal", description: "Onboarding checklist", preview: "30-day onboarding checklist: I-9, W-4, direct deposit, handbook acknowledgment, HIPAA & ANE training, CPR/First Aid, and shadow-shift sign-offs." },
+      { label: "HR Forms – I-9, W-4, Handbook", to: "/hr-hub?tab=forms", kind: "internal", preview: "Federal and state new-hire packet forms plus a customizable employee handbook acknowledgment page." },
+      { label: "Training Academy", to: "/training-academy", kind: "internal", description: "ANE, HIPAA, CPR/First Aid", preview: "In-app training library covering Abuse/Neglect/Exploitation, HIPAA, CPR/First Aid, medication administration, and ISP-specific orientation." },
+      { label: "USCIS Form I-9", to: "https://www.uscis.gov/i-9", kind: "external", preview: "Official USCIS I-9 form and instructions — must be completed within 3 business days of start date or you risk per-employee federal violations." },
+      { label: "DODD Initial Training requirements", to: "https://dodd.ohio.gov/wps/portal/gov/dodd/your-career/training-and-development", kind: "external", preview: "DODD Training & Development portal listing initial and annual training expectations for DSPs, QIDPs, and admin staff." },
     ],
   },
   {
