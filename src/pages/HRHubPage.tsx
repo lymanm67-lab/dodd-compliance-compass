@@ -581,7 +581,7 @@ export default function HRHubPage() {
         <HRQuickStartChecklist />
 
         {/* HR Sub-Tools Quick Links — ordered by employee lifecycle: Recruit → Onboard → Certify → Organize → Benchmark */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <Link to="/staffing-tools" className="group">
             <Card className="border-indigo-500/20 bg-indigo-500/5 hover:bg-indigo-500/10 transition-colors cursor-pointer">
               <CardContent className="py-4 flex items-center gap-3">
@@ -962,13 +962,13 @@ export default function HRHubPage() {
 
         {/* Main Content Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-5 mb-4 h-auto bg-muted/50 p-1">
+          <TabsList className="mb-4 h-auto bg-muted/50 p-1 flex w-full overflow-x-auto sm:grid sm:grid-cols-6 scrollbar-none">
             {MAIN_CATEGORIES.map((category) => (
               <TabsTrigger 
                 key={category.id} 
                 value={category.id} 
                 className={cn(
-                  "gap-2 py-2.5 transition-all",
+                  "gap-2 py-2.5 transition-all shrink-0 sm:shrink",
                   "data-[state=active]:shadow-md",
                   category.id === "hiring" && "data-[state=active]:bg-emerald-500/20 data-[state=active]:text-emerald-300",
                   category.id === "performance" && "data-[state=active]:bg-blue-500/20 data-[state=active]:text-blue-300",
@@ -977,17 +977,18 @@ export default function HRHubPage() {
                 )}
               >
                 <category.icon className={cn("w-4 h-4", category.color)} />
-                <span className="hidden sm:inline">{category.label}</span>
-                <span className="sm:hidden">{category.shortLabel}</span>
+                <span className="whitespace-nowrap">
+                  <span className="hidden sm:inline">{category.label}</span>
+                  <span className="sm:hidden">{category.shortLabel}</span>
+                </span>
               </TabsTrigger>
             ))}
             <TabsTrigger 
               value="resources" 
-              className="gap-2 py-2.5 data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 data-[state=active]:shadow-md"
+              className="gap-2 py-2.5 shrink-0 sm:shrink data-[state=active]:bg-amber-500/20 data-[state=active]:text-amber-300 data-[state=active]:shadow-md"
             >
               <FolderOpen className="w-4 h-4 text-amber-400" />
-              <span className="hidden sm:inline">HR Tools</span>
-              <span className="sm:hidden">HR Tools</span>
+              <span className="whitespace-nowrap">HR Tools</span>
             </TabsTrigger>
           </TabsList>
 
