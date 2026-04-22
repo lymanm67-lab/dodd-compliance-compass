@@ -240,9 +240,9 @@ const STEPS: LifecycleStep[] = [
       "Letting infractions slide for months, then 'piling on' at termination.",
     ],
     links: [
-      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", description: "Verbal → written → final" },
-      { label: "HR Hub – Quick Reference Step 6", to: "/hr-hub#qr-step-6", kind: "internal" },
-      { label: "Documents", to: "/documents", kind: "internal", description: "Store signed warnings" },
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", description: "Verbal → written → final", preview: "Progressive discipline letter templates: verbal warning, written warning, final warning, and termination — with consistent language across the steps." },
+      { label: "HR Hub – Quick Reference Step 6", to: "/hr-hub#qr-step-6", kind: "internal", preview: "Quick reference on documenting infractions, conducting fair discipline, and avoiding the 'pile-on at termination' liability pattern." },
+      { label: "Documents", to: "/documents", kind: "internal", description: "Store signed warnings", preview: "Secure document vault for personnel files — store signed warnings, acknowledgments, and disciplinary records in one auditable location." },
     ],
   },
   {
