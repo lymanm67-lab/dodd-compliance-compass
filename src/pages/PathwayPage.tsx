@@ -196,19 +196,46 @@ export default function PathwayPage() {
           <Progress value={overallPct} />
 
           {resumeStep ? (
-            <div className="space-y-2 pt-2">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-sm text-muted-foreground">
-                  Up next in <span className="font-semibold text-foreground">{resumeStep.phase.title}</span>:{" "}
-                  <span className="font-semibold text-foreground">{resumeStep.step.label}</span>
+            <div className="space-y-3 pt-2">
+              {/* Distinct, full-width on mobile, prominent resume CTA */}
+              <Link
+                to={resumeStep.step.to}
+                className={cn(
+                  "group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3",
+                  "rounded-xl border-2 border-primary/60 bg-primary/10 hover:bg-primary/15",
+                  "px-4 py-4 sm:px-5 sm:py-4 transition-all",
+                  "shadow-sm hover:shadow-md ring-1 ring-primary/20 hover:ring-primary/40",
+                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                )}
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  <div className="shrink-0 rounded-lg bg-primary text-primary-foreground p-2">
+                    <PlayCircle className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-[11px] uppercase tracking-widest font-semibold text-primary">
+                      Resume next resource
+                    </div>
+                    <div className="text-base font-semibold text-foreground leading-snug truncate">
+                      {resumeStep.step.label}
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      in {resumeStep.phase.title}
+                    </div>
+                  </div>
                 </div>
-                <Button asChild>
-                  <Link to={resumeStep.step.to}>
-                    <PlayCircle className="h-4 w-4 mr-2" />
-                    Continue where you left off
-                  </Link>
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full sm:w-auto pointer-events-none shrink-0"
+                >
+                  <span>
+                    Continue
+                    <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </Button>
-              </div>
+              </Link>
+
               {resumeStep.step.id === "hire-requirements" && (
                 <p className="text-xs text-muted-foreground italic border-l-2 border-primary/40 pl-3">
                   Routing you to <span className="font-medium text-foreground">HR Forms & Templates</span> first —
