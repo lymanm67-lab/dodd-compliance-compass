@@ -138,8 +138,11 @@ export function AppSidebar() {
       {/* Navigation */}
       <SidebarContent className="overflow-y-auto">
         {filteredCategories.map((category, idx) => {
-          const showPhaseLabel = !isCollapsed && category.phase && 
-            (idx === 0 || filteredCategories[idx - 1]?.phase !== category.phase);
+          const previousVisiblePhase = filteredCategories
+            .slice(0, idx)
+            .reverse()
+            .find((item) => item.phase)?.phase;
+          const showPhaseLabel = !isCollapsed && category.phase && previousVisiblePhase !== category.phase;
 
           const phaseLabel = showPhaseLabel ? (
             <div className="px-4 pt-3 pb-1">
