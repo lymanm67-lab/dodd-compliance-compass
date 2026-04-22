@@ -15,6 +15,61 @@ import {
 const PATHWAY_BANNER_EXPANDED_KEY = "pathwayBannerExpanded";
 
 /**
+ * Tween a number from its previous value to the target over `duration` ms.
+ * Cancels in-flight animations when the target changes.
+ */
+function useCountUp(target: number, duration = 600): number {
+  const [value, setValue] = useState(target);
+  const fromRef = useRef(target);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const from = fromRef.current;
+    const to = target;
+    if (from === to) return;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      // easeOutCubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = Math.round(from + (to - from) * eased);
+      setValue(current);
+      if (t < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        fromRef.current = to;
+      }
+    };
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      fromRef.current = to;
+    };
+  }, [target, duration]);
+
+  return value;
+}
+
+/** Returns true briefly each time `value` changes — used to flash UI. */
+function usePulseOnChange(value: number, duration = 600): boolean {
+  const [pulsing, setPulsing] = useState(false);
+  const firstRef = useRef(true);
+  useEffect(() => {
+    if (firstRef.current) {
+      firstRef.current = false;
+      return;
+    }
+    setPulsing(true);
+    const id = window.setTimeout(() => setPulsing(false), duration);
+    return () => window.clearTimeout(id);
+  }, [value, duration]);
+  return pulsing;
+}
+
+/**
  * PathwayBanner
  *
  * Permanent inline banner shown at the top of any page that maps to a
