@@ -187,6 +187,13 @@ const STEPS: LifecycleStep[] = [
       "Training completed but not documented in the personnel file — counts as not completed in audits.",
       "Skipping the ISP-specific orientation, leading to incident reports in week one.",
     ],
+    links: [
+      { label: "HR Hub – Quick Reference Step 4", to: "/hr-hub#qr-step-4", kind: "internal", description: "Onboarding checklist" },
+      { label: "HR Forms – I-9, W-4, Handbook", to: "/hr-hub?tab=forms", kind: "internal" },
+      { label: "Training Academy", to: "/training-academy", kind: "internal", description: "ANE, HIPAA, CPR/First Aid" },
+      { label: "USCIS Form I-9", to: "https://www.uscis.gov/i-9", kind: "external" },
+      { label: "DODD Initial Training requirements", to: "https://dodd.ohio.gov/wps/portal/gov/dodd/your-career/training-and-development", kind: "external" },
+    ],
   },
   {
     id: "performance",
