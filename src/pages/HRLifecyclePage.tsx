@@ -137,6 +137,11 @@ const STEPS: LifecycleStep[] = [
       "Skipping documentation — verbal-only interviews are indefensible in wrongful-termination suits.",
       "Hiring on 'gut feel' instead of the rubric, creating inconsistent quality.",
     ],
+    links: [
+      { label: "EEOC – Pre-employment inquiries", to: "https://www.eeoc.gov/prohibited-employment-policiespractices", kind: "external" },
+      { label: "HR Hub – Quick Reference Step 3", to: "/hr-hub#qr-step-3", kind: "internal", description: "Interview rubric" },
+      { label: "HR Forms – Interview templates", to: "/hr-hub?tab=forms", kind: "internal" },
+    ],
   },
   {
     id: "background",
