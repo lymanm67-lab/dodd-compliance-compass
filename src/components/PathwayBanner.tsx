@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, MapPin, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, MapPin, X } from "lucide-react";
 import {
   findInstructionForPath,
   PATHWAY_BANNER_DISMISS_KEY,
 } from "@/lib/pathwayInstructions";
+
+const PATHWAY_BANNER_EXPANDED_KEY = "pathwayBannerExpanded";
 
 /**
  * PathwayBanner
@@ -21,13 +23,14 @@ import {
 export function PathwayBanner() {
   const location = useLocation();
   const [dismissed, setDismissed] = useState(false);
+  const [expanded, setExpanded] = useState(true);
 
   const instruction = useMemo(
     () => findInstructionForPath(location.pathname),
     [location.pathname]
   );
 
-  // Re-read dismiss state per route (key is shared across routes — simple).
+  // Re-read dismiss + expanded state per route
   useEffect(() => {
     if (!instruction) return;
     try {
@@ -36,6 +39,8 @@ export function PathwayBanner() {
           PATHWAY_BANNER_DISMISS_KEY + ":" + instruction.stepId
         ) === "true"
       );
+      const exp = window.localStorage.getItem(PATHWAY_BANNER_EXPANDED_KEY);
+      setExpanded(exp === null ? true : exp === "true");
     } catch {
       setDismissed(false);
     }
@@ -55,6 +60,16 @@ export function PathwayBanner() {
     setDismissed(true);
   };
 
+  const toggleExpanded = () => {
+    const next = !expanded;
+    setExpanded(next);
+    try {
+      window.localStorage.setItem(PATHWAY_BANNER_EXPANDED_KEY, String(next));
+    } catch {
+      // ignore
+    }
+  };
+
   return (
     <div className="border-b border-primary/30 bg-primary/5">
       <div className="container max-w-7xl mx-auto px-4 py-3 flex items-start gap-3">
@@ -66,15 +81,24 @@ export function PathwayBanner() {
             <span className="text-[10px] uppercase tracking-wide font-semibold text-primary">
               My Pathway · {instruction.label}
             </span>
+            {!expanded && (
+              <span className="text-xs text-muted-foreground truncate">
+                — {instruction.steps.length} step{instruction.steps.length === 1 ? "" : "s"} to complete
+              </span>
+            )}
           </div>
-          <p className="text-xs font-medium text-muted-foreground mb-1">
-            What to do on this page:
-          </p>
-          <ol className="list-decimal list-inside space-y-0.5 text-xs text-foreground/90">
-            {instruction.steps.map((s, i) => (
-              <li key={i}>{s}</li>
-            ))}
-          </ol>
+          {expanded && (
+            <>
+              <p className="text-xs font-medium text-muted-foreground mb-1">
+                What to do on this page:
+              </p>
+              <ol className="list-decimal list-inside space-y-0.5 text-xs text-foreground/90">
+                {instruction.steps.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ol>
+            </>
+          )}
         </div>
         <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 shrink-0">
           <Button asChild size="sm" variant="default">
@@ -82,6 +106,16 @@ export function PathwayBanner() {
               <ArrowLeft className="h-4 w-4 mr-1.5" />
               Back to My Pathway
             </Link>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            onClick={toggleExpanded}
+            aria-label={expanded ? "Collapse pathway banner" : "Expand pathway banner"}
+            title={expanded ? "Show short version" : "Show full steps"}
+          >
+            {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </Button>
           <Button
             variant="ghost"
