@@ -343,12 +343,78 @@ export default function HRLifecyclePage() {
 
   return (
     <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
-      <div className="space-y-2">
+      <div className="space-y-3">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">HR Lifecycle</h1>
         <p className="text-muted-foreground">
           The full hiring cycle, step by step — from job requirements through termination. Listen to
           overviews, real-world scenarios, and pitfalls to avoid.
         </p>
+
+        {/* Page-level TTS: Overview + full Walkthrough */}
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2 pt-1">
+          <Button
+            variant={speakingKey === "page-overview" ? "default" : "outline"}
+            size="sm"
+            onClick={() =>
+              handleSpeak(
+                "page-overview",
+                `HR Lifecycle Overview. This page walks you through the complete hiring cycle for your agency, from defining job requirements all the way to termination and offboarding. There are ${STEPS.length} steps. Each step includes an overview, real-world scenarios, common pitfalls to avoid, related resources, and a place for your private notes. Use the step buttons to jump to any step, or play the full walkthrough to hear every step in order.`
+              )
+            }
+            className="w-full sm:w-auto"
+            aria-label="Play page overview narration"
+          >
+            {speakingKey === "page-overview" && !paused ? (
+              <Pause className="h-4 w-4 mr-2" />
+            ) : (
+              <Volume2 className="h-4 w-4 mr-2" />
+            )}
+            {speakingKey === "page-overview"
+              ? paused
+                ? "Resume Overview"
+                : "Pause Overview"
+              : "Listen: Overview (1 min)"}
+          </Button>
+
+          <Button
+            variant={speakingKey === "page-walkthrough" ? "default" : "outline"}
+            size="sm"
+            onClick={() =>
+              handleSpeak(
+                "page-walkthrough",
+                `Full HR Lifecycle Walkthrough. ${STEPS.map(
+                  (s) => `Step ${s.number}, ${s.title}. ${s.overview}`
+                ).join(" Next step. ")} End of walkthrough.`
+              )
+            }
+            className="w-full sm:w-auto"
+            aria-label="Play full HR Lifecycle walkthrough"
+          >
+            {speakingKey === "page-walkthrough" && !paused ? (
+              <Pause className="h-4 w-4 mr-2" />
+            ) : (
+              <Headphones className="h-4 w-4 mr-2" />
+            )}
+            {speakingKey === "page-walkthrough"
+              ? paused
+                ? "Resume Walkthrough"
+                : "Pause Walkthrough"
+              : "Listen: Full Walkthrough"}
+          </Button>
+
+          {speakingKey?.startsWith("page-") && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleStop}
+              className="w-full sm:w-auto"
+              aria-label="Stop narration"
+            >
+              <Square className="h-4 w-4 mr-2" />
+              Stop
+            </Button>
+          )}
+        </div>
       </div>
 
       <Card>
