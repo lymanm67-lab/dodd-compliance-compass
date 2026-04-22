@@ -4,6 +4,11 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, CheckCircle2, X, MapPin } from "lucide-react";
+import {
+  PATHWAY_INSTRUCTIONS,
+  PATHWAY_ACTIVE_KEY as ACTIVE_KEY,
+  PATHWAY_DISMISS_KEY_PREFIX as DISMISS_KEY_PREFIX,
+} from "@/lib/pathwayInstructions";
 
 /**
  * PathwayCoach
@@ -15,159 +20,11 @@ import { ArrowLeft, CheckCircle2, X, MapPin } from "lucide-react";
  * Activation: PathwayPage writes `pathwayActiveStep` (a step id) to localStorage
  * when a user clicks a step. This widget reads that key, matches the current
  * route, and renders contextual instructions.
+ *
+ * For users who DIDN'T arrive from /pathway, see PathwayBanner — a permanent
+ * inline banner shown at the top of the same destination pages.
  */
-
-type Instruction = {
-  /** Step id used in PathwayPage */
-  stepId: string;
-  /** Human label for the step */
-  label: string;
-  /** Pathnames where this coach should show */
-  pathnames: string[];
-  /** What to do on this page, in order */
-  steps: string[];
-  /** Optional localStorage key set when the user marks this step done */
-  doneKey?: string;
-};
-
-const INSTRUCTIONS: Instruction[] = [
-  {
-    stepId: "start-welcome",
-    label: "Agency Setup Wizard",
-    pathnames: ["/welcome"],
-    steps: [
-      "Fill in agency name, provider type, and state.",
-      "Pick the services you offer (Adult Day, HPC, etc.).",
-      "Click Save / Finish at the bottom — that marks this step complete.",
-    ],
-  },
-  {
-    stepId: "start-snapshot",
-    label: "FocusOS Snapshot",
-    pathnames: ["/snapshot"],
-    steps: [
-      "Answer all snapshot questions across each domain.",
-      "Click Submit at the end of the assessment.",
-      "Review your results — the step auto-completes once a result is saved.",
-    ],
-  },
-  {
-    stepId: "start-startup",
-    label: "Starting an Agency Roadmap",
-    pathnames: ["/start-agency"],
-    steps: [
-      "Pick the module that matches where you are (Formation, Licensing, etc.).",
-      "Mark each step done as you complete it.",
-      "Completing at least one step ticks this off on My Pathway.",
-    ],
-  },
-  {
-    stepId: "start-command",
-    label: "Open Command Center",
-    pathnames: ["/", "/command-center"],
-    steps: [
-      "Review the Overview tab — Survival Index, cash, alerts.",
-      "Open Operations: today's shifts, EVV exceptions, tasks.",
-      "Open Compliance: clear any red/yellow Audit Readiness items.",
-      "Visiting this page already marked the step done — head back when ready.",
-    ],
-    doneKey: "commandCenterVisited",
-  },
-  // Hire phase — all routes funnel through /hr-hub or /hr-lifecycle
-  {
-    stepId: "hire-requirements",
-    label: "Job Requirements",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Open the Forms tab and pick the role you're hiring for.",
-      "Fill in required qualifications, hours, and pay range.",
-      "Save the requirements doc — the step marks complete in HR Lifecycle.",
-    ],
-  },
-  {
-    stepId: "hire-sourcing",
-    label: "Sourcing & Posting",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Use the Recruiting tab to draft and post the job.",
-      "Track applicants as they come in.",
-      "Mark this lifecycle step done once the post is live.",
-    ],
-  },
-  {
-    stepId: "hire-screening",
-    label: "Application Screening",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Review applicants in the Recruiting tab.",
-      "Disposition each candidate (advance / reject).",
-      "Mark this step done in HR Lifecycle when triage is complete.",
-    ],
-  },
-  {
-    stepId: "hire-interviewing",
-    label: "Interviewing",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Schedule interviews from the Recruiting tab.",
-      "Log notes/scores against each candidate.",
-      "Mark the interviewing step complete in HR Lifecycle.",
-    ],
-  },
-  {
-    stepId: "hire-background",
-    label: "Background Checks",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Open the Compliance tab and start a BCI/FBI check.",
-      "Upload results to the candidate's file.",
-      "Mark this step done once the check clears.",
-    ],
-  },
-  {
-    stepId: "hire-onboarding",
-    label: "Onboarding",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Use the Onboarding tab to send the new-hire packet.",
-      "Verify I-9, W-4, training acknowledgements.",
-      "Mark complete once the employee is active.",
-    ],
-  },
-  {
-    stepId: "hire-performance",
-    label: "Performance Management",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Open Performance and create a review for the employee.",
-      "Log goals, scores, and feedback.",
-      "Mark this step done in HR Lifecycle when the review is filed.",
-    ],
-  },
-  {
-    stepId: "hire-corrective",
-    label: "Corrective Action",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Use Performance → Corrective Action to draft a written notice.",
-      "Have the employee acknowledge and store the signed copy.",
-      "Mark complete in HR Lifecycle.",
-    ],
-  },
-  {
-    stepId: "hire-termination",
-    label: "Termination & Offboarding",
-    pathnames: ["/hr-hub", "/hr-lifecycle"],
-    steps: [
-      "Use the Offboarding tab to start the separation checklist.",
-      "Collect equipment, revoke access, file final paperwork.",
-      "Mark this step done in HR Lifecycle when offboarding is complete.",
-    ],
-  },
-];
-
-const ACTIVE_KEY = "pathwayActiveStep";
-const DISMISS_KEY_PREFIX = "pathwayCoachDismissed:";
+const INSTRUCTIONS = PATHWAY_INSTRUCTIONS;
 
 export function PathwayCoach() {
   const location = useLocation();
