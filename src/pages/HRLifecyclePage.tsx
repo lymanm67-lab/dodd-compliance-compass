@@ -237,6 +237,11 @@ const STEPS: LifecycleStep[] = [
       "Inconsistent discipline across employees — creates discrimination liability.",
       "Letting infractions slide for months, then 'piling on' at termination.",
     ],
+    links: [
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", description: "Verbal → written → final" },
+      { label: "HR Hub – Quick Reference Step 6", to: "/hr-hub#qr-step-6", kind: "internal" },
+      { label: "Documents", to: "/documents", kind: "internal", description: "Store signed warnings" },
+    ],
   },
   {
     id: "termination",
