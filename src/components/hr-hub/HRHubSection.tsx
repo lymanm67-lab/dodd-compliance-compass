@@ -56,16 +56,16 @@ const TOPIC_CATEGORIES = [
     icon: <TrendingUp className="w-4 h-4" />
   },
   {
-    id: "compliance",
-    label: "Policies & Procedures",
-    topics: ["hr-policies", "sop-creation", "termination"],
-    icon: <Shield className="w-4 h-4" />
-  },
-  {
     id: "records",
     label: "Records & Files",
     topics: ["file-management"],
     icon: <FolderArchive className="w-4 h-4" />
+  },
+  {
+    id: "compliance",
+    label: "Policies & Procedures",
+    topics: ["hr-policies", "sop-creation", "termination"],
+    icon: <Shield className="w-4 h-4" />
   }
 ];
 
