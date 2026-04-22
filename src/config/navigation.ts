@@ -84,6 +84,13 @@ export interface NavCategory {
 export const navCategories: NavCategory[] = [
   // ── START ──────────────────────────────────────────
   {
+    label: "My Pathway",
+    href: "/pathway",
+    icon: MapPin,
+    iconColor: "text-primary",
+    phase: "Start",
+  },
+  {
     label: "Command Center",
     href: "/command-center",
     icon: Compass,
