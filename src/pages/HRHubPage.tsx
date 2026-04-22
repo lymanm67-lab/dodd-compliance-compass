@@ -198,6 +198,44 @@ export default function HRHubPage() {
   const [activeQrStep, setActiveQrStep] = useState<number | null>(null);
   const location = useLocation();
 
+  // Section review tracking (localStorage, zero backend)
+  const HR_REVIEW_KEY = "hr_hub_reviewed_v1";
+  const TRACKED_SECTIONS = ["hiring", "performance", "engagement", "policies"] as const;
+  const [reviewedSections, setReviewedSections] = useState<Record<string, boolean>>(() => {
+    try {
+      const stored = localStorage.getItem(HR_REVIEW_KEY);
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Auto-mark a section as reviewed when user opens its tab (skip "resources")
+  useEffect(() => {
+    if (!TRACKED_SECTIONS.includes(activeTab as typeof TRACKED_SECTIONS[number])) return;
+    if (reviewedSections[activeTab]) return;
+    const next = { ...reviewedSections, [activeTab]: true };
+    setReviewedSections(next);
+    try {
+      localStorage.setItem(HR_REVIEW_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }, [activeTab]);
+
+  const resetReviewProgress = () => {
+    setReviewedSections({});
+    try {
+      localStorage.removeItem(HR_REVIEW_KEY);
+    } catch {
+      // ignore
+    }
+    toast.success("HR Hub progress reset");
+  };
+
+  const reviewedCount = TRACKED_SECTIONS.filter((s) => reviewedSections[s]).length;
+  const reviewProgressPct = Math.round((reviewedCount / TRACKED_SECTIONS.length) * 100);
+
   // Scroll to QR step when arriving with a #qr-step-N hash (e.g., from HR Lifecycle links)
   useEffect(() => {
     const hash = location.hash;
