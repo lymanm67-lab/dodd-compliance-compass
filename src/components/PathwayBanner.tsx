@@ -225,8 +225,8 @@ export function PathwayBanner() {
             title={`${pct}% complete — click the chip above for details`}
           >
             <div
-              className="h-full bg-primary transition-all duration-500 ease-out"
-              style={{ width: `${pct}%` }}
+              className="h-full bg-primary transition-all duration-700 ease-out"
+              style={{ width: `${displayedPct}%` }}
             />
           </div>
           {expanded && (
