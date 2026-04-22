@@ -57,7 +57,7 @@ import { toast } from "sonner";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useDemo } from "@/contexts/DemoContext";
 import { demoHRScenarios } from "@/data/demoComplianceData";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import {
   Tooltip,
