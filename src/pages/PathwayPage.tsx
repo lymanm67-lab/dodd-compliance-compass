@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useCallback } from "react";
+import { useEffect, useMemo, useCallback, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 import {
@@ -18,6 +19,8 @@ import {
   ArrowRight,
   MapPin,
   PlayCircle,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 
 type PhaseStep = {
@@ -99,6 +102,10 @@ const isKnownRoute = (to: string) => KNOWN_ROUTES.has(getPathname(to));
 
 export default function PathwayPage() {
   const navigate = useNavigate();
+  const [collapsedPhases, setCollapsedPhases] = useState<Record<string, boolean>>({});
+  const togglePhase = useCallback((id: string) => {
+    setCollapsedPhases((prev) => ({ ...prev, [id]: !prev[id] }));
+  }, []);
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
 
   // Pull agency startup progress to drive Start + Sustain checks
@@ -373,62 +380,85 @@ export default function PathwayPage() {
 
           return (
             <Card key={phase.id} className="overflow-hidden">
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-4 flex-wrap">
-                  <div className="flex items-center gap-3">
-                    <div className={cn("p-2 rounded-lg bg-muted", phase.accent)}>
-                      <PhaseIcon className="h-6 w-6" />
+              <Collapsible
+                open={!collapsedPhases[phase.id]}
+                onOpenChange={() => togglePhase(phase.id)}
+              >
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div className="flex items-center gap-3">
+                      <div className={cn("p-2 rounded-lg bg-muted", phase.accent)}>
+                        <PhaseIcon className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-xl flex items-center gap-2">
+                          <span className="text-muted-foreground text-sm font-mono">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          {phase.title}
+                        </CardTitle>
+                        <CardDescription>{phase.tagline}</CardDescription>
+                      </div>
                     </div>
-                    <div>
-                      <CardTitle className="text-xl flex items-center gap-2">
-                        <span className="text-muted-foreground text-sm font-mono">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        {phase.title}
-                      </CardTitle>
-                      <CardDescription>{phase.tagline}</CardDescription>
+                    <div className="flex items-center gap-2">
+                      <Badge variant="outline" className="font-mono">
+                        {doneCount}/{phase.steps.length}
+                      </Badge>
+                      <CollapsibleTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8"
+                          aria-label={collapsedPhases[phase.id] ? `Expand ${phase.title}` : `Collapse ${phase.title}`}
+                        >
+                          {collapsedPhases[phase.id] ? (
+                            <ChevronDown className="h-4 w-4" />
+                          ) : (
+                            <ChevronUp className="h-4 w-4" />
+                          )}
+                        </Button>
+                      </CollapsibleTrigger>
                     </div>
                   </div>
-                  <Badge variant="outline" className="font-mono">
-                    {doneCount}/{phase.steps.length}
-                  </Badge>
-                </div>
-                <Progress value={phasePct} className="mt-3 h-1.5" />
-              </CardHeader>
-              <CardContent>
-                <div className="grid sm:grid-cols-2 gap-2">
-                  {phase.steps.map((step) => (
-                    <Link
-                      key={step.id}
-                      to={step.to}
-                      onClick={handleGuardedNav(step.to)}
-                      className={cn(
-                        "flex items-center justify-between gap-3 p-3 rounded-md border transition-colors group",
-                        step.done
-                          ? "bg-emerald-500/5 border-emerald-500/30 hover:bg-emerald-500/10"
-                          : "bg-card border-border hover:bg-accent/40 hover:border-primary/40"
-                      )}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        {step.done ? (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                        ) : (
-                          <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
-                        )}
-                        <span
+                  <Progress value={phasePct} className="mt-3 h-1.5" />
+                </CardHeader>
+                <CollapsibleContent>
+                  <CardContent>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                      {phase.steps.map((step) => (
+                        <Link
+                          key={step.id}
+                          to={step.to}
+                          onClick={handleGuardedNav(step.to)}
                           className={cn(
-                            "text-sm font-medium truncate",
-                            step.done && "text-muted-foreground"
+                            "flex items-center justify-between gap-3 p-3 rounded-md border transition-colors group",
+                            step.done
+                              ? "bg-emerald-500/5 border-emerald-500/30 hover:bg-emerald-500/10"
+                              : "bg-card border-border hover:bg-accent/40 hover:border-primary/40"
                           )}
                         >
-                          {step.label}
-                        </span>
-                      </div>
-                      <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </Link>
-                  ))}
-                </div>
-              </CardContent>
+                          <div className="flex items-center gap-3 min-w-0">
+                            {step.done ? (
+                              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                            ) : (
+                              <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
+                            )}
+                            <span
+                              className={cn(
+                                "text-sm font-medium truncate",
+                                step.done && "text-muted-foreground"
+                              )}
+                            >
+                              {step.label}
+                            </span>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </Link>
+                      ))}
+                    </div>
+                  </CardContent>
+                </CollapsibleContent>
+              </Collapsible>
             </Card>
           );
         })}
