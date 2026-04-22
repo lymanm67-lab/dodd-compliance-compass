@@ -1,0 +1,272 @@
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
+import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
+import {
+  Rocket,
+  Users,
+  TrendingUp,
+  Heart,
+  CheckCircle2,
+  Circle,
+  ArrowRight,
+  MapPin,
+  PlayCircle,
+} from "lucide-react";
+
+type PhaseStep = {
+  id: string;
+  label: string;
+  to: string;
+  done: boolean;
+};
+
+type Phase = {
+  id: "start" | "hire" | "sustain" | "exit";
+  title: string;
+  tagline: string;
+  icon: typeof Rocket;
+  accent: string;
+  steps: PhaseStep[];
+};
+
+const HR_STEPS = [
+  { id: "requirements", number: 1, title: "Job Requirements" },
+  { id: "sourcing", number: 2, title: "Sourcing & Posting" },
+  { id: "screening", number: 3, title: "Application Screening" },
+  { id: "interviewing", number: 4, title: "Interviewing" },
+  { id: "background", number: 5, title: "Background Checks" },
+  { id: "onboarding", number: 6, title: "Onboarding" },
+  { id: "performance", number: 7, title: "Performance Management" },
+  { id: "corrective", number: 8, title: "Corrective Action" },
+  { id: "termination", number: 9, title: "Termination & Offboarding" },
+];
+
+export default function PathwayPage() {
+  const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
+
+  // Pull agency startup progress to drive Start + Sustain checks
+  const { data: agencySteps = [] } = useQuery({
+    queryKey: ["pathway-agency-startup-progress"],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return [] as { step_id: string; completed: boolean | null }[];
+      const { data, error } = await supabase
+        .from("agency_startup_progress")
+        .select("step_id, completed")
+        .eq("user_id", user.id);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const agencyDoneCount = agencySteps.filter((s) => s.completed).length;
+  const hasAgencyStep = (key: string) =>
+    agencySteps.some((s) => s.step_id?.toLowerCase().includes(key) && s.completed);
+
+  const phases: Phase[] = useMemo(() => {
+    const hireSteps: PhaseStep[] = HR_STEPS.map((s) => ({
+      id: `hire-${s.id}`,
+      label: `${s.number}. ${s.title}`,
+      to: "/hr-lifecycle",
+      done: !!hrProgress.find((p) => p.step_id === s.id && p.completed),
+    }));
+
+    return [
+      {
+        id: "start",
+        title: "Start",
+        tagline: "Set the agency up the right way.",
+        icon: Rocket,
+        accent: "text-emerald-500",
+        steps: [
+          { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") },
+          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: hasAgencyStep("snapshot") },
+          { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 },
+          { id: "start-command", label: "Open Command Center", to: "/command-center", done: false },
+        ],
+      },
+      {
+        id: "hire",
+        title: "Hire",
+        tagline: "Run the full HR Lifecycle, step by step.",
+        icon: Users,
+        accent: "text-sky-500",
+        steps: hireSteps,
+      },
+      {
+        id: "sustain",
+        title: "Sustain",
+        tagline: "Day-to-day operations, compliance, and growth.",
+        icon: TrendingUp,
+        accent: "text-violet-500",
+        steps: [
+          { id: "sustain-compliance", label: "Compliance Hub", to: "/compliance", done: false },
+          { id: "sustain-billing", label: "Finance & Billing", to: "/billing", done: false },
+          { id: "sustain-workspace", label: "Daily Workspace", to: "/workspace", done: false },
+          { id: "sustain-growth", label: "Growth Playbook", to: "/sustaining-agency", done: false },
+          { id: "sustain-leadership", label: "Leadership Tools", to: "/leadership", done: false },
+        ],
+      },
+      {
+        id: "exit",
+        title: "Exit",
+        tagline: "Plan succession, transfers, and graceful close-out.",
+        icon: Heart,
+        accent: "text-rose-500",
+        steps: [
+          { id: "exit-succession", label: "Succession Planning", to: "/succession-planning", done: false },
+        ],
+      },
+    ];
+  }, [hrProgress, agencySteps, agencyDoneCount]);
+
+  const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
+  const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
+  const overallPct = totalSteps > 0 ? Math.round((totalDone / totalSteps) * 100) : 0;
+
+  // Find the next incomplete step across the whole pathway
+  const resumeStep = useMemo(() => {
+    for (const phase of phases) {
+      const next = phase.steps.find((s) => !s.done);
+      if (next) return { phase, step: next };
+    }
+    return null;
+  }, [phases]);
+
+  return (
+    <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-6xl">
+      <div className="space-y-2">
+        <div className="flex items-center gap-2">
+          <MapPin className="h-6 w-6 text-primary" />
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">My Pathway</h1>
+        </div>
+        <p className="text-muted-foreground max-w-2xl">
+          Your step-by-step roadmap through the entire agency lifecycle — from launch and hiring to
+          ongoing operations and succession. Pick up wherever you left off.
+        </p>
+      </div>
+
+      {/* Resume card */}
+      <Card className="border-primary/40 bg-gradient-to-br from-primary/5 to-transparent">
+        <CardContent className="pt-6 space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                Overall progress
+              </div>
+              <div className="text-2xl font-bold">
+                {totalDone} of {totalSteps} steps complete
+              </div>
+            </div>
+            <Badge variant="outline" className="text-base px-3 py-1">
+              {overallPct}%
+            </Badge>
+          </div>
+          <Progress value={overallPct} />
+
+          {resumeStep ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="text-sm text-muted-foreground">
+                Up next in <span className="font-semibold text-foreground">{resumeStep.phase.title}</span>:{" "}
+                <span className="font-semibold text-foreground">{resumeStep.step.label}</span>
+              </div>
+              <Button asChild>
+                <Link to={resumeStep.step.to}>
+                  <PlayCircle className="h-4 w-4 mr-2" />
+                  Continue where you left off
+                </Link>
+              </Button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium pt-2">
+              <CheckCircle2 className="h-4 w-4" />
+              You've completed every step in your pathway. 🎉
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Phase cards */}
+      <div className="space-y-4">
+        {phases.map((phase, idx) => {
+          const PhaseIcon = phase.icon;
+          const doneCount = phase.steps.filter((s) => s.done).length;
+          const phasePct = phase.steps.length > 0
+            ? Math.round((doneCount / phase.steps.length) * 100)
+            : 0;
+
+          return (
+            <Card key={phase.id} className="overflow-hidden">
+              <CardHeader className="pb-3">
+                <div className="flex items-start justify-between gap-4 flex-wrap">
+                  <div className="flex items-center gap-3">
+                    <div className={cn("p-2 rounded-lg bg-muted", phase.accent)}>
+                      <PhaseIcon className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <CardTitle className="text-xl flex items-center gap-2">
+                        <span className="text-muted-foreground text-sm font-mono">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        {phase.title}
+                      </CardTitle>
+                      <CardDescription>{phase.tagline}</CardDescription>
+                    </div>
+                  </div>
+                  <Badge variant="outline" className="font-mono">
+                    {doneCount}/{phase.steps.length}
+                  </Badge>
+                </div>
+                <Progress value={phasePct} className="mt-3 h-1.5" />
+              </CardHeader>
+              <CardContent>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {phase.steps.map((step) => (
+                    <Link
+                      key={step.id}
+                      to={step.to}
+                      className={cn(
+                        "flex items-center justify-between gap-3 p-3 rounded-md border transition-colors group",
+                        step.done
+                          ? "bg-emerald-500/5 border-emerald-500/30 hover:bg-emerald-500/10"
+                          : "bg-card border-border hover:bg-accent/40 hover:border-primary/40"
+                      )}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        {step.done ? (
+                          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+                        ) : (
+                          <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
+                        )}
+                        <span
+                          className={cn(
+                            "text-sm font-medium truncate",
+                            step.done && "text-muted-foreground"
+                          )}
+                        >
+                          {step.label}
+                        </span>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
+      <p className="text-xs text-muted-foreground text-center pt-2">
+        Lost? Bookmark this page — it's your map back to wherever you were in the journey.
+      </p>
+    </div>
+  );
+}
