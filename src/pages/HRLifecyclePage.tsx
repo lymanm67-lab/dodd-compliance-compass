@@ -161,6 +161,13 @@ const STEPS: LifecycleStep[] = [
       "Forgetting the 5-year database re-check, common Tier 1 audit finding.",
       "Not running SAM.gov exclusion check — Medicaid billing for an excluded employee triggers recoupment.",
     ],
+    links: [
+      { label: "HR Hub – Background Check How-To", to: "/hr-hub#background-check-howto", kind: "internal", description: "BCI/FBI + Rapback walkthrough" },
+      { label: "Ohio AG Webcheck Locations", to: "https://services.ohioattorneygeneral.gov/webcheck/", kind: "external" },
+      { label: "ARCS Provider Portal (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/provider/abuser-registry", kind: "external" },
+      { label: "OAC 5123-2-02 – Background investigations", to: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02", kind: "external" },
+      { label: "SAM.gov Exclusions search", to: "https://sam.gov/search/?index=ex", kind: "external" },
+    ],
   },
   {
     id: "onboarding",
