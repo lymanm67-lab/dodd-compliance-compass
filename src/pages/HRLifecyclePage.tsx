@@ -33,6 +33,7 @@ type StepLink = {
   to: string;
   kind: "internal" | "external";
   description?: string;
+  preview?: string;
 };
 
 interface LifecycleStep {
