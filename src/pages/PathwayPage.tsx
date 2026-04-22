@@ -131,14 +131,38 @@ export default function PathwayPage() {
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
   const overallPct = totalSteps > 0 ? Math.round((totalDone / totalSteps) * 100) : 0;
 
-  // Find the next incomplete step across the whole pathway
+  // Find the next incomplete step across the whole pathway.
+  // Prefer a previously-saved resume step (from localStorage) if it's still incomplete,
+  // so a refresh doesn't jump the user forward when progress is computed async.
+  const RESUME_KEY = "pathway:lastResumeStepId";
   const resumeStep = useMemo(() => {
-    for (const phase of phases) {
-      const next = phase.steps.find((s) => !s.done);
-      if (next) return { phase, step: next };
+    const allSteps = phases.flatMap((phase) => phase.steps.map((step) => ({ phase, step })));
+    const incomplete = allSteps.filter((x) => !x.step.done);
+    if (incomplete.length === 0) return null;
+
+    let savedId: string | null = null;
+    try {
+      savedId = typeof window !== "undefined" ? window.localStorage.getItem(RESUME_KEY) : null;
+    } catch {
+      savedId = null;
     }
-    return null;
+    const saved = savedId ? incomplete.find((x) => x.step.id === savedId) : undefined;
+    return saved ?? incomplete[0];
   }, [phases]);
+
+  // Persist whenever the resume step changes so refresh restores the same target.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      if (resumeStep) {
+        window.localStorage.setItem(RESUME_KEY, resumeStep.step.id);
+      } else {
+        window.localStorage.removeItem(RESUME_KEY);
+      }
+    } catch {
+      // ignore storage errors (private mode, quota)
+    }
+  }, [resumeStep]);
 
   return (
     <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-6xl">
