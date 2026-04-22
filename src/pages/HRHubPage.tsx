@@ -32,6 +32,8 @@ import {
   Stethoscope,
   ChevronUp,
   ChevronDown,
+  Gauge,
+  ArrowRight,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -435,6 +437,56 @@ export default function HRHubPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Policies-specific CTA → Compliance Snapshot Dashboard */}
+        {category.id === "policies" && (
+          <Card className="border-violet-500/30 bg-gradient-to-r from-violet-500/10 via-purple-500/5 to-indigo-500/10 overflow-hidden">
+            <CardContent className="py-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-start gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-lg bg-violet-500/20 flex items-center justify-center shrink-0">
+                    <Gauge className="w-5 h-5 text-violet-300" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h4 className="text-sm font-semibold text-violet-200">
+                        See how your policies score against compliance
+                      </h4>
+                      <Badge className="text-[10px] bg-violet-500/20 text-violet-300 border-0">
+                        Snapshot Results
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Open the Compliance Dashboard to view per-domain results from your FocusOS™ Snapshot — Structure, Compliance, Accountability, Leadership, Excellence.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  to="/compliance-dashboard?source=hr-policies-cta"
+                  onClick={() => {
+                    try {
+                      const key = "cta_clicks_v1";
+                      const stored = JSON.parse(localStorage.getItem(key) || "{}");
+                      stored["hr-policies-to-compliance-dashboard"] = (stored["hr-policies-to-compliance-dashboard"] || 0) + 1;
+                      localStorage.setItem(key, JSON.stringify(stored));
+                      window.dispatchEvent(new CustomEvent("cta:click", { detail: { id: "hr-policies-to-compliance-dashboard" } }));
+                      // eslint-disable-next-line no-console
+                      console.log("[CTA] hr-policies → /compliance-dashboard", stored["hr-policies-to-compliance-dashboard"]);
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  className="shrink-0"
+                >
+                  <Button size="sm" className="gap-1.5 bg-gradient-to-r from-violet-500 to-purple-500 hover:from-violet-600 hover:to-purple-600 border-0 text-white">
+                    View Snapshot Results
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Button>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Topic Cards */}
         <div className="space-y-4">
