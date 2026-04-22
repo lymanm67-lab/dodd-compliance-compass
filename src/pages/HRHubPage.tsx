@@ -27,6 +27,7 @@ import {
   Link2,
   FlaskConical,
   RefreshCw,
+  RotateCcw,
   X,
   Stethoscope,
   ChevronUp,
@@ -36,6 +37,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Accordion,
@@ -197,6 +199,44 @@ export default function HRHubPage() {
   const [qrCollapsed, setQrCollapsed] = useState(false);
   const [activeQrStep, setActiveQrStep] = useState<number | null>(null);
   const location = useLocation();
+
+  // Section review tracking (localStorage, zero backend)
+  const HR_REVIEW_KEY = "hr_hub_reviewed_v1";
+  const TRACKED_SECTIONS = ["hiring", "performance", "engagement", "policies"] as const;
+  const [reviewedSections, setReviewedSections] = useState<Record<string, boolean>>(() => {
+    try {
+      const stored = localStorage.getItem(HR_REVIEW_KEY);
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Auto-mark a section as reviewed when user opens its tab (skip "resources")
+  useEffect(() => {
+    if (!TRACKED_SECTIONS.includes(activeTab as typeof TRACKED_SECTIONS[number])) return;
+    if (reviewedSections[activeTab]) return;
+    const next = { ...reviewedSections, [activeTab]: true };
+    setReviewedSections(next);
+    try {
+      localStorage.setItem(HR_REVIEW_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }, [activeTab]);
+
+  const resetReviewProgress = () => {
+    setReviewedSections({});
+    try {
+      localStorage.removeItem(HR_REVIEW_KEY);
+    } catch {
+      // ignore
+    }
+    toast.success("HR Hub progress reset");
+  };
+
+  const reviewedCount = TRACKED_SECTIONS.filter((s) => reviewedSections[s]).length;
+  const reviewProgressPct = Math.round((reviewedCount / TRACKED_SECTIONS.length) * 100);
 
   // Scroll to QR step when arriving with a #qr-step-N hash (e.g., from HR Lifecycle links)
   useEffect(() => {
@@ -861,6 +901,59 @@ export default function HRHubPage() {
             })()}
           </CardContent>
           )}
+        </Card>
+
+        {/* Section Review Progress */}
+        <Card className="bg-gradient-to-r from-purple-500/5 to-pink-500/5 border-purple-500/20">
+          <CardContent className="py-4 space-y-3">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2 min-w-0">
+                <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0" />
+                <span className="text-sm font-medium text-purple-300">Your HR Hub Progress</span>
+                <Badge className="text-[10px] bg-purple-500/20 text-purple-300 border-0">
+                  {reviewedCount} / {TRACKED_SECTIONS.length} reviewed
+                </Badge>
+              </div>
+              {reviewedCount > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={resetReviewProgress}
+                  className="h-7 text-xs text-muted-foreground hover:text-foreground gap-1.5"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Reset
+                </Button>
+              )}
+            </div>
+            <Progress value={reviewProgressPct} className="h-1.5" />
+            <div className="flex flex-wrap gap-2">
+              {MAIN_CATEGORIES.map((cat) => {
+                const reviewed = !!reviewedSections[cat.id];
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveTab(cat.id)}
+                    className={cn(
+                      "flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border transition-colors",
+                      reviewed
+                        ? cn(cat.badgeBg, cat.badgeText, "border-transparent")
+                        : "bg-muted/30 text-muted-foreground border-border hover:bg-muted/50"
+                    )}
+                    aria-label={`${cat.label} ${reviewed ? "reviewed" : "not reviewed"}`}
+                  >
+                    {reviewed ? (
+                      <CheckCircle2 className={cn("w-3 h-3", cat.color)} />
+                    ) : (
+                      <cat.icon className={cn("w-3 h-3", cat.color)} />
+                    )}
+                    <span>{cat.shortLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </CardContent>
         </Card>
 
         {/* Main Content Tabs */}
