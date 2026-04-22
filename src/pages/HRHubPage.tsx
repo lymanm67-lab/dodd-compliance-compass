@@ -861,6 +861,7 @@ export default function HRHubPage() {
               );
             })()}
           </CardContent>
+          )}
         </Card>
 
         {/* Main Content Tabs */}
