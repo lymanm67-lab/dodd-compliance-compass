@@ -495,10 +495,14 @@ export default function HRLifecyclePage() {
                   <CardContent>
                     <div className="grid sm:grid-cols-2 gap-2">
                       {step.links.map((lnk, i) => {
-                        const content = (
-                          <div className="flex items-start justify-between gap-3 p-3 rounded-md border border-border bg-card hover:bg-accent/40 hover:border-primary/50 transition-colors h-full">
+                        const linkStepId = `${step.id}::link::${i}`;
+                        const reviewed = !!getStep(linkStepId)?.completed;
+                        const inner = (
+                          <div className="flex-1 min-w-0 flex items-start justify-between gap-3">
                             <div className="min-w-0">
-                              <div className="text-sm font-medium truncate">{lnk.label}</div>
+                              <div className={`text-sm font-medium truncate ${reviewed ? "line-through text-muted-foreground" : ""}`}>
+                                {lnk.label}
+                              </div>
                               {lnk.description && (
                                 <div className="text-xs text-muted-foreground mt-0.5">{lnk.description}</div>
                               )}
@@ -510,10 +514,37 @@ export default function HRLifecyclePage() {
                             )}
                           </div>
                         );
-                        return lnk.kind === "external" ? (
-                          <a key={i} href={lnk.to} target="_blank" rel="noopener noreferrer">{content}</a>
-                        ) : (
-                          <Link key={i} to={lnk.to}>{content}</Link>
+                        return (
+                          <div
+                            key={i}
+                            className="flex items-start gap-2 p-3 rounded-md border border-border bg-card hover:bg-accent/40 hover:border-primary/50 transition-colors h-full"
+                          >
+                            <Checkbox
+                              checked={reviewed}
+                              onCheckedChange={(checked) =>
+                                upsertStep.mutate({
+                                  step_id: linkStepId,
+                                  completed: checked === true,
+                                })
+                              }
+                              aria-label={`Mark ${lnk.label} as reviewed`}
+                              className="mt-0.5"
+                            />
+                            {lnk.kind === "external" ? (
+                              <a
+                                href={lnk.to}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex-1 min-w-0"
+                              >
+                                {inner}
+                              </a>
+                            ) : (
+                              <Link to={lnk.to} className="flex-1 min-w-0">
+                                {inner}
+                              </Link>
+                            )}
+                          </div>
                         );
                       })}
                     </div>
