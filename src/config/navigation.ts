@@ -106,13 +106,6 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-sky-400",
     phase: "Start",
   },
-  {
-    label: "Agency Focus Mode",
-    href: "/agency-focus-mode",
-    icon: Brain,
-    iconColor: "text-amber-400",
-    phase: "Start",
-  },
   // ── LEARN ──────────────────────────────────────────
   {
     label: "Learn & Grow",
