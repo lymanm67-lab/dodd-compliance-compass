@@ -51,6 +51,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { HRTopicCard } from "@/components/hr-hub/HRTopicCard";
+import { HRQuickStartChecklist } from "@/components/hr-hub/HRQuickStartChecklist";
 import { HRDecisionTree } from "@/components/hr-hub/HRDecisionTree";
 import { TerminationLetterTemplates } from "@/components/hr-hub/TerminationLetterTemplates";
 import { BackgroundCheckHowTo } from "@/components/hr-hub/BackgroundCheckHowTo";
