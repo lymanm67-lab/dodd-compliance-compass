@@ -4,6 +4,11 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, CheckCircle2, X, MapPin } from "lucide-react";
+import {
+  PATHWAY_INSTRUCTIONS,
+  PATHWAY_ACTIVE_KEY as ACTIVE_KEY,
+  PATHWAY_DISMISS_KEY_PREFIX as DISMISS_KEY_PREFIX,
+} from "@/lib/pathwayInstructions";
 
 /**
  * PathwayCoach
@@ -15,22 +20,10 @@ import { ArrowLeft, CheckCircle2, X, MapPin } from "lucide-react";
  * Activation: PathwayPage writes `pathwayActiveStep` (a step id) to localStorage
  * when a user clicks a step. This widget reads that key, matches the current
  * route, and renders contextual instructions.
+ *
+ * For users who DIDN'T arrive from /pathway, see PathwayBanner — a permanent
+ * inline banner shown at the top of the same destination pages.
  */
-
-type Instruction = {
-  /** Step id used in PathwayPage */
-  stepId: string;
-  /** Human label for the step */
-  label: string;
-  /** Pathnames where this coach should show */
-  pathnames: string[];
-  /** What to do on this page, in order */
-  steps: string[];
-  /** Optional localStorage key set when the user marks this step done */
-  doneKey?: string;
-};
-
-const INSTRUCTIONS: Instruction[] = [
   {
     stepId: "start-welcome",
     label: "Agency Setup Wizard",
