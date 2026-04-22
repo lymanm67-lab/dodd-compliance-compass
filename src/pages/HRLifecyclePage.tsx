@@ -140,9 +140,9 @@ const STEPS: LifecycleStep[] = [
       "Hiring on 'gut feel' instead of the rubric, creating inconsistent quality.",
     ],
     links: [
-      { label: "EEOC – Pre-employment inquiries", to: "https://www.eeoc.gov/prohibited-employment-policiespractices", kind: "external" },
-      { label: "HR Hub – Quick Reference Step 3", to: "/hr-hub#qr-step-3", kind: "internal", description: "Interview rubric" },
-      { label: "HR Forms – Interview templates", to: "/hr-hub?tab=forms", kind: "internal" },
+      { label: "EEOC – Pre-employment inquiries", to: "https://www.eeoc.gov/prohibited-employment-policiespractices", kind: "external", preview: "Federal EEOC guidance on questions you cannot ask in an interview (age, marital status, disability, religion) — read before training interviewers." },
+      { label: "HR Hub – Quick Reference Step 3", to: "/hr-hub#qr-step-3", kind: "internal", description: "Interview rubric", preview: "Structured interview rubric with scoring criteria, behavioral questions, and a documentation template defensible in wrongful-termination cases." },
+      { label: "HR Forms – Interview templates", to: "/hr-hub?tab=forms", kind: "internal", preview: "Printable interview score sheets, reference-check forms, and offer letter templates for DSP, House Manager, and admin roles." },
     ],
   },
   {
