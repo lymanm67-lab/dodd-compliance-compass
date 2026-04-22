@@ -294,6 +294,39 @@ export default function HRLifecyclePage() {
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
   const tabsListRef = useRef<HTMLDivElement>(null);
 
+  // Voice gender preference (persisted across sessions)
+  const VOICE_KEY = "hr-lifecycle:voice-gender";
+  const [voiceGender, setVoiceGender] = useState<VoiceGender>(() => {
+    if (typeof window === "undefined") return "auto";
+    const saved = window.localStorage.getItem(VOICE_KEY);
+    return saved === "female" || saved === "male" || saved === "auto" ? saved : "auto";
+  });
+  const [availableGenders, setAvailableGenders] = useState<{ female: boolean; male: boolean }>({
+    female: true,
+    male: true,
+  });
+
+  // Detect which voice genders are actually available on this device
+  useEffect(() => {
+    let cancelled = false;
+    waitForVoices().then(() => {
+      if (cancelled) return;
+      setAvailableGenders(getAvailableGenders());
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Persist voice choice
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(VOICE_KEY, voiceGender);
+    } catch {
+      // ignore storage errors
+    }
+  }, [voiceGender]);
+
   const jumpToStep = (stepId: string) => {
     setActiveStep(stepId);
     requestAnimationFrame(() => {
