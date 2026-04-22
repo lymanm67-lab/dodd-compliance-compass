@@ -903,6 +903,59 @@ export default function HRHubPage() {
           )}
         </Card>
 
+        {/* Section Review Progress */}
+        <Card className="bg-gradient-to-r from-purple-500/5 to-pink-500/5 border-purple-500/20">
+          <CardContent className="py-4 space-y-3">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2 min-w-0">
+                <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0" />
+                <span className="text-sm font-medium text-purple-300">Your HR Hub Progress</span>
+                <Badge className="text-[10px] bg-purple-500/20 text-purple-300 border-0">
+                  {reviewedCount} / {TRACKED_SECTIONS.length} reviewed
+                </Badge>
+              </div>
+              {reviewedCount > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={resetReviewProgress}
+                  className="h-7 text-xs text-muted-foreground hover:text-foreground gap-1.5"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Reset
+                </Button>
+              )}
+            </div>
+            <Progress value={reviewProgressPct} className="h-1.5" />
+            <div className="flex flex-wrap gap-2">
+              {MAIN_CATEGORIES.map((cat) => {
+                const reviewed = !!reviewedSections[cat.id];
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveTab(cat.id)}
+                    className={cn(
+                      "flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border transition-colors",
+                      reviewed
+                        ? cn(cat.badgeBg, cat.badgeText, "border-transparent")
+                        : "bg-muted/30 text-muted-foreground border-border hover:bg-muted/50"
+                    )}
+                    aria-label={`${cat.label} ${reviewed ? "reviewed" : "not reviewed"}`}
+                  >
+                    {reviewed ? (
+                      <CheckCircle2 className={cn("w-3 h-3", cat.color)} />
+                    ) : (
+                      <cat.icon className={cn("w-3 h-3", cat.color)} />
+                    )}
+                    <span>{cat.shortLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Main Content Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-5 mb-4 h-auto bg-muted/50 p-1">
