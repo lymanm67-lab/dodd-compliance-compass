@@ -191,6 +191,32 @@ export default function HRHubPage() {
   const [activeTab, setActiveTab] = useState("hiring");
   const [resourceTab, setResourceTab] = useState("topics");
   const [qrSearch, setQrSearch] = useState("");
+  const [activeQrStep, setActiveQrStep] = useState<number | null>(null);
+
+  // Scroll-spy: highlight the TOC chip for the QR step currently in view
+  useEffect(() => {
+    const sections = HR_QUICK_REFERENCE
+      .map((_, i) => document.getElementById(`qr-step-${i + 1}`))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          const id = visible[0].target.id; // qr-step-N
+          const n = parseInt(id.replace("qr-step-", ""), 10);
+          if (!Number.isNaN(n)) setActiveQrStep(n);
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, [qrSearch]);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isLoadingTTS, setIsLoadingTTS] = useState(false);
   const { hasFeatureAccess, loading: subLoading } = useSubscription();
