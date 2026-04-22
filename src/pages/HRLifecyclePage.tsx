@@ -338,7 +338,7 @@ export default function HRLifecyclePage() {
       </div>
 
       <Card>
-        <CardContent className="pt-6 space-y-2">
+        <CardContent className="pt-6 space-y-3">
           <div className="flex items-center justify-between text-sm">
             <span className="font-medium">Your progress</span>
             <span className="text-muted-foreground">
@@ -346,17 +346,45 @@ export default function HRLifecyclePage() {
             </span>
           </div>
           <Progress value={overallPct} />
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {STEPS.map((step) => {
+              const done = getStep(step.id)?.completed;
+              const isActive = activeStep === step.id;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => jumpToStep(step.id)}
+                  aria-label={`Jump to Step ${step.number}: ${step.title}`}
+                  aria-current={isActive ? "step" : undefined}
+                  title={`Step ${step.number}: ${step.title}`}
+                  className={cn(
+                    "h-7 min-w-7 px-2 rounded-full text-xs font-semibold border transition-colors flex items-center gap-1",
+                    isActive
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : done
+                      ? "bg-emerald-500/10 text-emerald-600 border-emerald-500/40 hover:bg-emerald-500/20"
+                      : "bg-muted text-muted-foreground border-border hover:bg-accent hover:text-foreground"
+                  )}
+                >
+                  {step.number}
+                  {done && <CheckCircle2 className="h-3 w-3" />}
+                </button>
+              );
+            })}
+          </div>
         </CardContent>
       </Card>
 
       <Tabs value={activeStep} onValueChange={setActiveStep} className="w-full">
-        <TabsList className="grid grid-cols-3 md:grid-cols-9 w-full h-auto gap-1">
+        <TabsList ref={tabsListRef} className="grid grid-cols-3 md:grid-cols-9 w-full h-auto gap-1">
           {STEPS.map((step) => {
             const done = getStep(step.id)?.completed;
             return (
               <TabsTrigger
                 key={step.id}
                 value={step.id}
+                onClick={() => jumpToStep(step.id)}
                 className="flex flex-col items-center gap-1 py-2 text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
                 <div className="flex items-center gap-1">
