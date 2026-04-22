@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ChevronDown, ChevronUp, ListChecks, Lightbulb, FileText, RefreshCw } from "lucide-react";
+import { ChevronDown, ChevronUp, ListChecks, Lightbulb, FileText, RefreshCw, ArrowRight, Compass } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,8 @@ import {
   getQuestionsByDomain,
   getRecommendation,
   getChecklistByStatus,
+  getAdvisorCTA,
+  getBlueprintLink,
   type ComplianceDomain,
   type TrafficLight as TrafficLightType,
 } from "@/complianceContent";
