@@ -3,11 +3,14 @@ import { Link, useLocation } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, CheckCircle2, X, MapPin } from "lucide-react";
+import { ArrowLeft, Check, CheckCircle2, X, MapPin } from "lucide-react";
+import { toast } from "sonner";
 import {
   PATHWAY_INSTRUCTIONS,
   PATHWAY_ACTIVE_KEY as ACTIVE_KEY,
   PATHWAY_DISMISS_KEY_PREFIX as DISMISS_KEY_PREFIX,
+  isStepManuallyDone,
+  setStepManuallyDone,
 } from "@/lib/pathwayInstructions";
 
 /**
