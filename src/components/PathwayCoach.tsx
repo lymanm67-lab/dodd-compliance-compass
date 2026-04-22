@@ -151,28 +151,39 @@ export function PathwayCoach() {
             ))}
           </ol>
 
-          {instruction.doneKey && (
+          {(instruction.doneKey || manualDone) && (
             <div className="flex items-center gap-1.5 text-xs text-emerald-600 mb-3">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              <span>This step is now marked done on My Pathway.</span>
+              <span>This step is marked done on My Pathway.</span>
             </div>
           )}
 
-          <div className="flex items-center gap-2">
-            <Button asChild size="sm" className="flex-1" onClick={handleClear}>
-              <Link to="/pathway">
-                <ArrowLeft className="h-4 w-4 mr-1.5" />
-                Back to My Pathway
-              </Link>
-            </Button>
+          <div className="flex flex-col gap-2">
             <Button
-              variant="outline"
               size="sm"
-              onClick={handleDismiss}
-              className="shrink-0"
+              variant={manualDone ? "outline" : "secondary"}
+              onClick={handleMarkDone}
+              className="w-full"
             >
-              Hide
+              <Check className="h-4 w-4 mr-1.5" />
+              {manualDone ? "Mark not done" : "Mark this step done"}
             </Button>
+            <div className="flex items-center gap-2">
+              <Button asChild size="sm" className="flex-1" onClick={handleClear}>
+                <Link to="/pathway">
+                  <ArrowLeft className="h-4 w-4 mr-1.5" />
+                  Back to My Pathway
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleDismiss}
+                className="shrink-0"
+              >
+                Hide
+              </Button>
+            </div>
           </div>
         </div>
       </Card>
