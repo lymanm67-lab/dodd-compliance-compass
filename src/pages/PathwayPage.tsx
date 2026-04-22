@@ -172,17 +172,26 @@ export default function PathwayPage() {
           <Progress value={overallPct} />
 
           {resumeStep ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <div className="text-sm text-muted-foreground">
-                Up next in <span className="font-semibold text-foreground">{resumeStep.phase.title}</span>:{" "}
-                <span className="font-semibold text-foreground">{resumeStep.step.label}</span>
+            <div className="space-y-2 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="text-sm text-muted-foreground">
+                  Up next in <span className="font-semibold text-foreground">{resumeStep.phase.title}</span>:{" "}
+                  <span className="font-semibold text-foreground">{resumeStep.step.label}</span>
+                </div>
+                <Button asChild>
+                  <Link to={resumeStep.step.to}>
+                    <PlayCircle className="h-4 w-4 mr-2" />
+                    Continue where you left off
+                  </Link>
+                </Button>
               </div>
-              <Button asChild>
-                <Link to={resumeStep.step.to}>
-                  <PlayCircle className="h-4 w-4 mr-2" />
-                  Continue where you left off
-                </Link>
-              </Button>
+              {resumeStep.step.id === "hire-requirements" && (
+                <p className="text-xs text-muted-foreground italic border-l-2 border-primary/40 pl-3">
+                  Routing you to <span className="font-medium text-foreground">HR Forms & Templates</span> first —
+                  job descriptions are the foundation for posting, screening, and onboarding, so it's the right
+                  starting point before the Hub checklist.
+                </p>
+              )}
             </div>
           ) : (
             <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium pt-2">
