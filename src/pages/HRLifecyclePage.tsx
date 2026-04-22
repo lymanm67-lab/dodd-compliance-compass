@@ -20,9 +20,19 @@ import {
   Pause,
   Square,
   CheckCircle2,
+  ExternalLink,
+  ArrowRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { speakText, stopSpeaking, pauseSpeaking, resumeSpeaking } from "@/lib/speechUtils";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
+
+type StepLink = {
+  label: string;
+  to: string;
+  kind: "internal" | "external";
+  description?: string;
+};
 
 interface LifecycleStep {
   id: string;
@@ -33,6 +43,7 @@ interface LifecycleStep {
   overview: string;
   scenarios: string[];
   pitfalls: string[];
+  links: StepLink[];
 }
 
 const STEPS: LifecycleStep[] = [
@@ -54,6 +65,11 @@ const STEPS: LifecycleStep[] = [
       "Omitting physical requirements (lifting, transferring) that later become ADA disputes.",
       "Failing to specify which certifications must be current at hire vs. obtained during onboarding.",
     ],
+    links: [
+      { label: "HR Hub – Quick Reference Step 1", to: "/hr-hub#qr-step-1", kind: "internal", description: "Hiring & onboarding checklist" },
+      { label: "HR Forms & Templates", to: "/hr-hub?tab=forms", kind: "internal", description: "Job description templates" },
+      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external" },
+    ],
   },
   {
     id: "sourcing",
@@ -72,6 +88,11 @@ const STEPS: LifecycleStep[] = [
       "Discriminatory language (e.g., 'young, energetic') that violates EEOC guidelines.",
       "Not tracking source-of-hire, so you keep paying for channels that don't convert.",
       "Posting wages too low to compete with fast food or retail in your zip code.",
+    ],
+    links: [
+      { label: "EEOC – Job Advertisement Guidance", to: "https://www.eeoc.gov/employers/small-business/3-who-protected-employment-discrimination", kind: "external" },
+      { label: "Indeed for Employers", to: "https://www.indeed.com/hire", kind: "external" },
+      { label: "Ohio County DD Boards directory", to: "/county-board-portal", kind: "internal" },
     ],
   },
   {
@@ -92,6 +113,11 @@ const STEPS: LifecycleStep[] = [
       "Auto-rejecting based on a single arrest without checking ORC disqualification list.",
       "Letting applications sit more than 5 days — top candidates get hired elsewhere.",
     ],
+    links: [
+      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external" },
+      { label: "HR Hub – Quick Reference Step 2", to: "/hr-hub#qr-step-2", kind: "internal", description: "Screening checklist" },
+      { label: "BMV License Verification (Ohio)", to: "https://services.dps.ohio.gov/BMVOnlineServices", kind: "external" },
+    ],
   },
   {
     id: "interviewing",
@@ -110,6 +136,11 @@ const STEPS: LifecycleStep[] = [
       "Asking illegal questions (age, marital status, disability, religion).",
       "Skipping documentation — verbal-only interviews are indefensible in wrongful-termination suits.",
       "Hiring on 'gut feel' instead of the rubric, creating inconsistent quality.",
+    ],
+    links: [
+      { label: "EEOC – Pre-employment inquiries", to: "https://www.eeoc.gov/prohibited-employment-policiespractices", kind: "external" },
+      { label: "HR Hub – Quick Reference Step 3", to: "/hr-hub#qr-step-3", kind: "internal", description: "Interview rubric" },
+      { label: "HR Forms – Interview templates", to: "/hr-hub?tab=forms", kind: "internal" },
     ],
   },
   {
@@ -130,6 +161,13 @@ const STEPS: LifecycleStep[] = [
       "Forgetting the 5-year database re-check, common Tier 1 audit finding.",
       "Not running SAM.gov exclusion check — Medicaid billing for an excluded employee triggers recoupment.",
     ],
+    links: [
+      { label: "HR Hub – Background Check How-To", to: "/hr-hub#background-check-howto", kind: "internal", description: "BCI/FBI + Rapback walkthrough" },
+      { label: "Ohio AG Webcheck Locations", to: "https://services.ohioattorneygeneral.gov/webcheck/", kind: "external" },
+      { label: "ARCS Provider Portal (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/provider/abuser-registry", kind: "external" },
+      { label: "OAC 5123-2-02 – Background investigations", to: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02", kind: "external" },
+      { label: "SAM.gov Exclusions search", to: "https://sam.gov/search/?index=ex", kind: "external" },
+    ],
   },
   {
     id: "onboarding",
@@ -148,6 +186,13 @@ const STEPS: LifecycleStep[] = [
       "Missing I-9 within 3 business days of start — federal violation per employee.",
       "Training completed but not documented in the personnel file — counts as not completed in audits.",
       "Skipping the ISP-specific orientation, leading to incident reports in week one.",
+    ],
+    links: [
+      { label: "HR Hub – Quick Reference Step 4", to: "/hr-hub#qr-step-4", kind: "internal", description: "Onboarding checklist" },
+      { label: "HR Forms – I-9, W-4, Handbook", to: "/hr-hub?tab=forms", kind: "internal" },
+      { label: "Training Academy", to: "/training-academy", kind: "internal", description: "ANE, HIPAA, CPR/First Aid" },
+      { label: "USCIS Form I-9", to: "https://www.uscis.gov/i-9", kind: "external" },
+      { label: "DODD Initial Training requirements", to: "https://dodd.ohio.gov/wps/portal/gov/dodd/your-career/training-and-development", kind: "external" },
     ],
   },
   {
@@ -168,6 +213,11 @@ const STEPS: LifecycleStep[] = [
       "Vague feedback like 'needs to do better' instead of specific, measurable expectations.",
       "Skipping the 90-day review and then trying to terminate at month 6 — much weaker case.",
     ],
+    links: [
+      { label: "HR Hub – Quick Reference Step 5", to: "/hr-hub#qr-step-5", kind: "internal", description: "Performance review framework" },
+      { label: "HR Forms – Performance review templates", to: "/hr-hub?tab=forms", kind: "internal" },
+      { label: "Compliance Calendar", to: "/compliance", kind: "internal", description: "Schedule annual reviews" },
+    ],
   },
   {
     id: "corrective",
@@ -187,6 +237,11 @@ const STEPS: LifecycleStep[] = [
       "Inconsistent discipline across employees — creates discrimination liability.",
       "Letting infractions slide for months, then 'piling on' at termination.",
     ],
+    links: [
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", description: "Verbal → written → final" },
+      { label: "HR Hub – Quick Reference Step 6", to: "/hr-hub#qr-step-6", kind: "internal" },
+      { label: "Documents", to: "/documents", kind: "internal", description: "Store signed warnings" },
+    ],
   },
   {
     id: "termination",
@@ -205,6 +260,12 @@ const STEPS: LifecycleStep[] = [
       "Not removing EHR/system access same day — HIPAA breach risk.",
       "Failing to file DODD-required abuser registry submission, jeopardizing your certification.",
       "No witness during the termination meeting, creating he-said/she-said disputes.",
+    ],
+    links: [
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal" },
+      { label: "MUI Reporting (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/major-unusual-incident-mui", kind: "external" },
+      { label: "Ohio Final Paycheck law", to: "https://codes.ohio.gov/ohio-revised-code/section-4113.15", kind: "external" },
+      { label: "Documents – Personnel files", to: "/documents", kind: "internal" },
     ],
   },
 ];
@@ -419,6 +480,46 @@ export default function HRLifecyclePage() {
                   </Card>
                 );
               })}
+
+              {step.links && step.links.length > 0 && (
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <ArrowRight className="h-4 w-4 text-primary" />
+                      Related resources
+                    </CardTitle>
+                    <CardDescription>
+                      Jump straight to the in-app tools or official sources for this step.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                      {step.links.map((lnk, i) => {
+                        const content = (
+                          <div className="flex items-start justify-between gap-3 p-3 rounded-md border border-border bg-card hover:bg-accent/40 hover:border-primary/50 transition-colors h-full">
+                            <div className="min-w-0">
+                              <div className="text-sm font-medium truncate">{lnk.label}</div>
+                              {lnk.description && (
+                                <div className="text-xs text-muted-foreground mt-0.5">{lnk.description}</div>
+                              )}
+                            </div>
+                            {lnk.kind === "external" ? (
+                              <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                            ) : (
+                              <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                            )}
+                          </div>
+                        );
+                        return lnk.kind === "external" ? (
+                          <a key={i} href={lnk.to} target="_blank" rel="noopener noreferrer">{content}</a>
+                        ) : (
+                          <Link key={i} to={lnk.to}>{content}</Link>
+                        );
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
 
               <Card>
                 <CardHeader className="pb-3">
