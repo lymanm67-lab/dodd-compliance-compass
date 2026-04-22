@@ -28,7 +28,9 @@ import {
   FlaskConical,
   RefreshCw,
   X,
-  Stethoscope
+  Stethoscope,
+  ChevronUp,
+  ChevronDown,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -193,6 +195,7 @@ export default function HRHubPage() {
   const [activeTab, setActiveTab] = useState("hiring");
   const [resourceTab, setResourceTab] = useState("topics");
   const [qrSearch, setQrSearch] = useState("");
+  const [qrCollapsed, setQrCollapsed] = useState(false);
   const [activeQrStep, setActiveQrStep] = useState<number | null>(null);
   const location = useLocation();
 
@@ -606,14 +609,32 @@ export default function HRHubPage() {
         {/* Quick Reference Panel with Color Coding */}
         <Card className="bg-gradient-to-r from-slate-800/50 to-slate-900/30 border-cyan-500/20">
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-cyan-500/20 flex items-center justify-center">
-                <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
-              </div>
-              <span className="text-cyan-400">Quick Reference Guides</span>
-            </CardTitle>
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <div className="w-6 h-6 rounded-md bg-cyan-500/20 flex items-center justify-center">
+                  <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+                </div>
+                <span className="text-cyan-400">Quick Reference Guides</span>
+              </CardTitle>
+              <button
+                type="button"
+                onClick={() => setQrCollapsed((c) => !c)}
+                className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-md text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors"
+                aria-expanded={!qrCollapsed}
+                aria-controls="quick-reference-guides-content"
+                aria-label={qrCollapsed ? "Expand Quick Reference Guides" : "Collapse Quick Reference Guides"}
+                title={qrCollapsed ? "Expand" : "Collapse"}
+              >
+                {qrCollapsed ? (
+                  <ChevronDown className="w-4 h-4" />
+                ) : (
+                  <ChevronUp className="w-4 h-4" />
+                )}
+              </button>
+            </div>
           </CardHeader>
-          <CardContent className="pt-0">
+          {!qrCollapsed && (
+          <CardContent id="quick-reference-guides-content" className="pt-0">
             {/* Search box */}
             <div className="mb-3 relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
@@ -840,6 +861,7 @@ export default function HRHubPage() {
               );
             })()}
           </CardContent>
+          )}
         </Card>
 
         {/* Main Content Tabs */}
