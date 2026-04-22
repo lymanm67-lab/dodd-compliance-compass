@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Check, CheckCircle2, ChevronDown, ChevronUp, MapPin, X } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, ChevronUp, Circle, MapPin, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   findInstructionForPath,
