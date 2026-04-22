@@ -65,6 +65,11 @@ const STEPS: LifecycleStep[] = [
       "Omitting physical requirements (lifting, transferring) that later become ADA disputes.",
       "Failing to specify which certifications must be current at hire vs. obtained during onboarding.",
     ],
+    links: [
+      { label: "HR Hub – Quick Reference Step 1", to: "/hr-hub#qr-step-1", kind: "internal", description: "Hiring & onboarding checklist" },
+      { label: "HR Forms & Templates", to: "/hr-hub?tab=forms", kind: "internal", description: "Job description templates" },
+      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external" },
+    ],
   },
   {
     id: "sourcing",
