@@ -103,6 +103,16 @@ export function PathwayCoach() {
     setActiveStepId(null);
   };
 
+  const handleMarkDone = () => {
+    if (!instruction) return;
+    const next = !manualDone;
+    setStepManuallyDone(instruction.stepId, next);
+    setManualDoneState(next);
+    toast.success(
+      next ? `"${instruction.label}" marked done` : `"${instruction.label}" marked not done`
+    );
+  };
+
   return (
     <div className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 w-[min(360px,calc(100vw-2rem))] animate-in fade-in slide-in-from-bottom-4 duration-300">
       <Card className="border-primary/40 shadow-xl bg-card/95 backdrop-blur">
