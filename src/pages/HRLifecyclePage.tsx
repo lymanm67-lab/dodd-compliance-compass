@@ -7,6 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   ClipboardList,
   Megaphone,
@@ -33,6 +34,7 @@ type StepLink = {
   to: string;
   kind: "internal" | "external";
   description?: string;
+  preview?: string;
 };
 
 interface LifecycleStep {
@@ -67,9 +69,9 @@ const STEPS: LifecycleStep[] = [
       "Failing to specify which certifications must be current at hire vs. obtained during onboarding.",
     ],
     links: [
-      { label: "HR Hub – Quick Reference Step 1", to: "/hr-hub#qr-step-1", kind: "internal", description: "Hiring & onboarding checklist" },
-      { label: "HR Forms & Templates", to: "/hr-hub?tab=forms", kind: "internal", description: "Job description templates" },
-      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external" },
+      { label: "HR Hub – Quick Reference Step 1", to: "/hr-hub#qr-step-1", kind: "internal", description: "Hiring & onboarding checklist", preview: "Step-by-step checklist covering job descriptions, postings, screening, BCI/FBI, onboarding paperwork, and DODD-required initial training." },
+      { label: "HR Forms & Templates", to: "/hr-hub?tab=forms", kind: "internal", description: "Job description templates", preview: "Editable DSP, House Manager, QIDP and Admin job description templates with DODD-aligned duties, qualifications, and physical requirements." },
+      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external", preview: "Ohio Revised Code listing the offenses that automatically disqualify a person from working as a DSP or in any DODD-certified role." },
     ],
   },
   {
@@ -115,9 +117,9 @@ const STEPS: LifecycleStep[] = [
       "Letting applications sit more than 5 days — top candidates get hired elsewhere.",
     ],
     links: [
-      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external" },
-      { label: "HR Hub – Quick Reference Step 2", to: "/hr-hub#qr-step-2", kind: "internal", description: "Screening checklist" },
-      { label: "BMV License Verification (Ohio)", to: "https://services.dps.ohio.gov/BMVOnlineServices", kind: "external" },
+      { label: "ORC 5123.081 – Disqualifying offenses", to: "https://codes.ohio.gov/ohio-revised-code/section-5123.081", kind: "external", preview: "Use during application screening to confirm a candidate's prior offenses don't automatically disqualify them from DODD-funded direct care." },
+      { label: "HR Hub – Quick Reference Step 2", to: "/hr-hub#qr-step-2", kind: "internal", description: "Screening checklist", preview: "Application screening rubric: minimum qualifications, license verification, gaps in employment, and red-flag follow-up questions." },
+      { label: "BMV License Verification (Ohio)", to: "https://services.dps.ohio.gov/BMVOnlineServices", kind: "external", preview: "Ohio BMV portal for verifying that a candidate's driver's license is valid and unrestricted before assigning transportation duties." },
     ],
   },
   {
@@ -139,9 +141,9 @@ const STEPS: LifecycleStep[] = [
       "Hiring on 'gut feel' instead of the rubric, creating inconsistent quality.",
     ],
     links: [
-      { label: "EEOC – Pre-employment inquiries", to: "https://www.eeoc.gov/prohibited-employment-policiespractices", kind: "external" },
-      { label: "HR Hub – Quick Reference Step 3", to: "/hr-hub#qr-step-3", kind: "internal", description: "Interview rubric" },
-      { label: "HR Forms – Interview templates", to: "/hr-hub?tab=forms", kind: "internal" },
+      { label: "EEOC – Pre-employment inquiries", to: "https://www.eeoc.gov/prohibited-employment-policiespractices", kind: "external", preview: "Federal EEOC guidance on questions you cannot ask in an interview (age, marital status, disability, religion) — read before training interviewers." },
+      { label: "HR Hub – Quick Reference Step 3", to: "/hr-hub#qr-step-3", kind: "internal", description: "Interview rubric", preview: "Structured interview rubric with scoring criteria, behavioral questions, and a documentation template defensible in wrongful-termination cases." },
+      { label: "HR Forms – Interview templates", to: "/hr-hub?tab=forms", kind: "internal", preview: "Printable interview score sheets, reference-check forms, and offer letter templates for DSP, House Manager, and admin roles." },
     ],
   },
   {
@@ -163,11 +165,11 @@ const STEPS: LifecycleStep[] = [
       "Not running SAM.gov exclusion check — Medicaid billing for an excluded employee triggers recoupment.",
     ],
     links: [
-      { label: "HR Hub – Background Check How-To", to: "/hr-hub#background-check-howto", kind: "internal", description: "BCI/FBI + Rapback walkthrough" },
-      { label: "Ohio AG Webcheck Locations", to: "https://services.ohioattorneygeneral.gov/webcheck/", kind: "external" },
-      { label: "ARCS Provider Portal (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/provider/abuser-registry", kind: "external" },
-      { label: "OAC 5123-2-02 – Background investigations", to: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02", kind: "external" },
-      { label: "SAM.gov Exclusions search", to: "https://sam.gov/search/?index=ex", kind: "external" },
+      { label: "HR Hub – Background Check How-To", to: "/hr-hub#background-check-howto", kind: "internal", description: "BCI/FBI + Rapback walkthrough", preview: "Walkthrough for ordering BCI and FBI checks, enrolling staff in Rapback, and the 5-year database recheck cadence required by DODD." },
+      { label: "Ohio AG Webcheck Locations", to: "https://services.ohioattorneygeneral.gov/webcheck/", kind: "external", preview: "Official Ohio Attorney General lookup to find the nearest fingerprinting location for BCI and FBI background checks." },
+      { label: "ARCS Provider Portal (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/provider/abuser-registry", kind: "external", preview: "DODD Abuser Registry & Conviction Search portal — required check before hire and every 5 years for all DSPs." },
+      { label: "OAC 5123-2-02 – Background investigations", to: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02", kind: "external", preview: "Administrative rule defining mandatory background investigation requirements, timing, and acceptable documentation for DODD-certified providers." },
+      { label: "SAM.gov Exclusions search", to: "https://sam.gov/search/?index=ex", kind: "external", preview: "Federal exclusions database — billing Medicaid for an excluded employee triggers immediate recoupment, so check every new hire." },
     ],
   },
   {
@@ -189,11 +191,11 @@ const STEPS: LifecycleStep[] = [
       "Skipping the ISP-specific orientation, leading to incident reports in week one.",
     ],
     links: [
-      { label: "HR Hub – Quick Reference Step 4", to: "/hr-hub#qr-step-4", kind: "internal", description: "Onboarding checklist" },
-      { label: "HR Forms – I-9, W-4, Handbook", to: "/hr-hub?tab=forms", kind: "internal" },
-      { label: "Training Academy", to: "/training-academy", kind: "internal", description: "ANE, HIPAA, CPR/First Aid" },
-      { label: "USCIS Form I-9", to: "https://www.uscis.gov/i-9", kind: "external" },
-      { label: "DODD Initial Training requirements", to: "https://dodd.ohio.gov/wps/portal/gov/dodd/your-career/training-and-development", kind: "external" },
+      { label: "HR Hub – Quick Reference Step 4", to: "/hr-hub#qr-step-4", kind: "internal", description: "Onboarding checklist", preview: "30-day onboarding checklist: I-9, W-4, direct deposit, handbook acknowledgment, HIPAA & ANE training, CPR/First Aid, and shadow-shift sign-offs." },
+      { label: "HR Forms – I-9, W-4, Handbook", to: "/hr-hub?tab=forms", kind: "internal", preview: "Federal and state new-hire packet forms plus a customizable employee handbook acknowledgment page." },
+      { label: "Training Academy", to: "/training-academy", kind: "internal", description: "ANE, HIPAA, CPR/First Aid", preview: "In-app training library covering Abuse/Neglect/Exploitation, HIPAA, CPR/First Aid, medication administration, and ISP-specific orientation." },
+      { label: "USCIS Form I-9", to: "https://www.uscis.gov/i-9", kind: "external", preview: "Official USCIS I-9 form and instructions — must be completed within 3 business days of start date or you risk per-employee federal violations." },
+      { label: "DODD Initial Training requirements", to: "https://dodd.ohio.gov/wps/portal/gov/dodd/your-career/training-and-development", kind: "external", preview: "DODD Training & Development portal listing initial and annual training expectations for DSPs, QIDPs, and admin staff." },
     ],
   },
   {
@@ -215,9 +217,9 @@ const STEPS: LifecycleStep[] = [
       "Skipping the 90-day review and then trying to terminate at month 6 — much weaker case.",
     ],
     links: [
-      { label: "HR Hub – Quick Reference Step 5", to: "/hr-hub#qr-step-5", kind: "internal", description: "Performance review framework" },
-      { label: "HR Forms – Performance review templates", to: "/hr-hub?tab=forms", kind: "internal" },
-      { label: "Compliance Calendar", to: "/compliance", kind: "internal", description: "Schedule annual reviews" },
+      { label: "HR Hub – Quick Reference Step 5", to: "/hr-hub#qr-step-5", kind: "internal", description: "Performance review framework", preview: "Framework for 90-day, 6-month, and annual reviews with measurable criteria, goal-setting templates, and DODD-aligned competencies." },
+      { label: "HR Forms – Performance review templates", to: "/hr-hub?tab=forms", kind: "internal", preview: "Editable performance review forms — DSP, lead, and supervisor versions — including signature and acknowledgment sections." },
+      { label: "Compliance Calendar", to: "/compliance", kind: "internal", description: "Schedule annual reviews", preview: "Calendar view that auto-schedules annual reviews, license renewals, and DODD-required recurrence dates with reminders." },
     ],
   },
   {
@@ -239,9 +241,9 @@ const STEPS: LifecycleStep[] = [
       "Letting infractions slide for months, then 'piling on' at termination.",
     ],
     links: [
-      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", description: "Verbal → written → final" },
-      { label: "HR Hub – Quick Reference Step 6", to: "/hr-hub#qr-step-6", kind: "internal" },
-      { label: "Documents", to: "/documents", kind: "internal", description: "Store signed warnings" },
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", description: "Verbal → written → final", preview: "Progressive discipline letter templates: verbal warning, written warning, final warning, and termination — with consistent language across the steps." },
+      { label: "HR Hub – Quick Reference Step 6", to: "/hr-hub#qr-step-6", kind: "internal", preview: "Quick reference on documenting infractions, conducting fair discipline, and avoiding the 'pile-on at termination' liability pattern." },
+      { label: "Documents", to: "/documents", kind: "internal", description: "Store signed warnings", preview: "Secure document vault for personnel files — store signed warnings, acknowledgments, and disciplinary records in one auditable location." },
     ],
   },
   {
@@ -263,10 +265,10 @@ const STEPS: LifecycleStep[] = [
       "No witness during the termination meeting, creating he-said/she-said disputes.",
     ],
     links: [
-      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal" },
-      { label: "MUI Reporting (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/major-unusual-incident-mui", kind: "external" },
-      { label: "Ohio Final Paycheck law", to: "https://codes.ohio.gov/ohio-revised-code/section-4113.15", kind: "external" },
-      { label: "Documents – Personnel files", to: "/documents", kind: "internal" },
+      { label: "HR Hub – Termination Letter Templates", to: "/hr-hub?tab=templates", kind: "internal", preview: "Final termination letter templates with state-required language for last paycheck, COBRA, return of property, and benefits cutoff." },
+      { label: "MUI Reporting (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/major-unusual-incident-mui", kind: "external", preview: "DODD Major Unusual Incident reporting portal — required when termination relates to substantiated abuse, neglect, or exploitation." },
+      { label: "Ohio Final Paycheck law", to: "https://codes.ohio.gov/ohio-revised-code/section-4113.15", kind: "external", preview: "ORC 4113.15 — Ohio statute on final wage payment timing and unclaimed wage handling. Read before issuing the last paycheck." },
+      { label: "Documents – Personnel files", to: "/documents", kind: "internal", preview: "Centralized personnel file vault — keep separation paperwork, exit checklist, and access-revocation logs together for audit defensibility." },
     ],
   },
 ];
@@ -568,20 +570,33 @@ export default function HRLifecyclePage() {
                               aria-label={`Mark ${lnk.label} as reviewed`}
                               className="mt-0.5"
                             />
-                            {lnk.kind === "external" ? (
-                              <a
-                                href={lnk.to}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 min-w-0"
-                              >
-                                {inner}
-                              </a>
-                            ) : (
-                              <Link to={lnk.to} className="flex-1 min-w-0">
-                                {inner}
-                              </Link>
-                            )}
+                            {(() => {
+                              const linkBody = lnk.kind === "external" ? (
+                                <a
+                                  href={lnk.to}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex-1 min-w-0"
+                                >
+                                  {inner}
+                                </a>
+                              ) : (
+                                <Link to={lnk.to} className="flex-1 min-w-0">
+                                  {inner}
+                                </Link>
+                              );
+                              if (!lnk.preview) return linkBody;
+                              return (
+                                <Tooltip delayDuration={200}>
+                                  <TooltipTrigger asChild>
+                                    {linkBody}
+                                  </TooltipTrigger>
+                                  <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+                                    {lnk.preview}
+                                  </TooltipContent>
+                                </Tooltip>
+                              );
+                            })()}
                           </div>
                         );
                       })}
