@@ -33,6 +33,7 @@ export function PathwayCoach() {
   const location = useLocation();
   const [activeStepId, setActiveStepId] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState(false);
+  const [manualDone, setManualDoneState] = useState(false);
 
   // Re-read the active step on route changes (and on focus, in case another tab set it).
   useEffect(() => {
