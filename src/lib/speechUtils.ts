@@ -197,18 +197,18 @@ export function addNaturalPauses(text: string): string {
 }
 
 /**
- * Speaks text using natural-sounding TTS
+ * Speaks text using natural-sounding TTS, optionally with a preferred voice gender.
  */
-export function speakText(text: string): void {
+export function speakText(text: string, gender: VoiceGender = "auto"): void {
   if (!window.speechSynthesis) {
     console.warn("Speech synthesis not supported");
     return;
   }
-  
+
   // Stop any current speech
   window.speechSynthesis.cancel();
-  
-  const utterance = createNaturalUtterance(addNaturalPauses(text));
+
+  const utterance = createNaturalUtterance(addNaturalPauses(text), gender);
   window.speechSynthesis.speak(utterance);
 }
 
