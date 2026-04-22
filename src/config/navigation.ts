@@ -79,7 +79,7 @@ export interface NavCategory {
   adminOnly?: boolean;
 }
 
-// Flow: Command Center → Get Started → Learn & Grow → Operations → Succession → Settings
+// Flow: My Pathway → Get Started → Command Center → Focus Mode → Learn & Grow → Operations → Succession → Settings
 // Lifecycle: START → LEARN → SUSTAIN → EXIT
 export const navCategories: NavCategory[] = [
   // ── START ──────────────────────────────────────────
@@ -89,6 +89,15 @@ export const navCategories: NavCategory[] = [
     icon: MapPin,
     iconColor: "text-primary",
     phase: "Start",
+  },
+  {
+    label: "Get Started",
+    icon: Rocket,
+    iconColor: "text-emerald-400",
+    items: [
+      { href: "/welcome", label: "1. Agency Setup Wizard", icon: Rocket, iconColor: "text-pink-400" },
+      { href: "/snapshot", label: "2. FocusOS™ Snapshot", icon: Camera, iconColor: "text-emerald-400" },
+    ],
   },
   {
     label: "Command Center",
@@ -103,15 +112,6 @@ export const navCategories: NavCategory[] = [
     icon: Brain,
     iconColor: "text-amber-400",
     phase: "Start",
-  },
-  {
-    label: "Get Started",
-    icon: Rocket,
-    iconColor: "text-emerald-400",
-    items: [
-      { href: "/welcome", label: "1. Agency Setup Wizard", icon: Rocket, iconColor: "text-pink-400" },
-      { href: "/snapshot", label: "2. FocusOS™ Snapshot", icon: Camera, iconColor: "text-emerald-400" },
-    ],
   },
   // ── LEARN ──────────────────────────────────────────
   {
