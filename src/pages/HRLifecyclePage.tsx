@@ -570,20 +570,33 @@ export default function HRLifecyclePage() {
                               aria-label={`Mark ${lnk.label} as reviewed`}
                               className="mt-0.5"
                             />
-                            {lnk.kind === "external" ? (
-                              <a
-                                href={lnk.to}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex-1 min-w-0"
-                              >
-                                {inner}
-                              </a>
-                            ) : (
-                              <Link to={lnk.to} className="flex-1 min-w-0">
-                                {inner}
-                              </Link>
-                            )}
+                            {(() => {
+                              const linkBody = lnk.kind === "external" ? (
+                                <a
+                                  href={lnk.to}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex-1 min-w-0"
+                                >
+                                  {inner}
+                                </a>
+                              ) : (
+                                <Link to={lnk.to} className="flex-1 min-w-0">
+                                  {inner}
+                                </Link>
+                              );
+                              if (!lnk.preview) return linkBody;
+                              return (
+                                <Tooltip delayDuration={200}>
+                                  <TooltipTrigger asChild>
+                                    {linkBody}
+                                  </TooltipTrigger>
+                                  <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+                                    {lnk.preview}
+                                  </TooltipContent>
+                                </Tooltip>
+                              );
+                            })()}
                           </div>
                         );
                       })}
