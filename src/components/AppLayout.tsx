@@ -6,6 +6,7 @@ import { SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sid
 import { DateTimeDisplay } from "@/components/DateTimeDisplay";
 import { PresentationModeBanner } from "@/components/PresentationModeBanner";
 import { DemoModeBanner } from "@/components/DemoModeBanner";
+import { PathwayCoach } from "@/components/PathwayCoach";
 import { cn } from "@/lib/utils";
 
 interface AppLayoutProps {
