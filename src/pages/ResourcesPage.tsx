@@ -138,7 +138,7 @@ const trainingResources = [
   {
     title: "DODD Learning Management System",
     description: "Access required online trainings through the official DODD LMS portal.",
-    url: "https://doddportal.dodd.ohio.gov/",
+    url: "https://dodd.ohio.gov/providers",
     type: "Training Portal"
   },
   {

@@ -122,7 +122,7 @@ const SECTIONS: Section[] = [
       },
       {
         label: "ARCS User Manual (PDF)",
-        url: "https://dodd.ohio.gov/wps/wcm/connect/gov/4a5eeb25-da14-4a93-82ae-92b0c06e1eb3/ARCS+User+Manual+FINAL-+March+2022.pdf",
+        url: "https://dodd.ohio.gov/providers/initial-renewal-certification/background-check-arcs",
       },
     ],
   },
@@ -179,7 +179,7 @@ const SECTIONS: Section[] = [
       },
       {
         label: "ARCS User Manual (PDF)",
-        url: "https://dodd.ohio.gov/wps/wcm/connect/gov/4a5eeb25-da14-4a93-82ae-92b0c06e1eb3/ARCS+User+Manual+FINAL-+March+2022.pdf",
+        url: "https://dodd.ohio.gov/providers/initial-renewal-certification/background-check-arcs",
       },
     ],
   },
