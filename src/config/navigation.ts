@@ -48,6 +48,7 @@ import {
   AppWindow,
   Gauge,
   Brain,
+  Search,
   Wallet,
   UserCheck,
   FileSignature,
@@ -105,6 +106,13 @@ export const navCategories: NavCategory[] = [
     href: "/command-center",
     icon: Compass,
     iconColor: "text-sky-400",
+    phase: "Start",
+  },
+  {
+    label: "Ask DODD",
+    href: "/compliance#ask-dodd",
+    icon: Search,
+    iconColor: "text-rose-400",
     phase: "Start",
   },
   // ── LEARN ──────────────────────────────────────────

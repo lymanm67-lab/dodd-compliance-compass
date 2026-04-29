@@ -38,6 +38,7 @@ import { BillingToolsWidget } from "@/components/dashboard/BillingToolsWidget";
 import { RecentActivityWidget } from "@/components/dashboard/RecentActivityWidget";
 import { GettingStartedChecklist } from "@/components/dashboard/GettingStartedChecklist";
 import { NotificationCenter } from "@/components/dashboard/NotificationCenter";
+import { DODDSearch } from "@/components/DODDSearch";
 import { FocusStatusWidget } from "@/components/dashboard/FocusStatusWidget";
 import { motion } from "framer-motion";
 import {
@@ -318,6 +319,11 @@ export default function CommandDashboard() {
           <DashboardTTSInstructions />
           <HowItWorksTTSBanner />
           <DemoDataSummaryDashboard variant="full" />
+
+          {/* ─── ASK DODD SEARCH ─── */}
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.35 }}>
+            <DODDSearch />
+          </motion.div>
 
           {/* ─── GETTING STARTED (always visible above tabs) ─── */}
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.35 }}>
