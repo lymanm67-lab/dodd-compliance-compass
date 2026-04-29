@@ -24,7 +24,8 @@ import {
   FileText,
   X,
   Eye,
-  Sparkles
+  Sparkles,
+  ExternalLink
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { supabase } from "@/integrations/supabase/client";
@@ -52,6 +53,8 @@ interface OnboardingTask {
   completed: boolean;
   completedDate?: string;
   attachments: TaskAttachment[];
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
 interface NewHire {
@@ -65,8 +68,8 @@ interface NewHire {
 
 const defaultTasks: Omit<OnboardingTask, "id" | "completed" | "completedDate" | "attachments">[] = [
   // Pre-Hire Documentation
-  { category: "documentation", title: "Background Check (BCI/FBI)", description: "Complete criminal background check through WebCheck", required: true, dueInDays: -7 },
-  { category: "documentation", title: "Abuser Registry Check", description: "Verify against Ohio Abuser Registry", required: true, dueInDays: -7 },
+  { category: "documentation", title: "Background Check (BCI/FBI)", description: "Complete criminal background check through WebCheck", required: true, dueInDays: -7, externalUrl: "https://webcheck.ag.state.oh.us/", externalLabel: "Open Ohio AG WebCheck" },
+  { category: "documentation", title: "Abuser Registry Check", description: "Verify against Ohio Abuser Registry (DODD)", required: true, dueInDays: -7, externalUrl: "https://dodd.ohio.gov/your-family/already-enrolled/abuser-registry-check", externalLabel: "Open DODD Abuser Registry" },
   { category: "documentation", title: "Driver's License Verification", description: "Copy of valid driver's license on file", required: true, dueInDays: 0 },
   { category: "documentation", title: "Auto Insurance Verification", description: "Proof of current auto insurance", required: true, dueInDays: 0 },
   { category: "documentation", title: "Physical/TB Test", description: "Health clearance documentation", required: true, dueInDays: 0 },
@@ -543,6 +546,18 @@ export default function StaffOnboardingPage() {
                                         )}
                                       </div>
                                       <p className="text-sm text-muted-foreground">{task.description}</p>
+                                      {task.externalUrl && (
+                                        <a
+                                          href={task.externalUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="inline-flex items-center gap-1 mt-1 text-xs font-medium text-primary hover:underline"
+                                        >
+                                          <ExternalLink className="h-3 w-3" />
+                                          {task.externalLabel ?? "Open site"}
+                                        </a>
+                                      )}
                                       <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                                         <Clock className="h-3 w-3" />
                                         Due: {task.dueInDays <= 0 ? `${Math.abs(task.dueInDays)} days before start` : `${task.dueInDays} days after start`}
