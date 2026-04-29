@@ -24,7 +24,8 @@ import {
   FileText,
   X,
   Eye,
-  Sparkles
+  Sparkles,
+  ExternalLink
 } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { supabase } from "@/integrations/supabase/client";
