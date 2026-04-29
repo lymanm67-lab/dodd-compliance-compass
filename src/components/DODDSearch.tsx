@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { Search, Sparkles, Loader2, BookOpen } from "lucide-react";
+import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,15 +17,76 @@ const SUGGESTED_QUESTIONS = [
   "What system do I use to bill non-medical transportation vs NEMT?",
 ];
 
+interface Citation {
+  type: "OAC" | "DODD" | "ORC" | "OTHER";
+  reference: string; // e.g. "OAC 5123-2-08" or "DODD MUI Reporting Guidance"
+  excerpt?: string;
+  url?: string;
+}
+
+function buildUrl(c: Citation): string | undefined {
+  if (c.url) return c.url;
+  const ref = c.reference.trim();
+  // OAC 5123-2-08 → https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08
+  const oacMatch = ref.match(/OAC\s*(\d{3,4}[-:]\d+[-:]\d+(?:[-:]\d+)?)/i);
+  if (oacMatch) {
+    const slug = oacMatch[1].replace(/:/g, "-");
+    return `https://codes.ohio.gov/ohio-administrative-code/rule-${slug}`;
+  }
+  // ORC section 5123.081 → https://codes.ohio.gov/ohio-revised-code/section-5123.081
+  const orcMatch = ref.match(/ORC\s*(?:section\s*)?(\d+\.\d+)/i);
+  if (orcMatch) return `https://codes.ohio.gov/ohio-revised-code/section-${orcMatch[1]}`;
+  if (c.type === "DODD") return "https://dodd.ohio.gov/";
+  return undefined;
+}
+
+function parseCitations(raw: string): { answer: string; citations: Citation[] } {
+  // Look for a fenced ```json SOURCES block at the end, or a SOURCES_JSON: {...} marker.
+  const fenceMatch = raw.match(/```json\s*SOURCES\s*\n([\s\S]*?)\n```/i);
+  const inlineMatch = !fenceMatch && raw.match(/SOURCES_JSON:\s*(\[[\s\S]*?\])\s*$/);
+  let citations: Citation[] = [];
+  let cleaned = raw;
+
+  const jsonBlob = fenceMatch?.[1] ?? inlineMatch?.[1];
+  if (jsonBlob) {
+    try {
+      const parsed = JSON.parse(jsonBlob);
+      if (Array.isArray(parsed)) {
+        citations = parsed
+          .filter((c) => c && typeof c.reference === "string")
+          .map((c) => ({
+            type: (["OAC", "DODD", "ORC", "OTHER"].includes(c.type) ? c.type : "OTHER") as Citation["type"],
+            reference: String(c.reference),
+            excerpt: typeof c.excerpt === "string" ? c.excerpt : undefined,
+            url: typeof c.url === "string" ? c.url : undefined,
+          }));
+      }
+    } catch {
+      // fall through — leave citations empty, keep original answer text
+    }
+    cleaned = raw.replace(fenceMatch?.[0] ?? inlineMatch?.[0] ?? "", "").trim();
+  }
+  return { answer: cleaned, citations };
+}
+
+const TYPE_STYLES: Record<Citation["type"], string> = {
+  OAC: "border-purple-500/30 bg-purple-500/5 text-purple-700 dark:text-purple-300",
+  ORC: "border-indigo-500/30 bg-indigo-500/5 text-indigo-700 dark:text-indigo-300",
+  DODD: "border-blue-500/30 bg-blue-500/5 text-blue-700 dark:text-blue-300",
+  OTHER: "border-muted bg-muted/30 text-muted-foreground",
+};
+
 export function DODDSearch() {
   const [query, setQuery] = useState("");
   const [answer, setAnswer] = useState<string | null>(null);
+  const [citations, setCitations] = useState<Citation[]>([]);
   const [loading, setLoading] = useState(false);
 
   const ask = async (question: string) => {
     if (!question.trim()) return;
     setLoading(true);
     setAnswer(null);
+    setCitations([]);
     try {
       const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD (Department of Developmental Disabilities), OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, or related Ohio DD compliance topics.
 
@@ -33,6 +94,25 @@ If the question is NOT about Ohio DODD or DD services, respond with exactly:
 "This DODD Search is scoped to Ohio DODD and OAC 5123 topics only. Please rephrase your question to focus on DODD compliance, waivers, DSP requirements, MUI reporting, ISPs, or related DD topics."
 
 Do not answer general HR, payroll, home health/Medicare, ODM Medicaid (non-DODD), or unrelated business questions here.
+
+CITATIONS REQUIREMENT (MANDATORY when you answer):
+After your prose answer, append a fenced JSON block listing the specific Ohio DODD / OAC 5123 / ORC sources you relied on. Use this exact format and nothing else after it:
+
+\`\`\`json SOURCES
+[
+  {
+    "type": "OAC" | "ORC" | "DODD" | "OTHER",
+    "reference": "OAC 5123-2-08",
+    "excerpt": "Short paraphrase of the rule (≤140 chars)",
+    "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08"
+  }
+]
+\`\`\`
+
+- Cite 1–5 sources, most relevant first.
+- Use real OAC chapter 5123 rule numbers (e.g. 5123-2-02, 5123-2-08, 5123-9-33, 5123-17-02). Do not invent rule numbers.
+- For DODD policy/guidance docs without a rule number, use type "DODD" and a descriptive reference (e.g. "DODD MUI/UI Rule and Reporting Guidance").
+- If you cannot cite a real rule for some part of the answer, omit that part rather than fabricating a citation.
 
 QUESTION: ${question}`;
 
@@ -44,11 +124,15 @@ QUESTION: ${question}`;
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
-      setAnswer(data?.content || "No answer returned.");
+      const raw = data?.content || "No answer returned.";
+      const parsed = parseCitations(raw);
+      setAnswer(parsed.answer);
+      setCitations(parsed.citations);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Search failed";
       toast.error(msg);
       setAnswer(null);
+      setCitations([]);
     } finally {
       setLoading(false);
     }
@@ -128,7 +212,7 @@ QUESTION: ${question}`;
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="rounded-lg border border-purple-500/20 bg-background/60 p-4"
+              className="rounded-lg border border-purple-500/20 bg-background/60 p-4 space-y-4"
             >
               <div className="flex items-center gap-2 mb-2 text-xs text-muted-foreground">
                 <BookOpen className="w-3.5 h-3.5" />
@@ -137,8 +221,59 @@ QUESTION: ${question}`;
               <div className="prose prose-sm max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground">
                 <ReactMarkdown>{answer}</ReactMarkdown>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-3 italic">
-                AI-generated. Verify against official OAC and DODD guidance before acting.
+
+              {citations.length > 0 && (
+                <div className="border-t border-purple-500/15 pt-3">
+                  <div className="flex items-center gap-2 mb-2 text-xs font-semibold text-foreground">
+                    <FileText className="w-3.5 h-3.5 text-purple-500" />
+                    Sources used ({citations.length})
+                  </div>
+                  <ol className="space-y-2">
+                    {citations.map((c, i) => {
+                      const url = buildUrl(c);
+                      const Body = (
+                        <div className={`rounded-md border px-3 py-2 ${TYPE_STYLES[c.type]}`}>
+                          <div className="flex items-start gap-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wide opacity-70 mt-0.5">
+                              {i + 1}.
+                            </span>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <Badge variant="outline" className="h-4 px-1 text-[9px] font-bold">
+                                  {c.type}
+                                </Badge>
+                                <span className="text-xs font-semibold text-foreground break-words">
+                                  {c.reference}
+                                </span>
+                                {url && <ExternalLink className="w-3 h-3 opacity-60" />}
+                              </div>
+                              {c.excerpt && (
+                                <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                                  {c.excerpt}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                      return (
+                        <li key={`${c.reference}-${i}`}>
+                          {url ? (
+                            <a href={url} target="_blank" rel="noopener noreferrer" className="block hover:opacity-90 transition-opacity">
+                              {Body}
+                            </a>
+                          ) : (
+                            Body
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              )}
+
+              <p className="text-[10px] text-muted-foreground italic">
+                AI-generated. {citations.length > 0 ? "Verify each citation against the linked official source." : "Verify against official OAC and DODD guidance before acting."}
               </p>
             </motion.div>
           )}
