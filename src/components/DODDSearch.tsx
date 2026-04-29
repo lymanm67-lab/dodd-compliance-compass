@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink } from "lucide-react";
+import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink, Filter, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
