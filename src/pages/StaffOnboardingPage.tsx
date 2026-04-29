@@ -545,6 +545,18 @@ export default function StaffOnboardingPage() {
                                         )}
                                       </div>
                                       <p className="text-sm text-muted-foreground">{task.description}</p>
+                                      {task.externalUrl && (
+                                        <a
+                                          href={task.externalUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="inline-flex items-center gap-1 mt-1 text-xs font-medium text-primary hover:underline"
+                                        >
+                                          <ExternalLink className="h-3 w-3" />
+                                          {task.externalLabel ?? "Open site"}
+                                        </a>
+                                      )}
                                       <div className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
                                         <Clock className="h-3 w-3" />
                                         Due: {task.dueInDays <= 0 ? `${Math.abs(task.dueInDays)} days before start` : `${task.dueInDays} days after start`}
