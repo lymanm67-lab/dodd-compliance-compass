@@ -14,7 +14,12 @@ const SUGGESTED_QUESTIONS = [
   "How do I report a Major Unusual Incident (MUI)?",
   "What documentation is required for an ISP?",
   "What are the medication administration rules?",
-  "What system do I use to bill non-medical transportation vs NEMT?",
+  "What system do I use to bill non-medical transportation (NMT) vs NEMT?",
+  "How do I bill Community Inclusion / Community Integration under the IO waiver?",
+  "What BCI/FBI background checks are required for DSPs and how often?",
+  "Where is the closest Ohio Webcheck provider to ZIP 43215?",
+  "How does Medicaid (ODM) billing differ from DODD waiver billing?",
+  "When does Medicare cover services for a dual-eligible DD individual?",
 ];
 
 interface QuickFilter {
@@ -60,6 +65,42 @@ const QUICK_FILTERS: QuickFilter[] = [
     label: "DSP Training",
     scope: "Direct Support Professional (DSP) training, initial and annual requirements, CPR/First Aid, and OAC 5123-2-09",
     color: "border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20",
+  },
+  {
+    id: "nmt",
+    label: "NMT / Transportation",
+    scope: "Non-Medical Transportation (NMT) under DODD waivers vs. Non-Emergency Medical Transportation (NEMT) under ODM Medicaid — billing systems, HCPCS codes (T2003/A0080), documentation, and trip logs",
+    color: "border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20",
+  },
+  {
+    id: "community",
+    label: "Community Integration",
+    scope: "Community Inclusion, Community Integration, Adult Day Services, Vocational Habilitation, and HCBS Settings Rule compliance under OAC 5123-9-17 and 5123-9-14",
+    color: "border-green-500/40 bg-green-500/10 text-green-700 dark:text-green-300 hover:bg-green-500/20",
+  },
+  {
+    id: "background",
+    label: "Background Checks",
+    scope: "BCI and FBI background checks, Ohio Webcheck process, ORC 109.572, OAC 5123-2-02 disqualifying offenses, registry checks (Abuser Registry, Nurse Aide Registry, OIG, SAM), and renewal frequency for DSPs/QIDPs/contractors",
+    color: "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-300 hover:bg-orange-500/20",
+  },
+  {
+    id: "webcheck",
+    label: "Webcheck Locator",
+    scope: "Finding Ohio Attorney General Webcheck fingerprinting locations by ZIP code, city, or county. Direct users to https://webcheck.ag.ohio.gov/ for the official locator and explain what to bring (ID, agency code, payment)",
+    color: "border-pink-500/40 bg-pink-500/10 text-pink-700 dark:text-pink-300 hover:bg-pink-500/20",
+  },
+  {
+    id: "medicaid",
+    label: "Medicaid / ODM",
+    scope: "Ohio Medicaid (ODM) eligibility, MyCare Ohio, Managed Care Plans (MCO/MCP), state plan vs waiver services, PNM/MITS billing, and how ODM rules interact with DODD waivers",
+    color: "border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300 hover:bg-teal-500/20",
+  },
+  {
+    id: "medicare",
+    label: "Medicare",
+    scope: "Medicare coverage for dual-eligible DD individuals, Medicare vs Medicaid coordination of benefits, Medicare-covered home health/SNF/DME, and what DODD waivers do NOT cover when Medicare is primary",
+    color: "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20",
   },
 ];
 
@@ -138,12 +179,12 @@ export function DODDSearch() {
       const focus = filter
         ? `\nTOPIC FOCUS: Prioritize guidance about ${filter.scope}. Frame the answer through this lens.\n`
         : "";
-      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD (Department of Developmental Disabilities), OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, or related Ohio DD compliance topics.${focus}
+      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD provider operations or directly adjacent compliance topics, including: OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, Non-Medical Transportation (NMT) vs NEMT, Community Inclusion/Integration, Adult Day & Vocational Hab, HCBS Settings Rule, BCI/FBI background checks and Ohio Webcheck (including locating Webcheck providers by ZIP/city/county via https://webcheck.ag.ohio.gov/), Ohio Medicaid (ODM)/MyCare/MCO billing as it relates to DD providers, and Medicare coordination for dual-eligible DD individuals.${focus}
 
-If the question is NOT about Ohio DODD or DD services, respond with exactly:
-"This DODD Search is scoped to Ohio DODD and OAC 5123 topics only. Please rephrase your question to focus on DODD compliance, waivers, DSP requirements, MUI reporting, ISPs, or related DD topics."
+If the question is clearly outside this scope (e.g. unrelated HR, marketing, general tax), respond with exactly:
+"This DODD Search is scoped to Ohio DODD, OAC 5123, and directly related Medicaid/Medicare/background-check topics for DD providers. Please rephrase your question."
 
-Do not answer general HR, payroll, home health/Medicare, ODM Medicaid (non-DODD), or unrelated business questions here.
+For Webcheck locator questions, ALWAYS direct the user to the official Ohio AG locator (https://webcheck.ag.ohio.gov/) and remind them to bring photo ID, the requesting agency's reason code, and payment. Do not invent specific Webcheck addresses.
 
 CITATIONS REQUIREMENT (MANDATORY when you answer):
 After your prose answer, append a fenced JSON block listing the specific Ohio DODD / OAC 5123 / ORC sources you relied on. Use this exact format and nothing else after it:
