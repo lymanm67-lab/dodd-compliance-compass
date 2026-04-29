@@ -27,10 +27,19 @@ export function DODDSearch() {
     setLoading(true);
     setAnswer(null);
     try {
+      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD (Department of Developmental Disabilities), OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, or related Ohio DD compliance topics.
+
+If the question is NOT about Ohio DODD or DD services, respond with exactly:
+"This DODD Search is scoped to Ohio DODD and OAC 5123 topics only. Please rephrase your question to focus on DODD compliance, waivers, DSP requirements, MUI reporting, ISPs, or related DD topics."
+
+Do not answer general HR, payroll, home health/Medicare, ODM Medicaid (non-DODD), or unrelated business questions here.
+
+QUESTION: ${question}`;
+
       const { data, error } = await supabase.functions.invoke("compliance-ai", {
         body: {
           type: "chat",
-          messages: [{ role: "user", content: question }],
+          messages: [{ role: "user", content: scopedQuestion }],
         },
       });
       if (error) throw error;
