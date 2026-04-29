@@ -35,6 +35,7 @@ import { demoStaffOnboarding, DemoNewHire } from "@/lib/demoDataSeeder";
 import { DemoDataBadge, DemoDataIndicator } from "@/components/DemoDataBadge";
 import { StaffOnboardingTTSInstructions } from "@/components/StaffOnboardingTTSInstructions";
 import { PageTourHeader } from "@/components/PageTourHeader";
+import { ValidatedExternalLink } from "@/components/ValidatedExternalLink";
 
 interface TaskAttachment {
   id: string;
