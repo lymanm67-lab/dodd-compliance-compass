@@ -56,6 +56,7 @@ const MindsetWorksheetPage = lazy(() => import("./pages/MindsetWorksheetPage"));
 const LeaderClarityPage = lazy(() => import("./pages/LeaderClarityPage"));
 const ComplianceReportPage = lazy(() => import("./pages/ComplianceReportPage"));
 const ComplianceHubPage = lazy(() => import("./pages/ComplianceHubPage"));
+const WaiverLevelsGuide = lazy(() => import("./pages/WaiverLevelsGuide"));
 const WorkspaceHubPage = lazy(() => import("./pages/WorkspaceHubPage"));
 const ProgressAnalyticsPage = lazy(() => import("./pages/ProgressAnalyticsPage"));
 
