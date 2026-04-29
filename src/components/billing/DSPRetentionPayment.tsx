@@ -690,7 +690,7 @@ export function DSPRetentionPayment() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   { title: "DSP Retention Payment Page", url: "https://dodd.ohio.gov/providers/RetentionPayment", desc: "Official DODD initiative page" },
-                  { title: "Independent Provider Quick Reference (PDF)", url: "https://dodd.ohio.gov/wps/wcm/connect/gov/f510e723-2ae3-4428-b293-143af13a942a/Independent+Provider+-+DSP+Retention+Payment+Initiative.pdf", desc: "One-pager for independent providers" },
+                  { title: "Independent Provider Quick Reference (PDF)", url: "https://dodd.ohio.gov/providers/RetentionPayment", desc: "One-pager for independent providers" },
                   { title: "Admin Rule 5123-9-05", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-05", desc: "HCBS waivers retention payments rule" },
                   { title: "House Bill 45", url: "https://www.legislature.ohio.gov/legislation/134/hb45", desc: "Legislative authorization" },
                   { title: "Contact DODD", url: "mailto:retentionpay@dodd.ohio.gov", desc: "retentionpay@dodd.ohio.gov" },

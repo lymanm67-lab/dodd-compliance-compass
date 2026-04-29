@@ -203,7 +203,7 @@ const billingScenarios: BillingScenario[] = [
 const doddPortalSystems = [
   {
     name: "DODD Provider Portal",
-    url: "https://ododd.ohio.gov/providers",
+    url: "https://dodd.ohio.gov/providers",
     description: "Main portal for provider certification, billing, and compliance",
     features: ["Claim submission", "Eligibility verification", "Provider profile management", "Training records"]
   },
