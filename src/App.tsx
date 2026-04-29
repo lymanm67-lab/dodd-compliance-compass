@@ -414,6 +414,7 @@ function AnimatedRoutes() {
                 <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
                 <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
                 <Route path="/compliance" element={<ComplianceHubPage />} />
+                <Route path="/waiver-levels" element={<WaiverLevelsGuide />} />
                 <Route path="/workspace" element={<WorkspaceHubPage />} />
                 <Route path="/incident-reporting" element={<IncidentReportingPage />} />
                 <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
