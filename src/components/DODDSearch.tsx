@@ -127,14 +127,18 @@ export function DODDSearch() {
   const [answer, setAnswer] = useState<string | null>(null);
   const [citations, setCitations] = useState<Citation[]>([]);
   const [loading, setLoading] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<QuickFilter | null>(null);
 
-  const ask = async (question: string) => {
+  const ask = async (question: string, filter: QuickFilter | null = activeFilter) => {
     if (!question.trim()) return;
     setLoading(true);
     setAnswer(null);
     setCitations([]);
     try {
-      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD (Department of Developmental Disabilities), OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, or related Ohio DD compliance topics.
+      const focus = filter
+        ? `\nTOPIC FOCUS: Prioritize guidance about ${filter.scope}. Frame the answer through this lens.\n`
+        : "";
+      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD (Department of Developmental Disabilities), OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, or related Ohio DD compliance topics.${focus}
 
 If the question is NOT about Ohio DODD or DD services, respond with exactly:
 "This DODD Search is scoped to Ohio DODD and OAC 5123 topics only. Please rephrase your question to focus on DODD compliance, waivers, DSP requirements, MUI reporting, ISPs, or related DD topics."
