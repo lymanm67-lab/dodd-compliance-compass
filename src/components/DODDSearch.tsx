@@ -98,7 +98,7 @@ const QUICK_FILTERS: QuickFilter[] = [
   {
     id: "webcheck",
     label: "Webcheck Locator",
-    scope: "Finding Ohio Attorney General Webcheck fingerprinting locations by ZIP code, city, or county. Direct users to https://webcheck.ohioattorneygeneral.gov/ for the official locator and explain what to bring (ID, agency code, payment)",
+    scope: "Finding Ohio Attorney General Webcheck fingerprinting locations by ZIP code, city, or county. Direct users to https://www.ohioattorneygeneral.gov/webcheck for the official locator and explain what to bring (ID, agency code, payment)",
     color: "border-pink-500/40 bg-pink-500/10 text-pink-700 dark:text-pink-300 hover:bg-pink-500/20",
   },
   {
@@ -190,12 +190,12 @@ export function DODDSearch() {
       const focus = filter
         ? `\nTOPIC FOCUS: Prioritize guidance about ${filter.scope}. Frame the answer through this lens.\n`
         : "";
-      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD provider operations or directly adjacent compliance topics, including: OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, Non-Medical Transportation (NMT) vs NEMT, Community Inclusion/Integration, Adult Day & Vocational Hab, HCBS Settings Rule, BCI/FBI background checks and Ohio Webcheck (including locating Webcheck providers by ZIP/city/county via https://webcheck.ohioattorneygeneral.gov/), Ohio Medicaid (ODM)/MyCare/MCO billing as it relates to DD providers, and Medicare coordination for dual-eligible DD individuals.${focus}
+      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD provider operations or directly adjacent compliance topics, including: OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, Non-Medical Transportation (NMT) vs NEMT, Community Inclusion/Integration, Adult Day & Vocational Hab, HCBS Settings Rule, BCI/FBI background checks and Ohio Webcheck (including locating Webcheck providers by ZIP/city/county via https://www.ohioattorneygeneral.gov/webcheck), Ohio Medicaid (ODM)/MyCare/MCO billing as it relates to DD providers, and Medicare coordination for dual-eligible DD individuals.${focus}
 
 If the question is clearly outside this scope (e.g. unrelated HR, marketing, general tax), respond with exactly:
 "This DODD Search is scoped to Ohio DODD, OAC 5123, and directly related Medicaid/Medicare/background-check topics for DD providers. Please rephrase your question."
 
-For Webcheck locator questions, ALWAYS direct the user to the official Ohio AG locator (https://webcheck.ohioattorneygeneral.gov/) and remind them to bring photo ID, the requesting agency's reason code, and payment. Do not invent specific Webcheck addresses.
+For Webcheck locator questions, ALWAYS direct the user to the official Ohio AG locator (https://www.ohioattorneygeneral.gov/webcheck) and remind them to bring photo ID, the requesting agency's reason code, and payment. Do not invent specific Webcheck addresses.
 
 CITATIONS REQUIREMENT (MANDATORY when you answer):
 After your prose answer, append a fenced JSON block listing the specific Ohio DODD / OAC 5123 / ORC sources you relied on. Use this exact format and nothing else after it:
