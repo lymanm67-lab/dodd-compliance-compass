@@ -107,6 +107,13 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-sky-400",
     phase: "Start",
   },
+  {
+    label: "Ask DODD",
+    href: "/compliance#ask-dodd",
+    icon: Search,
+    iconColor: "text-rose-400",
+    phase: "Start",
+  },
   // ── LEARN ──────────────────────────────────────────
   {
     label: "Learn & Grow",
