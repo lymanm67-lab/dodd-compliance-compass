@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +14,7 @@ import {
   CheckCircle2,
   ArrowRight,
   Info,
+  ChevronDown,
 } from "lucide-react";
 
 const WAIVERS = [
@@ -129,6 +131,8 @@ const COMPARE: Record<string, Record<string, string>> = {
 };
 
 export default function WaiverLevelsGuide() {
+  const [compareOpen, setCompareOpen] = useState(true);
+
   return (
     <>
       <SEOHead
@@ -159,36 +163,63 @@ export default function WaiverLevelsGuide() {
 
           {/* Quick comparison table */}
           <Card className="border-border/60">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Info className="h-4 w-4 text-sky-500" />
-                Quick Comparison
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th className="text-left py-2 pr-4 font-medium text-muted-foreground">Feature</th>
-                      <th className="text-left py-2 px-4 font-medium text-emerald-600">Level 1</th>
-                      <th className="text-left py-2 px-4 font-medium text-violet-600">IO</th>
-                      <th className="text-left py-2 px-4 font-medium text-amber-600">SELF</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {COMPARE_ROWS.map((row) => (
-                      <tr key={row.key} className="border-b border-border/40">
-                        <td className="py-2 pr-4 font-medium">{row.label}</td>
-                        <td className="py-2 px-4">{COMPARE[row.key]["Level 1"]}</td>
-                        <td className="py-2 px-4">{COMPARE[row.key]["IO"]}</td>
-                        <td className="py-2 px-4">{COMPARE[row.key]["SELF"]}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </CardContent>
+            <button
+              type="button"
+              onClick={() => setCompareOpen((o) => !o)}
+              className="w-full text-left"
+              aria-expanded={compareOpen}
+              aria-controls="waiver-quick-comparison"
+            >
+              <CardHeader className="flex-row items-center justify-between space-y-0">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <Info className="h-4 w-4 text-sky-500" />
+                  Quick Comparison
+                </CardTitle>
+                <motion.div
+                  animate={{ rotate: compareOpen ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                </motion.div>
+              </CardHeader>
+            </button>
+            <AnimatePresence initial={false}>
+              {compareOpen && (
+                <motion.div
+                  id="waiver-quick-comparison"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                >
+                  <CardContent>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="border-b border-border">
+                            <th className="text-left py-2 pr-4 font-medium text-muted-foreground">Feature</th>
+                            <th className="text-left py-2 px-4 font-medium text-emerald-600">Level 1</th>
+                            <th className="text-left py-2 px-4 font-medium text-violet-600">IO</th>
+                            <th className="text-left py-2 px-4 font-medium text-amber-600">SELF</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {COMPARE_ROWS.map((row) => (
+                            <tr key={row.key} className="border-b border-border/40">
+                              <td className="py-2 pr-4 font-medium">{row.label}</td>
+                              <td className="py-2 px-4">{COMPARE[row.key]["Level 1"]}</td>
+                              <td className="py-2 px-4">{COMPARE[row.key]["IO"]}</td>
+                              <td className="py-2 px-4">{COMPARE[row.key]["SELF"]}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </CardContent>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </Card>
 
           {/* Detailed waiver cards */}
