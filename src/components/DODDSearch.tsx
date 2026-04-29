@@ -1,5 +1,6 @@
 import { useState, FormEvent } from "react";
-import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink, Filter, X } from "lucide-react";
+import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink, Filter, X, ChevronDown } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import ReactMarkdown from "react-markdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -266,35 +267,54 @@ QUESTION: ${question}`;
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground mr-1">
-            <Filter className="w-3 h-3" />
-            Focus
-          </div>
-          {QUICK_FILTERS.map((f) => {
-            const active = activeFilter?.id === f.id;
-            return (
+        <div className="flex items-center gap-2 flex-wrap">
+          <Popover>
+            <PopoverTrigger asChild>
               <button
-                key={f.id}
                 type="button"
-                onClick={() => setActiveFilter(active ? null : f)}
-                className={`text-xs font-medium rounded-full border px-2.5 py-0.5 transition-colors ${
-                  active
-                    ? f.color + " ring-2 ring-offset-1 ring-offset-background ring-current/40"
+                className={`inline-flex items-center gap-1.5 text-xs font-medium rounded-full border px-3 py-1 transition-colors ${
+                  activeFilter
+                    ? activeFilter.color
                     : "border-muted bg-muted/30 text-muted-foreground hover:bg-muted/60"
                 }`}
               >
-                {f.label}
+                <Filter className="w-3 h-3" />
+                {activeFilter ? activeFilter.label : "Focus topic"}
+                <ChevronDown className="w-3 h-3 opacity-60" />
               </button>
-            );
-          })}
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-[320px] p-2">
+              <div className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground px-1 pb-1.5">
+                Filter by topic
+              </div>
+              <div className="grid grid-cols-2 gap-1">
+                {QUICK_FILTERS.map((f) => {
+                  const active = activeFilter?.id === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setActiveFilter(active ? null : f)}
+                      className={`text-xs font-medium rounded-md border px-2 py-1.5 text-left transition-colors ${
+                        active
+                          ? f.color + " ring-1 ring-current/40"
+                          : "border-muted bg-muted/20 text-foreground/80 hover:bg-muted/60"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </PopoverContent>
+          </Popover>
           {activeFilter && (
             <button
               type="button"
               onClick={() => setActiveFilter(null)}
-              className="text-[10px] text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5 ml-1"
+              className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5"
             >
-              <X className="w-3 h-3" /> Clear
+              <X className="w-3 h-3" /> Clear focus
             </button>
           )}
         </div>
