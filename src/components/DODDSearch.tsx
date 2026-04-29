@@ -193,6 +193,13 @@ QUESTION: ${question}`;
     ask(query);
   };
 
+  const clearSearch = () => {
+    setQuery("");
+    setAnswer(null);
+    setCitations([]);
+    setActiveFilter(null);
+  };
+
   return (
     <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/5 via-background to-blue-500/5">
       <CardContent className="py-5 space-y-4">
@@ -241,7 +248,7 @@ QUESTION: ${question}`;
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="flex gap-2">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
             <Input
@@ -265,7 +272,7 @@ QUESTION: ${question}`;
           <Button
             type="submit"
             disabled={loading || !query.trim()}
-            className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white shadow-md"
+            className="w-full sm:w-auto bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white shadow-md"
           >
             {loading ? (
               <>
@@ -277,15 +284,12 @@ QUESTION: ${question}`;
               </>
             )}
           </Button>
-          {(answer || citations.length > 0) && !loading && (
+          {(query || answer || citations.length > 0 || activeFilter) && !loading && (
             <Button
               type="button"
               variant="outline"
-              onClick={() => {
-                setQuery("");
-                setAnswer(null);
-                setCitations([]);
-              }}
+              onClick={clearSearch}
+              className="w-full sm:w-auto border-destructive/40 text-destructive hover:bg-destructive/10"
               title="Clear question and answer"
             >
               <X className="w-4 h-4 mr-1" /> Clear
