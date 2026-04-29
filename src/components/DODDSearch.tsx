@@ -14,6 +14,7 @@ const SUGGESTED_QUESTIONS = [
   "How do I report a Major Unusual Incident (MUI)?",
   "What documentation is required for an ISP?",
   "What are the medication administration rules?",
+  "What system do I use to bill non-medical transportation vs NEMT?",
 ];
 
 export function DODDSearch() {
