@@ -17,7 +17,7 @@ const REPORT_TO = "lymanm67@gmail.com";
 const CURATED_LINKS: { url: string; label: string; category: string }[] = [
   { url: "https://dodd.ohio.gov/", label: "DODD Home", category: "DODD" },
   { url: "https://dodd.ohio.gov/forms-and-rules/abuser-registry", label: "DODD Abuser Registry", category: "Registry" },
-  { url: "https://webcheck.ohioattorneygeneral.gov/", label: "Ohio AG WebCheck (BCI/FBI)", category: "Background Check" },
+  { url: "https://www.ohioattorneygeneral.gov/webcheck", label: "Ohio AG WebCheck (BCI/FBI)", category: "Background Check" },
   { url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123-2", label: "OAC 5123-2 (Provider Certification)", category: "OAC" },
   { url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123-9", label: "OAC 5123-9 (Waiver Services)", category: "OAC" },
   { url: "https://codes.ohio.gov/ohio-administrative-code/chapter-5123-17", label: "OAC 5123-17 (MUI/UI)", category: "OAC" },
