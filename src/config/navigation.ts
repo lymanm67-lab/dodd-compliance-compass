@@ -115,6 +115,13 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-rose-400",
     phase: "Start",
   },
+  {
+    label: "Waiver Levels Guide",
+    href: "/waiver-levels",
+    icon: BookOpen,
+    iconColor: "text-violet-400",
+    phase: "Start",
+  },
   // ── LEARN ──────────────────────────────────────────
   {
     label: "Learn & Grow",
