@@ -67,8 +67,8 @@ interface NewHire {
 
 const defaultTasks: Omit<OnboardingTask, "id" | "completed" | "completedDate" | "attachments">[] = [
   // Pre-Hire Documentation
-  { category: "documentation", title: "Background Check (BCI/FBI)", description: "Complete criminal background check through WebCheck", required: true, dueInDays: -7 },
-  { category: "documentation", title: "Abuser Registry Check", description: "Verify against Ohio Abuser Registry", required: true, dueInDays: -7 },
+  { category: "documentation", title: "Background Check (BCI/FBI)", description: "Complete criminal background check through WebCheck", required: true, dueInDays: -7, externalUrl: "https://webcheck.ag.state.oh.us/", externalLabel: "Open Ohio AG WebCheck" },
+  { category: "documentation", title: "Abuser Registry Check", description: "Verify against Ohio Abuser Registry (DODD)", required: true, dueInDays: -7, externalUrl: "https://dodd.ohio.gov/your-family/already-enrolled/abuser-registry-check", externalLabel: "Open DODD Abuser Registry" },
   { category: "documentation", title: "Driver's License Verification", description: "Copy of valid driver's license on file", required: true, dueInDays: 0 },
   { category: "documentation", title: "Auto Insurance Verification", description: "Proof of current auto insurance", required: true, dueInDays: 0 },
   { category: "documentation", title: "Physical/TB Test", description: "Health clearance documentation", required: true, dueInDays: 0 },
