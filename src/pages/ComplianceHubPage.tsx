@@ -11,6 +11,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SEOHead } from "@/components/SEOHead";
+import { DODDSearch } from "@/components/DODDSearch";
 
 const COMPLIANCE_TOOLS = [
   {
