@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink } from "lucide-react";
+import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink, Filter, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +15,52 @@ const SUGGESTED_QUESTIONS = [
   "What documentation is required for an ISP?",
   "What are the medication administration rules?",
   "What system do I use to bill non-medical transportation vs NEMT?",
+];
+
+interface QuickFilter {
+  id: string;
+  label: string;
+  scope: string;
+  color: string;
+}
+
+const QUICK_FILTERS: QuickFilter[] = [
+  {
+    id: "waivers",
+    label: "Waivers",
+    scope: "DODD waivers (Level 1, SELF, Individual Options/IO) — eligibility, services, span of services, and waiver-specific rules under OAC 5123",
+    color: "border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20",
+  },
+  {
+    id: "isp",
+    label: "ISP / Outcome Tracking",
+    scope: "Individual Service Plans (ISP), outcome tracking, OTS data, and OAC 5123-4-02 ISP requirements",
+    color: "border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300 hover:bg-purple-500/20",
+  },
+  {
+    id: "mui",
+    label: "MUI / UI Reporting",
+    scope: "Major Unusual Incident (MUI) and Unusual Incident (UI) reporting under OAC 5123-17-02",
+    color: "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300 hover:bg-red-500/20",
+  },
+  {
+    id: "evv",
+    label: "EVV / Billing",
+    scope: "Electronic Visit Verification (EVV), DODD waiver billing, Sandata, claims, and HCPCS codes",
+    color: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20",
+  },
+  {
+    id: "cert",
+    label: "Provider Certification",
+    scope: "DODD provider certification, agency vs. independent provider rules, and OAC 5123-2-08 / 5123-2-09 certification standards",
+    color: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20",
+  },
+  {
+    id: "dsp",
+    label: "DSP Training",
+    scope: "Direct Support Professional (DSP) training, initial and annual requirements, CPR/First Aid, and OAC 5123-2-09",
+    color: "border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20",
+  },
 ];
 
 interface Citation {
@@ -81,14 +127,18 @@ export function DODDSearch() {
   const [answer, setAnswer] = useState<string | null>(null);
   const [citations, setCitations] = useState<Citation[]>([]);
   const [loading, setLoading] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<QuickFilter | null>(null);
 
-  const ask = async (question: string) => {
+  const ask = async (question: string, filter: QuickFilter | null = activeFilter) => {
     if (!question.trim()) return;
     setLoading(true);
     setAnswer(null);
     setCitations([]);
     try {
-      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD (Department of Developmental Disabilities), OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, or related Ohio DD compliance topics.
+      const focus = filter
+        ? `\nTOPIC FOCUS: Prioritize guidance about ${filter.scope}. Frame the answer through this lens.\n`
+        : "";
+      const scopedQuestion = `SCOPE: Answer ONLY if this question relates to Ohio DODD (Department of Developmental Disabilities), OAC 5123 rules, DODD waivers (Level 1, SELF, IO), DSP/QIDP requirements, MUI/UI reporting, ISP/Outcome Tracking, DODD provider certification, DODD billing/EVV, or related Ohio DD compliance topics.${focus}
 
 If the question is NOT about Ohio DODD or DD services, respond with exactly:
 "This DODD Search is scoped to Ohio DODD and OAC 5123 topics only. Please rephrase your question to focus on DODD compliance, waivers, DSP requirements, MUI reporting, ISPs, or related DD topics."
@@ -158,13 +208,46 @@ QUESTION: ${question}`;
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground mr-1">
+            <Filter className="w-3 h-3" />
+            Focus
+          </div>
+          {QUICK_FILTERS.map((f) => {
+            const active = activeFilter?.id === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setActiveFilter(active ? null : f)}
+                className={`text-xs font-medium rounded-full border px-2.5 py-0.5 transition-colors ${
+                  active
+                    ? f.color + " ring-2 ring-offset-1 ring-offset-background ring-current/40"
+                    : "border-muted bg-muted/30 text-muted-foreground hover:bg-muted/60"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+          {activeFilter && (
+            <button
+              type="button"
+              onClick={() => setActiveFilter(null)}
+              className="text-[10px] text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5 ml-1"
+            >
+              <X className="w-3 h-3" /> Clear
+            </button>
+          )}
+        </div>
+
         <form onSubmit={handleSubmit} className="flex gap-2">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g. How often must DSPs renew CPR certification?"
+              placeholder={activeFilter ? `Ask about ${activeFilter.label}...` : "e.g. How often must DSPs renew CPR certification?"}
               className="pl-9"
               disabled={loading}
             />
