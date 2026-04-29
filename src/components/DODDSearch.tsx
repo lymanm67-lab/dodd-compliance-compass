@@ -14,7 +14,12 @@ const SUGGESTED_QUESTIONS = [
   "How do I report a Major Unusual Incident (MUI)?",
   "What documentation is required for an ISP?",
   "What are the medication administration rules?",
-  "What system do I use to bill non-medical transportation vs NEMT?",
+  "What system do I use to bill non-medical transportation (NMT) vs NEMT?",
+  "How do I bill Community Inclusion / Community Integration under the IO waiver?",
+  "What BCI/FBI background checks are required for DSPs and how often?",
+  "Where is the closest Ohio Webcheck provider to ZIP 43215?",
+  "How does Medicaid (ODM) billing differ from DODD waiver billing?",
+  "When does Medicare cover services for a dual-eligible DD individual?",
 ];
 
 interface QuickFilter {
