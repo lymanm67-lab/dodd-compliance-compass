@@ -10,17 +10,26 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const SUGGESTED_QUESTIONS = [
-  "What are the OAC 5123 staff training requirements?",
-  "How do I report a Major Unusual Incident (MUI)?",
-  "What documentation is required for an ISP?",
-  "What are the medication administration rules?",
-  "What system do I use to bill non-medical transportation (NMT) vs NEMT?",
-  "How do I bill Community Inclusion / Community Integration under the IO waiver?",
-  "What BCI/FBI background checks are required for DSPs and how often?",
-  "Where is the closest Ohio Webcheck provider to ZIP 43215?",
-  "How does Medicaid (ODM) billing differ from DODD waiver billing?",
-  "When does Medicare cover services for a dual-eligible DD individual?",
+interface SuggestedQuestion {
+  q: string;
+  filters: string[]; // matches QuickFilter id; empty = always show
+}
+
+const SUGGESTED_QUESTIONS: SuggestedQuestion[] = [
+  { q: "What are the OAC 5123 staff training requirements?", filters: ["dsp", "cert"] },
+  { q: "How do I report a Major Unusual Incident (MUI)?", filters: ["mui"] },
+  { q: "What documentation is required for an ISP?", filters: ["isp"] },
+  { q: "What are the medication administration rules?", filters: ["dsp", "cert"] },
+  { q: "What system do I use to bill non-medical transportation (NMT) vs NEMT?", filters: ["nmt", "evv"] },
+  { q: "How do I bill Community Inclusion / Community Integration under the IO waiver?", filters: ["community", "waivers", "evv"] },
+  { q: "What BCI/FBI background checks are required for DSPs and how often?", filters: ["background", "dsp"] },
+  { q: "Where is the closest Ohio Webcheck provider to ZIP 43215?", filters: ["webcheck", "background"] },
+  { q: "How does Medicaid (ODM) billing differ from DODD waiver billing?", filters: ["medicaid", "evv"] },
+  { q: "When does Medicare cover services for a dual-eligible DD individual?", filters: ["medicare"] },
+  { q: "What are the Level 1 vs IO vs SELF waiver service limits?", filters: ["waivers"] },
+  { q: "What OTS outcomes must I track and report?", filters: ["isp"] },
+  { q: "How do I become a DODD-certified agency provider?", filters: ["cert"] },
+  { q: "What documents must I bring to a Webcheck appointment?", filters: ["webcheck", "background"] },
 ];
 
 interface QuickFilter {
