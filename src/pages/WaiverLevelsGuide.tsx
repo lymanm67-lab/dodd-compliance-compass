@@ -131,7 +131,8 @@ const COMPARE: Record<string, Record<string, string>> = {
 };
 
 export default function WaiverLevelsGuide() {
-  return (
+  const [compareOpen, setCompareOpen] = useState(true);
+
     <>
       <SEOHead
         title="Ohio DODD Waiver Levels Guide — Level 1, IO & SELF Waivers"
