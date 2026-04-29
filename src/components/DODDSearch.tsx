@@ -255,6 +255,20 @@ QUESTION: ${question}`;
           <Button type="submit" disabled={loading || !query.trim()}>
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Ask"}
           </Button>
+          {(query || answer || citations.length > 0) && !loading && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setQuery("");
+                setAnswer(null);
+                setCitations([]);
+              }}
+              title="Clear question and answer"
+            >
+              <X className="w-4 h-4 mr-1" /> Clear
+            </Button>
+          )}
         </form>
 
         {!answer && !loading && (
