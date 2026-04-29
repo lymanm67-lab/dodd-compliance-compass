@@ -97,6 +97,9 @@ export default function ComplianceHubPage() {
           </div>
         </motion.div>
 
+        {/* DODD AI Search */}
+        <DODDSearch />
+
         {/* Tool Cards */}
         <div className="space-y-3">
           {COMPLIANCE_TOOLS.map((tool, idx) => (
