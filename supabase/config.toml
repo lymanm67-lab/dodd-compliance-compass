@@ -11,6 +11,8 @@ project_id = "wsnrbiavnlmjxadarsbd"
     verify_jwt = false
   [functions.check-subscription]
     verify_jwt = false
+  [functions.check-url]
+    verify_jwt = false
   [functions.cleanup-expired-invitations]
     verify_jwt = false
   [functions.coaching-enrollment-confirmation]
