@@ -248,14 +248,36 @@ QUESTION: ${question}`;
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={activeFilter ? `Ask about ${activeFilter.label}...` : "e.g. How often must DSPs renew CPR certification?"}
-              className="pl-9"
+              className="pl-9 pr-9"
               disabled={loading}
             />
+            {query && !loading && (
+              <button
+                type="button"
+                aria-label="Clear input"
+                onClick={() => setQuery("")}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-muted text-muted-foreground hover:text-foreground"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
-          <Button type="submit" disabled={loading || !query.trim()}>
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Ask"}
+          <Button
+            type="submit"
+            disabled={loading || !query.trim()}
+            className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white shadow-md"
+          >
+            {loading ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin mr-1" /> Asking…
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-4 h-4 mr-1" /> Ask
+              </>
+            )}
           </Button>
-          {(query || answer || citations.length > 0) && !loading && (
+          {(answer || citations.length > 0) && !loading && (
             <Button
               type="button"
               variant="outline"
