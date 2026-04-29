@@ -44,6 +44,29 @@ export function ValidatedExternalLink({
 
     (async () => {
       try {
+        // 1) First consult the weekly link-health table for an instant verdict
+        const { data: health } = await supabase
+          .from("link_health_status")
+          .select("is_ok, consecutive_failures")
+          .eq("url", href)
+          .maybeSingle();
+
+        if (cancelled) return;
+
+        if (health && health.is_ok === false && (health.consecutive_failures ?? 0) >= 1) {
+          // Known-broken from weekly check — flip to fallback immediately, skip live ping
+          if (fallbackHref) {
+            statusCache.set(href, { status: "broken", effectiveHref: fallbackHref });
+            setStatus("broken");
+            setEffectiveHref(fallbackHref);
+          } else {
+            statusCache.set(href, { status: "broken", effectiveHref: href });
+            setStatus("broken");
+          }
+          return;
+        }
+
+        // 2) Otherwise do a live check via edge function
         const { data, error } = await supabase.functions.invoke("check-url", {
           body: { urls: [href] },
         });
