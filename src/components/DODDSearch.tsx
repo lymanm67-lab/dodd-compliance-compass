@@ -339,20 +339,27 @@ QUESTION: ${question}`;
         </form>
 
         {!answer && !loading && (
-          <div className="flex flex-wrap gap-1.5">
-            {SUGGESTED_QUESTIONS.map((q) => (
-              <Badge
-                key={q}
-                variant="outline"
-                className="cursor-pointer hover:bg-purple-500/10 hover:border-purple-500/40 text-xs font-normal"
-                onClick={() => {
-                  setQuery(q);
-                  ask(q);
-                }}
-              >
-                {q}
-              </Badge>
-            ))}
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground shrink-0">Try:</span>
+            <Select
+              value=""
+              onValueChange={(q) => {
+                if (!q) return;
+                setQuery(q);
+                ask(q);
+              }}
+            >
+              <SelectTrigger className="h-9 text-xs bg-background/60 border-purple-500/30 hover:border-purple-500/50">
+                <SelectValue placeholder="Choose a suggested question..." />
+              </SelectTrigger>
+              <SelectContent className="max-w-[90vw]">
+                {SUGGESTED_QUESTIONS.map((q) => (
+                  <SelectItem key={q} value={q} className="text-xs">
+                    {q}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         )}
 
