@@ -38,6 +38,7 @@ import { BillingToolsWidget } from "@/components/dashboard/BillingToolsWidget";
 import { RecentActivityWidget } from "@/components/dashboard/RecentActivityWidget";
 import { GettingStartedChecklist } from "@/components/dashboard/GettingStartedChecklist";
 import { NotificationCenter } from "@/components/dashboard/NotificationCenter";
+import { DODDSearch } from "@/components/DODDSearch";
 import { FocusStatusWidget } from "@/components/dashboard/FocusStatusWidget";
 import { motion } from "framer-motion";
 import {
