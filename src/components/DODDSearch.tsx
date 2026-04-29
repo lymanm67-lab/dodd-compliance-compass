@@ -17,6 +17,52 @@ const SUGGESTED_QUESTIONS = [
   "What system do I use to bill non-medical transportation vs NEMT?",
 ];
 
+interface QuickFilter {
+  id: string;
+  label: string;
+  scope: string;
+  color: string;
+}
+
+const QUICK_FILTERS: QuickFilter[] = [
+  {
+    id: "waivers",
+    label: "Waivers",
+    scope: "DODD waivers (Level 1, SELF, Individual Options/IO) — eligibility, services, span of services, and waiver-specific rules under OAC 5123",
+    color: "border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20",
+  },
+  {
+    id: "isp",
+    label: "ISP / Outcome Tracking",
+    scope: "Individual Service Plans (ISP), outcome tracking, OTS data, and OAC 5123-4-02 ISP requirements",
+    color: "border-purple-500/40 bg-purple-500/10 text-purple-700 dark:text-purple-300 hover:bg-purple-500/20",
+  },
+  {
+    id: "mui",
+    label: "MUI / UI Reporting",
+    scope: "Major Unusual Incident (MUI) and Unusual Incident (UI) reporting under OAC 5123-17-02",
+    color: "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300 hover:bg-red-500/20",
+  },
+  {
+    id: "evv",
+    label: "EVV / Billing",
+    scope: "Electronic Visit Verification (EVV), DODD waiver billing, Sandata, claims, and HCPCS codes",
+    color: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20",
+  },
+  {
+    id: "cert",
+    label: "Provider Certification",
+    scope: "DODD provider certification, agency vs. independent provider rules, and OAC 5123-2-08 / 5123-2-09 certification standards",
+    color: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20",
+  },
+  {
+    id: "dsp",
+    label: "DSP Training",
+    scope: "Direct Support Professional (DSP) training, initial and annual requirements, CPR/First Aid, and OAC 5123-2-09",
+    color: "border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20",
+  },
+];
+
 interface Citation {
   type: "OAC" | "DODD" | "ORC" | "OTHER";
   reference: string; // e.g. "OAC 5123-2-08" or "DODD MUI Reporting Guidance"
