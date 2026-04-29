@@ -1,5 +1,6 @@
 import { useState, FormEvent } from "react";
-import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink, Filter, X } from "lucide-react";
+import { Search, Sparkles, Loader2, BookOpen, FileText, ExternalLink, Filter, X, ChevronDown } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import ReactMarkdown from "react-markdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
