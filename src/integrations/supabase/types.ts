@@ -5464,6 +5464,48 @@ export type Database = {
         }
         Relationships: []
       }
+      link_health_status: {
+        Row: {
+          category: string | null
+          consecutive_failures: number
+          created_at: string
+          id: string
+          is_ok: boolean
+          label: string | null
+          last_checked_at: string | null
+          last_error: string | null
+          last_status_code: number | null
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          category?: string | null
+          consecutive_failures?: number
+          created_at?: string
+          id?: string
+          is_ok?: boolean
+          label?: string | null
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_status_code?: number | null
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          category?: string | null
+          consecutive_failures?: number
+          created_at?: string
+          id?: string
+          is_ok?: boolean
+          label?: string | null
+          last_checked_at?: string | null
+          last_error?: string | null
+          last_status_code?: number | null
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       live_poll_votes: {
         Row: {
           created_at: string
