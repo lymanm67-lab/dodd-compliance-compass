@@ -56,6 +56,7 @@ const MindsetWorksheetPage = lazy(() => import("./pages/MindsetWorksheetPage"));
 const LeaderClarityPage = lazy(() => import("./pages/LeaderClarityPage"));
 const ComplianceReportPage = lazy(() => import("./pages/ComplianceReportPage"));
 const ComplianceHubPage = lazy(() => import("./pages/ComplianceHubPage"));
+const WaiverLevelsGuide = lazy(() => import("./pages/WaiverLevelsGuide"));
 const WorkspaceHubPage = lazy(() => import("./pages/WorkspaceHubPage"));
 const ProgressAnalyticsPage = lazy(() => import("./pages/ProgressAnalyticsPage"));
 
@@ -413,6 +414,7 @@ function AnimatedRoutes() {
                 <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
                 <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
                 <Route path="/compliance" element={<ComplianceHubPage />} />
+                <Route path="/waiver-levels" element={<WaiverLevelsGuide />} />
                 <Route path="/workspace" element={<WorkspaceHubPage />} />
                 <Route path="/incident-reporting" element={<IncidentReportingPage />} />
                 <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
