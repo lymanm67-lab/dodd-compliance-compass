@@ -208,13 +208,46 @@ QUESTION: ${question}`;
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground mr-1">
+            <Filter className="w-3 h-3" />
+            Focus
+          </div>
+          {QUICK_FILTERS.map((f) => {
+            const active = activeFilter?.id === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setActiveFilter(active ? null : f)}
+                className={`text-xs font-medium rounded-full border px-2.5 py-0.5 transition-colors ${
+                  active
+                    ? f.color + " ring-2 ring-offset-1 ring-offset-background ring-current/40"
+                    : "border-muted bg-muted/30 text-muted-foreground hover:bg-muted/60"
+                }`}
+              >
+                {f.label}
+              </button>
+            );
+          })}
+          {activeFilter && (
+            <button
+              type="button"
+              onClick={() => setActiveFilter(null)}
+              className="text-[10px] text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5 ml-1"
+            >
+              <X className="w-3 h-3" /> Clear
+            </button>
+          )}
+        </div>
+
         <form onSubmit={handleSubmit} className="flex gap-2">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g. How often must DSPs renew CPR certification?"
+              placeholder={activeFilter ? `Ask about ${activeFilter.label}...` : "e.g. How often must DSPs renew CPR certification?"}
               className="pl-9"
               disabled={loading}
             />
