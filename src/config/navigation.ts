@@ -48,6 +48,7 @@ import {
   AppWindow,
   Gauge,
   Brain,
+  Search,
   Wallet,
   UserCheck,
   FileSignature,
