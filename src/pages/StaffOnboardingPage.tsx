@@ -364,30 +364,18 @@ export default function StaffOnboardingPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="grid sm:grid-cols-2 gap-3">
-            <a
+            <ValidatedExternalLink
               href="https://dodd.ohio.gov/your-family/already-enrolled/abuser-registry-check"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-start gap-3 p-3 rounded-lg border border-rose-500/30 bg-background hover:bg-rose-500/10 transition-colors"
-            >
-              <ExternalLink className="h-4 w-4 text-rose-500 mt-0.5 flex-shrink-0" />
-              <div>
-                <div className="font-medium text-sm text-foreground">DODD Abuser Registry Check</div>
-                <div className="text-xs text-muted-foreground">Ohio Dept. of Developmental Disabilities — required before hire</div>
-              </div>
-            </a>
-            <a
+              fallbackHref="https://dodd.ohio.gov/about-us/resources/abuser-registry"
+              title="DODD Abuser Registry Check"
+              description="Ohio Dept. of Developmental Disabilities — required before hire"
+            />
+            <ValidatedExternalLink
               href="https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-start gap-3 p-3 rounded-lg border border-rose-500/30 bg-background hover:bg-rose-500/10 transition-colors"
-            >
-              <ExternalLink className="h-4 w-4 text-rose-500 mt-0.5 flex-shrink-0" />
-              <div>
-                <div className="font-medium text-sm text-foreground">Ohio AG WebCheck (BCI/FBI)</div>
-                <div className="text-xs text-muted-foreground">Background check vendor locator for criminal records</div>
-              </div>
-            </a>
+              fallbackHref="https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck/Webcheck-Community-Listing"
+              title="Ohio AG WebCheck (BCI/FBI)"
+              description="Background check vendor locator for criminal records"
+            />
           </CardContent>
         </Card>
 
