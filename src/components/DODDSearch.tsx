@@ -348,30 +348,38 @@ QUESTION: ${question}`;
           )}
         </form>
 
-        {!answer && !loading && (
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground shrink-0">Try:</span>
-            <Select
-              value=""
-              onValueChange={(q) => {
-                if (!q) return;
-                setQuery(q);
-                ask(q);
-              }}
-            >
-              <SelectTrigger className="h-9 text-xs bg-background/60 border-purple-500/30 hover:border-purple-500/50">
-                <SelectValue placeholder="Choose a suggested question..." />
-              </SelectTrigger>
-              <SelectContent className="max-w-[90vw]">
-                {SUGGESTED_QUESTIONS.map((q) => (
-                  <SelectItem key={q} value={q} className="text-xs">
-                    {q}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        )}
+        {!answer && !loading && (() => {
+          const visible = activeFilter
+            ? SUGGESTED_QUESTIONS.filter((s) => s.filters.includes(activeFilter.id))
+            : SUGGESTED_QUESTIONS;
+          if (visible.length === 0) return null;
+          return (
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground shrink-0">
+                {activeFilter ? `${activeFilter.label} questions:` : "Try:"}
+              </span>
+              <Select
+                value=""
+                onValueChange={(q) => {
+                  if (!q) return;
+                  setQuery(q);
+                  ask(q);
+                }}
+              >
+                <SelectTrigger className="h-9 text-xs bg-background/60 border-purple-500/30 hover:border-purple-500/50">
+                  <SelectValue placeholder="Choose a suggested question..." />
+                </SelectTrigger>
+                <SelectContent className="max-w-[90vw]">
+                  {visible.map((s) => (
+                    <SelectItem key={s.q} value={s.q} className="text-xs">
+                      {s.q}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          );
+        })()}
 
         <AnimatePresence mode="wait">
           {loading && (
