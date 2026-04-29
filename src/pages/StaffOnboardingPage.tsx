@@ -52,6 +52,8 @@ interface OnboardingTask {
   completed: boolean;
   completedDate?: string;
   attachments: TaskAttachment[];
+  externalUrl?: string;
+  externalLabel?: string;
 }
 
 interface NewHire {
