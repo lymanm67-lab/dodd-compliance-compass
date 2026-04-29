@@ -134,7 +134,6 @@ export default function WaiverLevelsGuide() {
       <SEOHead
         title="Ohio DODD Waiver Levels Guide — Level 1, IO & SELF Waivers"
         description="Compare Ohio DODD waivers: Level 1, Individual Options (IO), and SELF. Eligibility, services, annual caps, and which waiver fits each individual."
-        canonical="/waiver-levels"
       />
 
       <div className="py-8 px-4">
