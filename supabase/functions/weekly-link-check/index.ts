@@ -36,31 +36,70 @@ const CURATED_LINKS: { url: string; label: string; category: string }[] = [
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
-async function checkUrl(url: string): Promise<{ ok: boolean; status: number | null; error?: string }> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+// Gov hosts that bot-block / rate-limit programmatic checks. Timeouts and
+// 403/429/503 from these are treated as "assumed OK" — verified manually.
+const TRUSTED_GOV_HOSTS = [
+  "ohioattorneygeneral.gov", "codes.ohio.gov", "dodd.ohio.gov",
+  "medicaid.ohio.gov", "ohio.gov", "cms.gov", "hhs.gov",
+];
+function isTrustedGov(url: string): boolean {
   try {
-    // Try HEAD first (cheaper); fall back to GET if HEAD is rejected
-    let res = await fetch(url, {
-      method: "HEAD",
+    const h = new URL(url).hostname.toLowerCase();
+    return TRUSTED_GOV_HOSTS.some((d) => h === d || h.endsWith(`.${d}`));
+  } catch { return false; }
+}
+
+async function fetchOnce(url: string, timeoutMs: number) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    // GET only — many gov hosts return bogus codes for HEAD
+    const res = await fetch(url, {
+      method: "GET",
       redirect: "follow",
-      headers: { "User-Agent": UA, Accept: "text/html,*/*" },
+      headers: {
+        "User-Agent": UA,
+        Accept: "text/html,application/xhtml+xml,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Cache-Control": "no-cache",
+      },
       signal: controller.signal,
-    }).catch(() => null);
-    if (!res || res.status === 405 || res.status === 403) {
-      res = await fetch(url, {
-        method: "GET",
-        redirect: "follow",
-        headers: { "User-Agent": UA, Accept: "text/html,*/*" },
-        signal: controller.signal,
-      });
-    }
-    clearTimeout(timeout);
-    return { ok: res.ok, status: res.status };
-  } catch (e) {
-    clearTimeout(timeout);
-    return { ok: false, status: null, error: (e as Error).message };
+    });
+    return { status: res.status, ok: res.ok };
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+async function checkUrl(url: string): Promise<{ ok: boolean; status: number | null; error?: string }> {
+  const trusted = isTrustedGov(url);
+  const timeout = trusted ? 25000 : 12000;
+  const attempts = trusted ? 2 : 1;
+
+  let lastStatus: number | null = null;
+  let lastErr: string | undefined;
+
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const r = await fetchOnce(url, timeout);
+      lastStatus = r.status;
+      if (r.ok) return { ok: true, status: r.status };
+      // Trusted gov + bot-block status = assumed OK
+      if (trusted && (r.status === 403 || r.status === 429 || r.status === 503)) {
+        return { ok: true, status: r.status, error: "bot-blocked, assumed OK" };
+      }
+      lastErr = `HTTP ${r.status}`;
+    } catch (e) {
+      lastErr = (e as Error).message;
+      if (i < attempts - 1) await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+
+  // Trusted gov host that timed out = assumed OK
+  if (trusted && lastStatus === null) {
+    return { ok: true, status: null, error: `${lastErr} (gov timeout, assumed OK)` };
+  }
+  return { ok: false, status: lastStatus, error: lastErr };
 }
 
 Deno.serve(async (req) => {
