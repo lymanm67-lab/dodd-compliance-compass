@@ -36,6 +36,13 @@ export default function OperationsFormsHubPage() {
   return (
     <div className="min-h-screen bg-background">
       <main className="container px-4 py-6 max-w-7xl mx-auto">
+        <div className="flex items-center gap-2 mb-4">
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/">
+              <ArrowLeft className="h-4 w-4 mr-1" /> Back to Operations
+            </Link>
+          </Button>
+        </div>
         <section className="mb-6">
           <div className="flex items-center gap-2 flex-wrap mb-2">
             <Badge variant="outline" className="gap-1">
