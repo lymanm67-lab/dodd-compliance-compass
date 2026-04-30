@@ -37,19 +37,45 @@ serve(async (req) => {
     if (!isAdmin) throw new Error("Admin access required");
 
     const { email } = await req.json().catch(() => ({ email: "" }));
-    const targetEmail = (email || "").trim().toLowerCase();
-    if (!targetEmail) throw new Error("email is required");
+    const rawEmail = (email || "").trim();
+    if (!rawEmail) throw new Error("email is required");
+    const lowerEmail = rawEmail.toLowerCase();
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
-    const customers = await stripe.customers.list({ email: targetEmail, limit: 1 });
-    if (customers.data.length === 0) {
+    // Stripe customers.list email filter is case-sensitive. Try original
+    // casing, then lowercase, then fall back to the search API.
+    const tried = new Set<string>();
+    let customer: Stripe.Customer | undefined;
+
+    for (const candidate of [rawEmail, lowerEmail]) {
+      if (tried.has(candidate)) continue;
+      tried.add(candidate);
+      const res = await stripe.customers.list({ email: candidate, limit: 1 });
+      if (res.data.length > 0) {
+        customer = res.data[0];
+        break;
+      }
+    }
+
+    if (!customer) {
+      try {
+        const search = await stripe.customers.search({
+          query: `email:"${lowerEmail}"`,
+          limit: 1,
+        });
+        if (search.data.length > 0) customer = search.data[0];
+      } catch (_e) {
+        // search API may be unavailable; ignore
+      }
+    }
+
+    if (!customer) {
       return new Response(
-        JSON.stringify({ found: false, email: targetEmail }),
+        JSON.stringify({ found: false, email: rawEmail }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
       );
     }
-    const customer = customers.data[0];
     log("customer found", { id: customer.id });
 
     const subs = await stripe.subscriptions.list({
