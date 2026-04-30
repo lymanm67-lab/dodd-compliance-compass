@@ -352,7 +352,22 @@ export default function OperationsFormsHubPage() {
                       <CardTitle className="text-base mt-2">{item.title}</CardTitle>
                       <CardDescription className="text-xs">{item.description}</CardDescription>
                     </CardHeader>
-                    <CardContent className="pt-0">
+                    <CardContent className="pt-0 space-y-2">
+                      <TooltipProvider delayDuration={150}>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button
+                              type="button"
+                              className="w-full text-left text-[10px] uppercase tracking-wide font-semibold text-muted-foreground bg-muted/50 hover:bg-muted rounded px-2 py-1.5 border border-border/50 cursor-help"
+                            >
+                              <span className="text-primary">📜</span> {item.citation}
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent side="top" className="max-w-xs text-xs">
+                            {item.citationDetail || item.citation}
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
                       <Button asChild size="sm" variant="outline" className="w-full">
                         <Link to={item.route}>
                           Open form
