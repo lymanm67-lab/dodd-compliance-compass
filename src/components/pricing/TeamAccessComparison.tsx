@@ -1,16 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Check, Minus, User, Users, Building2, ArrowRight } from "lucide-react";
+import { Check, Minus, User, Users, Building2, ArrowRight, Zap, Star, Rocket } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-type TierKey = "starter" | "team" | "enterprise";
+type TierKey = "starter" | "growth" | "professional" | "agency" | "enterprise";
 
 const TIERS: Array<{
   key: TierKey;
   name: string;
   tagline: string;
+  seats: string;
   icon: typeof User;
   gradient: string;
   badge?: string;
@@ -19,24 +20,45 @@ const TIERS: Array<{
   {
     key: "starter",
     name: "Starter",
-    tagline: "Solo owner / single login",
-    icon: User,
+    tagline: "Solo provider (<5 clients)",
+    seats: "1 user",
+    icon: Zap,
     gradient: "from-slate-500 to-slate-700",
-    cta: { label: "Start Free", to: "/auth" },
+    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
   },
   {
-    key: "team",
-    name: "Team / Pro",
-    tagline: "2–5 users with mixed roles",
-    icon: Users,
+    key: "growth",
+    name: "Growth",
+    tagline: "Small agency (5–15 clients)",
+    seats: "1 user",
+    icon: Star,
+    gradient: "from-amber-500 to-orange-600",
+    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
+  },
+  {
+    key: "professional",
+    name: "Professional",
+    tagline: "Mid-size agency (15–50 clients)",
+    seats: "6 users included",
+    icon: Rocket,
     gradient: "from-blue-500 to-indigo-600",
     badge: "Most Popular",
-    cta: { label: "Choose Team", to: "/pricing#plans" },
+    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
+  },
+  {
+    key: "agency",
+    name: "Agency",
+    tagline: "Large agency (50–100 clients)",
+    seats: "3 users included",
+    icon: Users,
+    gradient: "from-cyan-500 to-blue-600",
+    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
   },
   {
     key: "enterprise",
     name: "Enterprise",
-    tagline: "6+ users, multi-site, BAA included",
+    tagline: "Multi-location (100+ clients)",
+    seats: "Unlimited users",
     icon: Building2,
     gradient: "from-emerald-500 to-teal-600",
     cta: { label: "Talk to Sales", to: "/contact" },
@@ -46,16 +68,64 @@ const TIERS: Array<{
 type Row = { feature: string; values: Record<TierKey, boolean | string> };
 
 const ROWS: Row[] = [
-  { feature: "User seats included", values: { starter: "1 owner", team: "Up to 5", enterprise: "Unlimited" } },
-  { feature: "Additional seats", values: { starter: false, team: "$25 / seat", enterprise: "Volume pricing" } },
-  { feature: "Role-based access (Owner, QA Lead, DSP, Admin)", values: { starter: false, team: true, enterprise: true } },
-  { feature: "Per-user audit logs", values: { starter: false, team: true, enterprise: true } },
-  { feature: "Multi-location / multi-agency", values: { starter: false, team: false, enterprise: true } },
-  { feature: "Single Sign-On (SSO / SAML)", values: { starter: false, team: false, enterprise: true } },
-  { feature: "Signed Business Associate Agreement (BAA)", values: { starter: "On request", team: "Included", enterprise: "Pre-negotiated" } },
-  { feature: "SOC 2 Type II report access", values: { starter: false, team: false, enterprise: true } },
-  { feature: "Dedicated onboarding & CSM", values: { starter: false, team: false, enterprise: true } },
-  { feature: "County board / MCO partner portal", values: { starter: false, team: false, enterprise: true } },
+  {
+    feature: "User seats included",
+    values: {
+      starter: "1 user",
+      growth: "1 user",
+      professional: "6 users",
+      agency: "3 users",
+      enterprise: "Unlimited",
+    },
+  },
+  {
+    feature: "Additional seats",
+    values: {
+      starter: "$25 / seat / mo",
+      growth: "$25 / seat / mo",
+      professional: "$25 / seat / mo",
+      agency: "$25 / seat / mo",
+      enterprise: "Volume pricing",
+    },
+  },
+  {
+    feature: "Role-based access (Owner, QA Lead, DSP, Admin)",
+    values: { starter: false, growth: true, professional: true, agency: true, enterprise: true },
+  },
+  {
+    feature: "Per-user audit logs",
+    values: { starter: false, growth: false, professional: true, agency: true, enterprise: true },
+  },
+  {
+    feature: "Multi-location / multi-agency",
+    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
+  },
+  {
+    feature: "Single Sign-On (SSO / SAML)",
+    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
+  },
+  {
+    feature: "Signed Business Associate Agreement (BAA)",
+    values: {
+      starter: "On request",
+      growth: "On request",
+      professional: "Included",
+      agency: "Included",
+      enterprise: "Pre-negotiated",
+    },
+  },
+  {
+    feature: "SOC 2 Type II report access",
+    values: { starter: false, growth: false, professional: false, agency: true, enterprise: true },
+  },
+  {
+    feature: "Dedicated onboarding & CSM",
+    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
+  },
+  {
+    feature: "County board / MCO partner portal",
+    values: { starter: false, growth: false, professional: true, agency: true, enterprise: true },
+  },
 ];
 
 function Cell({ value }: { value: boolean | string }) {
@@ -79,7 +149,7 @@ function Cell({ value }: { value: boolean | string }) {
 export function TeamAccessComparison() {
   return (
     <section id="team-access" className="py-12 bg-gradient-to-b from-background to-muted/30">
-      <div className="container px-4 max-w-6xl mx-auto">
+      <div className="container px-4 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -96,19 +166,20 @@ export function TeamAccessComparison() {
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 max-w-2xl mx-auto">
             FocusOS scales from a single owner to multi-location enterprise agencies.
-            Pick the tier that matches how many people need access — and the role-based controls you need.
+            Pick the tier that matches how many users need access — additional seats are{" "}
+            <strong>$25/seat/month</strong> on any tier.
           </p>
         </motion.div>
 
-        {/* Tier headers (mobile: stacked summary cards; desktop: table headers) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-6">
+        {/* Tier headers (mobile: stacked summary cards; desktop: 5-column row) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
           {TIERS.map((tier, i) => (
             <motion.div
               key={tier.key}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: i * 0.06 }}
+              transition={{ duration: 0.35, delay: i * 0.05 }}
             >
               <Card className={`h-full ${tier.badge ? "ring-2 ring-blue-500/40 shadow-md" : ""}`}>
                 <CardHeader className="pb-3">
@@ -124,6 +195,10 @@ export function TeamAccessComparison() {
                   </div>
                   <CardTitle className="text-lg mt-2">{tier.name}</CardTitle>
                   <CardDescription className="text-xs">{tier.tagline}</CardDescription>
+                  <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-semibold w-fit">
+                    <Users className="h-3 w-3" />
+                    {tier.seats}
+                  </div>
                 </CardHeader>
                 <CardContent className="pt-0">
                   <Button asChild size="sm" variant={tier.badge ? "default" : "outline"} className="w-full">
@@ -147,7 +222,7 @@ export function TeamAccessComparison() {
                   <tr className="border-b bg-muted/40">
                     <th className="text-left font-semibold p-3 sm:p-4 min-w-[200px]">Feature</th>
                     {TIERS.map((t) => (
-                      <th key={t.key} className="text-center font-semibold p-3 sm:p-4 min-w-[120px]">
+                      <th key={t.key} className="text-center font-semibold p-3 sm:p-4 min-w-[110px]">
                         {t.name}
                       </th>
                     ))}
