@@ -109,7 +109,7 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
         supervisor_email: supervisorEmail || null,
         supervisor_name: supervisorName || null,
         individual_served: values.individual_served || null,
-        payload: values,
+        payload: { ...values, _agency_name: agencyName || null },
         signature_data_url: signature,
         submitted_at: submittedAt,
         email_status: supervisorEmail ? "pending" : "skipped",
