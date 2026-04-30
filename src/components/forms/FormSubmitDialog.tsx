@@ -38,14 +38,27 @@ interface Props {
 
 export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Props) {
   const { user } = useAuth();
+  const defaults = useFormSubmissionDefaults();
   const [submitting, setSubmitting] = useState(false);
   const [values, setValues] = useState<Record<string, any>>({});
   const [supervisorEmail, setSupervisorEmail] = useState("");
   const [supervisorName, setSupervisorName] = useState("");
-  const [submittedByName, setSubmittedByName] = useState(
-    user?.user_metadata?.full_name || user?.email?.split("@")[0] || ""
-  );
+  const [submittedByName, setSubmittedByName] = useState("");
+  const [agencyName, setAgencyName] = useState("");
   const [signature, setSignature] = useState<string | null>(null);
+
+  // Auto-fill once defaults arrive AND when dialog opens (only if fields are blank)
+  useEffect(() => {
+    if (!defaults.loaded || !open) return;
+    setSubmittedByName((prev) => prev || defaults.submitterName);
+    setSupervisorName((prev) => prev || defaults.supervisorName);
+    setSupervisorEmail((prev) => prev || defaults.supervisorEmail);
+    setAgencyName((prev) => prev || defaults.agencyName);
+    setValues((prev) => ({
+      _submitted_date: prev._submitted_date || new Date().toISOString().slice(0, 10),
+      ...prev,
+    }));
+  }, [defaults, open]);
 
   if (!form) return null;
 
