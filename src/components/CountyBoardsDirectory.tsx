@@ -393,7 +393,7 @@ export default function CountyBoardsDirectory() {
               <Link to="/pricing">
                 <Button className="gap-2">
                   <Sparkles className="h-4 w-4" />
-                  Upgrade to Growth - $69/mo
+                  Upgrade to Growth — $627/quarter
                 </Button>
               </Link>
             </Card>
