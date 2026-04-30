@@ -12,13 +12,29 @@ import {
   Sparkles,
 } from "lucide-react";
 
-const PARTNERS = [
+type IntegrationType = "API Integration" | "In-App Tracker" | "Curated Referral";
+
+const INTEGRATION_STYLES: Record<IntegrationType, string> = {
+  "API Integration": "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+  "In-App Tracker": "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30",
+  "Curated Referral": "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
+};
+
+const PARTNERS: Array<{
+  icon: typeof Wallet;
+  iconColor: string;
+  title: string;
+  examples: string;
+  benefit: string;
+  integration: IntegrationType;
+}> = [
   {
     icon: Wallet,
     iconColor: "text-emerald-500",
     title: "Payroll Providers",
     examples: "Gusto, QuickBooks Payroll, ADP, Paychex",
     benefit: "Pre-negotiated HCBS-friendly pricing & DSP-ready setup",
+    integration: "API Integration",
   },
   {
     icon: Building2,
@@ -26,6 +42,7 @@ const PARTNERS = [
     title: "MCO Credentialing",
     examples: "CareSource, Molina, Buckeye, Anthem, AmeriHealth",
     benefit: "Direct contacts and credentialing fast-track support",
+    integration: "In-App Tracker",
   },
   {
     icon: ShieldCheck,
@@ -33,6 +50,7 @@ const PARTNERS = [
     title: "Insurance Carriers",
     examples: "General Liability, Professional Liability, Workers' Comp, Bonding",
     benefit: "HCBS-specialized brokers with discounted group rates",
+    integration: "Curated Referral",
   },
   {
     icon: Landmark,
@@ -40,6 +58,7 @@ const PARTNERS = [
     title: "Lending & Capital",
     examples: "SBA lenders, factoring companies, business credit builders",
     benefit: "Receivables financing for slow Medicaid reimbursements",
+    integration: "Curated Referral",
   },
   {
     icon: Stethoscope,
@@ -47,6 +66,7 @@ const PARTNERS = [
     title: "Clinical Partners",
     examples: "RN consultants, behavioral specialists, telehealth providers",
     benefit: "On-call clinical support without hiring full-time",
+    integration: "Curated Referral",
   },
   {
     icon: Truck,
@@ -54,6 +74,7 @@ const PARTNERS = [
     title: "Operational Vendors",
     examples: "EVV systems, accounting firms, IT/HIPAA, legal counsel",
     benefit: "Pre-vetted HCBS specialists — skip the trial & error",
+    integration: "Curated Referral",
   },
 ];
 
