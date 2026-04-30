@@ -13,7 +13,15 @@ import { Navigate } from "react-router-dom";
 
 export default function EHRPage() {
   const { user, loading } = useAuth();
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [activeTab, setActiveTab] = useState("individuals");
+
+  const steps = [
+    { key: "individuals", label: "Enter People", desc: "Add individuals you serve" },
+    { key: "assessments", label: "Assess", desc: "Document needs & strengths" },
+    { key: "careplans", label: "Plan", desc: "Build care plans / ISPs" },
+    { key: "notes", label: "Notes", desc: "Daily progress notes" },
+    { key: "dashboard", label: "Dashboard", desc: "Review & report" },
+  ];
 
   if (loading) {
     return <AuthLoadingState variant="dashboard" />;
@@ -37,36 +45,63 @@ export default function EHRPage() {
           </p>
         </div>
 
+        {/* Numbered Start Here stepper */}
+        <div className="mb-6 rounded-lg border bg-card p-3 sm:p-4">
+          <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Start Here — Follow the Steps</p>
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {steps.map((s, i) => {
+              const active = activeTab === s.key;
+              return (
+                <button
+                  key={s.key}
+                  onClick={() => setActiveTab(s.key)}
+                  className={`text-left rounded-md border p-2 transition-all ${
+                    active ? "border-primary bg-primary/10 shadow-sm" : "border-border hover:border-primary/50 hover:bg-accent"
+                  }`}
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
+                      active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                    }`}>{i + 1}</span>
+                    <span className="text-xs font-semibold truncate">{s.label}</span>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground leading-tight">{s.desc}</p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">
-            <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
-              <Activity className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Dash
-            </TabsTrigger>
             <TabsTrigger value="individuals" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
               <Users className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              People
-            </TabsTrigger>
-            <TabsTrigger value="careplans" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
-              <ClipboardList className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Plans
-            </TabsTrigger>
-            <TabsTrigger value="notes" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
-              <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Notes
+              1. People
             </TabsTrigger>
             <TabsTrigger value="assessments" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
               <FileHeart className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Assess
+              2. Assess
+            </TabsTrigger>
+            <TabsTrigger value="careplans" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <ClipboardList className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              3. Plans
+            </TabsTrigger>
+            <TabsTrigger value="notes" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <FileText className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              4. Notes
+            </TabsTrigger>
+            <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
+              <Activity className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
+              5. Dash
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="dashboard">
-            <EHRDashboard />
-          </TabsContent>
-
           <TabsContent value="individuals">
             <IndividualsManager />
+          </TabsContent>
+
+          <TabsContent value="assessments">
+            <AssessmentsManager />
           </TabsContent>
 
           <TabsContent value="careplans">
@@ -77,8 +112,8 @@ export default function EHRPage() {
             <ProgressNotesManager />
           </TabsContent>
 
-          <TabsContent value="assessments">
-            <AssessmentsManager />
+          <TabsContent value="dashboard">
+            <EHRDashboard />
           </TabsContent>
         </Tabs>
       </main>
