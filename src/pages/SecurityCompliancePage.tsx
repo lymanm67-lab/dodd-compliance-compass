@@ -107,6 +107,9 @@ export default function SecurityCompliancePage() {
       {/* BAA: explainer + request flow */}
       <BAASection />
 
+      {/* SOC 2 Self-Test Wizard — capture evidence + generate auditor binder */}
+      <SOC2TestRunnerSection />
+
       {/* What This Means For Your Agency — plain-English explainer (Option A) */}
       <Alert className="border-blue-200 bg-blue-50/50 dark:bg-blue-950/20">
         <Info className="h-5 w-5 text-blue-600" />
