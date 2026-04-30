@@ -457,16 +457,7 @@ export function PricingSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                         >
-                          {key === "enterprise" ? (
-                            <>
-                              <span className="text-3xl font-display font-bold text-foreground">
-                                Contact Sales
-                              </span>
-                              <p className="text-xs text-muted-foreground mt-1">
-                                Custom quarterly &amp; annual plans for multi-location agencies
-                              </p>
-                            </>
-                          ) : isFoundingPromo ? (
+                          {isFoundingPromo ? (
                             <>
                               <span className="text-lg font-display text-muted-foreground line-through">
                                 ${getPrice(tier).toLocaleString()}
@@ -491,7 +482,7 @@ export function PricingSection() {
                         </motion.div>
                       </AnimatePresence>
                       
-                      {key !== "enterprise" && isAnnual && !isFoundingPromo && (
+                      {isAnnual && !isFoundingPromo && (
                         <motion.p
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
@@ -501,7 +492,7 @@ export function PricingSection() {
                         </motion.p>
                       )}
                       
-                      {key !== "enterprise" && isFoundingPromo && (
+                      {isFoundingPromo && (
                         <motion.p
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
@@ -549,16 +540,7 @@ export function PricingSection() {
                       </ul>
                     </TooltipProvider>
                     
-                    {key === "enterprise" ? (
-                      <Button 
-                        variant={isPopular ? "default" : "outline"}
-                        className="w-full gap-2"
-                        onClick={scrollToContact}
-                      >
-                        Contact Sales
-                        <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    ) : isCurrent ? (
+                    {isCurrent ? (
                       <Button 
                         variant="outline" 
                         className="w-full"
