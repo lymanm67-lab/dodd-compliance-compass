@@ -88,6 +88,7 @@ export default function SecurityCompliancePage() {
   const overallProgress = Math.round((completedItems / totalItems.length) * 100);
 
   return (
+    <TooltipProvider delayDuration={200}>
     <div className="container mx-auto py-6 space-y-6">
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
@@ -105,12 +106,69 @@ export default function SecurityCompliancePage() {
       {/* BAA: explainer + request flow */}
       <BAASection />
 
+      {/* What This Means For Your Agency — plain-English explainer (Option A) */}
+      <Alert className="border-blue-200 bg-blue-50/50 dark:bg-blue-950/20">
+        <Info className="h-5 w-5 text-blue-600" />
+        <AlertTitle className="text-base font-semibold">What this means for your agency</AlertTitle>
+        <AlertDescription className="space-y-3 mt-2 text-sm">
+          <p>
+            <strong>The percentages below track FocusOS as a vendor</strong> — not your agency's HIPAA score.
+            Your agency's HIPAA compliance lives in the section above (HIPAA Readiness) and is what auditors review.
+          </p>
+          <div className="grid md:grid-cols-3 gap-3 mt-3">
+            <div className="rounded-md border bg-background p-3">
+              <p className="font-semibold text-green-700 flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4" /> Green = Complete
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Control is built, evidence exists, and it's been tested. No action needed from you.
+              </p>
+            </div>
+            <div className="rounded-md border bg-background p-3">
+              <p className="font-semibold text-yellow-700 flex items-center gap-1.5">
+                <Clock className="h-4 w-4" /> Yellow = In Progress
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Technology works, but missing formal evidence (test result, screenshot, or signed policy).
+                Moves to green once evidence is collected during the SOC 2 audit window.
+              </p>
+            </div>
+            <div className="rounded-md border bg-background p-3">
+              <p className="font-semibold text-muted-foreground flex items-center gap-1.5">
+                <AlertTriangle className="h-4 w-4" /> Gray = Planned
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Scheduled for the next phase. Not required for HIPAA — only for SOC 2 Type II certification.
+              </p>
+            </div>
+          </div>
+          <p className="pt-2 border-t">
+            <strong>Bottom line:</strong> 72% Security doesn't mean you're at risk. It means we're building toward
+            an optional SOC 2 audit (a vendor trust certification). For your agency's HIPAA legal requirements,
+            see the green HIPAA Readiness card above.
+          </p>
+        </AlertDescription>
+      </Alert>
+
       {/* SOC 2 Type II: honest in-progress score, separate framework */}
       <Card>
         <CardContent className="pt-6">
           <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
             <div>
-              <h2 className="text-xl font-bold">SOC 2 Type II Readiness</h2>
+              <h2 className="text-xl font-bold flex items-center gap-2">
+                SOC 2 Type II Readiness
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-xs">
+                    <p className="text-xs">
+                      This score reflects FocusOS's vendor readiness for an optional SOC 2 audit —
+                      it is NOT your agency's HIPAA compliance score. Your HIPAA score is shown above.
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </h2>
               <p className="text-sm text-muted-foreground">
                 {completedItems} of {totalItems.length} controls implemented · Optional certification, target audit window Q4 2026
               </p>
@@ -137,7 +195,17 @@ export default function SecurityCompliancePage() {
             <TabsTrigger key={cat.name} value={cat.name} className="flex items-center gap-1.5">
               <cat.icon className="h-4 w-4" />
               <span className="hidden sm:inline">{cat.name}</span>
-              <Badge variant="outline" className="ml-1 text-xs">{cat.progress}%</Badge>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Badge variant="outline" className="ml-1 text-xs cursor-help">{cat.progress}%</Badge>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-xs">
+                  <p className="text-xs">
+                    FocusOS vendor readiness for the {cat.name} trust principle.
+                    Not your agency's HIPAA score.
+                  </p>
+                </TooltipContent>
+              </Tooltip>
             </TabsTrigger>
           ))}
         </TabsList>
@@ -163,15 +231,31 @@ export default function SecurityCompliancePage() {
               <CardContent className="space-y-3">
                 {cat.items.map((item, i) => {
                   const StatusIcon = statusIcons[item.status].icon;
+                  const tooltipText =
+                    item.status === "complete"
+                      ? "Built, evidence collected, and tested. No further action needed."
+                      : item.status === "in-progress"
+                      ? "Technology is implemented. Moves to Complete once formal evidence (test result, screenshot, or signed policy) is logged during the SOC 2 audit window."
+                      : "Scheduled for a future phase. Not required for HIPAA — only for SOC 2 Type II certification.";
                   return (
                     <div key={i} className="flex items-start gap-3 p-3 rounded-lg border hover:bg-muted/30 transition-colors">
                       <StatusIcon className={`h-5 w-5 mt-0.5 ${statusIcons[item.status].color}`} />
                       <div className="flex-1">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <p className="font-medium">{item.title}</p>
-                          <Badge variant={item.status === "complete" ? "default" : item.status === "in-progress" ? "secondary" : "outline"} className="text-xs">
-                            {item.status === "complete" ? "Complete" : item.status === "in-progress" ? "In Progress" : "Planned"}
-                          </Badge>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Badge
+                                variant={item.status === "complete" ? "default" : item.status === "in-progress" ? "secondary" : "outline"}
+                                className="text-xs cursor-help"
+                              >
+                                {item.status === "complete" ? "Complete" : item.status === "in-progress" ? "In Progress" : "Planned"}
+                              </Badge>
+                            </TooltipTrigger>
+                            <TooltipContent className="max-w-xs">
+                              <p className="text-xs">{tooltipText}</p>
+                            </TooltipContent>
+                          </Tooltip>
                         </div>
                         <p className="text-sm text-muted-foreground mt-0.5">{item.description}</p>
                       </div>
@@ -184,5 +268,6 @@ export default function SecurityCompliancePage() {
         ))}
       </Tabs>
     </div>
+    </TooltipProvider>
   );
 }
