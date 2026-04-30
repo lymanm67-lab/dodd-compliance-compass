@@ -154,3 +154,6 @@ const stepText = { fontSize: '14px', color: '#374151', lineHeight: '1.6', margin
 const complianceNotice = { backgroundColor: '#fffbeb', borderRadius: '8px', padding: '14px 16px', margin: '0 0 20px', borderLeft: '4px solid #f59e0b' }
 const complianceText = { fontSize: '12px', color: '#78350f', lineHeight: '1.5', margin: '0' }
 const footer = { fontSize: '12px', color: '#9ca3af', margin: '0 0 4px' }
+const countersignBanner = { backgroundColor: '#ecfdf5', borderRadius: '12px', padding: '16px 20px', margin: '0 0 24px', borderLeft: '4px solid #10b981', textAlign: 'center' as const }
+const countersignBadge = { fontSize: '13px', fontWeight: '800' as const, color: '#065f46', letterSpacing: '1.5px', margin: '0 0 6px' }
+const countersignDetail = { fontSize: '13px', color: '#065f46', lineHeight: '1.5', margin: '0' }
