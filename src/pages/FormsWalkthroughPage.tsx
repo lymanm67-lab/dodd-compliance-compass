@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,9 +20,24 @@ import {
   Info,
   ArrowLeft,
   Wand2,
+  Pill,
+  Flame,
+  Activity,
+  UserCheck,
+  ClipboardCheck,
+  ShieldCheck,
+  GraduationCap,
+  ScrollText,
+  Utensils,
+  Volume2,
+  VolumeX,
+  Pause,
+  Play,
+  Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
+import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
 type FormKey = "hpc" | "isp" | "transport" | "incident";
 
