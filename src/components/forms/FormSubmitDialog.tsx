@@ -200,7 +200,12 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Submitter & supervisor */}
+          {defaults.loaded && (defaults.agencyName || defaults.submitterName) && (
+            <div className="text-[11px] text-muted-foreground bg-emerald-50 border border-emerald-200 rounded px-2 py-1">
+              ✓ Auto-filled from your agency profile — edit any field as needed
+            </div>
+          )}
+          {/* Submitter, agency & supervisor */}
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
