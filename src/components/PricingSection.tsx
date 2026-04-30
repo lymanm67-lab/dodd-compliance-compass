@@ -529,7 +529,14 @@ export function PricingSection() {
                                       <HelpCircle className="h-3 w-3 text-muted-foreground/60 shrink-0" />
                                     </span>
                                   </TooltipTrigger>
-                                  <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+                                  <TooltipContent
+                                    side="top"
+                                    align="center"
+                                    sideOffset={6}
+                                    collisionPadding={16}
+                                    avoidCollisions
+                                    className="z-50 max-w-[260px] sm:max-w-xs text-xs leading-relaxed break-words whitespace-normal"
+                                  >
                                     {explanation}
                                   </TooltipContent>
                                 </Tooltip>
