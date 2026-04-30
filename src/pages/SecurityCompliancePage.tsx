@@ -9,6 +9,7 @@ import { ArrowLeft, Shield, Lock, FileCheck, Server, Eye, AlertTriangle, CheckCi
 import { useNavigate } from "react-router-dom";
 import { HIPAAReadinessCard } from "@/components/security/HIPAAReadinessCard";
 import { BAASection } from "@/components/security/BAASection";
+import { SOC2TestRunnerSection } from "@/components/security/SOC2TestRunnerSection";
 
 const SOC2_CATEGORIES = [
   {
