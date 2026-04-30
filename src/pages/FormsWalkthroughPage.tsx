@@ -39,7 +39,22 @@ import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { createNaturalUtterance, waitForVoices } from "@/lib/speechUtils";
 
-type FormKey = "hpc" | "isp" | "transport" | "incident";
+type FormKey =
+  | "hpc"
+  | "isp"
+  | "transport"
+  | "incident"
+  | "mar"
+  | "medError"
+  | "fireDrill"
+  | "behaviorAbc"
+  | "shiftChange"
+  | "ots"
+  | "staffOnboarding"
+  | "annualTraining"
+  | "poc"
+  | "hipaaBreach"
+  | "mealHydration";
 
 interface FieldGuide {
   name: string;
