@@ -46,24 +46,26 @@ const statusColor: Record<string, string> = {
 
 export default function CustomerBillingSummaryPage() {
   const [email, setEmail] = useState(DEFAULT_EMAIL);
+  const [customerId, setCustomerId] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
 
-  const fetchSummary = async (e?: string) => {
-    const target = (e ?? email).trim();
-    if (!target) {
-      toast.error("Enter a customer email");
+  const fetchSummary = async (overrides?: { email?: string; customerId?: string }) => {
+    const targetEmail = (overrides?.email ?? email).trim();
+    const targetId = (overrides?.customerId ?? customerId).trim();
+    if (!targetEmail && !targetId) {
+      toast.error("Enter a customer email or Stripe customer ID");
       return;
     }
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("customer-billing-summary", {
-        body: { email: target },
+        body: { email: targetEmail, customerId: targetId },
       });
       if (error) throw error;
       if ((data as any)?.error) throw new Error((data as any).error);
       setResult(data as Result);
-      if (!(data as Result).found) toast.message("No Stripe customer found for that email");
+      if (!(data as Result).found) toast.message("No Stripe customer found");
     } catch (err: any) {
       toast.error(err.message || "Failed to load billing summary");
       setResult(null);
@@ -73,7 +75,7 @@ export default function CustomerBillingSummaryPage() {
   };
 
   useEffect(() => {
-    fetchSummary(DEFAULT_EMAIL);
+    fetchSummary({ email: DEFAULT_EMAIL });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -99,25 +101,37 @@ export default function CustomerBillingSummaryPage() {
         <CardHeader>
           <CardTitle className="text-base">Look up customer</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               fetchSummary();
             }}
-            className="flex flex-col sm:flex-row gap-2"
+            className="space-y-2"
           >
-            <Input
-              type="email"
-              placeholder="customer@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-1"
-            />
-            <Button type="submit" disabled={loading}>
-              <Search className="h-4 w-4 mr-2" />
-              {loading ? "Loading…" : "Look up"}
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <Input
+                type="email"
+                placeholder="customer@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="flex-1"
+              />
+              <Input
+                type="text"
+                placeholder="or cus_XXXXXXXX"
+                value={customerId}
+                onChange={(e) => setCustomerId(e.target.value)}
+                className="flex-1"
+              />
+              <Button type="submit" disabled={loading}>
+                <Search className="h-4 w-4 mr-2" />
+                {loading ? "Loading…" : "Look up"}
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Tip: if email lookup fails, paste the Stripe customer ID (cus_…) from the Stripe Dashboard.
+            </p>
           </form>
         </CardContent>
       </Card>
