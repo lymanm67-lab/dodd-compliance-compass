@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { FileText, Info, ArrowRight, ArrowLeft, ListChecks, FileSignature } from "lucide-react";
+import { FileText, Info, ArrowRight, ArrowLeft, ListChecks, FileSignature, ClipboardCheck, AlertTriangle, ShieldCheck, Pill, Users, Award } from "lucide-react";
 import {
   FORM_CATEGORIES,
   FORMS_BY_CATEGORY,
@@ -23,6 +23,25 @@ const CATEGORY_DESC: Record<string, string> = {
   "Staff / HR Reporting": "Time, training, supervision, injury, exit",
   "Compliance & Quality": "POC, mock audits, HIPAA, attestation, insurance",
 };
+
+// Per-card helper text — explains when to use each form
+const PURPOSE_BY_CATEGORY: Record<string, string> = {
+  "Daily Service Documentation": "Use after each shift or service event",
+  "Incident & Safety": "Use immediately when an incident or safety event occurs",
+  "Person-Centered Planning": "Use during planning meetings or annual reviews",
+  "Medication": "Use at every med pass or medication-related event",
+  "Staff / HR Reporting": "Use for staff time, training, or HR events",
+  "Compliance & Quality": "Use for audits, citations, and quality reviews",
+};
+
+// 5-step Forms workflow stepper
+const FORMS_WORKFLOW = [
+  { num: 1, label: "Onboard Staff", desc: "Hire, train & credential new staff", icon: Users, category: "Staff / HR Reporting" },
+  { num: 2, label: "Daily Service", desc: "Document shifts, EVV & ISP delivery", icon: ClipboardCheck, category: "Daily Service Documentation" },
+  { num: 3, label: "Medication & Safety", desc: "MAR, incidents, MUI/UI reports", icon: Pill, category: "Medication" },
+  { num: 4, label: "Person-Centered", desc: "ISP, OTS & rights documentation", icon: ShieldCheck, category: "Person-Centered Planning" },
+  { num: 5, label: "Compliance & POC", desc: "Audits, HIPAA & corrective actions", icon: Award, category: "Compliance & Quality" },
+];
 
 export default function OperationsFormsHubPage() {
   const [activeForm, setActiveForm] = useState<OperationsFormDef | null>(null);
@@ -90,16 +109,49 @@ export default function OperationsFormsHubPage() {
           </Alert>
         </section>
 
+        {/* Numbered Forms Workflow Stepper */}
+        <motion.section
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8 rounded-lg border bg-card p-3 sm:p-4"
+        >
+          <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">
+            Start Here — Forms Workflow
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {FORMS_WORKFLOW.map((step) => {
+              const Icon = step.icon;
+              return (
+                <a
+                  key={step.num}
+                  href={`#category-${step.category.replace(/\s+/g, "-").toLowerCase()}`}
+                  className="text-left rounded-md border border-border bg-background hover:border-primary/50 hover:bg-accent p-2 transition-all"
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex-shrink-0">
+                      {step.num}
+                    </span>
+                    <Icon className="h-3.5 w-3.5 text-primary flex-shrink-0" />
+                    <span className="text-xs font-semibold truncate">{step.label}</span>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground leading-tight">{step.desc}</p>
+                </a>
+              );
+            })}
+          </div>
+        </motion.section>
+
         {FORM_CATEGORIES.map((category, ci) => {
           const items = FORMS_BY_CATEGORY[category] || [];
           if (items.length === 0) return null;
           return (
             <motion.section
               key={category}
+              id={`category-${category.replace(/\s+/g, "-").toLowerCase()}`}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: ci * 0.05 }}
-              className="mb-8"
+              className="mb-8 scroll-mt-20"
             >
               <div className="mb-3 flex items-end justify-between gap-2">
                 <div>
@@ -149,6 +201,9 @@ export default function OperationsFormsHubPage() {
                         {item.fields.length} fields
                         {item.defaultPeriod && ` · ${item.defaultPeriod}`}
                       </CardDescription>
+                      <p className="text-[11px] text-muted-foreground/90 mt-1.5 leading-snug italic">
+                        💡 {PURPOSE_BY_CATEGORY[category]}
+                      </p>
                     </CardHeader>
                     <CardContent className="pt-0 mt-auto space-y-2">
                       <TooltipProvider delayDuration={150}>
