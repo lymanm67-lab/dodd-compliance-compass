@@ -153,9 +153,18 @@ export const navCategories: NavCategory[] = [
       { href: "/expenses", label: "3. Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Business" },
       { href: "/native-integrations", label: "4. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
 
+      // Forms — every electronic form staff & agency need
+      { href: "/operations/forms", label: "1. Forms Hub", icon: FileText, iconColor: "text-blue-400", group: "Forms" },
+      { href: "/ehr", label: "2. HPC Daily Log / ISP", icon: ClipboardList, iconColor: "text-blue-500", group: "Forms" },
+      { href: "/evv", label: "3. EVV Visit Verification", icon: ClipboardCheck, iconColor: "text-emerald-500", group: "Forms" },
+      { href: "/incident-reporting", label: "4. MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-500", group: "Forms" },
+      { href: "/poc-helper", label: "5. Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Forms" },
+      { href: "/staff-onboarding", label: "6. Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
+      { href: "/certifications", label: "7. Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
+      { href: "/forms-walkthrough", label: "8. Forms Walkthrough", icon: BookOpen, iconColor: "text-indigo-400", group: "Forms" },
+
       // Daily Tools
-      { href: "/operations/forms", label: "1. Forms Hub", icon: FileText, iconColor: "text-blue-400", group: "Tools" },
-      { href: "/workspace", label: "2. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
+      { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
 
       // Growth — strategy first, then execution
       { href: "/leadership", label: "1. Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
