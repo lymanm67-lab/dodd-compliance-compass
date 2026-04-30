@@ -482,7 +482,7 @@ export function PricingSection() {
                         </motion.div>
                       </AnimatePresence>
                       
-                      {key !== "enterprise" && isAnnual && !isFoundingPromo && (
+                      {isAnnual && !isFoundingPromo && (
                         <motion.p
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
@@ -492,7 +492,7 @@ export function PricingSection() {
                         </motion.p>
                       )}
                       
-                      {key !== "enterprise" && isFoundingPromo && (
+                      {isFoundingPromo && (
                         <motion.p
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
