@@ -114,8 +114,14 @@ export function VendorPartnersCallout() {
                       <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
                         <Icon className={`h-5 w-5 ${partner.iconColor}`} />
                       </div>
-                      <div>
+                      <div className="flex-1 min-w-0">
                         <h3 className="font-semibold text-foreground text-base">{partner.title}</h3>
+                        <Badge
+                          variant="outline"
+                          className={`mt-1 text-[10px] font-medium ${INTEGRATION_STYLES[partner.integration]}`}
+                        >
+                          {partner.integration}
+                        </Badge>
                       </div>
                     </div>
                     <p className="text-xs text-muted-foreground mb-2">
