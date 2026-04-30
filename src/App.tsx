@@ -416,6 +416,7 @@ function AnimatedRoutes() {
                 <Route path="/billable-services" element={<BillableServicesPage />} />
                 <Route path="/forms-walkthrough" element={<FormsWalkthroughPage />} />
                 <Route path="/operations/forms" element={<OperationsFormsHubPage />} />
+                <Route path="/operations/forms/log" element={<OperationsFormsLogPage />} />
                 <Route path="/mui-reporting" element={<MUIReportingPage />} />
                 <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
                 <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
