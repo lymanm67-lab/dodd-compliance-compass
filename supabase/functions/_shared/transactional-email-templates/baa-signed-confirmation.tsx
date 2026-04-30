@@ -135,7 +135,9 @@ export const template = {
   displayName: 'BAA signed confirmation',
   previewData: {
     signerName: 'Jane Doe',
+    signerEmail: 'jane.doe@acmehcbs.com',
     agencyName: 'Acme HCBS Services LLC',
+    agreementId: 'baa_01HXYZ1234567890ABCDEF',
     signedAt: new Date().toISOString(),
     countersignedAt: new Date().toISOString(),
     countersignedBy: 'FocusOS — Focused Driven Compliance Advisors, LLC',
