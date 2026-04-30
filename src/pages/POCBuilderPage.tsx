@@ -8,7 +8,7 @@ import { POCBuilderWizard } from "@/components/poc/POCBuilderWizard";
 import { usePOCPlans } from "@/hooks/usePOCPlans";
 import { emptyPOC, type POCPlan } from "@/types/poc";
 import { exportPOCToPDF, exportPOCToDOCX } from "@/lib/pocExport";
-import { InlineLoadingState } from "@/components/InlineLoadingState";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 import { toast } from "sonner";
 
 export default function POCBuilderPage() {
