@@ -411,7 +411,8 @@ export default function ProfilePage() {
             </TabsContent>
 
             {/* Security Tab */}
-            <TabsContent value="security">
+            <TabsContent value="security" className="space-y-6">
+              <MFAEnrollmentCard />
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
