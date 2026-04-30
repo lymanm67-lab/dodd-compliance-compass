@@ -457,16 +457,7 @@ export function PricingSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                         >
-                          {key === "enterprise" ? (
-                            <>
-                              <span className="text-3xl font-display font-bold text-foreground">
-                                Contact Sales
-                              </span>
-                              <p className="text-xs text-muted-foreground mt-1">
-                                Custom quarterly &amp; annual plans for multi-location agencies
-                              </p>
-                            </>
-                          ) : isFoundingPromo ? (
+                          {isFoundingPromo ? (
                             <>
                               <span className="text-lg font-display text-muted-foreground line-through">
                                 ${getPrice(tier).toLocaleString()}
