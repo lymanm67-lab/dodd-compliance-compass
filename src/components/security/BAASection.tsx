@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FileSignature, Mail, Download, ShieldCheck, AlertCircle } from "lucide-react";
+import { FileSignature, Mail, ShieldCheck, AlertCircle, PenLine } from "lucide-react";
 import { motion } from "framer-motion";
+import { BAASignDialog } from "./BAASignDialog";
+import { BAAList } from "./BAAList";
+import { useAuth } from "@/hooks/useAuth";
 
 const BAA_COVERAGE = [
   "All Protected Health Information (PHI) entered, stored, or processed in FocusOS",
@@ -18,11 +22,12 @@ const BAA_OBLIGATIONS = [
 ];
 
 export function BAASection() {
+  const { user } = useAuth();
+  const [signOpen, setSignOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const baaEmail = "compliance@focusosapp.com";
-  const subject = encodeURIComponent("BAA Request — FocusOS");
-  const body = encodeURIComponent(
-    "Hi FocusOS Compliance Team,\n\nWe'd like to request a signed Business Associate Agreement (BAA).\n\nAgency / Provider Name:\nDODD / Medicaid Provider #:\nSigner Name & Title:\nSigner Email:\nNumber of Users / Locations:\n\nThanks!"
-  );
+  const subject = encodeURIComponent("BAA Question — FocusOS");
+  const body = encodeURIComponent("Hi FocusOS Compliance Team,\n\nI have a question about the Business Associate Agreement.\n\n");
 
   return (
     <motion.div
@@ -102,28 +107,46 @@ export function BAASection() {
             </div>
           </div>
 
-          {/* Actions */}
+          {/* Sign Now Actions */}
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button asChild className="bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700">
-              <a href={`mailto:${baaEmail}?subject=${subject}&body=${body}`}>
-                <Mail className="h-4 w-4 mr-2" />
-                Request Signed BAA
-              </a>
+            <Button
+              onClick={() => setSignOpen(true)}
+              disabled={!user}
+              className="bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700"
+            >
+              <PenLine className="h-4 w-4 mr-2" />
+              {user ? "Sign BAA Now" : "Sign in to Sign BAA"}
             </Button>
             <Button asChild variant="outline">
-              <a href="/legal/focusos-baa-template.pdf" target="_blank" rel="noopener noreferrer">
-                <Download className="h-4 w-4 mr-2" />
-                Download BAA Template
+              <a href={`mailto:${baaEmail}?subject=${subject}&body=${body}`}>
+                <Mail className="h-4 w-4 mr-2" />
+                Email Compliance Team
               </a>
             </Button>
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Most BAAs are countersigned within 1–2 business days. Enterprise customers receive a
-            pre-negotiated BAA as part of onboarding.
+            Self-signing is instant — your countersigned BAA PDF is generated, stored securely in your account, and emailed to you. Enterprise customers receive a pre-negotiated BAA as part of onboarding.
           </p>
+
+          {/* Signed BAAs list */}
+          {user && (
+            <section className="space-y-2 pt-2 border-t">
+              <h3 className="font-semibold text-sm flex items-center gap-2">
+                <FileSignature className="h-4 w-4 text-blue-600" />
+                Your Signed BAAs
+              </h3>
+              <BAAList refreshKey={refreshKey} />
+            </section>
+          )}
         </CardContent>
       </Card>
+
+      <BAASignDialog
+        open={signOpen}
+        onOpenChange={setSignOpen}
+        onSigned={() => setRefreshKey((k) => k + 1)}
+      />
     </motion.div>
   );
 }
