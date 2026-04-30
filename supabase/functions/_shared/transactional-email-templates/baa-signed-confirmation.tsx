@@ -9,7 +9,9 @@ const SITE_NAME = "FocusOS™"
 
 interface BaaSignedConfirmationProps {
   signerName?: string
+  signerEmail?: string
   agencyName?: string
+  agreementId?: string
   signedAt?: string
   countersignedAt?: string
   countersignedBy?: string
@@ -17,7 +19,9 @@ interface BaaSignedConfirmationProps {
 
 const BaaSignedConfirmationEmail = ({
   signerName,
+  signerEmail,
   agencyName,
+  agreementId,
   signedAt,
   countersignedAt,
   countersignedBy,
@@ -62,8 +66,10 @@ const BaaSignedConfirmationEmail = ({
 
           <Section style={highlightSection}>
             <Heading style={h2}>📄 Agreement Details</Heading>
+            {agreementId && <Text style={highlightText}><strong>Agreement ID:</strong> <span style={monoText}>{agreementId}</span></Text>}
             {agencyName && <Text style={highlightText}><strong>Covered Entity:</strong> {agencyName}</Text>}
             {signerName && <Text style={highlightText}><strong>Authorized Signer:</strong> {signerName}</Text>}
+            {signerEmail && <Text style={highlightText}><strong>Signer Email:</strong> {signerEmail}</Text>}
             <Text style={highlightText}><strong>Signed:</strong> {formattedDate}</Text>
             <Text style={highlightText}><strong>Business Associate:</strong> FocusOS (Focused Driven LLC)</Text>
             <Text style={highlightText}><strong>Countersigned by:</strong> {countersigner}</Text>
@@ -129,7 +135,9 @@ export const template = {
   displayName: 'BAA signed confirmation',
   previewData: {
     signerName: 'Jane Doe',
+    signerEmail: 'jane.doe@acmehcbs.com',
     agencyName: 'Acme HCBS Services LLC',
+    agreementId: 'baa_01HXYZ1234567890ABCDEF',
     signedAt: new Date().toISOString(),
     countersignedAt: new Date().toISOString(),
     countersignedBy: 'FocusOS — Focused Driven Compliance Advisors, LLC',
@@ -157,3 +165,4 @@ const footer = { fontSize: '12px', color: '#9ca3af', margin: '0 0 4px' }
 const countersignBanner = { backgroundColor: '#ecfdf5', borderRadius: '12px', padding: '16px 20px', margin: '0 0 24px', borderLeft: '4px solid #10b981', textAlign: 'center' as const }
 const countersignBadge = { fontSize: '13px', fontWeight: '800' as const, color: '#065f46', letterSpacing: '1.5px', margin: '0 0 6px' }
 const countersignDetail = { fontSize: '13px', color: '#065f46', lineHeight: '1.5', margin: '0' }
+const monoText = { fontFamily: "'SF Mono', Menlo, Consolas, monospace", fontSize: '13px', color: '#1e3a8a', backgroundColor: '#e0e7ff', padding: '1px 6px', borderRadius: '4px' }

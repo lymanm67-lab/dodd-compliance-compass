@@ -134,7 +134,9 @@ export function BAASignDialog({ open, onOpenChange, onSigned }: Props) {
             idempotencyKey: `baa-signed-${inserted.id}`,
             templateData: {
               signerName: form.signerName,
+              signerEmail: form.signerEmail,
               agencyName: form.agencyName,
+              agreementId: inserted.id,
               signedAt: signedAt.toISOString(),
               countersignedAt: signedAt.toISOString(),
               countersignedBy: "FocusOS — Focused Driven Compliance Advisors, LLC",
