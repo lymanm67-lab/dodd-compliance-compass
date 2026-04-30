@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { HIPAAReadinessCard } from "@/components/security/HIPAAReadinessCard";
 import { BAASection } from "@/components/security/BAASection";
 import { SOC2TestRunnerSection } from "@/components/security/SOC2TestRunnerSection";
+import { WhoCanSeeYourDataCard } from "@/components/security/WhoCanSeeYourDataCard";
 
 const SOC2_CATEGORIES = [
   {
