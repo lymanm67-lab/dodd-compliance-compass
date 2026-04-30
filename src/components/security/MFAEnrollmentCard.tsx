@@ -69,7 +69,7 @@ export function MFAEnrollmentCard() {
     } catch (e: any) {
       const msg = e?.message || "Failed to start MFA enrollment";
       if (/MFA.*disabled|not.*enabled|factor.*not.*enabled/i.test(msg)) {
-        toast.error("TOTP isn't enabled at the project level yet. An admin must enable it in Cloud → Users → Auth Settings.");
+        toast.error("Authenticator enrollment is ready here, but this backend does not currently expose a TOTP enable switch in Cloud.");
       } else {
         toast.error(msg);
       }
