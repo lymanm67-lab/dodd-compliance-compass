@@ -56,30 +56,43 @@ serve(async (req) => {
       customer: customer.id,
       status: "all",
       limit: 10,
-      expand: ["data.items.data.price.product"],
     });
 
-    const subscriptions = subs.data.map((s) => {
-      const item = s.items.data[0];
-      const price = item?.price as Stripe.Price | undefined;
-      const product = price?.product as Stripe.Product | undefined;
-      return {
-        id: s.id,
-        status: s.status,
-        cancel_at_period_end: s.cancel_at_period_end,
-        current_period_end: s.current_period_end
-          ? new Date(s.current_period_end * 1000).toISOString()
-          : null,
-        plan_name:
-          (typeof product === "object" && product?.name) ||
-          price?.nickname ||
-          "Unknown plan",
-        amount: price?.unit_amount ?? 0,
-        currency: (price?.currency ?? "usd").toUpperCase(),
-        interval: price?.recurring?.interval ?? "one_time",
-        interval_count: price?.recurring?.interval_count ?? 1,
-      };
-    });
+    // Fetch products separately to avoid Stripe's 4-level expand limit
+    const productCache = new Map<string, Stripe.Product>();
+    const subscriptions = await Promise.all(
+      subs.data.map(async (s) => {
+        const item = s.items.data[0];
+        const price = item?.price as Stripe.Price | undefined;
+        let productName: string | undefined;
+        const productId = typeof price?.product === "string" ? price.product : price?.product?.id;
+        if (productId) {
+          let product = productCache.get(productId);
+          if (!product) {
+            try {
+              product = await stripe.products.retrieve(productId);
+              productCache.set(productId, product);
+            } catch (_e) {
+              product = undefined;
+            }
+          }
+          productName = product?.name;
+        }
+        return {
+          id: s.id,
+          status: s.status,
+          cancel_at_period_end: s.cancel_at_period_end,
+          current_period_end: s.current_period_end
+            ? new Date(s.current_period_end * 1000).toISOString()
+            : null,
+          plan_name: productName || price?.nickname || "Unknown plan",
+          amount: price?.unit_amount ?? 0,
+          currency: (price?.currency ?? "usd").toUpperCase(),
+          interval: price?.recurring?.interval ?? "one_time",
+          interval_count: price?.recurring?.interval_count ?? 1,
+        };
+      })
+    );
 
     return new Response(
       JSON.stringify({
