@@ -438,6 +438,16 @@ export function PricingSection() {
                     {tier.tagline && (
                       <p className="text-xs text-muted-foreground">{tier.tagline}</p>
                     )}
+
+                    {TIER_SEATS[key] && (
+                      <div className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-medium w-fit">
+                        <Users className="h-3 w-3" />
+                        {TIER_SEATS[key]}
+                        {key !== "enterprise" && (
+                          <span className="text-muted-foreground font-normal">· +$25/seat/mo</span>
+                        )}
+                      </div>
+                    )}
                     
                     <div className="mt-2">
                       <AnimatePresence mode="wait">
