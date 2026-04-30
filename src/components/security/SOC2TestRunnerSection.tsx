@@ -33,7 +33,7 @@ export function SOC2TestRunnerSection() {
     } else {
       // Keep only latest run per control
       const byControl = new Map<string, TestRunRow>();
-      for (const row of (data ?? []) as TestRunRow[]) {
+      for (const row of (data ?? []) as unknown as TestRunRow[]) {
         if (!byControl.has(row.control_id)) byControl.set(row.control_id, row);
       }
       setLatestPerControl(Array.from(byControl.values()));
