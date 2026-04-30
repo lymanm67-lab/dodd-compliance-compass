@@ -31,6 +31,34 @@ export function BAASection() {
   const subject = encodeURIComponent("BAA Question — FocusOS");
   const body = encodeURIComponent("Hi FocusOS Compliance Team,\n\nI have a question about the Business Associate Agreement.\n\n");
 
+  const handleDownloadBlank = async () => {
+    try {
+      const blob = await generateBAAPdf({
+        agencyName: "[Provider Agency Name]",
+        signerName: "[Authorized Signer Name]",
+        signerTitle: "[Title]",
+        signerEmail: "[email@agency.com]",
+        agencyAddress: "[Agency Address]",
+        signatureMethod: "typed",
+        signatureData: "[Sign here]",
+        signedAt: new Date(),
+        templateVersion: "v1.0-template",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `FocusOS-BAA-Template-${new Date().toISOString().slice(0, 10)}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success("Blank BAA downloaded for review");
+    } catch (e) {
+      console.error(e);
+      toast.error("Failed to generate BAA PDF");
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
