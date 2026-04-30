@@ -381,7 +381,7 @@ export default function AdLandingPage() {
                     className="gap-2 bg-gradient-to-r from-purple-500 to-violet-600 hover:from-purple-600 hover:to-violet-700 text-white shadow-lg shadow-purple-500/30"
                   >
                     <Star className="w-5 h-5" />
-                    Get Agency Plan — $149/mo
+                    Get Agency Plan — $1,467/quarter
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
