@@ -16,6 +16,7 @@ import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 import { Badge } from "@/components/ui/badge";
 import { Shield, Loader2, BarChart3, Table2, MapPin } from "lucide-react";
+import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { toast } from "sonner";
@@ -131,6 +132,9 @@ export default function PricingPage() {
         <FoundingMemberBonuses />
         
         {/* 4. Pricing Cards — Make your choice */}
+        <div className="flex justify-center mb-4">
+          <HIPAATrustBadge />
+        </div>
         <PricingSection />
         
         {/* 4b. Vendor Partner Network — clarify what "networking" actually means */}

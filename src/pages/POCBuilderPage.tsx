@@ -9,6 +9,7 @@ import { usePOCPlans } from "@/hooks/usePOCPlans";
 import { emptyPOC, type POCPlan } from "@/types/poc";
 import { exportPOCToPDF, exportPOCToDOCX } from "@/lib/pocExport";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
+import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 import { toast } from "sonner";
 
 export default function POCBuilderPage() {
@@ -55,6 +56,10 @@ export default function POCBuilderPage() {
         <Button onClick={() => setEditing(emptyPOC())} className="gap-2">
           <Plus className="h-4 w-4" /> New POC
         </Button>
+      </div>
+
+      <div className="mb-6 flex justify-center sm:justify-start">
+        <HIPAATrustBadge />
       </div>
 
       <Card>

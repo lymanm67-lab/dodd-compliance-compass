@@ -8,6 +8,7 @@ import { IndividualsManager } from "@/components/ehr/IndividualsManager";
 import { CarePlansManager } from "@/components/ehr/CarePlansManager";
 import { ProgressNotesManager } from "@/components/ehr/ProgressNotesManager";
 import { AssessmentsManager } from "@/components/ehr/AssessmentsManager";
+import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 import { useAuth } from "@/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 
@@ -43,6 +44,9 @@ export default function EHRPage() {
           <p className="text-xs sm:text-sm text-muted-foreground">
             Care plans, progress notes, and assessments
           </p>
+          <div className="mt-3 flex justify-center sm:justify-start">
+            <HIPAATrustBadge />
+          </div>
         </div>
 
         {/* Numbered Start Here stepper */}

@@ -6,6 +6,7 @@ import { IncidentReportingWorkflow } from "@/components/compliance/IncidentRepor
 import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
 import { IncidentReportingTTSGuide } from "@/components/incident/IncidentReportingTTSGuide";
+import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 
 export default function IncidentReportingPage() {
   const { hasFeatureAccess } = useSubscription();
@@ -33,6 +34,9 @@ export default function IncidentReportingPage() {
               <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                 Step-by-step MUI workflow per Ohio DODD
               </p>
+              <div className="mt-3 flex justify-center sm:justify-start">
+                <HIPAATrustBadge />
+              </div>
             </div>
           </div>
 

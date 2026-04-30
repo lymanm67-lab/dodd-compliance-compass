@@ -207,6 +207,7 @@ const ReportBuilderPage = lazy(() => import("./pages/ReportBuilderPage"));
 const ReferralManagementPage = lazy(() => import("./pages/ReferralManagementPage"));
 const RouteOptimizationPage = lazy(() => import("./pages/RouteOptimizationPage"));
 const SecurityCompliancePage = lazy(() => import("./pages/SecurityCompliancePage"));
+const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage"));
 const APIDocumentationPage = lazy(() => import("./pages/APIDocumentationPage"));
 const OfflineManagementPage = lazy(() => import("./pages/OfflineManagementPage"));
 const MultiStateHubPage = lazy(() => import("./pages/MultiStateHubPage"));
@@ -444,6 +445,7 @@ function AnimatedRoutes() {
                 <Route path="/referral-management" element={<ReferralManagementPage />} />
                 <Route path="/route-optimization" element={<RouteOptimizationPage />} />
                 <Route path="/security-compliance" element={<SecurityCompliancePage />} />
+                <Route path="/integrations" element={<IntegrationsPage />} />
                 <Route path="/api-docs" element={<APIDocumentationPage />} />
                 <Route path="/offline-management" element={<OfflineManagementPage />} />
                 <Route path="/multi-state" element={<MultiStateHubPage />} />
