@@ -66,8 +66,10 @@ const BaaSignedConfirmationEmail = ({
 
           <Section style={highlightSection}>
             <Heading style={h2}>📄 Agreement Details</Heading>
+            {agreementId && <Text style={highlightText}><strong>Agreement ID:</strong> <span style={monoText}>{agreementId}</span></Text>}
             {agencyName && <Text style={highlightText}><strong>Covered Entity:</strong> {agencyName}</Text>}
             {signerName && <Text style={highlightText}><strong>Authorized Signer:</strong> {signerName}</Text>}
+            {signerEmail && <Text style={highlightText}><strong>Signer Email:</strong> {signerEmail}</Text>}
             <Text style={highlightText}><strong>Signed:</strong> {formattedDate}</Text>
             <Text style={highlightText}><strong>Business Associate:</strong> FocusOS (Focused Driven LLC)</Text>
             <Text style={highlightText}><strong>Countersigned by:</strong> {countersigner}</Text>
