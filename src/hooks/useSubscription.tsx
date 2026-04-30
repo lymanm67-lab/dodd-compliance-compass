@@ -300,7 +300,7 @@ export const SUBSCRIPTION_TIERS: Record<string, {
       "Family Portal",
       "Full HR Hub Access",
       "Vendor Partner Network (Payroll, MCO, Insurance, Lending)",
-      "Assessment History",
+      "Audit Readiness History",
     ],
   },
   enterprise: {
