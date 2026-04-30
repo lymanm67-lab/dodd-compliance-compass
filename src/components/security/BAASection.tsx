@@ -22,11 +22,12 @@ const BAA_OBLIGATIONS = [
 ];
 
 export function BAASection() {
+  const { user } = useAuth();
+  const [signOpen, setSignOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const baaEmail = "compliance@focusosapp.com";
-  const subject = encodeURIComponent("BAA Request — FocusOS");
-  const body = encodeURIComponent(
-    "Hi FocusOS Compliance Team,\n\nWe'd like to request a signed Business Associate Agreement (BAA).\n\nAgency / Provider Name:\nDODD / Medicaid Provider #:\nSigner Name & Title:\nSigner Email:\nNumber of Users / Locations:\n\nThanks!"
-  );
+  const subject = encodeURIComponent("BAA Question — FocusOS");
+  const body = encodeURIComponent("Hi FocusOS Compliance Team,\n\nI have a question about the Business Associate Agreement.\n\n");
 
   return (
     <motion.div
