@@ -11,15 +11,31 @@ interface BaaSignedConfirmationProps {
   signerName?: string
   agencyName?: string
   signedAt?: string
+  countersignedAt?: string
+  countersignedBy?: string
 }
 
-const BaaSignedConfirmationEmail = ({ signerName, agencyName, signedAt }: BaaSignedConfirmationProps) => {
-  const formattedDate = signedAt
-    ? new Date(signedAt).toLocaleString('en-US', {
-        dateStyle: 'long',
-        timeStyle: 'short',
-      })
-    : 'Today'
+const BaaSignedConfirmationEmail = ({
+  signerName,
+  agencyName,
+  signedAt,
+  countersignedAt,
+  countersignedBy,
+}: BaaSignedConfirmationProps) => {
+  const fmt = (iso?: string) =>
+    iso
+      ? new Date(iso).toLocaleString('en-US', {
+          dateStyle: 'long',
+          timeStyle: 'short',
+          timeZoneName: 'short',
+        })
+      : 'Today'
+
+  const formattedDate = fmt(signedAt)
+  // BAA is auto-countersigned by FocusOS at the moment of signing.
+  const countersignIso = countersignedAt ?? signedAt
+  const formattedCountersignDate = fmt(countersignIso)
+  const countersigner = countersignedBy ?? 'FocusOS — Focused Driven Compliance Advisors, LLC'
 
   return (
     <Html lang="en" dir="ltr">
