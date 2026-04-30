@@ -147,6 +147,10 @@ export function BAASection() {
               <PenLine className="h-4 w-4 mr-2" />
               {user ? "Sign BAA Now" : "Sign in to Sign BAA"}
             </Button>
+            <Button onClick={handleDownloadBlank} variant="outline">
+              <Download className="h-4 w-4 mr-2" />
+              Download Blank BAA
+            </Button>
             <Button asChild variant="outline">
               <a href={`mailto:${baaEmail}?subject=${subject}&body=${body}`}>
                 <Mail className="h-4 w-4 mr-2" />
