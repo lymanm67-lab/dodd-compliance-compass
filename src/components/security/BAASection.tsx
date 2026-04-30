@@ -75,7 +75,7 @@ export function BAASection() {
               <div>
                 <CardTitle className="flex items-center gap-2 flex-wrap">
                   Business Associate Agreement (BAA)
-                  <Badge className="bg-blue-600 hover:bg-blue-600 text-white">Available on Request</Badge>
+                  <Badge className="bg-blue-600 hover:bg-blue-600 text-white">Self-Serve · Download or Sign</Badge>
                 </CardTitle>
                 <CardDescription className="mt-1">
                   Required under HIPAA whenever a vendor handles PHI on a covered entity&apos;s behalf.
