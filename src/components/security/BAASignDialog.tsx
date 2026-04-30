@@ -136,6 +136,8 @@ export function BAASignDialog({ open, onOpenChange, onSigned }: Props) {
               signerName: form.signerName,
               agencyName: form.agencyName,
               signedAt: signedAt.toISOString(),
+              countersignedAt: signedAt.toISOString(),
+              countersignedBy: "FocusOS — Focused Driven Compliance Advisors, LLC",
             },
           },
         });

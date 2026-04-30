@@ -11,15 +11,31 @@ interface BaaSignedConfirmationProps {
   signerName?: string
   agencyName?: string
   signedAt?: string
+  countersignedAt?: string
+  countersignedBy?: string
 }
 
-const BaaSignedConfirmationEmail = ({ signerName, agencyName, signedAt }: BaaSignedConfirmationProps) => {
-  const formattedDate = signedAt
-    ? new Date(signedAt).toLocaleString('en-US', {
-        dateStyle: 'long',
-        timeStyle: 'short',
-      })
-    : 'Today'
+const BaaSignedConfirmationEmail = ({
+  signerName,
+  agencyName,
+  signedAt,
+  countersignedAt,
+  countersignedBy,
+}: BaaSignedConfirmationProps) => {
+  const fmt = (iso?: string) =>
+    iso
+      ? new Date(iso).toLocaleString('en-US', {
+          dateStyle: 'long',
+          timeStyle: 'short',
+          timeZoneName: 'short',
+        })
+      : 'Today'
+
+  const formattedDate = fmt(signedAt)
+  // BAA is auto-countersigned by FocusOS at the moment of signing.
+  const countersignIso = countersignedAt ?? signedAt
+  const formattedCountersignDate = fmt(countersignIso)
+  const countersigner = countersignedBy ?? 'FocusOS — Focused Driven Compliance Advisors, LLC'
 
   return (
     <Html lang="en" dir="ltr">
@@ -48,9 +64,18 @@ const BaaSignedConfirmationEmail = ({ signerName, agencyName, signedAt }: BaaSig
             <Heading style={h2}>📄 Agreement Details</Heading>
             {agencyName && <Text style={highlightText}><strong>Covered Entity:</strong> {agencyName}</Text>}
             {signerName && <Text style={highlightText}><strong>Authorized Signer:</strong> {signerName}</Text>}
-            <Text style={highlightText}><strong>Business Associate:</strong> FocusOS (Focused Driven LLC)</Text>
             <Text style={highlightText}><strong>Signed:</strong> {formattedDate}</Text>
-            <Text style={highlightText}><strong>Status:</strong> Active & Countersigned</Text>
+            <Text style={highlightText}><strong>Business Associate:</strong> FocusOS (Focused Driven LLC)</Text>
+            <Text style={highlightText}><strong>Countersigned by:</strong> {countersigner}</Text>
+            <Text style={highlightText}><strong>Countersigned at:</strong> {formattedCountersignDate}</Text>
+          </Section>
+
+          <Section style={countersignBanner}>
+            <Text style={countersignBadge}>✅ COUNTERSIGNED</Text>
+            <Text style={countersignDetail}>
+              FocusOS executed its counter-signature on <strong>{formattedCountersignDate}</strong>.
+              The agreement is fully executed and in force as of this timestamp.
+            </Text>
           </Section>
 
           <Section style={stepSection}>
@@ -106,6 +131,8 @@ export const template = {
     signerName: 'Jane Doe',
     agencyName: 'Acme HCBS Services LLC',
     signedAt: new Date().toISOString(),
+    countersignedAt: new Date().toISOString(),
+    countersignedBy: 'FocusOS — Focused Driven Compliance Advisors, LLC',
   },
 } satisfies TemplateEntry
 
@@ -127,3 +154,6 @@ const stepText = { fontSize: '14px', color: '#374151', lineHeight: '1.6', margin
 const complianceNotice = { backgroundColor: '#fffbeb', borderRadius: '8px', padding: '14px 16px', margin: '0 0 20px', borderLeft: '4px solid #f59e0b' }
 const complianceText = { fontSize: '12px', color: '#78350f', lineHeight: '1.5', margin: '0' }
 const footer = { fontSize: '12px', color: '#9ca3af', margin: '0 0 4px' }
+const countersignBanner = { backgroundColor: '#ecfdf5', borderRadius: '12px', padding: '16px 20px', margin: '0 0 24px', borderLeft: '4px solid #10b981', textAlign: 'center' as const }
+const countersignBadge = { fontSize: '13px', fontWeight: '800' as const, color: '#065f46', letterSpacing: '1.5px', margin: '0 0 6px' }
+const countersignDetail = { fontSize: '13px', color: '#065f46', lineHeight: '1.5', margin: '0' }
