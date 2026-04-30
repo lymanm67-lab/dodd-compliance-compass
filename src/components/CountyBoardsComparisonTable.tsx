@@ -136,7 +136,7 @@ export function CountyBoardsComparisonTable() {
                     <Badge variant="outline" className="border-[hsl(var(--traffic-green))]/50 text-[hsl(var(--traffic-green))] text-[10px] sm:text-xs whitespace-nowrap">
                       Free
                     </Badge>
-                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$0/mo</span>
+                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">Free</span>
                   </div>
                 </TableHead>
                 <TableHead className="text-center bg-muted/50 min-w-[90px] sm:min-w-[120px]">
