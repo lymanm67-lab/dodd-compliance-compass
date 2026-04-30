@@ -107,28 +107,46 @@ export function BAASection() {
             </div>
           </div>
 
-          {/* Actions */}
+          {/* Sign Now Actions */}
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button asChild className="bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700">
-              <a href={`mailto:${baaEmail}?subject=${subject}&body=${body}`}>
-                <Mail className="h-4 w-4 mr-2" />
-                Request Signed BAA
-              </a>
+            <Button
+              onClick={() => setSignOpen(true)}
+              disabled={!user}
+              className="bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700"
+            >
+              <PenLine className="h-4 w-4 mr-2" />
+              {user ? "Sign BAA Now" : "Sign in to Sign BAA"}
             </Button>
             <Button asChild variant="outline">
-              <a href="/legal/focusos-baa-template.pdf" target="_blank" rel="noopener noreferrer">
-                <Download className="h-4 w-4 mr-2" />
-                Download BAA Template
+              <a href={`mailto:${baaEmail}?subject=${subject}&body=${body}`}>
+                <Mail className="h-4 w-4 mr-2" />
+                Email Compliance Team
               </a>
             </Button>
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Most BAAs are countersigned within 1–2 business days. Enterprise customers receive a
-            pre-negotiated BAA as part of onboarding.
+            Self-signing is instant — your countersigned BAA PDF is generated, stored securely in your account, and emailed to you. Enterprise customers receive a pre-negotiated BAA as part of onboarding.
           </p>
+
+          {/* Signed BAAs list */}
+          {user && (
+            <section className="space-y-2 pt-2 border-t">
+              <h3 className="font-semibold text-sm flex items-center gap-2">
+                <FileSignature className="h-4 w-4 text-blue-600" />
+                Your Signed BAAs
+              </h3>
+              <BAAList refreshKey={refreshKey} />
+            </section>
+          )}
         </CardContent>
       </Card>
+
+      <BAASignDialog
+        open={signOpen}
+        onOpenChange={setSignOpen}
+        onSigned={() => setRefreshKey((k) => k + 1)}
+      />
     </motion.div>
   );
 }
