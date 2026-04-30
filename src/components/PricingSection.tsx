@@ -540,16 +540,7 @@ export function PricingSection() {
                       </ul>
                     </TooltipProvider>
                     
-                    {key === "enterprise" ? (
-                      <Button 
-                        variant={isPopular ? "default" : "outline"}
-                        className="w-full gap-2"
-                        onClick={scrollToContact}
-                      >
-                        Contact Sales
-                        <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    ) : isCurrent ? (
+                    {isCurrent ? (
                       <Button 
                         variant="outline" 
                         className="w-full"
