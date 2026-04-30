@@ -93,14 +93,15 @@ export default function SecurityCompliancePage() {
   return (
     <TooltipProvider delayDuration={200}>
     <div className="container mx-auto py-6 space-y-6">
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 flex-wrap">
         <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
           <ArrowLeft className="h-5 w-5" />
         </Button>
-        <div>
+        <div className="flex-1 min-w-0">
           <h1 className="text-3xl font-bold tracking-tight">Security & Compliance</h1>
           <p className="text-muted-foreground">HIPAA safeguards, BAA, and SOC 2 Type II readiness</p>
         </div>
+        <ShareWithAuditorButton />
       </div>
 
       {/* HIPAA: 100% — the framework that legally matters for PHI */}
