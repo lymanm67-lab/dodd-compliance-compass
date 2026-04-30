@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Check, Star, Zap, Crown, ArrowRight, X, Calculator, TrendingUp, Clock, DollarSign, Award, Loader2, Building2, Rocket } from "lucide-react";
+import { Check, Star, Zap, Crown, ArrowRight, X, Calculator, TrendingUp, Clock, DollarSign, Award, Loader2, Building2, Rocket, Users, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSubscription, SUBSCRIPTION_TIERS, SubscriptionTier } from "@/hooks/useSubscription";
 import { useAuth } from "@/hooks/useAuth";
@@ -13,6 +14,52 @@ import { toast } from "sonner";
 import bestOfBestAward from "@/assets/best-of-best-award.png";
 import { FoundingMemberBanner } from "@/components/pricing/FoundingMemberBanner";
 import { isFoundingPromoActive, getFoundingPromoExpiry } from "@/hooks/useFoundingMember";
+
+// Plain-English explanation shown on hover for every feature checkmark.
+const FEATURE_EXPLANATIONS: Record<string, string> = {
+  "Operations Assessment": "One-time guided review of your agency's day-to-day operations with a readiness score.",
+  "Daily/Weekly Checklists": "Pre-built compliance checklists your staff complete each shift and week.",
+  "Warning Indicators": "Live red/yellow/green flags that surface compliance risks before an audit catches them.",
+  "Static compliance resources": "Library of OAC rules, policy templates, and reference docs you can search anytime.",
+  "Loan Provider Integration": "Direct connection to vetted small-business lenders for working capital and SBA loans.",
+  "Everything in Starter": "Includes every feature listed in the Starter plan.",
+  "EVV Mobile Clock-In": "GPS-verified electronic visit verification on staff phones — DODD-compliant out of the box.",
+  "County Board Tracker": "Tracks every county board contact, referral, and follow-up across all 88 Ohio counties.",
+  "Compliance Reminders": "Automatic email/SMS reminders for renewals, trainings, MUI deadlines, and audits.",
+  "Quarterly/Annual Cycles": "Pre-scheduled quarterly reviews and annual compliance cycles with auto-generated tasks.",
+  "Weekly Huddle Agendas": "Auto-built weekly staff meeting agendas with last week's metrics and this week's priorities.",
+  "Everything in Growth": "Includes every feature listed in the Growth plan.",
+  "837P Claims Automation": "Generates and submits 837P Medicaid claims directly — no clearinghouse fees.",
+  "MCO Claim Submission": "Submit claims to all 6 Ohio MCOs (CareSource, Molina, etc.) from one screen.",
+  "Staff Retention Dashboard": "Live turnover, wage, and engagement metrics with at-risk staff alerts.",
+  "Full Audit Scenarios": "Unlimited Mock Audits across all 20+ OAC categories with instant scoring.",
+  "PDF/Print Exports": "Export any report, checklist, or audit packet as a branded PDF for surveyors.",
+  "Basic HR Hub": "Staff records, training tracking, and document storage for up to 25 employees.",
+  "Everything in Professional": "Includes every feature listed in the Professional plan.",
+  "Revenue Forecasting": "12-month cash flow projections based on your authorizations, units, and denial rates.",
+  "Legal Document Templates": "Attorney-reviewed contracts, NDAs, and HR templates ready to customize.",
+  "Family Portal": "Secure portal where families view their loved one's care plan, notes, and schedules.",
+  "Full HR Hub Access": "Unlimited staff, org charts, PTO, performance reviews, and OIG/SAM exclusion screening.",
+  "Vendor Partner Network (Payroll, MCO, Insurance, Lending)": "Curated directory of pre-vetted partners — direct intros, no cold outreach. (OAuth sync coming Q3.)",
+  "Audit Readiness History": "Saved scores from every Mock Audit, Site Visit Prep, and Snapshot — staff readiness and trend lines included.",
+  "Everything in Agency": "Includes every feature listed in the Agency plan.",
+  "Buyer Marketplace": "List your agency for acquisition — connects you with vetted private equity and strategic buyers.",
+  "Payroll Integration": "Two-way OAuth sync with QuickBooks Payroll and Gusto — hours flow in, paychecks flow out.",
+  "Teams & Collaboration": "Multi-location team workspaces, shared dashboards, and cross-site reporting.",
+  "Command Dashboard": "Executive view rolling up KPIs across every location, department, and program.",
+  "Priority Support": "Same-day email response and a dedicated Slack channel with our compliance team.",
+  "White-Label Options": "Replace FocusOS branding with your own for family portals and partner-facing reports.",
+  "API Access": "REST API + webhooks to push data into your data warehouse, BI tools, or custom apps.",
+};
+
+// Seats included per tier (additional seats: $25/seat/month).
+const TIER_SEATS: Record<string, string> = {
+  starter: "1 user",
+  growth: "1 user",
+  professional: "6 users included",
+  agency: "3 users included",
+  enterprise: "Unlimited users",
+};
 
 const tierIcons = {
   starter: Zap,
