@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FileSignature, Mail, ShieldCheck, AlertCircle, PenLine } from "lucide-react";
+import { FileSignature, Mail, ShieldCheck, AlertCircle, PenLine, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { BAASignDialog } from "./BAASignDialog";
 import { BAAList } from "./BAAList";
 import { useAuth } from "@/hooks/useAuth";
+import { generateBAAPdf } from "@/lib/baa/generateBAAPdf";
+import { toast } from "sonner";
 
 const BAA_COVERAGE = [
   "All Protected Health Information (PHI) entered, stored, or processed in FocusOS",
