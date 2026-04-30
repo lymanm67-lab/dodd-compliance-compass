@@ -90,11 +90,26 @@ export default function OperationsFormsLogPage() {
   const [search, setSearch] = useState("");
   const [sortAsc, setSortAsc] = useState(false);
   const [viewing, setViewing] = useState<SubmissionRow | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     let mounted = true;
     (async () => {
       setLoading(true);
+
+      // Detect admin role for visibility banner (RLS still enforces actual scope)
+      let admin = false;
+      if (user) {
+        const { data: roleData } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", user.id)
+          .eq("role", "admin")
+          .maybeSingle();
+        admin = !!roleData;
+      }
+      if (mounted) setIsAdmin(admin);
+
       const { data, error } = await supabase
         .from("form_submissions")
         .select("*")
@@ -159,13 +174,25 @@ export default function OperationsFormsLogPage() {
             <Badge variant="outline" className="gap-1">
               <FileText className="h-3 w-3" /> Audit Log
             </Badge>
+            <Badge
+              variant="outline"
+              className={
+                isAdmin
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                  : "bg-blue-50 text-blue-700 border-blue-300"
+              }
+            >
+              {isAdmin ? "Admin view — all staff submissions" : "Your submissions only"}
+            </Badge>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
             Forms Submission Log
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2 max-w-3xl">
-            Every electronic submission, immutable and timestamped. Filter by period and category to
-            prep for surveyors.
+            Every electronic submission, immutable and timestamped.{" "}
+            {isAdmin
+              ? "You're viewing all staff submissions across your agency."
+              : "Staff see their own; QA Lead and Admin roles see all."}
           </p>
         </section>
 

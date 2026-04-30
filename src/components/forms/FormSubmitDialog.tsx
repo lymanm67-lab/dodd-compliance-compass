@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import {
@@ -27,6 +27,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import type { OperationsFormDef } from "@/config/operationsFormsRegistry";
 import { SignaturePad } from "@/components/forms/SignaturePad";
+import { useFormSubmissionDefaults } from "@/hooks/useFormSubmissionDefaults";
 
 interface Props {
   form: OperationsFormDef | null;
@@ -37,14 +38,27 @@ interface Props {
 
 export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Props) {
   const { user } = useAuth();
+  const defaults = useFormSubmissionDefaults();
   const [submitting, setSubmitting] = useState(false);
   const [values, setValues] = useState<Record<string, any>>({});
   const [supervisorEmail, setSupervisorEmail] = useState("");
   const [supervisorName, setSupervisorName] = useState("");
-  const [submittedByName, setSubmittedByName] = useState(
-    user?.user_metadata?.full_name || user?.email?.split("@")[0] || ""
-  );
+  const [submittedByName, setSubmittedByName] = useState("");
+  const [agencyName, setAgencyName] = useState("");
   const [signature, setSignature] = useState<string | null>(null);
+
+  // Auto-fill once defaults arrive AND when dialog opens (only if fields are blank)
+  useEffect(() => {
+    if (!defaults.loaded || !open) return;
+    setSubmittedByName((prev) => prev || defaults.submitterName);
+    setSupervisorName((prev) => prev || defaults.supervisorName);
+    setSupervisorEmail((prev) => prev || defaults.supervisorEmail);
+    setAgencyName((prev) => prev || defaults.agencyName);
+    setValues((prev) => ({
+      _submitted_date: prev._submitted_date || new Date().toISOString().slice(0, 10),
+      ...prev,
+    }));
+  }, [defaults, open]);
 
   if (!form) return null;
 
@@ -95,7 +109,7 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
         supervisor_email: supervisorEmail || null,
         supervisor_name: supervisorName || null,
         individual_served: values.individual_served || null,
-        payload: values,
+        payload: { ...values, _agency_name: agencyName || null },
         signature_data_url: signature,
         submitted_at: submittedAt,
         email_status: supervisorEmail ? "pending" : "skipped",
@@ -186,7 +200,12 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Submitter & supervisor */}
+          {defaults.loaded && (defaults.agencyName || defaults.submitterName) && (
+            <div className="text-[11px] text-muted-foreground bg-emerald-50 border border-emerald-200 rounded px-2 py-1">
+              ✓ Auto-filled from your agency profile — edit any field as needed
+            </div>
+          )}
+          {/* Submitter, agency & supervisor */}
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -203,7 +222,16 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
               />
             </div>
             <div>
-              <Label htmlFor="_supervisor_name" className="text-xs">Supervisor Name</Label>
+              <Label htmlFor="_agency" className="text-xs">Agency</Label>
+              <Input
+                id="_agency"
+                value={agencyName}
+                onChange={(e) => setAgencyName(e.target.value)}
+                placeholder="Your agency name"
+                className="mt-1"
+              />
+            </div>
+            <div>
               <Input
                 id="_supervisor_name"
                 value={supervisorName}
