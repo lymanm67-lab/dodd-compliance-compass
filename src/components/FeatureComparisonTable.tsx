@@ -76,10 +76,10 @@ const FEATURES: Feature[] = [
 
 const TIER_INFO = [
   { id: "free", name: "Free", price: "$0", icon: Zap, color: "text-muted-foreground" },
-  { id: "growth", name: "Growth", price: "$69/mo", icon: Star, color: "text-primary" },
-  { id: "professional", name: "Professional", price: "$129/mo", icon: Sparkles, color: "text-primary", popular: true },
-  { id: "agency", name: "Agency", price: "$179/mo", icon: Crown, color: "text-accent" },
-  { id: "enterprise", name: "Enterprise", price: "$449/mo", icon: Building2, color: "text-primary" },
+  { id: "growth", name: "Growth", price: "$627/quarter", icon: Star, color: "text-primary" },
+  { id: "professional", name: "Professional", price: "$1,047/quarter", icon: Sparkles, color: "text-primary", popular: true },
+  { id: "agency", name: "Agency", price: "$1,467/quarter", icon: Crown, color: "text-accent" },
+  { id: "enterprise", name: "Enterprise", price: "Contact Sales", icon: Building2, color: "text-primary" },
 ];
 
 const CATEGORY_LABELS: Record<string, string> = {
