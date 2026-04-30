@@ -34,7 +34,7 @@ import {
 import { ArrowLeft, Search, FileText, Mail, FileSignature, ArrowUpDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { InlineLoadingState } from "@/components/InlineLoadingState";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 import { FORM_CATEGORIES } from "@/config/operationsFormsRegistry";
 
 type Period = "today" | "week" | "month" | "quarter" | "year" | "all";
