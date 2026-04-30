@@ -222,7 +222,16 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
               />
             </div>
             <div>
-              <Label htmlFor="_supervisor_name" className="text-xs">Supervisor Name</Label>
+              <Label htmlFor="_agency" className="text-xs">Agency</Label>
+              <Input
+                id="_agency"
+                value={agencyName}
+                onChange={(e) => setAgencyName(e.target.value)}
+                placeholder="Your agency name"
+                className="mt-1"
+              />
+            </div>
+            <div>
               <Input
                 id="_supervisor_name"
                 value={supervisorName}
