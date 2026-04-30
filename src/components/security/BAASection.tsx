@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FileSignature, Mail, ShieldCheck, AlertCircle, PenLine } from "lucide-react";
+import { FileSignature, Mail, ShieldCheck, AlertCircle, PenLine, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import { BAASignDialog } from "./BAASignDialog";
 import { BAAList } from "./BAAList";
 import { useAuth } from "@/hooks/useAuth";
+import { generateBAAPdf } from "@/lib/baa/generateBAAPdf";
+import { toast } from "sonner";
 
 const BAA_COVERAGE = [
   "All Protected Health Information (PHI) entered, stored, or processed in FocusOS",
@@ -29,6 +31,34 @@ export function BAASection() {
   const subject = encodeURIComponent("BAA Question — FocusOS");
   const body = encodeURIComponent("Hi FocusOS Compliance Team,\n\nI have a question about the Business Associate Agreement.\n\n");
 
+  const handleDownloadBlank = async () => {
+    try {
+      const blob = await generateBAAPdf({
+        agencyName: "[Provider Agency Name]",
+        signerName: "[Authorized Signer Name]",
+        signerTitle: "[Title]",
+        signerEmail: "[email@agency.com]",
+        agencyAddress: "[Agency Address]",
+        signatureMethod: "typed",
+        signatureData: "[Sign here]",
+        signedAt: new Date(),
+        templateVersion: "v1.0-template",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `FocusOS-BAA-Template-${new Date().toISOString().slice(0, 10)}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success("Blank BAA downloaded for review");
+    } catch (e) {
+      console.error(e);
+      toast.error("Failed to generate BAA PDF");
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -45,7 +75,7 @@ export function BAASection() {
               <div>
                 <CardTitle className="flex items-center gap-2 flex-wrap">
                   Business Associate Agreement (BAA)
-                  <Badge className="bg-blue-600 hover:bg-blue-600 text-white">Available on Request</Badge>
+                  <Badge className="bg-blue-600 hover:bg-blue-600 text-white">Self-Serve · Download or Sign</Badge>
                 </CardTitle>
                 <CardDescription className="mt-1">
                   Required under HIPAA whenever a vendor handles PHI on a covered entity&apos;s behalf.
@@ -116,6 +146,10 @@ export function BAASection() {
             >
               <PenLine className="h-4 w-4 mr-2" />
               {user ? "Sign BAA Now" : "Sign in to Sign BAA"}
+            </Button>
+            <Button onClick={handleDownloadBlank} variant="outline">
+              <Download className="h-4 w-4 mr-2" />
+              Download Blank BAA
             </Button>
             <Button asChild variant="outline">
               <a href={`mailto:${baaEmail}?subject=${subject}&body=${body}`}>
