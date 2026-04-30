@@ -154,7 +154,7 @@ export function CountyBoardsComparisonTable() {
                       <span className="hidden sm:inline">Professional</span>
                       <span className="sm:hidden">Pro</span>
                     </Badge>
-                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$99/mo</span>
+                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$1,047/quarter</span>
                   </div>
                 </TableHead>
               </TableRow>
