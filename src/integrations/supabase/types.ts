@@ -608,6 +608,69 @@ export type Database = {
         }
         Relationships: []
       }
+      baa_agreements: {
+        Row: {
+          agency_address: string | null
+          agency_name: string
+          attestation_accepted: boolean
+          created_at: string
+          id: string
+          ip_address: string | null
+          pdf_path: string | null
+          signature_data: string
+          signature_method: string
+          signed_at: string
+          signer_email: string
+          signer_name: string
+          signer_title: string
+          status: string
+          template_version: string
+          updated_at: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          agency_address?: string | null
+          agency_name: string
+          attestation_accepted?: boolean
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          pdf_path?: string | null
+          signature_data: string
+          signature_method: string
+          signed_at?: string
+          signer_email: string
+          signer_name: string
+          signer_title: string
+          status?: string
+          template_version?: string
+          updated_at?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          agency_address?: string | null
+          agency_name?: string
+          attestation_accepted?: boolean
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          pdf_path?: string | null
+          signature_data?: string
+          signature_method?: string
+          signed_at?: string
+          signer_email?: string
+          signer_name?: string
+          signer_title?: string
+          status?: string
+          template_version?: string
+          updated_at?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       billing_claims: {
         Row: {
           adjustment_amount: number | null
