@@ -45,12 +45,6 @@ export default function EHRPage() {
           </p>
         </div>
 
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">
-            <TabsTrigger value="dashboard" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">
-              <Activity className="h-3 w-3 sm:h-4 sm:w-4 hidden sm:inline" />
-              Dash
-            </TabsTrigger>
         {/* Numbered Start Here stepper */}
         <div className="mb-6 rounded-lg border bg-card p-3 sm:p-4">
           <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Start Here — Follow the Steps</p>
