@@ -94,22 +94,16 @@ export function usePOCPlans() {
         date_signed: plan.date_signed,
         status: plan.status,
       };
-      let result;
-      if (plan.id) {
-        result = await supabase
-          .from("poc_plans" as never)
-          .update(payload)
-          .eq("id", plan.id)
-          .eq("user_id", user.id)
-          .select()
-          .single();
-      } else {
-        result = await supabase
-          .from("poc_plans" as never)
-          .insert(payload)
-          .select()
-          .single();
-      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const table = supabase.from("poc_plans" as never) as any;
+      const result = plan.id
+        ? await table
+            .update(payload)
+            .eq("id", plan.id)
+            .eq("user_id", user.id)
+            .select()
+            .single()
+        : await table.insert(payload).select().single();
       if (result.error) {
         console.error("savePlan", result.error);
         toast.error("Failed to save POC", { description: result.error.message });
