@@ -9,11 +9,7 @@ import { IntegrationsFAQ } from "@/components/integrations/IntegrationsFAQ";
 import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 
 export default function IntegrationsPage() {
-  useAutoSEO({
-    title: "Integrations & Exports — ARC, MARS, PAWS | FocusOS",
-    description:
-      "FocusOS feeds Ohio DODD portals like MARS, ARC, PAWS, ImagineIS and EVV aggregators with upload-ready exports. HIPAA-compliant, BAA available.",
-  });
+  useAutoSEO();
 
   return (
     <div className="min-h-screen bg-background">
