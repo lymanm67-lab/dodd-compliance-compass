@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { HIPAAReadinessCard } from "@/components/security/HIPAAReadinessCard";
 import { BAASection } from "@/components/security/BAASection";
 import { SOC2TestRunnerSection } from "@/components/security/SOC2TestRunnerSection";
+import { WhoCanSeeYourDataCard } from "@/components/security/WhoCanSeeYourDataCard";
 
 const SOC2_CATEGORIES = [
   {
@@ -103,6 +104,9 @@ export default function SecurityCompliancePage() {
 
       {/* HIPAA: 100% — the framework that legally matters for PHI */}
       <HIPAAReadinessCard />
+
+      {/* Trust explainer — shown BEFORE the BAA so signers see it before entering PHI */}
+      <WhoCanSeeYourDataCard />
 
       {/* BAA: explainer + request flow */}
       <BAASection />
