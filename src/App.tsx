@@ -61,6 +61,7 @@ const WorkspaceHubPage = lazy(() => import("./pages/WorkspaceHubPage"));
 const ProgressAnalyticsPage = lazy(() => import("./pages/ProgressAnalyticsPage"));
 const FormsWalkthroughPage = lazy(() => import("./pages/FormsWalkthroughPage"));
 const OperationsFormsHubPage = lazy(() => import("./pages/OperationsFormsHubPage"));
+const OperationsFormsLogPage = lazy(() => import("./pages/OperationsFormsLogPage"));
 
 // Certification tracker
 const CertificationTrackerPage = lazy(() => import("./pages/CertificationTrackerPage"));
@@ -415,6 +416,7 @@ function AnimatedRoutes() {
                 <Route path="/billable-services" element={<BillableServicesPage />} />
                 <Route path="/forms-walkthrough" element={<FormsWalkthroughPage />} />
                 <Route path="/operations/forms" element={<OperationsFormsHubPage />} />
+                <Route path="/operations/forms/log" element={<OperationsFormsLogPage />} />
                 <Route path="/mui-reporting" element={<MUIReportingPage />} />
                 <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
                 <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
