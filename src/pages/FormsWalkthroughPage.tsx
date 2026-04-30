@@ -604,12 +604,61 @@ function buildEmpty(form: FormConfig): Record<string, string> {
   return empty;
 }
 
+const NARRATION_TEXT = `Welcome to the Forms and Templates Walkthrough in FocusOS. This is your guided demo library covering every electronic form your agency uses to stay in compliance with Ohio D-O-D-D rules.
+
+You'll find walkthroughs across five categories. First, daily service documentation, including the H-P-C Daily Log, Transportation Log, Shift Change Log, Behavior A-B-C Log, and Meal and Hydration Log. Second, medication and safety, including the M-A-R, Medication Error Report, and Fire and Tornado Drill Log. Third, the M-U-I and U-I Incident Report for major and unusual incidents. Fourth, person-centered planning, including the I-S-P Creator and Outcome Tracking System updates. And fifth, staff and compliance forms, including Staff Onboarding, Annual Training Verification, the Plan of Correction wizard, and the HIPAA Breach Notification.
+
+Click any card to start a step-by-step demo. You can use the Fill With Example button on each step to see exactly how a compliant entry looks. When you're ready, the link at the bottom of each demo takes you to the live electronic form where you can save and submit real data.`;
+
 export default function FormsWalkthroughPage() {
   const [activeKey, setActiveKey] = useState<FormKey | null>(null);
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Record<string, string>>({});
+  const [ttsState, setTtsState] = useState<"idle" | "loading" | "playing" | "paused">("idle");
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const activeForm = FORMS.find((f) => f.key === activeKey) ?? null;
+
+  const playNarration = useCallback(async () => {
+    if (!window.speechSynthesis) {
+      toast.error("Text-to-speech is not supported in your browser");
+      return;
+    }
+    if (ttsState === "playing") {
+      window.speechSynthesis.pause();
+      setTtsState("paused");
+      return;
+    }
+    if (ttsState === "paused") {
+      window.speechSynthesis.resume();
+      setTtsState("playing");
+      return;
+    }
+    setTtsState("loading");
+    window.speechSynthesis.cancel();
+    await waitForVoices();
+    const utterance = createNaturalUtterance(NARRATION_TEXT, "female");
+    utteranceRef.current = utterance;
+    utterance.onstart = () => setTtsState("playing");
+    utterance.onend = () => setTtsState("idle");
+    utterance.onerror = () => {
+      setTtsState("idle");
+      toast.error("Failed to play narration. Please try again.");
+    };
+    window.speechSynthesis.speak(utterance);
+  }, [ttsState]);
+
+  const stopNarration = useCallback(() => {
+    window.speechSynthesis.cancel();
+    setTtsState("idle");
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis?.cancel();
+    };
+  }, []);
+
 
   const handleSelectForm = (key: FormKey) => {
     const form = FORMS.find((f) => f.key === key)!;
