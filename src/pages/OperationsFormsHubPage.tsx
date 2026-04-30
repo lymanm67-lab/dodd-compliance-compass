@@ -109,6 +109,38 @@ export default function OperationsFormsHubPage() {
           </Alert>
         </section>
 
+        {/* Numbered Forms Workflow Stepper */}
+        <motion.section
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8 rounded-lg border bg-card p-3 sm:p-4"
+        >
+          <p className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">
+            Start Here — Forms Workflow
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            {FORMS_WORKFLOW.map((step) => {
+              const Icon = step.icon;
+              return (
+                <a
+                  key={step.num}
+                  href={`#category-${step.category.replace(/\s+/g, "-").toLowerCase()}`}
+                  className="text-left rounded-md border border-border bg-background hover:border-primary/50 hover:bg-accent p-2 transition-all"
+                >
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex-shrink-0">
+                      {step.num}
+                    </span>
+                    <Icon className="h-3.5 w-3.5 text-primary flex-shrink-0" />
+                    <span className="text-xs font-semibold truncate">{step.label}</span>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground leading-tight">{step.desc}</p>
+                </a>
+              );
+            })}
+          </div>
+        </motion.section>
+
         {FORM_CATEGORIES.map((category, ci) => {
           const items = FORMS_BY_CATEGORY[category] || [];
           if (items.length === 0) return null;
