@@ -88,6 +88,7 @@ const MockAuditPage = lazy(() => import("./pages/MockAuditPage"));
 const POCGeneratorPage = lazy(() => import("./pages/POCGeneratorPage"));
 const EVVPage = lazy(() => import("./pages/EVVPage"));
 const BillingPage = lazy(() => import("./pages/BillingPage"));
+const CustomerBillingSummaryPage = lazy(() => import("./pages/CustomerBillingSummaryPage"));
 const EHRPage = lazy(() => import("./pages/EHRPage"));
 const ExpenseTrackerPage = lazy(() => import("./pages/ExpenseTrackerPage"));
 const ReceiptScanningLandingPage = lazy(() => import("./pages/ReceiptScanningLandingPage"));
@@ -485,6 +486,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/auth" element={<AdminAuth />} />
                 <Route path="/admin/reset-password" element={<ResetPassword />} />
                 <Route path="/admin" element={<ProtectedAdminRoute><AdminPage /></ProtectedAdminRoute>} />
+                <Route path="/admin/customer-billing" element={<ProtectedAdminRoute><CustomerBillingSummaryPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/analytics" element={<ProtectedAdminRoute><AdminAnalyticsPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/leads" element={<ProtectedAdminRoute><AdminLeadsPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/ab-testing" element={<ProtectedAdminRoute><AdminABTestingPage /></ProtectedAdminRoute>} />
