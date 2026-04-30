@@ -130,6 +130,7 @@ export function BAASignDialog({ open, onOpenChange, onSigned }: Props) {
           status: "signed",
           template_version: TEMPLATE_VERSION,
           user_agent: navigator.userAgent.slice(0, 500),
+          ip_address: capturedIp,
         })
         .select()
         .single();
