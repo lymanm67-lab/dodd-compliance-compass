@@ -10,6 +10,7 @@ import { CountyBoardsComparisonTable } from "@/components/CountyBoardsComparison
 import { ConsultationValueComparison } from "@/components/ConsultationValueComparison";
 import { CompetitiveComparison } from "@/components/CompetitiveComparison";
 import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuses";
+import { VendorPartnersCallout } from "@/components/pricing/VendorPartnersCallout";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
@@ -131,6 +132,9 @@ export default function PricingPage() {
         
         {/* 4. Pricing Cards — Make your choice */}
         <PricingSection />
+        
+        {/* 4b. Vendor Partner Network — clarify what "networking" actually means */}
+        <VendorPartnersCallout />
         
         {/* 5. Upsell — App + Consultation */}
         <ConsultationValueComparison />
