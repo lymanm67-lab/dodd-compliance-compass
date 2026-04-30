@@ -5,6 +5,8 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Shield, Lock, FileCheck, Server, Eye, AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { HIPAAReadinessCard } from "@/components/security/HIPAAReadinessCard";
+import { BAASection } from "@/components/security/BAASection";
 
 const SOC2_CATEGORIES = [
   {
@@ -91,17 +93,25 @@ export default function SecurityCompliancePage() {
         </Button>
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Security & Compliance</h1>
-          <p className="text-muted-foreground">SOC 2 Type II readiness tracking and HIPAA compliance status</p>
+          <p className="text-muted-foreground">HIPAA safeguards, BAA, and SOC 2 Type II readiness</p>
         </div>
       </div>
 
-      {/* Overall Progress */}
+      {/* HIPAA: 100% — the framework that legally matters for PHI */}
+      <HIPAAReadinessCard />
+
+      {/* BAA: explainer + request flow */}
+      <BAASection />
+
+      {/* SOC 2 Type II: honest in-progress score, separate framework */}
       <Card>
         <CardContent className="pt-6">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
             <div>
-              <h2 className="text-xl font-bold">SOC 2 Readiness Score</h2>
-              <p className="text-sm text-muted-foreground">{completedItems} of {totalItems.length} controls implemented</p>
+              <h2 className="text-xl font-bold">SOC 2 Type II Readiness</h2>
+              <p className="text-sm text-muted-foreground">
+                {completedItems} of {totalItems.length} controls implemented · Optional certification, target audit window Q4 2026
+              </p>
             </div>
             <div className="text-right">
               <p className="text-4xl font-bold text-primary">{overallProgress}%</p>
@@ -111,6 +121,10 @@ export default function SecurityCompliancePage() {
             </div>
           </div>
           <Progress value={overallProgress} className="h-3" />
+          <p className="text-xs text-muted-foreground mt-3">
+            SOC 2 Type II requires 6–12 months of audited evidence from an independent CPA firm.
+            Enterprise customers can request our latest readiness report and bridge letter.
+          </p>
         </CardContent>
       </Card>
 
