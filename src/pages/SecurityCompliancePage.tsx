@@ -17,7 +17,7 @@ const SOC2_CATEGORIES = [
   {
     name: "Security",
     icon: Shield,
-    progress: 72,
+    progress: 86,
     items: [
       { title: "Access Control Policies", status: "complete", description: "Role-based access with RLS policies on all database tables" },
       { title: "Multi-Factor Authentication", status: "complete", description: "TOTP authenticator app available in Profile → Security; email OTP also supported" },
