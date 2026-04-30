@@ -144,7 +144,7 @@ export function CountyBoardsComparisonTable() {
                     <Badge className="bg-accent/10 text-accent border-accent/30 text-[10px] sm:text-xs whitespace-nowrap">
                       Growth
                     </Badge>
-                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$69/mo</span>
+                    <span className="text-[10px] sm:text-xs font-normal text-muted-foreground">$627/quarter</span>
                   </div>
                 </TableHead>
                 <TableHead className="text-center bg-accent/5 min-w-[90px] sm:min-w-[120px]">
