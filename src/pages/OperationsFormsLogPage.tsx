@@ -90,11 +90,26 @@ export default function OperationsFormsLogPage() {
   const [search, setSearch] = useState("");
   const [sortAsc, setSortAsc] = useState(false);
   const [viewing, setViewing] = useState<SubmissionRow | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     let mounted = true;
     (async () => {
       setLoading(true);
+
+      // Detect admin role for visibility banner (RLS still enforces actual scope)
+      let admin = false;
+      if (user) {
+        const { data: roleData } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", user.id)
+          .eq("role", "admin")
+          .maybeSingle();
+        admin = !!roleData;
+      }
+      if (mounted) setIsAdmin(admin);
+
       const { data, error } = await supabase
         .from("form_submissions")
         .select("*")
