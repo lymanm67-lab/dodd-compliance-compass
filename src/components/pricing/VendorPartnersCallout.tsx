@@ -12,12 +12,13 @@ import {
   Sparkles,
 } from "lucide-react";
 
-type IntegrationType = "API Integration" | "In-App Tracker" | "Curated Referral";
+type IntegrationType = "OAuth Sync" | "In-App Tracker" | "Introductions Available" | "Coming Soon";
 
 const INTEGRATION_STYLES: Record<IntegrationType, string> = {
-  "API Integration": "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+  "OAuth Sync": "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
   "In-App Tracker": "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30",
-  "Curated Referral": "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
+  "Introductions Available": "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
+  "Coming Soon": "bg-muted text-muted-foreground border-border",
 };
 
 const PARTNERS: Array<{
@@ -32,16 +33,16 @@ const PARTNERS: Array<{
     icon: Wallet,
     iconColor: "text-emerald-500",
     title: "Payroll Providers",
-    examples: "Gusto, QuickBooks Payroll, ADP, Paychex",
-    benefit: "Pre-negotiated HCBS-friendly pricing & DSP-ready setup",
-    integration: "API Integration",
+    examples: "QuickBooks Payroll, Gusto",
+    benefit: "Live OAuth sync today. ADP & Paychex on the roadmap.",
+    integration: "OAuth Sync",
   },
   {
     icon: Building2,
     iconColor: "text-blue-500",
     title: "MCO Credentialing",
     examples: "CareSource, Molina, Buckeye, Anthem, AmeriHealth",
-    benefit: "Direct contacts and credentialing fast-track support",
+    benefit: "In-app deadline tracker and credentialing checklist (no public MCO API exists).",
     integration: "In-App Tracker",
   },
   {
@@ -49,32 +50,32 @@ const PARTNERS: Array<{
     iconColor: "text-violet-500",
     title: "Insurance Carriers",
     examples: "General Liability, Professional Liability, Workers' Comp, Bonding",
-    benefit: "HCBS-specialized brokers with discounted group rates",
-    integration: "Curated Referral",
+    benefit: "Warm intros to HCBS-experienced brokers as we sign partner agreements.",
+    integration: "Introductions Available",
   },
   {
     icon: Landmark,
     iconColor: "text-amber-500",
     title: "Lending & Capital",
     examples: "SBA lenders, factoring companies, business credit builders",
-    benefit: "Receivables financing for slow Medicaid reimbursements",
-    integration: "Curated Referral",
+    benefit: "Lender introductions for receivables financing as partnerships are formalized.",
+    integration: "Introductions Available",
   },
   {
     icon: Stethoscope,
     iconColor: "text-rose-500",
     title: "Clinical Partners",
     examples: "RN consultants, behavioral specialists, telehealth providers",
-    benefit: "On-call clinical support without hiring full-time",
-    integration: "Curated Referral",
+    benefit: "Partner directory in development — outreach to vetted clinicians underway.",
+    integration: "Coming Soon",
   },
   {
     icon: Truck,
     iconColor: "text-cyan-500",
     title: "Operational Vendors",
     examples: "EVV systems, accounting firms, IT/HIPAA, legal counsel",
-    benefit: "Pre-vetted HCBS specialists — skip the trial & error",
-    integration: "Curated Referral",
+    benefit: "Vetted vendor list in development — formal agreements being negotiated.",
+    integration: "Coming Soon",
   },
 ];
 
@@ -91,9 +92,10 @@ export function VendorPartnersCallout() {
             Vendor Partner Network
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-            Skip months of vetting. <strong>Agency tier</strong> unlocks our pre-negotiated
-            connections to the vendors HCBS providers actually need — payroll, MCOs, insurance,
-            lending, and more.
+            Skip months of vetting. <strong>Agency tier</strong> unlocks the integrations and
+            vendor introductions HCBS providers actually need — starting with live payroll sync
+            and an MCO credentialing tracker, with more partnerships rolling out as agreements
+            are signed.
           </p>
         </div>
 
@@ -139,9 +141,12 @@ export function VendorPartnersCallout() {
           })}
         </div>
 
-        <p className="text-center text-xs text-muted-foreground mt-6 italic">
-          Partner network is curated and updated quarterly. New introductions delivered via your
-          dedicated success channel.
+        <p className="text-center text-xs text-muted-foreground mt-6 italic max-w-3xl mx-auto">
+          Live integrations today: <strong>QuickBooks &amp; Gusto payroll OAuth</strong> and the
+          <strong> MCO credentialing tracker</strong>. Other categories show partnership status
+          honestly — &ldquo;Introductions Available&rdquo; means we&rsquo;ll personally connect you, and
+          &ldquo;Coming Soon&rdquo; means agreements are still being negotiated. Status is updated as
+          new partners are signed.
         </p>
       </div>
     </section>
