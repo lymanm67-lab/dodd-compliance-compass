@@ -201,6 +201,9 @@ export default function OperationsFormsHubPage() {
                         {item.fields.length} fields
                         {item.defaultPeriod && ` · ${item.defaultPeriod}`}
                       </CardDescription>
+                      <p className="text-[11px] text-muted-foreground/90 mt-1.5 leading-snug italic">
+                        💡 {PURPOSE_BY_CATEGORY[category]}
+                      </p>
                     </CardHeader>
                     <CardContent className="pt-0 mt-auto space-y-2">
                       <TooltipProvider delayDuration={150}>
