@@ -36,43 +36,53 @@ serve(async (req) => {
     });
     if (!isAdmin) throw new Error("Admin access required");
 
-    const { email } = await req.json().catch(() => ({ email: "" }));
-    const rawEmail = (email || "").trim();
-    if (!rawEmail) throw new Error("email is required");
-    const lowerEmail = rawEmail.toLowerCase();
+    const body = await req.json().catch(() => ({}));
+    const rawEmail = (body.email || "").trim();
+    const customerId = (body.customerId || "").trim();
+    if (!rawEmail && !customerId) throw new Error("email or customerId is required");
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-
-    // Stripe customers.list email filter is case-sensitive. Try original
-    // casing, then lowercase, then fall back to the search API.
-    const tried = new Set<string>();
     let customer: Stripe.Customer | undefined;
 
-    for (const candidate of [rawEmail, lowerEmail]) {
-      if (tried.has(candidate)) continue;
-      tried.add(candidate);
-      const res = await stripe.customers.list({ email: candidate, limit: 1 });
-      if (res.data.length > 0) {
-        customer = res.data[0];
-        break;
+    // 1. Direct customer ID lookup (most reliable)
+    if (customerId) {
+      try {
+        const c = await stripe.customers.retrieve(customerId);
+        if (c && !(c as any).deleted) customer = c as Stripe.Customer;
+      } catch (e) {
+        log("customer ID retrieve failed", { customerId, err: (e as Error).message });
       }
     }
 
-    if (!customer) {
-      try {
-        const search = await stripe.customers.search({
-          query: `email:"${lowerEmail}"`,
-          limit: 1,
-        });
-        if (search.data.length > 0) customer = search.data[0];
-      } catch (_e) {
-        // search API may be unavailable; ignore
+    // 2. Email lookup (case variants + search API fallback)
+    if (!customer && rawEmail) {
+      const lowerEmail = rawEmail.toLowerCase();
+      const tried = new Set<string>();
+      for (const candidate of [rawEmail, lowerEmail]) {
+        if (tried.has(candidate)) continue;
+        tried.add(candidate);
+        const res = await stripe.customers.list({ email: candidate, limit: 1 });
+        if (res.data.length > 0) {
+          customer = res.data[0];
+          break;
+        }
+      }
+      if (!customer) {
+        try {
+          const search = await stripe.customers.search({
+            query: `email~"${lowerEmail}"`,
+            limit: 1,
+          });
+          if (search.data.length > 0) customer = search.data[0];
+        } catch (_e) {
+          // search API may be unavailable; ignore
+        }
       }
     }
 
     if (!customer) {
       return new Response(
-        JSON.stringify({ found: false, email: rawEmail }),
+        JSON.stringify({ found: false, email: rawEmail, customerId }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
       );
     }
