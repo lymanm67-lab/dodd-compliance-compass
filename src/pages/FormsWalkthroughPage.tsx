@@ -710,6 +710,59 @@ export default function FormsWalkthroughPage() {
           </p>
         </motion.div>
 
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="mb-6"
+        >
+          <Card className="bg-gradient-to-br from-emerald-50 via-sky-50 to-violet-50 dark:from-emerald-950/30 dark:via-sky-950/30 dark:to-violet-950/30 border-emerald-200/60 dark:border-emerald-800/40">
+            <CardContent className="py-5">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div className="flex items-center gap-3 flex-1">
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center flex-shrink-0 shadow-md">
+                    <Volume2 className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground text-sm">Listen to the Forms Library Overview</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      A 90-second narrated tour of every form category — daily service, medication, incidents, person-centered, staff & compliance.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 self-stretch sm:self-auto">
+                  {ttsState === "loading" ? (
+                    <Button variant="outline" disabled size="sm" className="gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+                    </Button>
+                  ) : ttsState === "playing" || ttsState === "paused" ? (
+                    <>
+                      <Button variant="outline" size="sm" onClick={playNarration} className="gap-2">
+                        {ttsState === "paused" ? (
+                          <><Play className="h-4 w-4" /> Resume</>
+                        ) : (
+                          <><Pause className="h-4 w-4" /> Pause</>
+                        )}
+                      </Button>
+                      <Button variant="destructive" size="icon" className="h-9 w-9" onClick={stopNarration}>
+                        <VolumeX className="h-4 w-4" />
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      onClick={playNarration}
+                      size="sm"
+                      className="gap-2 bg-gradient-to-r from-emerald-600 to-sky-600 hover:from-emerald-700 hover:to-sky-700 text-white shadow-md"
+                    >
+                      <Volume2 className="h-4 w-4" /> Listen
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {FORMS.map((card, idx) => {
             const Icon = card.icon;
