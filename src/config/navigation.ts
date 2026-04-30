@@ -154,7 +154,8 @@ export const navCategories: NavCategory[] = [
       { href: "/native-integrations", label: "4. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
 
       // Daily Tools
-      { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
+      { href: "/operations/forms", label: "1. Forms Hub", icon: FileText, iconColor: "text-blue-400", group: "Tools" },
+      { href: "/workspace", label: "2. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
 
       // Growth — strategy first, then execution
       { href: "/leadership", label: "1. Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
