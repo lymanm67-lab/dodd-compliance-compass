@@ -101,25 +101,37 @@ export default function CustomerBillingSummaryPage() {
         <CardHeader>
           <CardTitle className="text-base">Look up customer</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-3">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               fetchSummary();
             }}
-            className="flex flex-col sm:flex-row gap-2"
+            className="space-y-2"
           >
-            <Input
-              type="email"
-              placeholder="customer@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-1"
-            />
-            <Button type="submit" disabled={loading}>
-              <Search className="h-4 w-4 mr-2" />
-              {loading ? "Loading…" : "Look up"}
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <Input
+                type="email"
+                placeholder="customer@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="flex-1"
+              />
+              <Input
+                type="text"
+                placeholder="or cus_XXXXXXXX"
+                value={customerId}
+                onChange={(e) => setCustomerId(e.target.value)}
+                className="flex-1"
+              />
+              <Button type="submit" disabled={loading}>
+                <Search className="h-4 w-4 mr-2" />
+                {loading ? "Loading…" : "Look up"}
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Tip: if email lookup fails, paste the Stripe customer ID (cus_…) from the Stripe Dashboard.
+            </p>
           </form>
         </CardContent>
       </Card>
