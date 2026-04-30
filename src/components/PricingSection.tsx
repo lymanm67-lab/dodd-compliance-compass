@@ -56,8 +56,8 @@ const FEATURE_EXPLANATIONS: Record<string, string> = {
 const TIER_SEATS: Record<string, string> = {
   starter: "1 user",
   growth: "1 user",
-  professional: "6 users included",
-  agency: "3 users included",
+  professional: "3 users included",
+  agency: "6 users included",
   enterprise: "Unlimited users",
 };
 
