@@ -82,6 +82,16 @@ export function BAASignDialog({ open, onOpenChange, onSigned }: Props) {
       const signedAt = new Date();
       const signatureData = method === "typed" ? typedSig.trim() : drawnSig!;
 
+      // Best-effort capture of signer IP for the audit trail (non-blocking on failure)
+      let capturedIp: string | null = null;
+      try {
+        const ipRes = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
+        if (ipRes.ok) {
+          const ipJson = await ipRes.json();
+          if (typeof ipJson?.ip === "string") capturedIp = ipJson.ip.slice(0, 64);
+        }
+      } catch { /* ignore — IP is optional */ }
+
       // Generate PDF
       const pdfBlob = await generateBAAPdf({
         agencyName: form.agencyName,
