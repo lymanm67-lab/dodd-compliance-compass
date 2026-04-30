@@ -141,9 +141,12 @@ export function VendorPartnersCallout() {
           })}
         </div>
 
-        <p className="text-center text-xs text-muted-foreground mt-6 italic">
-          Partner network is curated and updated quarterly. New introductions delivered via your
-          dedicated success channel.
+        <p className="text-center text-xs text-muted-foreground mt-6 italic max-w-3xl mx-auto">
+          Live integrations today: <strong>QuickBooks &amp; Gusto payroll OAuth</strong> and the
+          <strong> MCO credentialing tracker</strong>. Other categories show partnership status
+          honestly — &ldquo;Introductions Available&rdquo; means we&rsquo;ll personally connect you, and
+          &ldquo;Coming Soon&rdquo; means agreements are still being negotiated. Status is updated as
+          new partners are signed.
         </p>
       </div>
     </section>
