@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { FileText, Info, ArrowRight, ArrowLeft, ListChecks, FileSignature } from "lucide-react";
+import { FileText, Info, ArrowRight, ArrowLeft, ListChecks, FileSignature, ClipboardCheck, AlertTriangle, ShieldCheck, Pill, Users, Award } from "lucide-react";
 import {
   FORM_CATEGORIES,
   FORMS_BY_CATEGORY,
@@ -23,6 +23,25 @@ const CATEGORY_DESC: Record<string, string> = {
   "Staff / HR Reporting": "Time, training, supervision, injury, exit",
   "Compliance & Quality": "POC, mock audits, HIPAA, attestation, insurance",
 };
+
+// Per-card helper text — explains when to use each form
+const PURPOSE_BY_CATEGORY: Record<string, string> = {
+  "Daily Service Documentation": "Use after each shift or service event",
+  "Incident & Safety": "Use immediately when an incident or safety event occurs",
+  "Person-Centered Planning": "Use during planning meetings or annual reviews",
+  "Medication": "Use at every med pass or medication-related event",
+  "Staff / HR Reporting": "Use for staff time, training, or HR events",
+  "Compliance & Quality": "Use for audits, citations, and quality reviews",
+};
+
+// 5-step Forms workflow stepper
+const FORMS_WORKFLOW = [
+  { num: 1, label: "Onboard Staff", desc: "Hire, train & credential new staff", icon: Users, category: "Staff / HR Reporting" },
+  { num: 2, label: "Daily Service", desc: "Document shifts, EVV & ISP delivery", icon: ClipboardCheck, category: "Daily Service Documentation" },
+  { num: 3, label: "Medication & Safety", desc: "MAR, incidents, MUI/UI reports", icon: Pill, category: "Medication" },
+  { num: 4, label: "Person-Centered", desc: "ISP, OTS & rights documentation", icon: ShieldCheck, category: "Person-Centered Planning" },
+  { num: 5, label: "Compliance & POC", desc: "Audits, HIPAA & corrective actions", icon: Award, category: "Compliance & Quality" },
+];
 
 export default function OperationsFormsHubPage() {
   const [activeForm, setActiveForm] = useState<OperationsFormDef | null>(null);
