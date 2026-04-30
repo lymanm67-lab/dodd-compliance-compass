@@ -131,7 +131,8 @@ export const navCategories: NavCategory[] = [
     items: [
       { href: "/demo-training", label: "1. Onboarding", icon: PlayCircle, iconColor: "text-green-400" },
       { href: "/training-courses", label: "2. Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
-      { href: "/coaching-portal", label: "3. Coaching Portal", icon: Award, iconColor: "text-amber-400" },
+      { href: "/forms-walkthrough", label: "3. Forms Walkthrough", icon: FileText, iconColor: "text-blue-400" },
+      { href: "/coaching-portal", label: "4. Coaching Portal", icon: Award, iconColor: "text-amber-400" },
     ],
   },
   // ── SUSTAIN ────────────────────────────────────────
