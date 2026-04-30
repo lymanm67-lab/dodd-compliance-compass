@@ -514,14 +514,33 @@ export function PricingSection() {
                   </CardHeader>
                   
                   <CardContent className="space-y-4">
-                    <ul className="space-y-2 text-sm">
-                      {tier.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <Check className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
-                          <span className="text-muted-foreground">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <TooltipProvider delayDuration={150}>
+                      <ul className="space-y-2 text-sm">
+                        {tier.features.map((feature, idx) => {
+                          const explanation = FEATURE_EXPLANATIONS[feature];
+                          return (
+                            <li key={idx} className="flex items-start gap-2">
+                              <Check className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
+                              {explanation ? (
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <span className="text-muted-foreground inline-flex items-center gap-1 cursor-help border-b border-dotted border-muted-foreground/40">
+                                      {feature}
+                                      <HelpCircle className="h-3 w-3 text-muted-foreground/60 shrink-0" />
+                                    </span>
+                                  </TooltipTrigger>
+                                  <TooltipContent side="top" className="max-w-xs text-xs leading-relaxed">
+                                    {explanation}
+                                  </TooltipContent>
+                                </Tooltip>
+                              ) : (
+                                <span className="text-muted-foreground">{feature}</span>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </TooltipProvider>
                     
                     {key === "enterprise" ? (
                       <Button 
