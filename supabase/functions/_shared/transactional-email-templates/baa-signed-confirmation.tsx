@@ -9,7 +9,9 @@ const SITE_NAME = "FocusOS™"
 
 interface BaaSignedConfirmationProps {
   signerName?: string
+  signerEmail?: string
   agencyName?: string
+  agreementId?: string
   signedAt?: string
   countersignedAt?: string
   countersignedBy?: string
@@ -17,7 +19,9 @@ interface BaaSignedConfirmationProps {
 
 const BaaSignedConfirmationEmail = ({
   signerName,
+  signerEmail,
   agencyName,
+  agreementId,
   signedAt,
   countersignedAt,
   countersignedBy,
