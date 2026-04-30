@@ -131,6 +131,8 @@ export const template = {
     signerName: 'Jane Doe',
     agencyName: 'Acme HCBS Services LLC',
     signedAt: new Date().toISOString(),
+    countersignedAt: new Date().toISOString(),
+    countersignedBy: 'FocusOS — Focused Driven Compliance Advisors, LLC',
   },
 } satisfies TemplateEntry
 
