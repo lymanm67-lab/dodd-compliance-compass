@@ -64,9 +64,18 @@ const BaaSignedConfirmationEmail = ({
             <Heading style={h2}>📄 Agreement Details</Heading>
             {agencyName && <Text style={highlightText}><strong>Covered Entity:</strong> {agencyName}</Text>}
             {signerName && <Text style={highlightText}><strong>Authorized Signer:</strong> {signerName}</Text>}
-            <Text style={highlightText}><strong>Business Associate:</strong> FocusOS (Focused Driven LLC)</Text>
             <Text style={highlightText}><strong>Signed:</strong> {formattedDate}</Text>
-            <Text style={highlightText}><strong>Status:</strong> Active & Countersigned</Text>
+            <Text style={highlightText}><strong>Business Associate:</strong> FocusOS (Focused Driven LLC)</Text>
+            <Text style={highlightText}><strong>Countersigned by:</strong> {countersigner}</Text>
+            <Text style={highlightText}><strong>Countersigned at:</strong> {formattedCountersignDate}</Text>
+          </Section>
+
+          <Section style={countersignBanner}>
+            <Text style={countersignBadge}>✅ COUNTERSIGNED</Text>
+            <Text style={countersignDetail}>
+              FocusOS executed its counter-signature on <strong>{formattedCountersignDate}</strong>.
+              The agreement is fully executed and in force as of this timestamp.
+            </Text>
           </Section>
 
           <Section style={stepSection}>
