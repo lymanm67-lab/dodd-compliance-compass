@@ -1,0 +1,104 @@
+import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import Stripe from "https://esm.sh/stripe@18.5.0";
+import { createClient } from "npm:@supabase/supabase-js@2.57.2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+};
+
+const log = (s: string, d?: unknown) =>
+  console.log(`[customer-billing-summary] ${s}${d ? " " + JSON.stringify(d) : ""}`);
+
+serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  try {
+    const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
+    if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
+
+    // Require authenticated admin
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) throw new Error("Missing Authorization header");
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      { auth: { persistSession: false } }
+    );
+    const token = authHeader.replace("Bearer ", "");
+    const { data: userData, error: userErr } = await supabase.auth.getUser(token);
+    if (userErr || !userData.user) throw new Error("Not authenticated");
+
+    const { data: isAdmin } = await supabase.rpc("has_role", {
+      _user_id: userData.user.id,
+      _role: "admin",
+    });
+    if (!isAdmin) throw new Error("Admin access required");
+
+    const { email } = await req.json().catch(() => ({ email: "" }));
+    const targetEmail = (email || "").trim().toLowerCase();
+    if (!targetEmail) throw new Error("email is required");
+
+    const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
+
+    const customers = await stripe.customers.list({ email: targetEmail, limit: 1 });
+    if (customers.data.length === 0) {
+      return new Response(
+        JSON.stringify({ found: false, email: targetEmail }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
+      );
+    }
+    const customer = customers.data[0];
+    log("customer found", { id: customer.id });
+
+    const subs = await stripe.subscriptions.list({
+      customer: customer.id,
+      status: "all",
+      limit: 10,
+      expand: ["data.items.data.price.product"],
+    });
+
+    const subscriptions = subs.data.map((s) => {
+      const item = s.items.data[0];
+      const price = item?.price as Stripe.Price | undefined;
+      const product = price?.product as Stripe.Product | undefined;
+      return {
+        id: s.id,
+        status: s.status,
+        cancel_at_period_end: s.cancel_at_period_end,
+        current_period_end: s.current_period_end
+          ? new Date(s.current_period_end * 1000).toISOString()
+          : null,
+        plan_name:
+          (typeof product === "object" && product?.name) ||
+          price?.nickname ||
+          "Unknown plan",
+        amount: price?.unit_amount ?? 0,
+        currency: (price?.currency ?? "usd").toUpperCase(),
+        interval: price?.recurring?.interval ?? "one_time",
+        interval_count: price?.recurring?.interval_count ?? 1,
+      };
+    });
+
+    return new Response(
+      JSON.stringify({
+        found: true,
+        customer: {
+          id: customer.id,
+          email: customer.email,
+          name: customer.name,
+        },
+        subscriptions,
+      }),
+      { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
+    );
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    log("ERROR", { msg });
+    return new Response(JSON.stringify({ error: msg }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 400,
+    });
+  }
+});
