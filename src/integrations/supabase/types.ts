@@ -8111,6 +8111,54 @@ export type Database = {
         }
         Relationships: []
       }
+      soc2_test_runs: {
+        Row: {
+          auto_check_results: Json | null
+          control_category: string
+          control_id: string
+          control_name: string
+          created_at: string
+          evidence_paths: string[] | null
+          id: string
+          notes: string | null
+          status: string
+          tested_at: string
+          tested_by_name: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          auto_check_results?: Json | null
+          control_category: string
+          control_id: string
+          control_name: string
+          created_at?: string
+          evidence_paths?: string[] | null
+          id?: string
+          notes?: string | null
+          status: string
+          tested_at?: string
+          tested_by_name?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          auto_check_results?: Json | null
+          control_category?: string
+          control_id?: string
+          control_name?: string
+          created_at?: string
+          evidence_paths?: string[] | null
+          id?: string
+          notes?: string | null
+          status?: string
+          tested_at?: string
+          tested_by_name?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       staff_certifications: {
         Row: {
           certificate_number: string | null
