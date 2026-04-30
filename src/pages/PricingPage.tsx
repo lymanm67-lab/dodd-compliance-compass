@@ -11,6 +11,7 @@ import { ConsultationValueComparison } from "@/components/ConsultationValueCompa
 import { CompetitiveComparison } from "@/components/CompetitiveComparison";
 import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuses";
 import { VendorPartnersCallout } from "@/components/pricing/VendorPartnersCallout";
+import { TeamAccessComparison } from "@/components/pricing/TeamAccessComparison";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
@@ -139,6 +140,9 @@ export default function PricingPage() {
         
         {/* 4b. Vendor Partner Network — clarify what "networking" actually means */}
         <VendorPartnersCallout />
+
+        {/* 4c. Team Access Comparison — multi-team / multi-site decision aid */}
+        <TeamAccessComparison />
         
         {/* 5. Upsell — App + Consultation */}
         <ConsultationValueComparison />
