@@ -96,12 +96,16 @@ export function UpgradeHoverCard({ children, side = "bottom", align = "center" }
               <span className="font-display font-bold">{nextTierDetails.name}</span>
             </div>
             <Badge variant="secondary" className="bg-white/20 text-white border-0">
-              ${nextTierDetails.quarterlyPrice}/quarter
+              {nextTier === "enterprise"
+                ? "Contact Sales"
+                : `$${nextTierDetails.quarterlyPrice.toLocaleString()}/quarter`}
             </Badge>
           </div>
-          <p className="text-xs text-white/80 mt-1">
-            ${nextTierDetails.monthlyEquivalent}/mo equivalent • Save {nextTierDetails.annualDiscount}% annually
-          </p>
+          {nextTier !== "enterprise" && (
+            <p className="text-xs text-white/80 mt-1">
+              ${nextTierDetails.annualPrice.toLocaleString()}/year • Save {nextTierDetails.annualDiscount}% annually
+            </p>
+          )}
         </div>
 
         {/* Features list */}
@@ -127,7 +131,7 @@ export function UpgradeHoverCard({ children, side = "bottom", align = "center" }
           <Button asChild className="w-full mt-2 gap-2">
             <Link to="/pricing">
               <Sparkles className="h-4 w-4" />
-              View All Plans
+              {nextTier === "enterprise" ? "Talk to Sales" : "View All Plans"}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>

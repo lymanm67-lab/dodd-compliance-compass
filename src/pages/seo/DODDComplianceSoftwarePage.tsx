@@ -11,7 +11,7 @@ const softwareFAQs = [
   },
   {
     question: "How much does DODD compliance software cost?",
-    answer: "DODD compliance software typically ranges from $50-500/month depending on features and agency size. FocusOS offers a free tier with essential tools, Growth plans starting at $29/month, and Professional plans with full features at $79/month. Enterprise pricing is available for large agencies."
+    answer: "DODD compliance software is typically billed quarterly or annually. FocusOS offers a free tier with essential tools, Growth plans at $627/quarter (or $2,006/year — save 20%), and Professional plans with full features at $1,047/quarter (or $3,350/year). Enterprise pricing for multi-location agencies is available — contact Sales."
   },
   {
     question: "What features should I look for in DD compliance software?",

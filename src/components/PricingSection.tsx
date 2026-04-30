@@ -400,13 +400,22 @@ export function PricingSection() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 10 }}
                         >
-                          {isFoundingPromo ? (
+                          {key === "enterprise" ? (
+                            <>
+                              <span className="text-3xl font-display font-bold text-foreground">
+                                Contact Sales
+                              </span>
+                              <p className="text-xs text-muted-foreground mt-1">
+                                Custom quarterly &amp; annual plans for multi-location agencies
+                              </p>
+                            </>
+                          ) : isFoundingPromo ? (
                             <>
                               <span className="text-lg font-display text-muted-foreground line-through">
-                                ${getPrice(tier)}
+                                ${getPrice(tier).toLocaleString()}
                               </span>
                               <span className="text-3xl font-display font-bold text-[hsl(var(--traffic-green))] ml-2">
-                                ${Math.round(getPrice(tier) * 0.75)}
+                                ${Math.round(getPrice(tier) * 0.75).toLocaleString()}
                               </span>
                               <span className="text-muted-foreground text-sm">
                                 {isAnnual ? "/year" : "/quarter"}
@@ -415,7 +424,7 @@ export function PricingSection() {
                           ) : (
                             <>
                               <span className="text-3xl font-display font-bold text-foreground">
-                                ${getPrice(tier)}
+                                ${getPrice(tier).toLocaleString()}
                               </span>
                               <span className="text-muted-foreground text-sm">
                                 {isAnnual ? "/year" : "/quarter"}
@@ -425,25 +434,17 @@ export function PricingSection() {
                         </motion.div>
                       </AnimatePresence>
                       
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {isFoundingPromo ? (
-                          <><span className="line-through">${getMonthlyEquivalent(tier)}</span> <span className="text-[hsl(var(--traffic-green))] font-medium">${Math.round(getMonthlyEquivalent(tier) * 0.75)}/mo</span> locked for life</>
-                        ) : (
-                          <>${getMonthlyEquivalent(tier)}/mo equivalent</>
-                        )}
-                      </p>
-                      
-                      {isAnnual && !isFoundingPromo && (
+                      {key !== "enterprise" && isAnnual && !isFoundingPromo && (
                         <motion.p
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           className="text-xs text-[hsl(var(--traffic-green))] font-medium mt-1"
                         >
-                          Save ${getAnnualSavings(tier)}/year
+                          Save ${getAnnualSavings(tier).toLocaleString()}/year vs. quarterly
                         </motion.p>
                       )}
                       
-                      {isFoundingPromo && (
+                      {key !== "enterprise" && isFoundingPromo && (
                         <motion.p
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
@@ -465,7 +466,16 @@ export function PricingSection() {
                       ))}
                     </ul>
                     
-                    {isCurrent ? (
+                    {key === "enterprise" ? (
+                      <Button 
+                        variant={isPopular ? "default" : "outline"}
+                        className="w-full gap-2"
+                        onClick={scrollToContact}
+                      >
+                        Contact Sales
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    ) : isCurrent ? (
                       <Button 
                         variant="outline" 
                         className="w-full"

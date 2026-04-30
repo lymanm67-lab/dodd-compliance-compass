@@ -186,7 +186,7 @@ export default function CardSwapPage() {
         </div>
         <CardTitle className="text-xl">Unlock {feature} with Growth Plan</CardTitle>
         <CardDescription className="text-base">
-          Upgrade to Growth ($69/month) to create digital cards, save contacts, and build your professional network.
+          Upgrade to Growth ($627/quarter, or $2,006/year — save 20%) to create digital cards, save contacts, and build your professional network.
         </CardDescription>
       </CardHeader>
       <CardContent className="text-center space-y-4">
