@@ -13,7 +13,15 @@ import { Navigate } from "react-router-dom";
 
 export default function EHRPage() {
   const { user, loading } = useAuth();
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [activeTab, setActiveTab] = useState("individuals");
+
+  const steps = [
+    { key: "individuals", label: "Enter People", desc: "Add individuals you serve" },
+    { key: "assessments", label: "Assess", desc: "Document needs & strengths" },
+    { key: "careplans", label: "Plan", desc: "Build care plans / ISPs" },
+    { key: "notes", label: "Notes", desc: "Daily progress notes" },
+    { key: "dashboard", label: "Dashboard", desc: "Review & report" },
+  ];
 
   if (loading) {
     return <AuthLoadingState variant="dashboard" />;
