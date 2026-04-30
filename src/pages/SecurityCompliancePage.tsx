@@ -24,7 +24,7 @@ const SOC2_CATEGORIES = [
       { title: "Encryption at Rest", status: "complete", description: "AES-256 encryption via cloud infrastructure" },
       { title: "Encryption in Transit", status: "complete", description: "TLS 1.3 on all connections" },
       { title: "Vulnerability Scanning", status: "in-progress", description: "Automated dependency scanning configured" },
-      { title: "Incident Response Plan", status: "planned", description: "Documented IR procedures needed" },
+      { title: "Incident Response Plan", status: "complete", description: "Documented IR procedures with P1–P4 severity tiers, response SLAs, and 72-hour breach notification (see Security Documentation §3)" },
       { title: "Penetration Testing", status: "planned", description: "Annual third-party pentest required" },
     ],
   },
