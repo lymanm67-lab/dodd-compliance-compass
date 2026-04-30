@@ -147,10 +147,11 @@ export default function OperationsFormsHubPage() {
           return (
             <motion.section
               key={category}
+              id={`category-${category.replace(/\s+/g, "-").toLowerCase()}`}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: ci * 0.05 }}
-              className="mb-8"
+              className="mb-8 scroll-mt-20"
             >
               <div className="mb-3 flex items-end justify-between gap-2">
                 <div>
