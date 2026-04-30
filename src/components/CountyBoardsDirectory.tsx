@@ -530,7 +530,7 @@ export default function CountyBoardsDirectory() {
               <Link to="/pricing">
                 <Button className="gap-2">
                   <Sparkles className="h-4 w-4" />
-                  Upgrade to Professional - $99/mo
+                  Upgrade to Professional — $1,047/quarter
                 </Button>
               </Link>
             </Card>
