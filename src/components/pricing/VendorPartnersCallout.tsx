@@ -92,9 +92,10 @@ export function VendorPartnersCallout() {
             Vendor Partner Network
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
-            Skip months of vetting. <strong>Agency tier</strong> unlocks our pre-negotiated
-            connections to the vendors HCBS providers actually need — payroll, MCOs, insurance,
-            lending, and more.
+            Skip months of vetting. <strong>Agency tier</strong> unlocks the integrations and
+            vendor introductions HCBS providers actually need — starting with live payroll sync
+            and an MCO credentialing tracker, with more partnerships rolling out as agreements
+            are signed.
           </p>
         </div>
 
