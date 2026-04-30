@@ -61,6 +61,7 @@ const WorkspaceHubPage = lazy(() => import("./pages/WorkspaceHubPage"));
 const ProgressAnalyticsPage = lazy(() => import("./pages/ProgressAnalyticsPage"));
 const FormsWalkthroughPage = lazy(() => import("./pages/FormsWalkthroughPage"));
 const OperationsFormsHubPage = lazy(() => import("./pages/OperationsFormsHubPage"));
+const OperationsFormsLogPage = lazy(() => import("./pages/OperationsFormsLogPage"));
 
 // Certification tracker
 const CertificationTrackerPage = lazy(() => import("./pages/CertificationTrackerPage"));
