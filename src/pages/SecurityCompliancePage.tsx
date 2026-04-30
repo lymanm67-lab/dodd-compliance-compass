@@ -9,6 +9,7 @@ import { ArrowLeft, Shield, Lock, FileCheck, Server, Eye, AlertTriangle, CheckCi
 import { useNavigate } from "react-router-dom";
 import { HIPAAReadinessCard } from "@/components/security/HIPAAReadinessCard";
 import { BAASection } from "@/components/security/BAASection";
+import { SOC2TestRunnerSection } from "@/components/security/SOC2TestRunnerSection";
 
 const SOC2_CATEGORIES = [
   {
@@ -105,6 +106,9 @@ export default function SecurityCompliancePage() {
 
       {/* BAA: explainer + request flow */}
       <BAASection />
+
+      {/* SOC 2 Self-Test Wizard — capture evidence + generate auditor binder */}
+      <SOC2TestRunnerSection />
 
       {/* What This Means For Your Agency — plain-English explainer (Option A) */}
       <Alert className="border-blue-200 bg-blue-50/50 dark:bg-blue-950/20">
