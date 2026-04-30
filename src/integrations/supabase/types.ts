@@ -6768,6 +6768,63 @@ export type Database = {
         }
         Relationships: []
       }
+      poc_plans: {
+        Row: {
+          agency_name: string
+          audit_date: string | null
+          contact_email: string
+          created_at: string
+          date_signed: string | null
+          findings: Json
+          id: string
+          owner_name: string
+          provider_signature: string | null
+          scope_summary: string
+          signer_title: string
+          status: string
+          surveyor_agency: string
+          surveyor_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          agency_name?: string
+          audit_date?: string | null
+          contact_email?: string
+          created_at?: string
+          date_signed?: string | null
+          findings?: Json
+          id?: string
+          owner_name?: string
+          provider_signature?: string | null
+          scope_summary?: string
+          signer_title?: string
+          status?: string
+          surveyor_agency?: string
+          surveyor_name?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          agency_name?: string
+          audit_date?: string | null
+          contact_email?: string
+          created_at?: string
+          date_signed?: string | null
+          findings?: Json
+          id?: string
+          owner_name?: string
+          provider_signature?: string | null
+          scope_summary?: string
+          signer_title?: string
+          status?: string
+          surveyor_agency?: string
+          surveyor_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       poc_templates: {
         Row: {
           citation_description: string | null

@@ -89,6 +89,7 @@ const IdeaEvaluatorPage = lazy(() => import("./pages/IdeaEvaluatorPage"));
 const SavedIdeasPage = lazy(() => import("./pages/SavedIdeasPage"));
 const MockAuditPage = lazy(() => import("./pages/MockAuditPage"));
 const POCGeneratorPage = lazy(() => import("./pages/POCGeneratorPage"));
+const POCBuilderPage = lazy(() => import("./pages/POCBuilderPage"));
 const EVVPage = lazy(() => import("./pages/EVVPage"));
 const BillingPage = lazy(() => import("./pages/BillingPage"));
 const CustomerBillingSummaryPage = lazy(() => import("./pages/CustomerBillingSummaryPage"));
@@ -376,6 +377,7 @@ function AnimatedRoutes() {
                 <Route path="/documents" element={<DocumentVaultPage />} />
                 <Route path="/poc-helper" element={<POCHelperPage />} />
                 <Route path="/poc-generator" element={<POCGeneratorPage />} />
+                <Route path="/poc-builder" element={<POCBuilderPage />} />
                 <Route path="/mock-audit" element={<MockAuditPage />} />
                 <Route path="/evv" element={<EVVPage />} />
                 <Route path="/billing" element={<BillingPage />} />
