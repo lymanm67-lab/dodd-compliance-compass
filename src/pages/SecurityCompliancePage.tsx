@@ -20,7 +20,7 @@ const SOC2_CATEGORIES = [
     progress: 72,
     items: [
       { title: "Access Control Policies", status: "complete", description: "Role-based access with RLS policies on all database tables" },
-      { title: "Multi-Factor Authentication", status: "in-progress", description: "Email OTP implemented, TOTP authenticator planned" },
+      { title: "Multi-Factor Authentication", status: "complete", description: "TOTP authenticator app available in Profile → Security; email OTP also supported" },
       { title: "Encryption at Rest", status: "complete", description: "AES-256 encryption via cloud infrastructure" },
       { title: "Encryption in Transit", status: "complete", description: "TLS 1.3 on all connections" },
       { title: "Vulnerability Scanning", status: "in-progress", description: "Automated dependency scanning configured" },
