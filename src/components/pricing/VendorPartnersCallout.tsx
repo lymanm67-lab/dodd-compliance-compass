@@ -1,0 +1,122 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Wallet,
+  Building2,
+  ShieldCheck,
+  Landmark,
+  Stethoscope,
+  Truck,
+  Handshake,
+  Sparkles,
+} from "lucide-react";
+
+const PARTNERS = [
+  {
+    icon: Wallet,
+    iconColor: "text-emerald-500",
+    title: "Payroll Providers",
+    examples: "Gusto, QuickBooks Payroll, ADP, Paychex",
+    benefit: "Pre-negotiated HCBS-friendly pricing & DSP-ready setup",
+  },
+  {
+    icon: Building2,
+    iconColor: "text-blue-500",
+    title: "MCO Credentialing",
+    examples: "CareSource, Molina, Buckeye, Anthem, AmeriHealth",
+    benefit: "Direct contacts and credentialing fast-track support",
+  },
+  {
+    icon: ShieldCheck,
+    iconColor: "text-violet-500",
+    title: "Insurance Carriers",
+    examples: "General Liability, Professional Liability, Workers' Comp, Bonding",
+    benefit: "HCBS-specialized brokers with discounted group rates",
+  },
+  {
+    icon: Landmark,
+    iconColor: "text-amber-500",
+    title: "Lending & Capital",
+    examples: "SBA lenders, factoring companies, business credit builders",
+    benefit: "Receivables financing for slow Medicaid reimbursements",
+  },
+  {
+    icon: Stethoscope,
+    iconColor: "text-rose-500",
+    title: "Clinical Partners",
+    examples: "RN consultants, behavioral specialists, telehealth providers",
+    benefit: "On-call clinical support without hiring full-time",
+  },
+  {
+    icon: Truck,
+    iconColor: "text-cyan-500",
+    title: "Operational Vendors",
+    examples: "EVV systems, accounting firms, IT/HIPAA, legal counsel",
+    benefit: "Pre-vetted HCBS specialists — skip the trial & error",
+  },
+];
+
+export function VendorPartnersCallout() {
+  return (
+    <section className="py-12 bg-gradient-to-b from-background via-primary/5 to-background">
+      <div className="container px-4 max-w-6xl mx-auto">
+        <div className="text-center mb-8">
+          <Badge variant="secondary" className="mb-3 bg-primary/10 text-primary border-primary/20">
+            <Handshake className="h-3 w-3 mr-1" />
+            Agency Tier & Up
+          </Badge>
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">
+            Vendor Partner Network
+          </h2>
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
+            Skip months of vetting. <strong>Agency tier</strong> unlocks our pre-negotiated
+            connections to the vendors HCBS providers actually need — payroll, MCOs, insurance,
+            lending, and more.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {PARTNERS.map((partner, i) => {
+            const Icon = partner.icon;
+            return (
+              <motion.div
+                key={partner.title}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+              >
+                <Card className="h-full hover:shadow-lg hover:border-primary/30 transition-all">
+                  <CardContent className="p-5">
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+                        <Icon className={`h-5 w-5 ${partner.iconColor}`} />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground text-base">{partner.title}</h3>
+                      </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground mb-2">
+                      <span className="font-semibold text-foreground/80">Examples:</span>{" "}
+                      {partner.examples}
+                    </p>
+                    <p className="text-sm text-foreground/90 flex items-start gap-1.5">
+                      <Sparkles className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                      <span>{partner.benefit}</span>
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        <p className="text-center text-xs text-muted-foreground mt-6 italic">
+          Partner network is curated and updated quarterly. New introductions delivered via your
+          dedicated success channel.
+        </p>
+      </div>
+    </section>
+  );
+}

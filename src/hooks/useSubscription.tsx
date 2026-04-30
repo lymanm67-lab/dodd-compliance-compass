@@ -299,7 +299,7 @@ export const SUBSCRIPTION_TIERS: Record<string, {
       "Legal Document Templates",
       "Family Portal",
       "Full HR Hub Access",
-      "Networking Resources",
+      "Vendor Partner Network (Payroll, MCO, Insurance, Lending)",
       "Assessment History",
     ],
   },
