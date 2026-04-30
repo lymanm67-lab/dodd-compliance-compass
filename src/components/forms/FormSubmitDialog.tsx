@@ -27,6 +27,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import type { OperationsFormDef } from "@/config/operationsFormsRegistry";
 import { SignaturePad } from "@/components/forms/SignaturePad";
+import { useFormSubmissionDefaults } from "@/hooks/useFormSubmissionDefaults";
 
 interface Props {
   form: OperationsFormDef | null;
