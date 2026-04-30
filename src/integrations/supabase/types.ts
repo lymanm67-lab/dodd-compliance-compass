@@ -4870,6 +4870,72 @@ export type Database = {
         }
         Relationships: []
       }
+      form_submissions: {
+        Row: {
+          category: string
+          citation: string | null
+          created_at: string
+          email_message_id: string | null
+          email_status: string | null
+          form_key: string
+          form_title: string
+          id: string
+          individual_served: string | null
+          notes: string | null
+          payload: Json
+          pdf_url: string | null
+          signature_data_url: string | null
+          submitted_at: string
+          submitted_by_name: string
+          submitted_by_role: string | null
+          supervisor_email: string | null
+          supervisor_name: string | null
+          user_id: string
+        }
+        Insert: {
+          category: string
+          citation?: string | null
+          created_at?: string
+          email_message_id?: string | null
+          email_status?: string | null
+          form_key: string
+          form_title: string
+          id?: string
+          individual_served?: string | null
+          notes?: string | null
+          payload?: Json
+          pdf_url?: string | null
+          signature_data_url?: string | null
+          submitted_at?: string
+          submitted_by_name: string
+          submitted_by_role?: string | null
+          supervisor_email?: string | null
+          supervisor_name?: string | null
+          user_id: string
+        }
+        Update: {
+          category?: string
+          citation?: string | null
+          created_at?: string
+          email_message_id?: string | null
+          email_status?: string | null
+          form_key?: string
+          form_title?: string
+          id?: string
+          individual_served?: string | null
+          notes?: string | null
+          payload?: Json
+          pdf_url?: string | null
+          signature_data_url?: string | null
+          submitted_at?: string
+          submitted_by_name?: string
+          submitted_by_role?: string | null
+          supervisor_email?: string | null
+          supervisor_name?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       founding_members: {
         Row: {
           created_at: string

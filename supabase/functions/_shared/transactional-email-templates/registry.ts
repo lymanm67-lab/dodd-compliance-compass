@@ -14,6 +14,7 @@ import { template as signupWelcome } from './signup-welcome.tsx'
 import { template as coachingEnrollment } from './coaching-enrollment.tsx'
 import { template as coachingEnrollmentNotification } from './coaching-enrollment-notification.tsx'
 import { template as coachingZoomLink } from './coaching-zoom-link.tsx'
+import { template as formSubmissionSupervisor } from './form-submission-supervisor.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
@@ -21,4 +22,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'coaching-enrollment': coachingEnrollment,
   'coaching-enrollment-notification': coachingEnrollmentNotification,
   'coaching-zoom-link': coachingZoomLink,
+  'form-submission-supervisor': formSubmissionSupervisor,
 }
