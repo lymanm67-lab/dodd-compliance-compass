@@ -16,6 +16,12 @@ import { Badge } from "@/components/ui/badge";
 import { speakWithElevenLabs, type TTSPlayback } from "@/lib/elevenlabsTTS";
 import { Helmet } from "react-helmet-async";
 
+export interface PolicyRef {
+  code: string;
+  title: string;
+  url?: string;
+}
+
 export interface DemoStep {
   id: string;
   time: string;
@@ -28,6 +34,7 @@ export interface DemoStep {
   gradient: string;
   image?: string;
   accent?: string;
+  policyRefs?: PolicyRef[];
 }
 
 const ICONS: Record<string, any> = {
