@@ -121,6 +121,7 @@ export const navCategories: NavCategory[] = [
       { href: "/coaching-portal", label: "4. Coaching Portal", icon: Award, iconColor: "text-amber-400" },
       { href: "/waiver-levels", label: "5. Waiver Levels Guide", icon: BookOpen, iconColor: "text-violet-400" },
       { href: "/compliance#ask-dodd", label: "6. Ask DODD", icon: Search, iconColor: "text-rose-400" },
+      { href: "/demos", label: "7. Cinematic Demos", icon: PlayCircle, iconColor: "text-pink-400" },
     ],
   },
   // ── SUSTAIN ────────────────────────────────────────
