@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import RoleGate from "@/components/RoleGate";
+import { RoleGate } from "@/components/RoleGate";
 
 type ApplicantLead = {
   id: string;
@@ -268,7 +268,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
 
 export default function ApplicantSourcingPage() {
   return (
-    <RoleGate allowedRoles={["admin"]}>
+    <RoleGate allowed={["admin"]} fallback={<div className="p-8 text-center text-sm text-muted-foreground">Admin access required.</div>}>
       <ApplicantSourcingInner />
     </RoleGate>
   );
