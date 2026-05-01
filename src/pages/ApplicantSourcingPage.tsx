@@ -16,7 +16,6 @@ import { toast } from "sonner";
 import { RoleGate } from "@/components/RoleGate";
 import { HiringCoachDrawer } from "@/components/HiringCoachDrawer";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   DODD_HIRING_ROLES,
   ROLE_CATEGORIES,
   LIFECYCLE_STAGES,
@@ -24,6 +23,7 @@ import { DemoDataBadge } from "@/components/DemoDataBadge";
   getRoleByKey,
   type LifecycleStageKey,
 } from "@/constants/doddHiringRoles";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 type ApplicantLead = {
   id: string;

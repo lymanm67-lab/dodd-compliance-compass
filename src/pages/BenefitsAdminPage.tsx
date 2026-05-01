@@ -7,10 +7,10 @@ import { Switch } from "@/components/ui/switch";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   Heart, Users, DollarSign, CheckCircle, Clock, AlertTriangle,
   FileText, Settings, Shield, TrendingUp, Calendar
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const PLANS = [
   { id: "1", name: "Medical — Blue Cross PPO", carrier: "Anthem Blue Cross", type: "Medical", employerCost: 450, employeeCost: 125, enrolled: 18, eligible: 24, tier: "Employee Only" },

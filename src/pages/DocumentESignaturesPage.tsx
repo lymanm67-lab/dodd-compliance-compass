@@ -9,10 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   FileSignature, Send, CheckCircle, Clock, AlertTriangle, FileText,
   Plus, Eye, Download, Users, History, Shield
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const DOCUMENTS = [
   { id: "1", title: "DSP Offer Letter — Angela Martinez", template: "Offer Letter", status: "completed", signedBy: "Angela Martinez", signedAt: "Apr 8, 2026 3:42 PM", sentBy: "Sarah Thompson" },

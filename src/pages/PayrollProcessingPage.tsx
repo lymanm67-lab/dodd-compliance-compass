@@ -10,11 +10,11 @@ import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   DollarSign, Play, CheckCircle, AlertTriangle, Clock, Users,
   Calculator, FileText, Download, RefreshCw, CalendarDays, ArrowRight,
   Ban, Eye, Printer, Send
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface PayrollRun {
   id: string;

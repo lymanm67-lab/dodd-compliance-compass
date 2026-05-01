@@ -9,10 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   User, FileText, CalendarDays, Heart, Clock, Download,
   Send, CheckCircle, XCircle, Eye, DollarSign, Shield
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const PAY_STUBS = [
   { id: "1", period: "Apr 1–15, 2026", grossPay: 1591, netPay: 1041, payDate: "Apr 18, 2026", status: "paid" },
