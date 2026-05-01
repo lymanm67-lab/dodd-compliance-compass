@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { speakWithElevenLabs, type TTSPlayback } from "@/lib/elevenlabsTTS";
 import { Helmet } from "react-helmet-async";
+import { setDemoReturn } from "@/components/demos/DemoReturnBanner";
+import { useLocation } from "react-router-dom";
 
 export interface PolicyRef {
   code: string;
@@ -80,6 +82,7 @@ export default function DemoPlayer({
   ctaLabel = "Open this feature live",
 }: DemoPlayerProps) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const stepParam = parseInt(searchParams.get("step") || "1", 10);
   const presenterMode = searchParams.get("presenter") === "1";
 
@@ -355,7 +358,18 @@ export default function DemoPlayer({
                     </div>
                   )}
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <Link to={liveFeatureRoute} onClick={() => { stopAudio(); clearTimer(); }}>
+                    <Link
+                      to={liveFeatureRoute}
+                      onClick={() => {
+                        stopAudio();
+                        clearTimer();
+                        setDemoReturn({
+                          demoPath: location.pathname,
+                          demoTitle: title,
+                          step: currentStep + 1,
+                        });
+                      }}
+                    >
                       <Button
                         size="lg"
                         className="text-white border-0 shadow-lg hover:shadow-xl transition-shadow"
