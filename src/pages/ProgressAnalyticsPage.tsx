@@ -50,6 +50,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const COLORS = ["hsl(142, 70%, 45%)", "hsl(43, 96%, 56%)", "hsl(0, 72%, 51%)", "hsl(220, 60%, 20%)"];
 
@@ -181,6 +182,7 @@ export default function ProgressAnalyticsPage() {
 
   return (
     <Layout>
+      <DemoDataBadge className="mb-4" />
       <PageSEOConfig page="progressAnalytics" />
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Demo Mode Activation Tip */}

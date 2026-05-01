@@ -32,6 +32,7 @@ import { motion } from "framer-motion";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { toast } from "sonner";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 // Waiver summary data
 const WAIVER_SUMMARY = [
@@ -255,6 +256,7 @@ function DemoModeContent({ domain }: { domain: typeof LIFECOURSE_DOMAINS[0] }) {
   
   return (
     <div className="p-4 rounded-lg bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-500/30">
+      <DemoDataBadge className="mb-4" />
       <div className="flex items-center gap-2 mb-3">
         <Badge className="bg-emerald-500 text-white">Demo Mode</Badge>
         <span className="text-sm font-medium">Sample Individual Data</span>

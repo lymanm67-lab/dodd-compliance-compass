@@ -35,6 +35,7 @@ import {
   Building2, FolderLock, BotMessageSquare, Headphones, Gauge,
   Landmark, Layers, Award, BarChart3, ClipboardCheck, Activity,
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 // Tier definitions for gating
 export const CAPITAL_TIERS = {
@@ -90,6 +91,7 @@ function MobileTabSelector({ activeTab, onTabChange }: { activeTab: string; onTa
 
   return (
     <Select value={activeTab} onValueChange={onTabChange}>
+      <DemoDataBadge className="mb-4" />
       <SelectTrigger className="w-full bg-muted/40 border-border/50">
         <div className="flex items-center gap-2">
           <CurrentIcon className={`h-4 w-4 ${currentTab?.color || "text-muted-foreground"}`} />

@@ -7,6 +7,7 @@ import {
   Crown, Sparkles,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const AI_EMPLOYEES = [
   {
@@ -144,6 +145,7 @@ export default function TeamPage() {
               const Icon = agent.icon;
               return (
                 <motion.div key={agent.name} variants={cardVariants}>
+      <DemoDataBadge className="mb-4" />
                   <Card className="relative overflow-hidden h-full hover:border-primary/30 transition-colors">
                     <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${agent.color}`} />
                     <CardContent className="p-5 space-y-4">

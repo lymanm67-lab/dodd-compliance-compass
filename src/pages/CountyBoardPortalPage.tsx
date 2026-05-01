@@ -24,6 +24,7 @@ import {
   Award,
   ExternalLink
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface CountyBoard {
   id: string;
@@ -205,6 +206,7 @@ export default function CountyBoardPortalPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <PageSEOConfig page="countyBoard" />
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">

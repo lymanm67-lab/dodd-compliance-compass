@@ -75,6 +75,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 import { useAuth } from "@/hooks/useAuth";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 // Basic topics available at Professional tier
 const BASIC_TOPICS = ["background-checks", "recruiting", "interviewing", "hr-policies"];
@@ -394,6 +395,7 @@ export default function HRHubPage() {
     
     return (
       <div className="space-y-6">
+      <DemoDataBadge className="mb-4" />
         {/* Category Header Card with Gradient */}
         <Card className={cn(
           "border-l-4 overflow-hidden",

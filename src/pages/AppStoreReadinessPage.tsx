@@ -184,6 +184,7 @@ import ssOutreach from "@/assets/screenshots/ss-outreach-light.png";
 import ssSuccession from "@/assets/screenshots/ss-succession-light.png";
 import ssSustain from "@/assets/screenshots/ss-sustain-light.png";
 import ssFirstClient from "@/assets/screenshots/ss-first-client-light.png";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const SCREENSHOT_PREVIEWS = [
   // START — Agency overview & baseline
@@ -235,6 +236,7 @@ export default function AppStoreReadinessPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-5xl">
+      <DemoDataBadge className="mb-4" />
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
