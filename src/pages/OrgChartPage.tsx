@@ -51,8 +51,7 @@ function OrgTreeNode({ node, depth = 0 }: { node: OrgNode; depth?: number }) {
   const hasReports = node.reports.length > 0;
 
   return (
-    <div className={depth >
-      <DemoDataBadge className="mb-4" /> 0 ? "ml-6 border-l border-border pl-4" : ""}>
+    <div className={depth > 0 ? "ml-6 border-l border-border pl-4" : ""}>
       <div className="flex items-center gap-2 py-2">
         {hasReports ? (
           <button onClick={() => setExpanded(!expanded)} className="text-muted-foreground hover:text-foreground">
