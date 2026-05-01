@@ -296,7 +296,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
                 <step.icon className="h-5 w-5" />
               </div>
               <h3 className="font-semibold text-sm">{step.title}</h3>
-              <p className="text-xs text-slate-600 mt-1 leading-snug">{step.desc}</p>
+              <p className="text-xs mt-1 leading-snug text-gray-300">{step.desc}</p>
             </motion.div>
           ))}
         </motion.div>
