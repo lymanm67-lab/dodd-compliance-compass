@@ -30,12 +30,12 @@ import { CapitalTierGate } from "@/components/capital/CapitalTierGate";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   Info, LayoutDashboard, CreditCard, Shield, FileWarning, TrendingUp,
   Hospital, Wallet, Calculator, HeartPulse, ShieldCheck, Bell,
   Building2, FolderLock, BotMessageSquare, Headphones, Gauge,
   Landmark, Layers, Award, BarChart3, ClipboardCheck, Activity,
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 // Tier definitions for gating
 export const CAPITAL_TIERS = {

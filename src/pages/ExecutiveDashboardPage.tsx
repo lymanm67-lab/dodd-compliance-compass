@@ -5,7 +5,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   BarChart3,
   TrendingUp,
   TrendingDown,
@@ -19,6 +18,7 @@ import { DemoDataBadge } from "@/components/DemoDataBadge";
   Target,
   Zap,
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface KPI {
   label: string;

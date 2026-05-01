@@ -8,7 +8,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { 
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   Building2, 
   Users, 
   Search,
@@ -25,6 +24,7 @@ import { DemoDataBadge } from "@/components/DemoDataBadge";
   Award,
   ExternalLink
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface CountyBoard {
   id: string;

@@ -8,10 +8,10 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import {
-import { DemoDataBadge } from "@/components/DemoDataBadge";
   Store, Webhook, Key, Code, CheckCircle, ExternalLink,
   Plus, Copy, Eye, EyeOff, RefreshCw, Shield, Puzzle, Zap
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const MARKETPLACE_APPS = [
   { id: "1", name: "QuickBooks Online", category: "Payroll", status: "connected", description: "Sync timesheets and payroll data", logo: "📊" },
