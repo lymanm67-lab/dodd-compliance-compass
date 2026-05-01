@@ -308,6 +308,38 @@ export default function DemoPlayer({
                     <div className="hidden md:block w-1 self-stretch rounded-full" style={{ background: accent }} />
                     <p className="text-base md:text-xl text-white/90 leading-relaxed font-light flex-1">{step.narration}</p>
                   </div>
+                  {step.policyRefs && step.policyRefs.length > 0 && (
+                    <div className="mt-5 pt-4 border-t border-white/10">
+                      <div className="flex items-start gap-2">
+                        <Scale className="w-4 h-4 mt-0.5 shrink-0" style={{ color: accent }} />
+                        <div className="flex-1">
+                          <p className="text-[10px] font-semibold uppercase tracking-widest text-white/50 mb-1.5">
+                            Applicable Policies
+                          </p>
+                          <ul className="text-xs text-white/70 space-y-1 leading-relaxed">
+                            {step.policyRefs.map((p) => (
+                              <li key={p.code}>
+                                {p.url ? (
+                                  <a
+                                    href={p.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-white underline-offset-2 hover:underline"
+                                    style={{ color: `${accent}dd` }}
+                                  >
+                                    <span className="font-mono font-semibold">{p.code}</span>
+                                  </a>
+                                ) : (
+                                  <span className="font-mono font-semibold" style={{ color: `${accent}dd` }}>{p.code}</span>
+                                )}
+                                <span className="text-white/60"> — {p.title}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a href={`${step.route}${step.route.includes("?") ? "&" : "?"}preview=1`} target="_blank" rel="noopener noreferrer">
                       <Button
