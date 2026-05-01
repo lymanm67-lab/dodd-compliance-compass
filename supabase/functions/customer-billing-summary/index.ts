@@ -100,6 +100,9 @@ serve(async (req) => {
       subs.data.map(async (s) => {
         const item = s.items.data[0];
         const price = item?.price as Stripe.Price | undefined;
+        // Stripe moved current_period_end to subscription items in newer API versions
+        const periodEnd =
+          (s as any).current_period_end ?? (item as any)?.current_period_end ?? null;
         let productName: string | undefined;
         const productId = typeof price?.product === "string" ? price.product : price?.product?.id;
         if (productId) {
