@@ -18,7 +18,8 @@ import {
   Edit,
   Volume2,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  PlayCircle
 } from "lucide-react";
 import { speakText } from "@/lib/speechUtils";
 import { toast } from "sonner";
