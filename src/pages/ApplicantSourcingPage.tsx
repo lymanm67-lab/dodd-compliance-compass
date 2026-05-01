@@ -250,26 +250,99 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="container mx-auto px-3 sm:px-4 py-4 sm:py-8 max-w-7xl">
-      <div className="flex items-center gap-2 sm:gap-4 mb-4 sm:mb-6">
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="h-8 w-8 sm:h-10 sm:w-10 shrink-0">
-          <ArrowLeft className="h-4 w-4 sm:h-5 sm:w-5" />
-        </Button>
-        <div className="min-w-0">
-          <h1 className="text-lg sm:text-2xl font-bold flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-violet-500" />
-            Applicant Sourcing & Hiring Lifecycle
-          </h1>
-          <p className="text-xs sm:text-sm text-gray-950">25+ DODD roles · AI scoring · full hiring pipeline with compliance tracking</p>
+      {/* Hero */}
+      <div className="relative overflow-hidden rounded-2xl mb-6 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-500 text-white shadow-xl">
+        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
+        <div className="relative p-5 sm:p-7">
+          <div className="flex items-start gap-3">
+            <Button variant="ghost" size="icon" onClick={() => navigate(-1)} className="h-9 w-9 shrink-0 text-white hover:bg-white/20">
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+            <div className="flex-1 min-w-0">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-medium mb-2">
+                <Sparkles className="h-3.5 w-3.5" /> AI-Powered Hiring
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold leading-tight">Applicant Sourcing & Hiring Lifecycle</h1>
+              <p className="text-sm sm:text-base text-white/90 mt-1">Source 25+ DODD-aligned roles · Score with AI · Track from sourced → hired with full compliance.</p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <Button size="sm" onClick={() => setDemoMode((d) => !d)} className={demoMode ? "bg-white text-violet-700 hover:bg-white/90" : "bg-white/20 hover:bg-white/30 text-white border border-white/30"}>
+                  <PlayCircle className="h-4 w-4 mr-1" />{demoMode ? "Demo Mode: ON" : "Try Demo Mode"}
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => setShowHowTo((s) => !s)} className="text-white hover:bg-white/20">
+                  <Lightbulb className="h-4 w-4 mr-1" />{showHowTo ? "Hide" : "Show"} How It Works
+                </Button>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/15 text-xs">
+                  <Users className="h-3.5 w-3.5" /> {(demoMode ? DEMO_LEADS.length : leads.length)} active leads
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
+      {/* How It Works */}
+      {showHowTo && (
+        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          {HOW_IT_WORKS.map((step, i) => (
+            <motion.div
+              key={step.title}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.08 }}
+              whileHover={{ y: -3 }}
+              className="rounded-xl border bg-card p-4 shadow-sm hover:shadow-md transition-all"
+            >
+              <div className={`inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br ${step.color} text-white shadow-md mb-2`}>
+                <step.icon className="h-5 w-5" />
+              </div>
+              <h3 className="font-semibold text-sm">{step.title}</h3>
+              <p className="text-xs text-slate-600 mt-1 leading-snug">{step.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+      )}
+
+      {/* Demo Banner */}
+      {demoMode && (
+        <div className="mb-4 rounded-lg border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-3 flex items-center gap-2 text-sm">
+          <PlayCircle className="h-4 w-4 text-amber-600 shrink-0" />
+          <span className="text-amber-900"><strong>Demo Mode active.</strong> Showing 3 example candidates (DSP, RN, QIDP). Toggle off to see your live leads.</span>
+        </div>
+      )}
+
       {/* Search Card */}
-      <Card className="mb-6 border-violet-200 bg-gradient-to-br from-violet-50/50 to-white">
-        <CardHeader>
-          <CardTitle className="text-base">Source candidates from public job boards</CardTitle>
+      <Card className="mb-6 border-violet-200 bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 shadow-sm">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base flex items-center gap-2">
+            <div className="h-7 w-7 rounded-md bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white"><Search className="h-4 w-4" /></div>
+            Source candidates from public job boards
+          </CardTitle>
           <CardDescription>Indeed · ZipRecruiter · SimplyHired — searches 3-5 keyword variants per role · auto-attaches 8-item compliance packet</CardDescription>
         </CardHeader>
         <CardContent>
+          {/* Category quick-pick chips */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {ROLE_CATEGORIES.map((cat) => {
+              const meta = CATEGORY_META[cat];
+              const Icon = meta.icon;
+              const count = DODD_HIRING_ROLES.filter((r) => r.category === cat).length;
+              const active = selectedRole?.category === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => {
+                    const first = DODD_HIRING_ROLES.find((r) => r.category === cat);
+                    if (first) setRoleKey(first.key);
+                  }}
+                  className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${active ? `bg-gradient-to-r ${meta.gradient} text-white border-transparent shadow-md` : `${meta.chip} hover:shadow-sm`}`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {cat} <span className="opacity-70">· {count}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
               <Label htmlFor="zip" className="text-xs">ZIP Code</Label>
@@ -291,9 +364,10 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
                 </SelectContent>
               </Select>
               {selectedRole && (
-                <p className="text-[11px] text-slate-600 mt-1">
-                  Searches: {[selectedRole.label, ...selectedRole.synonyms.slice(0, 2)].join(" · ")}…
-                </p>
+                <div className="mt-2 rounded-md border border-violet-100 bg-white/60 p-2">
+                  <p className="text-[11px] text-slate-700"><strong className="text-violet-700">Will search:</strong> {[selectedRole.label, ...selectedRole.synonyms.slice(0, 3)].join(" · ")}…</p>
+                  <p className="text-[11px] text-slate-600 mt-1"><strong>Required certs:</strong> {selectedRole.requiredCerts.slice(0, 4).join(", ")}{selectedRole.requiredCerts.length > 4 ? "…" : ""}</p>
+                </div>
               )}
             </div>
             <div>
@@ -308,8 +382,8 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
               </Select>
             </div>
           </div>
-          <Button onClick={handleSearch} disabled={loading} className="mt-4 w-full sm:w-auto bg-violet-600 hover:bg-violet-700">
-            {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Sourcing...</> : <><Search className="h-4 w-4 mr-2" />Source Leads</>}
+          <Button onClick={handleSearch} disabled={loading} className="mt-4 w-full sm:w-auto bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 shadow-md">
+            {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Sourcing...</> : <><Rocket className="h-4 w-4 mr-2" />Source Leads</>}
           </Button>
         </CardContent>
       </Card>
