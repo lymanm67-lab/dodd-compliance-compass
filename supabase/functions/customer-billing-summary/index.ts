@@ -121,9 +121,7 @@ serve(async (req) => {
           id: s.id,
           status: s.status,
           cancel_at_period_end: s.cancel_at_period_end,
-          current_period_end: s.current_period_end
-            ? new Date(s.current_period_end * 1000).toISOString()
-            : null,
+          current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
           plan_name: productName || price?.nickname || "Unknown plan",
           amount: price?.unit_amount ?? 0,
           currency: (price?.currency ?? "usd").toUpperCase(),
