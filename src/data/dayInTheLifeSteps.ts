@@ -31,7 +31,7 @@ export interface DemoStep {
 
 }
 
-export const dayInTheLifeSteps: DemoStep[] = [
+const _rawSteps: DemoStep[] = [
   {
     id: "morning-checkin",
     time: "7:00 AM",
