@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Search, Sparkles, Mail, ExternalLink, Loader2, MapPin, Star, RefreshCw, Wand2, CheckCircle2, Circle, ChevronRight } from "lucide-react";
+import { ArrowLeft, Search, Sparkles, Mail, ExternalLink, Loader2, MapPin, Star, RefreshCw, Wand2, CheckCircle2, Circle, ChevronRight, Users, Target, ClipboardCheck, Rocket, PlayCircle, Lightbulb, Heart, Stethoscope, Briefcase, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
