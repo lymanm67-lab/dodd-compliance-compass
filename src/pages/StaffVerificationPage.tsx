@@ -282,7 +282,7 @@ export default function StaffVerificationPage() {
             <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
               Staff Certification Verification
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+            <p className="text-xs sm:text-sm text-gray-950 mt-2">
               Scan QR code or enter staff ID to verify
             </p>
           </div>
@@ -378,7 +378,7 @@ export default function StaffVerificationPage() {
                         <h3 className="font-bold text-lg text-foreground">
                           {result.staff.first_name} {result.staff.last_name}
                         </h3>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           {result.staff.position || "Staff Member"}
                         </p>
                       </div>
@@ -541,7 +541,7 @@ export default function StaffVerificationPage() {
                   <QrCode className="h-5 w-5 text-accent" />
                   How to Verify
                 </h3>
-                <ol className="space-y-2 text-sm text-muted-foreground">
+                <ol className="space-y-2 text-sm text-gray-950">
                   <li className="flex gap-2">
                     <span className="font-medium text-foreground">1.</span>
                     Scan the QR code on the staff member&apos;s ID badge

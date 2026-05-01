@@ -239,7 +239,7 @@ export function AdminRulesSection() {
           </Badge>
         </div>
         <h4 className="font-medium text-foreground">{rule.title}</h4>
-        <p className="text-sm text-muted-foreground mt-1">{rule.description}</p>
+        <p className="text-sm text-gray-950 mt-1">{rule.description}</p>
       </div>
       <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-2" />
     </a>

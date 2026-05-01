@@ -163,7 +163,7 @@ export function GoogleCalendarSync({ events, calendarName = "Compliance Events" 
         <div className="space-y-6 py-4">
           {/* Quick Stats */}
           <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-            <span className="text-sm text-muted-foreground">Events to sync:</span>
+            <span className="text-sm text-gray-950">Events to sync:</span>
             <Badge variant="secondary">{events.length} events</Badge>
           </div>
 
@@ -173,7 +173,7 @@ export function GoogleCalendarSync({ events, calendarName = "Compliance Events" 
               <Download className="h-4 w-4" />
               Method 1: Download & Import
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Download an ICS file and manually import it into Google Calendar
             </p>
             <div className="flex gap-2">
@@ -196,7 +196,7 @@ export function GoogleCalendarSync({ events, calendarName = "Compliance Events" 
               <Link2 className="h-4 w-4" />
               Method 2: Subscribe (Auto-Update)
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Add a subscription URL to Google Calendar for automatic updates
             </p>
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
@@ -205,7 +205,7 @@ export function GoogleCalendarSync({ events, calendarName = "Compliance Events" 
                 Subscription feature requires Professional plan or higher
               </p>
             </div>
-            <div className="text-sm text-muted-foreground">
+            <div className="text-sm text-gray-950">
               <strong>How to subscribe in Google Calendar:</strong>
               <ol className="list-decimal list-inside mt-2 space-y-1">
                 <li>Open Google Calendar settings</li>
@@ -225,7 +225,7 @@ export function GoogleCalendarSync({ events, calendarName = "Compliance Events" 
             <div className="flex items-center justify-between">
               <div>
                 <Label>Include Reminders</Label>
-                <p className="text-sm text-muted-foreground">Add alerts before events</p>
+                <p className="text-sm text-gray-950">Add alerts before events</p>
               </div>
               <Switch
                 checked={syncSettings.syncReminders}
@@ -256,7 +256,7 @@ export function GoogleCalendarSync({ events, calendarName = "Compliance Events" 
 
           {/* Last Sync Info */}
           {syncSettings.lastSync && (
-            <div className="text-sm text-muted-foreground flex items-center gap-2">
+            <div className="text-sm text-gray-950 flex items-center gap-2">
               <Check className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
               Last exported: {format(parseISO(syncSettings.lastSync), "MMM d, yyyy 'at' h:mm a")}
             </div>

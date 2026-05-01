@@ -132,7 +132,7 @@ export default function OhioIDDSoftwarePage() {
               <div key={i} className="grid grid-cols-2 gap-3">
                 <div className="flex items-center gap-2 p-3 rounded-lg bg-destructive/5 border border-destructive/20">
                   <XCircle className="w-4 h-4 text-destructive shrink-0" />
-                  <span className="text-sm text-muted-foreground">{item.without}</span>
+                  <span className="text-sm text-gray-950">{item.without}</span>
                 </div>
                 <div className="flex items-center gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
                   <CheckCircle className="w-4 h-4 text-primary shrink-0" />
@@ -164,7 +164,7 @@ export default function OhioIDDSoftwarePage() {
                 <CardContent className="pt-6">
                   <f.icon className="w-8 h-8 text-primary mx-auto mb-3" />
                   <h3 className="font-semibold text-foreground mb-2">{f.title}</h3>
-                  <p className="text-sm text-muted-foreground">{f.desc}</p>
+                  <p className="text-sm text-gray-950">{f.desc}</p>
                 </CardContent>
               </Card>
             ))}
@@ -185,7 +185,7 @@ export default function OhioIDDSoftwarePage() {
                   {faq.question}
                   <ArrowRight className="w-4 h-4 transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="px-4 pb-4 text-sm text-muted-foreground">{faq.answer}</p>
+                <p className="px-4 pb-4 text-sm text-gray-950">{faq.answer}</p>
               </details>
             ))}
           </div>

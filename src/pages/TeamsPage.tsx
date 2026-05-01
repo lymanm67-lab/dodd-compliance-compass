@@ -220,7 +220,7 @@ export default function TeamsPage() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">Team Management</h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+            <p className="text-xs sm:text-sm text-gray-950 mt-1">
               Collaborate with your team
             </p>
           </div>
@@ -289,7 +289,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.totalMembers}</p>
-                  <p className="text-sm text-muted-foreground">Total Members</p>
+                  <p className="text-sm text-gray-950">Total Members</p>
                 </div>
               </div>
             </CardContent>
@@ -302,7 +302,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.activeMembers}</p>
-                  <p className="text-sm text-muted-foreground">Active</p>
+                  <p className="text-sm text-gray-950">Active</p>
                 </div>
               </div>
             </CardContent>
@@ -315,7 +315,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.pendingInvites}</p>
-                  <p className="text-sm text-muted-foreground">Pending</p>
+                  <p className="text-sm text-gray-950">Pending</p>
                 </div>
               </div>
             </CardContent>
@@ -328,7 +328,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.avgComplianceScore}%</p>
-                  <p className="text-sm text-muted-foreground">Avg Score</p>
+                  <p className="text-sm text-gray-950">Avg Score</p>
                 </div>
               </div>
             </CardContent>
@@ -378,7 +378,7 @@ export default function TeamsPage() {
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm text-muted-foreground truncate">{member.email}</p>
+                        <p className="text-sm text-gray-950 truncate">{member.email}</p>
                       </div>
 
                       {member.status === "active" && (
@@ -443,7 +443,7 @@ export default function TeamsPage() {
                         </Avatar>
                         <div>
                           <p className="font-medium text-foreground">{member.name}</p>
-                          <p className="text-sm text-muted-foreground">{member.email}</p>
+                          <p className="text-sm text-gray-950">{member.email}</p>
                         </div>
                       </div>
                       <Badge variant="secondary">{member.role}</Badge>

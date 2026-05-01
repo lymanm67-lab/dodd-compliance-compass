@@ -171,7 +171,7 @@ export function BinderCompletionReminders({ totalProgress, binderTabs, getTabPro
             className="max-w-xs"
           />
           {settings.auditDate && daysLeft !== null && (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               {daysLeft > 0 
                 ? `${daysLeft} days remaining until ${format(new Date(settings.auditDate), "MMMM d, yyyy")}`
                 : daysLeft === 0 
@@ -185,7 +185,7 @@ export function BinderCompletionReminders({ totalProgress, binderTabs, getTabPro
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
             <Label>Enable Reminders</Label>
-            <p className="text-sm text-muted-foreground">Get notified about your binder progress</p>
+            <p className="text-sm text-gray-950">Get notified about your binder progress</p>
           </div>
           <Switch
             checked={settings.enabled}
@@ -234,7 +234,7 @@ export function BinderCompletionReminders({ totalProgress, binderTabs, getTabPro
                   <AlertTriangle className="h-4 w-4 text-amber-500" />
                   Low Progress Alerts
                 </Label>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Alert when progress is below threshold as audit approaches
                 </p>
               </div>
@@ -268,7 +268,7 @@ export function BinderCompletionReminders({ totalProgress, binderTabs, getTabPro
                     <Mail className="h-4 w-4" />
                     Email Reminders
                   </Label>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Receive reminders via email (requires account)
                   </p>
                 </div>

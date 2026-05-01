@@ -16,7 +16,7 @@ const SecurityDocumentationPage = () => {
         <Shield className="h-12 w-12 mx-auto mb-3 text-primary print:text-black" />
         <h1 className="text-3xl font-bold mb-2">FocusOS Security & Privacy Documentation</h1>
         <p className="text-muted-foreground">Confidential — Prepared for Gusto Security Review</p>
-        <p className="text-sm text-muted-foreground mt-1">Document Version 1.0 — February 2026</p>
+        <p className="text-sm text-gray-950 mt-1">Document Version 1.0 — February 2026</p>
       </div>
 
       {/* Table of Contents */}
@@ -381,7 +381,7 @@ const SecurityDocumentationPage = () => {
       </section>
 
       {/* Footer */}
-      <div className="text-center mt-16 pt-6 border-t text-sm text-muted-foreground">
+      <div className="text-center mt-16 pt-6 border-t text-sm text-gray-950">
         <p>FocusOS — Security & Privacy Documentation</p>
         <p>Confidential — February 2026</p>
         <p className="mt-2">For questions, contact the Security Team at the incident response email provided in the security questionnaire.</p>

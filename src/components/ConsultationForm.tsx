@@ -559,7 +559,7 @@ export function ConsultationForm({ variant = "default", iconOnly = false, sideba
                 )}
               />
 
-              <div className="bg-muted/50 p-4 rounded-lg text-sm text-muted-foreground">
+              <div className="bg-muted/50 p-4 rounded-lg text-sm text-gray-950">
                 <p>
                   <strong>What to expect:</strong> A compliance advisor will review your request and reach out to schedule a call or provide initial guidance via email.
                 </p>

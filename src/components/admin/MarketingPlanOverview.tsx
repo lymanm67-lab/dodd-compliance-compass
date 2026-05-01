@@ -220,28 +220,28 @@ export function MarketingPlanOverview() {
             <div className="flex items-center justify-between p-3 border rounded-lg">
               <div>
                 <div className="font-medium">Behavioral Segmentation</div>
-                <div className="text-sm text-muted-foreground">Update lead segments & trigger follow-ups</div>
+                <div className="text-sm text-gray-950">Update lead segments & trigger follow-ups</div>
               </div>
               <Badge>Daily 10:00 UTC</Badge>
             </div>
             <div className="flex items-center justify-between p-3 border rounded-lg">
               <div>
                 <div className="font-medium">A/B Test Analysis</div>
-                <div className="text-sm text-muted-foreground">Check for statistical significance</div>
+                <div className="text-sm text-gray-950">Check for statistical significance</div>
               </div>
               <Badge>Continuous</Badge>
             </div>
             <div className="flex items-center justify-between p-3 border rounded-lg">
               <div>
                 <div className="font-medium">Lead Score Recalculation</div>
-                <div className="text-sm text-muted-foreground">Update scores based on new activity</div>
+                <div className="text-sm text-gray-950">Update scores based on new activity</div>
               </div>
               <Badge>On Activity</Badge>
             </div>
             <div className="flex items-center justify-between p-3 border rounded-lg">
               <div>
                 <div className="font-medium">Weekly Compliance Digest</div>
-                <div className="text-sm text-muted-foreground">Send to all subscribed users</div>
+                <div className="text-sm text-gray-950">Send to all subscribed users</div>
               </div>
               <Badge>Monday 08:00 UTC</Badge>
             </div>

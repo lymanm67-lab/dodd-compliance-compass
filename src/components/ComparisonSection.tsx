@@ -225,7 +225,7 @@ export function ComparisonSection() {
                   <h3 className="font-display text-xl font-bold text-foreground">
                     Often Missed Billing Opportunities
                   </h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Many providers leave money on the table by not knowing what services are billable
                   </p>
                 </div>

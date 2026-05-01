@@ -138,7 +138,7 @@ export function BreathingStatsDashboard({ sessions, className }: BreathingStatsD
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground text-center py-6">
+          <p className="text-sm text-gray-950 text-center py-6">
             Complete breathing sessions to see your statistics and trends here.
           </p>
         </CardContent>

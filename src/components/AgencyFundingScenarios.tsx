@@ -584,7 +584,7 @@ export function AgencyFundingScenarios() {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-semibold text-lg">{scenario.name}</h3>
-                    <p className="text-sm text-muted-foreground">{scenario.description}</p>
+                    <p className="text-sm text-gray-950">{scenario.description}</p>
                   </div>
                 </div>
 
@@ -628,7 +628,7 @@ export function AgencyFundingScenarios() {
                     </CardHeader>
                     <CardContent>
                       <h4 className="font-semibold text-sm mb-2">{scenario.scenario.title}</h4>
-                      <p className="text-sm text-muted-foreground mb-3">{scenario.scenario.description}</p>
+                      <p className="text-sm text-gray-950 mb-3">{scenario.scenario.description}</p>
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <div className="p-2 bg-background rounded">
                           <span className="text-muted-foreground block text-xs">Individuals Served</span>

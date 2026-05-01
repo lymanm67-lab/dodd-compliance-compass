@@ -268,7 +268,7 @@ export function ServiceScenario({ service, onAddToCalculator, onEvaluate }: Serv
                 <TrendingUp className="h-4 w-4 text-accent mt-0.5" />
                 <div>
                   <Label className="text-xs font-semibold text-accent">Pro Tip</Label>
-                  <p className="text-sm text-muted-foreground">{service.tip}</p>
+                  <p className="text-sm text-gray-950">{service.tip}</p>
                 </div>
               </div>
             </div>
@@ -321,7 +321,7 @@ export function ServiceScenario({ service, onAddToCalculator, onEvaluate }: Serv
               
               <div className="p-4 rounded-lg bg-primary/10 border border-primary/20">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">Estimated Annual Revenue</span>
+                  <span className="text-sm text-gray-950">Estimated Annual Revenue</span>
                   <span className="text-2xl font-bold text-primary">
                     ${estimatedRevenue.toLocaleString()}
                   </span>

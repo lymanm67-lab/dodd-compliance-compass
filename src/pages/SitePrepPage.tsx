@@ -279,7 +279,7 @@ export default function SitePrepPage() {
           
           {/* Logged-in indicator */}
           {!loading && !syncing && (
-            <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
+            <div className="mb-4 flex items-center gap-2 text-sm text-gray-950">
               {isLoggedIn ? (
                 <>
                   <Cloud className="h-4 w-4 text-traffic-green" />
@@ -299,7 +299,7 @@ export default function SitePrepPage() {
             <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
               Site Visit Prep
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+            <p className="text-xs sm:text-sm text-gray-950 mt-1">
               Prepare for your next DODD survey
             </p>
           </div>
@@ -336,7 +336,7 @@ export default function SitePrepPage() {
                     {siteVisitDate ? (
                       <>
                         <div className="flex items-center gap-2">
-                          <p className="text-sm text-muted-foreground">Site Visit Date</p>
+                          <p className="text-sm text-gray-950">Site Visit Date</p>
                           {visitDateSyncing && (
                             <Loader2 className="h-3 w-3 animate-spin text-primary" />
                           )}
@@ -361,7 +361,7 @@ export default function SitePrepPage() {
                     ) : (
                       <>
                         <p className="font-medium text-foreground">Set Your Site Visit Date</p>
-                        <p className="text-sm text-muted-foreground">Track your countdown & get email reminders</p>
+                        <p className="text-sm text-gray-950">Track your countdown & get email reminders</p>
                       </>
                     )}
                   </div>
@@ -406,7 +406,7 @@ export default function SitePrepPage() {
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold text-foreground mb-2">How to Use This Checklist</p>
-                      <p className="text-sm text-muted-foreground mb-3">
+                      <p className="text-sm text-gray-950 mb-3">
                         <strong>Click the circle icon</strong> on any item to cycle through statuses:
                       </p>
                     </div>
@@ -440,7 +440,7 @@ export default function SitePrepPage() {
                   {/* Example walkthrough */}
                   <div className="p-2 sm:p-3 bg-background/50 rounded-lg border border-border/50">
                     <p className="text-xs sm:text-sm font-medium text-foreground mb-2">Example:</p>
-                    <ol className="text-xs sm:text-sm text-muted-foreground space-y-1.5 list-decimal list-inside">
+                    <ol className="text-xs sm:text-sm text-gray-950 space-y-1.5 list-decimal list-inside">
                       <li className="leading-relaxed"><strong>First click</strong> on "Policy manual is current" → turns <span className="text-traffic-yellow font-medium whitespace-nowrap">yellow (In Progress)</span></li>
                       <li className="leading-relaxed"><strong>Second click</strong> on the same item → turns <span className="text-traffic-green font-medium whitespace-nowrap">green (Done)</span></li>
                       <li className="leading-relaxed"><strong>Third click</strong> resets it back to <span className="whitespace-nowrap">gray (Not Started)</span></li>
@@ -526,7 +526,7 @@ export default function SitePrepPage() {
                     <CalendarDays className="h-5 w-5 sm:h-6 sm:w-6 text-primary flex-shrink-0" />
                     <div className="min-w-0">
                       <p className="font-semibold text-foreground text-sm sm:text-base">Ready to level up?</p>
-                      <p className="text-xs sm:text-sm text-muted-foreground">Start your 90-Day Game Plan</p>
+                      <p className="text-xs sm:text-sm text-gray-950">Start your 90-Day Game Plan</p>
                     </div>
                   </div>
                   <Button variant="outline" size="sm" asChild className="flex-shrink-0 w-full sm:w-auto">
@@ -544,7 +544,7 @@ export default function SitePrepPage() {
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-navy/5 border-navy/20">
             <CardContent className="py-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 <strong className="text-foreground">Not just a checklist:</strong> Each incomplete item represents 
                 potential risk — to your certification, your finances, or your team's wellbeing. 
                 Completing these items reduces your chances of being cited and increases confidence for your next survey.
@@ -570,7 +570,7 @@ export default function SitePrepPage() {
                   )}
                 >
                   <p className="text-2xl font-bold text-traffic-green">{stats.completed}</p>
-                  <p className="text-sm text-muted-foreground">Completed</p>
+                  <p className="text-sm text-gray-950">Completed</p>
                 </button>
                 <button
                   onClick={() => setStatusFilter(statusFilter === "in_progress" ? "all" : "in_progress")}
@@ -580,7 +580,7 @@ export default function SitePrepPage() {
                   )}
                 >
                   <p className="text-2xl font-bold text-traffic-yellow">{stats.inProgress}</p>
-                  <p className="text-sm text-muted-foreground">In Progress</p>
+                  <p className="text-sm text-gray-950">In Progress</p>
                 </button>
                 <button
                   onClick={() => setStatusFilter(statusFilter === "not_started" ? "all" : "not_started")}
@@ -590,7 +590,7 @@ export default function SitePrepPage() {
                   )}
                 >
                   <p className="text-2xl font-bold text-muted-foreground">{stats.remaining}</p>
-                  <p className="text-sm text-muted-foreground">Remaining</p>
+                  <p className="text-sm text-gray-950">Remaining</p>
                 </button>
               </div>
               {statusFilter !== "all" && (
@@ -716,7 +716,7 @@ export default function SitePrepPage() {
                                 )}
                               </div>
                               {item.hint && (
-                                <p className="text-sm text-muted-foreground mt-0.5">{item.hint}</p>
+                                <p className="text-sm text-gray-950 mt-0.5">{item.hint}</p>
                               )}
                               
                               {/* Item metadata row */}
@@ -848,7 +848,7 @@ export default function SitePrepPage() {
                     <h3 className="text-lg font-semibold text-foreground">
                       {stats.remaining} items remaining
                     </h3>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-sm text-gray-950 mt-1">
                       Keep going! Complete all items to be fully prepared for your site visit.
                     </p>
                   </div>
@@ -884,7 +884,7 @@ export default function SitePrepPage() {
             <CardContent>
               {stats.percentage === 100 ? (
                 <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Excellent! Your checklist is complete. Now focus on mental and procedural readiness.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3">
@@ -908,7 +908,7 @@ export default function SitePrepPage() {
                 </div>
               ) : stats.percentage >= 75 ? (
                 <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     You're almost there! Focus on completing the remaining {stats.remaining} items.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-3">
@@ -940,7 +940,7 @@ export default function SitePrepPage() {
                 </div>
               ) : stats.percentage >= 50 ? (
                 <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Good progress! Keep going to reach 100% completion.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3">
@@ -964,7 +964,7 @@ export default function SitePrepPage() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Just getting started? Focus on completing items one domain at a time.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3">

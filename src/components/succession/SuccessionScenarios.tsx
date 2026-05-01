@@ -224,7 +224,7 @@ export function SuccessionScenarios({ isDemo }: SuccessionScenariosProps) {
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg">{category.title}</h3>
-                  <p className="text-sm text-muted-foreground">{category.description}</p>
+                  <p className="text-sm text-gray-950">{category.description}</p>
                 </div>
               </div>
 
@@ -261,7 +261,7 @@ export function SuccessionScenarios({ isDemo }: SuccessionScenariosProps) {
                           </div>
                           <div>
                             <p className="font-medium">{scenario.title}</p>
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-sm text-gray-950">
                               {scenario.points} points
                             </p>
                           </div>

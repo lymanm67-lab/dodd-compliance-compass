@@ -2103,7 +2103,7 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                               </div>
                               <div>
                                 <h4 className="font-medium">{strategy.title}</h4>
-                                <p className="text-sm text-muted-foreground">{strategy.description}</p>
+                                <p className="text-sm text-gray-950">{strategy.description}</p>
                               </div>
                             </div>
                             <ChevronDown className={cn(

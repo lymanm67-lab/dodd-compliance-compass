@@ -169,7 +169,7 @@ export function MITSClaimSubmission() {
     toast.success(
       <div>
         <p className="font-medium">Batch ready for submission</p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Ref: {batch.mitsReferenceNumber}
         </p>
       </div>
@@ -300,7 +300,7 @@ Instructions:
                   checked={selectedClaims.length === pendingClaims.length && pendingClaims.length > 0}
                   onCheckedChange={selectAllPending}
                 />
-                <span className="text-sm text-muted-foreground">
+                <span className="text-sm text-gray-950">
                   Select all pending ({pendingClaims.length})
                 </span>
               </div>
@@ -354,7 +354,7 @@ Instructions:
 
           <TabsContent value="validate" className="space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Validate {selectedClaims.length} selected claim(s) before submission
               </p>
               <Button 

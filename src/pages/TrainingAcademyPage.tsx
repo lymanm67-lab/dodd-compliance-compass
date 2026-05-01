@@ -191,7 +191,7 @@ export default function TrainingAcademyPage() {
                   <CardTitle className="text-lg">{course.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">{course.description}</p>
+                  <p className="text-sm text-gray-950 mb-4">{course.description}</p>
                   <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
                     <span className="flex items-center gap-1"><BookOpen className="w-3.5 h-3.5" /> {course.modules} modules</span>
                     <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {course.hours} hours</span>
@@ -232,7 +232,7 @@ export default function TrainingAcademyPage() {
                 <item.icon className="w-6 h-6 text-primary shrink-0 mt-1" />
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  <p className="text-sm text-gray-950">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -251,7 +251,7 @@ export default function TrainingAcademyPage() {
                   {faq.question}
                   <ArrowRight className="w-4 h-4 transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="px-4 pb-4 text-sm text-muted-foreground">{faq.answer}</p>
+                <p className="px-4 pb-4 text-sm text-gray-950">{faq.answer}</p>
               </details>
             ))}
           </div>

@@ -207,7 +207,7 @@ export function BillingAPITTSInstructions() {
                     </TooltipContent>
                   </Tooltip>
                 </div>
-                <div className="text-sm text-muted-foreground space-y-4">
+                <div className="text-sm text-gray-950 space-y-4">
                   <div className="space-y-2">
                     <p className="font-medium text-foreground">Step 1: Get Your API Credentials</p>
                     <p>

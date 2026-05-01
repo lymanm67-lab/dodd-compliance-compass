@@ -131,7 +131,7 @@ export function ObjectionFAQ() {
           >
             <Card className="bg-primary/5 border-primary/20">
               <CardContent className="py-4 px-6">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Still have questions? <a href="/consultation" className="text-primary font-medium hover:underline">Book a free demo</a> and 
                   we'll walk through your specific situation.
                 </p>

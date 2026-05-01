@@ -29,7 +29,7 @@ export function EmailReportsView({ campaigns }: EmailReportsViewProps) {
           <BarChart3 className="h-5 w-5 text-primary" />
           Campaign Reports
         </h2>
-        <p className="text-sm text-muted-foreground">Track performance across all campaigns</p>
+        <p className="text-sm text-gray-950">Track performance across all campaigns</p>
       </div>
 
       {/* Aggregate metrics */}

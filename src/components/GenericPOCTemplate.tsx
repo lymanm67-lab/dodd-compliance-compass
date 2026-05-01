@@ -68,7 +68,7 @@ export function GenericPOCTemplate() {
                     <p className="text-xs text-muted-foreground">Define the Issue</p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                     Identify the citation
@@ -96,7 +96,7 @@ export function GenericPOCTemplate() {
                     <p className="text-xs text-muted-foreground">Analyze the Why</p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                     Ask "5 Whys"
@@ -124,7 +124,7 @@ export function GenericPOCTemplate() {
                     <p className="text-xs text-muted-foreground">Take Corrective Action</p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                     Define corrective steps
@@ -154,7 +154,7 @@ export function GenericPOCTemplate() {
                     <p className="text-xs text-muted-foreground">Confirm Effectiveness</p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                     Test the solution
@@ -182,7 +182,7 @@ export function GenericPOCTemplate() {
                     <p className="text-xs text-muted-foreground">Ensure Sustainability</p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                     Update policies
@@ -210,7 +210,7 @@ export function GenericPOCTemplate() {
                     <p className="text-xs text-muted-foreground">Notify Completion</p>
                   </div>
                 </div>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                     Document closure
@@ -244,7 +244,7 @@ export function GenericPOCTemplate() {
         <CardContent>
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 This template includes all required sections for an Ohio DODD Plan of Correction
                 with professional branding and tips for success.
               </p>
@@ -299,7 +299,7 @@ export function GenericPOCTemplate() {
               <BookOpen className="h-4 w-4" />
               Office & Work Area Setup
             </h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <ul className="space-y-2 text-sm text-gray-950">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                 <span><strong>Desk:</strong> Only current work visible. Store completed files immediately.</span>
@@ -318,7 +318,7 @@ export function GenericPOCTemplate() {
           {/* Audit Binder Setup */}
           <div className="bg-primary/5 rounded-lg p-4">
             <h4 className="font-semibold mb-3">Audit Binder Setup</h4>
-            <p className="text-sm text-muted-foreground mb-3">
+            <p className="text-sm text-gray-950 mb-3">
               One binder. Tabbed sections. Updated monthly.
             </p>
             <div className="grid sm:grid-cols-2 gap-2 text-sm">
@@ -350,7 +350,7 @@ export function GenericPOCTemplate() {
               <h3 className="font-semibold text-foreground mb-1">
                 Need a Little Extra Help with Your POC?
               </h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Upgrade to Agency plan for the full POC Helper with smart suggestions, 
                 custom templates, save/edit functionality, and PDF export.
               </p>

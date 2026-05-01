@@ -295,7 +295,7 @@ export function LifecycleGamification({
                 <span className="text-2xl font-bold">{totalPoints}</span>
                 <Star className="w-5 h-5 fill-accent text-accent" />
               </div>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 <span className={cn("font-medium", currentMilestoneData.color)}>
                   {currentMilestoneData.name}
                 </span>
@@ -411,7 +411,7 @@ export function LifecycleGamification({
           <CollapsibleContent className="mt-2">
             <div className="p-3 bg-muted/50 rounded-lg space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-sm text-gray-950 leading-relaxed">
                   Earn points by completing tasks organized by frequency. <strong>Click any cycle above</strong> to see examples and navigate to related tools. <strong>Daily</strong> (+10 pts) → Compliance Log. <strong>Weekly</strong> (+15 pts) → EVV Dashboard. <strong>Monthly</strong> (+25 pts) → Compliance Calendar. <strong>Quarterly</strong> (+50 pts) → MUI Guide. <strong>Annual</strong> (+100 pts) → Agency Lifecycle.
                 </p>
                 <Button

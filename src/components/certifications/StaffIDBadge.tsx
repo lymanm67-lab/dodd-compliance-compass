@@ -264,7 +264,7 @@ export function StaffIDBadge({
                   <h3 className="font-bold text-lg text-foreground">
                     {staffMember.first_name} {staffMember.last_name}
                   </h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     {staffMember.position || "Staff Member"}
                   </p>
                   

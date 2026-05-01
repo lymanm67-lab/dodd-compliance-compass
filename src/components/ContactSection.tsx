@@ -147,7 +147,7 @@ export function ContactSection() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Personalized Assessment</p>
-                      <p className="text-sm text-muted-foreground">Review of your specific compliance situation and challenges</p>
+                      <p className="text-sm text-gray-950">Review of your specific compliance situation and challenges</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
@@ -156,7 +156,7 @@ export function ContactSection() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Expert Guidance</p>
-                      <p className="text-sm text-muted-foreground">Actionable recommendations tailored to your agency</p>
+                      <p className="text-sm text-gray-950">Actionable recommendations tailored to your agency</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
@@ -165,7 +165,7 @@ export function ContactSection() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">No Pressure</p>
-                      <p className="text-sm text-muted-foreground">Free initial consultation with no obligations</p>
+                      <p className="text-sm text-gray-950">Free initial consultation with no obligations</p>
                     </div>
                   </li>
                 </ul>

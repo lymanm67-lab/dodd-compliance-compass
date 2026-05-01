@@ -87,7 +87,7 @@ export function RevenueForecastingDashboard() {
           Revenue Forecasting
           <Badge variant="secondary" className="ml-2">Agency</Badge>
         </CardTitle>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Project revenue growth using Ohio DODD unit rates and census-based scenarios
         </p>
       </CardHeader>
@@ -163,13 +163,13 @@ export function RevenueForecastingDashboard() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-sm text-muted-foreground">Monthly</p>
+                  <p className="text-sm text-gray-950">Monthly</p>
                   <p className="text-xl font-bold text-green-600">
                     ${currentMonthlyRevenue.toLocaleString()}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Annual</p>
+                  <p className="text-sm text-gray-950">Annual</p>
                   <p className="text-xl font-bold text-green-600">
                     ${currentAnnualRevenue.toLocaleString()}
                   </p>

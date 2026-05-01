@@ -114,7 +114,7 @@ export default function PTOManagementPage() {
               <CardContent className="p-4 flex items-center gap-3">
                 <s.icon className={`h-8 w-8 ${s.color}`} />
                 <div>
-                  <p className="text-sm text-muted-foreground">{s.label}</p>
+                  <p className="text-sm text-gray-950">{s.label}</p>
                   <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
                 </div>
               </CardContent>

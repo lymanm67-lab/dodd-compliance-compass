@@ -439,7 +439,7 @@ function CommitmentCard({ commitment, onUpdateProgress, onDelete, getTimeStatus,
             </div>
 
             {!compact && commitment.why && (
-              <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
+              <p className="text-sm text-gray-950 line-clamp-2 mb-2">
                 <span className="font-medium">Why:</span> {commitment.why}
               </p>
             )}

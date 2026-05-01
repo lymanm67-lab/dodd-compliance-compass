@@ -68,7 +68,7 @@ export function IncidentStepper({ steps, activeStep, completedSteps, onStepClick
           <span className="text-sm font-medium">
             Step {activeStep} of {steps.length}
           </span>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-sm text-gray-950">
             {completedSteps.length} completed
           </span>
         </div>

@@ -267,7 +267,7 @@ Return ONLY the description text, no explanations or headers.`,
         {isGenerating ? (
           <div className="text-center py-8">
             <Loader2 className="h-8 w-8 animate-spin mx-auto mb-3 text-primary" />
-            <p className="text-sm text-muted-foreground">Generating your description...</p>
+            <p className="text-sm text-gray-950">Generating your description...</p>
           </div>
         ) : (
           <>

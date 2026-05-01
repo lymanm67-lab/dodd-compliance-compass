@@ -108,7 +108,7 @@ export function SequenceTemplates({ onUseTemplate }: SequenceTemplatesProps) {
     <div className="space-y-4">
       <div>
         <h3 className="text-lg font-semibold">Sequence Templates</h3>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Choose a pre-built template or customize your own. Not every campaign needs 7 touchpoints — pick what fits your use case.
         </p>
       </div>

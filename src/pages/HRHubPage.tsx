@@ -416,7 +416,7 @@ export default function HRHubPage() {
                 </div>
                 <div>
                   <h2 className={cn("text-xl font-bold", category.color)}>{category.label}</h2>
-                  <p className="text-sm text-muted-foreground">{category.description}</p>
+                  <p className="text-sm text-gray-950">{category.description}</p>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -558,7 +558,7 @@ export default function HRHubPage() {
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent whitespace-nowrap">
                   HR Hub
                 </h1>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                <p className="text-xs sm:text-sm text-gray-950 mt-1">
                   Employee relations for DD agencies
                 </p>
               </div>
@@ -1062,7 +1062,7 @@ export default function HRHubPage() {
                   </div>
                   <div>
                     <h2 className="text-xl font-bold text-amber-400">HR Tools</h2>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Topic guides, interactive scenarios, forms, and templates
                     </p>
                   </div>
@@ -1098,7 +1098,7 @@ export default function HRHubPage() {
                   <Badge className="text-xs bg-cyan-500/20 text-cyan-300 border-0">
                     {HR_HUB_TOPICS.length} Topics
                   </Badge>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-gray-950">
                     Comprehensive HR guidance across all categories
                   </span>
                 </div>
@@ -1133,7 +1133,7 @@ export default function HRHubPage() {
                                 <CardContent className="py-4">
                                   <div className="flex items-center gap-3">
                                     <Lock className="w-4 h-4 text-muted-foreground" />
-                                    <span className="text-sm text-muted-foreground">{topic.title}</span>
+                                    <span className="text-sm text-gray-950">{topic.title}</span>
                                     <Badge className="text-xs ml-auto bg-purple-500/20 text-purple-300 border-0">Locked</Badge>
                                   </div>
                                 </CardContent>
@@ -1155,7 +1155,7 @@ export default function HRHubPage() {
                   <Badge className="text-xs bg-green-500/20 text-green-300 border-0">
                     {allScenarios.length} Scenarios
                   </Badge>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-gray-950">
                     Practice HR decision-making with interactive scenarios
                   </span>
                 </div>
@@ -1243,7 +1243,7 @@ export default function HRHubPage() {
                   <Badge className="text-xs bg-rose-500/20 text-rose-300 border-0">
                     5 Templates
                   </Badge>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-gray-950">
                     Professional separation letters for various termination scenarios
                   </span>
                 </div>

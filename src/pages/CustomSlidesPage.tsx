@@ -184,7 +184,7 @@ export default function CustomSlidesPage() {
         {/* Slide pills / cards */}
         {!isLoading && customSlides.length > 0 && (
           <div className="space-y-3">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               {customSlides.length} file{customSlides.length !== 1 ? "s" : ""} • {selectionMode ? "Select files to add to deck" : "Click to view"}
             </p>
             <div className="grid gap-3">

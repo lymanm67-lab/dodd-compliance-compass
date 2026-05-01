@@ -278,7 +278,7 @@ export default function MultiStateHubPage() {
                     </div>
 
                     {state.notes && (
-                      <p className="text-sm text-muted-foreground italic">{state.notes}</p>
+                      <p className="text-sm text-gray-950 italic">{state.notes}</p>
                     )}
                   </CardContent>
                 </Card>

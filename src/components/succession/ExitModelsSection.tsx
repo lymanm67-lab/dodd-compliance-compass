@@ -851,7 +851,7 @@ export function ExitModelsSection() {
                                 Scenario {index + 1}
                               </Badge>
                             </div>
-                            <p className="text-sm text-muted-foreground">{model.subtitle}</p>
+                            <p className="text-sm text-gray-950">{model.subtitle}</p>
                           </div>
                         </div>
                         <ChevronDown className={cn("w-5 h-5 transition-transform", expandedModel === model.id && "rotate-180")} />
@@ -917,7 +917,7 @@ export function ExitModelsSection() {
                                 <TabsContent value="overview" className="mt-4 space-y-4">
                                   {/* Description */}
                                   <div>
-                                    <p className="text-sm text-muted-foreground italic">{model.description}</p>
+                                    <p className="text-sm text-gray-950 italic">{model.description}</p>
                                   </div>
 
                                   {/* What It Looks Like */}
@@ -1123,13 +1123,13 @@ export function ExitModelsSection() {
                   <HelpCircle className="w-5 h-5 text-primary" />
                   Bottom Line
                 </h4>
-                <p className="text-sm text-muted-foreground mb-3">
+                <p className="text-sm text-gray-950 mb-3">
                   Succession is not about leaving. It is about protecting people, services, and licensure. 
                   The worst plan is no plan. The best plan is the one that matches your reality today while preparing you for tomorrow.
                 </p>
                 <div className="p-3 bg-background rounded-lg border">
                   <p className="text-sm font-medium">Reflective Question:</p>
-                  <p className="text-sm text-muted-foreground italic">
+                  <p className="text-sm text-gray-950 italic">
                     If something unexpected happened tomorrow, would your agency continue serving people with the same quality, compliance, and leadership?
                   </p>
                 </div>

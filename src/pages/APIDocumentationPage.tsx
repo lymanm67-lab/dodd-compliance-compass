@@ -121,7 +121,7 @@ console.log(data.visits);`;
                 <div key={i} className="flex items-center gap-3 p-3 rounded-lg border hover:bg-muted/30 transition-colors group">
                   <Badge className={`${methodColors[ep.method]} font-mono text-xs w-16 justify-center`}>{ep.method}</Badge>
                   <code className="text-sm font-mono flex-1">{ep.path}</code>
-                  <span className="text-sm text-muted-foreground hidden md:inline">{ep.description}</span>
+                  <span className="text-sm text-gray-950 hidden md:inline">{ep.description}</span>
                   <Badge variant="outline" className="text-xs">{ep.tier}</Badge>
                   <Button variant="ghost" size="icon" className="opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => copyToClipboard(ep.path, i)}>
                     {copiedIndex === i ? <CheckCircle2 className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
@@ -142,7 +142,7 @@ console.log(data.visits);`;
               {WEBHOOK_EVENTS.map((wh, i) => (
                 <div key={i} className="flex items-center gap-3 p-3 rounded-lg border">
                   <Badge variant="outline" className="font-mono text-xs">{wh.event}</Badge>
-                  <span className="text-sm text-muted-foreground">{wh.description}</span>
+                  <span className="text-sm text-gray-950">{wh.description}</span>
                 </div>
               ))}
               <div className="mt-6">
@@ -162,7 +162,7 @@ console.log(data.visits);`;
             <CardContent className="space-y-6">
               <div className="space-y-3">
                 <h3 className="font-semibold">1. Get your API Key</h3>
-                <p className="text-sm text-muted-foreground">API keys are available on Enterprise tier. Navigate to Settings → API Keys to generate your key.</p>
+                <p className="text-sm text-gray-950">API keys are available on Enterprise tier. Navigate to Settings → API Keys to generate your key.</p>
               </div>
               <div className="space-y-3">
                 <h3 className="font-semibold">2. Make your first request</h3>

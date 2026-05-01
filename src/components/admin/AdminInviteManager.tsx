@@ -147,7 +147,7 @@ export function AdminInviteManager() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground text-center py-4">
+          <p className="text-sm text-gray-950 text-center py-4">
             No invitations yet. Invite someone above.
           </p>
         )}

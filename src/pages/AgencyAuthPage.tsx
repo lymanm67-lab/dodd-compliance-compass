@@ -148,7 +148,7 @@ export default function AgencyAuthPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground text-center">
+                <p className="text-sm text-gray-950 text-center">
                   Click the link in the email to verify your account. If you don't see it, check your spam folder.
                 </p>
                 <div className="flex flex-col gap-2">
@@ -262,7 +262,7 @@ export default function AgencyAuthPage() {
               <button
                 type="button"
                 onClick={() => setIsLogin(!isLogin)}
-                className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                className="text-sm text-gray-950 hover:text-accent transition-colors"
               >
                 {isLogin 
                   ? "Don't have an account? Sign up" 

@@ -725,7 +725,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                   <ChevronDown className={cn("w-5 h-5 md:w-6 md:h-6 text-muted-foreground transition-transform", showAssessment && "rotate-180")} />
                 </button>
               </div>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-2">
+              <p className="text-xs sm:text-sm text-gray-950 mt-2">
                 {isCompleted && !isRetaking 
                   ? `Last completed on ${new Date(savedResult?.completed_at || '').toLocaleDateString()}. Your results have been saved.`
                   : "Evaluate your agency's operational compliance across 10 key areas."
@@ -981,7 +981,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                                     )}
                                   </label>
                                   {item.description && (
-                                    <p className="text-sm text-muted-foreground mt-0.5">
+                                    <p className="text-sm text-gray-950 mt-0.5">
                                       {item.description}
                                     </p>
                                   )}
@@ -1045,7 +1045,7 @@ Remember: an honest self-assessment is your first line of defense against compli
                           {pitfall.severity}
                         </Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-2">{pitfall.description}</p>
+                      <p className="text-sm text-gray-950 mb-2">{pitfall.description}</p>
                       <div className="text-xs space-y-1">
                         <p><span className="font-medium text-red-600">Impact:</span> {pitfall.impact}</p>
                         <p><span className="font-medium text-emerald-600">Avoid:</span> {pitfall.avoidance}</p>
@@ -1076,7 +1076,7 @@ Remember: an honest self-assessment is your first line of defense against compli
               
               {/* Reminder Setup Link - Growth+ */}
               <div className="pt-2 border-t border-amber-500/20">
-                <p className="text-sm text-muted-foreground mb-2">
+                <p className="text-sm text-gray-950 mb-2">
                   Avoid these pitfalls with proactive deadline management:
                 </p>
                 <FeatureGate feature="sustaining_reminder_setup" showUpgradePrompt={true}>

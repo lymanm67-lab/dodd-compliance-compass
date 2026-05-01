@@ -96,7 +96,7 @@ export function YouTubeUploadDialog({
 
         {!connection.connected ? (
           <div className="space-y-4 py-4">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Connect your YouTube account to upload videos directly from the Studio.
             </p>
             <Button onClick={connectYouTube} disabled={connecting} className="w-full gap-2">
@@ -115,7 +115,7 @@ export function YouTubeUploadDialog({
             </div>
             <div>
               <p className="font-semibold">Successfully Uploaded!</p>
-              <p className="text-sm text-muted-foreground mt-1">Your video is now on YouTube</p>
+              <p className="text-sm text-gray-950 mt-1">Your video is now on YouTube</p>
               {result.playlist_id && (
                 <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center gap-1">
                   <ListVideo className="h-3 w-3" /> Added to playlist

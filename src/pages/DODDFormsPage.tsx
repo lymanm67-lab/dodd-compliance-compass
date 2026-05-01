@@ -588,7 +588,7 @@ export default function DODDFormsPage() {
                                 <Badge variant="destructive" className="text-xs">Critical</Badge>
                               )}
                             </div>
-                            <p className="text-sm text-muted-foreground">{form.description}</p>
+                            <p className="text-sm text-gray-950">{form.description}</p>
                             <span className="text-xs text-accent">{form.category}</span>
                           </div>
                           <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-1" />
@@ -607,7 +607,7 @@ export default function DODDFormsPage() {
                   <BookOpen className="w-8 h-8 text-accent flex-shrink-0" />
                   <div className="flex-1">
                     <h3 className="font-semibold">Access All DODD Forms</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Visit the official DODD website for the complete forms library
                     </p>
                   </div>
@@ -627,7 +627,7 @@ export default function DODDFormsPage() {
             <div className="grid md:grid-cols-3 gap-6">
               {/* Category Navigation */}
               <div className="space-y-2">
-                <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider mb-3">
+                <h3 className="font-semibold text-sm text-gray-950 uppercase tracking-wider mb-3">
                   Categories
                 </h3>
                 {Object.keys(categorizedChecklists).map((key) => {
@@ -750,7 +750,7 @@ export default function DODDFormsPage() {
                             <BookOpen className="w-4 h-4 text-accent" />
                             Real-World Examples
                           </h4>
-                          <div className="bg-accent/5 rounded-lg p-4 text-sm text-muted-foreground">
+                          <div className="bg-accent/5 rounded-lg p-4 text-sm text-gray-950">
                             <p className="mb-2">
                               <strong>Tip:</strong> Visit the <span className="text-primary font-medium">Live Forms</span> tab to see completed form examples with realistic scenarios and pro tips for each category.
                             </p>

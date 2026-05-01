@@ -298,7 +298,7 @@ export default function AdminLandingPagesPage() {
                   </div>
                   <div>
                     <p className="text-xs font-medium text-muted-foreground mb-1">Meta Description</p>
-                    <p className="text-sm text-muted-foreground">{page.metaDescription}</p>
+                    <p className="text-sm text-gray-950">{page.metaDescription}</p>
                   </div>
                   <div>
                     <p className="text-xs font-medium text-muted-foreground mb-1">Target Keywords</p>

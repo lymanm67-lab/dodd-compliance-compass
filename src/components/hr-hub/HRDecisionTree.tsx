@@ -161,7 +161,7 @@ export function HRDecisionTree({ scenario, topicTitle }: HRDecisionTreeProps) {
               Interactive Scenario
             </Badge>
             <CardTitle className="text-lg">{scenario.title}</CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">{topicTitle}</p>
+            <p className="text-sm text-gray-950 mt-1">{topicTitle}</p>
           </div>
           <Button
             variant="ghost"
@@ -220,7 +220,7 @@ export function HRDecisionTree({ scenario, topicTitle }: HRDecisionTreeProps) {
                 <div className="space-y-2">
                   <p className="text-sm leading-relaxed">{currentNode.text}</p>
                   {currentNode.feedback && (
-                    <p className="text-sm text-muted-foreground italic">
+                    <p className="text-sm text-gray-950 italic">
                       {currentNode.feedback}
                     </p>
                   )}
@@ -282,7 +282,7 @@ export function HRDecisionTree({ scenario, topicTitle }: HRDecisionTreeProps) {
                           : "Learning opportunity identified"
                         }
                       </p>
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-sm text-gray-950 mt-1">
                         <strong>Key Takeaway:</strong> {scenario.keyTakeaway}
                       </p>
                     </div>

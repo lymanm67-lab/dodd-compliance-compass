@@ -236,7 +236,7 @@ export function BinderShareableReport({ binderData }: BinderShareableReportProps
           {/* Current Progress Display */}
           <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 text-center">
             <div className="text-4xl font-bold text-primary">{totalProgress}%</div>
-            <div className="text-sm text-muted-foreground">Current Completion</div>
+            <div className="text-sm text-gray-950">Current Completion</div>
           </div>
 
           {/* Optional Details */}

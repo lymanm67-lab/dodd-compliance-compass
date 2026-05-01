@@ -88,7 +88,7 @@ export function BAAList({ refreshKey }: { refreshKey?: number }) {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 text-sm text-muted-foreground py-4">
+      <div className="flex items-center gap-2 text-sm text-gray-950 py-4">
         <Loader2 className="h-4 w-4 animate-spin" /> Loading your BAAs…
       </div>
     );
@@ -96,7 +96,7 @@ export function BAAList({ refreshKey }: { refreshKey?: number }) {
 
   if (items.length === 0) {
     return (
-      <p className="text-sm text-muted-foreground py-2">
+      <p className="text-sm text-gray-950 py-2">
         No signed BAAs yet. Click <strong>Sign BAA Now</strong> above to create one.
       </p>
     );

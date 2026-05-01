@@ -32,7 +32,7 @@ export function HIPAAReadinessCard() {
                   HIPAA Safeguards
                   <Badge className="bg-green-600 hover:bg-green-600 text-white">100% Implemented</Badge>
                 </h2>
-                <p className="text-sm text-muted-foreground mt-1">
+                <p className="text-sm text-gray-950 mt-1">
                   All Administrative, Physical, and Technical Safeguards required by 45 CFR §164 are active.
                 </p>
               </div>

@@ -150,7 +150,7 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                       </Badge>
                     )}
                   </CardTitle>
-                  <p className="text-sm text-muted-foreground mt-1">{topic.description}</p>
+                  <p className="text-sm text-gray-950 mt-1">{topic.description}</p>
                 </div>
               </div>
               <ChevronDown className={cn(
@@ -195,7 +195,7 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
               </h4>
               <ul className="space-y-1.5">
                 {topic.keyPrinciples.map((principle, idx) => (
-                  <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
+                  <li key={idx} className="text-sm text-gray-950 flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                     {principle}
                   </li>
@@ -301,12 +301,12 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                               <div className="space-y-3">
                                 <div>
                                   <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-1">Purpose</p>
-                                  <p className="text-sm text-muted-foreground">{scenario.exampleSOP.purpose}</p>
+                                  <p className="text-sm text-gray-950">{scenario.exampleSOP.purpose}</p>
                                 </div>
 
                                 <div>
                                   <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-1">Scope</p>
-                                  <p className="text-sm text-muted-foreground">{scenario.exampleSOP.scope}</p>
+                                  <p className="text-sm text-gray-950">{scenario.exampleSOP.scope}</p>
                                 </div>
 
                                 <div>
@@ -371,7 +371,7 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
               </h4>
               <ul className="grid md:grid-cols-2 gap-2">
                 {topic.bestPractices.map((practice, idx) => (
-                  <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2 p-2 rounded bg-muted/30">
+                  <li key={idx} className="text-sm text-gray-950 flex items-start gap-2 p-2 rounded bg-muted/30">
                     <span className="text-primary font-medium">{idx + 1}.</span>
                     {practice}
                   </li>

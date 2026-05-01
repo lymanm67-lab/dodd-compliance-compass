@@ -186,7 +186,7 @@ TARGETING: ${ad.targetingNotes}`;
               <h4 className="font-semibold text-foreground mb-2 text-lg leading-tight">
                 {ad.headline}
               </h4>
-              <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+              <p className="text-sm text-gray-950 whitespace-pre-line leading-relaxed">
                 {ad.description}
               </p>
             </div>
@@ -226,7 +226,7 @@ TARGETING: ${ad.targetingNotes}`;
             <Megaphone className="w-5 h-5 text-primary" />
             Ad Copy Library
           </h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Ready-to-use ad copy with UTM tracking for all major platforms
           </p>
         </div>

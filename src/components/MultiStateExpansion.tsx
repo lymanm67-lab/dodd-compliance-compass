@@ -199,7 +199,7 @@ export function MultiStateExpansion() {
                   </div>
                 ) : (
                   <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-sm text-gray-950">
                       {state.waitlistCount}+ providers waiting
                     </span>
                     {joinedWaitlist.includes(state.code) ? (
@@ -238,7 +238,7 @@ export function MultiStateExpansion() {
               >
                 <div className="flex items-center gap-2">
                   <span className="font-medium">{state.code}</span>
-                  <span className="text-sm text-muted-foreground">{state.name}</span>
+                  <span className="text-sm text-gray-950">{state.name}</span>
                 </div>
                 <span className="text-xs text-muted-foreground">{state.launchDate}</span>
               </div>
@@ -255,7 +255,7 @@ export function MultiStateExpansion() {
               <Sparkles className="h-8 w-8 text-primary" />
               <div>
                 <h3 className="font-semibold">Don't see your state?</h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Let us know and we'll prioritize based on demand
                 </p>
               </div>

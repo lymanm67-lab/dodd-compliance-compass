@@ -249,24 +249,24 @@ export function ConsultantCalculator() {
             {/* Metrics */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Total Hours / Month</span>
+                <span className="text-sm text-gray-950">Total Hours / Month</span>
                 <span className="font-semibold">{totalHoursPerMonth}h</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Utilization (of 160h)</span>
+                <span className="text-sm text-gray-950">Utilization (of 160h)</span>
                 <span className={cn("font-semibold", utilizationRate > 85 ? "text-red-500" : utilizationRate > 70 ? "text-amber-500" : "text-emerald-500")}>
                   {utilizationRate}%
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Effective Hourly Rate</span>
+                <span className="text-sm text-gray-950">Effective Hourly Rate</span>
                 <span className="font-semibold text-cyan-400">${effectiveHourlyRate}/hr</span>
               </div>
 
               <Separator />
 
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Annual Operating Costs</span>
+                <span className="text-sm text-gray-950">Annual Operating Costs</span>
                 <span className="font-semibold text-red-400">-${operatingCosts.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center">

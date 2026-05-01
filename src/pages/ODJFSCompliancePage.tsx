@@ -389,7 +389,7 @@ export default function ODJFSCompliancePage() {
                   <div className="text-center py-12">
                     <Calendar className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
                     <h3 className="font-medium mb-1">No events found</h3>
-                    <p className="text-sm text-muted-foreground mb-4">
+                    <p className="text-sm text-gray-950 mb-4">
                       {events.length === 0 ? 'Initialize your compliance calendar to get started' : 'No events match this filter'}
                     </p>
                     {events.length === 0 && (
@@ -422,12 +422,12 @@ export default function ODJFSCompliancePage() {
                           </div>
                           
                           {event.description && (
-                            <p className="text-sm text-muted-foreground mb-2 line-clamp-2">
+                            <p className="text-sm text-gray-950 mb-2 line-clamp-2">
                               {event.description}
                             </p>
                           )}
                           
-                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                          <div className="flex items-center gap-4 text-sm text-gray-950">
                             <span>Due: {format(new Date(event.due_date), 'MMM d, yyyy')}</span>
                             {event.related_url && (
                               <a 

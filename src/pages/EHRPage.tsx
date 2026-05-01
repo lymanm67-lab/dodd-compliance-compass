@@ -41,7 +41,7 @@ export default function EHRPage() {
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Health Records (EHR)</h1>
             <Badge variant="default" className="bg-purple-500 text-xs sm:text-sm">Enterprise</Badge>
           </div>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-xs sm:text-sm text-gray-950">
             Care plans, progress notes, and assessments
           </p>
           <div className="mt-3 flex justify-center sm:justify-start">

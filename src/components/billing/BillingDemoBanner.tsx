@@ -39,7 +39,7 @@ export function BillingDemoBanner() {
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               {isDemoActive 
                 ? "Viewing sample data: 12 claims, 6 MCO contracts (including Aetna & AmeriHealth), 5 remittances" 
                 : "Load realistic sample billing data to explore all features"}

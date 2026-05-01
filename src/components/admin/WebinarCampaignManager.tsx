@@ -288,10 +288,10 @@ export function WebinarCampaignManager() {
                             </Badge>
                           </div>
                           {campaign.description && (
-                            <p className="text-sm text-muted-foreground">{campaign.description}</p>
+                            <p className="text-sm text-gray-950">{campaign.description}</p>
                           )}
                           {campaign.scheduled_date && (
-                            <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                            <div className="flex items-center gap-1 text-sm text-gray-950">
                               <Calendar className="h-3 w-3" />
                               {format(new Date(campaign.scheduled_date), "PPp")}
                             </div>

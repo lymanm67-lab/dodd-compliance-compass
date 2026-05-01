@@ -241,19 +241,19 @@ export default function OhioDODDAuditChecklistPage() {
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">42%</p>
-              <p className="text-sm text-muted-foreground">Audits cite training gaps</p>
+              <p className="text-sm text-gray-950">Audits cite training gaps</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">38%</p>
-              <p className="text-sm text-muted-foreground">Cite incident report issues</p>
+              <p className="text-sm text-gray-950">Cite incident report issues</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">6 Years</p>
-              <p className="text-sm text-muted-foreground">Record retention required</p>
+              <p className="text-sm text-gray-950">Record retention required</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">1-3 Years</p>
-              <p className="text-sm text-muted-foreground">Typical audit cycle</p>
+              <p className="text-sm text-gray-950">Typical audit cycle</p>
             </div>
           </div>
         </div>
@@ -339,7 +339,7 @@ export default function OhioDODDAuditChecklistPage() {
                       <p className="font-semibold mt-2">{rule.title}</p>
                     </div>
                     <div className="md:w-1/2">
-                      <p className="text-sm text-muted-foreground">{rule.requirement}</p>
+                      <p className="text-sm text-gray-950">{rule.requirement}</p>
                     </div>
                     <div className="md:w-1/4">
                       <p className="text-xs">
@@ -352,7 +352,7 @@ export default function OhioDODDAuditChecklistPage() {
               </Card>
             ))}
           </div>
-          <p className="text-center text-sm text-muted-foreground mt-6">
+          <p className="text-center text-sm text-gray-950 mt-6">
             <a href="https://codes.ohio.gov/ohio-administrative-code/chapter-5123" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
               View complete OAC Chapter 5123 →
             </a>
@@ -382,11 +382,11 @@ export default function OhioDODDAuditChecklistPage() {
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <p className="text-sm font-medium text-emerald-400 mb-1">What They Look For:</p>
-                      <p className="text-sm text-muted-foreground">{item.lookFor}</p>
+                      <p className="text-sm text-gray-950">{item.lookFor}</p>
                     </div>
                     <div>
                       <p className="text-sm font-medium text-amber-400 mb-1">Red Flags:</p>
-                      <p className="text-sm text-muted-foreground">{item.redFlags}</p>
+                      <p className="text-sm text-gray-950">{item.redFlags}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -454,7 +454,7 @@ export default function OhioDODDAuditChecklistPage() {
                         {citation.oacReference}
                       </span>
                     </div>
-                    <p className="text-sm text-muted-foreground">{citation.details}</p>
+                    <p className="text-sm text-gray-950">{citation.details}</p>
                     <div className="bg-emerald-500/5 border border-emerald-500/20 rounded-lg p-3">
                       <p className="text-sm">
                         <span className="text-emerald-400 font-medium">Prevention Strategy: </span>
@@ -496,7 +496,7 @@ export default function OhioDODDAuditChecklistPage() {
                   "Offer water/coffee and a comfortable workspace",
                   "Request a list of any missing documents"
                 ].map((item, i) => (
-                  <p key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                  <p key={i} className="text-sm text-gray-950 flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-emerald-500 mt-0.5 flex-shrink-0" />
                     {item}
                   </p>
@@ -520,7 +520,7 @@ export default function OhioDODDAuditChecklistPage() {
                   "Promise to provide documents you can't locate",
                   "Discuss the audit on social media"
                 ].map((item, i) => (
-                  <p key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                  <p key={i} className="text-sm text-gray-950 flex items-start gap-2">
                     <AlertTriangle className="h-4 w-4 text-destructive mt-0.5 flex-shrink-0" />
                     {item}
                   </p>
@@ -546,7 +546,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Clipboard className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2">Review Findings Carefully</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Read each citation thoroughly. Understand the specific OAC reference and what corrective action is required. Don't panic—most findings are fixable.
                   </p>
                 </CardContent>
@@ -555,7 +555,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <FileText className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2">Submit Plan of Correction</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     You typically have 10 business days to submit a POC. Use our <Link to="/plan-of-correction-template" className="text-primary hover:underline">POC Generator</Link> to create compliant correction plans quickly.
                   </p>
                 </CardContent>
@@ -564,7 +564,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Scale className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2">Implement & Document</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Complete corrective actions by the deadline. Document everything. Auditors may conduct follow-up visits to verify implementation.
                   </p>
                 </CardContent>
@@ -591,7 +591,7 @@ export default function OhioDODDAuditChecklistPage() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="text-sm text-muted-foreground">— Agency Director, Montgomery County</span>
+                    <span className="text-sm text-gray-950">— Agency Director, Montgomery County</span>
                   </div>
                 </div>
               </div>
@@ -636,7 +636,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <FileText className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Plan of Correction Template</h3>
-                  <p className="text-sm text-muted-foreground">Generate compliant POCs for audit findings in minutes</p>
+                  <p className="text-sm text-gray-950">Generate compliant POCs for audit findings in minutes</p>
                 </CardContent>
               </Card>
             </Link>
@@ -645,7 +645,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Shield className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Compliance Software</h3>
-                  <p className="text-sm text-muted-foreground">Complete compliance management platform</p>
+                  <p className="text-sm text-gray-950">Complete compliance management platform</p>
                 </CardContent>
               </Card>
             </Link>
@@ -654,7 +654,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Clock className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Ohio EVV Compliance</h3>
-                  <p className="text-sm text-muted-foreground">Electronic visit verification requirements</p>
+                  <p className="text-sm text-gray-950">Electronic visit verification requirements</p>
                 </CardContent>
               </Card>
             </Link>
@@ -663,7 +663,7 @@ export default function OhioDODDAuditChecklistPage() {
                 <CardContent className="pt-6">
                   <Zap className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Billing Software</h3>
-                  <p className="text-sm text-muted-foreground">MCO claims integrated with compliance</p>
+                  <p className="text-sm text-gray-950">MCO claims integrated with compliance</p>
                 </CardContent>
               </Card>
             </Link>

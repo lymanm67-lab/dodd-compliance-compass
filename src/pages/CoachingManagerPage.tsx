@@ -314,7 +314,7 @@ export default function CoachingManagerPage() {
                     <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">{i + 1}</span>
                     <div>
                       <p className="font-medium">{step.title}</p>
-                      <p className="text-sm text-muted-foreground">{step.desc}</p>
+                      <p className="text-sm text-gray-950">{step.desc}</p>
                     </div>
                   </li>
                 ))}
@@ -346,7 +346,7 @@ export default function CoachingManagerPage() {
                         </div>
                         <div>
                           <h3 className="font-semibold">{enrollment.client_name || "Unknown"}</h3>
-                          <p className="text-sm text-muted-foreground">{enrollment.client_email}</p>
+                          <p className="text-sm text-gray-950">{enrollment.client_email}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
@@ -360,7 +360,7 @@ export default function CoachingManagerPage() {
                     </div>
                     <div className="mt-4">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm text-muted-foreground flex items-center gap-1.5">
+                        <span className="text-sm text-gray-950 flex items-center gap-1.5">
                           <Trophy className="h-4 w-4 text-amber-500" />
                           Homework Progress
                         </span>

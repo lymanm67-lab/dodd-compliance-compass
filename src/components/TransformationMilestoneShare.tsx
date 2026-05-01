@@ -236,7 +236,7 @@ export function TransformationMilestoneShare({
               {config.emoji} Milestone Achieved
             </Badge>
             <h3 className="text-lg font-bold text-foreground mb-2">{config.title}</h3>
-            <p className="text-sm text-muted-foreground">{shareMessage}</p>
+            <p className="text-sm text-gray-950">{shareMessage}</p>
             <div className="flex flex-wrap justify-center gap-1 mt-3">
               {config.hashtags.map(tag => (
                 <Badge key={tag} variant="outline" className="text-xs">

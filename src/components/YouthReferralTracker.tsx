@@ -476,7 +476,7 @@ export function YouthReferralTracker() {
               <Users className="h-5 w-5 text-primary" />
               Youth Referral Tracker
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Manage referrals from County Boards, PCSAs, and community partners
             </p>
           </div>
@@ -799,7 +799,7 @@ export function YouthReferralTracker() {
                           </div>
 
                           {referral.notes && (
-                            <p className="text-sm text-muted-foreground italic">"{referral.notes}"</p>
+                            <p className="text-sm text-gray-950 italic">"{referral.notes}"</p>
                           )}
 
                           <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">

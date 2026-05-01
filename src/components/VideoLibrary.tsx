@@ -181,7 +181,7 @@ export function VideoLibrary() {
               </div>
               <div>
                 <p className="font-medium">Free Preview: {freeVideos.length} Featured Videos</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Upgrade to Growth to unlock all {videos.length} training videos
                 </p>
               </div>
@@ -325,7 +325,7 @@ export function VideoLibrary() {
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="font-semibold mb-1">{video.title}</h3>
-                    <p className="text-sm text-muted-foreground line-clamp-2">{video.description}</p>
+                    <p className="text-sm text-gray-950 line-clamp-2">{video.description}</p>
                   </div>
                   {video.is_featured && (
                     <Badge className="bg-amber-500/90 text-white ml-2">
@@ -339,7 +339,7 @@ export function VideoLibrary() {
                     {CATEGORY_LABELS[video.category] || video.category}
                   </Badge>
                   {video.duration_minutes && (
-                    <span className="text-sm text-muted-foreground flex items-center gap-1">
+                    <span className="text-sm text-gray-950 flex items-center gap-1">
                       <Clock className="h-3 w-3" />
                       {video.duration_minutes} min
                     </span>

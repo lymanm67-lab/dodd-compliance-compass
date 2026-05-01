@@ -497,7 +497,7 @@ export function ReceiptDetailDialog({ receipt, open, onOpenChange, onVerified, o
                       rows={2}
                     />
                   ) : (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       {receipt.user_notes || "No notes"}
                     </p>
                   )}

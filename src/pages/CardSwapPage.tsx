@@ -190,7 +190,7 @@ export default function CardSwapPage() {
         </CardDescription>
       </CardHeader>
       <CardContent className="text-center space-y-4">
-        <div className="flex flex-wrap justify-center gap-2 text-sm text-muted-foreground">
+        <div className="flex flex-wrap justify-center gap-2 text-sm text-gray-950">
           <span className="px-3 py-1 bg-muted rounded-full">✓ Digital Business Card</span>
           <span className="px-3 py-1 bg-muted rounded-full">✓ Unlimited Contacts</span>
           <span className="px-3 py-1 bg-muted rounded-full">✓ Member Network</span>
@@ -487,7 +487,7 @@ export default function CardSwapPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="text-center py-8 space-y-4">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Access our full community forum with compliance Q&A, resource sharing, DSP retention strategies, and peer discussions.
                 </p>
                 <Link to="/community-forum">

@@ -122,7 +122,7 @@ export function PitstopMeetingAgenda() {
             </Button>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-sm text-gray-950 mt-1">
           3 essential questions + 2 optional wellness check-ins for your team
         </p>
       </CardHeader>

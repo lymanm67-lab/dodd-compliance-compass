@@ -632,7 +632,7 @@ export function HomeHealthScenarios() {
                     <div className="p-4 bg-muted rounded-lg">
                       <p className="text-sm font-medium mb-2">Situation:</p>
                       <p className="text-foreground">{scenario.situation}</p>
-                      <p className="text-sm text-muted-foreground mt-2 italic">{scenario.context}</p>
+                      <p className="text-sm text-gray-950 mt-2 italic">{scenario.context}</p>
                     </div>
 
                     <div className="space-y-2">

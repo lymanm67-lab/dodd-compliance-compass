@@ -422,7 +422,7 @@ export default function First30DaysPage() {
         <Card className="bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800">
           <CardContent className="py-3 space-y-3">
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <p className="text-sm text-muted-foreground flex-1 min-w-0">
+              <p className="text-sm text-gray-950 flex-1 min-w-0">
                 <strong className="text-foreground">📋 Demo Mode:</strong>{" "}
                 {getDemoTip(activeProviderType)}{" "}
                 <span className="text-xs italic">Progress is read-only.</span>
@@ -529,7 +529,7 @@ export default function First30DaysPage() {
                   Founding Members
                 </Badge>
               </div>
-              <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+              <p className="text-sm text-gray-950 mt-1 leading-relaxed">
                 Skip the learning curve — join the <strong className="text-foreground">FocusOS Founding Members Orientation</strong> with Dr. Lyman Montgomery. 
                 Get hands-on group coaching, live compliance guidance, and accountability to fast-track your first 30 days.
               </p>

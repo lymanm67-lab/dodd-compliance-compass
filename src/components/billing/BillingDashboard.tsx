@@ -156,7 +156,7 @@ export function BillingDashboard() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Review denied claims and submit corrections or appeals to recover revenue.
             </p>
           </CardContent>
@@ -179,7 +179,7 @@ export function BillingDashboard() {
                 <div key={claim.id} className="flex items-center justify-between p-3 rounded-lg border">
                   <div>
                     <p className="font-medium">{claim.service_description || claim.service_code}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       {claim.claim_number || "No claim number"} • {claim.mco_name || "Medicaid"}
                     </p>
                     <p className="text-xs text-muted-foreground">

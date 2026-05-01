@@ -1086,7 +1086,7 @@ export default function LeaderClarityPage() {
                   <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                     Leader Clarity
                   </h1>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
+                  <p className="text-xs sm:text-sm text-gray-950">
                     Self-care for leadership teams
                   </p>
                 </div>
@@ -1142,7 +1142,7 @@ export default function LeaderClarityPage() {
               <div className="flex items-center gap-4">
                 <Sparkles className="h-8 w-8 text-primary flex-shrink-0" />
                 <div>
-                  <p className="text-sm text-muted-foreground mb-1">Today's Leadership Affirmation</p>
+                  <p className="text-sm text-gray-950 mb-1">Today's Leadership Affirmation</p>
                   <p className="text-lg font-medium text-foreground italic">"{todayAffirmation}"</p>
                 </div>
               </div>
@@ -1155,19 +1155,19 @@ export default function LeaderClarityPage() {
               <Card>
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl font-bold text-primary">{entries.length}</div>
-                  <p className="text-sm text-muted-foreground">Check-Ins</p>
+                  <p className="text-sm text-gray-950">Check-Ins</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl font-bold text-green-500">{averageEnergy}/10</div>
-                  <p className="text-sm text-muted-foreground">Avg Energy</p>
+                  <p className="text-sm text-gray-950">Avg Energy</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="p-4 text-center">
                   <div className="text-2xl font-bold text-purple-500">{averageClarity}/10</div>
-                  <p className="text-sm text-muted-foreground">Avg Clarity</p>
+                  <p className="text-sm text-gray-950">Avg Clarity</p>
                 </CardContent>
               </Card>
               <Card>
@@ -1175,7 +1175,7 @@ export default function LeaderClarityPage() {
                   <div className="text-2xl font-bold text-blue-500">
                     {entries.filter(e => e.selfCareAction).length}
                   </div>
-                  <p className="text-sm text-muted-foreground">Self-Care Actions</p>
+                  <p className="text-sm text-gray-950">Self-Care Actions</p>
                 </CardContent>
               </Card>
             </div>
@@ -1438,7 +1438,7 @@ export default function LeaderClarityPage() {
                             {step.prompt}
                           </p>
                           <div className="bg-muted/50 rounded-lg p-3 mt-3">
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-sm text-gray-950">
                               <span className="font-medium text-foreground">Example: </span>
                               {step.example}
                             </p>
@@ -1561,7 +1561,7 @@ export default function LeaderClarityPage() {
 
                       {/* Prompt Section */}
                       <div className="px-5 py-4 bg-muted/30 border-t">
-                        <p className="text-sm text-muted-foreground mb-4">
+                        <p className="text-sm text-gray-950 mb-4">
                           <span className="font-medium text-foreground">Bridge Prompt: </span>
                           {item.action.prompt}
                         </p>
@@ -1752,7 +1752,7 @@ export default function LeaderClarityPage() {
                       </div>
                       <div>
                         <p className="font-medium">Reminder Notifications</p>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           {journalReminders.enabled ? 'Active' : 'Disabled'} - {journalReminders.dayOfWeek}s at {journalReminders.reminderTime}
                         </p>
                       </div>
@@ -1810,7 +1810,7 @@ export default function LeaderClarityPage() {
                         Send Test Email
                       </Button>
                     </div>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       {user?.email 
                         ? `Reminders will be sent to ${user.email}`
                         : "Log in to receive email reminders"}
@@ -1849,7 +1849,7 @@ export default function LeaderClarityPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <p className="text-sm text-muted-foreground mb-1">Transformations</p>
+                          <p className="text-sm text-gray-950 mb-1">Transformations</p>
                           <div className="flex items-center gap-2">
                             <Progress 
                               value={Math.min(100, (getCurrentMonthProgress().transformations / getCurrentMonthGoal()!.targetTransformations) * 100)} 
@@ -1861,7 +1861,7 @@ export default function LeaderClarityPage() {
                           </div>
                         </div>
                         <div>
-                          <p className="text-sm text-muted-foreground mb-1">Reflections</p>
+                          <p className="text-sm text-gray-950 mb-1">Reflections</p>
                           <div className="flex items-center gap-2">
                             <Progress 
                               value={Math.min(100, (getCurrentMonthProgress().reflections / getCurrentMonthGoal()!.targetReflections) * 100)} 
@@ -1884,7 +1884,7 @@ export default function LeaderClarityPage() {
 
                   {/* Set New Goal */}
                   <div className="space-y-4 pt-2">
-                    <h4 className="font-medium text-sm text-muted-foreground">
+                    <h4 className="font-medium text-sm text-gray-950">
                       Set {format(new Date(), "MMMM yyyy")} Goal
                     </h4>
                     <div className="grid grid-cols-2 gap-4">
@@ -1962,7 +1962,7 @@ export default function LeaderClarityPage() {
                     <div className="grid md:grid-cols-2 gap-6">
                       {/* Weekly Activity */}
                       <div className="space-y-4">
-                        <h4 className="font-medium text-sm text-muted-foreground">Weekly Journal Activity</h4>
+                        <h4 className="font-medium text-sm text-gray-950">Weekly Journal Activity</h4>
                         <div className="space-y-3">
                           {getProgressData().map((week, index) => (
                             <div key={index} className="space-y-1">
@@ -1983,7 +1983,7 @@ export default function LeaderClarityPage() {
 
                       {/* Barrier Type Breakdown */}
                       <div className="space-y-4">
-                        <h4 className="font-medium text-sm text-muted-foreground">Barrier Type Breakdown</h4>
+                        <h4 className="font-medium text-sm text-gray-950">Barrier Type Breakdown</h4>
                         <div className="space-y-3">
                           {getBarrierTypeCounts().map((item, index) => {
                             const colors = ['from-red-500 to-red-600', 'from-orange-500 to-orange-600', 'from-yellow-500 to-yellow-600', 'from-blue-500 to-blue-600', 'from-purple-500 to-purple-600'];
@@ -2260,7 +2260,7 @@ export default function LeaderClarityPage() {
                                       <TextToSpeech text={`${example.title}. ${example.description}`} />
                                     </div>
                                   </div>
-                                  <p className="text-sm text-muted-foreground">{example.description}</p>
+                                  <p className="text-sm text-gray-950">{example.description}</p>
                                 </div>
                               ))}
                             </div>
@@ -2332,7 +2332,7 @@ export default function LeaderClarityPage() {
                                     </h4>
                                     <TextToSpeech text={action.scienceNote.content} />
                                   </div>
-                                  <p className="text-sm text-muted-foreground leading-relaxed">
+                                  <p className="text-sm text-gray-950 leading-relaxed">
                                     {action.scienceNote.content}
                                   </p>
                                   <div className="mt-3 grid grid-cols-2 gap-2">
@@ -2445,7 +2445,7 @@ export default function LeaderClarityPage() {
                               <p className="font-medium">
                                 {format(new Date(entry.date), "EEEE, MMMM d, yyyy")}
                               </p>
-                              <p className="text-sm text-muted-foreground">
+                              <p className="text-sm text-gray-950">
                                 {format(new Date(entry.date), "h:mm a")}
                               </p>
                             </div>

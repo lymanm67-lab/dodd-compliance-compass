@@ -171,7 +171,7 @@ export default function ComplianceDashboardPage() {
         >
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Compliance Dashboard</h1>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-sm text-gray-950 mt-1">
               Traffic-light status for each domain. Click a card to expand details.
             </p>
           </div>

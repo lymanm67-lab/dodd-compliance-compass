@@ -274,7 +274,7 @@ export default function StrategicRoadmap() {
             <div className="text-sm font-medium mb-1">Roadmap Completion</div>
             <Progress value={(completedCount / roadmapItems.length) * 100} className="h-2" />
           </div>
-          <div className="text-sm text-muted-foreground">
+          <div className="text-sm text-gray-950">
             {completedCount}/{roadmapItems.length} milestones
           </div>
         </div>
@@ -322,7 +322,7 @@ export default function StrategicRoadmap() {
                       )}
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground mb-2">{item.description}</p>
+                  <p className="text-xs sm:text-sm text-gray-950 mb-2">{item.description}</p>
                   {item.status !== "completed" && (
                     <div className="flex items-center gap-3">
                       <Progress value={item.progress} className="flex-1 h-1.5" />

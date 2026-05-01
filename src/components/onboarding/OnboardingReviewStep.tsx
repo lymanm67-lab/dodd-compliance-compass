@@ -205,7 +205,7 @@ export function OnboardingReviewStep({
             <CheckCircle2 className="w-5 h-5 text-primary" />
             Review Your Setup
           </h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Confirm your agency configuration before completing setup
           </p>
         </div>

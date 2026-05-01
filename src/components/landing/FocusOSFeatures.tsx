@@ -136,7 +136,7 @@ export function FocusOSFeatures() {
                   {group.features.map((feature, fidx) => (
                     <div key={fidx} className="flex items-start gap-3">
                       <feature.icon className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-                      <p className="text-sm text-muted-foreground">{feature.text}</p>
+                      <p className="text-sm text-gray-950">{feature.text}</p>
                     </div>
                   ))}
                 </div>

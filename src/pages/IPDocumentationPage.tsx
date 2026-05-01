@@ -199,7 +199,7 @@ export function IPDocumentationPage() {
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                   IP Documentation
                 </h1>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-gray-950">
                   Proprietary assets of {PDF_BRANDING.companyName}
                 </p>
               </div>
@@ -230,25 +230,25 @@ export function IPDocumentationPage() {
             <Card>
               <CardContent className="p-4 text-center">
                 <div className="text-3xl font-bold text-primary">{intellectualPropertyItems.length}</div>
-                <p className="text-sm text-muted-foreground">Trademarks</p>
+                <p className="text-sm text-gray-950">Trademarks</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <div className="text-3xl font-bold text-green-600">{copyrightedMaterials.length}</div>
-                <p className="text-sm text-muted-foreground">Copyrights</p>
+                <p className="text-sm text-gray-950">Copyrights</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <div className="text-3xl font-bold text-amber-600">6</div>
-                <p className="text-sm text-muted-foreground">Frameworks</p>
+                <p className="text-sm text-gray-950">Frameworks</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <div className="text-3xl font-bold text-blue-600">US</div>
-                <p className="text-sm text-muted-foreground">Protection Scope</p>
+                <p className="text-sm text-gray-950">Protection Scope</p>
               </CardContent>
             </Card>
           </div>
@@ -274,7 +274,7 @@ export function IPDocumentationPage() {
                           <Lock className="h-4 w-4 text-primary" />
                           {item.name}
                         </h3>
-                        <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
+                        <p className="text-sm text-gray-950 mt-1">{item.description}</p>
                       </div>
                       <Badge variant="outline" className="bg-green-500/10 text-green-700 border-green-200">
                         {item.status}
@@ -313,7 +313,7 @@ export function IPDocumentationPage() {
                       <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
                       <div>
                         <h3 className="font-medium">{item.title}</h3>
-                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                        <p className="text-sm text-gray-950">{item.description}</p>
                         <div className="flex gap-2 mt-2">
                           <Badge variant="outline" className="text-xs">
                             {item.type}
@@ -337,7 +337,7 @@ export function IPDocumentationPage() {
                 <AlertTriangle className="h-6 w-6 text-amber-600 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold mb-2">Legal Notice</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
+                  <p className="text-sm text-gray-950 mb-4">
                     {PDF_BRANDING.trademarkNotice}
                   </p>
                   <p className="text-xs text-muted-foreground">

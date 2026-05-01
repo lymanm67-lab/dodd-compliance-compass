@@ -113,7 +113,7 @@ export default function ActivityLogPage() {
               </div>
               <div>
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Activity Log</h1>
-                <p className="text-xs sm:text-sm text-muted-foreground">Compliance Logs & Decisions</p>
+                <p className="text-xs sm:text-sm text-gray-950">Compliance Logs & Decisions</p>
               </div>
             </div>
             <p className="text-muted-foreground max-w-2xl">
@@ -193,7 +193,7 @@ export default function ActivityLogPage() {
                               <span className="text-sm font-medium">{log.location}</span>
                             </div>
                             {log.notes && (
-                              <p className="text-sm text-muted-foreground line-clamp-1">{log.notes}</p>
+                              <p className="text-sm text-gray-950 line-clamp-1">{log.notes}</p>
                             )}
                             <p className="text-xs text-muted-foreground mt-1">
                               {format(parseISO(log.date), "MMM d, yyyy")}

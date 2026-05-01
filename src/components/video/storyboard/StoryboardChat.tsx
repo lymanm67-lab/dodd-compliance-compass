@@ -47,7 +47,7 @@ export function StoryboardChat({ messages, onSend, loading }: StoryboardChatProp
       <ScrollArea className="flex-1 p-3">
         {messages.length === 0 ? (
           <div className="space-y-3 py-4">
-            <p className="text-sm text-muted-foreground text-center">
+            <p className="text-sm text-gray-950 text-center">
               Tell me how to edit your storyboard. Try:
             </p>
             <div className="flex flex-wrap gap-1.5 justify-center">

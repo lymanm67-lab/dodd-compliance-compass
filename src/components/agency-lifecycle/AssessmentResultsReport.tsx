@@ -704,7 +704,7 @@ export function AssessmentResultsReport({
                       </Badge>
                       <span className="text-xs text-muted-foreground">• {rec.timeline}</span>
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1">{rec.issue}</p>
+                    <p className="text-sm text-gray-950 mt-1">{rec.issue}</p>
                     <div className="flex items-center gap-2 mt-2 text-sm">
                       <ArrowRight className="w-4 h-4 text-primary" />
                       <span className="font-medium text-primary">{rec.action}</span>

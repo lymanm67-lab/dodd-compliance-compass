@@ -303,7 +303,7 @@ export function WellnessStreakTracker({ className, onCheckIn }: WellnessStreakTr
 
           {/* Streak Bonus Info */}
           {streak.currentStreak > 0 && (
-            <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+            <div className="flex items-center justify-center gap-2 text-sm text-gray-950">
               <Sparkles className="h-4 w-4 text-amber-500" />
               <span>Streak bonus: +{Math.min(streak.currentStreak * 5, 50)} points per check-in</span>
             </div>
@@ -371,7 +371,7 @@ export function WellnessStreakTracker({ className, onCheckIn }: WellnessStreakTr
               </div>
               <h3 className="text-xl font-bold mb-1">Achievement Unlocked!</h3>
               <p className="text-lg font-semibold text-primary">{showAchievement.name}</p>
-              <p className="text-sm text-muted-foreground mt-2">{showAchievement.description}</p>
+              <p className="text-sm text-gray-950 mt-2">{showAchievement.description}</p>
               <Button className="mt-4" onClick={() => setShowAchievement(null)}>
                 Awesome!
               </Button>

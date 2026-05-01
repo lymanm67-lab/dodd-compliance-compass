@@ -169,7 +169,7 @@ export function OhioCountyMap({ countyBoards, onContactClick }: OhioCountyMapPro
               <div className="space-y-4">
                 <div>
                   <h3 className="font-semibold text-lg">{selectedCounty.county} County</h3>
-                  <p className="text-sm text-muted-foreground">{selectedCounty.name}</p>
+                  <p className="text-sm text-gray-950">{selectedCounty.name}</p>
                   <Badge className="mt-2" variant="secondary">{selectedCounty.region} Region</Badge>
                 </div>
 

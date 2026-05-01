@@ -250,7 +250,7 @@ export function GettingStartedRoadmap() {
                       </h3>
                       
                       {/* Description */}
-                      <p className="text-sm text-muted-foreground mb-4 leading-relaxed line-clamp-2">
+                      <p className="text-sm text-gray-950 mb-4 leading-relaxed line-clamp-2">
                         {step.description}
                       </p>
                       
@@ -293,7 +293,7 @@ export function GettingStartedRoadmap() {
             href="https://dodd.ohio.gov/forms-and-rules" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-gray-950 hover:text-primary transition-colors"
           >
             <FileText className="w-4 h-4" />
             <span>Access official DODD forms & compliance tools</span>
@@ -309,7 +309,7 @@ export function GettingStartedRoadmap() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          <div className="inline-flex items-center gap-2 text-sm text-muted-foreground mb-4">
+          <div className="inline-flex items-center gap-2 text-sm text-gray-950 mb-4">
             <CheckCircle2 className="w-4 h-4 text-traffic-green" />
             <span>No credit card required to get started</span>
           </div>

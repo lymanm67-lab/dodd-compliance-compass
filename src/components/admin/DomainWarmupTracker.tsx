@@ -380,7 +380,7 @@ export function DomainWarmupTracker() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ul className="space-y-2 text-sm text-muted-foreground">
+          <ul className="space-y-2 text-sm text-gray-950">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5" />
               <span>Start with your most engaged subscribers who are likely to open and click</span>

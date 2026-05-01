@@ -136,7 +136,7 @@ export function PageTooltipOverlay({ pageId, className }: PageTooltipOverlayProp
               <h4 className="font-semibold text-foreground mb-1">
                 {currentTooltip.title}
               </h4>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-gray-950 mb-4">
                 {currentTooltip.description}
               </p>
 

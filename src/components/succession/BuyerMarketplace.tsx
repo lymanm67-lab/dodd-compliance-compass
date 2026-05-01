@@ -138,7 +138,7 @@ export function BuyerMarketplace() {
           Buyer Matching Marketplace
           <Badge variant="secondary" className="ml-2">Enterprise</Badge>
         </CardTitle>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Connect with qualified buyers actively seeking Ohio I/DD agencies
         </p>
       </CardHeader>
@@ -196,7 +196,7 @@ export function BuyerMarketplace() {
                         <span className="font-medium">{buyer.name}</span>
                         <Badge variant="outline">{buyer.type}</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-sm text-gray-950 mt-1">
                         {buyer.targetSize}
                       </p>
                     </div>
@@ -223,7 +223,7 @@ export function BuyerMarketplace() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-muted-foreground mb-3">{buyer.notes}</p>
+                  <p className="text-sm text-gray-950 mb-3">{buyer.notes}</p>
 
                   <div className="flex justify-end">
                     <Button size="sm" className="gap-1">
@@ -256,7 +256,7 @@ export function BuyerMarketplace() {
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="font-medium">{broker.name}</p>
-                      <p className="text-sm text-muted-foreground">{broker.specialty}</p>
+                      <p className="text-sm text-gray-950">{broker.specialty}</p>
                     </div>
                     <a 
                       href={broker.website}

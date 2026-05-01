@@ -95,7 +95,7 @@ export default function DSPWageBenchmarksPage() {
                 <CardContent className="pt-6">
                   <stat.icon className="h-8 w-8 text-primary mx-auto mb-2" />
                   <p className="text-2xl font-bold">{stat.value}</p>
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                  <p className="text-sm text-gray-950">{stat.label}</p>
                 </CardContent>
               </Card>
             ))}
@@ -133,7 +133,7 @@ export default function DSPWageBenchmarksPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-sm text-muted-foreground mt-4 text-center">
+            <p className="text-sm text-gray-950 mt-4 text-center">
               * Data from anonymous provider submissions. Updated quarterly.
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function DSPWageBenchmarksPage() {
                 <CardContent className="pt-6">
                   <p className="text-4xl font-bold text-primary mb-2">{item.percentage}</p>
                   <p className="font-semibold mb-1">{item.benefit}</p>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
+                  <p className="text-sm text-gray-950">{item.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -181,7 +181,7 @@ export default function DSPWageBenchmarksPage() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="text-sm text-muted-foreground">— HR Director, Summit County DD Agency</span>
+                    <span className="text-sm text-gray-950">— HR Director, Summit County DD Agency</span>
                   </div>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function DSPWageBenchmarksPage() {
                 <CardContent className="pt-6">
                   <DollarSign className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Billing Software</h3>
-                  <p className="text-sm text-muted-foreground">Staff costs affect margins—optimize your billing</p>
+                  <p className="text-sm text-gray-950">Staff costs affect margins—optimize your billing</p>
                 </CardContent>
               </Card>
             </Link>
@@ -235,7 +235,7 @@ export default function DSPWageBenchmarksPage() {
                 <CardContent className="pt-6">
                   <Target className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Audit Checklist</h3>
-                  <p className="text-sm text-muted-foreground">Staff training is a top audit finding</p>
+                  <p className="text-sm text-gray-950">Staff training is a top audit finding</p>
                 </CardContent>
               </Card>
             </Link>
@@ -244,7 +244,7 @@ export default function DSPWageBenchmarksPage() {
                 <CardContent className="pt-6">
                   <Shield className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
-                  <p className="text-sm text-muted-foreground">Track staff certifications automatically</p>
+                  <p className="text-sm text-gray-950">Track staff certifications automatically</p>
                 </CardContent>
               </Card>
             </Link>
@@ -253,7 +253,7 @@ export default function DSPWageBenchmarksPage() {
                 <CardContent className="pt-6">
                   <Clock className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">EVV Compliance</h3>
-                  <p className="text-sm text-muted-foreground">Time tracking that feeds into billing</p>
+                  <p className="text-sm text-gray-950">Time tracking that feeds into billing</p>
                 </CardContent>
               </Card>
             </Link>

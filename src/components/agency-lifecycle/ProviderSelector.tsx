@@ -155,7 +155,7 @@ export function ProviderSelector({ className, compact = false }: ProviderSelecto
         <motion.p
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-sm text-muted-foreground"
+          className="text-sm text-gray-950"
         >
           Showing content tailored for <span className={cn("font-semibold", selectedInfo?.color)}>{selectedInfo?.label}</span> providers.
           {!showAllContent && " Other content is collapsed below."}

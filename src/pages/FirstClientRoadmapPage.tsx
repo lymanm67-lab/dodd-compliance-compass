@@ -159,7 +159,7 @@ export default function FirstClientRoadmapPage() {
           <CardContent className="pt-6 flex flex-col sm:flex-row items-center gap-4">
             <div className="flex-1">
               <p className="font-semibold text-foreground">Need a printable version?</p>
-              <p className="text-sm text-muted-foreground">Download the full 30-day roadmap as a document to share with your team.</p>
+              <p className="text-sm text-gray-950">Download the full 30-day roadmap as a document to share with your team.</p>
             </div>
             <AdminOnly>
               <Button variant="outline" size="sm" className="gap-2 shrink-0" asChild>

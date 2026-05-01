@@ -250,7 +250,7 @@ export function FAQSection() {
             <motion.div 
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-center justify-between mb-4 text-sm text-muted-foreground"
+              className="flex items-center justify-between mb-4 text-sm text-gray-950"
             >
               <span>
                 {filteredFaqs.length} {filteredFaqs.length === 1 ? "result" : "results"} found

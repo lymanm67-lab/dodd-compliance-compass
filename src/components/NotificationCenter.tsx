@@ -260,7 +260,7 @@ export function NotificationCenter() {
           ) : (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <Bell className="h-10 w-10 text-muted-foreground mb-2" />
-              <p className="text-sm text-muted-foreground">No notifications yet</p>
+              <p className="text-sm text-gray-950">No notifications yet</p>
               <p className="text-xs text-muted-foreground">
                 You'll see alerts for site visits, training expirations, and review dates here
               </p>

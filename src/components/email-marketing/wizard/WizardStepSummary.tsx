@@ -32,7 +32,7 @@ export function WizardStepSummary({ data, onChange, onSend, saving }: Props) {
           <CheckCircle className="h-5 w-5 text-primary" />
           Review & Send
         </h2>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-sm text-gray-950 mt-1">
           Review your campaign details before sending.
         </p>
       </div>

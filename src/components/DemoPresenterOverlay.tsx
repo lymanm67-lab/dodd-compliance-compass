@@ -194,7 +194,7 @@ export function DemoPresenterOverlay({ isOpen, onClose }: DemoPresenterOverlayPr
             <Clock className="h-3 w-3" />
             {currentSlideData.section} ({currentSlideData.sectionTime})
           </Badge>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-sm text-gray-950">
             Slide {currentSlide + 1} of {SALES_DECK_SLIDES.length}
           </span>
           {showLiveDemo && currentSlideData.demoRoute && (

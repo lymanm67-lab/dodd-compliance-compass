@@ -148,7 +148,7 @@ export function SlideLibraryTTS() {
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
-                <div className="text-sm text-muted-foreground space-y-3">
+                <div className="text-sm text-gray-950 space-y-3">
                   <p>
                     <strong className="text-foreground">Uploading:</strong> Click <strong>Upload Files</strong> to add PowerPoint (PPTX), PDF, or image files. Multiple files can be uploaded at once.
                   </p>

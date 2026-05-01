@@ -237,7 +237,7 @@ export default function MyAccessPage() {
         </CardHeader>
         <CardContent>
           {!attempts || attempts.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               No admin access attempts recorded for your account.
             </p>
           ) : (

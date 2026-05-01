@@ -14,7 +14,7 @@ export function DateTimeDisplay() {
   }, []);
 
   return (
-    <div className="flex items-center justify-center gap-4 py-2 px-4 text-sm text-muted-foreground border-b border-border/50 bg-muted/30">
+    <div className="flex items-center justify-center gap-4 py-2 px-4 text-sm text-gray-950 border-b border-border/50 bg-muted/30">
       <div className="flex items-center gap-1.5">
         <Calendar className="w-3.5 h-3.5" />
         <span>{format(currentTime, "EEEE, MMMM d, yyyy")}</span>

@@ -212,7 +212,7 @@ export default function ConversionNotifications() {
 
             <div className="flex items-center gap-2 ml-auto">
               <div className={`w-2 h-2 rounded-full ${isConnected ? "bg-emerald-500 animate-pulse" : "bg-gray-500"}`} />
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-gray-950">
                 {isConnected ? "Live" : "Connecting..."}
               </span>
             </div>

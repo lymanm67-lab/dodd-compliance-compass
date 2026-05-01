@@ -139,7 +139,7 @@ export default function NotificationsPage() {
             <Bell className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
             Notifications
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+          <p className="text-xs sm:text-sm text-gray-950 mt-1">
             Stay updated on compliance alerts
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function NotificationsPage() {
             <div className="text-center py-12">
               <Bell className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
               <p className="text-muted-foreground">You're all caught up!</p>
-              <p className="text-sm text-muted-foreground/70 mt-1">
+              <p className="text-sm text-gray-950/70 mt-1">
                 New notifications will appear here
               </p>
             </div>
@@ -210,7 +210,7 @@ export default function NotificationsPage() {
                               </Badge>
                             )}
                           </div>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             {notification.message}
                           </p>
                           <p className="text-xs text-muted-foreground/70 mt-2">

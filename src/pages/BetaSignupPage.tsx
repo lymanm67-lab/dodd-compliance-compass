@@ -330,7 +330,7 @@ export default function BetaSignupPage() {
                       </div>
                       <div>
                         <p className="font-semibold text-sm">{t.day}</p>
-                        <p className="text-sm text-muted-foreground">{t.task}</p>
+                        <p className="text-sm text-gray-950">{t.task}</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -385,7 +385,7 @@ export default function BetaSignupPage() {
         </section>
 
         <footer className="border-t py-8">
-          <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
+          <div className="container mx-auto px-4 text-center text-sm text-gray-950">
             © {new Date().getFullYear()} Focused Driven Compliance, LLC. All rights reserved.
           </div>
         </footer>

@@ -132,7 +132,7 @@ export default function PlanOfCorrectionTemplatePage() {
                     <AlertTriangle className="h-5 w-5 text-amber-500 mt-1 flex-shrink-0" />
                     <div>
                       <p className="font-semibold mb-1">{item.finding}</p>
-                      <p className="text-sm text-muted-foreground">{item.examples}</p>
+                      <p className="text-sm text-gray-950">{item.examples}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -181,7 +181,7 @@ export default function PlanOfCorrectionTemplatePage() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="text-sm text-muted-foreground">— Compliance Director, Cuyahoga County</span>
+                    <span className="text-sm text-gray-950">— Compliance Director, Cuyahoga County</span>
                   </div>
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function PlanOfCorrectionTemplatePage() {
                 <CardContent className="pt-6">
                   <Target className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
-                  <p className="text-sm text-muted-foreground">Prevent findings before they happen</p>
+                  <p className="text-sm text-gray-950">Prevent findings before they happen</p>
                 </CardContent>
               </Card>
             </Link>
@@ -235,7 +235,7 @@ export default function PlanOfCorrectionTemplatePage() {
                 <CardContent className="pt-6">
                   <Shield className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
-                  <p className="text-sm text-muted-foreground">Stay audit-ready year-round</p>
+                  <p className="text-sm text-gray-950">Stay audit-ready year-round</p>
                 </CardContent>
               </Card>
             </Link>
@@ -244,7 +244,7 @@ export default function PlanOfCorrectionTemplatePage() {
                 <CardContent className="pt-6">
                   <Clock className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">EVV Compliance</h3>
-                  <p className="text-sm text-muted-foreground">Avoid EVV-related audit findings</p>
+                  <p className="text-sm text-gray-950">Avoid EVV-related audit findings</p>
                 </CardContent>
               </Card>
             </Link>
@@ -253,7 +253,7 @@ export default function PlanOfCorrectionTemplatePage() {
                 <CardContent className="pt-6">
                   <Users className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DSP Wage Data</h3>
-                  <p className="text-sm text-muted-foreground">Staff retention reduces compliance risk</p>
+                  <p className="text-sm text-gray-950">Staff retention reduces compliance risk</p>
                 </CardContent>
               </Card>
             </Link>

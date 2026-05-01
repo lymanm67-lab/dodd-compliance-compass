@@ -198,7 +198,7 @@ export function ScheduledBillingDigests() {
             <Calendar className="w-5 h-5 text-primary" />
             <div>
               <p className="font-medium">Enable Scheduled Digests</p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Automatically receive billing reports
               </p>
             </div>

@@ -147,7 +147,7 @@ export default function AdminAnalyticsPage() {
           <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
             Consultation Analytics
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">
+          <p className="text-xs sm:text-sm text-gray-950">
             Insights from consultation requests
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function AdminAnalyticsPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-muted-foreground">Total Requests</p>
+                      <p className="text-sm text-gray-950">Total Requests</p>
                       <p className="text-3xl font-bold text-foreground">{analytics.length}</p>
                     </div>
                     <Users className="h-10 w-10 text-primary/20" />
@@ -186,7 +186,7 @@ export default function AdminAnalyticsPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-muted-foreground">Last 7 Days</p>
+                      <p className="text-sm text-gray-950">Last 7 Days</p>
                       <p className="text-3xl font-bold text-foreground">{last7Days}</p>
                     </div>
                     <TrendingUp className="h-10 w-10 text-green-500/20" />
@@ -198,7 +198,7 @@ export default function AdminAnalyticsPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-muted-foreground">Last 30 Days</p>
+                      <p className="text-sm text-gray-950">Last 30 Days</p>
                       <p className="text-3xl font-bold text-foreground">{last30Days}</p>
                     </div>
                     <Calendar className="h-10 w-10 text-accent/20" />
@@ -210,7 +210,7 @@ export default function AdminAnalyticsPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-muted-foreground">First-Time Clients</p>
+                      <p className="text-sm text-gray-950">First-Time Clients</p>
                       <p className="text-3xl font-bold text-foreground">
                         {consultantExperienceCounts['No'] || 0}
                       </p>
@@ -359,7 +359,7 @@ export default function AdminAnalyticsPage() {
                       className="bg-muted/50 rounded-lg p-6 text-center"
                     >
                       <p className="text-3xl font-bold text-foreground mb-2">{item.value}</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         {item.name === 'Yes' ? 'Previous Consultant Experience' : 
                          item.name === 'No' ? 'First-Time Clients' : 'Not Specified'}
                       </p>

@@ -200,7 +200,7 @@ export function PredictiveLeadScoring() {
               <Sparkles className="h-5 w-5 text-green-500" />
               <div className="text-3xl font-bold text-green-500">{veryLikely}</div>
             </div>
-            <div className="text-sm text-muted-foreground">Very Likely (70%+)</div>
+            <div className="text-sm text-gray-950">Very Likely (70%+)</div>
             <div className="text-xs text-green-400 mt-1">High priority for outreach</div>
           </CardContent>
         </Card>
@@ -210,7 +210,7 @@ export function PredictiveLeadScoring() {
               <TrendingUp className="h-5 w-5 text-yellow-500" />
               <div className="text-3xl font-bold text-yellow-500">{likely}</div>
             </div>
-            <div className="text-sm text-muted-foreground">Likely (40-69%)</div>
+            <div className="text-sm text-gray-950">Likely (40-69%)</div>
             <div className="text-xs text-yellow-400 mt-1">Nurture with content</div>
           </CardContent>
         </Card>
@@ -220,7 +220,7 @@ export function PredictiveLeadScoring() {
               <Target className="h-5 w-5 text-orange-500" />
               <div className="text-3xl font-bold text-orange-500">{possible}</div>
             </div>
-            <div className="text-sm text-muted-foreground">Possible (20-39%)</div>
+            <div className="text-sm text-gray-950">Possible (20-39%)</div>
             <div className="text-xs text-orange-400 mt-1">Keep engaged</div>
           </CardContent>
         </Card>

@@ -369,7 +369,7 @@ export function CommunityDirectory() {
                       <Badge variant="outline" className="text-[10px]">{person.provider_type}</Badge>
                     </div>
                     {person.title && (
-                      <p className="text-sm text-muted-foreground">{person.title}</p>
+                      <p className="text-sm text-gray-950">{person.title}</p>
                     )}
                     <div className="mt-1.5 flex flex-wrap gap-3 text-xs text-muted-foreground">
                       {person.company && (

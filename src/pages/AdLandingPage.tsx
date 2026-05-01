@@ -226,7 +226,7 @@ export default function AdLandingPage() {
                       className={`text-center p-4 rounded-xl bg-gradient-to-br ${gradients[idx]} border backdrop-blur-sm`}
                     >
                       <span className={`text-2xl font-bold ${textColors[idx]}`}>{stat.value}</span>
-                      <span className="block text-sm text-muted-foreground">{stat.label}</span>
+                      <span className="block text-sm text-gray-950">{stat.label}</span>
                     </div>
                   );
                 })}
@@ -439,20 +439,20 @@ export default function AdLandingPage() {
       {/* Footer with gradient accent */}
       <footer className="py-8 border-t border-border/50 bg-gradient-to-r from-background via-primary/5 to-background">
         <div className="container px-4 text-center">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             © {new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mt-2">
-            <Link to="/pricing" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+            <Link to="/pricing" className="text-sm text-gray-950 hover:text-accent transition-colors">
               Pricing
             </Link>
-            <Link to="/privacy" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+            <Link to="/privacy" className="text-sm text-gray-950 hover:text-accent transition-colors">
               Privacy
             </Link>
-            <Link to="/terms" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+            <Link to="/terms" className="text-sm text-gray-950 hover:text-accent transition-colors">
               Terms
             </Link>
-            <Link to="/email-preferences" className="text-sm text-muted-foreground hover:text-accent transition-colors">
+            <Link to="/email-preferences" className="text-sm text-gray-950 hover:text-accent transition-colors">
               Email Preferences
             </Link>
           </div>

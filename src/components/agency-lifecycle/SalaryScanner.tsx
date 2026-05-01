@@ -232,7 +232,7 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
           </div>
           <TTSButton text={TTS_SCRIPT} label="Listen" />
         </div>
-        <p className="text-sm text-muted-foreground mb-3">
+        <p className="text-sm text-gray-950 mb-3">
           {isDemoMode ? (
             <span className="flex items-center gap-1.5">
               <Badge variant="outline" className="text-[10px] bg-orange-100 text-orange-700 border-orange-300">Demo</Badge>
@@ -400,7 +400,7 @@ export function SalaryScanner({ onMedianWageUpdate, initialProviderType }: Salar
       {results.length === 0 && selectedProvider && !scanning && (
         <div className="border border-dashed rounded-lg p-6 text-center">
           <TrendingUp className="h-8 w-8 text-muted-foreground/40 mx-auto mb-2" />
-          <p className="text-sm text-muted-foreground mb-2">
+          <p className="text-sm text-gray-950 mb-2">
             No salary data cached for {providerConfig?.shortLabel}
           </p>
           <Button size="sm" onClick={handleScan} className="gap-1.5">

@@ -118,7 +118,7 @@ export default function PayrollProcessingPage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
+              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -149,7 +149,7 @@ export default function PayrollProcessingPage() {
                         <span className="font-semibold">{run.id}</span>
                         <Badge className={cfg.color}><Icon className="h-3 w-3 mr-1" />{cfg.label}</Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">{run.period} · {run.employeeCount} employees</p>
+                      <p className="text-sm text-gray-950">{run.period} · {run.employeeCount} employees</p>
                     </div>
                     <div className="grid grid-cols-3 gap-6 text-right">
                       <div><p className="text-xs text-muted-foreground">Gross</p><p className="font-semibold">{fmt(run.grossTotal)}</p></div>
@@ -329,7 +329,7 @@ export default function PayrollProcessingPage() {
               ))}
               <div className="pt-4 border-t flex justify-between items-center">
                 <div>
-                  <p className="text-sm text-muted-foreground">Q2 Total Tax Liability</p>
+                  <p className="text-sm text-gray-950">Q2 Total Tax Liability</p>
                   <p className="text-xl font-bold text-rose-400">$86,280</p>
                 </div>
                 <Button variant="outline" className="gap-1"><FileText className="h-4 w-4" /> Generate 941 Report</Button>

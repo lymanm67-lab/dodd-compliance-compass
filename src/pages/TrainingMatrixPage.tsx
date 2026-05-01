@@ -36,7 +36,7 @@ export default function TrainingMatrixPage() {
                   <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
                   Training Matrix
                 </h1>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                <p className="text-xs sm:text-sm text-gray-950 mt-1">
                   Position-based training requirements
                 </p>
               </div>
@@ -68,7 +68,7 @@ export default function TrainingMatrixPage() {
               <CardContent className="py-4">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-primary" />
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     <strong className="text-foreground">Demo Mode Active:</strong> Viewing sample staff training data with 
                     8 staff members across various positions showing current, expiring, expired, and missing trainings.
                   </p>
@@ -80,7 +80,7 @@ export default function TrainingMatrixPage() {
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-gradient-to-r from-navy/5 to-gold/5 border-navy/20">
             <CardContent className="py-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 <strong className="text-foreground">Surveyor's Perspective:</strong> Training compliance is one of the first 
                 things surveyors check. Each gap represents a potential citation and liability risk. This matrix helps you 
                 proactively identify and address training deficiencies before your next site visit.

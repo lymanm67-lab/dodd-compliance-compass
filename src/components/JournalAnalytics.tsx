@@ -264,7 +264,7 @@ export function JournalAnalytics({ entries }: JournalAnalyticsProps) {
                     })}
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground text-center py-4">
+                  <p className="text-sm text-gray-950 text-center py-4">
                     No I CAN'T reflections this week
                   </p>
                 )}
@@ -309,7 +309,7 @@ export function JournalAnalytics({ entries }: JournalAnalyticsProps) {
                       <span className="text-2xl font-bold">{analytics.weeklyCompletionRate}%</span>
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground mt-2">
+                  <p className="text-sm text-gray-950 mt-2">
                     {analytics.weeklyEntries.filter(e => e.wins.trim()).length} of {analytics.weeklyEntries.length} entries with wins
                   </p>
                 </div>
@@ -354,7 +354,7 @@ export function JournalAnalytics({ entries }: JournalAnalyticsProps) {
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground text-center py-4">
+                  <p className="text-sm text-gray-950 text-center py-4">
                     No I CAN'T reflections this month
                   </p>
                 )}
@@ -497,7 +497,7 @@ export function JournalAnalytics({ entries }: JournalAnalyticsProps) {
                   })}
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground text-center py-4">
+                <p className="text-sm text-gray-950 text-center py-4">
                   Add I CAN'T reflections to see patterns
                 </p>
               )}

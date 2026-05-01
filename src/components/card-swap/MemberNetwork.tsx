@@ -65,10 +65,10 @@ function ConnectionCard({
           {card?.full_name || "Unknown User"}
         </h3>
         {card?.title && (
-          <p className="text-sm text-muted-foreground">{card.title}</p>
+          <p className="text-sm text-gray-950">{card.title}</p>
         )}
         {card?.company && (
-          <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
+          <p className="text-sm text-gray-950 flex items-center gap-1 mt-1">
             <Building2 className="h-3 w-3" />
             {card.company}
           </p>

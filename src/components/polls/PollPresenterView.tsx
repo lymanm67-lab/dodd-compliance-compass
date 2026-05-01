@@ -147,7 +147,7 @@ export function PollPresenterView({ poll, isDemo, onClose, onActivate, onClosePo
         {/* QR + URL Panel */}
         {(poll.status === "active" || poll.status === "draft") && (
           <div className="lg:w-72 flex flex-col items-center gap-4 lg:border-l lg:pl-8">
-            <h3 className="font-bold text-sm text-muted-foreground uppercase tracking-wider">
+            <h3 className="font-bold text-sm text-gray-950 uppercase tracking-wider">
               Join & Vote
             </h3>
 

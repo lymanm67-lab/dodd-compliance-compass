@@ -52,7 +52,7 @@ export default function StaffingToolsPage() {
                 </Badge>
               )}
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground truncate">
+            <p className="text-xs sm:text-sm text-gray-950 truncate">
               <span className="hidden sm:inline">Position templates, salary benchmarks, and competitive analysis</span>
               <span className="sm:hidden">Templates, benchmarks & analysis</span>
             </p>

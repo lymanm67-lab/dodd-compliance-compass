@@ -266,7 +266,7 @@ export function InteractiveHighlight({
               </Badge>
             </div>
             
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-gray-950 mb-4">
               {elementFound 
                 ? currentTarget?.description 
                 : `${currentTarget?.description} (Element not visible on page)`}

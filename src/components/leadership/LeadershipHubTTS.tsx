@@ -199,7 +199,7 @@ export function LeadershipHubTTS({ autoPlay = false }: LeadershipHubTTSProps) {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="mt-2 p-3 bg-background/50 rounded-lg text-sm text-muted-foreground whitespace-pre-line max-h-60 overflow-y-auto"
+                      className="mt-2 p-3 bg-background/50 rounded-lg text-sm text-gray-950 whitespace-pre-line max-h-60 overflow-y-auto"
                     >
                       {LEADERSHIP_NARRATION.trim()}
                     </motion.div>

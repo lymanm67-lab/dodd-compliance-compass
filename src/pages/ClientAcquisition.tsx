@@ -117,7 +117,7 @@ export default function ClientAcquisition() {
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="text-center sm:text-left">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Client Acquisition</h1>
-            <p className="text-xs sm:text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-gray-950">
               Post openings, request referrals, and manage leads
             </p>
           </div>

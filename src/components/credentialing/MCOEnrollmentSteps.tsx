@@ -505,7 +505,7 @@ export function MCOEnrollmentSteps() {
                     <FileText className="h-4 w-4 text-muted-foreground" />
                     Prerequisites
                   </h4>
-                  <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
+                  <ul className="list-disc list-inside space-y-1 text-sm text-gray-950">
                     {plan.prerequisites.map((p, i) => (
                       <li key={i}>{p}</li>
                     ))}

@@ -344,7 +344,7 @@ export function RevenueRecoveryDashboard() {
               {metrics.byReason.length === 0 ? (
                 <div className="py-8 text-center">
                   <CheckCircle2 className="h-8 w-8 text-emerald-500 mx-auto mb-2" />
-                  <p className="text-sm text-muted-foreground">No denials to display</p>
+                  <p className="text-sm text-gray-950">No denials to display</p>
                 </div>
               ) : (
                 <div className="space-y-2">

@@ -70,7 +70,7 @@ export function AppChangelog({ maxHeight = "400px", showTitle = true }: AppChang
                   <Badge variant="default" className="bg-primary">
                     v{entry.version}
                   </Badge>
-                  <span className="text-sm text-muted-foreground flex items-center gap-1">
+                  <span className="text-sm text-gray-950 flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
                     {entry.date} at {entry.time} EST
                   </span>

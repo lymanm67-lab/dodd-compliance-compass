@@ -63,7 +63,7 @@ export function PayrollRunwayPanel() {
         <CardContent className="pt-8 text-center">
           <Clock className={`h-12 w-12 mx-auto mb-3 ${statusColor}`} />
           <div className={`text-6xl font-bold ${statusColor}`}>{runwayDays}</div>
-          <div className="text-sm text-muted-foreground mt-1">Days of Payroll Coverage</div>
+          <div className="text-sm text-gray-950 mt-1">Days of Payroll Coverage</div>
           <Badge variant="outline" className={`mt-3 ${statusColor}`}>{statusLabel}</Badge>
           <Progress value={progressValue} className="mt-6 max-w-md mx-auto" />
           <div className="flex justify-between text-xs text-muted-foreground mt-2 max-w-md mx-auto">

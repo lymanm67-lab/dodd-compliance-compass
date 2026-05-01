@@ -288,7 +288,7 @@ export default function RoleSelectorPage() {
               <button
                 onClick={handleSkip}
                 disabled={submitting}
-                className="w-full text-center text-sm text-muted-foreground hover:text-foreground mt-4 py-2 transition-colors"
+                className="w-full text-center text-sm text-gray-950 hover:text-foreground mt-4 py-2 transition-colors"
               >
                 Skip for now
               </button>

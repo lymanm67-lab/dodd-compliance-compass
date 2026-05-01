@@ -155,7 +155,7 @@ export function IncidentReportingWorkflow() {
         <CardContent className="py-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">Progress</span>
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-gray-950">
               {completedSteps.length} of {WORKFLOW_STEPS.length} steps
             </span>
           </div>

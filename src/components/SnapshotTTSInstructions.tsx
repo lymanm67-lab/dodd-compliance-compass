@@ -189,7 +189,7 @@ export function SnapshotTTSInstructions() {
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
-                <div className="text-sm text-muted-foreground space-y-3">
+                <div className="text-sm text-gray-950 space-y-3">
                   <p>
                     This streamlined <strong className="text-foreground">20-question</strong> assessment (4 per domain) evaluates your compliance across five SCALE domains:
                     <strong className="text-foreground"> Structure, Compliance, Accountability, Leadership, and Excellence</strong>.

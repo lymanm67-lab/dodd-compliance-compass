@@ -478,7 +478,7 @@ export function HRFormsTemplates() {
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-2">
           <h3 className="text-lg font-semibold">HR Forms & Templates</h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Ready-to-use forms for hiring, performance management, and policy documentation. 
             Copy or download templates and customize for your agency.
           </p>
@@ -591,7 +591,7 @@ export function HRFormsTemplates() {
               })()}
               <span className="font-medium">{CATEGORY_INFO[activeCategory].label}</span>
             </div>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-sm text-gray-950 mt-1">
               {CATEGORY_INFO[activeCategory].description}
             </p>
           </div>

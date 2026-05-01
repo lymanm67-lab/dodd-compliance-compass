@@ -227,7 +227,7 @@ export function HomeTTSInstructions({ autoPlay = false }: HomeTTSInstructionsPro
                       <X className="h-4 w-4" />
                     </Button>
                   </div>
-                  <div className="text-sm text-muted-foreground space-y-3">
+                  <div className="text-sm text-gray-950 space-y-3">
                     <ul className="space-y-2 ml-4 list-disc">
                       <li><strong className="text-foreground">Compliance Snapshot</strong> — Free 5-minute assessment across 5 key areas (SCALE framework)</li>
                       <li><strong className="text-foreground">Site Prep Checklist</strong> — Everything needed before a DODD site visit</li>

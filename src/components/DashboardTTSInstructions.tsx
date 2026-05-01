@@ -222,7 +222,7 @@ export function DashboardTTSInstructions({ autoPlay = false }: DashboardTTSInstr
                       <X className="h-4 w-4" />
                     </Button>
                   </div>
-                  <div className="text-sm text-muted-foreground space-y-3">
+                  <div className="text-sm text-gray-950 space-y-3">
                     <ul className="space-y-2 ml-4 list-disc">
                       <li><strong className="text-foreground">Billing Metrics</strong> — Revenue, pending amounts, denial rates, EVV match %</li>
                       <li><strong className="text-foreground">7 Management Tabs</strong> — Overview, Live Claims, EVV, Appeals, AI Analysis, Digests, Alerts</li>

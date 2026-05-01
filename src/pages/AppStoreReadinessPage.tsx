@@ -427,7 +427,7 @@ export default function AppStoreReadinessPage() {
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-xl font-bold">FocusOS™ — DD Compliance</h3>
-                      <p className="text-sm text-muted-foreground">CareBridge Solutions LLC</p>
+                      <p className="text-sm text-gray-950">CareBridge Solutions LLC</p>
                       <div className="flex items-center gap-2 mt-1">
                         <div className="flex">{[1,2,3,4].map(i => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}<Star className="h-4 w-4 text-amber-400 fill-amber-400/50" /></div>
                         <span className="text-xs text-muted-foreground">4.8 • 127 Ratings</span>
@@ -457,7 +457,7 @@ export default function AppStoreReadinessPage() {
                       <Copy className="h-3 w-3 mr-1" /> Copy
                     </Button>
                   </div>
-                  <p className="text-sm text-muted-foreground bg-muted/30 p-3 rounded-lg">
+                  <p className="text-sm text-gray-950 bg-muted/30 p-3 rounded-lg">
                     The #1 compliance platform for DD/IDD providers. EVV, billing, scheduling, HIPAA-secure. Start free.
                   </p>
                 </div>
@@ -475,7 +475,7 @@ export default function AppStoreReadinessPage() {
                       <Copy className="h-3 w-3 mr-1" /> Copy
                     </Button>
                   </div>
-                  <div className="text-sm text-muted-foreground bg-muted/30 p-4 rounded-lg max-h-80 overflow-y-auto whitespace-pre-line leading-relaxed">
+                  <div className="text-sm text-gray-950 bg-muted/30 p-4 rounded-lg max-h-80 overflow-y-auto whitespace-pre-line leading-relaxed">
                     {FULL_DESCRIPTION}
                   </div>
                 </div>
@@ -493,7 +493,7 @@ export default function AppStoreReadinessPage() {
                       <Copy className="h-3 w-3 mr-1" /> Copy
                     </Button>
                   </div>
-                  <ul className="text-sm text-muted-foreground space-y-1 bg-muted/30 p-3 rounded-lg">
+                  <ul className="text-sm text-gray-950 space-y-1 bg-muted/30 p-3 rounded-lg">
                     <li>• Multi-state support (OH, IN, PA, MI, KY, WV)</li>
                     <li>• AI-powered scheduling and caregiver matching</li>
                     <li>• OASIS-E1 clinical documentation</li>

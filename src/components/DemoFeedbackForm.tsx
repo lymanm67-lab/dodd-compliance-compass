@@ -110,7 +110,7 @@ export function DemoFeedbackForm({ open, onOpenChange, onSubmit }: DemoFeedbackF
                   />
                 </button>
               ))}
-              <span className="ml-2 text-sm text-muted-foreground">
+              <span className="ml-2 text-sm text-gray-950">
                 {rating > 0 && (
                   <>
                     {rating === 1 && "Needs improvement"}

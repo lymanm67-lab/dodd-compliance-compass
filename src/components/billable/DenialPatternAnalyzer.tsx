@@ -433,7 +433,7 @@ export function DenialPatternAnalyzer() {
                     <p className="font-medium text-amber-800 dark:text-amber-200">
                       Top Issue: {topPattern.reason}
                     </p>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-sm text-gray-950 mt-1">
                       {topPattern.count} denials ({topPattern.percentage}%) totaling {formatCurrency(topPattern.amount)}
                     </p>
                     <div className="flex items-center gap-2 mt-2">
@@ -592,7 +592,7 @@ export function DenialPatternAnalyzer() {
               <TrendingUp className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium">Recovery Recommendation</p>
-                <p className="text-sm text-muted-foreground mt-1">
+                <p className="text-sm text-gray-950 mt-1">
                   Address the top {Math.min(3, patterns.length)} denial patterns to potentially 
                   recover up to {formatCurrency(potentialRecovery)} in denied claims. 
                   Focus on {topPattern?.correctiveActions[0]?.priority} actions first.

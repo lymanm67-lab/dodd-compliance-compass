@@ -127,7 +127,7 @@ export function InlineError({ message = "Failed to load", onRetry }: InlineError
   return (
     <div className="flex flex-col items-center justify-center p-6 text-center">
       <AlertTriangle className="h-8 w-8 text-destructive/60 mb-2" />
-      <p className="text-sm text-muted-foreground mb-3">{message}</p>
+      <p className="text-sm text-gray-950 mb-3">{message}</p>
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry}>
           <RefreshCw className="h-3 w-3 mr-1" />

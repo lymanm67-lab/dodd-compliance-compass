@@ -277,7 +277,7 @@ export function MilestoneCertificate({
               <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground tracking-wide uppercase">
                 Certificate of Achievement
               </h2>
-              <p className="text-sm text-muted-foreground tracking-wider">
+              <p className="text-sm text-gray-950 tracking-wider">
                 Compliance Excellence Program
               </p>
             </div>
@@ -296,7 +296,7 @@ export function MilestoneCertificate({
               <p className="text-lg md:text-xl font-semibold text-accent mb-2">
                 {milestoneName}
               </p>
-              <p className="text-sm text-muted-foreground max-w-md mb-4">
+              <p className="text-sm text-gray-950 max-w-md mb-4">
                 {milestoneDescription}
               </p>
               <div className="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent/80 text-white px-4 py-2 rounded-full font-semibold">
@@ -307,7 +307,7 @@ export function MilestoneCertificate({
 
             {/* Footer */}
             <div>
-              <p className="text-sm text-muted-foreground mb-1">
+              <p className="text-sm text-gray-950 mb-1">
                 Completed on {format(completedDate, "MMMM d, yyyy")}
               </p>
               <p className="text-xs text-muted-foreground tracking-wider">

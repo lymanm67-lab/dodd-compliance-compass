@@ -503,7 +503,7 @@ export default function ContentAgentPage() {
                       </div>
                       <h3 className="font-semibold truncate">{draft.title}</h3>
                       {draft.excerpt && (
-                        <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
+                        <p className="text-sm text-gray-950 line-clamp-2 mt-1">
                           {draft.excerpt}
                         </p>
                       )}

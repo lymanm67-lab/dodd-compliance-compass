@@ -154,7 +154,7 @@ export function FinancialSavingsPlanCalculator() {
                 <div className="p-4 bg-muted/50 rounded-lg">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm font-medium">Savings Progress</span>
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-sm text-gray-950">
                       ${currentSavings.toLocaleString()} / ${totalNeeded.toLocaleString()}
                     </span>
                   </div>
@@ -248,11 +248,11 @@ export function FinancialSavingsPlanCalculator() {
                           ? "You're on track!" 
                           : "Timeline adjustment needed"}
                       </p>
-                      <p className="text-sm text-muted-foreground mt-1">
+                      <p className="text-sm text-gray-950 mt-1">
                         Monthly savings needed: <strong>${monthlyRequired.toLocaleString()}</strong>
                       </p>
                       {!canMeetGoal && (
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           At your current rate, you'll reach your goal in <strong>{monthsNeeded} months</strong>
                         </p>
                       )}
@@ -262,7 +262,7 @@ export function FinancialSavingsPlanCalculator() {
               </TabsContent>
 
               <TabsContent value="milestones" className="space-y-4 mt-4">
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   <Info className="w-4 h-4 inline mr-1" />
                   Track your progress through key financial milestones
                 </p>
@@ -292,7 +292,7 @@ export function FinancialSavingsPlanCalculator() {
                               Month {milestone.month}
                             </Badge>
                           </div>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             Target: ${milestone.amount.toLocaleString()}
                           </p>
                           {reached && (
@@ -313,7 +313,7 @@ export function FinancialSavingsPlanCalculator() {
                     <CreditCard className="w-4 h-4" />
                     Why Credit Matters
                   </h4>
-                  <p className="text-sm text-muted-foreground mt-2">
+                  <p className="text-sm text-gray-950 mt-2">
                     Good credit opens doors to business lines of credit and lower-interest loans. 
                     Many lenders require 2+ years in business, but strong personal credit can help 
                     secure initial funding.

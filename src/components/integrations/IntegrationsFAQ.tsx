@@ -107,7 +107,7 @@ export function IntegrationsFAQ() {
 
           <Card className="mt-8 bg-primary/5 border-primary/20">
             <CardContent className="py-5 px-6 text-center">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Question not answered?{" "}
                 <Link to="/scheduling" className="text-primary font-medium hover:underline">
                   Talk to our integrations team →

@@ -274,7 +274,7 @@ export default function ComplianceCalendarPage() {
               <CalendarDays className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
               Compliance Calendar
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-gray-950">
               Track deadlines and certifications
             </p>
           </div>
@@ -407,7 +407,7 @@ export default function ComplianceCalendarPage() {
                   <Calendar className="h-5 w-5 text-primary" />
                   <div>
                     <p className="font-medium">Viewing Demo Data</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Sign in to create and manage your own compliance events
                     </p>
                   </div>
@@ -574,7 +574,7 @@ export default function ComplianceCalendarPage() {
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="font-medium truncate text-sm sm:text-base">{event.title}</p>
-                              <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-muted-foreground">
+                              <div className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-gray-950">
                                 <span className="whitespace-nowrap">{format(parseISO(event.event_date), "MMM d, yyyy")}</span>
                                 {event.description && (
                                   <>
@@ -650,7 +650,7 @@ export default function ComplianceCalendarPage() {
                         <CheckCircle2 className="h-5 w-5 text-traffic-green" />
                         <span className="line-through">{event.title}</span>
                       </div>
-                      <span className="text-sm text-muted-foreground">
+                      <span className="text-sm text-gray-950">
                         {format(parseISO(event.event_date), "MMM d")}
                       </span>
                     </div>

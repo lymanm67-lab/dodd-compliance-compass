@@ -164,7 +164,7 @@ export default function BehavioralSegmentsDashboard() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Behavioral Segments</h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Leads segmented by engagement behavior for targeted follow-ups
           </p>
         </div>

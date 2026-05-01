@@ -118,7 +118,7 @@ export function GroupCoachingSignup() {
           </div>
           <div>
             <CardTitle className="text-xl">Join Focus OS Group Coaching</CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-sm text-gray-950 mt-1">
               Get hands-on guidance navigating Ohio HCBS compliance together
             </p>
           </div>
@@ -129,7 +129,7 @@ export function GroupCoachingSignup() {
         <div className="grid md:grid-cols-2 gap-6">
           {/* Benefits */}
           <div className="space-y-4">
-            <h4 className="font-medium text-sm text-muted-foreground">What You'll Get:</h4>
+            <h4 className="font-medium text-sm text-gray-950">What You'll Get:</h4>
             <ul className="space-y-3">
               {[
                 "Weekly group calls with fellow agency owners",

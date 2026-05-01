@@ -236,7 +236,7 @@ export function YouthRiskAlerts({ outcomes, previousOutcomes }: YouthRiskAlertsP
       <CardContent>
         {!alertsEnabled && (
           <div className="flex items-center justify-between p-3 mb-4 bg-muted rounded-lg">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2 text-sm text-gray-950">
               <BellOff className="h-4 w-4" />
               Browser notifications are disabled
             </div>

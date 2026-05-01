@@ -104,7 +104,7 @@ export function MeetingSchedulerSettings() {
               <CalendarClock className="h-5 w-5 text-primary" />
               <h3 className="font-semibold">Your Booking Page</h3>
             </div>
-            <p className="text-sm text-muted-foreground mb-3 sm:mb-0">
+            <p className="text-sm text-gray-950 mb-3 sm:mb-0">
               {slots.length > 0
                 ? "Share this link so others can schedule meetings with you"
                 : "Set your availability below to activate your booking page"}
@@ -253,11 +253,11 @@ export function MeetingSchedulerSettings() {
 
         {/* Current slots grouped by day */}
         {isLoading ? (
-          <p className="text-sm text-muted-foreground py-4 text-center">Loading...</p>
+          <p className="text-sm text-gray-950 py-4 text-center">Loading...</p>
         ) : slots.length === 0 ? (
           <div className="text-center py-8">
             <Clock className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
-            <p className="text-sm text-muted-foreground">No availability set yet</p>
+            <p className="text-sm text-gray-950">No availability set yet</p>
             <p className="text-xs text-muted-foreground mt-1">Add your first time window above to get started</p>
           </div>
         ) : (
@@ -307,7 +307,7 @@ export function MeetingSchedulerSettings() {
         {upcomingBookings.length === 0 ? (
           <div className="text-center py-8">
             <Calendar className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
-            <p className="text-sm text-muted-foreground">No upcoming bookings</p>
+            <p className="text-sm text-gray-950">No upcoming bookings</p>
             <p className="text-xs text-muted-foreground mt-1">Share your booking link to start receiving meetings</p>
           </div>
         ) : (

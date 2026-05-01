@@ -99,7 +99,7 @@ export function FoundingMemberBonuses() {
                 </div>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   {card.items.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <span className={`mt-1.5 h-1.5 w-1.5 rounded-full ${card.dotColor} shrink-0`} />
@@ -113,7 +113,7 @@ export function FoundingMemberBonuses() {
         </div>
 
         <div className="text-center space-y-2">
-          <p className="text-sm text-muted-foreground font-medium">
+          <p className="text-sm text-gray-950 font-medium">
             Only 25 Founding Member spots available at this exclusive pricing.
           </p>
           <p className="text-sm font-semibold text-foreground">

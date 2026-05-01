@@ -92,7 +92,7 @@ export default function CustomerBillingSummaryPage() {
         </div>
         <div>
           <h1 className="text-2xl font-bold">Customer Billing Summary</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Live subscription details from Stripe.
           </p>
         </div>
@@ -220,7 +220,7 @@ export default function CustomerBillingSummaryPage() {
                 ))
               ) : (
                 <Card>
-                  <CardContent className="py-8 text-center text-sm text-muted-foreground">
+                  <CardContent className="py-8 text-center text-sm text-gray-950">
                     No subscriptions found for this customer.
                   </CardContent>
                 </Card>
@@ -230,7 +230,7 @@ export default function CustomerBillingSummaryPage() {
 
           {result && !result.found && (
             <Card>
-              <CardContent className="py-8 text-center text-sm text-muted-foreground">
+              <CardContent className="py-8 text-center text-sm text-gray-950">
                 No Stripe customer found for that email.
               </CardContent>
             </Card>
