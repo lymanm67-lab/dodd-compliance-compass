@@ -301,7 +301,7 @@ export default function DemoPlayer({
                     <p className="text-base md:text-xl text-white/90 leading-relaxed font-light flex-1">{step.narration}</p>
                   </div>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a href={`/auth?redirect=${encodeURIComponent(step.route)}`} target="_blank" rel="noopener noreferrer">
+                    <a href={`${step.route}${step.route.includes("?") ? "&" : "?"}preview=1`} target="_blank" rel="noopener noreferrer">
                       <Button
                         size="lg"
                         className="text-white border-0 shadow-lg hover:shadow-xl transition-shadow"
