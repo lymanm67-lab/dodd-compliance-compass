@@ -341,12 +341,25 @@ export default function DayInTheLifeDemoPage() {
               />
             </div>
 
+            {/* Narration status */}
+            {isPlaying && (
+              <div className="mt-3 text-center text-xs text-white/70 min-h-[1.25rem]">
+                {narrationDone
+                  ? autoAdvance
+                    ? `Narration complete — auto-advancing in a moment${extendCount > 0 ? ` (extended +${extendCount * 10}s)` : ""}…`
+                    : "Narration complete — click Next when ready."
+                  : muted
+                  ? "Muted — slide will advance on timer."
+                  : "Narrating… auto-advance waits until narration finishes."}
+              </div>
+            )}
+
             {/* Controls */}
-            <div className="mt-5 flex items-center justify-center gap-2 flex-wrap">
-              <Button variant="outline" size="icon" onClick={restart} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
+            <div className="mt-3 flex items-center justify-center gap-2 flex-wrap">
+              <Button variant="outline" size="icon" onClick={restart} title="Restart" className="bg-white/5 border-white/20 text-white hover:bg-white/10">
                 <RotateCcw className="w-4 h-4" />
               </Button>
-              <Button variant="outline" size="icon" onClick={prev} disabled={currentStep === 0} className="bg-white/5 border-white/20 text-white hover:bg-white/10 disabled:opacity-30">
+              <Button variant="outline" size="icon" onClick={prev} disabled={currentStep === 0} title="Previous" className="bg-white/5 border-white/20 text-white hover:bg-white/10 disabled:opacity-30">
                 <SkipBack className="w-4 h-4" />
               </Button>
               <Button
@@ -357,16 +370,42 @@ export default function DayInTheLifeDemoPage() {
               >
                 {isPlaying ? (<><Pause className="w-5 h-5 mr-2" /> Pause</>) : (<><Play className="w-5 h-5 mr-2" /> Play</>)}
               </Button>
-              <Button variant="outline" size="icon" onClick={next} disabled={currentStep === dayInTheLifeSteps.length - 1} className="bg-white/5 border-white/20 text-white hover:bg-white/10 disabled:opacity-30">
-                <SkipForward className="w-4 h-4" />
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={next}
+                disabled={currentStep === dayInTheLifeSteps.length - 1}
+                title="Next slide"
+                className="bg-white/5 border-white/20 text-white hover:bg-white/10 disabled:opacity-30 px-5"
+              >
+                Next <SkipForward className="w-4 h-4 ml-2" />
               </Button>
-              <Button variant="outline" size="icon" onClick={() => setMuted((m) => !m)} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={extendSlide}
+                title="Add 10 more seconds before auto-advancing"
+                className="bg-white/5 border-white/20 text-white hover:bg-white/10"
+              >
+                +10s
+              </Button>
+              <Button variant="outline" size="icon" onClick={() => setMuted((m) => !m)} title={muted ? "Unmute" : "Mute"} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
                 {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
               </Button>
-              <Button variant="outline" size="icon" onClick={() => setShowNotes((s) => !s)} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
+              <Button variant="outline" size="icon" onClick={() => setShowNotes((s) => !s)} title="Speaker notes" className="bg-white/5 border-white/20 text-white hover:bg-white/10">
                 {showNotes ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setAutoAdvance((a) => !a)}
+                title="Toggle auto-advance"
+                className={`border-white/20 text-white hover:bg-white/10 ${autoAdvance ? "bg-white/15" : "bg-white/5"}`}
+              >
+                Auto-advance: {autoAdvance ? "On" : "Off"}
+              </Button>
             </div>
+
 
             {/* Image-driven step strip */}
             {!presenterMode && (
