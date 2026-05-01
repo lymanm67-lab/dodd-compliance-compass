@@ -104,6 +104,7 @@ const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
 const ComplianceCalendarPage = lazy(() => import("./pages/ComplianceCalendarPage"));
 const DemoTrainingPage = lazy(() => import("./pages/DemoTrainingPage"));
+const DayInTheLifeDemoPage = lazy(() => import("./pages/DayInTheLifeDemoPage"));
 import { DemoProvider } from "./contexts/DemoContext";
 import { ProviderSelectionProvider } from "./contexts/ProviderSelectionContext";
 import { PresentationProvider } from "./contexts/PresentationContext";
@@ -323,6 +324,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
      '/role',
      '/thanks/',
      '/resources/',
+     '/demo/',
    ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -404,6 +406,7 @@ function AnimatedRoutes() {
                 <Route path="/teams" element={<TeamsPage />} />
                 <Route path="/calendar" element={<ComplianceCalendarPage />} />
                 <Route path="/demo-training" element={<DemoTrainingPage />} />
+                <Route path="/demo/day-in-the-life" element={<DayInTheLifeDemoPage />} />
                 <Route path="/dodd-changes" element={<DODDChangesPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
