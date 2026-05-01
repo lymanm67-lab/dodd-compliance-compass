@@ -1,6 +1,7 @@
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users, Calculator, Scale, ArrowLeft, Brain } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Users, Calculator, Scale, ArrowLeft, Brain, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { PositionTemplateLibrary } from "@/components/agency-lifecycle/PositionTemplateLibrary";
@@ -63,6 +64,20 @@ export default function StaffingToolsPage() {
           description="staffing scenarios, salary benchmarks, TTS narration, and common pitfalls"
           className="mb-4 sm:mb-6"
         />
+
+        {/* Applicant Sourcing CTA - admin-only outbound module */}
+        <Card className="mb-4 sm:mb-6 border-violet-200 bg-gradient-to-r from-violet-50 to-fuchsia-50 cursor-pointer hover:shadow-md transition-shadow" onClick={() => navigate("/staffing-tools/applicant-sourcing")}>
+          <CardContent className="p-4 flex items-center gap-3">
+            <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center shrink-0">
+              <Sparkles className="h-5 w-5 text-white" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="font-semibold text-sm">AI Applicant Sourcing <Badge variant="outline" className="ml-1 text-[10px] bg-amber-100 text-amber-700 border-amber-300">Admin · Beta</Badge></h3>
+              <p className="text-xs text-muted-foreground truncate">Pull DSP & caregiver leads from Indeed, ZipRecruiter & SimplyHired, scored by AI</p>
+            </div>
+            <Button size="sm" variant="outline" className="shrink-0">Open →</Button>
+          </CardContent>
+        </Card>
 
         {/* TTS Audio Guide - only in demo mode */}
         <StaffingToolsTTS />
