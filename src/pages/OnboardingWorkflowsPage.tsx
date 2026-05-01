@@ -12,6 +12,7 @@ import {
   UserPlus, CheckCircle, Clock, FileText, ClipboardList,
   AlertTriangle, Users, Plus, Send, Shield, Calendar
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface NewHire {
   id: string;
