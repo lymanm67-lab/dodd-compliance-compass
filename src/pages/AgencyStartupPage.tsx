@@ -920,7 +920,7 @@ export default function AgencyStartupPage() {
                   {selectedProviderInfo.label} Startup Guide
                 </AlertTitle>
                 <AlertDescription className="mt-2 space-y-2">
-                  <p className="text-sm text-black">
+                  <p className="text-sm text-slate-900">
                     These modules are tailored with {selectedProviderInfo.shortLabel}-specific guidance. 
                     Look for the highlighted tips in each module for requirements unique to your provider type.
                   </p>
@@ -1078,13 +1078,13 @@ export default function AgencyStartupPage() {
                     <div className="mb-6 p-5 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                       <div className="flex items-start gap-4">
                         <div className="p-3 rounded-xl border border-blue-300" style={{ backgroundColor: '#93c5fd' }}>
-                          <selectedProviderInfo.icon className="h-6 w-6 text-black" />
+                          <selectedProviderInfo.icon className="h-6 w-6 text-slate-900" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="font-semibold text-lg text-black mb-2">
+                          <h3 className="font-semibold text-lg text-slate-900 mb-2">
                             What is {selectedProviderInfo.label}?
                           </h3>
-                          <p className="text-sm text-black leading-relaxed">
+                          <p className="text-sm text-slate-900 leading-relaxed">
                             {selectedProviderInfo.ttsDescription}
                           </p>
                         </div>
@@ -1152,10 +1152,10 @@ export default function AgencyStartupPage() {
                                   {currentModule.id === "foundation" && (
                                     <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-black">
+                                            <div className="text-sm font-semibold text-slate-900">
                                               {selectedProviderInfo.shortLabel} Foundation Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1190,7 +1190,7 @@ export default function AgencyStartupPage() {
                                               )}
                                             </div>
                                           </div>
-                                          <p className="text-sm text-black">{providerGuidance.foundationNote}</p>
+                                          <p className="text-sm text-slate-900">{providerGuidance.foundationNote}</p>
                                         </div>
                                       </div>
                                     </div>
@@ -1198,10 +1198,10 @@ export default function AgencyStartupPage() {
                                   {currentModule.id === "legal" && (
                                     <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-black">
+                                            <div className="text-sm font-semibold text-slate-900">
                                               {selectedProviderInfo.shortLabel} Legal Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1236,7 +1236,7 @@ export default function AgencyStartupPage() {
                                               )}
                                             </div>
                                           </div>
-                                          <p className="text-sm text-black">{providerGuidance.legalNote}</p>
+                                          <p className="text-sm text-slate-900">{providerGuidance.legalNote}</p>
                                         </div>
                                       </div>
                                     </div>
@@ -1244,10 +1244,10 @@ export default function AgencyStartupPage() {
                                   {currentModule.id === "certification" && (
                                     <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-black">
+                                            <div className="text-sm font-semibold text-slate-900">
                                               {selectedProviderInfo.shortLabel} Certification Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1282,7 +1282,7 @@ export default function AgencyStartupPage() {
                                               )}
                                             </div>
                                           </div>
-                                          <p className="text-sm text-black">{providerGuidance.certificationNote}</p>
+                                          <p className="text-sm text-slate-900">{providerGuidance.certificationNote}</p>
                                         </div>
                                       </div>
                                     </div>
@@ -1290,10 +1290,10 @@ export default function AgencyStartupPage() {
                                   {currentModule.id === "medicaid" && (
                                     <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-black">
+                                            <div className="text-sm font-semibold text-slate-900">
                                               {selectedProviderInfo.shortLabel} Billing Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1328,7 +1328,7 @@ export default function AgencyStartupPage() {
                                               )}
                                             </div>
                                           </div>
-                                          <p className="text-sm text-black">{providerGuidance.medicaidNote}</p>
+                                          <p className="text-sm text-slate-900">{providerGuidance.medicaidNote}</p>
                                         </div>
                                       </div>
                                     </div>
@@ -1336,10 +1336,10 @@ export default function AgencyStartupPage() {
                                   {currentModule.id === "operations" && (
                                     <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-black">
+                                            <div className="text-sm font-semibold text-slate-900">
                                               {selectedProviderInfo.shortLabel} Operations Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1374,7 +1374,7 @@ export default function AgencyStartupPage() {
                                               )}
                                             </div>
                                           </div>
-                                          <p className="text-sm text-black">{providerGuidance.operationsNote}</p>
+                                          <p className="text-sm text-slate-900">{providerGuidance.operationsNote}</p>
                                         </div>
                                       </div>
                                     </div>
@@ -1382,10 +1382,10 @@ export default function AgencyStartupPage() {
                                   {currentModule.id === "staffing" && (
                                     <div className="p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
                                       <div className="flex items-start gap-3">
-                                        <selectedProviderInfo.icon className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                                        <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-black">
+                                            <div className="text-sm font-semibold text-slate-900">
                                               {selectedProviderInfo.shortLabel} Staffing Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1420,7 +1420,7 @@ export default function AgencyStartupPage() {
                                               )}
                                             </div>
                                           </div>
-                                          <p className="text-sm text-black">{providerGuidance.staffingNote}</p>
+                                          <p className="text-sm text-slate-900">{providerGuidance.staffingNote}</p>
                                         </div>
                                       </div>
                                     </div>

@@ -2024,12 +2024,12 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
             <CardContent className="space-y-4 pt-0">
               {/* Key Message */}
               <div className="flex items-start gap-3 p-4 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
-                <Lightbulb className="h-5 w-5 text-black shrink-0 mt-0.5" />
+                <Lightbulb className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-medium text-sm text-black">
+                  <p className="font-medium text-sm text-slate-900">
                     Remember: Clients are the Lifeblood of Your Agency
                   </p>
-                  <p className="text-sm text-black mt-1">
+                  <p className="text-sm text-slate-900 mt-1">
                     {mode === "starting" 
                       ? "Start building relationships before you're certified—SSAs need to know you exist before they can refer."
                       : "A strong retention rate (90%+) is more valuable than constantly chasing new referrals."}
@@ -2046,14 +2046,14 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                         {providerInfo.shortLabel}
                       </Badge>
                     )}
-                    <span className="text-sm font-medium text-black">Client Acquisition Tips</span>
+                    <span className="text-sm font-medium text-slate-900">Client Acquisition Tips</span>
                   </div>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Primary Sources</p>
                       <ul className="space-y-1">
                         {PROVIDER_CLIENT_STRATEGIES[selectedProvider].primarySources.map((source, i) => (
-                          <li key={i} className="text-sm flex items-start gap-2 text-black">
+                          <li key={i} className="text-sm flex items-start gap-2 text-slate-900">
                             <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 mt-1" />
                             {source}
                           </li>
@@ -2064,7 +2064,7 @@ export function ClientAcquisitionSection({ mode }: ClientAcquisitionSectionProps
                       <p className="text-xs font-medium text-muted-foreground uppercase mb-2">Key Relationships</p>
                       <ul className="space-y-1">
                         {PROVIDER_CLIENT_STRATEGIES[selectedProvider].keyRelationships.map((rel, i) => (
-                          <li key={i} className="text-sm flex items-start gap-2 text-black">
+                          <li key={i} className="text-sm flex items-start gap-2 text-slate-900">
                             <Handshake className="w-3 h-3 text-primary shrink-0 mt-1" />
                             {rel}
                           </li>

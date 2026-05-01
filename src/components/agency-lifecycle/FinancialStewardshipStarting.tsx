@@ -1081,7 +1081,7 @@ export function FinancialStewardshipStarting() {
             <CardContent className="space-y-4">
               {providerInfo && (
                 <div className="p-3 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
-                  <p className="text-sm text-black flex items-center gap-2">
+                  <p className="text-sm text-slate-900 flex items-center gap-2">
                     <providerInfo.icon className="w-4 h-4" />
                     <span>
                       These scenarios are tailored for <strong>{providerInfo.shortLabel}</strong> providers. 
@@ -1254,7 +1254,7 @@ export function FinancialStewardshipStarting() {
             <CardContent className="space-y-3">
               {providerInfo && (
                 <div className="p-3 rounded-lg border-2 border-blue-300" style={{ backgroundColor: '#bfdbfe' }}>
-                  <p className="text-sm text-black flex items-center gap-2">
+                  <p className="text-sm text-slate-900 flex items-center gap-2">
                     <providerInfo.icon className="w-4 h-4" />
                     <span>
                       These pitfalls are tailored for <strong>{providerInfo.shortLabel}</strong> providers.
@@ -1574,7 +1574,7 @@ export function FinancialStewardshipStarting() {
               {/* Checklist Items */}
               {providerInfo && (
                 <div className="p-3 rounded-lg border-2 border-blue-300 mb-4" style={{ backgroundColor: '#bfdbfe' }}>
-                  <p className="text-sm text-black flex items-center gap-2">
+                  <p className="text-sm text-slate-900 flex items-center gap-2">
                     <providerInfo.icon className="w-4 h-4" />
                     <span>
                       Checklist tailored for <strong>{providerInfo.shortLabel}</strong> providers.
