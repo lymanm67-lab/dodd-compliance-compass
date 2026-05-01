@@ -354,7 +354,6 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
       {children}
       <Suspense fallback={null}>
         <FloatingRefocusButton />
-        <DemoReturnBanner />
       </Suspense>
     </AppLayout>
   );
@@ -665,6 +664,7 @@ const App = () => (
                               <OnboardingTour />
                               <PushNotificationOptIn />
                               <RateReviewPrompt />
+                              <DemoReturnBanner />
                             </Suspense>
                             <CommandPalette />
                           </PresentationProvider>
