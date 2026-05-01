@@ -98,136 +98,149 @@ export default function CustomerBillingSummaryPage() {
         </div>
       </motion.div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Look up customer</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              fetchSummary();
-            }}
-            className="space-y-2"
-          >
-            <div className="flex flex-col sm:flex-row gap-2">
-              <Input
-                type="email"
-                placeholder="customer@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1"
-              />
-              <Input
-                type="text"
-                placeholder="or cus_XXXXXXXX"
-                value={customerId}
-                onChange={(e) => setCustomerId(e.target.value)}
-                className="flex-1"
-              />
-              <Button type="submit" disabled={loading}>
-                <Search className="h-4 w-4 mr-2" />
-                {loading ? "Loading…" : "Look up"}
-              </Button>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Tip: if email lookup fails, paste the Stripe customer ID (cus_…) from the Stripe Dashboard.
-            </p>
-          </form>
-        </CardContent>
-      </Card>
+      <Tabs defaultValue="lookup" className="space-y-4">
+        <TabsList>
+          <TabsTrigger value="lookup"><Search className="h-4 w-4 mr-2" />Lookup</TabsTrigger>
+          <TabsTrigger value="invoice"><FileText className="h-4 w-4 mr-2" />Send Invoice</TabsTrigger>
+        </TabsList>
 
-      {result?.found && result.customer && (
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-4"
-        >
+        <TabsContent value="lookup" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Customer</CardTitle>
+              <CardTitle className="text-base">Look up customer</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-1 text-sm">
-              <div><span className="text-muted-foreground">Name:</span> {result.customer.name || "—"}</div>
-              <div><span className="text-muted-foreground">Email:</span> {result.customer.email}</div>
-              <div className="text-xs text-muted-foreground">Stripe ID: {result.customer.id}</div>
+            <CardContent className="space-y-3">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  fetchSummary();
+                }}
+                className="space-y-2"
+              >
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Input
+                    type="email"
+                    placeholder="customer@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="flex-1"
+                  />
+                  <Input
+                    type="text"
+                    placeholder="or cus_XXXXXXXX"
+                    value={customerId}
+                    onChange={(e) => setCustomerId(e.target.value)}
+                    className="flex-1"
+                  />
+                  <Button type="submit" disabled={loading}>
+                    <Search className="h-4 w-4 mr-2" />
+                    {loading ? "Loading…" : "Look up"}
+                  </Button>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Tip: if email lookup fails, paste the Stripe customer ID (cus_…) from the Stripe Dashboard.
+                </p>
+              </form>
             </CardContent>
           </Card>
 
-          {result.subscriptions && result.subscriptions.length > 0 ? (
-            result.subscriptions.map((s) => (
-              <Card key={s.id} className="overflow-hidden">
-                <div className="h-1 bg-gradient-to-r from-indigo-500 to-purple-600" />
-                <CardHeader className="flex flex-row items-start justify-between gap-4">
-                  <div>
-                    <CardTitle className="text-lg">{s.plan_name}</CardTitle>
-                    <p className="text-xs text-muted-foreground mt-1">{s.id}</p>
-                  </div>
-                  <span
-                    className={`text-xs px-2 py-1 rounded-full border capitalize ${
-                      statusColor[s.status] || "bg-slate-100 text-slate-800 border-slate-200"
-                    }`}
-                  >
-                    {s.status === "active" ? (
-                      <CheckCircle2 className="inline h-3 w-3 mr-1" />
-                    ) : (
-                      <AlertCircle className="inline h-3 w-3 mr-1" />
-                    )}
-                    {s.status.replace("_", " ")}
-                  </span>
+          {result?.found && result.customer && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-4"
+            >
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">Customer</CardTitle>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="flex items-center gap-3">
-                    <DollarSign className="h-5 w-5 text-emerald-600" />
-                    <div>
-                      <div className="text-xs text-muted-foreground">Billing amount</div>
-                      <div className="font-semibold">
-                        {formatMoney(s.amount, s.currency)}
-                      </div>
-                      <div className="text-xs text-muted-foreground">{intervalLabel(s)}</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Calendar className="h-5 w-5 text-indigo-600" />
-                    <div>
-                      <div className="text-xs text-muted-foreground">Next renewal</div>
-                      <div className="font-semibold">
-                        {s.current_period_end
-                          ? new Date(s.current_period_end).toLocaleDateString()
-                          : "—"}
-                      </div>
-                      {s.cancel_at_period_end && (
-                        <div className="text-xs text-rose-600">Cancels at period end</div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CreditCard className="h-5 w-5 text-purple-600" />
-                    <div>
-                      <div className="text-xs text-muted-foreground">Currency</div>
-                      <div className="font-semibold">{s.currency}</div>
-                    </div>
-                  </div>
+                <CardContent className="space-y-1 text-sm">
+                  <div><span className="text-muted-foreground">Name:</span> {result.customer.name || "—"}</div>
+                  <div><span className="text-muted-foreground">Email:</span> {result.customer.email}</div>
+                  <div className="text-xs text-muted-foreground">Stripe ID: {result.customer.id}</div>
                 </CardContent>
               </Card>
-            ))
-          ) : (
+
+              {result.subscriptions && result.subscriptions.length > 0 ? (
+                result.subscriptions.map((s) => (
+                  <Card key={s.id} className="overflow-hidden">
+                    <div className="h-1 bg-gradient-to-r from-indigo-500 to-purple-600" />
+                    <CardHeader className="flex flex-row items-start justify-between gap-4">
+                      <div>
+                        <CardTitle className="text-lg">{s.plan_name}</CardTitle>
+                        <p className="text-xs text-muted-foreground mt-1">{s.id}</p>
+                      </div>
+                      <span
+                        className={`text-xs px-2 py-1 rounded-full border capitalize ${
+                          statusColor[s.status] || "bg-slate-100 text-slate-800 border-slate-200"
+                        }`}
+                      >
+                        {s.status === "active" ? (
+                          <CheckCircle2 className="inline h-3 w-3 mr-1" />
+                        ) : (
+                          <AlertCircle className="inline h-3 w-3 mr-1" />
+                        )}
+                        {s.status.replace("_", " ")}
+                      </span>
+                    </CardHeader>
+                    <CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div className="flex items-center gap-3">
+                        <DollarSign className="h-5 w-5 text-emerald-600" />
+                        <div>
+                          <div className="text-xs text-muted-foreground">Billing amount</div>
+                          <div className="font-semibold">
+                            {formatMoney(s.amount, s.currency)}
+                          </div>
+                          <div className="text-xs text-muted-foreground">{intervalLabel(s)}</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Calendar className="h-5 w-5 text-indigo-600" />
+                        <div>
+                          <div className="text-xs text-muted-foreground">Next payment due</div>
+                          <div className="font-semibold">
+                            {s.current_period_end
+                              ? new Date(s.current_period_end).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+                              : "—"}
+                          </div>
+                          {s.cancel_at_period_end && (
+                            <div className="text-xs text-rose-600">Cancels at period end</div>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <CreditCard className="h-5 w-5 text-purple-600" />
+                        <div>
+                          <div className="text-xs text-muted-foreground">Currency</div>
+                          <div className="font-semibold">{s.currency}</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))
+              ) : (
+                <Card>
+                  <CardContent className="py-8 text-center text-sm text-muted-foreground">
+                    No subscriptions found for this customer.
+                  </CardContent>
+                </Card>
+              )}
+            </motion.div>
+          )}
+
+          {result && !result.found && (
             <Card>
               <CardContent className="py-8 text-center text-sm text-muted-foreground">
-                No subscriptions found for this customer.
+                No Stripe customer found for that email.
               </CardContent>
             </Card>
           )}
-        </motion.div>
-      )}
+        </TabsContent>
 
-      {result && !result.found && (
-        <Card>
-          <CardContent className="py-8 text-center text-sm text-muted-foreground">
-            No Stripe customer found for that email.
-          </CardContent>
-        </Card>
-      )}
+        <TabsContent value="invoice">
+          <ManualInvoiceSender defaultEmail={result?.customer?.email || email} />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
