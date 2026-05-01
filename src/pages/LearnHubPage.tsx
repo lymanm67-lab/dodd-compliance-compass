@@ -39,13 +39,13 @@ export default function LearnHubPage() {
           value: "demos",
           label: "Cinematic Demos",
           icon: Film,
-          loader: () => import("./DemosPage").catch(() => import("./RoleWalkthroughsHubPage")),
+          loader: () => import("./DemosHubPage"),
         },
         {
           value: "knowledge",
           label: "Knowledge",
           icon: BookOpen,
-          loader: () => import("./WaiverLevelsPage").catch(() => import("./RoleWalkthroughsHubPage")),
+          loader: () => import("./WaiverLevelsGuide"),
         },
       ]}
     />

@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useState, type ComponentType, type LucideIcon } from "react";
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Loader2 } from "lucide-react";
+import { Loader2, type LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
