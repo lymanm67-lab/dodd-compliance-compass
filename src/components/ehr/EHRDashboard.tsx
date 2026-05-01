@@ -153,7 +153,7 @@ export function EHRDashboard() {
                     <p className="font-medium">
                       {note.ehr_individuals?.first_name} {note.ehr_individuals?.last_name}
                     </p>
-                    <p className="text-sm text-gray-950 line-clamp-1">
+                    <p className="text-sm text-foreground line-clamp-1">
                       {note.assessment || note.subjective || "No summary"}
                     </p>
                     <p className="text-xs text-muted-foreground">
@@ -179,7 +179,7 @@ export function EHRDashboard() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             All electronic health records are stored securely with encryption at rest and in transit. 
             Access is restricted to authorized users only. This system is designed to support HIPAA compliance 
             but requires proper organizational policies and procedures for full compliance.

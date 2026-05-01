@@ -220,7 +220,7 @@ export function ProviderHealthScore() {
             </div>
           </div>
           
-          <p className="mt-2 text-sm text-gray-950">
+          <p className="mt-2 text-sm text-foreground">
             Top <span className="font-semibold text-primary">{100 - healthData.percentile}%</span> of Ohio providers
           </p>
         </div>

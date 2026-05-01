@@ -177,7 +177,7 @@ export function BusinessCardScanner() {
                 <Camera className="mr-2 h-4 w-4" />
                 Open Camera
               </Button>
-              <div className="text-sm text-gray-950">or</div>
+              <div className="text-sm text-foreground">or</div>
               <label>
                 <input
                   type="file"
@@ -234,7 +234,7 @@ export function BusinessCardScanner() {
                 />
               )}
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-sm text-gray-950">Reading business card…</p>
+              <p className="text-sm text-foreground">Reading business card…</p>
             </div>
           )}
 

@@ -233,7 +233,7 @@ export default function SmartRecommendations({
                   {rec.priority}
                 </Badge>
               </div>
-              <p className="text-sm text-gray-950 mb-2">{rec.description}</p>
+              <p className="text-sm text-foreground mb-2">{rec.description}</p>
               <p className="text-xs text-muted-foreground italic flex items-center gap-1">
                 <Lightbulb className="h-3 w-3" />
                 {rec.reason}

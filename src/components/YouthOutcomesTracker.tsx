@@ -441,7 +441,7 @@ export function YouthOutcomesTracker() {
               <BarChart3 className="h-5 w-5 text-primary" />
               Youth Outcomes Tracker
             </h3>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               Monitor housing stability, employment, and education metrics for placed youth
             </p>
           </div>
@@ -787,7 +787,7 @@ export function YouthOutcomesTracker() {
                 )}
 
                 {outcome.case_notes && (
-                  <p className="text-sm text-gray-950 line-clamp-2">
+                  <p className="text-sm text-foreground line-clamp-2">
                     {outcome.case_notes}
                   </p>
                 )}

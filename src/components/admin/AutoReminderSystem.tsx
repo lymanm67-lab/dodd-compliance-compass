@@ -122,7 +122,7 @@ export function AutoReminderSystem() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="font-medium">Enable Auto-Reminders</div>
-                <div className="text-sm text-gray-950">
+                <div className="text-sm text-foreground">
                   Automatically queue reminders for unopened emails
                 </div>
               </div>
@@ -195,25 +195,25 @@ export function AutoReminderSystem() {
         <Card>
           <CardContent className="pt-6">
             <div className="text-3xl font-bold">{simulatedStats.totalEmailsSent}</div>
-            <div className="text-sm text-gray-950">Emails Sent (30d)</div>
+            <div className="text-sm text-foreground">Emails Sent (30d)</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
             <div className="text-3xl font-bold text-yellow-500">{simulatedStats.unopenedAfter48h}</div>
-            <div className="text-sm text-gray-950">Unopened After 48h</div>
+            <div className="text-sm text-foreground">Unopened After 48h</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
             <div className="text-3xl font-bold text-blue-500">{simulatedStats.remindersSent}</div>
-            <div className="text-sm text-gray-950">Reminders Sent</div>
+            <div className="text-sm text-foreground">Reminders Sent</div>
           </CardContent>
         </Card>
         <Card className="border-green-500/30 bg-green-500/5">
           <CardContent className="pt-6">
             <div className="text-3xl font-bold text-green-500">{simulatedStats.reopenRate}%</div>
-            <div className="text-sm text-gray-950">Reopen Rate</div>
+            <div className="text-sm text-foreground">Reopen Rate</div>
           </CardContent>
         </Card>
       </div>
@@ -225,7 +225,7 @@ export function AutoReminderSystem() {
             <AlertCircle className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <h4 className="font-medium mb-2">How Auto-Reminders Work</h4>
-              <ol className="text-sm text-gray-950 space-y-1 list-decimal list-inside">
+              <ol className="text-sm text-foreground space-y-1 list-decimal list-inside">
                 <li>System monitors email opens via tracking pixel</li>
                 <li>After {settings.delayHours}h with no open, a reminder is queued</li>
                 <li>Reminder uses "{settings.subjectPrefix}" prefix to stand out</li>

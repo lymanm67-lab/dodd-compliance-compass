@@ -129,7 +129,7 @@ export default function ProfilePage() {
             </Button>
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">Profile & Settings</h1>
-              <p className="text-xs sm:text-sm text-gray-950">Manage your account</p>
+              <p className="text-xs sm:text-sm text-foreground">Manage your account</p>
             </div>
           </div>
 
@@ -209,7 +209,7 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5">
                         <Label htmlFor="emailAlerts" className="text-base">Email Alerts</Label>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Receive important system notifications via email
                         </p>
                       </div>
@@ -226,7 +226,7 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5">
                         <Label htmlFor="complianceReminders" className="text-base">Compliance Reminders</Label>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Get reminded about upcoming compliance deadlines
                         </p>
                       </div>
@@ -243,7 +243,7 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5">
                         <Label htmlFor="trainingUpdates" className="text-base">Training Updates</Label>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Notifications about new training courses and certifications
                         </p>
                       </div>
@@ -260,7 +260,7 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between">
                       <div className="space-y-0.5">
                         <Label htmlFor="weeklyDigest" className="text-base">Weekly Digest</Label>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Receive a weekly summary of your compliance status
                         </p>
                       </div>
@@ -337,7 +337,7 @@ export default function ProfilePage() {
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
                       <Label htmlFor="compactMode" className="text-base">Compact Mode</Label>
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         Use a more condensed layout to show more content
                       </p>
                     </div>
@@ -356,7 +356,7 @@ export default function ProfilePage() {
                   <div className="space-y-4">
                     <div className="space-y-0.5">
                       <Label className="text-base">Color Theme</Label>
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         Choose a color palette that suits your style
                       </p>
                     </div>
@@ -428,7 +428,7 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="space-y-0.5">
                         <p className="font-medium">Password</p>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Last changed: Never
                         </p>
                       </div>
@@ -439,7 +439,7 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between p-4 border rounded-lg">
                       <div className="space-y-0.5">
                         <p className="font-medium">Account Email</p>
-                        <p className="text-sm text-gray-950 flex items-center gap-1">
+                        <p className="text-sm text-foreground flex items-center gap-1">
                           <Mail className="h-3 w-3" />
                           {settings.email}
                         </p>

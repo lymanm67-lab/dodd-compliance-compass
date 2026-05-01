@@ -247,7 +247,7 @@ export default function AdminLeadsPage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground whitespace-nowrap">Consultation Leads</h1>
-            <p className="text-xs sm:text-sm text-gray-950">
+            <p className="text-xs sm:text-sm text-foreground">
               Manage and track consultation requests
             </p>
           </div>
@@ -273,7 +273,7 @@ export default function AdminLeadsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{leads.length}</p>
-                  <p className="text-sm text-gray-950">Total Leads</p>
+                  <p className="text-sm text-foreground">Total Leads</p>
                 </div>
               </div>
             </CardContent>
@@ -286,7 +286,7 @@ export default function AdminLeadsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{todayLeads}</p>
-                  <p className="text-sm text-gray-950">Today</p>
+                  <p className="text-sm text-foreground">Today</p>
                 </div>
               </div>
             </CardContent>
@@ -299,7 +299,7 @@ export default function AdminLeadsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{weekLeads}</p>
-                  <p className="text-sm text-gray-950">This Week</p>
+                  <p className="text-sm text-foreground">This Week</p>
                 </div>
               </div>
             </CardContent>
@@ -312,7 +312,7 @@ export default function AdminLeadsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{filteredLeads.length}</p>
-                  <p className="text-sm text-gray-950">Filtered</p>
+                  <p className="text-sm text-foreground">Filtered</p>
                 </div>
               </div>
             </CardContent>
@@ -401,7 +401,7 @@ export default function AdminLeadsPage() {
                               {lead.first_name} {lead.last_name}
                             </p>
                             {lead.job_title && (
-                              <p className="text-sm text-gray-950">
+                              <p className="text-sm text-foreground">
                                 {lead.job_title}
                               </p>
                             )}
@@ -419,7 +419,7 @@ export default function AdminLeadsPage() {
                               </a>
                             </div>
                             {lead.phone && (
-                              <div className="flex items-center gap-1 text-sm text-gray-950">
+                              <div className="flex items-center gap-1 text-sm text-foreground">
                                 <Phone className="h-3 w-3" />
                                 {lead.phone}
                               </div>
@@ -440,7 +440,7 @@ export default function AdminLeadsPage() {
                               {lead.concern}
                             </Badge>
                           ) : (
-                            <span className="text-sm text-gray-950 italic">—</span>
+                            <span className="text-sm text-foreground italic">—</span>
                           )}
                         </TableCell>
                         <TableCell>
@@ -449,7 +449,7 @@ export default function AdminLeadsPage() {
                               {lead.budget}
                             </Badge>
                           ) : (
-                            <span className="text-sm text-gray-950 italic">—</span>
+                            <span className="text-sm text-foreground italic">—</span>
                           )}
                         </TableCell>
                         <TableCell>

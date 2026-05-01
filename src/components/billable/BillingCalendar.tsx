@@ -342,7 +342,7 @@ export function BillingCalendar() {
                 Events on {format(selectedDate, "MMM d, yyyy")}
               </h4>
               {eventsOnSelectedDate.length === 0 ? (
-                <p className="text-sm text-gray-950">No events scheduled</p>
+                <p className="text-sm text-foreground">No events scheduled</p>
               ) : (
                 <div className="space-y-2">
                   {eventsOnSelectedDate.map((event) => {

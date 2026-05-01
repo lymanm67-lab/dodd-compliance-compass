@@ -151,7 +151,7 @@ export function ConsultationValueComparison() {
                 >
                   <div>
                     <p className="font-medium text-foreground">{item.feature}</p>
-                    <p className="text-sm text-gray-950">{item.description}</p>
+                    <p className="text-sm text-foreground">{item.description}</p>
                   </div>
                   <div className="text-center">
                     {item.appAlone ? (
@@ -191,7 +191,7 @@ export function ConsultationValueComparison() {
                       <Icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="font-semibold text-foreground mb-2">{benefit.title}</h3>
-                    <p className="text-sm text-gray-950">{benefit.description}</p>
+                    <p className="text-sm text-foreground">{benefit.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -214,7 +214,7 @@ export function ConsultationValueComparison() {
               </div>
               <div>
                 <h4 className="font-bold text-foreground">Enterprise Access FREE</h4>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Included with any 6-month consultation package ($2,094 value)
                 </p>
               </div>

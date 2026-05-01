@@ -114,17 +114,17 @@ export function RemittanceTracker() {
           <div className="grid gap-4 md:grid-cols-3">
             <div className="text-center p-4 rounded-lg bg-primary/10">
               <p className="text-2xl font-bold text-primary">${totalReceived.toLocaleString()}</p>
-              <p className="text-sm text-gray-950">Total Received</p>
+              <p className="text-sm text-foreground">Total Received</p>
             </div>
             <div className="text-center p-4 rounded-lg bg-muted">
               <p className="text-2xl font-bold">{remittances.length}</p>
-              <p className="text-sm text-gray-950">Remittances</p>
+              <p className="text-sm text-foreground">Remittances</p>
             </div>
             <div className="text-center p-4 rounded-lg bg-muted">
               <p className="text-2xl font-bold">
                 {remittances.reduce((sum, r) => sum + (r.claims_paid || 0), 0)}
               </p>
-              <p className="text-sm text-gray-950">Claims Paid</p>
+              <p className="text-sm text-foreground">Claims Paid</p>
             </div>
           </div>
         </CardContent>

@@ -300,7 +300,7 @@ export function BuckeyeHCBSTraining() {
         </CardDescription>
         <div className="mt-4 flex items-center gap-2">
           <TextToSpeech text={TTS_SCRIPT} />
-          <span className="text-sm text-gray-950">Listen to Training Overview</span>
+          <span className="text-sm text-foreground">Listen to Training Overview</span>
         </div>
       </CardHeader>
       <CardContent>
@@ -308,7 +308,7 @@ export function BuckeyeHCBSTraining() {
         <div className="mb-6 p-4 border rounded-lg bg-card">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">Enrollment Progress</span>
-            <span className="text-sm text-gray-950">
+            <span className="text-sm text-foreground">
               {completedSteps.size} of {ENROLLMENT_STEPS.length} steps
             </span>
           </div>
@@ -394,7 +394,7 @@ export function BuckeyeHCBSTraining() {
                   </AccordionTrigger>
                   <AccordionContent className="px-4 pb-4">
                     <div className="ml-8 space-y-3">
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <Clock className="h-4 w-4" />
                         Estimated time: {step.estimatedTime}
                       </div>

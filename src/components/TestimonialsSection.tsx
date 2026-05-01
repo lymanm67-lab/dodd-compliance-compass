@@ -199,7 +199,7 @@ export function TestimonialsSection() {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">{testimonial.name}</p>
-                      <p className="text-sm text-gray-950">{testimonial.role}</p>
+                      <p className="text-sm text-foreground">{testimonial.role}</p>
                       <p className="text-xs text-muted-foreground">{testimonial.agency}</p>
                     </div>
                   </div>

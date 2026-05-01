@@ -225,7 +225,7 @@ export default function BulkImportPage() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-foreground">Bulk Import</h1>
-              <p className="text-sm text-gray-950">Import clients, staff, and certifications from CSV files</p>
+              <p className="text-sm text-foreground">Import clients, staff, and certifications from CSV files</p>
             </div>
           </div>
 
@@ -264,7 +264,7 @@ export default function BulkImportPage() {
                     {!file ? (
                       <label className="flex flex-col items-center justify-center border-2 border-dashed border-border rounded-lg p-8 cursor-pointer hover:border-primary/50 transition-colors">
                         <Upload className="h-8 w-8 text-muted-foreground mb-2" />
-                        <p className="text-sm text-gray-950">Click to upload CSV file</p>
+                        <p className="text-sm text-foreground">Click to upload CSV file</p>
                         <input ref={fileRef} type="file" accept=".csv" onChange={handleFile} className="hidden" />
                       </label>
                     ) : (

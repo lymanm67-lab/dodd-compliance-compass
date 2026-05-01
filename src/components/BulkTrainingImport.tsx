@@ -263,7 +263,7 @@ export function BulkTrainingImport({
                 type="file"
                 accept=".csv"
                 onChange={handleFileUpload}
-                className="block w-full text-sm text-gray-950
+                className="block w-full text-sm text-foreground
                   file:mr-4 file:py-2 file:px-4
                   file:rounded-md file:border-0
                   file:text-sm file:font-semibold
@@ -344,7 +344,7 @@ export function BulkTrainingImport({
                 {importing && (
                   <div className="space-y-2">
                     <Progress value={importProgress} />
-                    <p className="text-sm text-gray-950 text-center">
+                    <p className="text-sm text-foreground text-center">
                       Importing... {importProgress}%
                     </p>
                   </div>

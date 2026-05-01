@@ -398,7 +398,7 @@ export function EVVReconciliationTool() {
           <div className="text-center py-12">
             <FileCheck className="h-12 w-12 mx-auto mb-4 text-muted-foreground opacity-50" />
             <h3 className="font-medium text-foreground mb-2">No Reconciliation Data</h3>
-            <p className="text-sm text-gray-950 max-w-md mx-auto">
+            <p className="text-sm text-foreground max-w-md mx-auto">
               {claims.length === 0
                 ? "Add billing claims first to run EVV reconciliation"
                 : "Click 'Run Reconciliation' to match claims with EVV records"}

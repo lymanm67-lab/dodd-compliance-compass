@@ -220,7 +220,7 @@ export function AppTrainingTTSInstructions({ autoPlay = false }: AppTrainingTTSI
                       <X className="h-4 w-4" />
                     </Button>
                   </div>
-                  <div className="text-sm text-gray-950 space-y-3">
+                  <div className="text-sm text-foreground space-y-3">
                     <ul className="space-y-2 ml-4 list-disc">
                       <li><strong className="text-foreground">I WILL Commitment Tracker</strong> — Transform limiting beliefs into actionable goals with deadlines</li>
                       <li><strong className="text-foreground">Compliance Calendar</strong> — Track site reviews, certifications, drills, and deadlines</li>

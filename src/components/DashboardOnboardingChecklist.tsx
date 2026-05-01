@@ -131,7 +131,7 @@ export function DashboardOnboardingChecklist() {
                 </div>
                 <div>
                   <CardTitle className="text-lg">Getting Started</CardTitle>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Complete these steps to get the most out of your account
                   </p>
                 </div>

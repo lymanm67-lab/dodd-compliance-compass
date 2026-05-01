@@ -93,7 +93,7 @@ export function BAASection() {
               <ShieldCheck className="h-4 w-4 text-blue-600" />
               What is a BAA?
             </h3>
-            <p className="text-sm text-gray-950 leading-relaxed">
+            <p className="text-sm text-foreground leading-relaxed">
               A Business Associate Agreement is a HIPAA-required contract between a covered entity
               (your DODD provider agency) and a business associate (FocusOS) that creates, receives,
               maintains, or transmits PHI. It legally binds FocusOS to safeguard PHI and limits how
@@ -121,7 +121,7 @@ export function BAASection() {
               {BAA_OBLIGATIONS.map((row) => (
                 <div key={row.party} className="rounded-lg border bg-white/60 dark:bg-background/40 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">{row.party}</p>
-                  <p className="text-sm text-gray-950 mt-1 leading-relaxed">{row.duties}</p>
+                  <p className="text-sm text-foreground mt-1 leading-relaxed">{row.duties}</p>
                 </div>
               ))}
             </div>

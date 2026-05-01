@@ -152,7 +152,7 @@ export default function OnboardingPage() {
             {/* TTS hint */}
             <button
               onClick={() => speakText("Your agency setup is complete. From here you can manage your existing profiles, add a new agency profile for a different business, or retake the setup to start over. If you run multiple businesses like an Adult Day Service, Home Health, and Money Manager, add a profile for each one.")}
-              className="inline-flex items-center gap-2 text-sm text-gray-950 hover:text-primary transition-colors"
+              className="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary transition-colors"
             >
               <Volume2 className="w-4 h-4" />
               <span>Listen to options</span>
@@ -290,7 +290,7 @@ export default function OnboardingPage() {
                   <Plus className="w-6 h-6" />
                 </div>
                 <h3 className="font-semibold mb-1">Add Another Agency</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Only if you operate multiple businesses
                 </p>
               </CardContent>
@@ -325,7 +325,7 @@ export default function OnboardingPage() {
                   <RefreshCw className="w-6 h-6" />
                 </div>
                 <h3 className="font-semibold mb-1">Retake Setup</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Start fresh with new answers
                 </p>
               </CardContent>
@@ -341,7 +341,7 @@ export default function OnboardingPage() {
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <h3 className="font-semibold mb-1">Go to Command Center</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   View your command center
                 </p>
                 <ArrowRight className="w-4 h-4 mt-2 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -358,7 +358,7 @@ export default function OnboardingPage() {
                 </div>
                 <div>
                   <h4 className="font-medium text-sm mb-1">Running Multiple Businesses?</h4>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     If you operate multiple provider types (e.g., Adult Day Services, Home Health, and Money Manager), 
                     create a separate profile for each. Each profile gets its own compliance tracking, staff management, and reporting.
                   </p>

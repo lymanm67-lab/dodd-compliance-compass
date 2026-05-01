@@ -481,19 +481,19 @@ export default function OTSTrackingPage() {
               <Card>
                 <CardContent className="pt-6 text-center">
                   <div className="text-3xl font-bold text-primary">{individuals.length}</div>
-                  <p className="text-sm text-gray-950 mt-1">Individuals</p>
+                  <p className="text-sm text-foreground mt-1">Individuals</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-6 text-center">
                   <div className="text-3xl font-bold text-green-600">{employedCount}</div>
-                  <p className="text-sm text-gray-950 mt-1">Employed</p>
+                  <p className="text-sm text-foreground mt-1">Employed</p>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-6 text-center">
                   <div className="text-3xl font-bold text-blue-600">{submittedCount}</div>
-                  <p className="text-sm text-gray-950 mt-1">Submitted ({currentQuarter})</p>
+                  <p className="text-sm text-foreground mt-1">Submitted ({currentQuarter})</p>
                 </CardContent>
               </Card>
               <Card>
@@ -501,7 +501,7 @@ export default function OTSTrackingPage() {
                   <div className={`text-3xl font-bold ${missingCount > 0 ? "text-destructive" : "text-green-600"}`}>
                     {missingCount}
                   </div>
-                  <p className="text-sm text-gray-950 mt-1">Missing Reports</p>
+                  <p className="text-sm text-foreground mt-1">Missing Reports</p>
                 </CardContent>
               </Card>
             </div>
@@ -515,7 +515,7 @@ export default function OTSTrackingPage() {
                   <Progress value={completionPct} className="flex-1 h-3" />
                   <span className="text-sm font-medium w-12 text-right">{completionPct}%</span>
                 </div>
-                <p className="text-sm text-gray-950 mt-2">
+                <p className="text-sm text-foreground mt-2">
                   {currentReports.length} of {individuals.length} individuals have reports for this quarter.
                   {missingCount > 0 && (
                     <span className="text-destructive font-medium"> {missingCount} still need reporting.</span>
@@ -561,7 +561,7 @@ export default function OTSTrackingPage() {
                 <CardContent className="py-12 text-center">
                   <Users className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
                   <h3 className="text-lg font-medium mb-2">No individuals added yet</h3>
-                  <p className="text-sm text-gray-950 mb-4">
+                  <p className="text-sm text-foreground mb-4">
                     Add the individuals you serve to start tracking their OTS outcomes.
                   </p>
                   <Button onClick={() => setAddDialogOpen(true)}>
@@ -630,7 +630,7 @@ export default function OTSTrackingPage() {
                 <CardContent className="py-12 text-center">
                   <FileCheck className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
                   <h3 className="text-lg font-medium mb-2">No reports yet</h3>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Create OTS reports from the Individuals tab.
                   </p>
                 </CardContent>

@@ -201,7 +201,7 @@ export function QualifyingTTSInstructions() {
                     </TooltipContent>
                   </Tooltip>
                 </div>
-                <div className="text-sm text-gray-950 space-y-3">
+                <div className="text-sm text-foreground space-y-3">
                   <div className="space-y-2">
                     <p className="font-medium text-foreground">Two quick questions:</p>
                     <ul className="space-y-1 ml-4 list-disc">

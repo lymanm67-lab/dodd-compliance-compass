@@ -236,7 +236,7 @@ export function NetworkingResources() {
             <p className="text-sm font-medium mb-2">Benefits:</p>
             <ul className="space-y-1">
               {org.benefits.slice(0, 4).map((benefit, idx) => (
-                <li key={idx} className="text-sm text-gray-950 flex items-start gap-2">
+                <li key={idx} className="text-sm text-foreground flex items-start gap-2">
                   <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                   {benefit}
                 </li>
@@ -276,7 +276,7 @@ export function NetworkingResources() {
               </Badge>
             )}
           </div>
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             Build relationships with key organizations in the DD community
           </p>
         </div>
@@ -335,7 +335,7 @@ export function NetworkingResources() {
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1 min-w-0">
                           <h4 className="font-semibold text-sm">{org.name}</h4>
-                          <p className="text-sm text-gray-950 mt-1">{org.description}</p>
+                          <p className="text-sm text-foreground mt-1">{org.description}</p>
                           <p className="text-xs mt-2">
                             <span className="font-medium text-primary">Why relevant:</span> {org.relevance}
                           </p>

@@ -181,7 +181,7 @@ export function TagManager({ contacts, onRefresh }: TagManagerProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="min-w-0">
           <h2 className="text-base sm:text-lg font-bold truncate">Tags & Segments</h2>
-          <p className="text-xs sm:text-sm text-gray-950">{allKnownTags.length} tags · Organize contacts</p>
+          <p className="text-xs sm:text-sm text-foreground">{allKnownTags.length} tags · Organize contacts</p>
         </div>
         <Button size="sm" className="w-full sm:w-auto flex-shrink-0" onClick={() => setShowCreate(true)}>
           <Plus className="h-4 w-4 mr-1" /> New Tag

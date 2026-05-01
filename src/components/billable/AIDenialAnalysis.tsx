@@ -162,7 +162,7 @@ export function AIDenialAnalysis() {
               </div>
               <div>
                 <h2 className="text-xl font-bold">AI Denial Analysis</h2>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Powered by Lovable AI to identify patterns and reduce denials
                 </p>
               </div>
@@ -281,7 +281,7 @@ export function AIDenialAnalysis() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-950 mb-4">
+              <p className="text-sm text-foreground mb-4">
                 {analysis.summary}
               </p>
               
@@ -365,7 +365,7 @@ export function AIDenialAnalysis() {
                           </Badge>
                         </div>
                         <p className="font-medium mb-1">{rec.action}</p>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Expected impact: {rec.expectedImpact}
                         </p>
                       </div>

@@ -71,7 +71,7 @@ export default function MarketplacePage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
+              <div className="flex items-center gap-2 text-sm text-foreground mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -100,7 +100,7 @@ export default function MarketplacePage() {
                         <span className="font-semibold">{app.name}</span>
                         <Badge variant="secondary" className="text-xs">{app.category}</Badge>
                       </div>
-                      <p className="text-sm text-gray-950 mb-3">{app.description}</p>
+                      <p className="text-sm text-foreground mb-3">{app.description}</p>
                       {app.status === "connected" ? (
                         <div className="flex items-center gap-2">
                           <Badge className="bg-emerald-500/20 text-emerald-400"><CheckCircle className="h-3 w-3 mr-1" />Connected</Badge>
@@ -123,7 +123,7 @@ export default function MarketplacePage() {
           <div className="flex justify-between items-center">
             <div>
               <h3 className="font-semibold">Webhook Registry</h3>
-              <p className="text-sm text-gray-950">Subscribe to real-time events from FocusOS</p>
+              <p className="text-sm text-foreground">Subscribe to real-time events from FocusOS</p>
             </div>
             <Button className="gap-1"><Plus className="h-4 w-4" /> Add Webhook</Button>
           </div>
@@ -167,7 +167,7 @@ export default function MarketplacePage() {
           <div className="flex justify-between items-center">
             <div>
               <h3 className="font-semibold">API Keys</h3>
-              <p className="text-sm text-gray-950">Manage API keys for programmatic access</p>
+              <p className="text-sm text-foreground">Manage API keys for programmatic access</p>
             </div>
             <Button className="gap-1" onClick={() => toast.success("New API key generated")}><Plus className="h-4 w-4" /> Generate Key</Button>
           </div>
@@ -227,7 +227,7 @@ export default function MarketplacePage() {
                       {ep.method}
                     </Badge>
                     <code className="text-sm font-mono flex-1">{ep.path}</code>
-                    <span className="text-sm text-gray-950">{ep.desc}</span>
+                    <span className="text-sm text-foreground">{ep.desc}</span>
                   </div>
                 ))}
               </div>

@@ -115,7 +115,7 @@ export default function CompliancePDFReportPage() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-foreground">Weekly Compliance Report</h1>
-              <p className="text-sm text-gray-950">Scheduled PDF reports emailed to agency owner</p>
+              <p className="text-sm text-foreground">Scheduled PDF reports emailed to agency owner</p>
             </div>
           </div>
 
@@ -124,7 +124,7 @@ export default function CompliancePDFReportPage() {
             <CardContent className="py-6 text-center">
               <FileText className="h-12 w-12 text-primary mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-foreground mb-1">Generate Report Now</h3>
-              <p className="text-sm text-gray-950 mb-4">Preview and download this week's compliance summary</p>
+              <p className="text-sm text-foreground mb-4">Preview and download this week's compliance summary</p>
               <Button onClick={generateReport} className="gap-2">
                 <Printer className="h-4 w-4" /> Generate PDF Report
               </Button>

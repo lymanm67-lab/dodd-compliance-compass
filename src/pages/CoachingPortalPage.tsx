@@ -414,7 +414,7 @@ export default function CoachingPortalPage() {
                           <Badge variant="secondary" className="text-[10px]">{sessionProg}%</Badge>
                         )}
                       </div>
-                      <p className="text-sm text-gray-950 truncate">{session.title}</p>
+                      <p className="text-sm text-foreground truncate">{session.title}</p>
                     </div>
                   </div>
                 </AccordionTrigger>
@@ -453,7 +453,7 @@ export default function CoachingPortalPage() {
                       </div>
 
                       {session.description && (
-                        <p className="text-sm text-gray-950 leading-relaxed">{session.description}</p>
+                        <p className="text-sm text-foreground leading-relaxed">{session.description}</p>
                       )}
 
                       {session.topics && session.topics.length > 0 && (
@@ -461,7 +461,7 @@ export default function CoachingPortalPage() {
                           <h4 className="text-sm font-semibold mb-2 flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400">
                             <BookOpen className="h-4 w-4" /> Topics Covered
                           </h4>
-                          <ul className="text-sm text-gray-950 space-y-1.5">
+                          <ul className="text-sm text-foreground space-y-1.5">
                             {session.topics.map((t, i) => (
                               <li key={i} className="flex items-start gap-2">
                                 <span className="text-indigo-500 mt-0.5">•</span> {t}

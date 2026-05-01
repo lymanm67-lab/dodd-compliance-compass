@@ -196,7 +196,7 @@ export default function ROICalculator() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Target className="w-4 h-4 text-blue-400" />
-                <span className="text-sm text-gray-950">Current Rate</span>
+                <span className="text-sm text-foreground">Current Rate</span>
               </div>
               <p className="text-3xl font-bold text-foreground">{currentConversionRate.toFixed(1)}%</p>
               <p className="text-xs text-muted-foreground mt-1">
@@ -215,7 +215,7 @@ export default function ROICalculator() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <DollarSign className="w-4 h-4 text-amber-400" />
-                <span className="text-sm text-gray-950">Current Monthly</span>
+                <span className="text-sm text-foreground">Current Monthly</span>
               </div>
               <p className="text-3xl font-bold text-foreground">{formatCurrency(currentMonthlyRevenue)}</p>
               <p className="text-xs text-muted-foreground mt-1">
@@ -234,7 +234,7 @@ export default function ROICalculator() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="w-4 h-4 text-emerald-400" />
-                <span className="text-sm text-gray-950">Projected Monthly</span>
+                <span className="text-sm text-foreground">Projected Monthly</span>
               </div>
               <p className="text-3xl font-bold text-foreground">{formatCurrency(projectedMonthlyRevenue)}</p>
               <p className="text-xs text-muted-foreground mt-1">
@@ -253,7 +253,7 @@ export default function ROICalculator() {
             <CardContent className="pt-6">
               <div className="flex items-center gap-2 mb-2">
                 <TrendingUp className="w-4 h-4 text-violet-400" />
-                <span className="text-sm text-gray-950">Annual Impact</span>
+                <span className="text-sm text-foreground">Annual Impact</span>
               </div>
               <p className="text-3xl font-bold text-emerald-400">+{formatCurrency(annualImpact)}</p>
               <p className="text-xs text-muted-foreground mt-1">

@@ -183,7 +183,7 @@ export function BillingAnalyticsDashboard() {
               </div>
               <div>
                 <h2 className="text-xl font-bold">Billing Analytics Dashboard</h2>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Comprehensive view of your billing performance
                 </p>
               </div>
@@ -380,7 +380,7 @@ export function BillingAnalyticsDashboard() {
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="font-medium">{service.name}</span>
-                      <span className="text-sm text-gray-950 ml-2">
+                      <span className="text-sm text-foreground ml-2">
                         {formatCurrency(service.total)} billed
                       </span>
                     </div>

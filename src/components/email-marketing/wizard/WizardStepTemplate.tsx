@@ -51,7 +51,7 @@ export function WizardStepTemplate({ data, onChange, providerType }: Props) {
           <Palette className="h-5 w-5 text-primary" />
           Choose a Template
         </h2>
-        <p className="text-sm text-gray-950 mt-1">
+        <p className="text-sm text-foreground mt-1">
           Templates tailored for your provider type. Select one to get started.
         </p>
       </div>

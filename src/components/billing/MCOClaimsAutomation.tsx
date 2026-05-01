@@ -332,7 +332,7 @@ Sincerely,
             <CardContent className="space-y-4">
               <div className="p-4 rounded-lg bg-muted">
                 <h4 className="font-medium mb-2">Ready for Submission</h4>
-                <p className="text-sm text-gray-950 mb-4">
+                <p className="text-sm text-foreground mb-4">
                   {draftClaims.length} claims ready to be included in 837P file
                 </p>
                 

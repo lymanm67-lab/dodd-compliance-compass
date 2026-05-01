@@ -504,7 +504,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
             <DialogDescription>{outreachLead?.headline}</DialogDescription>
           </DialogHeader>
           {drafting ? (
-            <div className="flex items-center justify-center py-8 text-sm text-gray-950">
+            <div className="flex items-center justify-center py-8 text-sm text-foreground">
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />Drafting...
             </div>
           ) : (

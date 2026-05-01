@@ -322,11 +322,11 @@ export function RoleBasedOnboardingWizard({
                 FocusOS lets you filter the app to show only the compliance tools, checklists, and guidance relevant to 
                 <strong>your provider type</strong>. Multi-provider? Create separate profiles for each.
               </p>
-              <div className="flex items-center justify-center gap-2 text-sm text-gray-950">
+              <div className="flex items-center justify-center gap-2 text-sm text-foreground">
                 <CheckCircle2 className="h-4 w-4 text-primary" />
                 <span>Takes less than 30 seconds</span>
               </div>
-              <div className="flex items-center justify-center gap-2 text-sm text-gray-950">
+              <div className="flex items-center justify-center gap-2 text-sm text-foreground">
                 <CheckCircle2 className="h-4 w-4 text-primary" />
                 <span>You can always toggle to see all pages later</span>
               </div>
@@ -341,7 +341,7 @@ export function RoleBasedOnboardingWizard({
             <div className="space-y-4">
               <div className="text-center mb-4">
                 <h3 className="text-lg font-semibold text-foreground">Select Your Provider Type</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   This determines which pages and tools appear in your sidebar
                 </p>
               </div>
@@ -438,7 +438,7 @@ export function RoleBasedOnboardingWizard({
                 <h3 className="text-lg font-bold text-foreground">
                   {config.shortLabel} Provider
                 </h3>
-                <p className="text-sm text-gray-950 mt-1">
+                <p className="text-sm text-foreground mt-1">
                   {config.ttsDescription}
                 </p>
               </div>

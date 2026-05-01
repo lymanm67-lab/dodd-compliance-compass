@@ -114,7 +114,7 @@ export default function PostWebinarPage() {
                 title="FocusOS Demo Replay"
               />
             </div>
-            <p className="text-center text-sm text-gray-950 mt-3">
+            <p className="text-center text-sm text-foreground mt-3">
               30-minute walkthrough — see the Compliance Snapshot, Mock Audit, EVV, and billing tools in action
             </p>
           </div>
@@ -200,7 +200,7 @@ export default function PostWebinarPage() {
                       </div>
                       <div>
                         <p className="font-semibold text-foreground">{step.title}</p>
-                        <p className="text-sm text-gray-950">{step.description}</p>
+                        <p className="text-sm text-foreground">{step.description}</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -254,7 +254,7 @@ export default function PostWebinarPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0 pl-11">
-                    <p className="text-sm text-gray-950">{item.answer}</p>
+                    <p className="text-sm text-foreground">{item.answer}</p>
                   </CardContent>
                 </Card>
               ))}

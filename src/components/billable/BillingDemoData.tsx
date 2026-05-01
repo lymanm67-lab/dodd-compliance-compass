@@ -251,7 +251,7 @@ export function BillingDemoData() {
                 <CheckCircle className="w-5 h-5" />
                 <span className="font-medium">Demo Data Active</span>
               </div>
-              <div className="text-sm text-gray-950 space-y-1">
+              <div className="text-sm text-foreground space-y-1">
                 <p>• {claims.length} sample claims loaded</p>
                 <p>• {events.length} calendar events scheduled</p>
                 <p>• Analytics dashboards populated</p>
@@ -261,7 +261,7 @@ export function BillingDemoData() {
             <div className="space-y-3">
               <div className="p-4 rounded-lg bg-muted/50 border">
                 <h4 className="font-medium mb-2">Demo includes:</h4>
-                <ul className="text-sm text-gray-950 space-y-1">
+                <ul className="text-sm text-foreground space-y-1">
                   <li>✓ 60+ claims across 6 months</li>
                   <li>✓ Realistic status distribution (paid, pending, denied)</li>
                   <li>✓ Multiple service types and clients</li>

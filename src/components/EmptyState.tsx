@@ -45,7 +45,7 @@ export function EmptyState({
         compact ? "text-base" : "text-lg"
       )}>{title}</h3>
       {description && (
-        <p className="text-sm text-gray-950 max-w-sm mb-4">{description}</p>
+        <p className="text-sm text-foreground max-w-sm mb-4">{description}</p>
       )}
       <div className="flex items-center gap-2">
         {actionLabel && onAction && (

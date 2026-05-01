@@ -248,7 +248,7 @@ export function DODDAlertPreferences() {
                     <Mail className="h-5 w-5 text-muted-foreground" />
                     <div>
                       <Label className="font-medium">Email Notifications</Label>
-                      <p className="text-sm text-gray-950">Receive updates via email</p>
+                      <p className="text-sm text-foreground">Receive updates via email</p>
                     </div>
                   </div>
                   <Switch 
@@ -262,7 +262,7 @@ export function DODDAlertPreferences() {
                     <Smartphone className="h-5 w-5 text-muted-foreground" />
                     <div>
                       <Label className="font-medium">Push Notifications</Label>
-                      <p className="text-sm text-gray-950">Browser push alerts</p>
+                      <p className="text-sm text-foreground">Browser push alerts</p>
                     </div>
                   </div>
                   {pushNotifications ? (
@@ -282,7 +282,7 @@ export function DODDAlertPreferences() {
                     <Globe className="h-5 w-5 text-muted-foreground" />
                     <div>
                       <Label className="font-medium">In-App Notifications</Label>
-                      <p className="text-sm text-gray-950">Always enabled</p>
+                      <p className="text-sm text-foreground">Always enabled</p>
                     </div>
                   </div>
                   <Badge variant="secondary">Active</Badge>
@@ -312,7 +312,7 @@ export function DODDAlertPreferences() {
                         <option.icon className="h-5 w-5 text-muted-foreground" />
                         <div className="flex-1">
                           <Label className="font-medium cursor-pointer">{option.label}</Label>
-                          <p className="text-sm text-gray-950">{option.description}</p>
+                          <p className="text-sm text-foreground">{option.description}</p>
                         </div>
                       </div>
                     ))}
@@ -327,7 +327,7 @@ export function DODDAlertPreferences() {
               <div className="flex items-center justify-between p-4 rounded-lg bg-primary/5 border border-primary/20">
                 <div>
                   <Label className="font-medium">Notify me of ALL changes</Label>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Skip filtering—get every DODD update
                   </p>
                 </div>
@@ -339,7 +339,7 @@ export function DODDAlertPreferences() {
                   {/* Impact Levels */}
                   <div className="space-y-3">
                     <h3 className="font-semibold">Impact Levels</h3>
-                    <p className="text-sm text-gray-950">Which severity levels do you want to monitor?</p>
+                    <p className="text-sm text-foreground">Which severity levels do you want to monitor?</p>
                     <div className="flex flex-wrap gap-2">
                       {IMPACT_LEVELS.map(level => (
                         <Badge
@@ -364,7 +364,7 @@ export function DODDAlertPreferences() {
                   {/* Categories */}
                   <div className="space-y-3">
                     <h3 className="font-semibold">Update Categories</h3>
-                    <p className="text-sm text-gray-950">Select the types of updates you want to receive</p>
+                    <p className="text-sm text-foreground">Select the types of updates you want to receive</p>
                     <div className="grid gap-3">
                       {ALERT_CATEGORIES.map(cat => (
                         <div
@@ -383,7 +383,7 @@ export function DODDAlertPreferences() {
                           <cat.icon className="h-5 w-5 text-muted-foreground" />
                           <div className="flex-1">
                             <Label className="font-medium cursor-pointer">{cat.label}</Label>
-                            <p className="text-sm text-gray-950">{cat.description}</p>
+                            <p className="text-sm text-foreground">{cat.description}</p>
                           </div>
                         </div>
                       ))}
@@ -395,7 +395,7 @@ export function DODDAlertPreferences() {
                   {/* Provider Areas */}
                   <div className="space-y-3">
                     <h3 className="font-semibold">Service Areas (Optional)</h3>
-                    <p className="text-sm text-gray-950">Filter by provider type or service area</p>
+                    <p className="text-sm text-foreground">Filter by provider type or service area</p>
                     <div className="flex flex-wrap gap-2">
                       {PROVIDER_AREAS.map(area => (
                         <Badge
@@ -425,7 +425,7 @@ export function DODDAlertPreferences() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-semibold">Quiet Hours</h3>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Pause notifications during specific hours
                     </p>
                   </div>
@@ -463,7 +463,7 @@ export function DODDAlertPreferences() {
                   <Clock className="h-4 w-4" />
                   Your Notification Summary
                 </h4>
-                <ul className="space-y-1 text-sm text-gray-950">
+                <ul className="space-y-1 text-sm text-foreground">
                   <li>• {emailNotifications ? `Email: ${notificationFrequency}` : "Email: Disabled"}</li>
                   <li>• Push: {pushNotifications ? "Enabled" : "Disabled"}</li>
                   <li>• In-App: Always active</li>

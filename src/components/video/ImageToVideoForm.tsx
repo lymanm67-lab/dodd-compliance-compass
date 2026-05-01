@@ -149,7 +149,7 @@ export function ImageToVideoForm({ onGenerated, preloadImageUrl }: { onGenerated
               className="border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
             >
               <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-              <p className="text-sm text-gray-950">Click to upload an image (JPG, PNG, WebP)</p>
+              <p className="text-sm text-foreground">Click to upload an image (JPG, PNG, WebP)</p>
               <p className="text-xs text-muted-foreground mt-1">Max 10MB</p>
             </div>
           )}

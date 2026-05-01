@@ -23,7 +23,7 @@ export function Footer() {
             <p className="text-sm text-accent font-medium mb-2">
               The Compliance Operating System for Ohio HCBS Providers
             </p>
-            <p className="text-sm text-gray-950 leading-relaxed mb-3">
+            <p className="text-sm text-foreground leading-relaxed mb-3">
               Helping Ohio DODD agencies stay audit-ready without the guesswork.
             </p>
             <p className="text-xs text-muted-foreground font-medium">
@@ -36,37 +36,37 @@ export function Footer() {
             <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
             <ul className="space-y-2">
               <li>
-                <Link to="/" className="text-sm text-gray-950 hover:text-accent transition-colors">
+                <Link to="/" className="text-sm text-foreground hover:text-accent transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/snapshot" className="text-sm text-gray-950 hover:text-accent transition-colors">
+                <Link to="/snapshot" className="text-sm text-foreground hover:text-accent transition-colors">
                   Compliance Snapshot
                 </Link>
               </li>
               <li>
-                <Link to="/pricing" className="text-sm text-gray-950 hover:text-accent transition-colors">
+                <Link to="/pricing" className="text-sm text-foreground hover:text-accent transition-colors">
                   Pricing
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-sm text-gray-950 hover:text-accent transition-colors">
+                <Link to="/about" className="text-sm text-foreground hover:text-accent transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/resources" className="text-sm text-gray-950 hover:text-accent transition-colors">
+                <Link to="/resources" className="text-sm text-foreground hover:text-accent transition-colors">
                   Resources
                 </Link>
               </li>
               <li>
-                <Link to="/user-guide" className="text-sm text-gray-950 hover:text-accent transition-colors">
+                <Link to="/user-guide" className="text-sm text-foreground hover:text-accent transition-colors">
                   User Guide
                 </Link>
               </li>
               <li>
-                <Link to="/install" className="text-sm text-gray-950 hover:text-accent transition-colors">
+                <Link to="/install" className="text-sm text-foreground hover:text-accent transition-colors">
                   Install App
                 </Link>
               </li>
@@ -75,7 +75,7 @@ export function Footer() {
                   href="https://focuseddrivencompliance.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-sm text-gray-950 hover:text-accent transition-colors"
+                  className="text-sm text-foreground hover:text-accent transition-colors"
                 >
                   Our Services
                 </a>
@@ -92,7 +92,7 @@ export function Footer() {
                   href="https://focuseddrivencompliance.com" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-gray-950 hover:text-accent transition-colors"
+                  className="text-sm text-foreground hover:text-accent transition-colors"
                 >
                   SCALE Effect™ Blueprint
                 </a>
@@ -102,7 +102,7 @@ export function Footer() {
                   href="https://www.focusoshr.com" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-gray-950 hover:text-accent transition-colors"
+                  className="text-sm text-foreground hover:text-accent transition-colors"
                 >
                   FocusOSHR™ — HR Solutions
                 </a>
@@ -112,7 +112,7 @@ export function Footer() {
                   href="https://drlymanmontgomery.involve.me/fmmpa" 
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-gray-950 hover:text-accent transition-colors"
+                  className="text-sm text-foreground hover:text-accent transition-colors"
                 >
                   5 Persona Types Assessment
                 </a>
@@ -122,7 +122,7 @@ export function Footer() {
                   href="https://dodd.ohio.gov" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-sm text-gray-950 hover:text-accent transition-colors"
+                  className="text-sm text-foreground hover:text-accent transition-colors"
                 >
                   Ohio DODD Resources
                 </a>
@@ -200,7 +200,7 @@ export function Footer() {
           {/* Copyright & Trademark Notice */}
           <div className="text-center space-y-2">
             <div className="flex items-center justify-center gap-2">
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 © {new Date().getFullYear()} Focused Driven Compliance Advisors, LLC. All rights reserved.
               </p>
               <AppVersion variant="badge" />

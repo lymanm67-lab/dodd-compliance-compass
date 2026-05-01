@@ -86,7 +86,7 @@ export function SitePrepItemDialog({
             {item.text}
           </DialogTitle>
           {item.hint && (
-            <p className="text-sm text-gray-950">{item.hint}</p>
+            <p className="text-sm text-foreground">{item.hint}</p>
           )}
         </DialogHeader>
 
@@ -108,7 +108,7 @@ export function SitePrepItemDialog({
                 <StatusIcon className={cn("h-5 w-5", config.color)} />
                 <span className="font-medium">{config.label}</span>
               </button>
-              <span className="text-sm text-gray-950">
+              <span className="text-sm text-foreground">
                 Click to advance →
               </span>
             </div>

@@ -59,7 +59,7 @@ export function BenchmarkComparison({ results }: BenchmarkComparisonProps) {
           <div className="text-4xl font-display font-bold text-foreground mb-2">
             {Math.round(overallScore)}%
           </div>
-          <p className="text-sm text-gray-950 mb-4">Your Overall Score</p>
+          <p className="text-sm text-foreground mb-4">Your Overall Score</p>
           
           <div className="flex items-center justify-center gap-4">
             <div className="text-center">

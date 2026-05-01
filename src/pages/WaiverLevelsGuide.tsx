@@ -302,7 +302,7 @@ export default function WaiverLevelsGuide() {
             <CardContent className="p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h3 className="font-semibold text-foreground">Need to look up specific service codes or rules?</h3>
-                <p className="text-sm text-gray-950 mt-1">
+                <p className="text-sm text-foreground mt-1">
                   Use the Ask DODD search for instant answers from the Ohio Administrative Code.
                 </p>
               </div>

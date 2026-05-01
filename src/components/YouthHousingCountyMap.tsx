@@ -367,7 +367,7 @@ export function YouthHousingCountyMap() {
               <MapPin className="h-5 w-5 text-primary" />
               Ohio Youth Housing Map
             </h3>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               Interactive map showing youth housing program availability by county
             </p>
           </div>

@@ -114,7 +114,7 @@ export function RevenueForecastWidget() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-4">
               <div>
-                <div className="text-sm text-gray-950 mb-1">Monthly Projected Revenue</div>
+                <div className="text-sm text-foreground mb-1">Monthly Projected Revenue</div>
                 <div className="text-4xl font-bold text-green-500">
                   {formatCurrency(monthlyRevenue)}
                 </div>
@@ -125,7 +125,7 @@ export function RevenueForecastWidget() {
               </div>
               
               <div>
-                <div className="text-sm text-gray-950 mb-1">Annual Forecast</div>
+                <div className="text-sm text-foreground mb-1">Annual Forecast</div>
                 <div className="text-2xl font-bold">
                   {formatCurrency(annualRevenue)}
                 </div>
@@ -190,7 +190,7 @@ export function RevenueForecastWidget() {
                       <div className="font-medium capitalize">
                         {segment.segment.replace(/_/g, " ")}
                       </div>
-                      <div className="text-sm text-gray-950">
+                      <div className="text-sm text-foreground">
                         {segment.count} leads • {segment.converted} converted ({segment.conversionRate.toFixed(1)}%)
                       </div>
                     </div>
@@ -215,7 +215,7 @@ export function RevenueForecastWidget() {
         <CardHeader>
           <CardTitle className="text-sm">Forecast Assumptions</CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-gray-950 space-y-1">
+        <CardContent className="text-sm text-foreground space-y-1">
           <p>• Hot leads (opened + clicked): 35% conversion probability</p>
           <p>• Warm leads (opened only): 15% conversion probability</p>
           <p>• Cold leads (direct/unknown): 5% conversion probability</p>

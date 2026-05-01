@@ -175,7 +175,7 @@ export function TrainingCertificateGenerator({
               <p className="text-muted-foreground">on</p>
               <p className="text-lg font-semibold text-foreground">{formattedCompletionDate}</p>
               {formattedExpirationDate && (
-                <p className="text-sm text-gray-950 mt-2">
+                <p className="text-sm text-foreground mt-2">
                   Valid until: <span className="font-medium">{formattedExpirationDate}</span>
                 </p>
               )}

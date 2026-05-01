@@ -74,15 +74,15 @@ export function PushNotificationOptIn() {
         </DialogHeader>
 
         <div className="space-y-3 py-2">
-          <div className="flex items-start gap-3 text-sm text-gray-950">
+          <div className="flex items-start gap-3 text-sm text-foreground">
             <Bell className="h-4 w-4 mt-0.5 text-primary shrink-0" aria-hidden="true" />
             <span>Certification expiration reminders</span>
           </div>
-          <div className="flex items-start gap-3 text-sm text-gray-950">
+          <div className="flex items-start gap-3 text-sm text-foreground">
             <Bell className="h-4 w-4 mt-0.5 text-primary shrink-0" aria-hidden="true" />
             <span>Audit deadline alerts</span>
           </div>
-          <div className="flex items-start gap-3 text-sm text-gray-950">
+          <div className="flex items-start gap-3 text-sm text-foreground">
             <Bell className="h-4 w-4 mt-0.5 text-primary shrink-0" aria-hidden="true" />
             <span>DODD regulatory change updates</span>
           </div>

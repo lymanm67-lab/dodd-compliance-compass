@@ -310,7 +310,7 @@ export function ClientAcquisitionGuide() {
                                 <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
                                 Action Steps
                               </h5>
-                              <ol className="space-y-1 text-sm text-gray-950">
+                              <ol className="space-y-1 text-sm text-foreground">
                                 {strategy.steps.map((step, i) => (
                                   <li key={i} className="flex items-start gap-2">
                                     <span className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">{i + 1}</span>
@@ -324,7 +324,7 @@ export function ClientAcquisitionGuide() {
                                 <Lightbulb className="h-4 w-4 text-primary" />
                                 Pro Tips
                               </h5>
-                              <ul className="space-y-1 text-sm text-gray-950">
+                              <ul className="space-y-1 text-sm text-foreground">
                                 {strategy.tips.map((tip, i) => (
                                   <li key={i} className="flex items-start gap-2">
                                     <span className="text-primary">→</span> {tip}
@@ -392,7 +392,7 @@ export function ClientAcquisitionGuide() {
                       <CardContent className="pt-0">
                         <ul className="space-y-2">
                           {strategy.practices.map((practice, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                            <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                               <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                               {practice}
                             </li>
@@ -446,7 +446,7 @@ export function ClientAcquisitionGuide() {
                     <Globe className="h-5 w-5 text-primary" />
                     Website Essentials
                   </h4>
-                  <ul className="space-y-2 text-sm text-gray-950">
+                  <ul className="space-y-2 text-sm text-foreground">
                     <li>• Professional, mobile-friendly design</li>
                     <li>• Clear description of services offered</li>
                     <li>• Easy contact information and inquiry form</li>
@@ -462,7 +462,7 @@ export function ClientAcquisitionGuide() {
                     <Share2 className="h-5 w-5 text-primary" />
                     Social Media Strategy
                   </h4>
-                  <ul className="space-y-2 text-sm text-gray-950">
+                  <ul className="space-y-2 text-sm text-foreground">
                     <li>• Facebook: Best for reaching families locally</li>
                     <li>• LinkedIn: Connect with case managers, professionals</li>
                     <li>• Instagram: Show daily activities and achievements</li>
@@ -477,7 +477,7 @@ export function ClientAcquisitionGuide() {
                     <Camera className="h-5 w-5 text-primary" />
                     Content Ideas
                   </h4>
-                  <ul className="space-y-2 text-sm text-gray-950">
+                  <ul className="space-y-2 text-sm text-foreground">
                     <li>• Day-in-the-life photos and videos</li>
                     <li>• Staff training and development stories</li>
                     <li>• Community outing highlights</li>
@@ -492,7 +492,7 @@ export function ClientAcquisitionGuide() {
                     <Award className="h-5 w-5 text-primary" />
                     Credibility Builders
                   </h4>
-                  <ul className="space-y-2 text-sm text-gray-950">
+                  <ul className="space-y-2 text-sm text-foreground">
                     <li>• Display certifications prominently</li>
                     <li>• Highlight staff credentials and experience</li>
                     <li>• Share success stories (with consent)</li>

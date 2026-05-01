@@ -333,7 +333,7 @@ export function ClaimAppealsWorkflow() {
               <CardContent className="py-12 text-center">
                 <Gavel className="h-12 w-12 mx-auto mb-4 text-muted-foreground/50" />
                 <h3 className="font-semibold mb-2">No Appeals Yet</h3>
-                <p className="text-sm text-gray-950 mb-4">
+                <p className="text-sm text-foreground mb-4">
                   Select a denied claim to start the appeals process
                 </p>
               </CardContent>
@@ -381,7 +381,7 @@ export function ClaimAppealsWorkflow() {
 
                       {appeal.supportingDocs.length > 0 && (
                         <div>
-                          <p className="text-sm text-gray-950 mb-2">Supporting Documents</p>
+                          <p className="text-sm text-foreground mb-2">Supporting Documents</p>
                           <div className="flex flex-wrap gap-2">
                             {appeal.supportingDocs.map((doc, i) => (
                               <Badge key={i} variant="outline" className="gap-1">
@@ -469,7 +469,7 @@ export function ClaimAppealsWorkflow() {
                         {denialReasonGuidance[selectedClaim.denialReason].successRate}% Success Rate
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       {denialReasonGuidance[selectedClaim.denialReason].strategy}
                     </p>
                   </div>
@@ -558,7 +558,7 @@ export function ClaimAppealsWorkflow() {
               <CardContent className="py-12 text-center">
                 <CheckCircle2 className="h-12 w-12 mx-auto mb-4 text-green-500" />
                 <h3 className="font-semibold mb-2">No Denied Claims</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Great job! You don't have any denied claims to appeal.
                 </p>
               </CardContent>
@@ -583,7 +583,7 @@ export function ClaimAppealsWorkflow() {
                           </div>
                           <div>
                             <p className="font-medium">{claim.clientName}</p>
-                            <p className="text-sm text-gray-950">
+                            <p className="text-sm text-foreground">
                               {new Date(claim.serviceDate).toLocaleDateString()}
                             </p>
                           </div>

@@ -69,7 +69,7 @@ export function EmailListsManager() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold">Lists & Segments</h2>
-          <p className="text-sm text-gray-950">Organize contacts into targeted groups</p>
+          <p className="text-sm text-foreground">Organize contacts into targeted groups</p>
         </div>
         <Dialog open={showCreate} onOpenChange={setShowCreate}>
           <DialogTrigger asChild>

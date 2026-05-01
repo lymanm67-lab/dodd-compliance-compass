@@ -249,7 +249,7 @@ export default function OperationsFormsLogPage() {
             ) : filtered.length === 0 ? (
               <div className="p-8 text-center">
                 <FileText className="h-10 w-10 text-muted-foreground mx-auto mb-2" />
-                <p className="text-sm text-gray-950">No submissions match your filters</p>
+                <p className="text-sm text-foreground">No submissions match your filters</p>
                 <Button asChild variant="outline" size="sm" className="mt-3">
                   <Link to="/operations/forms">Submit your first form</Link>
                 </Button>

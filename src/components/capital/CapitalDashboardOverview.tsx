@@ -76,7 +76,7 @@ export function CapitalDashboardOverview({ onNavigate }: Props) {
                 <div className="flex-1 space-y-2">
                   <Badge className="bg-primary/15 text-primary border-primary/25 text-[11px] uppercase tracking-wider">Start Here</Badge>
                   <h2 className="text-xl font-bold">Welcome to FocusOS Capital</h2>
-                  <p className="text-sm text-gray-950 max-w-xl">
+                  <p className="text-sm text-foreground max-w-xl">
                     Follow the 4-step journey below to strengthen your credit, build business funding readiness, and grow your agency financially. Start with Step 1 and work your way down.
                   </p>
                 </div>

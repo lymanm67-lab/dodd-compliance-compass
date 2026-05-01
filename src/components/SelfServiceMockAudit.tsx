@@ -339,7 +339,7 @@ Keep the response practical and actionable for a small agency.`,
               </div>
             </div>
           ) : (
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               Complete the audit questions above, then click "Generate Analysis" for AI-powered insights and action items.
             </p>
           )}

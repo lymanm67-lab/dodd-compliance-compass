@@ -201,7 +201,7 @@ export function AccountabilityPartners() {
                     </div>
                     <div>
                       <p className="font-medium">{partner.partner_name}</p>
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <Mail className="h-3 w-3" />
                         {partner.partner_email}
                       </div>

@@ -288,7 +288,7 @@ export function DSPRetentionPayment() {
           <div className="bg-background/60 rounded-lg p-4 border border-border/50">
             <div className="flex items-start gap-2">
               <Info className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Launched via <span className="text-foreground font-semibold">House Bill 45</span> (Dec 2022) and CMS-approved retroactive to July 1, 2022.
                 Quarterly payments equal <span className="text-foreground font-semibold">6.5% of eligible claims paid</span> each quarter.
                 Funded by county boards of DD with federal Medicaid match. Last payments processed <span className="text-foreground font-semibold">November 1, 2023</span>.
@@ -427,7 +427,7 @@ export function DSPRetentionPayment() {
                 How the Initiative Works
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm text-gray-950">
+            <CardContent className="space-y-3 text-sm text-foreground">
               <p>
                 In July 2022, CMS approved the initiative with an effective date of July 1, allowing retroactive payments. Quarterly payments are distributed to participating HCBS waiver providers that opted-in. The vast majority of each payment is distributed to eligible DSPs.
               </p>
@@ -478,7 +478,7 @@ export function DSPRetentionPayment() {
               <CardContent>
                 <ul className="space-y-2">
                   {eligibilityRequirements.agency.map((req, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                    <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                       <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
                       {req}
                     </li>
@@ -497,7 +497,7 @@ export function DSPRetentionPayment() {
               <CardContent>
                 <ul className="space-y-2">
                   {eligibilityRequirements.independent.map((req, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                    <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                       <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
                       {req}
                     </li>
@@ -519,7 +519,7 @@ export function DSPRetentionPayment() {
               <CardContent>
                 <ul className="space-y-2">
                   {eligibleEmployeeCriteria.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                    <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                       <CheckCircle2 className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
                       {item}
                     </li>
@@ -538,7 +538,7 @@ export function DSPRetentionPayment() {
               <CardContent>
                 <ul className="space-y-2">
                   {ineligibleEmployees.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                    <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                       <XCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
                       {item}
                     </li>
@@ -721,7 +721,7 @@ export function DSPRetentionPayment() {
             <CardContent className="pt-4 pb-3">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   These are the most common compliance mistakes that can result in loss of retention funds, additional reporting burdens, or disqualification from the program. Review carefully before each quarterly cycle.
                 </p>
               </div>
@@ -761,7 +761,7 @@ export function DSPRetentionPayment() {
             <CardContent className="pt-4 pb-3">
               <div className="flex items-start gap-2">
                 <Lightbulb className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Walk through these real-world scenarios to understand how the retention payment program applies to different provider situations.
                 </p>
               </div>
@@ -817,7 +817,7 @@ export function DSPRetentionPayment() {
                         </div>
                       </div>
                     </AccordionTrigger>
-                    <AccordionContent className="text-sm text-gray-950">
+                    <AccordionContent className="text-sm text-foreground">
                       {faq.a}
                     </AccordionContent>
                   </AccordionItem>

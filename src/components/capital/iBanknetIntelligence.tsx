@@ -161,7 +161,7 @@ export function IBanknetIntelligence() {
 
       {filtered.length === 0 && (
         <Card>
-          <CardContent className="py-12 text-center text-sm text-gray-950">
+          <CardContent className="py-12 text-center text-sm text-foreground">
             No banks match your search criteria. Try adjusting filters.
           </CardContent>
         </Card>

@@ -132,7 +132,7 @@ export function StatsGridWidget() {
             </div>
             <span className="text-2xl font-bold text-foreground">{sitePrepStats.percentage}%</span>
           </div>
-          <div className="flex justify-between text-sm text-gray-950">
+          <div className="flex justify-between text-sm text-foreground">
             <span className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-full bg-emerald-500" />
               {sitePrepStats.completed} done

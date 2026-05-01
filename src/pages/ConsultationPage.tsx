@@ -196,7 +196,7 @@ export default function ConsultationPage() {
                   </div>
                   <div>
                     <p className="font-medium">Application Review</p>
-                    <p className="text-sm text-gray-950">Our team reviews your information and snapshot results</p>
+                    <p className="text-sm text-foreground">Our team reviews your information and snapshot results</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -205,7 +205,7 @@ export default function ConsultationPage() {
                   </div>
                   <div>
                     <p className="font-medium">Discovery Call</p>
-                    <p className="text-sm text-gray-950">We'll schedule a call to discuss your specific needs</p>
+                    <p className="text-sm text-foreground">We'll schedule a call to discuss your specific needs</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -214,7 +214,7 @@ export default function ConsultationPage() {
                   </div>
                   <div>
                     <p className="font-medium">Custom Proposal</p>
-                    <p className="text-sm text-gray-950">Receive a tailored compliance improvement plan</p>
+                    <p className="text-sm text-foreground">Receive a tailored compliance improvement plan</p>
                   </div>
                 </div>
               </CardContent>
@@ -255,7 +255,7 @@ export default function ConsultationPage() {
             <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
               Start Your Compliance Journey
             </h1>
-            <p className="text-xs sm:text-sm text-gray-950 max-w-2xl mx-auto">
+            <p className="text-xs sm:text-sm text-foreground max-w-2xl mx-auto">
               Complete this application to connect with our compliance experts.
             </p>
           </div>
@@ -564,7 +564,7 @@ export default function ConsultationPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Reach out directly if you'd prefer to speak with someone right away.
                   </p>
                   <div className="space-y-2">

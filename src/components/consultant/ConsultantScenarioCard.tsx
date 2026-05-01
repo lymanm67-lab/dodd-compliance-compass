@@ -40,7 +40,7 @@ export function ConsultantScenarioCard({ scenario }: { scenario: ConsultingScena
         <div className="flex items-start justify-between gap-2">
           <div className="space-y-1.5">
             <CardTitle className="text-base leading-tight">{scenario.title}</CardTitle>
-            <p className="text-sm text-gray-950">{scenario.description}</p>
+            <p className="text-sm text-foreground">{scenario.description}</p>
           </div>
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <Badge className={cn("text-xs", categoryColors[scenario.category])}>
@@ -66,7 +66,7 @@ export function ConsultantScenarioCard({ scenario }: { scenario: ConsultingScena
               {/* Situation */}
               <div className="bg-muted/50 rounded-lg p-3">
                 <p className="text-sm font-medium mb-1">📋 The Situation</p>
-                <p className="text-sm text-gray-950 leading-relaxed">{scenario.situation}</p>
+                <p className="text-sm text-foreground leading-relaxed">{scenario.situation}</p>
               </div>
 
               {/* Options */}

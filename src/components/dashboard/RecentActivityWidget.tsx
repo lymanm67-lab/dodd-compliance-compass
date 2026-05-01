@@ -33,7 +33,7 @@ export function RecentActivityWidget() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Badge variant="secondary">{log.type}</Badge>
-                    <span className="text-sm text-gray-950">{log.location}</span>
+                    <span className="text-sm text-foreground">{log.location}</span>
                   </div>
                   <p className="text-sm text-foreground mt-1 truncate">{log.notes}</p>
                   <p className="text-xs text-muted-foreground mt-1">

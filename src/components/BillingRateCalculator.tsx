@@ -143,7 +143,7 @@ export function BillingRateCalculator() {
             </Badge>
           </div>
           <div className="flex gap-2 items-center">
-            <Label htmlFor="customRate" className="text-sm text-gray-950 whitespace-nowrap">
+            <Label htmlFor="customRate" className="text-sm text-foreground whitespace-nowrap">
               Override rate:
             </Label>
             <Input

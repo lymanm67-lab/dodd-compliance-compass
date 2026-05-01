@@ -64,7 +64,7 @@ export function InPageUpgradeCTA({
 
   if (variant === "inline") {
     return (
-      <div className={`flex items-center gap-2 text-sm text-gray-950 ${className}`}>
+      <div className={`flex items-center gap-2 text-sm text-foreground ${className}`}>
         <Lock className="h-4 w-4" />
         <span>{config.name} feature</span>
         <Link to="/pricing" className="text-primary hover:underline font-medium">
@@ -85,7 +85,7 @@ export function InPageUpgradeCTA({
           {featureDescription && (
             <p className="text-muted-foreground text-sm mb-4">{featureDescription}</p>
           )}
-          <p className="text-sm text-gray-950 mb-4">
+          <p className="text-sm text-foreground mb-4">
             Available with {config.name} plan ({config.price})
           </p>
           <Link to="/pricing">

@@ -214,7 +214,7 @@ export function ClaimResubmission() {
                   <FileEdit className="w-4 h-4 text-orange-600" />
                   Correcting Claim
                 </h4>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   {selectedClaim.clientName} • {selectedClaim.serviceType}
                 </p>
               </div>

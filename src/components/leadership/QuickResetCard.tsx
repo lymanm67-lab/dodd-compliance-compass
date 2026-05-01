@@ -327,7 +327,7 @@ export function QuickResetCards() {
                           <Lightbulb className="h-4 w-4 text-amber-500" />
                           <span className="text-sm font-medium">Examples</span>
                         </div>
-                        <ul className="text-sm text-gray-950 space-y-1 ml-6">
+                        <ul className="text-sm text-foreground space-y-1 ml-6">
                           {reset.examples.map((example, idx) => (
                             <li key={idx} className="list-disc">{example}</li>
                           ))}
@@ -340,7 +340,7 @@ export function QuickResetCards() {
                           <AlertTriangle className="h-4 w-4 text-red-500" />
                           <span className="text-sm font-medium">Common Pitfalls</span>
                         </div>
-                        <ul className="text-sm text-gray-950 space-y-1 ml-6">
+                        <ul className="text-sm text-foreground space-y-1 ml-6">
                           {reset.pitfalls.map((pitfall, idx) => (
                             <li key={idx} className="list-disc">{pitfall}</li>
                           ))}

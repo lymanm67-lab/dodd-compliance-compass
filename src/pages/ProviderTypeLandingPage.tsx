@@ -190,7 +190,7 @@ export default function ProviderTypeLandingPage() {
 
       <main className="container py-8 md:py-12">
         {/* Breadcrumb */}
-        <nav className="text-sm text-gray-950 mb-6">
+        <nav className="text-sm text-foreground mb-6">
           <Link to="/" className="hover:text-primary">Home</Link>
           <span className="mx-2">/</span>
           <Link to="/provider-types" className="hover:text-primary">Provider Types</Link>
@@ -506,7 +506,7 @@ export default function ProviderTypeLandingPage() {
                         {pitfall.title}
                       </AccordionTrigger>
                       <AccordionContent>
-                        <p className="text-sm text-gray-950 mb-2">{pitfall.description}</p>
+                        <p className="text-sm text-foreground mb-2">{pitfall.description}</p>
                         <div className="p-2 bg-green-50 dark:bg-green-950/30 rounded">
                           <p className="text-sm text-green-700 dark:text-green-300">
                             <strong>Prevention:</strong> {pitfall.prevention}
@@ -531,7 +531,7 @@ export default function ProviderTypeLandingPage() {
                   className="w-16 h-16 mx-auto mb-4 rounded-lg shadow-md"
                 />
                 <h3 className="font-semibold mb-2">Ready to Transform Your Compliance?</h3>
-                <p className="text-sm text-gray-950 mb-4">
+                <p className="text-sm text-foreground mb-4">
                   Use <strong>FocusOS</strong> to track your certification progress and stay audit-ready—always.
                 </p>
                 <Button className="w-full" asChild>

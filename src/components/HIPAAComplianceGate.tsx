@@ -60,7 +60,7 @@ function HIPAAAcknowledgmentPage({ onSubmit, isSubmitting }: AcknowledgmentPageP
           <CardTitle className="text-xl sm:text-2xl font-display">
             Data Protection & HIPAA Compliance Agreement
           </CardTitle>
-          <p className="text-sm text-gray-950 max-w-xl mx-auto">
+          <p className="text-sm text-foreground max-w-xl mx-auto">
             Before accessing the platform, you must review and acknowledge the following data protection and HIPAA compliance requirements. This protects you, your organization, and the individuals you serve.
           </p>
         </CardHeader>

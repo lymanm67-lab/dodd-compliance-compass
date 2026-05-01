@@ -104,21 +104,21 @@ export default function AffiliateDashboardPage() {
               <CardContent className="pt-6">
                 <Link2 className="h-10 w-10 mx-auto text-primary mb-3" />
                 <h3 className="font-semibold mb-1">Share Your Link</h3>
-                <p className="text-sm text-gray-950">Get a unique referral link to share with colleagues and peers.</p>
+                <p className="text-sm text-foreground">Get a unique referral link to share with colleagues and peers.</p>
               </CardContent>
             </Card>
             <Card className="text-center">
               <CardContent className="pt-6">
                 <UserPlus className="h-10 w-10 mx-auto text-primary mb-3" />
                 <h3 className="font-semibold mb-1">They Subscribe</h3>
-                <p className="text-sm text-gray-950">When someone signs up through your link and subscribes to any plan.</p>
+                <p className="text-sm text-foreground">When someone signs up through your link and subscribes to any plan.</p>
               </CardContent>
             </Card>
             <Card className="text-center">
               <CardContent className="pt-6">
                 <DollarSign className="h-10 w-10 mx-auto text-primary mb-3" />
                 <h3 className="font-semibold mb-1">You Earn</h3>
-                <p className="text-sm text-gray-950">Receive 20% of their subscription payment every billing cycle for 12 months.</p>
+                <p className="text-sm text-foreground">Receive 20% of their subscription payment every billing cycle for 12 months.</p>
               </CardContent>
             </Card>
           </div>
@@ -201,7 +201,7 @@ export default function AffiliateDashboardPage() {
             <CardContent className="flex items-center justify-between py-4">
               <div>
                 <p className="font-medium">Complete your payout setup</p>
-                <p className="text-sm text-gray-950">Finish Stripe Connect onboarding to receive commission payouts.</p>
+                <p className="text-sm text-foreground">Finish Stripe Connect onboarding to receive commission payouts.</p>
               </div>
               <Button onClick={getOnboardingLink} className="gap-2 shrink-0">
                 <ExternalLink className="h-4 w-4" />
@@ -241,7 +241,7 @@ export default function AffiliateDashboardPage() {
           <Card className="border-blue-500/20 bg-gradient-to-br from-blue-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-950">Total Referrals</p>
+                <p className="text-sm text-foreground">Total Referrals</p>
                 <div className="w-8 h-8 rounded-full bg-blue-500/15 flex items-center justify-center">
                   <Users className="h-4 w-4 text-blue-500" />
                 </div>
@@ -252,7 +252,7 @@ export default function AffiliateDashboardPage() {
           <Card className="border-teal-500/20 bg-gradient-to-br from-teal-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-950">Subscribed</p>
+                <p className="text-sm text-foreground">Subscribed</p>
                 <div className="w-8 h-8 rounded-full bg-teal-500/15 flex items-center justify-center">
                   <TrendingUp className="h-4 w-4 text-teal-500" />
                 </div>
@@ -263,7 +263,7 @@ export default function AffiliateDashboardPage() {
           <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-950">Total Earned</p>
+                <p className="text-sm text-foreground">Total Earned</p>
                 <div className="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center">
                   <DollarSign className="h-4 w-4 text-emerald-500" />
                 </div>
@@ -274,7 +274,7 @@ export default function AffiliateDashboardPage() {
           <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-transparent">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-950">Pending Payout</p>
+                <p className="text-sm text-foreground">Pending Payout</p>
                 <div className="w-8 h-8 rounded-full bg-amber-500/15 flex items-center justify-center">
                   <CreditCard className="h-4 w-4 text-amber-500" />
                 </div>
@@ -297,21 +297,21 @@ export default function AffiliateDashboardPage() {
           <CardContent>
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <p className="text-sm text-gray-950">Commission Rate</p>
+                <p className="text-sm text-foreground">Commission Rate</p>
                 <p className="text-lg font-semibold">{((profile?.commission_rate || 0.2) * 100).toFixed(0)}%</p>
               </div>
               <div>
-                <p className="text-sm text-gray-950">Duration</p>
+                <p className="text-sm text-foreground">Duration</p>
                 <p className="text-lg font-semibold">{profile?.commission_duration_months || 12} months</p>
               </div>
               <div>
-                <p className="text-sm text-gray-950">Min Payout</p>
+                <p className="text-sm text-foreground">Min Payout</p>
                 <p className="text-lg font-semibold">${(profile?.min_payout_threshold || 50).toFixed(2)}</p>
               </div>
             </div>
             <Separator className="my-4" />
             <div className="flex items-center justify-between">
-              <p className="text-sm text-gray-950">Total Paid Out</p>
+              <p className="text-sm text-foreground">Total Paid Out</p>
               <p className="font-semibold">${(stats?.total_paid || 0).toFixed(2)}</p>
             </div>
           </CardContent>
@@ -374,7 +374,7 @@ export default function AffiliateDashboardPage() {
             <CardContent className="flex items-center justify-between py-4">
               <div>
                 <p className="font-medium">Stripe Payout Dashboard</p>
-                <p className="text-sm text-gray-950">View detailed payout history and manage your bank account.</p>
+                <p className="text-sm text-foreground">View detailed payout history and manage your bank account.</p>
               </div>
               <Button 
                 variant="outline" 

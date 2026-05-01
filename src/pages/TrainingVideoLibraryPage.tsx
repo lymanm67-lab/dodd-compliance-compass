@@ -161,7 +161,7 @@ export default function TrainingVideoLibraryPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-950">Total Progress</p>
+                  <p className="text-sm text-foreground">Total Progress</p>
                   <p className="text-2xl font-bold text-foreground">{completedCount} / {trainingVideos.length}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
@@ -175,7 +175,7 @@ export default function TrainingVideoLibraryPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-950">Required Training</p>
+                  <p className="text-sm text-foreground">Required Training</p>
                   <p className="text-2xl font-bold text-foreground">{completedRequired} / {requiredCount}</p>
                 </div>
                 <div className={`w-12 h-12 rounded-full flex items-center justify-center ${completedRequired === requiredCount ? "bg-[hsl(var(--traffic-green))]/20" : "bg-[hsl(var(--traffic-yellow))]/20"}`}>
@@ -189,7 +189,7 @@ export default function TrainingVideoLibraryPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                <p className="text-sm text-gray-950">Est. Total Time</p>
+                <p className="text-sm text-foreground">Est. Total Time</p>
                   <p className="text-2xl font-bold text-foreground">~1.5 hours</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center">
@@ -226,7 +226,7 @@ export default function TrainingVideoLibraryPage() {
                 />
               </div>
               <div className="mt-4 flex items-center justify-between">
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Watch the complete playlist on YouTube for the full training experience
                 </p>
                 <Button variant="outline" asChild className="gap-2">

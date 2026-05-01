@@ -237,7 +237,7 @@ export function TrademarkTrackingPage() {
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                   Trademark Tracking
                 </h1>
-                <p className="text-xs sm:text-sm text-gray-950">
+                <p className="text-xs sm:text-sm text-foreground">
                   Monitor IP registrations
                 </p>
               </div>
@@ -346,28 +346,28 @@ export function TrademarkTrackingPage() {
               <CardContent className="p-4 text-center">
                 <Shield className="h-8 w-8 text-primary mx-auto mb-2" />
                 <div className="text-3xl font-bold text-primary">{stats.total}</div>
-                <p className="text-sm text-gray-950">Total Entries</p>
+                <p className="text-sm text-foreground">Total Entries</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <CheckCircle2 className="h-8 w-8 text-green-500 mx-auto mb-2" />
                 <div className="text-3xl font-bold text-green-600">{stats.registered}</div>
-                <p className="text-sm text-gray-950">Registered</p>
+                <p className="text-sm text-foreground">Registered</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <Clock className="h-8 w-8 text-yellow-500 mx-auto mb-2" />
                 <div className="text-3xl font-bold text-yellow-600">{stats.pending}</div>
-                <p className="text-sm text-gray-950">In Progress</p>
+                <p className="text-sm text-foreground">In Progress</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-4 text-center">
                 <Calendar className="h-8 w-8 text-orange-500 mx-auto mb-2" />
                 <div className="text-3xl font-bold text-orange-600">{stats.upcomingRenewals}</div>
-                <p className="text-sm text-gray-950">Renewals Due</p>
+                <p className="text-sm text-foreground">Renewals Due</p>
               </CardContent>
             </Card>
           </div>
@@ -414,7 +414,7 @@ export function TrademarkTrackingPage() {
                           {trademark.type}
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-950 mb-3">{trademark.description}</p>
+                      <p className="text-sm text-foreground mb-3">{trademark.description}</p>
                       <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />

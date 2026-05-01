@@ -465,7 +465,7 @@ ${transcript}`,
       {transcript && (
         <div className="space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <div className="flex items-center gap-2 text-sm text-gray-950">
+            <div className="flex items-center gap-2 text-sm text-foreground">
               <FileAudio className="h-4 w-4" />
               <span>Transcription Result</span>
             </div>

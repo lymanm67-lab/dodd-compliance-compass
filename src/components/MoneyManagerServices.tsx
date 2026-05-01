@@ -190,21 +190,21 @@ export function MoneyManagerServices() {
             <div className="p-4 bg-[hsl(var(--traffic-green))]/5 rounded-lg border border-[hsl(var(--traffic-green))]/20 text-center">
               <DollarSign className="h-8 w-8 mx-auto text-[hsl(var(--traffic-green))] mb-2" />
               <h4 className="font-semibold">Billable Services</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Most services billable under DODD waivers
               </p>
             </div>
             <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 text-center">
               <Users className="h-8 w-8 mx-auto text-primary mb-2" />
               <h4 className="font-semibold">High Demand</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Growing need for financial support
               </p>
             </div>
             <div className="p-4 bg-accent/5 rounded-lg border border-accent/20 text-center">
               <Shield className="h-8 w-8 mx-auto text-accent mb-2" />
               <h4 className="font-semibold">Protect Benefits</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Help maintain SSI/Medicaid eligibility
               </p>
             </div>
@@ -238,7 +238,7 @@ export function MoneyManagerServices() {
                 </div>
                 <div className="flex-1 text-left">
                   <h3 className="font-semibold">{section.title}</h3>
-                  <p className="text-sm text-gray-950 line-clamp-1">{section.description}</p>
+                  <p className="text-sm text-foreground line-clamp-1">{section.description}</p>
                 </div>
                 <Badge variant="outline" className="hidden md:block mr-4 bg-[hsl(var(--traffic-green))]/10 text-[hsl(var(--traffic-green))] border-[hsl(var(--traffic-green))]/30">
                   {section.revenueRange}
@@ -287,7 +287,7 @@ export function MoneyManagerServices() {
                     <Receipt className="h-4 w-4 text-muted-foreground" />
                     Funding Source
                   </h5>
-                  <p className="text-sm text-gray-950">{section.funding}</p>
+                  <p className="text-sm text-foreground">{section.funding}</p>
                 </div>
                 <div className="p-3 bg-[hsl(var(--traffic-green))]/5 rounded-lg border border-[hsl(var(--traffic-green))]/20">
                   <h5 className="font-medium text-sm flex items-center gap-2 mb-1">
@@ -306,7 +306,7 @@ export function MoneyManagerServices() {
                 </h5>
                 <ul className="space-y-2">
                   {section.tips.map((tip, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                    <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                       <span className="text-amber-600">→</span>
                       {tip}
                     </li>
@@ -330,7 +330,7 @@ export function MoneyManagerServices() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-4">
               <h4 className="font-semibold">Steps to Begin</h4>
-              <ol className="space-y-2 text-sm text-gray-950">
+              <ol className="space-y-2 text-sm text-foreground">
                 <li className="flex items-start gap-2">
                   <span className="bg-primary text-primary-foreground rounded-full w-5 h-5 flex items-center justify-center text-xs shrink-0">1</span>
                   Identify which services you'll offer

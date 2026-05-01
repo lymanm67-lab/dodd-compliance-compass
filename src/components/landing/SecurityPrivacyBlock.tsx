@@ -146,7 +146,7 @@ export function SecurityPrivacyBlock() {
                   </Link>
                   
                   <Link to="/terms">
-                    <Button variant="ghost" className="w-full gap-2 text-sm text-gray-950">
+                    <Button variant="ghost" className="w-full gap-2 text-sm text-foreground">
                       Terms of Service
                       <ExternalLink className="w-3 h-3" />
                     </Button>

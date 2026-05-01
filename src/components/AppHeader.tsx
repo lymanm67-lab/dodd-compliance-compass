@@ -219,7 +219,7 @@ export function AppHeader() {
 
               {/* Theme */}
               <div className="flex items-center justify-between px-2.5 py-1.5">
-                <span className="text-sm text-gray-950">Theme</span>
+                <span className="text-sm text-foreground">Theme</span>
                 <ThemeToggle />
               </div>
 
@@ -228,7 +228,7 @@ export function AppHeader() {
 
               {user ? (
                 <>
-                  <div className="flex items-center gap-2 px-2.5 py-1.5 text-sm text-gray-950">
+                  <div className="flex items-center gap-2 px-2.5 py-1.5 text-sm text-foreground">
                     {tier === "enterprise" ? <Crown className="h-4 w-4 text-accent" /> : <Sparkles className="h-4 w-4" />}
                     <span className="capitalize">{tier} Plan</span>
                   </div>

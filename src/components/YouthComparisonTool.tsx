@@ -400,7 +400,7 @@ export function YouthComparisonTool() {
                       </div>
                     </TableCell>
                     {selectedProgramData.map((p) => (
-                      <TableCell key={p.id} className="text-center text-sm text-gray-950">
+                      <TableCell key={p.id} className="text-center text-sm text-foreground">
                         {p.bestFor}
                       </TableCell>
                     ))}

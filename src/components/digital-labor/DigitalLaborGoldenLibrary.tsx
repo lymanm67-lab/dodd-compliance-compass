@@ -163,7 +163,7 @@ export function DigitalLaborGoldenLibrary() {
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader><DialogTitle>Ingest Document into Library</DialogTitle></DialogHeader>
-              <p className="text-sm text-gray-950">Upload a document (.txt, .md, .csv, .pdf, .json, .xml) — AI will extract content, summarize, and create a Golden Library item automatically.</p>
+              <p className="text-sm text-foreground">Upload a document (.txt, .md, .csv, .pdf, .json, .xml) — AI will extract content, summarize, and create a Golden Library item automatically.</p>
               <div className="space-y-3 mt-2">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
@@ -261,7 +261,7 @@ export function DigitalLaborGoldenLibrary() {
           <CardContent className="py-12 text-center">
             <BookOpen className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
             <p className="font-medium">Golden Library is empty</p>
-            <p className="text-sm text-gray-950 mt-1">Add templates, SOPs, and rule references to power AI citations.</p>
+            <p className="text-sm text-foreground mt-1">Add templates, SOPs, and rule references to power AI citations.</p>
           </CardContent>
         </Card>
       )}

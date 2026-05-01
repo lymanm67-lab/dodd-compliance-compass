@@ -447,7 +447,7 @@ export default function DemoTrainingPage() {
                 {isExpanded && (
                   <CardContent className="pt-2 pb-5" onClick={(e) => e.stopPropagation()}>
                     {/* TTS Script text */}
-                    <div className="mb-5 p-4 rounded-lg bg-background/60 border border-border/50 text-sm text-gray-950 leading-relaxed">
+                    <div className="mb-5 p-4 rounded-lg bg-background/60 border border-border/50 text-sm text-foreground leading-relaxed">
                       {step.ttsScript.replace(`Step ${step.number}: `, "")}
                     </div>
 

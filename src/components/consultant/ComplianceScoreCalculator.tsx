@@ -121,7 +121,7 @@ export function ComplianceScoreCalculator() {
               <span className={cn("text-3xl font-bold tabular-nums", getScoreColor(overallScore))}>
                 {overallScore}%
               </span>
-              <span className="text-sm text-gray-950">Overall Score</span>
+              <span className="text-sm text-foreground">Overall Score</span>
             </div>
             <Progress value={overallScore} className="mt-2 h-2" />
           </div>

@@ -57,7 +57,7 @@ export default function ReferralProgramPage() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-foreground">Referral Program</h1>
-              <p className="text-sm text-gray-950">Earn rewards by referring fellow providers</p>
+              <p className="text-sm text-foreground">Earn rewards by referring fellow providers</p>
             </div>
           </div>
 

@@ -45,7 +45,7 @@ export function PointsDisplay({ totalPoints, badges }: PointsDisplayProps) {
                 <span className="text-xl sm:text-2xl font-bold">{totalPoints}</span>
                 <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-accent text-accent flex-shrink-0" />
               </div>
-              <p className="text-xs sm:text-sm text-gray-950 truncate">
+              <p className="text-xs sm:text-sm text-foreground truncate">
                 <span className={`font-medium ${currentLevel.color}`}>{currentLevel.name}</span>
                 {nextLevel && (
                   <span className="hidden sm:inline"> • {nextLevel.minPoints - totalPoints} pts to {nextLevel.name}</span>

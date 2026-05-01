@@ -23,7 +23,7 @@ export function ProposalTemplateSelector({ onSelect, onSkip }: Props) {
             <Sparkles className="h-5 w-5 text-cyan-400" />
             Start with a Template
           </h3>
-          <p className="text-sm text-gray-950 mt-1">
+          <p className="text-sm text-foreground mt-1">
             Select a pre-built proposal template, then customize every detail.
           </p>
         </div>

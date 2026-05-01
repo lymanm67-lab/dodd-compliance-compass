@@ -481,7 +481,7 @@ export function PayrollIntegration() {
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="font-medium">{alert.caregiver_name}</p>
-                          <p className="text-sm text-gray-950">
+                          <p className="text-sm text-foreground">
                             Current: {alert.current_hours.toFixed(1)}h / {alert.overtime_threshold}h threshold
                           </p>
                         </div>

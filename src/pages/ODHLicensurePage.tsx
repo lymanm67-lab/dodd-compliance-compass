@@ -266,7 +266,7 @@ export default function ODHLicensurePage() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold">{displayStats.total}</p>
-                      <p className="text-sm text-gray-950">Total Licenses</p>
+                      <p className="text-sm text-foreground">Total Licenses</p>
                     </div>
                   </div>
                 </CardContent>
@@ -280,7 +280,7 @@ export default function ODHLicensurePage() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold">{displayStats.active}</p>
-                      <p className="text-sm text-gray-950">Active</p>
+                      <p className="text-sm text-foreground">Active</p>
                     </div>
                   </div>
                 </CardContent>
@@ -294,7 +294,7 @@ export default function ODHLicensurePage() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold">{displayStats.expiringSoon}</p>
-                      <p className="text-sm text-gray-950">Expiring Soon</p>
+                      <p className="text-sm text-foreground">Expiring Soon</p>
                     </div>
                   </div>
                 </CardContent>
@@ -308,7 +308,7 @@ export default function ODHLicensurePage() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold">{displayStats.expired}</p>
-                      <p className="text-sm text-gray-950">Expired</p>
+                      <p className="text-sm text-foreground">Expired</p>
                     </div>
                   </div>
                 </CardContent>
@@ -338,7 +338,7 @@ export default function ODHLicensurePage() {
                   <div className="text-center py-12">
                     <FileCheck className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
                     <h3 className="font-medium mb-1">No licenses tracked yet</h3>
-                    <p className="text-sm text-gray-950 mb-4">
+                    <p className="text-sm text-foreground mb-4">
                       Add your ODH home health licenses to track renewals and compliance
                     </p>
                     <Button onClick={() => setIsAddDialogOpen(true)}>
@@ -374,7 +374,7 @@ export default function ODHLicensurePage() {
                           )}
                         </div>
                         
-                        <p className="text-sm text-gray-950 mb-2">
+                        <p className="text-sm text-foreground mb-2">
                           {typeConfig?.name || license.license_type}
                           {license.license_number && ` • ${license.license_number}`}
                         </p>

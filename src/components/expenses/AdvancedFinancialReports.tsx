@@ -623,7 +623,7 @@ export function AdvancedFinancialReports({ period = "month" }: { period?: string
                             </div>
                             <div>
                               <h5 className="font-medium">{scenario.title}</h5>
-                              <p className="text-sm text-gray-950 mt-1">{scenario.description}</p>
+                              <p className="text-sm text-foreground mt-1">{scenario.description}</p>
                               <div className={`mt-3 p-3 rounded-lg ${idx === 0 ? "bg-traffic-red/10" : "bg-traffic-green/10"}`}>
                                 <p className="text-sm font-medium">
                                   <Lightbulb className="h-4 w-4 inline mr-2" />

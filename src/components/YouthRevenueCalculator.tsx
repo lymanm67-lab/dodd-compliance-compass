@@ -289,7 +289,7 @@ export function YouthRevenueCalculator() {
         {/* Disclaimer */}
         <div className="flex items-start gap-3 p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
           <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-          <div className="text-sm text-gray-950">
+          <div className="text-sm text-foreground">
             <strong className="text-amber-700">Estimates Only:</strong> Actual revenue varies by county, 
             individual assessments, and contract terms. Contact your local PCSA or County Board of DD 
             for specific rate information. Additional services may require separate certifications.

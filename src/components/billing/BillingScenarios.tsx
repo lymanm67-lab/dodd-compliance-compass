@@ -262,7 +262,7 @@ export function BillingScenarios() {
             <CardContent className="pt-4 pb-3">
               <div className="flex items-start gap-2">
                 <Lightbulb className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Every waiver claim follows this 8-phase lifecycle — from verifying authorization before service delivery to managing denials and receiving payment.
                 </p>
               </div>
@@ -398,7 +398,7 @@ export function BillingScenarios() {
             <CardContent className="pt-4 pb-3">
               <div className="flex items-start gap-2">
                 <Building2 className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Ohio HCBS agencies may bill through MITS (fee-for-service) or one of four managed care organizations. Each has different filing deadlines, portals, and quirks.
                 </p>
               </div>
@@ -442,7 +442,7 @@ export function BillingScenarios() {
             <CardContent className="pt-4 pb-3">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   These are the most common CARC/RARC denial codes Ohio HCBS agencies encounter. Knowing these codes and their fixes can recover thousands in lost revenue.
                 </p>
               </div>

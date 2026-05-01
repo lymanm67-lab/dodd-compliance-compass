@@ -273,7 +273,7 @@ export function WeeklyProviderReports() {
           <div className="bg-background/60 rounded-lg p-4 border border-border/50">
             <div className="flex items-start gap-2">
               <Info className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 DODD publishes <span className="text-foreground font-semibold">13 weekly reports</span> in eMBS plus flat-file versions for billing software import. Access via{" "}
                 <span className="text-foreground font-semibold">Reports → Provider Weekly Reports</span> in eMBS. A 15-20 minute weekly review catches problems early and maintains steady revenue.
               </p>

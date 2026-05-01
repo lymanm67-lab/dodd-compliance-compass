@@ -63,15 +63,15 @@ export function ClosingCTA() {
             
             {/* Benefits Row */}
             <div className="flex flex-wrap justify-center gap-4 mb-8">
-              <div className="flex items-center gap-2 text-sm text-gray-950">
+              <div className="flex items-center gap-2 text-sm text-foreground">
                 <FileCheck className="h-4 w-4 text-traffic-green" />
                 <span>Daily proof building</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-gray-950">
+              <div className="flex items-center gap-2 text-sm text-foreground">
                 <Heart className="h-4 w-4 text-traffic-green" />
                 <span>Quality care support</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-gray-950">
+              <div className="flex items-center gap-2 text-sm text-foreground">
                 <TrendingUp className="h-4 w-4 text-traffic-green" />
                 <span>Clear growth path</span>
               </div>

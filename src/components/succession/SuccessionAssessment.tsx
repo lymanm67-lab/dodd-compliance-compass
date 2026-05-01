@@ -326,7 +326,7 @@ export function SuccessionAssessment() {
                       )} />
                       <div>
                         <p className="font-medium">{grade.label}</p>
-                        <p className="text-sm text-gray-950 mt-1">{grade.description}</p>
+                        <p className="text-sm text-foreground mt-1">{grade.description}</p>
                       </div>
                     </div>
                   </div>
@@ -344,7 +344,7 @@ export function SuccessionAssessment() {
                             <Badge variant="outline" className="shrink-0">{idx + 1}</Badge>
                             <div className="flex-1">
                               <p className="text-sm font-medium">{q.question}</p>
-                              <p className="text-sm text-gray-950 mt-1">
+                              <p className="text-sm text-foreground mt-1">
                                 {option?.label || "Not answered"}
                               </p>
                             </div>

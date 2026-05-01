@@ -97,7 +97,7 @@ export function DigitalLaborOverview() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className="font-semibold text-lg">Audit Readiness Scan</h2>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 {isDemoMode
                   ? "Viewing Week 3 demo scenario. Toggle Demo Mode off to scan your own data."
                   : "Scans certifications, EHR records, documents, billing, and compliance events for gaps."}
@@ -145,7 +145,7 @@ export function DigitalLaborOverview() {
             <div className={cn("text-5xl font-bold mb-1", getScoreColor(readyScore))}>
               {readyScore}
             </div>
-            <div className="text-sm text-gray-950 mb-2">Ready Score</div>
+            <div className="text-sm text-foreground mb-2">Ready Score</div>
             <Badge variant="outline" className={cn("text-lg px-3 py-1", getScoreColor(readyScore))}>
               Grade {getScoreGrade(readyScore)}
             </Badge>
@@ -161,7 +161,7 @@ export function DigitalLaborOverview() {
               </div>
               <div>
                 <div className="text-2xl font-bold">{openTasks.length}</div>
-                <div className="text-sm text-gray-950">Open Issues</div>
+                <div className="text-sm text-foreground">Open Issues</div>
               </div>
             </div>
           </CardContent>
@@ -175,7 +175,7 @@ export function DigitalLaborOverview() {
               </div>
               <div>
                 <div className="text-2xl font-bold">{escalatedTasks.length}</div>
-                <div className="text-sm text-gray-950">Escalated</div>
+                <div className="text-sm text-foreground">Escalated</div>
               </div>
             </div>
           </CardContent>
@@ -189,7 +189,7 @@ export function DigitalLaborOverview() {
               </div>
               <div>
                 <div className="text-2xl font-bold">{resolvedTasks.length}</div>
-                <div className="text-sm text-gray-950">Resolved</div>
+                <div className="text-sm text-foreground">Resolved</div>
               </div>
             </div>
           </CardContent>

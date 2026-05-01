@@ -188,7 +188,7 @@ export default function RouteOptimizationPage() {
                     </Badge>
                   </TableCell>
                   <TableCell className="font-medium">{visit.clientName}</TableCell>
-                  <TableCell className="text-sm text-gray-950">{visit.address}</TableCell>
+                  <TableCell className="text-sm text-foreground">{visit.address}</TableCell>
                   <TableCell>{visit.scheduledTime}</TableCell>
                   <TableCell>{visit.duration} min</TableCell>
                   <TableCell><Badge className={priorityColors[visit.priority]}>{visit.priority}</Badge></TableCell>

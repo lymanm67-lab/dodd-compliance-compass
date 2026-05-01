@@ -117,7 +117,7 @@ export function CountyBoardComparison({ countyBoards, onContactClick }: CountyBo
           </div>
           
           {selectedBoards.length === 0 && (
-            <p className="text-sm text-gray-950 mt-4">
+            <p className="text-sm text-foreground mt-4">
               Select up to 4 county boards to compare their services, contact information, and resources.
             </p>
           )}

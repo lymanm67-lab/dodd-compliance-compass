@@ -234,7 +234,7 @@ export default function ReferralManagementPage() {
                           <TableCell>{ref.service_type || "—"}</TableCell>
                           <TableCell>{source?.source_name || "—"}</TableCell>
                           <TableCell>{ref.estimated_monthly_revenue ? `$${ref.estimated_monthly_revenue.toLocaleString()}/mo` : "—"}</TableCell>
-                          <TableCell className="text-sm text-gray-950">{format(new Date(ref.referred_date), "MMM d, yyyy")}</TableCell>
+                          <TableCell className="text-sm text-foreground">{format(new Date(ref.referred_date), "MMM d, yyyy")}</TableCell>
                           <TableCell>
                             <Select value={ref.status} onValueChange={v => updateStatusMutation.mutate({ id: ref.id, status: v })}>
                               <SelectTrigger className="w-[130px] h-8">

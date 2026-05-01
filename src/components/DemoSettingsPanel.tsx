@@ -155,7 +155,7 @@ export function DemoSettingsPanel() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-base font-medium">Demo Mode</Label>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     {isDemoMode ? "Demo mode is active" : "Enable to view sample data"}
                   </p>
                 </div>

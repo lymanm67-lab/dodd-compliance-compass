@@ -226,7 +226,7 @@ export function CalendarEmailAlerts() {
             <Mail className="w-5 h-5 text-primary" />
             <div>
               <p className="font-medium">Enable Email Alerts</p>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Receive reminders for billing calendar events
               </p>
             </div>
@@ -363,7 +363,7 @@ export function CalendarEmailAlerts() {
                 <Settings className="w-4 h-4" />
                 Alert Summary
               </h4>
-              <ul className="text-sm text-gray-950 space-y-1">
+              <ul className="text-sm text-foreground space-y-1">
                 <li>
                   • Alerts sent to: <span className="text-foreground">{settings.email || "Not set"}</span>
                 </li>

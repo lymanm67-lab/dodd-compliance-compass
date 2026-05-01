@@ -94,7 +94,7 @@ export default function HomeHealthCompliancePage() {
                 <CardContent className="pt-6">
                   <f.icon className="w-8 h-8 text-primary mx-auto mb-3" />
                   <h3 className="font-semibold text-foreground mb-2">{f.title}</h3>
-                  <p className="text-sm text-gray-950">{f.desc}</p>
+                  <p className="text-sm text-foreground">{f.desc}</p>
                 </CardContent>
               </Card>
             ))}
@@ -160,7 +160,7 @@ export default function HomeHealthCompliancePage() {
                   {faq.question}
                   <ArrowRight className="w-4 h-4 transition-transform group-open:rotate-90" />
                 </summary>
-                <p className="px-4 pb-4 text-sm text-gray-950">{faq.answer}</p>
+                <p className="px-4 pb-4 text-sm text-foreground">{faq.answer}</p>
               </details>
             ))}
           </div>

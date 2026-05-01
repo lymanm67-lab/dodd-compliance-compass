@@ -175,7 +175,7 @@ export default function AdminOnboardingGuidePage() {
                     <p className="text-sm font-medium text-foreground">Walk the user through:</p>
                     <ol className="space-y-1.5">
                       {step.actions.map((action, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                        <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                           <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                           <span>{action}</span>
                         </li>

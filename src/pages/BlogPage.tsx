@@ -59,7 +59,7 @@ function BlogEmailSignup() {
           <Mail className="h-5 w-5 text-primary" />
           <h3 className="font-semibold">Stay Compliant</h3>
         </div>
-        <p className="text-sm text-gray-950 mb-4">
+        <p className="text-sm text-foreground mb-4">
           Get weekly DODD compliance insights, rule change alerts, and provider tips delivered to your inbox.
         </p>
         <form onSubmit={handleSubmit} className="flex gap-2">
@@ -88,7 +88,7 @@ function ArticleCTA() {
         <h3 className="font-bold text-lg mb-2">
           How Audit-Ready Is Your Agency?
         </h3>
-        <p className="text-sm text-gray-950 mb-4">
+        <p className="text-sm text-foreground mb-4">
           Take the free Compliance Snapshot and get your personalized readiness score in under 5 minutes.
         </p>
         <Link to="/compliance-snapshot">
@@ -204,7 +204,7 @@ function BlogList() {
                       {post.excerpt && (
                         <p className="text-muted-foreground mb-3">{post.excerpt}</p>
                       )}
-                      <div className="flex items-center gap-4 text-sm text-gray-950">
+                      <div className="flex items-center gap-4 text-sm text-foreground">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5" />
                           {new Date(post.published_at || post.created_at).toLocaleDateString()}
@@ -311,7 +311,7 @@ function BlogArticle() {
 
       <header className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold mb-4">{post.title}</h1>
-        <div className="flex items-center gap-4 text-sm text-gray-950">
+        <div className="flex items-center gap-4 text-sm text-foreground">
           <span className="flex items-center gap-1">
             <Calendar className="h-3.5 w-3.5" />
             {new Date(post.published_at || post.created_at).toLocaleDateString()}

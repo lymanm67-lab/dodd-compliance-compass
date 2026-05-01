@@ -350,7 +350,7 @@ export function LandlordPartnershipFinder() {
                                 )}
                               </div>
                               
-                              <div className="flex items-center gap-4 text-sm text-gray-950 mb-3">
+                              <div className="flex items-center gap-4 text-sm text-foreground mb-3">
                                 <span className="flex items-center gap-1">
                                   <MapPin className="h-4 w-4" />
                                   {landlord.city}, {landlord.county} County
@@ -437,7 +437,7 @@ export function LandlordPartnershipFinder() {
           <TabsContent value="register" className="space-y-6">
             <div className="p-4 bg-heart/5 border border-heart/20 rounded-lg mb-6">
               <h4 className="font-semibold text-heart mb-2">Register a Landlord Partner</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Know a landlord who accepts youth housing programs? Register them to help other providers find housing partnerships.
               </p>
             </div>

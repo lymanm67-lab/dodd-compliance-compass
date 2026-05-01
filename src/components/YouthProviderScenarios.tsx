@@ -321,7 +321,7 @@ export function YouthProviderScenarios() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-gray-950 mb-3">{scenario.tagline}</p>
+              <p className="text-sm text-foreground mb-3">{scenario.tagline}</p>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{scenario.youthServed} youth</span>
                 <span className="font-semibold text-[hsl(var(--traffic-green))]">{scenario.monthlyRevenue}/mo</span>
@@ -342,7 +342,7 @@ export function YouthProviderScenarios() {
             </div>
             <div className="flex flex-col items-end gap-2">
               <div className="text-right">
-                <div className="text-sm text-gray-950">Monthly Revenue</div>
+                <div className="text-sm text-foreground">Monthly Revenue</div>
                 <div className="text-2xl font-bold text-[hsl(var(--traffic-green))]">{currentScenario.monthlyRevenue}</div>
               </div>
               <YouthScenarioPDFExport scenario={currentScenario} />
@@ -469,7 +469,7 @@ export function YouthProviderScenarios() {
                           {item.status === "completed" ? "Done" : item.status === "current" ? "In Progress" : "Planned"}
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-950 mt-1">{item.milestone}</p>
+                      <p className="text-sm text-foreground mt-1">{item.milestone}</p>
                     </div>
                   </div>
                 ))}
@@ -507,7 +507,7 @@ export function YouthProviderScenarios() {
                       </div>
                       <Progress value={(currentScenario.youthServed / currentScenario.application.capacitySlots) * 100} className="h-2" />
                     </div>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Currently serving {currentScenario.youthServed} of {currentScenario.application.capacitySlots} capacity slots 
                       ({Math.round((currentScenario.youthServed / currentScenario.application.capacitySlots) * 100)}% occupancy).
                       At full capacity, monthly revenue could reach ${

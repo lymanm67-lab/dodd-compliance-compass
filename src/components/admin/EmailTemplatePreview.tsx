@@ -368,7 +368,7 @@ export default function EmailTemplatePreview() {
                 <MousePointer className="w-4 h-4" />
                 Tracked Elements
               </h4>
-              <ul className="text-sm text-gray-950 space-y-1">
+              <ul className="text-sm text-foreground space-y-1">
                 <li>• Open tracking pixel (invisible 1x1 GIF)</li>
                 <li>• CTA button clicks with UTM parameters</li>
                 <li>• Unsubscribe link in footer</li>

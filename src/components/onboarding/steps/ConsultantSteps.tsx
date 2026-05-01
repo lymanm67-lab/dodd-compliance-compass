@@ -19,7 +19,7 @@ export function PracticeInfoStep({ formData, updateFormData }: StepProps) {
           </div>
           <h3 className="text-lg font-semibold text-foreground">Tell us about your practice</h3>
         </div>
-        <p className="text-sm text-gray-950">
+        <p className="text-sm text-foreground">
           Basic information about your consulting business
         </p>
       </div>
@@ -98,7 +98,7 @@ export function ConsultingFocusStep({ formData, updateFormData }: StepProps) {
           </div>
           <h3 className="text-lg font-semibold text-foreground">Your Consulting Focus</h3>
         </div>
-        <p className="text-sm text-gray-950">
+        <p className="text-sm text-foreground">
           Help us tailor the dashboard to your practice
         </p>
       </div>

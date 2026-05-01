@@ -278,7 +278,7 @@ export default function LifeCoursePage() {
             </div>
             <div>
               <h1 className="text-lg sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Charting the LifeCourse</h1>
-              <p className="text-xs sm:text-sm text-gray-950">Person-Centered Framework</p>
+              <p className="text-xs sm:text-sm text-foreground">Person-Centered Framework</p>
             </div>
           </div>
           
@@ -341,7 +341,7 @@ export default function LifeCoursePage() {
                           </h4>
                           <ul className="space-y-1">
                             {domain.questions.map((q, idx) => (
-                              <li key={idx} className="text-sm text-gray-950">• {q}</li>
+                              <li key={idx} className="text-sm text-foreground">• {q}</li>
                             ))}
                           </ul>
                         </div>
@@ -352,7 +352,7 @@ export default function LifeCoursePage() {
                           </h4>
                           <ul className="space-y-1">
                             {domain.examples.map((ex, idx) => (
-                              <li key={idx} className="text-sm text-gray-950">• {ex}</li>
+                              <li key={idx} className="text-sm text-foreground">• {ex}</li>
                             ))}
                           </ul>
                         </div>
@@ -369,7 +369,7 @@ export default function LifeCoursePage() {
                   <Info className="h-5 w-5 text-muted-foreground mt-0.5" />
                   <div>
                     <h4 className="font-semibold mb-1">Integrated Support Star</h4>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       For each life domain, consider three types of supports: <strong>Personal/Family</strong> (natural supports), 
                       <strong> Community</strong> (generic resources available to everyone), and <strong>Paid Services</strong> 
                       (DD-specific services). The goal is to build an integrated network of supports.
@@ -454,7 +454,7 @@ export default function LifeCoursePage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-gray-950">{tool.description}</p>
+                      <p className="text-sm text-foreground">{tool.description}</p>
                     </CardContent>
                   </Card>
                 );
@@ -505,7 +505,7 @@ export default function LifeCoursePage() {
               <AccordionItem value="isp">
                 <AccordionTrigger>Individual Service Plan (ISP)</AccordionTrigger>
                 <AccordionContent className="space-y-2">
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     The ISP process incorporates LifeCourse principles by:
                   </p>
                   <ul className="text-sm space-y-1">
@@ -520,7 +520,7 @@ export default function LifeCoursePage() {
               <AccordionItem value="waiver">
                 <AccordionTrigger>Waiver Services Alignment</AccordionTrigger>
                 <AccordionContent className="space-y-2">
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Ohio's waivers are designed to support all life domains:
                   </p>
                   <ul className="text-sm space-y-1">
@@ -537,7 +537,7 @@ export default function LifeCoursePage() {
               <AccordionItem value="provider">
                 <AccordionTrigger>Provider Expectations</AccordionTrigger>
                 <AccordionContent className="space-y-2">
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     DODD expects providers to embrace LifeCourse principles:
                   </p>
                   <ul className="text-sm space-y-1">
@@ -553,7 +553,7 @@ export default function LifeCoursePage() {
               <AccordionItem value="training">
                 <AccordionTrigger>Training Requirements</AccordionTrigger>
                 <AccordionContent className="space-y-2">
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     DSPs and supervisors should understand LifeCourse concepts:
                   </p>
                   <ul className="text-sm space-y-1">

@@ -440,7 +440,7 @@ export default function CertificationTrackerPage() {
             <div className="mb-4 p-3 rounded-lg border bg-muted/30 border-border flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 min-w-0">
                 <FlaskConical className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                <span className="text-sm text-gray-950 truncate">
+                <span className="text-sm text-foreground truncate">
                   Enable demo mode to see sample staff certifications
                 </span>
               </div>
@@ -554,7 +554,7 @@ export default function CertificationTrackerPage() {
                           <CardTitle>
                             {selectedStaff.first_name} {selectedStaff.last_name}
                           </CardTitle>
-                          <p className="text-sm text-gray-950">
+                          <p className="text-sm text-foreground">
                             {selectedStaff.position || "No position set"}
                           </p>
                         </div>
@@ -645,7 +645,7 @@ export default function CertificationTrackerPage() {
                         <div key={certType.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-muted/50 gap-2">
                           <div className="min-w-0 flex-shrink">
                             <p className="font-medium text-foreground truncate" title={certType.name}>{certType.name}</p>
-                            <p className="text-sm text-gray-950">
+                            <p className="text-sm text-foreground">
                               {certType.is_required ? "Required" : "Optional"} • {certType.validity_months} months validity
                             </p>
                           </div>
@@ -693,10 +693,10 @@ export default function CertificationTrackerPage() {
                     <CardContent className="space-y-4">
                       <div className="p-4 rounded-lg bg-muted/50">
                         <h4 className="font-medium text-foreground mb-2">Email Notifications</h4>
-                        <p className="text-sm text-gray-950 mb-3">
+                        <p className="text-sm text-foreground mb-3">
                           Automated email alerts are sent daily at 8 AM for:
                         </p>
-                        <ul className="text-sm text-gray-950 space-y-1">
+                        <ul className="text-sm text-foreground space-y-1">
                           <li>• Certifications expiring within 30 days</li>
                           <li>• Training completions expiring within 30 days</li>
                           <li>• Items expired within the last 7 days</li>
@@ -705,7 +705,7 @@ export default function CertificationTrackerPage() {
                       
                       <div className="p-4 rounded-lg bg-muted/50">
                         <h4 className="font-medium text-foreground mb-2">Weekly Digest</h4>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           A compliance summary email is sent every Monday with all upcoming expirations and training opportunities.
                         </p>
                       </div>

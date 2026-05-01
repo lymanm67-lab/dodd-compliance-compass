@@ -543,7 +543,7 @@ export default function PathwayPage() {
                         <p className="text-sm font-semibold text-foreground mb-2">
                           How to complete “Open Command Center”
                         </p>
-                        <ol className="list-decimal list-inside space-y-1 text-sm text-gray-950">
+                        <ol className="list-decimal list-inside space-y-1 text-sm text-foreground">
                           <li>Click <span className="font-medium text-foreground">Open Command Center</span> above (or use the sidebar). Visiting the page once marks this step done.</li>
                           <li>On the Command Center, scan the <span className="font-medium text-foreground">Overview</span> tab — review your Survival Index, cash reserves, and open alerts.</li>
                           <li>Open the <span className="font-medium text-foreground">Operations</span> tab and check today's shifts, EVV exceptions, and pending tasks.</li>

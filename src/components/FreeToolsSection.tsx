@@ -160,7 +160,7 @@ export function FreeToolsSection() {
                             {tool.highlight}
                           </Badge>
                         </div>
-                        <p className="text-sm text-gray-950 line-clamp-2">
+                        <p className="text-sm text-foreground line-clamp-2">
                           {tool.description}
                         </p>
                       </div>

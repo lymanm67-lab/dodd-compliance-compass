@@ -15,7 +15,7 @@ export function TermsPage() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">Terms of Use</h1>
-              <p className="text-xs sm:text-sm text-gray-950">Last updated: {currentYear}</p>
+              <p className="text-xs sm:text-sm text-foreground">Last updated: {currentYear}</p>
             </div>
           </div>
 
@@ -97,7 +97,7 @@ export function TermsPage() {
               </p>
 
               <div className="mt-8 p-4 bg-muted rounded-lg">
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   © {currentYear} Focused Driven Compliance Advisors, LLC. All rights reserved.
                 </p>
               </div>
@@ -120,7 +120,7 @@ export function PrivacyPage() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">Privacy Policy</h1>
-              <p className="text-xs sm:text-sm text-gray-950">Effective Date: February 16, 2026 | Last Updated: February 16, 2026</p>
+              <p className="text-xs sm:text-sm text-foreground">Effective Date: February 16, 2026 | Last Updated: February 16, 2026</p>
             </div>
           </div>
 
@@ -268,7 +268,7 @@ export function PrivacyPage() {
               </ul>
 
               <div className="mt-8 p-4 bg-muted rounded-lg">
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   © {currentYear} Focused Driven Compliance Advisors, LLC. All rights reserved.
                 </p>
               </div>
@@ -291,7 +291,7 @@ export function DisclaimerPage() {
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">Disclaimer</h1>
-              <p className="text-xs sm:text-sm text-gray-950">Last updated: {currentYear}</p>
+              <p className="text-xs sm:text-sm text-foreground">Last updated: {currentYear}</p>
             </div>
           </div>
 
@@ -363,7 +363,7 @@ export function DisclaimerPage() {
               </div>
 
               <div className="mt-4 p-4 bg-muted rounded-lg">
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   © {currentYear} Focused Driven Compliance Advisors, LLC. All rights reserved.
                 </p>
               </div>

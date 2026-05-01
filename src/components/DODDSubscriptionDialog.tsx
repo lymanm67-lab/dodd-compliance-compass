@@ -173,7 +173,7 @@ export function DODDSubscriptionDialog() {
             <div className="flex items-center justify-between p-4 rounded-lg bg-muted/50">
               <div>
                 <Label className="font-medium">Notify me of all changes</Label>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Get alerts for every new DODD update
                 </p>
               </div>
@@ -188,7 +188,7 @@ export function DODDSubscriptionDialog() {
                 {/* Impact Levels */}
                 <div className="space-y-3">
                   <Label className="font-medium">Impact Levels</Label>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Select which severity levels to monitor
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -213,7 +213,7 @@ export function DODDSubscriptionDialog() {
                 {/* Affected Areas */}
                 <div className="space-y-3">
                   <Label className="font-medium">Affected Areas</Label>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Select topics you want to track
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -293,7 +293,7 @@ export function DODDSubscriptionDialog() {
                       <Label htmlFor={option.value} className="font-medium cursor-pointer">
                         {option.label}
                       </Label>
-                      <p className="text-sm text-gray-950">{option.description}</p>
+                      <p className="text-sm text-foreground">{option.description}</p>
                     </div>
                   </div>
                 ))}

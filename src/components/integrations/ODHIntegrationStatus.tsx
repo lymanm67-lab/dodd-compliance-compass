@@ -104,7 +104,7 @@ export default function ODHIntegrationStatus() {
         <div className="p-3 bg-muted/50 rounded-lg">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">Overall Integration Progress</span>
-            <span className="text-sm text-gray-950">{overallProgress}%</span>
+            <span className="text-sm text-foreground">{overallProgress}%</span>
           </div>
           <Progress value={overallProgress} className="h-2" />
         </div>
@@ -129,7 +129,7 @@ export default function ODHIntegrationStatus() {
                       {config.label}
                     </Badge>
                   </div>
-                  <p className="text-sm text-gray-950 mb-2">{module.description}</p>
+                  <p className="text-sm text-foreground mb-2">{module.description}</p>
                   {module.status !== "live" && (
                     <div className="flex items-center gap-4">
                       <Progress value={module.progress} className="flex-1 h-1.5" />

@@ -696,7 +696,7 @@ export default function CoachingRoomPage() {
                     <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <FileText className="h-4 w-4 text-indigo-500" />
                     </div>
-                    <p className="text-sm text-gray-950 leading-relaxed">{session.description}</p>
+                    <p className="text-sm text-foreground leading-relaxed">{session.description}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -736,7 +736,7 @@ export default function CoachingRoomPage() {
                             </div>
                           </AccordionTrigger>
                           <AccordionContent className="pb-4 pt-0 pl-10">
-                            <div className="bg-gradient-to-br from-muted/80 to-muted/40 rounded-lg p-4 text-sm text-gray-950 border border-border/50">
+                            <div className="bg-gradient-to-br from-muted/80 to-muted/40 rounded-lg p-4 text-sm text-foreground border border-border/50">
                               <p className="font-medium text-foreground text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                 <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
                                 Coaching Note
@@ -792,7 +792,7 @@ export default function CoachingRoomPage() {
                     {sessionNote?.coach_feedback ? (
                       <p className="text-sm whitespace-pre-wrap">{sessionNote.coach_feedback}</p>
                     ) : (
-                      <p className="text-sm text-gray-950 italic flex items-center gap-2">
+                      <p className="text-sm text-foreground italic flex items-center gap-2">
                         <MessageSquare className="h-4 w-4" /> No feedback yet. Your coach will add notes during or after the session.
                       </p>
                     )}
@@ -830,7 +830,7 @@ export default function CoachingRoomPage() {
                     {sessionNote?.notes ? (
                       <p className="text-sm whitespace-pre-wrap">{sessionNote.notes}</p>
                     ) : (
-                      <p className="text-sm text-gray-950 italic flex items-center gap-2">
+                      <p className="text-sm text-foreground italic flex items-center gap-2">
                         <BookOpen className="h-4 w-4" /> Client hasn't added notes yet.
                       </p>
                     )}

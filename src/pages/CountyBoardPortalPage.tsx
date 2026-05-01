@@ -357,7 +357,7 @@ export default function CountyBoardPortalPage() {
                           </Badge>
                         ))}
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <MapPin className="h-4 w-4" />
                         {provider.counties.join(", ")} Counties
                       </div>
@@ -444,7 +444,7 @@ export default function CountyBoardPortalPage() {
                 <div className="space-y-3">
                   <div className="text-center">
                     <div className="text-3xl font-bold text-primary">12,745</div>
-                    <div className="text-sm text-gray-950">Individuals via Partners</div>
+                    <div className="text-sm text-foreground">Individuals via Partners</div>
                   </div>
                   <div className="text-center pt-2 border-t">
                     <div className="text-lg font-semibold">247</div>
@@ -466,21 +466,21 @@ export default function CountyBoardPortalPage() {
                   <CheckCircle2 className="h-6 w-6 text-green-600" />
                   <div>
                     <h4 className="font-semibold">Q1 2026: Franklin County</h4>
-                    <p className="text-sm text-gray-950">Pilot partnership with largest Ohio county board</p>
+                    <p className="text-sm text-foreground">Pilot partnership with largest Ohio county board</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
                   <Clock className="h-6 w-6 text-blue-600" />
                   <div>
                     <h4 className="font-semibold">Q2 2026: Northeast Region</h4>
-                    <p className="text-sm text-gray-950">Expand to Cuyahoga, Summit, and Lake counties</p>
+                    <p className="text-sm text-foreground">Expand to Cuyahoga, Summit, and Lake counties</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 p-4 rounded-lg border">
                   <Clock className="h-6 w-6 text-muted-foreground" />
                   <div>
                     <h4 className="font-semibold">Q3-Q4 2026: Statewide</h4>
-                    <p className="text-sm text-gray-950">Roll out to remaining 80+ county boards</p>
+                    <p className="text-sm text-foreground">Roll out to remaining 80+ county boards</p>
                   </div>
                 </div>
               </div>

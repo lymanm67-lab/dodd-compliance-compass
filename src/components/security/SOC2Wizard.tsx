@@ -197,7 +197,7 @@ export function SOC2Wizard({ open, onOpenChange, onComplete }: SOC2WizardProps) 
               <div>
                 <Badge variant="outline" className="mb-1">{current.category}</Badge>
                 <h3 className="text-lg font-bold">{current.id} — {current.name}</h3>
-                <p className="text-sm text-gray-950 mt-1">{current.description}</p>
+                <p className="text-sm text-foreground mt-1">{current.description}</p>
               </div>
             </div>
 
@@ -225,7 +225,7 @@ export function SOC2Wizard({ open, onOpenChange, onComplete }: SOC2WizardProps) 
               <p className="font-semibold text-sm mb-2 flex items-center gap-1">
                 <FileText className="h-4 w-4" /> Test steps
               </p>
-              <ol className="list-decimal list-inside space-y-1 text-sm text-gray-950">
+              <ol className="list-decimal list-inside space-y-1 text-sm text-foreground">
                 {current.testSteps.map((s, i) => <li key={i}>{s}</li>)}
               </ol>
             </div>
@@ -233,7 +233,7 @@ export function SOC2Wizard({ open, onOpenChange, onComplete }: SOC2WizardProps) 
             {/* Evidence required */}
             <div className="rounded-lg border p-3">
               <p className="font-semibold text-sm mb-2">Evidence required</p>
-              <ul className="list-disc list-inside space-y-1 text-sm text-gray-950">
+              <ul className="list-disc list-inside space-y-1 text-sm text-foreground">
                 {current.evidenceRequired.map((s, i) => <li key={i}>{s}</li>)}
               </ul>
             </div>

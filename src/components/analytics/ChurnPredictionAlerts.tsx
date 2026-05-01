@@ -176,7 +176,7 @@ export function ChurnPredictionAlerts() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 text-sm text-gray-950">
+              <div className="flex items-center gap-4 text-sm text-foreground">
                 <div className="flex items-center gap-1">
                   <Clock className="h-4 w-4" />
                   {prediction.days_since_activity} days inactive
@@ -203,7 +203,7 @@ export function ChurnPredictionAlerts() {
                     </h4>
                     <div className="space-y-1">
                       {prediction.risk_factors.map((factor, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-sm text-gray-950">
+                        <div key={idx} className="flex items-center gap-2 text-sm text-foreground">
                           <XCircle className="h-3 w-3 text-red-500" />
                           {factor}
                         </div>

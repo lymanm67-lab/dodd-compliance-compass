@@ -343,7 +343,7 @@ export function DenialPreventionAlerts() {
                   </AccordionTrigger>
                   <AccordionContent className="px-3 pb-3">
                     <div className="space-y-3 ml-6">
-                      <p className="text-sm text-gray-950">{alert.description}</p>
+                      <p className="text-sm text-foreground">{alert.description}</p>
 
                       {alert.deadline && (
                         <div className="flex items-center gap-1.5 text-xs text-red-600 font-medium">

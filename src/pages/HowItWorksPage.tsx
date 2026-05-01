@@ -91,7 +91,7 @@ export default function HowItWorksPage() {
                     <h3 className="text-lg font-semibold text-foreground mt-2 mb-2">
                       {step.title}
                     </h3>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       {step.description}
                     </p>
                   </CardContent>
@@ -142,7 +142,7 @@ export default function HowItWorksPage() {
                         {domain.scaleKey.charAt(0)}
                       </span>
                       <h3 className="text-lg font-semibold text-foreground mt-1">{domain.scaleKey}</h3>
-                      <p className="text-sm text-gray-950 mt-2 leading-relaxed">
+                      <p className="text-sm text-foreground mt-2 leading-relaxed">
                         {domain.description}
                       </p>
                     </CardContent>
@@ -165,7 +165,7 @@ export default function HowItWorksPage() {
                         <h4 className="font-semibold text-foreground mb-1">
                           {domain.scaleKey}
                         </h4>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           {domain.description}
                         </p>
                       </div>

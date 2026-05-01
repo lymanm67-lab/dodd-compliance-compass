@@ -261,7 +261,7 @@ export function MCOEnrollmentTracker() {
         <div className="mb-6 p-4 rounded-lg bg-muted/50">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">Overall Credentialing Progress</span>
-            <span className="text-sm text-gray-950">
+            <span className="text-sm text-foreground">
               {enrollments.filter(e => e.status === "approved").length} of {mcoOptions.length} MCOs
             </span>
           </div>
@@ -366,7 +366,7 @@ export function MCOEnrollmentTracker() {
         {/* Quick Add Suggestions */}
         {enrollments.length < mcoOptions.length && (
           <div className="mt-6 pt-4 border-t">
-            <p className="text-sm text-gray-950 mb-3">MCOs not yet tracked:</p>
+            <p className="text-sm text-foreground mb-3">MCOs not yet tracked:</p>
             <div className="flex flex-wrap gap-2">
               {mcoOptions
                 .filter(mco => !enrollments.some(e => e.mcoName === mco.name))

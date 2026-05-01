@@ -154,7 +154,7 @@ export default function BillableServicesPage() {
                   <Lightbulb className="w-4 h-4 text-primary" />
                   Example: Finding a New Billable Service
                 </h4>
-                <div className="flex items-center gap-2 text-sm text-gray-950 flex-wrap">
+                <div className="flex items-center gap-2 text-sm text-foreground flex-wrap">
                   <Badge variant="outline">Browse "Financial" category</Badge>
                   <ArrowRight className="w-3 h-3" />
                   <Badge variant="outline">Find "Money Management"</Badge>

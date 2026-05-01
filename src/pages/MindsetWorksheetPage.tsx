@@ -74,7 +74,7 @@ export default function MindsetWorksheetPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
-              <p className="text-sm text-gray-950 mb-6 print:text-black">
+              <p className="text-sm text-foreground mb-6 print:text-black">
                 Reflect on each element of the I CAN'T cycle. Where does this show up in your leadership or daily work?
               </p>
               <div className="space-y-6">
@@ -86,7 +86,7 @@ export default function MindsetWorksheetPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold">{item.word}</h4>
-                        <p className="text-sm text-gray-950 print:text-gray-600">{item.prompt}</p>
+                        <p className="text-sm text-foreground print:text-gray-600">{item.prompt}</p>
                       </div>
                     </div>
                     <div className="ml-13 mt-3">
@@ -117,7 +117,7 @@ export default function MindsetWorksheetPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
-              <p className="text-sm text-gray-950 mb-6 print:text-black">
+              <p className="text-sm text-foreground mb-6 print:text-black">
                 For each I WILL element, write a specific commitment or action you will take.
               </p>
               <div className="space-y-6">
@@ -129,7 +129,7 @@ export default function MindsetWorksheetPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold">{item.word}</h4>
-                        <p className="text-sm text-gray-950 print:text-gray-600">{item.prompt}</p>
+                        <p className="text-sm text-foreground print:text-gray-600">{item.prompt}</p>
                       </div>
                     </div>
                     <div className="ml-13 mt-3">

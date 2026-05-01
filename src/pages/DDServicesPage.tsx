@@ -336,7 +336,7 @@ export default function DDServicesPage() {
                 </div>
                 <div>
                   <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">DD Services Guide</h1>
-                  <p className="text-xs sm:text-sm text-gray-950">Waivers, Billables & LifeCourse</p>
+                  <p className="text-xs sm:text-sm text-foreground">Waivers, Billables & LifeCourse</p>
                 </div>
               </div>
               
@@ -404,7 +404,7 @@ export default function DDServicesPage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-gray-950">{waiver.description}</p>
+                      <p className="text-sm text-foreground">{waiver.description}</p>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -445,7 +445,7 @@ export default function DDServicesPage() {
                           <span className="text-3xl">{category.icon}</span>
                           <div>
                             <h3 className="font-semibold">{category.name}</h3>
-                            <p className="text-sm text-gray-950">{category.services} services</p>
+                            <p className="text-sm text-foreground">{category.services} services</p>
                           </div>
                         </div>
                       </CardContent>
@@ -532,7 +532,7 @@ export default function DDServicesPage() {
                         </h4>
                         <ul className="space-y-1">
                           {domain.questions.map((q, qIdx) => (
-                            <li key={qIdx} className="text-sm text-gray-950 flex items-start gap-2">
+                            <li key={qIdx} className="text-sm text-foreground flex items-start gap-2">
                               <span className="text-primary">•</span> {q}
                             </li>
                           ))}
@@ -547,7 +547,7 @@ export default function DDServicesPage() {
                         </h4>
                         <ul className="space-y-1">
                           {domain.examples.map((ex, exIdx) => (
-                            <li key={exIdx} className="text-sm text-gray-950 flex items-start gap-2">
+                            <li key={exIdx} className="text-sm text-foreground flex items-start gap-2">
                               <span className="text-emerald-500">•</span> {ex}
                             </li>
                           ))}

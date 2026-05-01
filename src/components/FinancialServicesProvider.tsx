@@ -244,7 +244,7 @@ export function FinancialServicesProvider() {
             <CardContent className="pt-6">
               <stat.icon className="h-8 w-8 mx-auto mb-2 text-primary" />
               <div className="text-2xl font-bold text-primary">{stat.value}</div>
-              <div className="text-sm text-gray-950">{stat.label}</div>
+              <div className="text-sm text-foreground">{stat.label}</div>
               <div className="text-xs text-muted-foreground">{stat.desc}</div>
             </CardContent>
           </Card>
@@ -277,7 +277,7 @@ export function FinancialServicesProvider() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold">{service.name}</h3>
-                      <p className="text-sm text-gray-950">{service.description}</p>
+                      <p className="text-sm text-foreground">{service.description}</p>
                     </div>
                     <Badge variant="outline" className="hidden md:inline-flex shrink-0">
                       {service.revenue}
@@ -301,7 +301,7 @@ export function FinancialServicesProvider() {
                         </h4>
                         <ul className="space-y-1">
                           {service.requirements.map((req, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                            <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                               <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
                               {req}
                             </li>
@@ -315,7 +315,7 @@ export function FinancialServicesProvider() {
                         </h4>
                         <ul className="space-y-1">
                           {service.services.map((svc, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                            <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                               <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
                               {svc}
                             </li>
@@ -339,7 +339,7 @@ export function FinancialServicesProvider() {
                       <h4 className="font-semibold mb-2 text-primary">💡 Pro Tips</h4>
                       <ul className="space-y-1">
                         {service.tips.map((tip, i) => (
-                          <li key={i} className="text-sm text-gray-950 flex items-start gap-2">
+                          <li key={i} className="text-sm text-foreground flex items-start gap-2">
                             <span className="text-primary">•</span> {tip}
                           </li>
                         ))}
@@ -369,7 +369,7 @@ export function FinancialServicesProvider() {
             {TECH_MONITORING_SERVICES.map((service, i) => (
               <div key={i} className="p-4 rounded-lg bg-background border">
                 <h4 className="font-semibold mb-2">{service.name}</h4>
-                <p className="text-sm text-gray-950 mb-3">{service.description}</p>
+                <p className="text-sm text-foreground mb-3">{service.description}</p>
                 <div className="p-2 rounded bg-[hsl(var(--traffic-green))]/10 text-sm mb-2">
                   <strong className="text-[hsl(var(--traffic-green))]">Funding:</strong>{" "}
                   <span className="text-muted-foreground">{service.funding}</span>

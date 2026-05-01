@@ -202,7 +202,7 @@ export function VideoUploadEditor() {
               className="border-2 border-dashed rounded-lg p-8 text-center cursor-pointer hover:border-primary/50 transition-colors"
             >
               <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-              <p className="text-sm text-gray-950">Click to upload a video (MP4, WebM, MOV)</p>
+              <p className="text-sm text-foreground">Click to upload a video (MP4, WebM, MOV)</p>
               <p className="text-xs text-muted-foreground mt-1">Max 100MB</p>
             </div>
           )}
@@ -246,7 +246,7 @@ export function VideoUploadEditor() {
             </CardTitle>
             {videos.length > 0 && connection.connected && (
               <div className="flex items-center gap-2">
-                <Label htmlFor="bulk-mode" className="text-sm text-gray-950 cursor-pointer">
+                <Label htmlFor="bulk-mode" className="text-sm text-foreground cursor-pointer">
                   Bulk Upload
                 </Label>
                 <Switch

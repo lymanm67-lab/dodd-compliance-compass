@@ -1253,19 +1253,19 @@ export default function UserGuidePage() {
                 )} />
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-3 space-y-2">
-                <div className="flex items-center gap-2 text-sm text-gray-950">
+                <div className="flex items-center gap-2 text-sm text-foreground">
                   <Check className="h-4 w-4 text-accent" />
                   <span>User names anonymized</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-950">
+                <div className="flex items-center gap-2 text-sm text-foreground">
                   <Check className="h-4 w-4 text-accent" />
                   <span>Email addresses hidden</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-950">
+                <div className="flex items-center gap-2 text-sm text-foreground">
                   <Check className="h-4 w-4 text-accent" />
                   <span>Curated testimonials shown</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-950">
+                <div className="flex items-center gap-2 text-sm text-foreground">
                   <Check className="h-4 w-4 text-accent" />
                   <span>Polished statistics displayed</span>
                 </div>
@@ -1543,7 +1543,7 @@ export default function UserGuidePage() {
                           </div>
                         </CardHeader>
                         <CardContent>
-                          <p className="text-sm text-gray-950 mb-3">{item.description}</p>
+                          <p className="text-sm text-foreground mb-3">{item.description}</p>
                           <div className="flex items-center justify-between">
                             <Button variant="ghost" size="sm" className="gap-1 text-primary">
                               Learn More <ArrowRight className="h-3.5 w-3.5" />
@@ -1720,7 +1720,7 @@ export default function UserGuidePage() {
                             <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium shrink-0">
                               {i + 1}
                             </span>
-                            <span className="text-sm text-gray-950">{step}</span>
+                            <span className="text-sm text-foreground">{step}</span>
                           </li>
                         ))}
                       </ol>
@@ -1740,7 +1740,7 @@ export default function UserGuidePage() {
                         {currentItem?.tips.map((tip, i) => (
                           <li key={i} className="flex gap-3">
                             <span className="text-accent">💡</span>
-                            <span className="text-sm text-gray-950">{tip}</span>
+                            <span className="text-sm text-foreground">{tip}</span>
                           </li>
                         ))}
                       </ul>
@@ -1752,7 +1752,7 @@ export default function UserGuidePage() {
                 <Card className="bg-primary/5 border-primary/20">
                   <CardContent className="py-4">
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         Ready to try this feature?
                       </p>
                       <div className="flex items-center gap-3">

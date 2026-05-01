@@ -477,7 +477,7 @@ export default function ProgressAnalyticsPage() {
                   <AlertTriangle className="h-5 w-5 text-traffic-yellow flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-medium">Training Expiring Soon</p>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       {metrics.trainingExpiring} training record(s) will expire within 30 days. 
                       Schedule renewals to maintain compliance.
                     </p>
@@ -490,7 +490,7 @@ export default function ProgressAnalyticsPage() {
                   <Target className="h-5 w-5 text-blue-500 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-medium">Complete Site Prep Checklist</p>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Your site prep is at {metrics.sitePrepProgress}%. Complete remaining items 
                       to be fully prepared for your next review.
                     </p>
@@ -503,7 +503,7 @@ export default function ProgressAnalyticsPage() {
                   <Flame className="h-5 w-5 text-orange-500 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-medium">Start Your Journal Streak</p>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Daily mindset journaling builds leadership habits. 
                       Start today to transform from I CAN'T™ to I WILL™.
                     </p>
@@ -516,7 +516,7 @@ export default function ProgressAnalyticsPage() {
                   <CheckCircle2 className="h-5 w-5 text-[hsl(var(--traffic-green))] flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="font-medium">Great Progress!</p>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Your overall compliance score is excellent. Keep up the great work 
                       and continue to maintain your high standards.
                     </p>

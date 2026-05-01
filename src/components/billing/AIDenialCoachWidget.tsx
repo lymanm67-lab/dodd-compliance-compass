@@ -110,7 +110,7 @@ export function AIDenialCoachWidget() {
         {!insights ? (
           <div className="text-center py-4">
             <TrendingDown className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-            <p className="text-sm text-gray-950 mb-3">
+            <p className="text-sm text-foreground mb-3">
               Analyze denial patterns and get AI-powered recovery recommendations
             </p>
             <Button onClick={analyzePatterns} disabled={loading} size="sm">

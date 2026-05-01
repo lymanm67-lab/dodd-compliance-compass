@@ -628,7 +628,7 @@ function AdminBrandPresets() {
                 </Button>
               </div>
             ))}
-            {presets.length === 0 && <p className="text-sm text-gray-950 text-center py-4">No presets yet.</p>}
+            {presets.length === 0 && <p className="text-sm text-foreground text-center py-4">No presets yet.</p>}
           </div>
         )}
       </CardContent>
@@ -749,7 +749,7 @@ function AdminContentCards() {
                 {c.scripture_ref && <p className="text-xs font-medium text-primary">{c.scripture_ref}</p>}
               </div>
             ))}
-            {cards.length === 0 && <p className="text-sm text-gray-950 text-center py-4">No content cards yet.</p>}
+            {cards.length === 0 && <p className="text-sm text-foreground text-center py-4">No content cards yet.</p>}
           </div>
         )}
       </CardContent>
@@ -862,7 +862,7 @@ export default function VideoWorkerPage() {
         />
         {hasScriptAccess && (
           <div className="text-center max-w-md">
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               Your plan includes <strong>Video Script Generation</strong>. Upgrade to Enterprise for the full video production suite.
             </p>
           </div>

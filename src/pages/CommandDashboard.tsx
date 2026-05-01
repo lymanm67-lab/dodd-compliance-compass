@@ -453,7 +453,7 @@ export default function CommandDashboard() {
                                 <span className="truncate">Your FocusOS Snapshot</span>
                               </CardTitle>
                               {formattedSnapshotDate && (
-                                <p className="text-sm text-gray-950 mt-1">Taken on {formattedSnapshotDate}</p>
+                                <p className="text-sm text-foreground mt-1">Taken on {formattedSnapshotDate}</p>
                               )}
                             </div>
                             <div className="flex items-center justify-center gap-1.5">
@@ -493,7 +493,7 @@ export default function CommandDashboard() {
                               );
                             })}
                           </div>
-                          <p className="text-sm text-gray-950">
+                          <p className="text-sm text-foreground">
                             <AlertTriangle className="h-4 w-4 inline mr-1" />
                             This is a conversation starter, not a formal audit.
                           </p>

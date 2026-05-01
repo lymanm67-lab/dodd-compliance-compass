@@ -441,7 +441,7 @@ export function AIAssistant({ context, onReportGenerated }: AIAssistantProps) {
             {recommendations.length === 0 ? (
               <div className="text-center py-8">
                 <Lightbulb className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                <p className="text-sm text-gray-950 mb-4">
+                <p className="text-sm text-foreground mb-4">
                   Get AI-powered recommendations based on your current compliance status.
                 </p>
                 <Button

@@ -377,7 +377,7 @@ export function YouthEligibilityChecker() {
                               </Badge>
                               <span className="font-semibold">{program.name}</span>
                             </div>
-                            <p className="text-sm text-gray-950 mb-3">{program.description}</p>
+                            <p className="text-sm text-foreground mb-3">{program.description}</p>
                             <div className="space-y-1">
                               {result.reasons.map((reason, i) => (
                                 <p key={i} className="text-xs">{reason}</p>

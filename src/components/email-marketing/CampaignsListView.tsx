@@ -38,7 +38,7 @@ export function CampaignsListView({
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-lg font-bold">Campaigns</h2>
-          <p className="text-sm text-gray-950">{campaigns.length} total campaigns</p>
+          <p className="text-sm text-foreground">{campaigns.length} total campaigns</p>
         </div>
         <Button size="sm" onClick={onNewCampaign}>
           <Plus className="h-4 w-4 mr-1" /> New Campaign

@@ -178,7 +178,7 @@ export function ROICalculator() {
             {/* Hero Savings */}
             <div className="text-center p-6 rounded-xl bg-gradient-to-r from-emerald-500/10 to-green-500/5 border">
               <PiggyBank className="h-12 w-12 text-emerald-600 mx-auto mb-3" />
-              <p className="text-sm text-gray-950 mb-1">Estimated Annual Savings</p>
+              <p className="text-sm text-foreground mb-1">Estimated Annual Savings</p>
               <p className="text-4xl font-bold text-emerald-600">
                 ${calculations.totalAnnualSavings.toLocaleString(undefined, { maximumFractionDigits: 0 })}
               </p>
@@ -212,7 +212,7 @@ export function ROICalculator() {
                   </div>
                   
                   {item.beforeHours > 0 && (
-                    <div className="flex items-center gap-4 text-sm text-gray-950">
+                    <div className="flex items-center gap-4 text-sm text-foreground">
                       <span className="line-through">{item.beforeHours} hrs/week</span>
                       <Zap className="h-4 w-4 text-amber-500" />
                       <span className="text-primary font-medium">{Math.round(item.afterHours)} hrs/week</span>
