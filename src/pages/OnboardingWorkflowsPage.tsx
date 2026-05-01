@@ -81,7 +81,7 @@ export default function OnboardingWorkflowsPage() {
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
             <UserPlus className="h-7 w-7 text-emerald-400" /> Employee Onboarding
           </h1>
-          <p className="text-muted-foreground mt-1">Task checklists, I-9/W-4 collection, new hire progress tracking</p>
+          <p className="text-gray-300 mt-1">Task checklists, I-9/W-4 collection, new hire progress tracking</p>
         </div>
         <Button className="gap-2"><Plus className="h-4 w-4" /> Start New Onboarding</Button>
       </div>
