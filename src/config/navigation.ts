@@ -122,6 +122,7 @@ export const navCategories: NavCategory[] = [
       { href: "/waiver-levels", label: "5. Waiver Levels Guide", icon: BookOpen, iconColor: "text-violet-400" },
       { href: "/compliance#ask-dodd", label: "6. Ask DODD", icon: Search, iconColor: "text-rose-400" },
       { href: "/demos", label: "7. Cinematic Demos", icon: PlayCircle, iconColor: "text-pink-400" },
+      { href: "/walkthroughs", label: "8. Role Walkthroughs", icon: GraduationCap, iconColor: "text-emerald-400" },
     ],
   },
   // ── SUSTAIN ────────────────────────────────────────

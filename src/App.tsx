@@ -108,6 +108,8 @@ const DayInTheLifeDemoPage = lazy(() => import("./pages/DayInTheLifeDemoPage"));
 const HowToUseFocusOSDemoPage = lazy(() => import("./pages/HowToUseFocusOSDemoPage"));
 const HiringLifecycleDemoPage = lazy(() => import("./pages/HiringLifecycleDemoPage"));
 const DemosHubPage = lazy(() => import("./pages/DemosHubPage"));
+const RoleWalkthroughsHubPage = lazy(() => import("./pages/RoleWalkthroughsHubPage"));
+const RoleWalkthroughPage = lazy(() => import("./pages/RoleWalkthroughPage"));
 import { DemoProvider } from "./contexts/DemoContext";
 import { ProviderSelectionProvider } from "./contexts/ProviderSelectionContext";
 import { PresentationProvider } from "./contexts/PresentationContext";
@@ -410,6 +412,8 @@ function AnimatedRoutes() {
                 <Route path="/calendar" element={<ComplianceCalendarPage />} />
                 <Route path="/demo-training" element={<DemoTrainingPage />} />
                 <Route path="/demos" element={<DemosHubPage />} />
+                <Route path="/walkthroughs" element={<RoleWalkthroughsHubPage />} />
+                <Route path="/walkthroughs/:roleId" element={<RoleWalkthroughPage />} />
                 <Route path="/demo/day-in-the-life" element={<DayInTheLifeDemoPage />} />
                 <Route path="/demo/how-to-use-focusos" element={<HowToUseFocusOSDemoPage />} />
                 <Route path="/demo/hiring-lifecycle" element={<HiringLifecycleDemoPage />} />
