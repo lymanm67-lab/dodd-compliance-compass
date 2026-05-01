@@ -27,6 +27,7 @@ import { StoryboardTimeline } from "@/components/video/storyboard/StoryboardTime
 import { StoryboardChat } from "@/components/video/storyboard/StoryboardChat";
 import { StudioTTSNavigation } from "@/components/video/StudioTTSNavigation";
 import { useStudioDemo, StudioDemoBanner, StudioDemoToggle } from "@/components/video/StudioDemoMode";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const COMPASS_TEMPLATES = [
   { value: "micro_training", label: "Micro Training (60-90s)" },
@@ -62,6 +63,7 @@ function StatusBadge({ status }: { status: string }) {
   const Icon = c.icon;
   return (
     <Badge variant={c.variant} className="gap-1">
+      <DemoDataBadge className="mb-4" />
       <Icon className={`h-3 w-3 ${status === "processing" ? "animate-spin" : ""}`} />
       {c.label}
     </Badge>
