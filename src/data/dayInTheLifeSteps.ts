@@ -163,3 +163,9 @@ const _rawSteps: DemoStep[] = [
     gradient: "from-slate-600 to-slate-800",
   },
 ];
+
+export const dayInTheLifeSteps: DemoStep[] = _rawSteps.map((s, i) => ({
+  ...s,
+  image: STEP_IMAGES[i],
+  accent: ACCENTS[i],
+}));
