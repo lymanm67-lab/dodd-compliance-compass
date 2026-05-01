@@ -1,3 +1,16 @@
+import img1 from "@/assets/day-life/sarah-01-morning.jpg";
+import img2 from "@/assets/day-life/sarah-02-staffing.jpg";
+import img3 from "@/assets/day-life/sarah-03-training.jpg";
+import img4 from "@/assets/day-life/sarah-04-incident.jpg";
+import img5 from "@/assets/day-life/sarah-05-careplan.jpg";
+import img6 from "@/assets/day-life/sarah-06-billing.jpg";
+import img7 from "@/assets/day-life/sarah-07-hiring.jpg";
+import img8 from "@/assets/day-life/sarah-08-financials.jpg";
+import img9 from "@/assets/day-life/sarah-09-audit.jpg";
+import img10 from "@/assets/day-life/sarah-10-endday.jpg";
+
+const STEP_IMAGES = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10];
+
 export interface DemoStep {
   id: string;
   time: string;
@@ -8,6 +21,8 @@ export interface DemoStep {
   route: string;
   icon: string;
   gradient: string;
+  image: string;
+  accent: string;
 }
 
 export const dayInTheLifeSteps: DemoStep[] = [
