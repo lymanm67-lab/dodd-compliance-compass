@@ -50,6 +50,11 @@ const _rawSteps: DemoStep[] = [
     route: "/dashboard",
     icon: "Sunrise",
     gradient: "from-amber-400 to-orange-500",
+    policyRefs: [
+      { code: "OAC 5123-2-06", title: "Provider compliance reviews — daily monitoring obligations", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-06" },
+      { code: "OAC 5123-17-02", title: "MUI/UI: agency review of overnight incident reports", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
+      { code: "DODD Policy", title: "Provider Compliance & Quality Assurance Standards" },
+    ],
   },
   {
     id: "staffing-shift",
