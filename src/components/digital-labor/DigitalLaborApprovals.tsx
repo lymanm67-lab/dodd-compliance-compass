@@ -97,7 +97,7 @@ export function DigitalLaborApprovals() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-semibold text-lg">Act with Approval</h2>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 AI suggests actions. You approve before anything happens.
               </p>
             </div>
@@ -129,7 +129,7 @@ export function DigitalLaborApprovals() {
           <CardContent className="py-12 text-center">
             <ShieldCheck className="h-10 w-10 mx-auto text-green-500 mb-3" />
             <p className="font-medium">No pending actions</p>
-            <p className="text-sm text-gray-950 mt-1">
+            <p className="text-sm text-foreground mt-1">
               Run an audit scan to generate AI-suggested actions for review.
             </p>
           </CardContent>

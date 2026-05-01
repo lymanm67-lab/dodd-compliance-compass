@@ -97,7 +97,7 @@ export function DemoShareDialog({ className }: DemoShareDialogProps) {
           {/* Current Scenario Info */}
           {scenario && (
             <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
-              <span className="text-sm text-gray-950">Current scenario:</span>
+              <span className="text-sm text-foreground">Current scenario:</span>
               <Badge variant="secondary">{scenarioLabels[scenario] || scenario}</Badge>
             </div>
           )}

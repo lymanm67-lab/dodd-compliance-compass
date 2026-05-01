@@ -112,7 +112,7 @@ export function WebinarPromoCard({ variant = "full", source = "landing", classNa
         <CardContent className="pt-6 text-center">
           <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
           <h3 className="font-bold text-lg mb-2">You're Registered!</h3>
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             Check your email for webinar details and add it to your calendar.
           </p>
           <Button 
@@ -176,7 +176,7 @@ export function WebinarPromoCard({ variant = "full", source = "landing", classNa
         <h3 className="font-bold text-xl mb-2">{campaign.name}</h3>
         
         {campaign.description && (
-          <p className="text-sm text-gray-950 mb-4">{campaign.description}</p>
+          <p className="text-sm text-foreground mb-4">{campaign.description}</p>
         )}
 
         {campaign.scheduled_date && (

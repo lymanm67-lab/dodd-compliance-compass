@@ -149,7 +149,7 @@ export default function CommunityForumPage() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold text-foreground">Provider Community</h1>
-                <p className="text-sm text-gray-950">Peer Q&A, resources & shared knowledge for Ohio I/DD providers</p>
+                <p className="text-sm text-foreground">Peer Q&A, resources & shared knowledge for Ohio I/DD providers</p>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">

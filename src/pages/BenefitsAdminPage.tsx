@@ -55,7 +55,7 @@ export default function BenefitsAdminPage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
+              <div className="flex items-center gap-2 text-sm text-foreground mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -82,7 +82,7 @@ export default function BenefitsAdminPage() {
                       <span className="font-semibold">{plan.name}</span>
                       <Badge variant="secondary">{plan.type}</Badge>
                     </div>
-                    <p className="text-sm text-gray-950">Carrier: {plan.carrier} · {plan.tier}</p>
+                    <p className="text-sm text-foreground">Carrier: {plan.carrier} · {plan.tier}</p>
                   </div>
                   <div className="grid grid-cols-3 gap-6 text-right">
                     <div><p className="text-xs text-muted-foreground">Employer</p><p className="font-medium">{fmt(plan.employerCost)}/mo</p></div>
@@ -150,7 +150,7 @@ export default function BenefitsAdminPage() {
                     {feed.status === "active" ? <CheckCircle className="h-5 w-5 text-emerald-400" /> : <AlertTriangle className="h-5 w-5 text-rose-400" />}
                     <div>
                       <p className="font-medium">{feed.carrier}</p>
-                      <p className="text-sm text-gray-950">Format: {feed.format} · Last sync: {feed.lastSync}</p>
+                      <p className="text-sm text-foreground">Format: {feed.format} · Last sync: {feed.lastSync}</p>
                     </div>
                   </div>
                   <div className="text-right">
@@ -174,15 +174,15 @@ export default function BenefitsAdminPage() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-4 rounded-lg bg-muted/30 text-center">
-                  <p className="text-sm text-gray-950">Enrollment Window</p>
+                  <p className="text-sm text-foreground">Enrollment Window</p>
                   <p className="font-semibold">Nov 1–30, 2026</p>
                 </div>
                 <div className="p-4 rounded-lg bg-muted/30 text-center">
-                  <p className="text-sm text-gray-950">Effective Date</p>
+                  <p className="text-sm text-foreground">Effective Date</p>
                   <p className="font-semibold">Jan 1, 2027</p>
                 </div>
                 <div className="p-4 rounded-lg bg-muted/30 text-center">
-                  <p className="text-sm text-gray-950">Status</p>
+                  <p className="text-sm text-foreground">Status</p>
                   <Badge className="bg-amber-500/20 text-amber-400">Upcoming</Badge>
                 </div>
               </div>

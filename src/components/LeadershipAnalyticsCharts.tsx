@@ -168,7 +168,7 @@ export function LeadershipAnalyticsCharts({ journalEntries, icantResponses }: Le
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Total Transformations</p>
+                <p className="text-sm text-foreground">Total Transformations</p>
                 <p className="text-2xl font-bold">{reflectionStats.total}</p>
               </div>
               <Target className="w-8 h-8 text-primary opacity-50" />
@@ -180,7 +180,7 @@ export function LeadershipAnalyticsCharts({ journalEntries, icantResponses }: Le
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Action Rate</p>
+                <p className="text-sm text-foreground">Action Rate</p>
                 <p className="text-2xl font-bold">{reflectionStats.actionRate}%</p>
               </div>
               <CheckCircle2 className="w-8 h-8 text-green-500 opacity-50" />
@@ -192,7 +192,7 @@ export function LeadershipAnalyticsCharts({ journalEntries, icantResponses }: Le
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Reflection Rate</p>
+                <p className="text-sm text-foreground">Reflection Rate</p>
                 <p className="text-2xl font-bold">{reflectionStats.reflectionRate}%</p>
               </div>
               <TrendingUp className="w-8 h-8 text-amber-500 opacity-50" />
@@ -204,7 +204,7 @@ export function LeadershipAnalyticsCharts({ journalEntries, icantResponses }: Le
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Top Barrier</p>
+                <p className="text-sm text-foreground">Top Barrier</p>
                 <p className="text-xl font-bold">{mostCommonBarrier?.name || "N/A"}</p>
               </div>
               <AlertTriangle className="w-8 h-8 text-red-500 opacity-50" />
@@ -374,7 +374,7 @@ export function LeadershipAnalyticsCharts({ journalEntries, icantResponses }: Le
             {mostCommonBarrier && (
               <div className="p-4 rounded-lg bg-background/50">
                 <h4 className="font-medium mb-2">Your Primary Barrier Pattern</h4>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   <strong className="text-foreground">{mostCommonBarrier.name}</strong> appears most frequently in your journal.
                   {mostCommonBarrier.name === "Inaction" && " Focus on setting specific deadlines and breaking tasks into smaller steps."}
                   {mostCommonBarrier.name === "Cost" && " Challenge your assumptions about what things 'cost' - often the cost of inaction is higher."}
@@ -387,7 +387,7 @@ export function LeadershipAnalyticsCharts({ journalEntries, icantResponses }: Le
             
             <div className="p-4 rounded-lg bg-background/50">
               <h4 className="font-medium mb-2">Growth Opportunity</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 {reflectionStats.reflectionRate < 50 
                   ? "Adding more reflections will help you track what's working and accelerate your growth."
                   : reflectionStats.actionRate < 80

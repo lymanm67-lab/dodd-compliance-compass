@@ -289,7 +289,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.totalMembers}</p>
-                  <p className="text-sm text-gray-950">Total Members</p>
+                  <p className="text-sm text-foreground">Total Members</p>
                 </div>
               </div>
             </CardContent>
@@ -302,7 +302,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.activeMembers}</p>
-                  <p className="text-sm text-gray-950">Active</p>
+                  <p className="text-sm text-foreground">Active</p>
                 </div>
               </div>
             </CardContent>
@@ -315,7 +315,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.pendingInvites}</p>
-                  <p className="text-sm text-gray-950">Pending</p>
+                  <p className="text-sm text-foreground">Pending</p>
                 </div>
               </div>
             </CardContent>
@@ -328,7 +328,7 @@ export default function TeamsPage() {
                 </div>
                 <div>
                   <p className="text-2xl font-bold text-foreground">{teamStats.avgComplianceScore}%</p>
-                  <p className="text-sm text-gray-950">Avg Score</p>
+                  <p className="text-sm text-foreground">Avg Score</p>
                 </div>
               </div>
             </CardContent>
@@ -378,7 +378,7 @@ export default function TeamsPage() {
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm text-gray-950 truncate">{member.email}</p>
+                        <p className="text-sm text-foreground truncate">{member.email}</p>
                       </div>
 
                       {member.status === "active" && (
@@ -443,7 +443,7 @@ export default function TeamsPage() {
                         </Avatar>
                         <div>
                           <p className="font-medium text-foreground">{member.name}</p>
-                          <p className="text-sm text-gray-950">{member.email}</p>
+                          <p className="text-sm text-foreground">{member.email}</p>
                         </div>
                       </div>
                       <Badge variant="secondary">{member.role}</Badge>

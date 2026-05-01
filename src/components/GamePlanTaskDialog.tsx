@@ -76,7 +76,7 @@ export function GamePlanTaskDialog({
         <div className="space-y-4">
           {/* Task Description */}
           <div>
-            <p className="text-sm text-gray-950">{task.description}</p>
+            <p className="text-sm text-foreground">{task.description}</p>
           </div>
 
           {/* OAC Reference */}
@@ -96,7 +96,7 @@ export function GamePlanTaskDialog({
                 <BookOpen className="h-3 w-3" />
                 Example
               </div>
-              <p className="text-sm text-gray-950 italic">"{task.example}"</p>
+              <p className="text-sm text-foreground italic">"{task.example}"</p>
             </div>
           )}
 
@@ -107,7 +107,7 @@ export function GamePlanTaskDialog({
                 <Lightbulb className="h-3 w-3" />
                 Tips
               </div>
-              <ul className="text-sm text-gray-950 space-y-0.5">
+              <ul className="text-sm text-foreground space-y-0.5">
                 {task.tips.map((tip, i) => (
                   <li key={i}>• {tip}</li>
                 ))}

@@ -38,7 +38,7 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Total Staff</p>
+                <p className="text-sm text-foreground">Total Staff</p>
                 <p className="text-3xl font-bold text-foreground">{stats.totalStaff}</p>
               </div>
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -52,7 +52,7 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Valid Certifications</p>
+                <p className="text-sm text-foreground">Valid Certifications</p>
                 <p className="text-3xl font-bold text-[hsl(var(--traffic-green))]">{stats.validCertifications}</p>
               </div>
               <div className="w-12 h-12 rounded-full bg-[hsl(var(--traffic-green))]/10 flex items-center justify-center">
@@ -66,7 +66,7 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Expiring Soon</p>
+                <p className="text-sm text-foreground">Expiring Soon</p>
                 <p className="text-3xl font-bold text-[hsl(var(--traffic-yellow))]">{stats.expiringCertifications}</p>
               </div>
               <div className="w-12 h-12 rounded-full bg-[hsl(var(--traffic-yellow))]/10 flex items-center justify-center">
@@ -80,7 +80,7 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Expired</p>
+                <p className="text-sm text-foreground">Expired</p>
                 <p className="text-3xl font-bold text-[hsl(var(--traffic-red))]">{stats.expiredCertifications}</p>
               </div>
               <div className="w-12 h-12 rounded-full bg-[hsl(var(--traffic-red))]/10 flex items-center justify-center">
@@ -110,7 +110,7 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
               {stats.complianceRate.toFixed(0)}%
             </span>
           </div>
-          <p className="text-sm text-gray-950 mt-2">
+          <p className="text-sm text-foreground mt-2">
             {stats.validCertifications} of {stats.totalCertifications} certifications are current
           </p>
         </CardContent>
@@ -134,7 +134,7 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
                 >
                   <div className="min-w-0 flex-shrink">
                     <p className="font-medium text-foreground truncate" title={item.staffName}>{item.staffName}</p>
-                    <p className="text-sm text-gray-950 truncate" title={item.certificationName}>{item.certificationName}</p>
+                    <p className="text-sm text-foreground truncate" title={item.certificationName}>{item.certificationName}</p>
                   </div>
                   <div className="flex-shrink-0">
                     <ExpirationCountdown 
@@ -145,7 +145,7 @@ export function CertificationDashboard({ stats, expiringItems }: CertificationDa
                 </div>
               ))}
               {expiringItems.length > 5 && (
-                <p className="text-sm text-gray-950 text-center">
+                <p className="text-sm text-foreground text-center">
                   + {expiringItems.length - 5} more certifications expiring soon
                 </p>
               )}

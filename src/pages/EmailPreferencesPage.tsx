@@ -222,7 +222,7 @@ export default function EmailPreferencesPage() {
                       disabled={!!unsubscribeToken}
                     />
                     {isFound && (
-                      <p className="text-sm text-gray-950 flex items-center gap-1">
+                      <p className="text-sm text-foreground flex items-center gap-1">
                         <CheckCircle className="w-4 h-4 text-emerald-400" />
                         Preferences loaded for this email
                       </p>
@@ -238,7 +238,7 @@ export default function EmailPreferencesPage() {
                         <AlertCircle className="w-5 h-5 text-amber-400 mt-0.5" />
                         <div>
                           <p className="font-medium text-foreground">You're unsubscribed from all emails</p>
-                          <p className="text-sm text-gray-950 mt-1">
+                          <p className="text-sm text-foreground mt-1">
                             You won't receive any emails from us.
                           </p>
                           <Button 
@@ -270,7 +270,7 @@ export default function EmailPreferencesPage() {
                               <Label className="font-medium text-foreground">
                                 {option.title}
                               </Label>
-                              <p className="text-sm text-gray-950 mt-0.5">
+                              <p className="text-sm text-foreground mt-0.5">
                                 {option.description}
                               </p>
                             </div>

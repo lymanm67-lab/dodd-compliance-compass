@@ -93,7 +93,7 @@ export function PageTemplate({
             <div className="min-w-0">
               <h1 className="text-xl md:text-2xl font-bold text-foreground tracking-tight">{title}</h1>
               {description && (
-                <p className="text-sm text-gray-950 mt-0.5">{description}</p>
+                <p className="text-sm text-foreground mt-0.5">{description}</p>
               )}
             </div>
           </div>

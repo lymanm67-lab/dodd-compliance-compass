@@ -181,7 +181,7 @@ export default function ResourceLeadMagnetPage() {
             <p className="text-sm font-semibold text-foreground mb-3">What you will get:</p>
             <ul className="space-y-2.5">
               {resource.bullets.map((b, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm text-gray-950">
+                <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
                   <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                   {b}
                 </li>

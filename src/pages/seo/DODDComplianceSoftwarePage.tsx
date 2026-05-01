@@ -77,7 +77,7 @@ export default function DODDComplianceSoftwarePage() {
                 </Link>
               </Button>
             </div>
-            <p className="mt-4 text-sm text-gray-950">
+            <p className="mt-4 text-sm text-foreground">
               No credit card required • Free tier available forever
             </p>
           </div>
@@ -175,7 +175,7 @@ export default function DODDComplianceSoftwarePage() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="text-sm text-gray-950">— Agency Director, Franklin County</span>
+                    <span className="text-sm text-foreground">— Agency Director, Franklin County</span>
                   </div>
                 </div>
               </div>
@@ -220,7 +220,7 @@ export default function DODDComplianceSoftwarePage() {
                 <CardContent className="pt-6">
                   <Target className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
-                  <p className="text-sm text-gray-950">Complete preparation guide for Ohio DD provider audits</p>
+                  <p className="text-sm text-foreground">Complete preparation guide for Ohio DD provider audits</p>
                 </CardContent>
               </Card>
             </Link>
@@ -229,7 +229,7 @@ export default function DODDComplianceSoftwarePage() {
                 <CardContent className="pt-6">
                   <FileText className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">POC Generator</h3>
-                  <p className="text-sm text-gray-950">Create compliant Plans of Correction in minutes</p>
+                  <p className="text-sm text-foreground">Create compliant Plans of Correction in minutes</p>
                 </CardContent>
               </Card>
             </Link>
@@ -238,7 +238,7 @@ export default function DODDComplianceSoftwarePage() {
                 <CardContent className="pt-6">
                   <Clock className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">EVV Compliance</h3>
-                  <p className="text-sm text-gray-950">Electronic visit verification for Ohio providers</p>
+                  <p className="text-sm text-foreground">Electronic visit verification for Ohio providers</p>
                 </CardContent>
               </Card>
             </Link>
@@ -247,7 +247,7 @@ export default function DODDComplianceSoftwarePage() {
                 <CardContent className="pt-6">
                   <DollarSign className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Billing Software</h3>
-                  <p className="text-sm text-gray-950">MCO claims integrated with compliance tracking</p>
+                  <p className="text-sm text-foreground">MCO claims integrated with compliance tracking</p>
                 </CardContent>
               </Card>
             </Link>

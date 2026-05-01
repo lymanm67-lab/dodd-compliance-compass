@@ -343,7 +343,7 @@ export function TrainingCompletionTracker() {
                             </span>
                             {getStatusBadge(completion)}
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-gray-950">
+                          <div className="flex items-center gap-4 text-sm text-foreground">
                             <span className="flex items-center gap-1">
                               <User className="h-3 w-3" />
                               {completion.staff_member?.first_name} {completion.staff_member?.last_name}
@@ -360,7 +360,7 @@ export function TrainingCompletionTracker() {
                             )}
                           </div>
                           {completion.notes && (
-                            <p className="text-sm text-gray-950 mt-2 flex items-start gap-1">
+                            <p className="text-sm text-foreground mt-2 flex items-start gap-1">
                               <FileText className="h-3 w-3 mt-0.5 shrink-0" />
                               {completion.notes}
                             </p>
@@ -411,7 +411,7 @@ export function TrainingCompletionTracker() {
                             <span className="font-medium">{completion.training_name}</span>
                             {getStatusBadge(completion)}
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-gray-950">
+                          <div className="flex items-center gap-4 text-sm text-foreground">
                             <span>
                               {completion.staff_member?.first_name} {completion.staff_member?.last_name}
                             </span>
@@ -458,7 +458,7 @@ export function TrainingCompletionTracker() {
                             <span className="font-medium">{completion.training_name}</span>
                             {getStatusBadge(completion)}
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-gray-950">
+                          <div className="flex items-center gap-4 text-sm text-foreground">
                             <span>
                               {completion.staff_member?.first_name} {completion.staff_member?.last_name}
                             </span>

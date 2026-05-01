@@ -17,7 +17,7 @@ export function WizardStepDetails({ data, onChange }: Props) {
           <FileText className="h-5 w-5 text-primary" />
           Campaign Details
         </h2>
-        <p className="text-sm text-gray-950 mt-1">
+        <p className="text-sm text-foreground mt-1">
           Set the basic information for your email campaign.
         </p>
       </div>

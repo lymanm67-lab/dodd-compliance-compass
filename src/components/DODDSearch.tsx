@@ -408,7 +408,7 @@ QUESTION: ${question}`;
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex items-center gap-2 text-sm text-gray-950 py-3"
+              className="flex items-center gap-2 text-sm text-foreground py-3"
             >
               <Loader2 className="w-4 h-4 animate-spin" />
               Searching DODD guidance...

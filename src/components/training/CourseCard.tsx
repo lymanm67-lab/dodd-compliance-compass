@@ -81,7 +81,7 @@ export function CourseCard({ course, onStart, onContinue }: CourseCardProps) {
 
         <CardContent className="flex-1 flex flex-col justify-end gap-3 sm:gap-4 p-3 sm:p-6 pt-0 sm:pt-0">
           {/* Course Stats */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[10px] sm:text-sm text-gray-950">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[10px] sm:text-sm text-foreground">
             <div className="flex items-center gap-1">
               <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
               <span>{course.estimated_minutes} min</span>

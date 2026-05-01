@@ -773,7 +773,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-muted">
                   <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
                   <p className="font-medium">Starting webcam...</p>
-                  <p className="text-sm text-gray-950">Please allow camera access if prompted</p>
+                  <p className="text-sm text-foreground">Please allow camera access if prompted</p>
                 </div>
               )}
               {!isWebcamLoading && (
@@ -807,7 +807,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
             </div>
             {!isWebcamLoading && (
               <div className="text-center space-y-2">
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   {batchMode 
                     ? "Capture each receipt — camera stays open. Click \"Process All\" when done."
                     : "Hold the receipt flat, ensure good lighting, then click the capture button"
@@ -906,7 +906,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
             </div>
             
             {processingQueue && (
-              <div className="flex items-center gap-2 text-sm text-gray-950">
+              <div className="flex items-center gap-2 text-sm text-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 Processing receipts... ({totalProcessed}/{receiptQueue.length})
               </div>
@@ -1001,7 +1001,7 @@ export function ReceiptUploader({ providerType = "general", onReceiptProcessed }
               {isProcessing && (
                 <div className="space-y-2">
                   <Progress value={uploadProgress} className="h-2" />
-                  <p className="text-sm text-gray-950 text-center">
+                  <p className="text-sm text-foreground text-center">
                     {uploadProgress < 30 && "Preparing image..."}
                     {uploadProgress >= 30 && uploadProgress < 70 && "AI analyzing receipt..."}
                     {uploadProgress >= 70 && "Finalizing extraction..."}

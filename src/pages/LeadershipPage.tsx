@@ -90,7 +90,7 @@ export default function LeadershipPage() {
                     </Badge>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-gray-950">Mindset Transformation & Self-Care</p>
+                <p className="text-xs sm:text-sm text-foreground">Mindset Transformation & Self-Care</p>
               </div>
             </div>
             <p className="text-muted-foreground max-w-2xl">
@@ -137,7 +137,7 @@ export default function LeadershipPage() {
                   <Badge className="bg-green-500 text-white">{transformationProgress}%</Badge>
                 </div>
                 <Progress value={transformationProgress} className="h-3" />
-                <p className="text-sm text-gray-950 mt-2">
+                <p className="text-sm text-foreground mt-2">
                   {completedCommitments.length} of {totalCommitments} commitments completed
                 </p>
               </CardContent>
@@ -258,7 +258,7 @@ export default function LeadershipPage() {
                 <p className="text-lg font-medium italic text-foreground">
                   "I lead with clarity and compassion. My well-being enables me to serve others better."
                 </p>
-                <p className="text-sm text-gray-950 mt-2">Today's Affirmation</p>
+                <p className="text-sm text-foreground mt-2">Today's Affirmation</p>
               </CardContent>
             </Card>
           </TabsContent>

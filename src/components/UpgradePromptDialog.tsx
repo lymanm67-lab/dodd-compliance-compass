@@ -143,7 +143,7 @@ export function UpgradePromptProvider({ children }: UpgradePromptProviderProps) 
                         </span>
                       </div>
                       {tierDetails && (
-                        <span className="text-sm text-gray-950">
+                        <span className="text-sm text-foreground">
                           ${tierDetails.quarterlyPrice}/quarter
                         </span>
                       )}
@@ -165,7 +165,7 @@ export function UpgradePromptProvider({ children }: UpgradePromptProviderProps) 
                   </div>
 
                   {/* Current tier indicator */}
-                  <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-950">
+                  <div className="mt-4 flex items-center justify-center gap-2 text-sm text-foreground">
                     <span>Your current plan:</span>
                     <Badge variant="outline" className="text-xs">
                       {tier.charAt(0).toUpperCase() + tier.slice(1)}

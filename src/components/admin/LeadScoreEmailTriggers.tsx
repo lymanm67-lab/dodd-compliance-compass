@@ -262,7 +262,7 @@ export function LeadScoreEmailTriggers() {
             <Target className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <h4 className="font-medium mb-1">How Score-Based Triggers Work</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 When a lead's engagement score crosses a threshold (based on opens, clicks, and page visits), 
                 the system automatically queues a personalized email. Hot leads (80+ pts) get high-priority 
                 outreach, while cold leads get re-engagement content.
@@ -307,7 +307,7 @@ export function LeadScoreEmailTriggers() {
                               </Badge>
                             )}
                           </div>
-                          <div className="text-sm text-gray-950 flex items-center gap-1 mt-1">
+                          <div className="text-sm text-foreground flex items-center gap-1 mt-1">
                             <Mail className="h-3 w-3" />
                             {trigger.subject}
                           </div>

@@ -112,7 +112,7 @@ export default function ExpenseTrackerPage() {
             <CardContent className="pt-4">
               <div className="flex items-center gap-2 mb-3">
                 <Badge className="bg-emerald-500 text-white">Demo Data</Badge>
-                <span className="text-sm text-gray-950">Sample expense records loaded</span>
+                <span className="text-sm text-foreground">Sample expense records loaded</span>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                 <div>
@@ -171,7 +171,7 @@ export default function ExpenseTrackerPage() {
               </Button>
             </div>
           </div>
-          <p className="text-xs sm:text-sm text-gray-950">
+          <p className="text-xs sm:text-sm text-foreground">
             {hasAIAccess 
               ? "Scan receipts and generate financial reports"
               : "Track expenses • Upgrade for AI scanning"}
@@ -274,7 +274,7 @@ export default function ExpenseTrackerPage() {
                   {/* Manual entry placeholder for free tier */}
                   <div className="bg-card border rounded-lg p-6">
                     <h3 className="font-semibold mb-4">Manual Entry Available</h3>
-                    <p className="text-sm text-gray-950 mb-4">
+                    <p className="text-sm text-foreground mb-4">
                       Free tier includes manual expense tracking. Use the Categories tab to organize expenses by type.
                     </p>
                     <Button variant="outline" onClick={() => setActiveTab("categories")}>
@@ -290,7 +290,7 @@ export default function ExpenseTrackerPage() {
                     <Sparkles className="h-5 w-5 text-primary" />
                     How It Works
                   </h3>
-                  <ol className="space-y-3 text-sm text-gray-950">
+                  <ol className="space-y-3 text-sm text-foreground">
                     <li className="flex gap-3">
                       <span className="bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center shrink-0 text-xs">1</span>
                       <span>{hasAIAccess ? "Take a photo or upload a receipt/invoice" : "Enter expense details manually"}</span>

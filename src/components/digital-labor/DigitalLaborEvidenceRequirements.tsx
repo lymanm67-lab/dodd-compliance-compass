@@ -162,7 +162,7 @@ export function DigitalLaborEvidenceRequirements() {
           <CardContent className="py-12 text-center">
             <ClipboardList className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
             <p className="font-medium">No evidence requirements defined</p>
-            <p className="text-sm text-gray-950 mt-1">Add what's required for each rule area to power completeness checks.</p>
+            <p className="text-sm text-foreground mt-1">Add what's required for each rule area to power completeness checks.</p>
           </CardContent>
         </Card>
       )}

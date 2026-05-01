@@ -67,7 +67,7 @@ export default function PollVotePage() {
                     <h2 className="text-2xl font-bold mb-2">Vote Received!</h2>
                     <p className="text-muted-foreground">Thank you for participating.</p>
                     {poll?.show_results_to_audience && (
-                      <p className="text-sm text-gray-950 mt-4">
+                      <p className="text-sm text-foreground mt-4">
                         Results are being shown on the presenter's screen.
                       </p>
                     )}

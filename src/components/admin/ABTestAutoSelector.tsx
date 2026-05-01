@@ -181,7 +181,7 @@ export function ABTestAutoSelector() {
           <div className="flex items-center justify-between">
             <div>
               <Label htmlFor="auto-select">Automatic Winner Selection</Label>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Automatically select winner when {CONFIDENCE_THRESHOLD}% confidence is reached
               </p>
             </div>
@@ -194,11 +194,11 @@ export function ABTestAutoSelector() {
           
           <div className="mt-4 grid grid-cols-2 gap-4">
             <div className="p-3 bg-muted rounded-lg">
-              <div className="text-sm text-gray-950">Min Sample Size</div>
+              <div className="text-sm text-foreground">Min Sample Size</div>
               <div className="text-xl font-bold">{MIN_SAMPLE_SIZE}</div>
             </div>
             <div className="p-3 bg-muted rounded-lg">
-              <div className="text-sm text-gray-950">Confidence Threshold</div>
+              <div className="text-sm text-foreground">Confidence Threshold</div>
               <div className="text-xl font-bold">{CONFIDENCE_THRESHOLD}%</div>
             </div>
           </div>
@@ -230,7 +230,7 @@ export function ABTestAutoSelector() {
                   <div className="flex items-center justify-between mb-4">
                     <div>
                       <h4 className="font-semibold">{test.name}</h4>
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         {test.variantA.total + test.variantB.total} total participants
                       </p>
                     </div>

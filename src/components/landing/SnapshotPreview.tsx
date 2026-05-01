@@ -88,7 +88,7 @@ export function SnapshotPreview() {
                   {/* Overall Score */}
                   <div className="md:col-span-1">
                     <div className="text-center p-6 rounded-xl bg-card border border-border">
-                      <p className="text-sm text-gray-950 mb-2">Overall Readiness Score</p>
+                      <p className="text-sm text-foreground mb-2">Overall Readiness Score</p>
                       <div className="relative w-32 h-32 mx-auto mb-4">
                         <svg className="w-32 h-32 transform -rotate-90">
                           <circle
@@ -184,11 +184,11 @@ export function SnapshotPreview() {
                 {/* CTA */}
                 <div className="mt-8 text-center">
                   <div className="flex flex-wrap items-center justify-center gap-4 mb-4">
-                    <div className="flex items-center gap-2 text-sm text-gray-950">
+                    <div className="flex items-center gap-2 text-sm text-foreground">
                       <Clock className="w-4 h-4 text-accent" />
                       <span>5 minutes to complete</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-950">
+                    <div className="flex items-center gap-2 text-sm text-foreground">
                       <CheckCircle2 className="w-4 h-4 text-traffic-green" />
                       <span>No account required</span>
                     </div>

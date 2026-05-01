@@ -128,10 +128,10 @@ export function ScannedContactsList({ isDemoMode, demoContacts }: ScannedContact
                     </div>
                     
                     {contact.title && (
-                      <p className="text-sm text-gray-950">{contact.title}</p>
+                      <p className="text-sm text-foreground">{contact.title}</p>
                     )}
                     
-                    <div className="mt-2 flex flex-wrap gap-3 text-sm text-gray-950">
+                    <div className="mt-2 flex flex-wrap gap-3 text-sm text-foreground">
                       {contact.company && (
                         <span className="flex items-center gap-1">
                           <Building2 className="h-3 w-3" />

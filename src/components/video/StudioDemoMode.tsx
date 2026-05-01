@@ -273,7 +273,7 @@ export function StudioDemoBanner({ isDemoActive, onToggle, onPlayWalkthrough }: 
           <FlaskConical className="h-3 w-3" />
           Demo Mode
         </Badge>
-        <span className="text-sm text-gray-950">
+        <span className="text-sm text-foreground">
           Viewing sample storyboard, chat history, and video library with pre-populated data
         </span>
         <div className="flex items-center gap-1.5 ml-auto">

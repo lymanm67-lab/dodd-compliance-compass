@@ -119,7 +119,7 @@ export function StaffRetentionDashboard() {
           Staff Retention Analytics
           <Badge variant="secondary" className="ml-2">Professional</Badge>
         </CardTitle>
-        <p className="text-sm text-gray-950">
+        <p className="text-sm text-foreground">
           Track retention metrics and access evidence-based strategies for DSP workforce
         </p>
       </CardHeader>
@@ -148,7 +148,7 @@ export function StaffRetentionDashboard() {
                 return (
                   <div key={idx} className="border rounded-lg p-3 bg-card">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-gray-950">{metric.label}</span>
+                      <span className="text-sm text-foreground">{metric.label}</span>
                       {isGood ? (
                         <TrendingUp className="h-4 w-4 text-green-500" />
                       ) : (
@@ -162,7 +162,7 @@ export function StaffRetentionDashboard() {
                         onChange={(e) => updateMetric(idx, parseFloat(e.target.value) || 0)}
                         className="w-20 h-8 text-lg font-bold"
                       />
-                      <span className="text-sm text-gray-950">{metric.unit}</span>
+                      <span className="text-sm text-foreground">{metric.unit}</span>
                     </div>
                     <div className="mt-2">
                       <div className="flex justify-between text-xs text-muted-foreground mb-1">
@@ -222,7 +222,7 @@ export function StaffRetentionDashboard() {
               <p className="text-3xl font-bold text-red-600">
                 ${annualTurnoverCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
               </p>
-              <p className="text-sm text-gray-950 mt-1">
+              <p className="text-sm text-foreground mt-1">
                 Based on {metrics[0].value}% turnover × {staffCount} staff × ${turnoverCostPerEmployee.toLocaleString()} per replacement
               </p>
             </div>
@@ -232,7 +232,7 @@ export function StaffRetentionDashboard() {
                 <DollarSign className="h-5 w-5 text-green-600" />
                 <span className="font-medium">Potential Savings</span>
               </div>
-              <p className="text-sm text-gray-950 mb-2">
+              <p className="text-sm text-foreground mb-2">
                 If you reduce turnover from {metrics[0].value}% to benchmark ({metrics[0].benchmark}%):
               </p>
               <p className="text-2xl font-bold text-green-600">

@@ -144,7 +144,7 @@ export function ScaleFrameworkTTS() {
         </CollapsibleTrigger>
         <CollapsibleContent>
           <CardContent className="pt-0 pb-6">
-            <p className="text-sm text-gray-950 mb-4">
+            <p className="text-sm text-foreground mb-4">
               The SCALE Framework is a comprehensive compliance assessment model designed specifically for Ohio DODD and HCBS providers. Each letter represents a critical domain of agency operations:
             </p>
             <div className="space-y-3">
@@ -154,7 +154,7 @@ export function ScaleFrameworkTTS() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">S — Structure</p>
-                  <p className="text-sm text-gray-950">Policies, procedures, and documentation that form your operational foundation.</p>
+                  <p className="text-sm text-foreground">Policies, procedures, and documentation that form your operational foundation.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
@@ -163,7 +163,7 @@ export function ScaleFrameworkTTS() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">C — Compliance</p>
-                  <p className="text-sm text-gray-950">Adherence to Ohio DODD rules, certifications, and reporting requirements.</p>
+                  <p className="text-sm text-foreground">Adherence to Ohio DODD rules, certifications, and reporting requirements.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
@@ -172,7 +172,7 @@ export function ScaleFrameworkTTS() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">A — Accountability</p>
-                  <p className="text-sm text-gray-950">Training records, performance tracking, and supervision documentation.</p>
+                  <p className="text-sm text-foreground">Training records, performance tracking, and supervision documentation.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
@@ -181,7 +181,7 @@ export function ScaleFrameworkTTS() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">L — Leadership</p>
-                  <p className="text-sm text-gray-950">Succession planning, leadership training, and organizational vision.</p>
+                  <p className="text-sm text-foreground">Succession planning, leadership training, and organizational vision.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
@@ -190,11 +190,11 @@ export function ScaleFrameworkTTS() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">E — Excellence</p>
-                  <p className="text-sm text-gray-950">Quality of care metrics, individual outcomes, and continuous improvement.</p>
+                  <p className="text-sm text-foreground">Quality of care metrics, individual outcomes, and continuous improvement.</p>
                 </div>
               </div>
             </div>
-            <p className="text-sm text-gray-950 mt-4 p-3 bg-accent/10 rounded-lg border border-accent/20">
+            <p className="text-sm text-foreground mt-4 p-3 bg-accent/10 rounded-lg border border-accent/20">
               <strong>How it works:</strong> Answer questions in each domain using a traffic-light system (Green = Strong, Yellow = Needs Attention, Red = Critical). Your responses generate a personalized compliance snapshot with actionable recommendations.
             </p>
           </CardContent>

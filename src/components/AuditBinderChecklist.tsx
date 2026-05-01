@@ -651,13 +651,13 @@ export function AuditBinderChecklist() {
                         </Badge>
                         <Icon className="h-4 w-4 shrink-0" />
                         <span className="font-medium text-left">{tab.title}</span>
-                        <span className="ml-auto text-sm text-gray-950 mr-2">
+                        <span className="ml-auto text-sm text-foreground mr-2">
                           {progress}%
                         </span>
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="pt-2 pb-4">
-                      <p className="text-sm text-gray-950 mb-4">{tab.description}</p>
+                      <p className="text-sm text-foreground mb-4">{tab.description}</p>
                       
                       <div className="space-y-2">
                         {tab.items.map((item, index) => {
@@ -730,7 +730,7 @@ export function AuditBinderChecklist() {
                       <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-amber-700 dark:text-amber-400">Golden Rule</h4>
-                        <p className="text-sm text-gray-950 mt-1">
+                        <p className="text-sm text-foreground mt-1">
                           If the auditor didn't ask for it, don't include it. Extra documents can create confusion, 
                           raise questions you weren't prepared to answer, or reveal issues you weren't asked about.
                         </p>
@@ -922,7 +922,7 @@ export function AuditBinderChecklist() {
                 <p className="text-muted-foreground">
                   Audits are not about perfection. They are about <strong>evidence</strong>, <strong>consistency</strong>, and <strong>oversight</strong>.
                 </p>
-                <p className="text-sm text-gray-950 mt-4">
+                <p className="text-sm text-foreground mt-4">
                   For more details, contact Focused Driven Compliance at{" "}
                   <a href="https://www.focuseddrivencompliance.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                     www.focuseddrivencompliance.com

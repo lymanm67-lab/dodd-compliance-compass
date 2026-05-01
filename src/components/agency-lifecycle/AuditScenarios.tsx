@@ -333,7 +333,7 @@ export function AuditScenarios({ isDemo = false }: AuditScenariosProps) {
               </Badge>
             )}
           </div>
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             Learn from real-world audit outcomes and practice responses
           </p>
         </div>
@@ -400,7 +400,7 @@ export function AuditScenarios({ isDemo = false }: AuditScenariosProps) {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-950">{currentScenario.narrative}</p>
+                  <p className="text-sm text-foreground">{currentScenario.narrative}</p>
                 </CardContent>
               </Card>
 
@@ -423,7 +423,7 @@ export function AuditScenarios({ isDemo = false }: AuditScenariosProps) {
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         {currentScenario[key as keyof AuditScenario] as string}
                       </p>
                       <Button

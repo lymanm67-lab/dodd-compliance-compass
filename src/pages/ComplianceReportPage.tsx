@@ -435,7 +435,7 @@ export default function ComplianceReportPage() {
                     <h2 className="text-2xl font-display font-bold">{reportData.agencyName}</h2>
                     <p className="text-muted-foreground">Compliance Status Report</p>
                   </div>
-                  <div className="text-right text-sm text-gray-950">
+                  <div className="text-right text-sm text-foreground">
                     <p>{format(new Date(reportData.reportDate), "MMMM d, yyyy")}</p>
                     <p>Prepared by: {reportData.preparedBy}</p>
                   </div>
@@ -499,7 +499,7 @@ export default function ComplianceReportPage() {
                   </div>
                 </div>
                 <Progress value={overallScore} className="h-4" />
-                <p className="text-sm text-gray-950 mt-2">
+                <p className="text-sm text-foreground mt-2">
                   Based on Site Prep, Training, Documentation, and Staffing metrics
                 </p>
               </CardContent>

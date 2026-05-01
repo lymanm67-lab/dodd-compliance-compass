@@ -120,7 +120,7 @@ export function EmailDeliverabilityMonitor() {
               <div className={`text-5xl font-bold ${getScoreColor(displaySenderScore)}`}>
                 {displaySenderScore}
               </div>
-              <div className="text-sm text-gray-950">/100</div>
+              <div className="text-sm text-foreground">/100</div>
             </div>
             <Badge className={`${status.color} text-white`}>
               <status.icon className="h-3 w-3 mr-1" />
@@ -161,7 +161,7 @@ export function EmailDeliverabilityMonitor() {
                 <CheckCircle className={`h-4 w-4 ${displayDeliveryRate >= 95 ? 'text-green-500' : displayDeliveryRate >= 90 ? 'text-yellow-500' : 'text-red-500'}`} />
                 <span className="font-medium">Delivery Rate</span>
               </div>
-              <div className="text-sm text-gray-950">
+              <div className="text-sm text-foreground">
                 <span className="font-medium text-green-500">Target: ≥95%</span>
                 <br />
                 Current: {displayDeliveryRate.toFixed(1)}%
@@ -173,7 +173,7 @@ export function EmailDeliverabilityMonitor() {
                 <TrendingDown className={`h-4 w-4 ${displayBounceRate <= 2 ? 'text-green-500' : displayBounceRate <= 5 ? 'text-yellow-500' : 'text-red-500'}`} />
                 <span className="font-medium">Bounce Rate</span>
               </div>
-              <div className="text-sm text-gray-950">
+              <div className="text-sm text-foreground">
                 <span className="font-medium text-green-500">Target: ≤2%</span>
                 <br />
                 Current: {displayBounceRate.toFixed(2)}%
@@ -185,7 +185,7 @@ export function EmailDeliverabilityMonitor() {
                 <AlertTriangle className={`h-4 w-4 ${displaySpamRate <= 0.1 ? 'text-green-500' : displaySpamRate <= 0.3 ? 'text-yellow-500' : 'text-red-500'}`} />
                 <span className="font-medium">Spam Rate</span>
               </div>
-              <div className="text-sm text-gray-950">
+              <div className="text-sm text-foreground">
                 <span className="font-medium text-green-500">Target: ≤0.1%</span>
                 <br />
                 Current: {displaySpamRate.toFixed(3)}%

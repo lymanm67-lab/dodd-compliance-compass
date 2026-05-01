@@ -171,7 +171,7 @@ export function ReviewCountdown() {
                   ? Math.abs(daysUntilReview) 
                   : daysUntilReview}
               </div>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 {daysUntilReview !== null && daysUntilReview < 0 
                   ? "days overdue" 
                   : daysUntilReview === 1 
@@ -210,7 +210,7 @@ export function ReviewCountdown() {
         ) : (
           <div className="text-center py-4">
             <CalendarClock className="h-10 w-10 text-muted-foreground mx-auto mb-2" />
-            <p className="text-sm text-gray-950 mb-3">
+            <p className="text-sm text-foreground mb-3">
               No review date set
             </p>
             <Button

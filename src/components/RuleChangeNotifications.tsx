@@ -134,7 +134,7 @@ export function RuleChangeNotifications() {
               <Label htmlFor="notifications-enabled" className="font-medium">
                 Enable Rule Change Alerts
               </Label>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Receive notifications when DODD rules are updated
               </p>
             </div>
@@ -156,7 +156,7 @@ export function RuleChangeNotifications() {
                   <Label htmlFor="email-enabled" className="font-medium">
                     Email Notifications
                   </Label>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Also send alerts to your email
                   </p>
                 </div>
@@ -172,7 +172,7 @@ export function RuleChangeNotifications() {
             {preferences.emailEnabled && (
               <div className="space-y-3">
                 <Label className="text-sm font-medium">Notification Frequency</Label>
-                <p className="text-sm text-gray-950 mb-3">
+                <p className="text-sm text-foreground mb-3">
                   Choose how often you want to receive email updates
                 </p>
                 <RadioGroup
@@ -219,7 +219,7 @@ export function RuleChangeNotifications() {
             {/* Rule Categories */}
             <div className="space-y-3">
               <Label className="text-sm font-medium">Rule Categories</Label>
-              <p className="text-sm text-gray-950 mb-3">
+              <p className="text-sm text-foreground mb-3">
                 Select which rule areas you want to monitor
               </p>
               <div className="grid gap-2">
@@ -249,7 +249,7 @@ export function RuleChangeNotifications() {
             {/* Impact Levels */}
             <div className="space-y-3">
               <Label className="text-sm font-medium">Impact Levels</Label>
-              <p className="text-sm text-gray-950 mb-3">
+              <p className="text-sm text-foreground mb-3">
                 Filter notifications by change severity
               </p>
               <div className="flex flex-wrap gap-2">
@@ -277,7 +277,7 @@ export function RuleChangeNotifications() {
             </div>
 
             {!user && (
-              <p className="text-sm text-gray-950 text-center">
+              <p className="text-sm text-foreground text-center">
                 Sign in to save your notification preferences
               </p>
             )}

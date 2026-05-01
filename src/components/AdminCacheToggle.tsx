@@ -81,7 +81,7 @@ export function AdminCacheToggle() {
           <Database className="h-4 w-4 text-primary" />
           Cache Management
         </h3>
-        <p className="text-sm text-gray-950 mt-1">
+        <p className="text-sm text-foreground mt-1">
           Control offline caching and clear stored data
         </p>
       </div>

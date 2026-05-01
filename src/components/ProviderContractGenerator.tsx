@@ -381,7 +381,7 @@ ${PDF_BRANDING.copyrightNotice}
                         <h3 className="font-semibold">{template.name}</h3>
                       </div>
                     </div>
-                    <p className="text-sm text-gray-950 mb-3">{template.description}</p>
+                    <p className="text-sm text-foreground mb-3">{template.description}</p>
                     <div className="space-y-1">
                       {template.sections.slice(0, 3).map((section, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs text-muted-foreground">

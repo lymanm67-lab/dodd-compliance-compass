@@ -208,7 +208,7 @@ export default function MCOCredentialingPage() {
                   <FlaskConical className="h-5 w-5 text-emerald-600 shrink-0" />
                   <div>
                     <p className="font-medium text-emerald-700 dark:text-emerald-300">Demo Mode Active</p>
-                    <p className="text-sm text-gray-950">Viewing sample MCO credentialing data</p>
+                    <p className="text-sm text-foreground">Viewing sample MCO credentialing data</p>
                   </div>
                 </div>
                 <Button
@@ -255,7 +255,7 @@ export default function MCOCredentialingPage() {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="font-semibold text-lg">Credentialing Progress</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   {approvedCount} of {totalMCOs} Ohio MCOs credentialed
                 </p>
               </div>
@@ -363,7 +363,7 @@ export default function MCOCredentialingPage() {
                     </>
                   ) : (
                     <div className="py-4 text-center">
-                      <p className="text-sm text-gray-950 mb-3">
+                      <p className="text-sm text-foreground mb-3">
                         Not tracking this MCO yet
                       </p>
                       <Button 
@@ -423,7 +423,7 @@ export default function MCOCredentialingPage() {
             <div className="flex items-center justify-between p-4 rounded-lg border bg-muted/50">
               <div>
                 <p className="font-medium">CAQH ProView Portal</p>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Attest your profile every 120 days to maintain active status
                 </p>
               </div>

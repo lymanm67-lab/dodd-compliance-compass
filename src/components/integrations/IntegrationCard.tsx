@@ -41,7 +41,7 @@ export function IntegrationCard({ system }: IntegrationCardProps) {
               {system.fullName}
             </span>
           </CardTitle>
-          <p className="text-sm text-gray-950">{system.description}</p>
+          <p className="text-sm text-foreground">{system.description}</p>
         </CardHeader>
         <CardContent className="space-y-4 pt-0">
           <div>
@@ -64,7 +64,7 @@ export function IntegrationCard({ system }: IntegrationCardProps) {
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">
               Upload workflow
             </p>
-            <p className="text-sm text-gray-950 leading-relaxed">
+            <p className="text-sm text-foreground leading-relaxed">
               {system.workflow}
             </p>
           </div>

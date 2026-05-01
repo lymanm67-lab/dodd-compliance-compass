@@ -209,7 +209,7 @@ export function YouthProviderDashboard() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Active Youth</p>
+                <p className="text-sm text-foreground">Active Youth</p>
                 <p className="text-3xl font-bold">{activeYouth}</p>
               </div>
               <div className="w-12 h-12 rounded-xl bg-[hsl(var(--traffic-green))]/10 flex items-center justify-center">
@@ -229,7 +229,7 @@ export function YouthProviderDashboard() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Monthly Revenue</p>
+                <p className="text-sm text-foreground">Monthly Revenue</p>
                 <p className="text-3xl font-bold">${totalMonthlyRevenue.toLocaleString()}</p>
               </div>
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
@@ -247,7 +247,7 @@ export function YouthProviderDashboard() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Occupancy Rate</p>
+                <p className="text-sm text-foreground">Occupancy Rate</p>
                 <p className="text-3xl font-bold">{occupancyRate}%</p>
               </div>
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
@@ -262,7 +262,7 @@ export function YouthProviderDashboard() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-950">Upcoming Deadlines</p>
+                <p className="text-sm text-foreground">Upcoming Deadlines</p>
                 <p className="text-3xl font-bold">{upcomingDeadlines.length}</p>
               </div>
               <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
@@ -436,7 +436,7 @@ export function YouthProviderDashboard() {
                           <div className={`w-3 h-3 rounded-full ${getStatusColor(youth.status)}`} />
                           <div>
                             <h3 className="font-semibold">{youth.name}</h3>
-                            <p className="text-sm text-gray-950">{youth.housingUnit}</p>
+                            <p className="text-sm text-foreground">{youth.housingUnit}</p>
                           </div>
                         </div>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
@@ -465,7 +465,7 @@ export function YouthProviderDashboard() {
                           {youth.status.charAt(0).toUpperCase() + youth.status.slice(1)}
                         </Badge>
                       </div>
-                      <div className="mt-3 pt-3 border-t text-sm text-gray-950">
+                      <div className="mt-3 pt-3 border-t text-sm text-foreground">
                         <span className="font-medium">Caseworker:</span> {youth.caseworker}
                       </div>
                     </CardContent>
@@ -509,7 +509,7 @@ export function YouthProviderDashboard() {
                           </div>
                           <div>
                             <p className="font-medium">{deadline.title}</p>
-                            <p className="text-sm text-gray-950">
+                            <p className="text-sm text-foreground">
                               {new Date(deadline.date).toLocaleDateString("en-US", { 
                                 weekday: "long", 
                                 year: "numeric", 
@@ -543,7 +543,7 @@ export function YouthProviderDashboard() {
           <div className="grid md:grid-cols-3 gap-6 mb-6">
             <Card className="bg-[hsl(var(--traffic-green))]/5 border-[hsl(var(--traffic-green))]/20">
               <CardContent className="pt-6">
-                <p className="text-sm text-gray-950">Total Monthly Revenue</p>
+                <p className="text-sm text-foreground">Total Monthly Revenue</p>
                 <p className="text-3xl font-bold text-[hsl(var(--traffic-green))]">
                   ${totalMonthlyRevenue.toLocaleString()}
                 </p>
@@ -554,7 +554,7 @@ export function YouthProviderDashboard() {
             </Card>
             <Card className="bg-primary/5 border-primary/20">
               <CardContent className="pt-6">
-                <p className="text-sm text-gray-950">Projected Annual</p>
+                <p className="text-sm text-foreground">Projected Annual</p>
                 <p className="text-3xl font-bold text-primary">
                   ${(totalMonthlyRevenue * 12).toLocaleString()}
                 </p>
@@ -565,7 +565,7 @@ export function YouthProviderDashboard() {
             </Card>
             <Card className="bg-amber-500/5 border-amber-500/20">
               <CardContent className="pt-6">
-                <p className="text-sm text-gray-950">Avg Per Youth</p>
+                <p className="text-sm text-foreground">Avg Per Youth</p>
                 <p className="text-3xl font-bold text-amber-600">
                   ${youthEnrollments.length > 0 
                     ? Math.round(totalMonthlyRevenue / youthEnrollments.filter(y => y.status !== "graduated").length).toLocaleString() 
@@ -596,7 +596,7 @@ export function YouthProviderDashboard() {
                       <div className="flex justify-between items-center mb-2">
                         <div>
                           <span className="font-medium">{program}</span>
-                          <span className="text-sm text-gray-950 ml-2">({programYouth.length} youth)</span>
+                          <span className="text-sm text-foreground ml-2">({programYouth.length} youth)</span>
                         </div>
                         <span className="font-bold text-[hsl(var(--traffic-green))]">${programRevenue.toLocaleString()}/mo</span>
                       </div>

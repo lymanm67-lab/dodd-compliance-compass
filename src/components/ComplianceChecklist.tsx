@@ -77,7 +77,7 @@ export function ComplianceChecklist({ results }: ComplianceChecklistProps) {
                     </span>
                   </div>
                 </div>
-                <div className="text-sm text-gray-950">
+                <div className="text-sm text-foreground">
                   {checkedCount} / {items.length} complete
                 </div>
               </div>

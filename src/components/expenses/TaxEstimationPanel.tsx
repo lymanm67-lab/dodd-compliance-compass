@@ -287,7 +287,7 @@ export function TaxEstimationPanel({
                   <Label className="text-base font-medium">
                     {tempSettings.is_501c ? "501(c) Nonprofit" : "For-Profit Business"}
                   </Label>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     {tempSettings.is_501c 
                       ? "Tax-exempt organization"
                       : "Subject to income tax"}
@@ -373,7 +373,7 @@ export function TaxEstimationPanel({
             <p className="font-medium">
               {taxSettings.is_501c ? "501(c) Nonprofit Organization" : "For-Profit Business"}
             </p>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               {taxSettings.is_501c 
                 ? "Tax-exempt - No income tax obligations"
                 : `Estimated tax rate: ${taxSettings.estimated_tax_rate}%`}
@@ -510,7 +510,7 @@ export function TaxEstimationPanel({
                   </div>
                 ))}
               {deductibles.categories.length === 0 && (
-                <p className="text-sm text-gray-950 text-center py-4">
+                <p className="text-sm text-foreground text-center py-4">
                   No categorized expenses for this period
                 </p>
               )}

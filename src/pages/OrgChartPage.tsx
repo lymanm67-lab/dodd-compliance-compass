@@ -114,7 +114,7 @@ export default function OrgChartPage() {
           ].map(s => (
             <Card key={s.label} className="bg-card border-border">
               <CardContent className="p-4">
-                <p className="text-sm text-gray-950">{s.label}</p>
+                <p className="text-sm text-foreground">{s.label}</p>
                 <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
               </CardContent>
             </Card>
@@ -151,20 +151,20 @@ export default function OrgChartPage() {
                       </div>
                       <div>
                         <p className="font-semibold text-foreground">{emp.name}</p>
-                        <p className="text-sm text-gray-950">{emp.title}</p>
+                        <p className="text-sm text-foreground">{emp.title}</p>
                       </div>
                     </div>
                     <div className="space-y-1.5">
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <Users className="h-3.5 w-3.5" />{emp.department}
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <Mail className="h-3.5 w-3.5" />{emp.email}
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <Phone className="h-3.5 w-3.5" />{emp.phone}
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <MapPin className="h-3.5 w-3.5" />{emp.location}
                       </div>
                     </div>

@@ -101,7 +101,7 @@ export default function CaseStudyPage() {
                     {caseStudy.agency}
                   </h1>
                   
-                  <div className="flex flex-wrap gap-4 text-sm text-gray-950 mb-6">
+                  <div className="flex flex-wrap gap-4 text-sm text-foreground mb-6">
                     <span className="flex items-center gap-1">
                       <Building2 className="h-4 w-4" />
                       {caseStudy.industry}
@@ -128,7 +128,7 @@ export default function CaseStudyPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">{caseStudy.name}</p>
-                      <p className="text-sm text-gray-950">{caseStudy.role}</p>
+                      <p className="text-sm text-foreground">{caseStudy.role}</p>
                     </div>
                   </div>
 
@@ -329,7 +329,7 @@ export default function CaseStudyPage() {
                         <CardContent className="pt-4">
                           <Badge variant="outline" className="mb-2">{phase.duration}</Badge>
                           <h4 className="font-semibold text-foreground">{phase.phase}</h4>
-                          <p className="text-sm text-gray-950 mt-1">{phase.description}</p>
+                          <p className="text-sm text-foreground mt-1">{phase.description}</p>
                         </CardContent>
                       </Card>
                     </div>

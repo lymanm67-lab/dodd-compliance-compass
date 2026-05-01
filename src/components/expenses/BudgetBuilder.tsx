@@ -110,7 +110,7 @@ export function BudgetBuilder() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold">{selectedBudget.name}</h2>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               {format(new Date(selectedBudget.period_start), "MMM d")} – {format(new Date(selectedBudget.period_end), "MMM d, yyyy")}
               <Badge variant="outline" className="ml-2 capitalize">{selectedBudget.period_type}</Badge>
             </p>
@@ -150,7 +150,7 @@ export function BudgetBuilder() {
                 <CardContent className="py-3 px-4">
                   <div className="flex justify-between items-center mb-1">
                     <span className="font-medium text-sm">{cat.category_name}</span>
-                    <span className="text-sm text-gray-950">
+                    <span className="text-sm text-foreground">
                       ${cat.actual_amount.toLocaleString()} / ${cat.planned_amount.toLocaleString()}
                     </span>
                   </div>
@@ -246,7 +246,7 @@ export function BudgetBuilder() {
                     />
                     <span className="text-xs text-muted-foreground">%</span>
                   </div>
-                  <span className="text-sm text-gray-950 w-24 text-right">
+                  <span className="text-sm text-foreground w-24 text-right">
                     ${cat.amount.toLocaleString()}
                   </span>
                   <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setCategories(categories.filter((_, j) => j !== i))}>
@@ -285,7 +285,7 @@ export function BudgetBuilder() {
             <PiggyBank className="h-5 w-5 text-primary" />
             Budget Builder
           </h2>
-          <p className="text-sm text-gray-950">Create and track budgets with provider-specific templates</p>
+          <p className="text-sm text-foreground">Create and track budgets with provider-specific templates</p>
         </div>
         <Button onClick={() => setIsCreating(true)}>
           <Plus className="h-4 w-4 mr-2" /> New Budget
@@ -297,7 +297,7 @@ export function BudgetBuilder() {
           <CardContent className="py-12 text-center">
             <PiggyBank className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
             <h3 className="font-semibold text-lg mb-2">No Budgets Yet</h3>
-            <p className="text-sm text-gray-950 mb-4">
+            <p className="text-sm text-foreground mb-4">
               Create your first budget using templates tailored for your provider type.
             </p>
             <Button onClick={() => setIsCreating(true)}>
@@ -313,7 +313,7 @@ export function BudgetBuilder() {
                 <div className="flex items-start justify-between">
                   <div>
                     <h3 className="font-semibold">{b.name}</h3>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       {format(new Date(b.period_start), "MMM d")} – {format(new Date(b.period_end), "MMM d, yyyy")}
                     </p>
                   </div>

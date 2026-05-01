@@ -113,7 +113,7 @@ export function ConsultantToolkitCategory({ category }: { category: ToolkitCateg
               {category.tools.length} tools
             </Badge>
           </div>
-          <p className="text-xs sm:text-sm text-gray-950 mt-0.5 break-words">
+          <p className="text-xs sm:text-sm text-foreground mt-0.5 break-words">
             {category.subtitle}
           </p>
         </div>

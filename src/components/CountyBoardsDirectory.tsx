@@ -324,25 +324,25 @@ export default function CountyBoardsDirectory() {
         <Card>
           <CardContent className="pt-4 text-center">
             <div className="text-3xl font-bold text-primary">{ohioCountyBoards.length}</div>
-            <div className="text-sm text-gray-950">Total County Boards</div>
+            <div className="text-sm text-foreground">Total County Boards</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <div className="text-3xl font-bold text-primary">{filteredBoards.length}</div>
-            <div className="text-sm text-gray-950">Matching Results</div>
+            <div className="text-sm text-foreground">Matching Results</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <div className="text-3xl font-bold text-primary">{regions.length - 1}</div>
-            <div className="text-sm text-gray-950">Regions</div>
+            <div className="text-sm text-foreground">Regions</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4 text-center">
             <div className="text-3xl font-bold text-primary">{serviceTypes.length - 1}</div>
-            <div className="text-sm text-gray-950">Service Types</div>
+            <div className="text-sm text-foreground">Service Types</div>
           </CardContent>
         </Card>
       </div>
@@ -404,14 +404,14 @@ export default function CountyBoardsDirectory() {
               <p className="text-muted-foreground mb-4">
                 Click the star icon on any county board to add it to your favorites for quick access.
               </p>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Browse the Grid View or List View to find and save your preferred county boards.
               </p>
             </Card>
           ) : (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   {favoritesCount} favorite county board{favoritesCount !== 1 ? 's' : ''} saved
                 </p>
                 <Button 
@@ -454,7 +454,7 @@ export default function CountyBoardsDirectory() {
                       {board.phone && (
                         <a 
                           href={`tel:${board.phone}`}
-                          className="flex items-center gap-2 text-sm text-gray-950 hover:text-primary"
+                          className="flex items-center gap-2 text-sm text-foreground hover:text-primary"
                         >
                           <Phone className="h-4 w-4" />
                           {board.phone}
@@ -574,7 +574,7 @@ export default function CountyBoardsDirectory() {
                   {board.phone && (
                     <a 
                       href={`tel:${board.phone}`}
-                      className="flex items-center gap-2 text-sm text-gray-950 hover:text-primary"
+                      className="flex items-center gap-2 text-sm text-foreground hover:text-primary"
                     >
                       <Phone className="h-4 w-4" />
                       {board.phone}
@@ -654,7 +654,7 @@ export default function CountyBoardsDirectory() {
                         </Button>
                         <div>
                           <div className="font-medium">{board.name}</div>
-                          <div className="text-sm text-gray-950 flex items-center gap-4 mt-1">
+                          <div className="text-sm text-foreground flex items-center gap-4 mt-1">
                             <span className="flex items-center gap-1">
                               <MapPin className="h-3 w-3" />
                               {board.region} Region
@@ -782,7 +782,7 @@ export default function CountyBoardsDirectory() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-medium">Official DODD County Boards Page</h3>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Access the official Ohio DODD website for the most current information
               </p>
             </div>

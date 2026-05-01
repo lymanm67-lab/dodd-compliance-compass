@@ -24,7 +24,7 @@ export function AgencyInfoStep({ formData, updateFormData, providerType }: StepP
           </div>
           <h3 className="text-lg font-semibold text-foreground">Tell us about your organization</h3>
         </div>
-        <p className="text-sm text-gray-950">
+        <p className="text-sm text-foreground">
           Basic information for your {config.shortLabel} operation
         </p>
       </div>
@@ -82,7 +82,7 @@ export function FacilitySetupStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Facility Configuration</h3>
-        <p className="text-sm text-gray-950">Configure your ICF bed capacity and location</p>
+        <p className="text-sm text-foreground">Configure your ICF bed capacity and location</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -124,7 +124,7 @@ export function StaffingRatiosStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Staffing & Licensing</h3>
-        <p className="text-sm text-gray-950">Configure nurse staffing requirements</p>
+        <p className="text-sm text-foreground">Configure nurse staffing requirements</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -168,7 +168,7 @@ export function HomeSetupStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Home Configuration</h3>
-        <p className="text-sm text-gray-950">Set up your group home details</p>
+        <p className="text-sm text-foreground">Set up your group home details</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -219,7 +219,7 @@ export function EVVSetupStep({ formData, updateFormData, providerType }: StepPro
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">EVV Configuration</h3>
-        <p className="text-sm text-gray-950">Electronic Visit Verification setup</p>
+        <p className="text-sm text-foreground">Electronic Visit Verification setup</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -273,7 +273,7 @@ export function StaffSchedulingStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Staff Scheduling</h3>
-        <p className="text-sm text-gray-950">Configure shifts and scheduling preferences</p>
+        <p className="text-sm text-foreground">Configure shifts and scheduling preferences</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -322,7 +322,7 @@ export function HostFamilyStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Host Family Configuration</h3>
-        <p className="text-sm text-gray-950">Set up host family requirements</p>
+        <p className="text-sm text-foreground">Set up host family requirements</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -366,7 +366,7 @@ export function BackupCareStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Backup Care Planning</h3>
-        <p className="text-sm text-gray-950">Configure backup provider arrangements</p>
+        <p className="text-sm text-foreground">Configure backup provider arrangements</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -410,7 +410,7 @@ export function SelfEmploymentStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Self-Employment Setup</h3>
-        <p className="text-sm text-gray-950">Configure your independent provider business</p>
+        <p className="text-sm text-foreground">Configure your independent provider business</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -457,7 +457,7 @@ export function ServiceAreasStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Service Areas</h3>
-        <p className="text-sm text-gray-950">Define your geographic coverage</p>
+        <p className="text-sm text-foreground">Define your geographic coverage</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -499,7 +499,7 @@ export function MCOEnrollmentStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">MCO Enrollment</h3>
-        <p className="text-sm text-gray-950">Managed Care Organization setup</p>
+        <p className="text-sm text-foreground">Managed Care Organization setup</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -535,7 +535,7 @@ export function POCDocumentationStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Plan of Care Setup</h3>
-        <p className="text-sm text-gray-950">Configure POC documentation workflow</p>
+        <p className="text-sm text-foreground">Configure POC documentation workflow</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -585,7 +585,7 @@ export function PCSARelationshipsStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">PCSA Relationships</h3>
-        <p className="text-sm text-gray-950">Configure county agency partnerships</p>
+        <p className="text-sm text-foreground">Configure county agency partnerships</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -626,7 +626,7 @@ export function ReferralTrackingStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Referral Tracking</h3>
-        <p className="text-sm text-gray-950">Set up referral and placement workflow</p>
+        <p className="text-sm text-foreground">Set up referral and placement workflow</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -670,7 +670,7 @@ export function OutcomesSetupStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Outcomes Tracking</h3>
-        <p className="text-sm text-gray-950">Configure success metrics tracking</p>
+        <p className="text-sm text-foreground">Configure success metrics tracking</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -706,7 +706,7 @@ export function CaregiverCredentialingStep({ formData, updateFormData }: StepPro
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Caregiver Credentials</h3>
-        <p className="text-sm text-gray-950">Set up staff certification tracking</p>
+        <p className="text-sm text-foreground">Set up staff certification tracking</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -752,7 +752,7 @@ export function ServiceTypesStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Service Types</h3>
-        <p className="text-sm text-gray-950">Configure services you provide</p>
+        <p className="text-sm text-foreground">Configure services you provide</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -788,7 +788,7 @@ export function BeneficiarySetupStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Beneficiary Management</h3>
-        <p className="text-sm text-gray-950">Configure client portfolio settings</p>
+        <p className="text-sm text-foreground">Configure client portfolio settings</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -832,7 +832,7 @@ export function BillingCyclesStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Billing Cycles</h3>
-        <p className="text-sm text-gray-950">Set up monthly billing workflow</p>
+        <p className="text-sm text-foreground">Set up monthly billing workflow</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -880,7 +880,7 @@ export function FleetInfoStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Fleet Information</h3>
-        <p className="text-sm text-gray-950">Configure vehicles and drivers</p>
+        <p className="text-sm text-foreground">Configure vehicles and drivers</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -936,7 +936,7 @@ export function RoutingSetupStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Service Area & Routing</h3>
-        <p className="text-sm text-gray-950">Define coverage areas</p>
+        <p className="text-sm text-foreground">Define coverage areas</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -979,7 +979,7 @@ export function MedicaidBillingStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Medicaid Billing</h3>
-        <p className="text-sm text-gray-950">Set up trip billing configuration</p>
+        <p className="text-sm text-foreground">Set up trip billing configuration</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -1027,7 +1027,7 @@ export function ProgramSetupStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Program Setup</h3>
-        <p className="text-sm text-gray-950">Configure capacity and operating hours</p>
+        <p className="text-sm text-foreground">Configure capacity and operating hours</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -1093,7 +1093,7 @@ export function TransportationConfigStep({ formData, updateFormData }: StepProps
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Transportation</h3>
-        <p className="text-sm text-gray-950">Set up participant transportation</p>
+        <p className="text-sm text-foreground">Set up participant transportation</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -1144,7 +1144,7 @@ export function DailyProgrammingStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Daily Programming</h3>
-        <p className="text-sm text-gray-950">Configure activity schedules</p>
+        <p className="text-sm text-foreground">Configure activity schedules</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -1190,7 +1190,7 @@ export function ComplianceCalendarStep({ formData, updateFormData }: StepProps) 
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Compliance Calendar</h3>
-        <p className="text-sm text-gray-950">Set up survey and inspection reminders</p>
+        <p className="text-sm text-foreground">Set up survey and inspection reminders</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -1237,7 +1237,7 @@ export function NotificationsStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Notification Preferences</h3>
-        <p className="text-sm text-gray-950">Stay on top of compliance deadlines</p>
+        <p className="text-sm text-foreground">Stay on top of compliance deadlines</p>
       </div>
       <div className="space-y-4">
         <div className="flex items-center justify-between p-4 border rounded-lg">
@@ -1245,7 +1245,7 @@ export function NotificationsStep({ formData, updateFormData }: StepProps) {
             <Bell className="w-5 h-5 text-primary" />
             <div>
               <p className="font-medium text-foreground">Email Notifications</p>
-              <p className="text-sm text-gray-950">Receive alerts via email</p>
+              <p className="text-sm text-foreground">Receive alerts via email</p>
             </div>
           </div>
           <Checkbox
@@ -1258,7 +1258,7 @@ export function NotificationsStep({ formData, updateFormData }: StepProps) {
             <Sparkles className="w-5 h-5 text-primary" />
             <div>
               <p className="font-medium text-foreground">Push Notifications</p>
-              <p className="text-sm text-gray-950">Get instant alerts on your device</p>
+              <p className="text-sm text-foreground">Get instant alerts on your device</p>
             </div>
           </div>
           <Checkbox
@@ -1292,7 +1292,7 @@ export function GoalsStep({ formData, updateFormData }: StepProps) {
     <div className="space-y-4">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-foreground">Set your compliance goals</h3>
-        <p className="text-sm text-gray-950">What do you want to achieve?</p>
+        <p className="text-sm text-foreground">What do you want to achieve?</p>
       </div>
       <div className="space-y-4">
         <div className="space-y-2">
@@ -1330,7 +1330,7 @@ export function GoalsStep({ formData, updateFormData }: StepProps) {
             <CheckCircle2 className="w-5 h-5 text-primary mt-0.5" />
             <div>
               <p className="font-medium text-foreground">You're all set!</p>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Click "Complete Setup" to start using your compliance command center.
               </p>
             </div>

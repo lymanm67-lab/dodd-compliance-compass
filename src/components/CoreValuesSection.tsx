@@ -77,7 +77,7 @@ export function CoreValuesSection() {
                     {value.title}
                   </span>
                 </div>
-                <p className="text-sm text-gray-950 leading-relaxed">
+                <p className="text-sm text-foreground leading-relaxed">
                   {value.description}
                 </p>
               </CardContent>

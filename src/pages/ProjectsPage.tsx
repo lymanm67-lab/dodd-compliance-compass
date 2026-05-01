@@ -37,7 +37,7 @@ export default function ProjectsPage() {
               <h1 className="text-2xl font-bold text-foreground">
                 {isConsultant ? "Client Projects" : "Operational Projects"}
               </h1>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 {isConsultant
                   ? "Track engagements, deliverables, and milestones across your clients"
                   : "Manage operational milestones, licensing, and setup tasks"}
@@ -55,7 +55,7 @@ export default function ProjectsPage() {
           <div className="text-center py-16 space-y-3">
             <FolderKanban className="h-12 w-12 text-muted-foreground/50 mx-auto" />
             <h2 className="text-lg font-semibold text-foreground">No projects yet</h2>
-            <p className="text-sm text-gray-950 max-w-sm mx-auto">
+            <p className="text-sm text-foreground max-w-sm mx-auto">
               {isConsultant
                 ? "Create your first client project to start tracking engagements and deliverables."
                 : "Create your first operational project to track licensing, certifications, and setup milestones."}

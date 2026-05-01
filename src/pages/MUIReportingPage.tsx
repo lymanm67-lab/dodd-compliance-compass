@@ -475,7 +475,7 @@ export default function MUIReportingPage() {
               </div>
               <div className="min-w-0">
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">MUI/UI Reporting</h1>
-                <p className="text-xs sm:text-sm text-gray-950">OAC 5123-17 Compliance</p>
+                <p className="text-xs sm:text-sm text-foreground">OAC 5123-17 Compliance</p>
               </div>
             </div>
             
@@ -605,7 +605,7 @@ export default function MUIReportingPage() {
                             </div>
                           </div>
                           
-                          <p className="text-sm text-gray-950 mb-3">{incident.summary}</p>
+                          <p className="text-sm text-foreground mb-3">{incident.summary}</p>
                           
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-muted-foreground">
                             <div className="flex items-center gap-1">
@@ -763,7 +763,7 @@ export default function MUIReportingPage() {
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-3">
-                      <p className="text-sm text-gray-950">{category.description}</p>
+                      <p className="text-sm text-foreground">{category.description}</p>
                       
                       {category.examples && category.examples.length > 0 && (
                         <Accordion type="single" collapsible className="w-full">
@@ -940,19 +940,19 @@ export default function MUIReportingPage() {
                 <div className="grid md:grid-cols-3 gap-4">
                   <div className="p-4 rounded-lg border">
                     <h4 className="font-semibold mb-2">Initial Training</h4>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Within 90 days of hire - covers recognition, reporting, and documentation
                     </p>
                   </div>
                   <div className="p-4 rounded-lg border">
                     <h4 className="font-semibold mb-2">Annual Refresher</h4>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Required yearly - updates on rule changes and case studies
                     </p>
                   </div>
                   <div className="p-4 rounded-lg border">
                     <h4 className="font-semibold mb-2">Investigator Training</h4>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Specialized training for designated MUI investigators
                     </p>
                   </div>

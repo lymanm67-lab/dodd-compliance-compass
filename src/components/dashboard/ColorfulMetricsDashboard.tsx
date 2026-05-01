@@ -277,7 +277,7 @@ export function ColorfulMetricsDashboard() {
                 <DollarSign className="h-7 w-7 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Get Started with Billing</h3>
-              <p className="text-sm text-gray-950 max-w-md mx-auto">
+              <p className="text-sm text-foreground max-w-md mx-auto">
                 Add your first claim to start tracking revenue, or import claims from a CSV file.
               </p>
             </div>

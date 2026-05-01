@@ -15,7 +15,7 @@ export function WizardStepAudience({ data, onChange }: Props) {
           <Users className="h-5 w-5 text-primary" />
           Select Your Audience
         </h2>
-        <p className="text-sm text-gray-950 mt-1">
+        <p className="text-sm text-foreground mt-1">
           Choose who will receive this campaign. Filter by CRM stage, webinar participation, or select contacts manually.
         </p>
       </div>

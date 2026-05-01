@@ -93,7 +93,7 @@ export function ShareAppPages() {
 
         {!isActive ? (
           <div className="space-y-4 py-4">
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               Start a broadcast session and share the code with your audience. As you navigate, they'll see the same pages live.
             </p>
             <Button onClick={handleStart} className="w-full gap-2">

@@ -151,7 +151,7 @@ export function DigitalLaborEvaluation() {
         </CardHeader>
         <CardContent>
           {effectiveRuns.length === 0 ? (
-            <p className="text-sm text-gray-950 text-center py-6">No runs recorded yet. Runs will appear here after scanning.</p>
+            <p className="text-sm text-foreground text-center py-6">No runs recorded yet. Runs will appear here after scanning.</p>
           ) : (
             <div className="space-y-2">
               {effectiveRuns.map(run => (

@@ -387,7 +387,7 @@ ${poc.verificationMethod}
               {/* Risk Framing Note */}
               <Card className="mb-6 bg-navy/5 border-navy/20">
                 <CardContent className="py-4">
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                 <strong className="text-foreground">Turn citations into improvements:</strong> A well-written POC 
                 doesn't just satisfy DODD — it prevents the same issue from happening again. Use this tool to 
                 create thorough, professional plans with language that works.
@@ -410,7 +410,7 @@ ${poc.verificationMethod}
                             {statusConfig[poc.status].label}
                           </Badge>
                         </div>
-                        <p className="text-sm text-gray-950 mb-2">
+                        <p className="text-sm text-foreground mb-2">
                           {poc.citationType} • Created {format(parseISO(poc.createdAt), "MMM d, yyyy")}
                         </p>
                         <p className="text-sm line-clamp-2">{poc.citationDescription}</p>

@@ -72,7 +72,7 @@ export function DailyMotivation({ daysRemaining, className }: DailyMotivationPro
             </div>
             <div className="flex-1">
               <p className="font-medium text-foreground">Set Your Site Visit Date</p>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Add your site visit date to receive daily motivation and guidance!
               </p>
             </div>
@@ -130,7 +130,7 @@ export function DailyMotivation({ daysRemaining, className }: DailyMotivationPro
                   <Lightbulb className="h-3.5 w-3.5" />
                   Today's Tip
                 </div>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   {motivationTip.tip}
                 </p>
               </div>

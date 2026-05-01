@@ -255,7 +255,7 @@ export function HRHubSection({ isDemo, limitedAccess = false }: HRHubSectionProp
               <Badge variant="secondary" className="text-xs">
                 {HR_HUB_TOPICS.filter(t => category.topics.includes(t.id)).length} Topics
               </Badge>
-              <span className="text-sm text-gray-950">
+              <span className="text-sm text-foreground">
                 {category.label} best practices and scenarios
               </span>
             </div>

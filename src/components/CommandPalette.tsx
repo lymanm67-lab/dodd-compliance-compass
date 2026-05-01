@@ -169,7 +169,7 @@ export function CommandPalette() {
         <CommandEmpty>
           <div className="flex flex-col items-center gap-2 py-4">
             <Search className="h-8 w-8 text-muted-foreground/40" />
-            <p className="text-sm text-gray-950">No results found</p>
+            <p className="text-sm text-foreground">No results found</p>
             <p className="text-xs text-muted-foreground/60">Try a different search term</p>
           </div>
         </CommandEmpty>

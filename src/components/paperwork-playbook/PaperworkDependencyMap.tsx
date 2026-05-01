@@ -128,7 +128,7 @@ export function PaperworkDependencyMap({ providerType }: PaperworkDependencyMapP
           </div>
           <div>
             <CardTitle className="text-xl">Dependency Map</CardTitle>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               Understanding which documents depend on others prevents bottlenecks
             </p>
           </div>
@@ -281,7 +281,7 @@ export function PaperworkDependencyMap({ providerType }: PaperworkDependencyMapP
               <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-medium text-amber-700">Critical Path Insight</h4>
-                <p className="text-sm text-gray-950 mt-1">
+                <p className="text-sm text-foreground mt-1">
                   <strong>Background checks</strong> are the most common bottleneck. They block staff training completion, 
                   which blocks client contact authorization. Start background checks immediately—don't wait for other 
                   paperwork to be "ready." Many agencies lose 2-6 weeks because they sequence this incorrectly.

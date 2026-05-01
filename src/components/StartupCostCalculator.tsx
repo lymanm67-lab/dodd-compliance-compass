@@ -525,13 +525,13 @@ export function StartupCostCalculator() {
             {/* Summary Card */}
             <div className="grid md:grid-cols-2 gap-4">
               <div className="p-4 rounded-lg bg-[hsl(var(--traffic-green))]/10 border border-[hsl(var(--traffic-green))]/30">
-                <div className="text-sm text-gray-950 mb-1">Minimum Investment</div>
+                <div className="text-sm text-foreground mb-1">Minimum Investment</div>
                 <div className="text-2xl font-bold text-[hsl(var(--traffic-green))]">
                   {formatCurrency(calculations.minTotal)}
                 </div>
               </div>
               <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
-                <div className="text-sm text-gray-950 mb-1">Maximum Investment</div>
+                <div className="text-sm text-foreground mb-1">Maximum Investment</div>
                 <div className="text-2xl font-bold text-primary">
                   {formatCurrency(calculations.maxTotal)}
                 </div>
@@ -553,14 +553,14 @@ export function StartupCostCalculator() {
             {/* Quick Stats */}
             <div className="grid grid-cols-2 gap-4 p-4 rounded-lg bg-muted/30">
               <div>
-                <div className="text-sm text-gray-950">Time to Start</div>
+                <div className="text-sm text-foreground">Time to Start</div>
                 <div className="font-semibold flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))]" />
                   {info.timeToStart}
                 </div>
               </div>
               <div>
-                <div className="text-sm text-gray-950">Revenue Potential</div>
+                <div className="text-sm text-foreground">Revenue Potential</div>
                 <div className="font-semibold flex items-center gap-2">
                   <TrendingUp className="h-4 w-4 text-primary" />
                   {info.revenueRange}
@@ -576,7 +576,7 @@ export function StartupCostCalculator() {
                 <div className="flex items-center justify-between">
                   <div>
                     <Label>Include Contingency Fund</Label>
-                    <p className="text-sm text-gray-950">Add buffer for unexpected costs</p>
+                    <p className="text-sm text-foreground">Add buffer for unexpected costs</p>
                   </div>
                   <Switch checked={includeContingency} onCheckedChange={setIncludeContingency} />
                 </div>
@@ -657,12 +657,12 @@ export function StartupCostCalculator() {
               {/* Grand Total */}
               <div className="p-6 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20">
                 <div className="text-center">
-                  <div className="text-sm text-gray-950 mb-2">Estimated Total Investment</div>
+                  <div className="text-sm text-foreground mb-2">Estimated Total Investment</div>
                   <div className="text-3xl font-bold text-primary mb-2">
                     {formatCurrency(calculations.minTotal)} - {formatCurrency(calculations.maxTotal)}
                   </div>
                   {includeContingency && (
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Includes {contingencyPercent[0]}% contingency fund
                     </p>
                   )}
@@ -678,7 +678,7 @@ export function StartupCostCalculator() {
             <Lightbulb className="h-4 w-4" />
             Pro Tips
           </h4>
-          <ul className="space-y-1 text-sm text-gray-950">
+          <ul className="space-y-1 text-sm text-foreground">
             <li>• Many training costs can be offset through DODD free resources</li>
             <li>• Consider starting smaller and scaling up over time</li>
             <li>• Some County Boards offer startup grants for new providers</li>

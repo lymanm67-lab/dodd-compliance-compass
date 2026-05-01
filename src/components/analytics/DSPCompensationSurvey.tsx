@@ -481,7 +481,7 @@ export function DSPCompensationSurvey() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="p-3 rounded-lg bg-accent/10 border border-accent/20 text-sm text-gray-950">
+                <div className="p-3 rounded-lg bg-accent/10 border border-accent/20 text-sm text-foreground">
                   <p className="flex items-center gap-2">
                     <Award className="h-4 w-4 text-accent shrink-0" />
                     <span>

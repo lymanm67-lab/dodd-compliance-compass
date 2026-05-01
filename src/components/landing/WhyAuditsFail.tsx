@@ -107,19 +107,19 @@ export function WhyAuditsFail() {
                 <div className="w-12 h-12 rounded-full bg-traffic-green/10 flex items-center justify-center">
                   <CheckCircle2 className="h-6 w-6 text-traffic-green" />
                 </div>
-                <p className="text-sm text-gray-950">Catch gaps early</p>
+                <p className="text-sm text-foreground">Catch gaps early</p>
               </div>
               <div className="flex flex-col items-center gap-2">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
                   <Users className="h-6 w-6 text-primary" />
                 </div>
-                <p className="text-sm text-gray-950">Assign ownership</p>
+                <p className="text-sm text-foreground">Assign ownership</p>
               </div>
               <div className="flex flex-col items-center gap-2">
                 <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center">
                   <FolderOpen className="h-6 w-6 text-accent" />
                 </div>
-                <p className="text-sm text-gray-950">Store proof in one place</p>
+                <p className="text-sm text-foreground">Store proof in one place</p>
               </div>
             </div>
             <p className="mt-6 text-muted-foreground">

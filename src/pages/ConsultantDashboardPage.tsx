@@ -422,7 +422,7 @@ export default function ConsultantDashboardPage() {
                                   <p className="font-medium text-sm truncate">{client.agency_name}</p>
                                 </TableCell>
                                 <TableCell>
-                                  <p className="text-sm text-gray-950">{client.contact_name}</p>
+                                  <p className="text-sm text-foreground">{client.contact_name}</p>
                                 </TableCell>
                                 <TableCell className="whitespace-nowrap">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
@@ -471,7 +471,7 @@ export default function ConsultantDashboardPage() {
                                   <p className="font-medium text-sm truncate">{client.agencyName}</p>
                                 </TableCell>
                                 <TableCell>
-                                  <p className="text-sm text-gray-950">{client.contactName}</p>
+                                  <p className="text-sm text-foreground">{client.contactName}</p>
                                 </TableCell>
                                 <TableCell className="hidden lg:table-cell">
                                   <Badge variant="outline" className={cn("text-xs", config.color, config.borderColor)}>
@@ -509,7 +509,7 @@ export default function ConsultantDashboardPage() {
                       </Table>
                     </div>
                     <Separator className="my-4" />
-                    <div className="flex justify-between text-sm text-gray-950">
+                    <div className="flex justify-between text-sm text-foreground">
                       <span>{dbClients.length + (isDemoMode ? clients.length : 0)} total clients</span>
                     </div>
                   </>
@@ -519,7 +519,7 @@ export default function ConsultantDashboardPage() {
                       <Users className="h-8 w-8 text-cyan-400" />
                     </div>
                     <h3 className="font-semibold text-lg">No clients yet</h3>
-                    <p className="text-sm text-gray-950 max-w-md mx-auto">
+                    <p className="text-sm text-foreground max-w-md mx-auto">
                       Add your first client using the button above, or enable Demo Mode to see sample data.
                     </p>
                   </div>
@@ -604,7 +604,7 @@ export default function ConsultantDashboardPage() {
 
             {/* Additional templates */}
             <Separator />
-            <h3 className="font-semibold text-sm text-gray-950">Additional Templates & Frameworks</h3>
+            <h3 className="font-semibold text-sm text-foreground">Additional Templates & Frameworks</h3>
             <div className="grid sm:grid-cols-2 gap-3">
               {consultingTools.map((tool) => (
                 <ConsultantToolCard key={tool.id} tool={tool} />

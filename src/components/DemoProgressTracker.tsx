@@ -698,7 +698,7 @@ export function DemoProgressTracker({ className, variant = "button" }: DemoProgr
               </div>
             </div>
 
-            <div className="text-sm text-gray-950 px-4">
+            <div className="text-sm text-foreground px-4">
               <p className="font-medium text-foreground mb-1">Ready to get started?</p>
               <p>Create a free account to save your progress and access all features!</p>
             </div>

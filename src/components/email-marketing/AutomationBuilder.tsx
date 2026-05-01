@@ -248,7 +248,7 @@ export function AutomationBuilder({ automations, onRefresh, providerType }: Auto
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
           <h2 className="text-base sm:text-lg font-bold">Automations</h2>
-          <p className="text-xs sm:text-sm text-gray-950">Create automated email workflows</p>
+          <p className="text-xs sm:text-sm text-foreground">Create automated email workflows</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => setShowTemplates(true)}>
@@ -339,7 +339,7 @@ export function AutomationBuilder({ automations, onRefresh, providerType }: Auto
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3 pt-2">
-            <p className="text-sm text-gray-950">Pre-built workflows ready to activate. One click to deploy.</p>
+            <p className="text-sm text-foreground">Pre-built workflows ready to activate. One click to deploy.</p>
             {AUTOMATION_TEMPLATES.map(template => (
               <Card key={template.id} className="hover:border-primary/30 transition-all">
                 <CardContent className="p-4">

@@ -142,7 +142,7 @@ export default function SlideLibraryTab() {
 
       {!isLoading && customSlides.length > 0 && (
         <div className="space-y-3">
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             {customSlides.length} file{customSlides.length !== 1 ? "s" : ""} • {selectionMode ? "Select files to add to deck" : "Click to view"}
           </p>
           <div className="grid gap-3">

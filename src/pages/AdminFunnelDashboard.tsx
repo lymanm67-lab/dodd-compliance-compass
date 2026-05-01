@@ -217,12 +217,12 @@ export default function AdminFunnelDashboard() {
             <Icon className={`h-6 w-6 ${color.replace('border', 'text')}`} />
           </div>
           <div className="flex-1">
-            <p className="text-sm text-gray-950 font-medium">{title}</p>
+            <p className="text-sm text-foreground font-medium">{title}</p>
             <p className="text-3xl font-bold text-foreground">{count.toLocaleString()}</p>
           </div>
           {conversionRate !== undefined && (
             <div className="text-right">
-              <p className="text-sm text-gray-950">Conversion</p>
+              <p className="text-sm text-foreground">Conversion</p>
               <p className={`text-xl font-bold ${conversionRate >= 10 ? 'text-green-500' : conversionRate >= 5 ? 'text-yellow-500' : 'text-red-500'}`}>
                 {conversionRate.toFixed(1)}%
               </p>
@@ -304,7 +304,7 @@ export default function AdminFunnelDashboard() {
                         <TrendingUp className="h-7 w-7 text-primary" />
                       </div>
                       <div>
-                        <p className="text-sm text-gray-950">Overall Conversion Rate</p>
+                        <p className="text-sm text-foreground">Overall Conversion Rate</p>
                         <p className="text-4xl font-bold text-foreground">
                           {conversionRates.overallConversion.toFixed(2)}%
                         </p>
@@ -529,7 +529,7 @@ export default function AdminFunnelDashboard() {
                     {conversionRates.landingToEmail < 10 && (
                       <div className="p-4 rounded-lg border border-yellow-500/50 bg-yellow-500/5">
                         <h4 className="font-semibold text-foreground mb-2">Improve Email Capture</h4>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Move lead magnet higher on page, test different value propositions, or add exit-intent popup.
                         </p>
                       </div>
@@ -537,7 +537,7 @@ export default function AdminFunnelDashboard() {
                     {conversionRates.landingToSnapshot < 15 && (
                       <div className="p-4 rounded-lg border border-blue-500/50 bg-blue-500/5">
                         <h4 className="font-semibold text-foreground mb-2">Boost Snapshot CTA</h4>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Make primary CTA more prominent, add urgency messaging, or test button copy variations.
                         </p>
                       </div>
@@ -545,7 +545,7 @@ export default function AdminFunnelDashboard() {
                     {conversionRates.snapshotToSignup < 20 && (
                       <div className="p-4 rounded-lg border border-green-500/50 bg-green-500/5">
                         <h4 className="font-semibold text-foreground mb-2">Optimize Post-Snapshot</h4>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Improve results page, add clear next steps, or implement email follow-up sequence.
                         </p>
                       </div>
@@ -553,7 +553,7 @@ export default function AdminFunnelDashboard() {
                     {conversionRates.overallConversion >= 5 && (
                       <div className="p-4 rounded-lg border border-primary/50 bg-primary/5">
                         <h4 className="font-semibold text-foreground mb-2">🎉 Strong Performance</h4>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Your funnel is performing well! Consider scaling ad spend or testing new traffic sources.
                         </p>
                       </div>

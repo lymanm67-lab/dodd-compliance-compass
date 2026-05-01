@@ -221,7 +221,7 @@ export default function TrainingCoursesPage() {
           {/* Refresher Notice */}
           {course.is_refresher && course.disclaimer_text && (
             <Card className="mb-4 border-accent/30 bg-accent/5">
-              <CardContent className="p-3 text-sm text-gray-950">
+              <CardContent className="p-3 text-sm text-foreground">
                 ⚠️ {course.disclaimer_text}
               </CardContent>
             </Card>
@@ -305,7 +305,7 @@ export default function TrainingCoursesPage() {
                       </div>
                       <div>
                         <h4 className="font-medium">{module.title}</h4>
-                        <p className="text-sm text-gray-950">{module.description}</p>
+                        <p className="text-sm text-foreground">{module.description}</p>
                       </div>
                     </div>
 
@@ -433,7 +433,7 @@ export default function TrainingCoursesPage() {
                     <FlaskConical className="h-5 w-5 text-purple-500 flex-shrink-0" />
                     <div className="min-w-0">
                       <p className="font-medium text-sm sm:text-base truncate">Demo Mode Active</p>
-                      <p className="text-xs sm:text-sm text-gray-950">
+                      <p className="text-xs sm:text-sm text-foreground">
                         <span className="hidden sm:inline">Exploring with sample courses and progress data</span>
                         <span className="sm:hidden">Sample data loaded</span>
                       </p>
@@ -571,7 +571,7 @@ export default function TrainingCoursesPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">Sign in to track your progress</h3>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Earn points, unlock badges, and receive certificates upon completion
                     </p>
                   </div>

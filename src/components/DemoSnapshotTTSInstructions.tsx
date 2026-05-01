@@ -92,7 +92,7 @@ export function DemoSnapshotTTSInstructions() {
             </div>
             <div className="min-w-0">
               <Badge className="bg-amber-500 text-white mb-0.5 text-[10px] sm:text-xs px-1.5 sm:px-2.5">Demo Mode Preview</Badge>
-              <p className="text-[10px] sm:text-sm text-gray-950 truncate">
+              <p className="text-[10px] sm:text-sm text-foreground truncate">
                 Listen to learn how Snapshot works
               </p>
             </div>
@@ -177,7 +177,7 @@ export function DemoSnapshotTTSInstructions() {
                     <X className="h-3 w-3 sm:h-4 sm:w-4" />
                   </Button>
                 </div>
-                <div className="text-[10px] sm:text-sm text-gray-950 space-y-2 sm:space-y-3">
+                <div className="text-[10px] sm:text-sm text-foreground space-y-2 sm:space-y-3">
                   <p>
                     You're viewing <strong className="text-foreground">sample compliance results</strong> to see how the Snapshot tool works.
                   </p>

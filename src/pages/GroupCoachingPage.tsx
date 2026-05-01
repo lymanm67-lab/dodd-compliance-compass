@@ -115,7 +115,7 @@ export default function GroupCoachingPage() {
                         Founding Members
                       </Badge>
                     </div>
-                    <p className="text-sm text-gray-950 mt-1.5">
+                    <p className="text-sm text-foreground mt-1.5">
                       3-Day Lunch & Learn with <strong className="text-foreground">Dr. Lyman Montgomery</strong> • 11:00 AM – 12:30 PM
                     </p>
                   </div>

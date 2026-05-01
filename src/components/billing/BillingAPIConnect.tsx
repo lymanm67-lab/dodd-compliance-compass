@@ -516,7 +516,7 @@ export function BillingAPIConnect() {
               <div className="flex items-start justify-between">
                 <div>
                   <h4 className="font-medium">{selectedAPIConfig.name}</h4>
-                  <p className="text-sm text-gray-950">{selectedAPIConfig.description}</p>
+                  <p className="text-sm text-foreground">{selectedAPIConfig.description}</p>
                 </div>
                 <Button variant="ghost" size="sm" asChild>
                   <a href={selectedAPIConfig.website} target="_blank" rel="noopener noreferrer">
@@ -543,7 +543,7 @@ export function BillingAPIConnect() {
 
               <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
                 <Shield className="h-4 w-4 text-green-600" />
-                <span className="text-sm text-gray-950">
+                <span className="text-sm text-foreground">
                   Credentials are encrypted and stored securely
                 </span>
               </div>
@@ -576,7 +576,7 @@ export function BillingAPIConnect() {
                 <PenLine className="h-5 w-5 text-primary" />
                 <h4 className="font-medium">Add Custom API Connection</h4>
               </div>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Manually configure an API connection for a service not listed above
               </p>
 
@@ -711,7 +711,7 @@ export function BillingAPIConnect() {
 
               <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
                 <Shield className="h-4 w-4 text-emerald-600" />
-                <span className="text-sm text-gray-950">
+                <span className="text-sm text-foreground">
                   Credentials are encrypted and stored securely
                 </span>
               </div>
@@ -823,7 +823,7 @@ export function BillingAPIConnect() {
                     <CollapsibleContent>
                       <div className="px-4 pb-4 space-y-4 border-t pt-4">
                         {isCustom && connection.customDescription && (
-                          <p className="text-sm text-gray-950">{connection.customDescription}</p>
+                          <p className="text-sm text-foreground">{connection.customDescription}</p>
                         )}
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
@@ -895,7 +895,7 @@ export function BillingAPIConnect() {
             <AlertCircle className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-medium">API Integration Notes</p>
-              <ul className="text-sm text-gray-950 space-y-1">
+              <ul className="text-sm text-foreground space-y-1">
                 <li>• Credentials are required from each service's provider portal</li>
                 <li>• Auto-sync runs daily at 6:00 AM to check claim status</li>
                 <li>• Auto-submit only sends claims marked as "Ready to Submit"</li>

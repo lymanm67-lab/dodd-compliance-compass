@@ -59,7 +59,7 @@ export function IncidentDemoBanner() {
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               {isDemoActive 
                 ? "Explore MUI reporting with realistic sample scenarios."
                 : "Load sample incidents to practice the reporting workflow."}

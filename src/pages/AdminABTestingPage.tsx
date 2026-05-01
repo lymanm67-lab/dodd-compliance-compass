@@ -367,7 +367,7 @@ export default function AdminABTestingPage() {
                       <Users className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-950">Total Participants</p>
+                      <p className="text-sm text-foreground">Total Participants</p>
                       <p className="text-2xl font-bold text-foreground">{experiments.length}</p>
                     </div>
                   </div>
@@ -380,7 +380,7 @@ export default function AdminABTestingPage() {
                       <Target className="h-6 w-6 text-accent" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-950">Total Conversions</p>
+                      <p className="text-sm text-foreground">Total Conversions</p>
                       <p className="text-2xl font-bold text-foreground">
                         {experiments.filter(e => e.converted).length}
                       </p>
@@ -395,7 +395,7 @@ export default function AdminABTestingPage() {
                       <TrendingUp className="h-6 w-6 text-secondary-foreground" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-950">Avg. Conversion Rate</p>
+                      <p className="text-sm text-foreground">Avg. Conversion Rate</p>
                       <p className="text-2xl font-bold text-foreground">
                         {experiments.length > 0 
                           ? ((experiments.filter(e => e.converted).length / experiments.length) * 100).toFixed(1)
@@ -412,7 +412,7 @@ export default function AdminABTestingPage() {
                       <Trophy className="h-6 w-6 text-foreground" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-950">Active Experiments</p>
+                      <p className="text-sm text-foreground">Active Experiments</p>
                       <p className="text-2xl font-bold text-foreground">{experimentSummaries.length}</p>
                     </div>
                   </div>
@@ -554,7 +554,7 @@ export default function AdminABTestingPage() {
                           )}
                         </div>
                         {!selectedSummary.isSignificant && (
-                          <p className="text-sm text-gray-950 bg-muted/50 p-3 rounded-lg">
+                          <p className="text-sm text-foreground bg-muted/50 p-3 rounded-lg">
                             💡 Need at least 100 participants and 10 conversions for reliable results.
                             Currently: {selectedSummary.totalParticipants} participants, {selectedSummary.totalConversions} conversions.
                           </p>

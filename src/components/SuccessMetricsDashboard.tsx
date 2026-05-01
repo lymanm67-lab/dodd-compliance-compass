@@ -137,7 +137,7 @@ export function SuccessMetricsDashboard() {
                     )}
                   </div>
                   <p className="font-semibold text-foreground mt-1">{metric.label}</p>
-                  <p className="text-sm text-gray-950">{metric.description}</p>
+                  <p className="text-sm text-foreground">{metric.description}</p>
                 </CardContent>
               </Card>
             </motion.div>
@@ -172,7 +172,7 @@ export function SuccessMetricsDashboard() {
                         <p className="font-semibold text-foreground group-hover:text-primary transition-colors">
                           {client.agency}
                         </p>
-                        <p className="text-sm text-gray-950 mt-1">{client.result}</p>
+                        <p className="text-sm text-foreground mt-1">{client.result}</p>
                         <Badge variant="secondary" className="mt-2 text-xs">
                           {client.metric}
                         </Badge>

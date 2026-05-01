@@ -633,7 +633,7 @@ export default function SnapshotPage() {
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
                 Almost There!
               </h1>
-              <p className="text-xs sm:text-sm text-gray-950">
+              <p className="text-xs sm:text-sm text-foreground">
                 Help us understand your needs so we can provide the best recommendations.
               </p>
             </div>
@@ -735,7 +735,7 @@ export default function SnapshotPage() {
                           <span className="font-bold text-primary">{tier.range}</span>
                           <span className="text-sm font-medium text-foreground">{tier.title}</span>
                         </div>
-                        <p className="text-sm text-gray-950">{tier.description}</p>
+                        <p className="text-sm text-foreground">{tier.description}</p>
                       </Label>
                     </div>
                   ))}
@@ -838,7 +838,7 @@ export default function SnapshotPage() {
                   </div>
                   <div className="min-w-0">
                     <Badge className="bg-amber-500 text-white mb-0.5 text-[10px] sm:text-xs px-1.5 sm:px-2.5">Demo Mode Active</Badge>
-                    <p className="text-[10px] sm:text-sm text-gray-950 truncate">
+                    <p className="text-[10px] sm:text-sm text-foreground truncate">
                       Viewing sample results
                     </p>
                   </div>
@@ -874,7 +874,7 @@ export default function SnapshotPage() {
               <h1 className="text-base sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
                 Sample Compliance Snapshot Results
               </h1>
-              <p className="text-[10px] sm:text-sm text-gray-950">
+              <p className="text-[10px] sm:text-sm text-foreground">
                 Demo view showing sample results across all 5 SCALE domains
               </p>
             </div>
@@ -884,19 +884,19 @@ export default function SnapshotPage() {
               <Card className="text-center border-[hsl(var(--traffic-green))]/30 bg-[hsl(var(--traffic-green))]/5">
                 <CardContent className="pt-4 sm:pt-6 px-2 sm:px-4">
                   <div className="text-xl sm:text-3xl font-bold text-[hsl(var(--traffic-green))]">{greenCount}</div>
-                  <p className="text-[10px] sm:text-sm text-gray-950">Strong</p>
+                  <p className="text-[10px] sm:text-sm text-foreground">Strong</p>
                 </CardContent>
               </Card>
               <Card className="text-center border-[hsl(var(--traffic-yellow))]/30 bg-[hsl(var(--traffic-yellow))]/5">
                 <CardContent className="pt-4 sm:pt-6 px-2 sm:px-4">
                   <div className="text-xl sm:text-3xl font-bold text-[hsl(var(--traffic-yellow))]">{yellowCount}</div>
-                  <p className="text-[10px] sm:text-sm text-gray-950 leading-tight">Needs<br className="sm:hidden" /> Attention</p>
+                  <p className="text-[10px] sm:text-sm text-foreground leading-tight">Needs<br className="sm:hidden" /> Attention</p>
                 </CardContent>
               </Card>
               <Card className="text-center border-[hsl(var(--traffic-red))]/30 bg-[hsl(var(--traffic-red))]/5">
                 <CardContent className="pt-4 sm:pt-6 px-2 sm:px-4">
                   <div className="text-xl sm:text-3xl font-bold text-[hsl(var(--traffic-red))]">{redCount}</div>
-                  <p className="text-[10px] sm:text-sm text-gray-950">Critical</p>
+                  <p className="text-[10px] sm:text-sm text-foreground">Critical</p>
                 </CardContent>
               </Card>
             </div>
@@ -928,7 +928,7 @@ export default function SnapshotPage() {
                       </div>
                     </CardHeader>
                     <CardContent className="px-3 sm:px-6 pb-3 sm:pb-6">
-                      <p className="text-xs sm:text-sm text-gray-950">{recommendation}</p>
+                      <p className="text-xs sm:text-sm text-foreground">{recommendation}</p>
                     </CardContent>
                   </Card>
                 );
@@ -1035,7 +1035,7 @@ export default function SnapshotPage() {
                 <ClipboardCheck className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
                 <span>Snapshot Results</span>
               </h1>
-              <p className="text-xs sm:text-sm text-gray-950">
+              <p className="text-xs sm:text-sm text-foreground">
                 {viewingResult 
                   ? `Assessment from ${new Date(viewingResult.created_at).toLocaleDateString()}`
                   : "Based on your responses across all 5 SCALE domains"
@@ -1048,19 +1048,19 @@ export default function SnapshotPage() {
               <Card className="text-center border-[hsl(var(--traffic-green))]/30 bg-[hsl(var(--traffic-green))]/5">
                 <CardContent className="pt-6">
                   <div className="text-3xl font-bold text-[hsl(var(--traffic-green))]">{greenCount}</div>
-                  <p className="text-sm text-gray-950">Strong</p>
+                  <p className="text-sm text-foreground">Strong</p>
                 </CardContent>
               </Card>
               <Card className="text-center border-[hsl(var(--traffic-yellow))]/30 bg-[hsl(var(--traffic-yellow))]/5">
                 <CardContent className="pt-6">
                   <div className="text-3xl font-bold text-[hsl(var(--traffic-yellow))]">{yellowCount}</div>
-                  <p className="text-sm text-gray-950">Needs Attention</p>
+                  <p className="text-sm text-foreground">Needs Attention</p>
                 </CardContent>
               </Card>
               <Card className="text-center border-[hsl(var(--traffic-red))]/30 bg-[hsl(var(--traffic-red))]/5">
                 <CardContent className="pt-6">
                   <div className="text-3xl font-bold text-[hsl(var(--traffic-red))]">{redCount}</div>
-                  <p className="text-sm text-gray-950">Critical</p>
+                  <p className="text-sm text-foreground">Critical</p>
                 </CardContent>
               </Card>
             </div>
@@ -1084,7 +1084,7 @@ export default function SnapshotPage() {
                       <h3 className="font-display font-bold text-base sm:text-lg text-foreground truncate">
                         Start Your Site Prep Checklist
                       </h3>
-                      <p className="text-xs sm:text-sm text-gray-950 truncate">
+                      <p className="text-xs sm:text-sm text-foreground truncate">
                         Get audit-ready with our step-by-step guide
                       </p>
                     </div>
@@ -1108,7 +1108,7 @@ export default function SnapshotPage() {
                     <h3 className="font-display font-bold text-lg text-foreground mb-1">
                       Get Your Personalized SCALE Blueprint
                     </h3>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       See specific strategies for improving your {redCount > 0 ? 'critical' : yellowCount > 0 ? 'yellow' : 'strong'} areas
                     </p>
                   </div>
@@ -1149,7 +1149,7 @@ export default function SnapshotPage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-gray-950">{recommendation}</p>
+                      <p className="text-sm text-foreground">{recommendation}</p>
                     </CardContent>
                   </Card>
                 );
@@ -1167,7 +1167,7 @@ export default function SnapshotPage() {
                         Congratulations! Assessment Complete
                       </h3>
                     </div>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Save or print your results to track your compliance journey
                     </p>
                   </div>
@@ -1219,11 +1219,11 @@ export default function SnapshotPage() {
                 {selectedTier && (
                   <div className="p-4 rounded-lg bg-background border">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-gray-950">Your Selected Investment Range:</span>
+                      <span className="text-sm text-foreground">Your Selected Investment Range:</span>
                       <span className="font-bold text-primary">{selectedTier.range}</span>
                     </div>
                     <p className="font-medium text-foreground mb-1">{selectedTier.title}</p>
-                    <p className="text-sm text-gray-950">{selectedTier.description}</p>
+                    <p className="text-sm text-foreground">{selectedTier.description}</p>
                   </div>
                 )}
 
@@ -1235,7 +1235,7 @@ export default function SnapshotPage() {
                         <Mail className="h-6 w-6 text-primary" />
                       </div>
                       <h3 className="font-semibold mb-2">Contact Our Office</h3>
-                      <p className="text-sm text-gray-950 mb-4">
+                      <p className="text-sm text-foreground mb-4">
                         Reach out directly to discuss your needs
                       </p>
                       <Button asChild variant="outline" className="w-full">
@@ -1252,7 +1252,7 @@ export default function SnapshotPage() {
                         <FileText className="h-6 w-6 text-accent" />
                       </div>
                       <h3 className="font-semibold mb-2">Complete Application</h3>
-                      <p className="text-sm text-gray-950 mb-4">
+                      <p className="text-sm text-foreground mb-4">
                         Start your compliance improvement journey today
                       </p>
                       <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
@@ -1266,7 +1266,7 @@ export default function SnapshotPage() {
 
                 {/* Phone CTA */}
                 <div className="text-center pt-4 border-t">
-                  <p className="text-sm text-gray-950 mb-2">
+                  <p className="text-sm text-foreground mb-2">
                     Prefer to talk? Call us directly:
                   </p>
                   <a 
@@ -1340,7 +1340,7 @@ export default function SnapshotPage() {
               ) : (
                 <>
                   <FlaskConical className="h-5 w-5 text-muted-foreground" />
-                  <span className="text-sm text-gray-950">
+                  <span className="text-sm text-foreground">
                     Enable demo mode to see sample compliance results
                   </span>
                 </>
@@ -1517,7 +1517,7 @@ export default function SnapshotPage() {
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-gray-950 mt-2 ml-8">
+                      <p className="text-sm text-foreground mt-2 ml-8">
                         {question.hint}
                       </p>
                       {question.oacReference && (
@@ -1598,7 +1598,7 @@ export default function SnapshotPage() {
               <CardContent className="py-4">
                 <div className="flex items-center gap-3">
                   <AlertCircle className="h-5 w-5 text-[hsl(var(--traffic-yellow))]" />
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     <strong className="text-foreground">{unansweredInCurrentDomain.length} question{unansweredInCurrentDomain.length > 1 ? 's' : ''} remaining</strong> in this section. Please answer all questions to continue.
                   </p>
                 </div>
@@ -1615,7 +1615,7 @@ export default function SnapshotPage() {
                     <CheckCircle2 className="h-6 w-6 text-[hsl(var(--traffic-green))]" />
                     <div>
                       <p className="font-medium text-foreground">All questions answered!</p>
-                      <p className="text-sm text-gray-950">You're ready to see your compliance snapshot results.</p>
+                      <p className="text-sm text-foreground">You're ready to see your compliance snapshot results.</p>
                     </div>
                   </div>
                   <Button
@@ -1724,7 +1724,7 @@ export default function SnapshotPage() {
               <CardContent className="py-4">
                 <div className="flex items-center gap-3">
                   <AlertCircle className="h-5 w-5 text-muted-foreground" />
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     <strong className="text-foreground">{totalQuestions - answeredQuestions} questions remaining</strong> — Answer all questions across all 5 sections to calculate your snapshot.
                   </p>
                 </div>

@@ -158,7 +158,7 @@ export default function OperationsFormsHubPage() {
                   <h2 className="font-display text-lg sm:text-xl font-bold text-foreground">
                     {category}
                   </h2>
-                  <p className="text-xs sm:text-sm text-gray-950">
+                  <p className="text-xs sm:text-sm text-foreground">
                     {CATEGORY_DESC[category]}
                   </p>
                 </div>

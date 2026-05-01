@@ -540,7 +540,7 @@ export default function AdminPage() {
                 <div className="text-center py-12">
                   <Users className="h-12 w-12 mx-auto text-muted-foreground/50" />
                   <p className="text-muted-foreground mt-4">No leads found</p>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     {searchQuery || statusFilter !== "all"
                       ? "Try adjusting your filters"
                       : "Leads will appear here when users complete the assessment"}
@@ -588,7 +588,7 @@ export default function AdminPage() {
                             {statusBadge(getOverallStatus(lead.assessmentResults))}
                           </TableCell>
                           <TableCell>
-                            <div className="flex items-center gap-1 text-sm text-gray-950">
+                            <div className="flex items-center gap-1 text-sm text-foreground">
                               <Calendar className="h-3 w-3" />
                               {new Date(lead.created_at).toLocaleDateString()}
                             </div>

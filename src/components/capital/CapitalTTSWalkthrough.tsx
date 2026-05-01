@@ -85,7 +85,7 @@ export function CapitalTTSWalkthrough() {
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-gray-950 leading-relaxed">
+          <p className="text-sm text-foreground leading-relaxed">
             {capitalOverviewScript}
           </p>
         </CardContent>
@@ -111,14 +111,14 @@ export function CapitalTTSWalkthrough() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-gray-950 leading-relaxed">
+                <p className="text-sm text-foreground leading-relaxed">
                   {scenario.narration}
                 </p>
 
                 {/* Steps */}
                 <div className="rounded-lg bg-muted/40 p-3">
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Steps</p>
-                  <ol className="space-y-1.5 text-sm text-gray-950 list-decimal list-inside">
+                  <ol className="space-y-1.5 text-sm text-foreground list-decimal list-inside">
                     {scenario.steps.map((step, i) => (
                       <li key={i}>{step}</li>
                     ))}
@@ -146,7 +146,7 @@ export function CapitalTTSWalkthrough() {
                         <p className="text-sm font-medium text-amber-400">{scenario.pitfall.title}</p>
                         <TTSButton text={scenario.pitfall.narration} label="Listen" />
                       </div>
-                      <p className="text-sm text-gray-950 leading-relaxed">
+                      <p className="text-sm text-foreground leading-relaxed">
                         {scenario.pitfall.narration}
                       </p>
                     </div>

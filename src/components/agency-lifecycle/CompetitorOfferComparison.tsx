@@ -257,7 +257,7 @@ export function CompetitorOfferComparison() {
           </div>
         </CardHeader>
         <CardContent className="pt-0 pb-3 px-4">
-          <p className="text-sm text-gray-950 mb-2">
+          <p className="text-sm text-foreground mb-2">
             Compare your total compensation package against competitor offers — including wages, benefits, PTO, and perks.
           </p>
           <div className="bg-muted/40 border rounded-lg p-2.5 mb-3">

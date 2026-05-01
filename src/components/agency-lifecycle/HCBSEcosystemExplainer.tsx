@@ -100,7 +100,7 @@ export function HCBSEcosystemExplainer() {
             </div>
             <div>
               <h3 className="font-semibold text-sm sm:text-base">The DD Ecosystem & Your Agency Lifecycle</h3>
-              <p className="text-xs sm:text-sm text-gray-950">
+              <p className="text-xs sm:text-sm text-foreground">
                 How 10 services work together—and how this app guides you from startup to succession
               </p>
             </div>
@@ -153,7 +153,7 @@ export function HCBSEcosystemExplainer() {
             <div className="p-3 rounded-lg bg-muted/50 border">
               <div className="flex items-start gap-2">
                 <Info className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   <strong className="text-foreground">Individuals with developmental disabilities often need multiple services.</strong> A person in a Group Home may also need Home Health nursing, NEMT for medical appointments, Adult Day programming, and a Money Manager for their benefits. These 10 provider types form a comprehensive support ecosystem.
                 </p>
               </div>

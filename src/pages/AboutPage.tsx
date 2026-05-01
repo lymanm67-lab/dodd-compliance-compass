@@ -72,7 +72,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="font-semibold text-foreground">Site Prep Checklist</h3>
                   </div>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Comprehensive preparation checklist to ensure you're ready for DODD site visits. Track progress, assign tasks, and log visit results.
                   </p>
                 </CardContent>
@@ -86,7 +86,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="font-semibold text-foreground">Compliance Snapshot</h3>
                   </div>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Quick assessment tool to evaluate your current compliance status across all key domains. Get instant insights and recommendations.
                   </p>
                 </CardContent>
@@ -100,7 +100,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="font-semibold text-foreground">Training Matrix</h3>
                   </div>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Manage staff training requirements and track certifications. Never miss a renewal deadline with automated reminders.
                   </p>
                 </CardContent>
@@ -114,7 +114,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="font-semibold text-foreground">Compliance Calendar</h3>
                   </div>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Track all compliance deadlines, certifications, and important dates in one centralized calendar with reminders.
                   </p>
                 </CardContent>
@@ -128,7 +128,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="font-semibold text-foreground">POC Helper</h3>
                   </div>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Create Plans of Correction quickly with our guided templates. Export professional documents ready for submission.
                   </p>
                 </CardContent>
@@ -142,7 +142,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="font-semibold text-foreground">Idea Evaluator</h3>
                   </div>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     AI-powered tool to evaluate new service ideas and programs for compliance feasibility before implementation.
                   </p>
                 </CardContent>
@@ -277,7 +277,7 @@ export default function AboutPage() {
                 <div className="grid md:grid-cols-3 gap-8">
                   <div className="text-center md:text-left">
                     <h4 className="font-semibold text-foreground mb-3">Core Services</h4>
-                    <ul className="text-sm text-gray-950 space-y-2">
+                    <ul className="text-sm text-foreground space-y-2">
                       <li>Snapshot Compliance Audits</li>
                       <li>Compliance Preparation</li>
                       <li>Post-Audit POC Guidance</li>
@@ -286,7 +286,7 @@ export default function AboutPage() {
                   </div>
                   <div className="text-center md:text-left">
                     <h4 className="font-semibold text-foreground mb-3">Core Competencies</h4>
-                    <ul className="text-sm text-gray-950 space-y-2">
+                    <ul className="text-sm text-foreground space-y-2">
                       <li>Safety & Security</li>
                       <li>Transparency & Growth</li>
                       <li>Teamwork & Innovation</li>
@@ -295,7 +295,7 @@ export default function AboutPage() {
                   </div>
                   <div className="text-center md:text-left">
                     <h4 className="font-semibold text-foreground mb-3">Contact Us</h4>
-                    <ul className="text-sm text-gray-950 space-y-2">
+                    <ul className="text-sm text-foreground space-y-2">
                       <li className="flex items-center gap-2 justify-center md:justify-start">
                         <Mail className="h-4 w-4" />
                         info@focuseddrivencompliance.com

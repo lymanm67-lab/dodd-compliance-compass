@@ -443,7 +443,7 @@ function FormExampleCard({ example }: { example: FormExample }) {
         <div className="space-y-4 pt-2 border-t">
           {/* Scenario */}
           <div className="mt-3">
-            <p className="text-sm text-gray-950 italic">{example.scenario}</p>
+            <p className="text-sm text-foreground italic">{example.scenario}</p>
           </div>
           
           {/* Key Fields */}
@@ -470,7 +470,7 @@ function FormExampleCard({ example }: { example: FormExample }) {
             </h6>
             <ul className="space-y-1">
               {example.tips.map((tip, idx) => (
-                <li key={idx} className="text-sm text-gray-950 flex items-start gap-2">
+                <li key={idx} className="text-sm text-foreground flex items-start gap-2">
                   <span className="text-primary mt-1">•</span>
                   {tip}
                 </li>
@@ -794,7 +794,7 @@ export function ScrapedDODDForms() {
                     </div>
                     <div className="flex-1 text-left">
                       <h3 className="font-semibold">{category}</h3>
-                      <div className="flex items-center gap-2 text-sm text-gray-950">
+                      <div className="flex items-center gap-2 text-sm text-foreground">
                         <span>{categoryForms.length} forms</span>
                         {criticalInCategory > 0 && (
                           <Badge variant="destructive" className="text-xs">
@@ -831,7 +831,7 @@ export function ScrapedDODDForms() {
                                 </Badge>
                               )}
                             </div>
-                            <p className="text-sm text-gray-950 line-clamp-2">
+                            <p className="text-sm text-foreground line-clamp-2">
                               {form.description}
                             </p>
                           </div>
@@ -896,7 +896,7 @@ export function ScrapedDODDForms() {
                             {categoryExamples[category].length} Example{categoryExamples[category].length > 1 ? 's' : ''}
                           </Badge>
                         </h4>
-                        <p className="text-sm text-gray-950 mb-4">
+                        <p className="text-sm text-foreground mb-4">
                           See how these forms should be completed with realistic scenarios and pro tips.
                         </p>
                         <div className="grid gap-3 md:grid-cols-2">
@@ -921,7 +921,7 @@ export function ScrapedDODDForms() {
             <FileText className="w-8 h-8 text-accent flex-shrink-0" />
             <div className="flex-1">
               <h3 className="font-semibold">Browse All DODD Forms</h3>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Visit the official DODD website for additional forms and resources
               </p>
             </div>
@@ -951,7 +951,7 @@ export function ScrapedDODDForms() {
                     <Badge variant="destructive" className="text-xs ml-2">Critical</Badge>
                   )}
                 </DialogTitle>
-                <DialogDescription className="text-sm text-gray-950 mt-1">
+                <DialogDescription className="text-sm text-foreground mt-1">
                   {selectedForm?.description}
                 </DialogDescription>
               </div>

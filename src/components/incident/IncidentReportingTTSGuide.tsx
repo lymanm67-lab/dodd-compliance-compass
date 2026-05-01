@@ -348,7 +348,7 @@ export function IncidentReportingTTSGuide() {
                       </h4>
                       {renderPlayButton("overview")}
                     </div>
-                    <div className="text-sm text-gray-950 space-y-3">
+                    <div className="text-sm text-foreground space-y-3">
                       <p>
                         The MUI workflow follows <strong className="text-foreground">OAC 5123-17-02</strong> requirements 
                         with 6 structured steps and 13 incident categories.
@@ -377,7 +377,7 @@ export function IncidentReportingTTSGuide() {
                       </h4>
                       {renderPlayButton("scenarios")}
                     </div>
-                    <div className="text-sm text-gray-950 space-y-3">
+                    <div className="text-sm text-foreground space-y-3">
                       <div className="space-y-2">
                         <div className="p-3 border rounded-lg">
                           <p className="font-medium text-foreground text-xs mb-1">Scenario 1: Fall with Injury</p>
@@ -407,7 +407,7 @@ export function IncidentReportingTTSGuide() {
                       </h4>
                       {renderPlayButton("pitfalls")}
                     </div>
-                    <div className="text-sm text-gray-950 space-y-2">
+                    <div className="text-sm text-foreground space-y-2">
                       <div className="grid gap-2">
                         <div className="flex items-start gap-2 p-2 bg-destructive/5 rounded-lg">
                           <span className="text-destructive font-bold">✗</span>
@@ -457,7 +457,7 @@ export function IncidentReportingTTSGuide() {
                       {renderPlayButton("tools")}
                     </div>
                     <p className="text-xs text-muted-foreground">Click any tool to scroll to it in the workflow below</p>
-                    <div className="text-sm text-gray-950 space-y-2">
+                    <div className="text-sm text-foreground space-y-2">
                       <div className="grid sm:grid-cols-2 gap-2">
                         <button
                           onClick={() => scrollToTool("category-selector")}

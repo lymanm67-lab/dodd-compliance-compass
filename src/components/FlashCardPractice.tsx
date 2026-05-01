@@ -468,7 +468,7 @@ export default function FlashCardPractice() {
                       <CardHeader className="pb-2">
                         <div className="flex items-center justify-between">
                           <Badge variant="outline">{currentCard.category}</Badge>
-                          <span className="text-sm text-gray-950">
+                          <span className="text-sm text-foreground">
                             {currentIndex + 1} / {cards.length}
                           </span>
                         </div>
@@ -506,7 +506,7 @@ export default function FlashCardPractice() {
                         )}
 
                         {!showAnswer && (
-                          <p className="text-sm text-gray-950 text-center mt-4">
+                          <p className="text-sm text-foreground text-center mt-4">
                             Tap to reveal answer
                           </p>
                         )}
@@ -661,10 +661,10 @@ export default function FlashCardPractice() {
                       <p className="text-2xl font-bold text-primary">
                         {Math.round((quizResults.correctAnswers / quizResults.totalQuestions) * 100)}%
                       </p>
-                      <p className="text-sm text-gray-950 mt-2">
+                      <p className="text-sm text-foreground mt-2">
                         {getOverallGrade(quizResults).message}
                       </p>
-                      <div className="flex items-center justify-center gap-4 mt-4 text-sm text-gray-950">
+                      <div className="flex items-center justify-center gap-4 mt-4 text-sm text-foreground">
                         <span className="flex items-center gap-1">
                           <Clock className="h-4 w-4" />
                           {formatTime(quizResults.timeSpent)}

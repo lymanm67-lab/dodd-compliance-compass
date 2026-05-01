@@ -319,7 +319,7 @@ export function GuidedMeditation({ className }: GuidedMeditationProps) {
             </div>
             <div className="flex-1">
               <p className="font-semibold">{selectedTrack.name}</p>
-              <p className="text-sm text-gray-950">{selectedTrack.description}</p>
+              <p className="text-sm text-foreground">{selectedTrack.description}</p>
               <div className="flex items-center gap-2 mt-1">
                 <Badge variant="outline" className="text-xs">
                   {selectedTrack.frequency}Hz
@@ -390,7 +390,7 @@ export function GuidedMeditation({ className }: GuidedMeditationProps) {
             step={0.1}
             className="flex-1"
           />
-          <span className="text-sm text-gray-950 w-10 text-right">
+          <span className="text-sm text-foreground w-10 text-right">
             {Math.round((isMuted ? 0 : volume) * 100)}%
           </span>
         </div>
@@ -425,7 +425,7 @@ export function GuidedMeditation({ className }: GuidedMeditationProps) {
           <p className="font-medium text-sm text-purple-700 dark:text-purple-300 mb-2">
             Benefits of Meditation Music
           </p>
-          <ul className="text-sm text-gray-950 space-y-1">
+          <ul className="text-sm text-foreground space-y-1">
             <li>• Reduces stress and anxiety levels</li>
             <li>• Improves focus and mental clarity</li>
             <li>• Enhances sleep quality</li>

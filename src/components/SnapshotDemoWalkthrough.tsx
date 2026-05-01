@@ -278,7 +278,7 @@ export function SnapshotDemoWalkthrough({ onComplete, onEndDemo }: SnapshotDemoW
 
       {/* Progress Bar */}
       <div className="space-y-2">
-        <div className="flex justify-between text-xs sm:text-sm text-gray-950">
+        <div className="flex justify-between text-xs sm:text-sm text-foreground">
           <span>Domain Progress</span>
           <span>{Math.round(progress)}%</span>
         </div>

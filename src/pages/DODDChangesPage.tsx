@@ -282,7 +282,7 @@ export default function DODDChangesPage() {
                 >
                   <div>
                     <p className="font-medium">{change.title}</p>
-                    <p className="text-sm text-gray-950 line-clamp-1">{change.description}</p>
+                    <p className="text-sm text-foreground line-clamp-1">{change.description}</p>
                   </div>
                   {change.effective_date && (
                     <Badge variant="outline" className="shrink-0">
@@ -337,13 +337,13 @@ export default function DODDChangesPage() {
           <Card>
             <CardContent className="pt-6">
               <div className="text-2xl font-bold">{upcomingChanges.length}</div>
-              <p className="text-sm text-gray-950">Upcoming Changes</p>
+              <p className="text-sm text-foreground">Upcoming Changes</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-6">
               <div className="text-2xl font-bold">{effectiveChanges.length}</div>
-              <p className="text-sm text-gray-950">Effective Changes</p>
+              <p className="text-sm text-foreground">Effective Changes</p>
             </CardContent>
           </Card>
           <Card>
@@ -351,13 +351,13 @@ export default function DODDChangesPage() {
               <div className="text-2xl font-bold">
                 {changes.filter((c) => c.impact_level === "critical" || c.impact_level === "high").length}
               </div>
-              <p className="text-sm text-gray-950">High Priority</p>
+              <p className="text-sm text-foreground">High Priority</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="pt-6">
               <div className="text-2xl font-bold">{changes.length}</div>
-              <p className="text-sm text-gray-950">Total Changes</p>
+              <p className="text-sm text-foreground">Total Changes</p>
             </CardContent>
           </Card>
         </div>
@@ -496,7 +496,7 @@ function ChangeCard({
           </div>
           {change.effective_date && (
             <div className="text-right shrink-0">
-              <div className="text-sm text-gray-950">Effective</div>
+              <div className="text-sm text-foreground">Effective</div>
               <div className="font-medium flex items-center gap-1">
                 <Calendar className="h-3 w-3" />
                 {format(new Date(change.effective_date), "MMM d, yyyy")}
@@ -524,7 +524,7 @@ function ChangeCard({
         )}
 
         {!hasFullAccess && change.full_details && (
-          <div className="mt-4 pt-4 border-t border-dashed flex items-center gap-2 text-sm text-gray-950">
+          <div className="mt-4 pt-4 border-t border-dashed flex items-center gap-2 text-sm text-foreground">
             <Lock className="h-4 w-4" />
             <span>Upgrade to Agency tier to view full details and action items</span>
           </div>
@@ -566,13 +566,13 @@ function ChangeDetailModal({
           <div className="grid grid-cols-2 gap-4">
             {change.announcement_date && (
               <div>
-                <div className="text-sm text-gray-950">Announced</div>
+                <div className="text-sm text-foreground">Announced</div>
                 <div className="font-medium">{format(new Date(change.announcement_date), "MMMM d, yyyy")}</div>
               </div>
             )}
             {change.effective_date && (
               <div>
-                <div className="text-sm text-gray-950">Effective Date</div>
+                <div className="text-sm text-foreground">Effective Date</div>
                 <div className="font-medium">{format(new Date(change.effective_date), "MMMM d, yyyy")}</div>
               </div>
             )}
@@ -649,7 +649,7 @@ function ChangeDetailModal({
                 <Lock className="h-12 w-12 mx-auto text-muted-foreground" />
                 <div>
                   <p className="font-medium">Premium Content</p>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Upgrade to Agency tier to access full details, action items, and source documents
                   </p>
                 </div>

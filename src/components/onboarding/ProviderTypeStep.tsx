@@ -33,7 +33,7 @@ export function ProviderTypeStep({ selectedType, onSelect }: ProviderTypeStepPro
             <Volume2 className="h-4 w-4" />
           </Button>
         </div>
-        <p className="text-sm text-gray-950">
+        <p className="text-sm text-foreground">
           This personalizes your onboarding experience and compliance tools
         </p>
       </div>

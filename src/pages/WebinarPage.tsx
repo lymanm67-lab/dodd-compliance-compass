@@ -340,7 +340,7 @@ export default function WebinarPage() {
                     <CardContent className="pt-6 text-center">
                       <item.icon className="h-12 w-12 text-primary mx-auto mb-4" />
                       <h3 className="font-bold text-lg mb-2">{item.label}</h3>
-                      <p className="text-sm text-gray-950">{item.desc}</p>
+                      <p className="text-sm text-foreground">{item.desc}</p>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -369,7 +369,7 @@ export default function WebinarPage() {
                   <Card className="text-center h-full">
                     <CardContent className="pt-6">
                       <p className={`text-3xl font-bold ${item.color}`}>{item.stat}</p>
-                      <p className="text-sm text-gray-950 mt-2">{item.label}</p>
+                      <p className="text-sm text-foreground mt-2">{item.label}</p>
                     </CardContent>
                   </Card>
                 </motion.div>
@@ -392,7 +392,7 @@ export default function WebinarPage() {
                 <Card key={i}>
                   <CardContent className="p-5">
                     <p className="font-bold mb-1">{item.q}</p>
-                    <p className="text-sm text-gray-950">{item.a}</p>
+                    <p className="text-sm text-foreground">{item.a}</p>
                   </CardContent>
                 </Card>
               ))}
@@ -435,7 +435,7 @@ export default function WebinarPage() {
                     <p className="italic mb-4 flex-1">"{testimonial.quote}"</p>
                     <div className="border-t pt-3">
                       <div className="font-semibold">{testimonial.name}</div>
-                      <div className="text-sm text-gray-950">{testimonial.role}</div>
+                      <div className="text-sm text-foreground">{testimonial.role}</div>
                       <Badge variant="outline" className="mt-2 text-xs text-emerald-600 border-emerald-300">
                         ✅ {testimonial.result}
                       </Badge>
@@ -469,7 +469,7 @@ export default function WebinarPage() {
         </section>
 
         <footer className="border-t py-8">
-          <div className="container mx-auto px-4 text-center text-sm text-gray-950">
+          <div className="container mx-auto px-4 text-center text-sm text-foreground">
             © {new Date().getFullYear()} Focused Driven Compliance, LLC. All rights reserved.
           </div>
         </footer>

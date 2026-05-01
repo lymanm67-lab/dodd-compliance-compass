@@ -244,7 +244,7 @@ const getExpirationStatus = (date?: string) => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-5 w-5 text-primary" />
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       <strong className="text-foreground">Demo Mode Active:</strong> Viewing 17 sample documents 
                       across 5 categories with expired, expiring, and valid documents.
                     </p>
@@ -292,7 +292,7 @@ const getExpirationStatus = (date?: string) => {
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-navy/5 border-navy/20">
             <CardContent className="py-4">
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 <strong className="text-foreground">More than file storage:</strong> Missing or outdated documents 
                 are citation magnets. This vault helps you track what you have, what's expiring, and what's missing — 
                 so you're never scrambling during a survey.
@@ -307,7 +307,7 @@ const getExpirationStatus = (date?: string) => {
               <div className="flex items-center gap-2 mb-3">
                 <MessageSquare className="h-5 w-5 text-primary" />
                 <span className="font-medium text-foreground">Ask FLO</span>
-                <span className="text-sm text-gray-950">— Focused Leadership Outcomes</span>
+                <span className="text-sm text-foreground">— Focused Leadership Outcomes</span>
               </div>
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 overflow-hidden">
                 {[
@@ -422,7 +422,7 @@ const getExpirationStatus = (date?: string) => {
                                 )}
                               </div>
                               {doc.description && (
-                                <p className="text-sm text-gray-950 line-clamp-1">{doc.description}</p>
+                                <p className="text-sm text-foreground line-clamp-1">{doc.description}</p>
                               )}
                               <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
                                 <span>{doc.fileName}</span>
@@ -490,7 +490,7 @@ const getExpirationStatus = (date?: string) => {
                       <div>
                         <FileText className="h-8 w-8 mx-auto mb-2 text-navy" />
                         <p className="font-medium">{uploadForm.file.name}</p>
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           {formatFileSize(uploadForm.file.size)}
                         </p>
                         <Button
@@ -505,7 +505,7 @@ const getExpirationStatus = (date?: string) => {
                     ) : (
                       <label className="cursor-pointer">
                         <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-                        <p className="text-sm text-gray-950">
+                        <p className="text-sm text-foreground">
                           Click to select a file (max 10MB)
                         </p>
                         <input

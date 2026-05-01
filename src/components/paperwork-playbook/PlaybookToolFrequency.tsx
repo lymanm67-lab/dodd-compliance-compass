@@ -267,7 +267,7 @@ export function PlaybookToolFrequency() {
             </div>
             <div>
               <CardTitle className="text-xl">Tool Frequency Guide</CardTitle>
-              <p className="text-sm text-gray-950 mt-1">
+              <p className="text-sm text-foreground mt-1">
                 When to use each FocusOS tool for optimal compliance
               </p>
             </div>
@@ -327,7 +327,7 @@ export function PlaybookToolFrequency() {
                               </Badge>
                             )}
                           </div>
-                          <p className="text-sm text-gray-950 mt-1">{tool.description}</p>
+                          <p className="text-sm text-foreground mt-1">{tool.description}</p>
                           {tool.tips.length > 0 && (
                             <div className="mt-2 flex flex-wrap gap-1">
                               {tool.tips.map((tip, i) => (

@@ -160,7 +160,7 @@ export function DisputePipeline() {
               </div>
             )}
             {accounts.length === 0 ? (
-              <p className="text-sm text-gray-950 text-center py-8">No accounts imported. Upload a credit report first.</p>
+              <p className="text-sm text-foreground text-center py-8">No accounts imported. Upload a credit report first.</p>
             ) : (
               accounts.map((acc: any) => (
                 <div
@@ -242,7 +242,7 @@ export function DisputePipeline() {
           </CardHeader>
           <CardContent className="space-y-3">
             {disputes.filter((d: any) => d.status === "draft").length === 0 ? (
-              <p className="text-sm text-gray-950 text-center py-8">No draft disputes. Go back and create disputes, or check Step 4 for active ones.</p>
+              <p className="text-sm text-foreground text-center py-8">No draft disputes. Go back and create disputes, or check Step 4 for active ones.</p>
             ) : (
               disputes.filter((d: any) => d.status === "draft").map((d: any) => {
                 const acc = accounts.find((a: any) => a.id === d.account_id);
@@ -359,7 +359,7 @@ export function DisputePipeline() {
                 );
               })}
               {disputes.filter((d: any) => ["submitted", "resolved", "denied"].includes(d.status)).length === 0 && (
-                <p className="text-sm text-gray-950 text-center py-4">No submitted disputes yet. Complete Steps 1-3 first.</p>
+                <p className="text-sm text-foreground text-center py-4">No submitted disputes yet. Complete Steps 1-3 first.</p>
               )}
             </CardContent>
           </Card>

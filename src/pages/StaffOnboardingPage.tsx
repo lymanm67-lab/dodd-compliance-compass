@@ -396,7 +396,7 @@ export default function StaffOnboardingPage() {
                 <Sparkles className="h-5 w-5 text-accent" />
                 <div>
                   <p className="font-medium text-foreground">Demo Mode Active</p>
-                  <p className="text-sm text-gray-950">
+                  <p className="text-sm text-foreground">
                     Viewing sample staff onboarding data. {newHires.length} staff members shown with varied completion progress.
                   </p>
                 </div>
@@ -493,7 +493,7 @@ export default function StaffOnboardingPage() {
                     <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
                       <div className="flex items-center gap-2 sm:gap-4">
                         <div className="text-right">
-                          <div className="text-xs sm:text-sm text-gray-950">Progress</div>
+                          <div className="text-xs sm:text-sm text-foreground">Progress</div>
                           <div className="text-sm sm:text-base font-semibold text-foreground">{getProgress(hire.tasks)}%</div>
                         </div>
                         <Progress value={getProgress(hire.tasks)} className="w-20 sm:w-32" />
@@ -570,7 +570,7 @@ export default function StaffOnboardingPage() {
                                           </Badge>
                                         )}
                                       </div>
-                                      <p className="text-sm text-gray-950">{task.description}</p>
+                                      <p className="text-sm text-foreground">{task.description}</p>
                                       {task.externalUrl && (
                                         <a
                                           href={task.externalUrl}

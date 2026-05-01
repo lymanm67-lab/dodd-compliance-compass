@@ -154,7 +154,7 @@ export default function BookMeetingPage() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3">
           <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" />
-          <p className="text-sm text-gray-950">Loading scheduler...</p>
+          <p className="text-sm text-foreground">Loading scheduler...</p>
         </div>
       </div>
     );
@@ -168,7 +168,7 @@ export default function BookMeetingPage() {
             <User className="h-8 w-8 text-muted-foreground" />
           </div>
           <h2 className="text-lg font-semibold mb-2">Profile not found</h2>
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             This booking link is invalid or the host hasn't set up their profile yet.
           </p>
         </div>
@@ -265,11 +265,11 @@ export default function BookMeetingPage() {
                       <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                         <User className="h-7 w-7 text-primary" />
                       </div>
-                      <p className="text-sm text-gray-950">{card.full_name}</p>
+                      <p className="text-sm text-foreground">{card.full_name}</p>
                       <h1 className="text-xl font-bold mt-1">{slotDuration} Minute Meeting</h1>
                     </div>
 
-                    <div className="space-y-3 text-sm text-gray-950">
+                    <div className="space-y-3 text-sm text-foreground">
                       <div className="flex items-center gap-2.5">
                         <Clock className="h-4 w-4" />
                         <span>{slotDuration} min</span>
@@ -432,7 +432,7 @@ export default function BookMeetingPage() {
                   <div className="md:w-72 lg:w-80 border-b md:border-b-0 md:border-r p-6">
                     <button
                       onClick={() => setStep("datetime")}
-                      className="flex items-center gap-1.5 text-sm text-gray-950 hover:text-foreground mb-5 transition-colors"
+                      className="flex items-center gap-1.5 text-sm text-foreground hover:text-foreground mb-5 transition-colors"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       Back
@@ -442,7 +442,7 @@ export default function BookMeetingPage() {
                       <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                         <User className="h-7 w-7 text-primary" />
                       </div>
-                      <p className="text-sm text-gray-950">{card.full_name}</p>
+                      <p className="text-sm text-foreground">{card.full_name}</p>
                       <h1 className="text-xl font-bold mt-1">{slotDuration} Minute Meeting</h1>
                     </div>
 

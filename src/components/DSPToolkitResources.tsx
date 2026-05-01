@@ -119,7 +119,7 @@ export function DSPToolkitResources() {
             <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
             <div>
               <p className="font-medium text-sm">Official DODD Resource</p>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 The DSP & Provider Support Toolkit is maintained by the Ohio Department of 
                 Developmental Disabilities. It contains training videos, downloadable resources, 
                 webinar recordings, and links to support services for DSPs and agency leaders.

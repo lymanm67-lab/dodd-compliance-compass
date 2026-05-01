@@ -265,7 +265,7 @@ export function BillingHowToGuide() {
                     </a>
                   </Button>
                 </div>
-                <p className="text-sm text-gray-950 mb-3">{system.description}</p>
+                <p className="text-sm text-foreground mb-3">{system.description}</p>
                 <div className="flex flex-wrap gap-1">
                   {system.features.map((feature, i) => (
                     <Badge key={i} variant="secondary" className="text-xs">
@@ -332,7 +332,7 @@ export function BillingHowToGuide() {
                       </h5>
                       <ul className="space-y-1">
                         {scenario.tools.map((tool, i) => (
-                          <li key={i} className="flex items-center gap-2 text-sm text-gray-950">
+                          <li key={i} className="flex items-center gap-2 text-sm text-foreground">
                             <CheckCircle2 className="h-3 w-3 text-primary" />
                             {tool}
                           </li>
@@ -344,7 +344,7 @@ export function BillingHowToGuide() {
                         <Globe className="h-4 w-4 text-primary" />
                         DODD Portal Path
                       </h5>
-                      <p className="text-sm text-gray-950 font-mono bg-background p-2 rounded">
+                      <p className="text-sm text-foreground font-mono bg-background p-2 rounded">
                         {scenario.doddPortalPath}
                       </p>
                     </div>
@@ -359,7 +359,7 @@ export function BillingHowToGuide() {
                       </h5>
                       <ul className="space-y-1">
                         {scenario.tips.map((tip, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                             <span className="text-blue-500">→</span>
                             {tip}
                           </li>
@@ -373,7 +373,7 @@ export function BillingHowToGuide() {
                       </h5>
                       <ul className="space-y-1">
                         {scenario.commonMistakes.map((mistake, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
+                          <li key={i} className="flex items-start gap-2 text-sm text-foreground">
                             <span className="text-amber-500">✗</span>
                             {mistake}
                           </li>
@@ -398,21 +398,21 @@ export function BillingHowToGuide() {
             <div className="p-4 rounded-lg bg-background border">
               <Clock className="h-8 w-8 text-primary mb-2" />
               <h4 className="font-semibold mb-1">Timely Filing</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Most DODD claims must be submitted within 365 days of service date
               </p>
             </div>
             <div className="p-4 rounded-lg bg-background border">
               <FileText className="h-8 w-8 text-primary mb-2" />
               <h4 className="font-semibold mb-1">Documentation Rule</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 If it wasn't documented, it didn't happen—and can't be billed
               </p>
             </div>
             <div className="p-4 rounded-lg bg-background border">
               <DollarSign className="h-8 w-8 text-primary mb-2" />
               <h4 className="font-semibold mb-1">ISP = Authorization</h4>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Never bill for services not explicitly authorized in the ISP
               </p>
             </div>

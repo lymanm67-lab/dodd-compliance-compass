@@ -95,12 +95,12 @@ export function CourseCategory({
                       </Badge>
                     )}
                   </h3>
-                  <p className="text-xs sm:text-sm text-gray-950 line-clamp-1 sm:line-clamp-none">{description}</p>
+                  <p className="text-xs sm:text-sm text-foreground line-clamp-1 sm:line-clamp-none">{description}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="hidden md:flex items-center gap-4 text-sm text-gray-950">
+                <div className="hidden md:flex items-center gap-4 text-sm text-foreground">
                   <span className="flex items-center gap-1">
                     <Star className="w-4 h-4 text-accent" />
                     {totalPoints} pts

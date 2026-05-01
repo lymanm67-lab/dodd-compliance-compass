@@ -504,7 +504,7 @@ export function WaiverBilling() {
           <div className="bg-background/60 rounded-lg p-4 border border-border/50">
             <div className="flex items-start gap-2">
               <BookOpen className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 Once services have been provided, certified DODD providers bill through <span className="text-foreground font-semibold">eMBS</span> for services authorized in <span className="text-foreground font-semibold">PAWS</span> (Payment Authorization for Waiver Services). Providers have up to <span className="text-foreground font-semibold">350 days</span> to submit a claim and are paid <span className="text-foreground font-semibold">15 days</span> after approval.
               </p>
             </div>

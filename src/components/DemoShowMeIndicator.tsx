@@ -69,7 +69,7 @@ export function DemoShowMeIndicator({
                       {currentAction.index + 1} of {currentAction.total}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-950 line-clamp-2">
+                  <p className="text-sm text-foreground line-clamp-2">
                     {currentAction.description}
                   </p>
                 </div>

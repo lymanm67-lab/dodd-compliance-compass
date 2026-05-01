@@ -388,7 +388,7 @@ export function WelcomeOverview({ onComplete, defaultExpanded = true }: WelcomeO
                       </div>
                     </div>
 
-                    <p className="text-sm text-gray-950 leading-relaxed mb-3">
+                    <p className="text-sm text-foreground leading-relaxed mb-3">
                       {scene.narration}
                     </p>
 

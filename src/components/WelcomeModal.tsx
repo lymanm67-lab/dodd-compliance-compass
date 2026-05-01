@@ -185,7 +185,7 @@ export function WelcomeModal() {
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   What's your top priority right now?
                 </h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   This helps us tailor your dashboard, tools, and recommendations.
                 </p>
               </div>
@@ -253,7 +253,7 @@ export function WelcomeModal() {
                 <h2 className="text-lg font-bold text-foreground">
                   Get compliance-ready in 4 simple steps
                 </h2>
-                <p className="text-sm text-gray-950 mt-1">It only takes a few minutes to get started</p>
+                <p className="text-sm text-foreground mt-1">It only takes a few minutes to get started</p>
               </div>
 
               {/* Steps */}
@@ -306,7 +306,7 @@ export function WelcomeModal() {
                 <h2 className="text-lg font-bold text-foreground">
                   How would you like to start?
                 </h2>
-                <p className="text-sm text-gray-950 mt-1">Choose the path that works best for you</p>
+                <p className="text-sm text-foreground mt-1">Choose the path that works best for you</p>
               </div>
 
               <div className="space-y-2.5">

@@ -187,7 +187,7 @@ export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsP
       <Card className="border-dashed border-muted-foreground/30">
         <CardContent className="py-6 text-center">
           <ClipboardList className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             <Link to="/auth" className="text-primary hover:underline">Sign in</Link> to log your visit results
           </p>
         </CardContent>
@@ -294,7 +294,7 @@ export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsP
                   {outcomeConfig[existingResult.outcome].label}
                 </p>
                 {existingResult.citations_count > 0 && (
-                  <p className="text-sm text-gray-950 mt-1">
+                  <p className="text-sm text-foreground mt-1">
                     {existingResult.citations_count} citation{existingResult.citations_count !== 1 ? "s" : ""} received
                   </p>
                 )}
@@ -367,7 +367,7 @@ export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsP
               </div>
               <div className="flex-1">
                 <h3 className="text-lg font-semibold text-foreground">How did your visit go?</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Log your site visit results to track your compliance history
                 </p>
               </div>
@@ -423,7 +423,7 @@ export function PostVisitResults({ visitDate, onResultSaved }: PostVisitResultsP
                           </Badge>
                         </div>
                         {result.citations_count > 0 && (
-                          <p className="text-sm text-gray-950">
+                          <p className="text-sm text-foreground">
                             {result.citations_count} citation{result.citations_count !== 1 ? "s" : ""}
                           </p>
                         )}

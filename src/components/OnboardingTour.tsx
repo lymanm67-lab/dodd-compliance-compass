@@ -125,7 +125,7 @@ export function OnboardingTour() {
                 <Badge variant="outline" className="text-xs">{current.feature}</Badge>
               </div>
             </div>
-            <p className="text-sm text-gray-950 leading-relaxed">{current.description}</p>
+            <p className="text-sm text-foreground leading-relaxed">{current.description}</p>
             <div className="bg-muted/50 rounded-lg p-3 border">
               <p className="text-xs font-medium text-primary">💡 Pro Tip</p>
               <p className="text-xs text-muted-foreground mt-1">{current.tip}</p>

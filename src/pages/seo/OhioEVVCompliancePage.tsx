@@ -163,7 +163,7 @@ export default function OhioEVVCompliancePage() {
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">{item.requirement}</h3>
-                      <p className="text-sm text-gray-950">{item.description}</p>
+                      <p className="text-sm text-foreground">{item.description}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -194,7 +194,7 @@ export default function OhioEVVCompliancePage() {
                     <span className="text-sm bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full w-fit">
                       {item.percentage} of issues
                     </span>
-                    <span className="text-sm text-gray-950 md:flex-1">
+                    <span className="text-sm text-foreground md:flex-1">
                       <span className="text-emerald-400">Solution:</span> {item.solution}
                     </span>
                   </div>
@@ -223,7 +223,7 @@ export default function OhioEVVCompliancePage() {
                     <div>
                       <h3 className="font-semibold mb-1">{item.benefit}</h3>
                       <p className="text-primary font-medium text-sm mb-1">{item.impact}</p>
-                      <p className="text-sm text-gray-950">{item.description}</p>
+                      <p className="text-sm text-foreground">{item.description}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -282,7 +282,7 @@ export default function OhioEVVCompliancePage() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="text-sm text-gray-950">— Operations Manager, Knox County Home Health</span>
+                    <span className="text-sm text-foreground">— Operations Manager, Knox County Home Health</span>
                   </div>
                 </div>
               </div>
@@ -327,7 +327,7 @@ export default function OhioEVVCompliancePage() {
                 <CardContent className="pt-6">
                   <DollarSign className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Billing Software</h3>
-                  <p className="text-sm text-gray-950">Connect EVV to claims for faster, cleaner billing</p>
+                  <p className="text-sm text-foreground">Connect EVV to claims for faster, cleaner billing</p>
                 </CardContent>
               </Card>
             </Link>
@@ -336,7 +336,7 @@ export default function OhioEVVCompliancePage() {
                 <CardContent className="pt-6">
                   <FileText className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
-                  <p className="text-sm text-gray-950">Prepare for EVV audits with our complete guide</p>
+                  <p className="text-sm text-foreground">Prepare for EVV audits with our complete guide</p>
                 </CardContent>
               </Card>
             </Link>
@@ -345,7 +345,7 @@ export default function OhioEVVCompliancePage() {
                 <CardContent className="pt-6">
                   <Shield className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
-                  <p className="text-sm text-gray-950">Full compliance management beyond EVV</p>
+                  <p className="text-sm text-foreground">Full compliance management beyond EVV</p>
                 </CardContent>
               </Card>
             </Link>
@@ -354,7 +354,7 @@ export default function OhioEVVCompliancePage() {
                 <CardContent className="pt-6">
                   <Zap className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">POC Generator</h3>
-                  <p className="text-sm text-gray-950">Create Plans of Correction for EVV findings</p>
+                  <p className="text-sm text-foreground">Create Plans of Correction for EVV findings</p>
                 </CardContent>
               </Card>
             </Link>

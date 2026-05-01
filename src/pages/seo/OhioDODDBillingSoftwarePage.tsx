@@ -174,7 +174,7 @@ export default function OhioDODDBillingSoftwarePage() {
                 </Link>
               </Button>
             </div>
-            <p className="mt-4 text-sm text-gray-950">
+            <p className="mt-4 text-sm text-foreground">
               No credit card required • Free tier available
             </p>
           </div>
@@ -187,19 +187,19 @@ export default function OhioDODDBillingSoftwarePage() {
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">28%</p>
-              <p className="text-sm text-gray-950">Denials from auth issues</p>
+              <p className="text-sm text-foreground">Denials from auth issues</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">22%</p>
-              <p className="text-sm text-gray-950">Denials from EVV mismatch</p>
+              <p className="text-sm text-foreground">Denials from EVV mismatch</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">365 Days</p>
-              <p className="text-sm text-gray-950">Timely filing window</p>
+              <p className="text-sm text-foreground">Timely filing window</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-primary">6 MCOs</p>
-              <p className="text-sm text-gray-950">Supported in Ohio</p>
+              <p className="text-sm text-foreground">Supported in Ohio</p>
             </div>
           </div>
         </div>
@@ -288,7 +288,7 @@ export default function OhioDODDBillingSoftwarePage() {
                       </span>
                       <div>
                         <h3 className="font-semibold mb-1">{item.title}</h3>
-                        <p className="text-sm text-gray-950 mb-2">{item.description}</p>
+                        <p className="text-sm text-foreground mb-2">{item.description}</p>
                         <p className="text-xs text-primary/70">{item.detail}</p>
                       </div>
                     </div>
@@ -359,13 +359,13 @@ export default function OhioDODDBillingSoftwarePage() {
                     <td className="py-3 px-4">{service.description}</td>
                     <td className="py-3 px-4 text-center">{service.rate}</td>
                     <td className="py-3 px-4 text-center text-sm">{service.unit}</td>
-                    <td className="py-3 px-4 text-sm text-gray-950">{service.notes}</td>
+                    <td className="py-3 px-4 text-sm text-foreground">{service.notes}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-sm text-gray-950 mt-4 text-center max-w-2xl mx-auto">
+          <p className="text-sm text-foreground mt-4 text-center max-w-2xl mx-auto">
             * Rates shown are Ohio Medicaid FFS estimates. MCO contracted rates vary. Updated quarterly from Ohio Medicaid fee schedules.
           </p>
         </div>
@@ -395,7 +395,7 @@ export default function OhioDODDBillingSoftwarePage() {
                       <p className="text-xs text-muted-foreground mt-1">Codes: {mod.codes}</p>
                     </div>
                     <div className="md:w-7/12">
-                      <p className="text-sm text-gray-950">{mod.usage}</p>
+                      <p className="text-sm text-foreground">{mod.usage}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -426,7 +426,7 @@ export default function OhioDODDBillingSoftwarePage() {
                         {denial.percentage} of denials
                       </span>
                     </div>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       <span className="font-medium text-foreground">Root Cause: </span>
                       {denial.root}
                     </p>
@@ -515,7 +515,7 @@ export default function OhioDODDBillingSoftwarePage() {
               <CardContent className="pt-6">
                 <Shield className="h-8 w-8 text-primary mb-3" />
                 <h3 className="font-semibold mb-2">Claim-Level Audit Trail</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Every claim links to: EVV record, service note, staff credentials, and authorization. Pull complete documentation for any claim in seconds during an audit.
                 </p>
               </CardContent>
@@ -524,7 +524,7 @@ export default function OhioDODDBillingSoftwarePage() {
               <CardContent className="pt-6">
                 <Target className="h-8 w-8 text-primary mb-3" />
                 <h3 className="font-semibold mb-2">Staff Credential Verification</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   System verifies rendering staff has current certifications before allowing billing. Prevents claims for services by untrained/uncertified staff.
                 </p>
               </CardContent>
@@ -533,7 +533,7 @@ export default function OhioDODDBillingSoftwarePage() {
               <CardContent className="pt-6">
                 <BookOpen className="h-8 w-8 text-primary mb-3" />
                 <h3 className="font-semibold mb-2">ISP Goal Linkage</h3>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Service notes tie to ISP goals, which tie to billed services. Auditors can see the complete care-to-claim connection for every dollar billed.
                 </p>
               </CardContent>
@@ -559,7 +559,7 @@ export default function OhioDODDBillingSoftwarePage() {
                         <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                       ))}
                     </div>
-                    <span className="text-sm text-gray-950">— Billing Manager, Hamilton County HCBS Agency</span>
+                    <span className="text-sm text-foreground">— Billing Manager, Hamilton County HCBS Agency</span>
                   </div>
                 </div>
               </div>
@@ -604,7 +604,7 @@ export default function OhioDODDBillingSoftwarePage() {
                 <CardContent className="pt-6">
                   <Clock className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Ohio EVV Compliance</h3>
-                  <p className="text-sm text-gray-950">EVV requirements that affect billing accuracy</p>
+                  <p className="text-sm text-foreground">EVV requirements that affect billing accuracy</p>
                 </CardContent>
               </Card>
             </Link>
@@ -613,7 +613,7 @@ export default function OhioDODDBillingSoftwarePage() {
                 <CardContent className="pt-6">
                   <Target className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DODD Audit Checklist</h3>
-                  <p className="text-sm text-gray-950">Prepare for billing audits</p>
+                  <p className="text-sm text-foreground">Prepare for billing audits</p>
                 </CardContent>
               </Card>
             </Link>
@@ -622,7 +622,7 @@ export default function OhioDODDBillingSoftwarePage() {
                 <CardContent className="pt-6">
                   <Shield className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">Compliance Software</h3>
-                  <p className="text-sm text-gray-950">Full compliance management</p>
+                  <p className="text-sm text-foreground">Full compliance management</p>
                 </CardContent>
               </Card>
             </Link>
@@ -631,7 +631,7 @@ export default function OhioDODDBillingSoftwarePage() {
                 <CardContent className="pt-6">
                   <Users className="h-8 w-8 text-primary mb-3" />
                   <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors">DSP Wage Benchmarks</h3>
-                  <p className="text-sm text-gray-950">Staff compensation data</p>
+                  <p className="text-sm text-foreground">Staff compensation data</p>
                 </CardContent>
               </Card>
             </Link>

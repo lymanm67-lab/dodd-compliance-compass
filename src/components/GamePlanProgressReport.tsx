@@ -143,7 +143,7 @@ export function GamePlanProgressReport({ taskDetails, completedTasks }: GamePlan
               </div>
               <div>
                 <p className="text-2xl font-bold">{stats.completionPercent}%</p>
-                <p className="text-sm text-gray-950">Overall Complete</p>
+                <p className="text-sm text-foreground">Overall Complete</p>
               </div>
             </div>
           </CardContent>
@@ -157,7 +157,7 @@ export function GamePlanProgressReport({ taskDetails, completedTasks }: GamePlan
               </div>
               <div>
                 <p className="text-2xl font-bold">{stats.completedCount}/{stats.totalTasks}</p>
-                <p className="text-sm text-gray-950">Tasks Done</p>
+                <p className="text-sm text-foreground">Tasks Done</p>
               </div>
             </div>
           </CardContent>
@@ -171,7 +171,7 @@ export function GamePlanProgressReport({ taskDetails, completedTasks }: GamePlan
               </div>
               <div>
                 <p className="text-2xl font-bold">{stats.prepDays}</p>
-                <p className="text-sm text-gray-950">Days Preparing</p>
+                <p className="text-sm text-foreground">Days Preparing</p>
               </div>
             </div>
           </CardContent>
@@ -185,7 +185,7 @@ export function GamePlanProgressReport({ taskDetails, completedTasks }: GamePlan
               </div>
               <div>
                 <p className="text-2xl font-bold">{formatDuration(stats.avgTimeMs)}</p>
-                <p className="text-sm text-gray-950">Avg per Task</p>
+                <p className="text-sm text-foreground">Avg per Task</p>
               </div>
             </div>
           </CardContent>
@@ -206,7 +206,7 @@ export function GamePlanProgressReport({ taskDetails, completedTasks }: GamePlan
               <div key={phase.phase} className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-medium">Phase {phase.phase}: {phase.title}</span>
-                  <span className="text-sm text-gray-950">
+                  <span className="text-sm text-foreground">
                     {phase.completed}/{phase.total} ({phase.percent}%)
                   </span>
                 </div>

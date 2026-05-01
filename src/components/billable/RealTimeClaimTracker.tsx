@@ -193,7 +193,7 @@ export function RealTimeClaimTracker() {
               </div>
               <div>
                 <h2 className="text-xl font-bold">Real-Time Claim Tracker</h2>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Last updated {formatDistanceToNow(lastRefresh, { addSuffix: true })}
                 </p>
               </div>
@@ -300,7 +300,7 @@ export function RealTimeClaimTracker() {
                                     </Badge>
                                   )}
                                 </div>
-                                <p className="text-sm text-gray-950">
+                                <p className="text-sm text-foreground">
                                   {claim.serviceType}
                                 </p>
                                 <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">

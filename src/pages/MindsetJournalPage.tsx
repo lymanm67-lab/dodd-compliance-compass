@@ -249,7 +249,7 @@ export default function MindsetJournalPage() {
             ) : (
               <>
                 <FlaskConical className="h-5 w-5 text-muted-foreground" />
-                <span className="text-sm text-gray-950">
+                <span className="text-sm text-foreground">
                   Enable demo mode to see sample journal entries
                 </span>
               </>
@@ -483,7 +483,7 @@ export default function MindsetJournalPage() {
                                 <Badge variant="outline" className="mb-2 text-destructive border-destructive/30">
                                   I CAN'T Reflection
                                 </Badge>
-                                <p className="text-sm text-gray-950">{entry.icantReflection}</p>
+                                <p className="text-sm text-foreground">{entry.icantReflection}</p>
                               </div>
                             )}
 
@@ -524,7 +524,7 @@ export default function MindsetJournalPage() {
                             {entry.tomorrowIntention && (
                               <div className="mt-3 pt-3 border-t">
                                 <span className="font-medium text-accent">Tomorrow:</span>
-                                <p className="text-sm text-gray-950">{entry.tomorrowIntention}</p>
+                                <p className="text-sm text-foreground">{entry.tomorrowIntention}</p>
                               </div>
                             )}
                           </CardContent>

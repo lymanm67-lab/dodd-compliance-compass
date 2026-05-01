@@ -376,10 +376,10 @@ export function ProviderOnboardingChecklist() {
         <div className="mt-4 p-4 rounded-lg bg-muted/50">
           <div className="flex items-center justify-between mb-2">
             <span className="font-medium">Overall Progress</span>
-            <span className="text-sm text-gray-950">{completedCount} of {totalItems} completed</span>
+            <span className="text-sm text-foreground">{completedCount} of {totalItems} completed</span>
           </div>
           <Progress value={progressPercentage} className="h-3" />
-          <p className="text-sm text-gray-950 mt-2">
+          <p className="text-sm text-foreground mt-2">
             {progressPercentage === 100 
               ? "🎉 Congratulations! You've completed all onboarding steps!" 
               : `${progressPercentage}% complete - keep going!`}
@@ -423,7 +423,7 @@ export function ProviderOnboardingChecklist() {
                     </div>
                     <div className="flex-1 text-left">
                       <h3 className="font-semibold">{section.title}</h3>
-                      <p className="text-sm text-gray-950">{section.description}</p>
+                      <p className="text-sm text-foreground">{section.description}</p>
                     </div>
                     <div className="text-right mr-4 hidden md:block">
                       <div className="text-sm font-medium">{sectionProgress}%</div>
@@ -460,7 +460,7 @@ export function ProviderOnboardingChecklist() {
                                   <Badge variant="secondary" className="text-xs">Required</Badge>
                                 )}
                               </div>
-                              <p className="text-sm text-gray-950 mt-1">{item.description}</p>
+                              <p className="text-sm text-foreground mt-1">{item.description}</p>
                               <div className="flex items-center gap-4 mt-2 flex-wrap">
                                 <span className="text-xs text-muted-foreground flex items-center gap-1">
                                   <Clock className="h-3 w-3" />

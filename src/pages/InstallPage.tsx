@@ -206,7 +206,7 @@ export default function InstallPage() {
                   </div>
                   <div>
                     <p className="font-medium">Open in Safari</p>
-                    <p className="text-sm text-gray-950">Make sure you're using Safari browser</p>
+                    <p className="text-sm text-foreground">Make sure you're using Safari browser</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -218,7 +218,7 @@ export default function InstallPage() {
                       Tap the Share button
                       <Share className="h-4 w-4 text-muted-foreground" />
                     </p>
-                    <p className="text-sm text-gray-950">Located at the bottom of the screen</p>
+                    <p className="text-sm text-foreground">Located at the bottom of the screen</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -230,7 +230,7 @@ export default function InstallPage() {
                       Tap "Add to Home Screen"
                       <Plus className="h-4 w-4 text-muted-foreground" />
                     </p>
-                    <p className="text-sm text-gray-950">Scroll down if you don't see it</p>
+                    <p className="text-sm text-foreground">Scroll down if you don't see it</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -239,7 +239,7 @@ export default function InstallPage() {
                   </div>
                   <div>
                     <p className="font-medium">Tap "Add" to confirm</p>
-                    <p className="text-sm text-gray-950">The app icon will appear on your home screen</p>
+                    <p className="text-sm text-foreground">The app icon will appear on your home screen</p>
                   </div>
                 </div>
               </CardContent>
@@ -289,7 +289,7 @@ export default function InstallPage() {
                   </div>
                   <div>
                     <p className="font-medium">Open in Chrome</p>
-                    <p className="text-sm text-gray-950">Make sure you're using Chrome browser</p>
+                    <p className="text-sm text-foreground">Make sure you're using Chrome browser</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -301,7 +301,7 @@ export default function InstallPage() {
                       Tap the menu button
                       <MoreVertical className="h-4 w-4 text-muted-foreground" />
                     </p>
-                    <p className="text-sm text-gray-950">Three dots in the top right corner</p>
+                    <p className="text-sm text-foreground">Three dots in the top right corner</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -313,7 +313,7 @@ export default function InstallPage() {
                       Tap "Install app" or "Add to Home Screen"
                       <Download className="h-4 w-4 text-muted-foreground" />
                     </p>
-                    <p className="text-sm text-gray-950">Look for the install option in the menu</p>
+                    <p className="text-sm text-foreground">Look for the install option in the menu</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -322,7 +322,7 @@ export default function InstallPage() {
                   </div>
                   <div>
                     <p className="font-medium">Tap "Install" to confirm</p>
-                    <p className="text-sm text-gray-950">The app will be installed automatically</p>
+                    <p className="text-sm text-foreground">The app will be installed automatically</p>
                   </div>
                 </div>
               </CardContent>
@@ -411,7 +411,7 @@ export default function InstallPage() {
                   }}
                 />
               </div>
-              <p className="text-sm text-gray-950 mt-4 text-center max-w-xs">
+              <p className="text-sm text-foreground mt-4 text-center max-w-xs">
                 Point your phone&apos;s camera at this QR code to quickly access the app on your mobile device
               </p>
             </CardContent>
@@ -466,7 +466,7 @@ export default function InstallPage() {
                     <Apple className="h-4 w-4" />
                     iOS Features
                   </h4>
-                  <ul className="text-sm text-gray-950 space-y-1">
+                  <ul className="text-sm text-foreground space-y-1">
                     <li>• Face ID / Touch ID authentication</li>
                     <li>• Push notifications</li>
                     <li>• Offline EVV with GPS sync</li>
@@ -478,7 +478,7 @@ export default function InstallPage() {
                     <Chrome className="h-4 w-4" />
                     Android Features
                   </h4>
-                  <ul className="text-sm text-gray-950 space-y-1">
+                  <ul className="text-sm text-foreground space-y-1">
                     <li>• Biometric authentication</li>
                     <li>• Background location tracking</li>
                     <li>• Home screen widgets</li>

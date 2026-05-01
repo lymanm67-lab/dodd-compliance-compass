@@ -106,7 +106,7 @@ function TerminationLetterCard({ letter }: TerminationLetterCardProps) {
                       {letter.category}
                     </Badge>
                   </CardTitle>
-                  <p className="text-sm text-gray-950 mt-1">{letter.description}</p>
+                  <p className="text-sm text-foreground mt-1">{letter.description}</p>
                 </div>
               </div>
               <ChevronDown className={cn(
@@ -127,7 +127,7 @@ function TerminationLetterCard({ letter }: TerminationLetterCardProps) {
               </h4>
               <ul className="grid md:grid-cols-2 gap-2">
                 {letter.keyElements.map((element, idx) => (
-                  <li key={idx} className="text-sm text-gray-950 flex items-start gap-2 p-2 rounded bg-emerald-500/5 border border-emerald-500/20">
+                  <li key={idx} className="text-sm text-foreground flex items-start gap-2 p-2 rounded bg-emerald-500/5 border border-emerald-500/20">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                     {element}
                   </li>
@@ -254,7 +254,7 @@ export function TerminationLetterTemplates() {
           </div>
           <div>
             <CardTitle className="text-lg">Termination Letter Templates</CardTitle>
-            <p className="text-sm text-gray-950 mt-1">
+            <p className="text-sm text-foreground mt-1">
               Professional separation letters for various termination scenarios
             </p>
           </div>

@@ -221,7 +221,7 @@ export function SnapshotComparison({ currentResults, userEmail }: SnapshotCompar
               {/* Previous assessments selector */}
               {previousSnapshots.length > 1 && (
                 <div className="mb-4 pb-4 border-b">
-                  <p className="text-sm text-gray-950 mb-2">Compare with:</p>
+                  <p className="text-sm text-foreground mb-2">Compare with:</p>
                   <div className="flex flex-wrap gap-2">
                     {previousSnapshots.map((snapshot) => (
                       <Button

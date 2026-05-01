@@ -179,7 +179,7 @@ export default function SecurityCompliancePage() {
                   </TooltipContent>
                 </Tooltip>
               </h2>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 {completedItems} of {totalItems.length} controls implemented · Optional certification, target audit window Q4 2026
               </p>
             </div>
@@ -267,7 +267,7 @@ export default function SecurityCompliancePage() {
                             </TooltipContent>
                           </Tooltip>
                         </div>
-                        <p className="text-sm text-gray-950 mt-0.5">{item.description}</p>
+                        <p className="text-sm text-foreground mt-0.5">{item.description}</p>
                       </div>
                     </div>
                   );

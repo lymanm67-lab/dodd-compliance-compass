@@ -136,7 +136,7 @@ export function BillingReminderNotifications() {
             </div>
             <div>
               <p className="font-medium">Billing Reminders</p>
-              <p className="text-sm text-gray-950">
+              <p className="text-sm text-foreground">
                 {preferences.enabled ? "Reminders are active" : "Reminders are disabled"}
               </p>
             </div>
@@ -173,7 +173,7 @@ export function BillingReminderNotifications() {
                 </div>
                 {preferences.claimDeadlineReminder && (
                   <div className="flex items-center gap-2 pl-6">
-                    <Label htmlFor="deadlineDays" className="text-sm text-gray-950 whitespace-nowrap">
+                    <Label htmlFor="deadlineDays" className="text-sm text-foreground whitespace-nowrap">
                       Remind for claims older than
                     </Label>
                     <Input
@@ -185,7 +185,7 @@ export function BillingReminderNotifications() {
                       onChange={(e) => updatePreference("claimDeadlineDays", parseInt(e.target.value) || 30)}
                       className="w-20"
                     />
-                    <span className="text-sm text-gray-950">days</span>
+                    <span className="text-sm text-foreground">days</span>
                   </div>
                 )}
               </div>
@@ -207,7 +207,7 @@ export function BillingReminderNotifications() {
                 </div>
                 {preferences.weeklyBillingReview && (
                   <div className="flex items-center gap-2 pl-6">
-                    <Label htmlFor="reviewDay" className="text-sm text-gray-950">
+                    <Label htmlFor="reviewDay" className="text-sm text-foreground">
                       Review day:
                     </Label>
                     <select
@@ -241,7 +241,7 @@ export function BillingReminderNotifications() {
                 </div>
                 {preferences.evvDiscrepancyAlert && (
                   <div className="flex items-center gap-2 pl-6">
-                    <Label htmlFor="evvThreshold" className="text-sm text-gray-950 whitespace-nowrap">
+                    <Label htmlFor="evvThreshold" className="text-sm text-foreground whitespace-nowrap">
                       Alert when unresolved issues exceed
                     </Label>
                     <Input
@@ -274,7 +274,7 @@ export function BillingReminderNotifications() {
                 </div>
                 {preferences.denialRateAlert && (
                   <div className="flex items-center gap-2 pl-6">
-                    <Label htmlFor="denialThreshold" className="text-sm text-gray-950 whitespace-nowrap">
+                    <Label htmlFor="denialThreshold" className="text-sm text-foreground whitespace-nowrap">
                       Alert when denial rate exceeds
                     </Label>
                     <Input
@@ -286,7 +286,7 @@ export function BillingReminderNotifications() {
                       onChange={(e) => updatePreference("denialRateThreshold", parseInt(e.target.value) || 5)}
                       className="w-20"
                     />
-                    <span className="text-sm text-gray-950">%</span>
+                    <span className="text-sm text-foreground">%</span>
                   </div>
                 )}
               </div>

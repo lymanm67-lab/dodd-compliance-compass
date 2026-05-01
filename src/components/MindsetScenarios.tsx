@@ -277,7 +277,7 @@ export function MindsetScenarios() {
                 
                 {/* Preview when collapsed */}
                 {!isExpanded && (
-                  <p className="text-sm text-gray-950 mt-2 italic">
+                  <p className="text-sm text-foreground mt-2 italic">
                     "{scenario.icantThought}" → "{scenario.iwillThought}"
                   </p>
                 )}
@@ -346,14 +346,14 @@ export function MindsetScenarios() {
                         <FileText className="h-4 w-4 text-primary" />
                         DODD Context
                       </h5>
-                      <p className="text-sm text-gray-950">{scenario.doddContext}</p>
+                      <p className="text-sm text-foreground">{scenario.doddContext}</p>
                     </div>
                     <div className="bg-accent/5 rounded-lg p-4 border border-accent/20">
                       <h5 className="font-semibold text-sm flex items-center gap-2 mb-2">
                         <Sparkles className="h-4 w-4 text-accent" />
                         Transformation Tip
                       </h5>
-                      <p className="text-sm text-gray-950">{scenario.transformationTip}</p>
+                      <p className="text-sm text-foreground">{scenario.transformationTip}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -372,7 +372,7 @@ export function MindsetScenarios() {
             </div>
             <div>
               <h3 className="font-semibold text-lg mb-2">Your Transformation Starts with One Thought</h3>
-              <p className="text-sm text-gray-950 mb-4">
+              <p className="text-sm text-foreground mb-4">
                 Every scenario above started with a leader recognizing their I CAN'T pattern. 
                 Which one resonates with you? That's your starting point. Change the thought, 
                 change the behavior, change the outcome.

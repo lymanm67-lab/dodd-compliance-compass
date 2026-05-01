@@ -193,11 +193,11 @@ export function PhaseTransitionNotifications() {
               <CardContent className="py-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-950">Current Phase</p>
+                    <p className="text-sm text-foreground">Current Phase</p>
                     <p className="font-semibold">
                       Phase {currentPhase.phase}: {currentPhase.title}
                     </p>
-                    <p className="text-sm text-gray-950">{currentPhase.daysRange}</p>
+                    <p className="text-sm text-foreground">{currentPhase.daysRange}</p>
                   </div>
                   <Badge variant="outline" className="text-primary">
                     Active
@@ -212,7 +212,7 @@ export function PhaseTransitionNotifications() {
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
                 <Label htmlFor="enabled">Enable Notifications</Label>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Get alerts when you enter a new phase
                 </p>
               </div>
@@ -226,7 +226,7 @@ export function PhaseTransitionNotifications() {
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
                 <Label htmlFor="toast">In-App Notifications</Label>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Show toast messages when phases change
                 </p>
               </div>
@@ -241,7 +241,7 @@ export function PhaseTransitionNotifications() {
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
                 <Label htmlFor="browser">Browser Notifications</Label>
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Get desktop notifications even when not on the site
                 </p>
               </div>

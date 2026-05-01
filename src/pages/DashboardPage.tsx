@@ -303,7 +303,7 @@ export default function DashboardPage() {
                           FocusOS Billing Center
                           <Badge className="bg-green-500/20 text-green-700 text-xs">Pro</Badge>
                         </h3>
-                        <p className="text-sm text-gray-950 mb-2">
+                        <p className="text-sm text-foreground mb-2">
                           Track claims, analyze denials with AI, and maximize your revenue
                         </p>
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -335,7 +335,7 @@ export default function DashboardPage() {
                           DODD Rule Changes
                           <Badge className="bg-amber-500/20 text-amber-700 text-xs">Live</Badge>
                         </h3>
-                        <p className="text-sm text-gray-950 mb-2">
+                        <p className="text-sm text-foreground mb-2">
                           Stay updated on the latest regulatory changes and requirements
                         </p>
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -376,7 +376,7 @@ export default function DashboardPage() {
                       </div>
                       <div className="flex-1">
                         <h3 className="font-semibold text-foreground mb-1">Training Requirements Matrix</h3>
-                        <p className="text-sm text-gray-950 mb-2">
+                        <p className="text-sm text-foreground mb-2">
                           Track staff training requirements and certifications in one place
                         </p>
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -405,7 +405,7 @@ export default function DashboardPage() {
                       </div>
                       <div className="flex-1">
                         <h3 className="font-semibold text-foreground mb-1">Site Visit Preparation</h3>
-                        <p className="text-sm text-gray-950 mb-2">
+                        <p className="text-sm text-foreground mb-2">
                           Get ready for your next DODD site visit with guided checklists
                         </p>
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -445,7 +445,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="flex-grow">
                     <h3 className="font-semibold text-foreground mb-1">Need Help Getting Started?</h3>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       Our compliance advisors are ready to guide you through the process.
                     </p>
                   </div>
@@ -628,7 +628,7 @@ export default function DashboardPage() {
                       <p className="text-sm font-medium text-foreground mb-1">
                         What this means:
                       </p>
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         {config.meaning}
                       </p>
                     </div>
@@ -637,7 +637,7 @@ export default function DashboardPage() {
                       <p className="text-sm font-medium text-foreground mb-1">
                         Recommendation:
                       </p>
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         {recommendation}
                       </p>
                     </div>

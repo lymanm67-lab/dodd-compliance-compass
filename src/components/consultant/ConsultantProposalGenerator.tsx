@@ -571,7 +571,7 @@ export function ConsultantProposalGenerator() {
                         <div className="text-center space-y-1 border-b pb-4">
                           <h2 className="text-xl font-bold">Consulting Proposal</h2>
                           <p className="text-lg text-cyan-400">{proposal.projectTitle || "HCBS Compliance Consulting"}</p>
-                          <p className="text-sm text-gray-950">
+                          <p className="text-sm text-foreground">
                             Prepared for {proposal.clientName || "[Client Name]"} · {proposal.clientCompany || "[Agency]"}
                           </p>
                         </div>
@@ -580,7 +580,7 @@ export function ConsultantProposalGenerator() {
                         {proposal.executiveSummary && (
                           <div>
                             <h3 className="font-semibold text-sm mb-1">Executive Summary</h3>
-                            <p className="text-sm text-gray-950 leading-relaxed">{proposal.executiveSummary}</p>
+                            <p className="text-sm text-foreground leading-relaxed">{proposal.executiveSummary}</p>
                           </div>
                         )}
 

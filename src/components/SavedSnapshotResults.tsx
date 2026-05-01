@@ -218,7 +218,7 @@ export function SavedSnapshotResults({ savedResults, onViewResult, onStartNew }:
                             <p className="font-medium text-foreground">
                               {format(new Date(result.created_at), "MMM d, yyyy")}
                             </p>
-                            <p className="text-sm text-gray-950">
+                            <p className="text-sm text-foreground">
                               {formatDistanceToNow(new Date(result.created_at), { addSuffix: true })}
                             </p>
                           </div>

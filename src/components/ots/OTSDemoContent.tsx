@@ -39,7 +39,7 @@ export function OTSDemoContent() {
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="space-y-2.5 pl-6">
-                    <p className="text-sm text-gray-950">{scenario.description}</p>
+                    <p className="text-sm text-foreground">{scenario.description}</p>
                     <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded p-2.5">
                       <p className="text-xs">
                         <span className="font-semibold text-blue-700 dark:text-blue-400">Example: </span>

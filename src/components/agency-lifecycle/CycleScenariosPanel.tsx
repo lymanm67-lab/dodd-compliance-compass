@@ -154,7 +154,7 @@ export function CycleScenariosPanel({ cycleId, data }: CycleScenariosProps) {
         <Button 
           variant="ghost" 
           size="sm" 
-          className="w-full justify-between text-sm text-gray-950 hover:text-foreground border border-dashed border-border/50 hover:border-primary/30"
+          className="w-full justify-between text-sm text-foreground hover:text-foreground border border-dashed border-border/50 hover:border-primary/30"
         >
           <span className="flex items-center gap-2">
             <BookOpen className="w-4 h-4" />

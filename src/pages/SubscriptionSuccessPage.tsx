@@ -72,7 +72,7 @@ export default function SubscriptionSuccessPage() {
                 ) : (
                   <>
                     <div className="bg-muted/50 rounded-lg p-4">
-                      <p className="text-sm text-gray-950 mb-1">Your Plan</p>
+                      <p className="text-sm text-foreground mb-1">Your Plan</p>
                       <p className="text-xl font-bold text-foreground capitalize">{tier} Plan</p>
                       {isTrial && (
                         <p className="text-sm text-accent mt-1">30-day free trial active</p>

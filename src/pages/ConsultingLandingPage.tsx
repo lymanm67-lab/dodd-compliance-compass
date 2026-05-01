@@ -207,7 +207,7 @@ export default function ConsultingLandingPage() {
                       <item.icon className="h-6 w-6 text-destructive" />
                     </div>
                     <h3 className="text-lg font-semibold">{item.title}</h3>
-                    <p className="text-sm text-gray-950 leading-relaxed">
+                    <p className="text-sm text-foreground leading-relaxed">
                       {item.description}
                     </p>
                   </CardContent>
@@ -247,7 +247,7 @@ export default function ConsultingLandingPage() {
                       <svc.icon className="h-6 w-6 text-primary" />
                     </div>
                     <h3 className="text-lg font-semibold">{svc.title}</h3>
-                    <p className="text-sm text-gray-950 leading-relaxed">
+                    <p className="text-sm text-foreground leading-relaxed">
                       {svc.description}
                     </p>
                   </CardContent>
@@ -373,7 +373,7 @@ export default function ConsultingLandingPage() {
 
       {/* ── Footer ── */}
       <footer className="border-t border-border py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-950">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-foreground">
           <p>© {new Date().getFullYear()} FocusOS™ — Focused Driven Compliance Operating System</p>
           <div className="flex gap-6">
             <Link to="/pricing" className="hover:text-foreground transition-colors">

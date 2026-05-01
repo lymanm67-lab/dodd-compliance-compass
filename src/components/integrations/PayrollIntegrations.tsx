@@ -105,7 +105,7 @@ export default function PayrollIntegrations() {
                   </div>
                 </div>
                 
-                <p className="text-sm text-gray-950 mb-3">
+                <p className="text-sm text-foreground mb-3">
                   {provider.description}
                 </p>
                 
@@ -143,7 +143,7 @@ export default function PayrollIntegrations() {
         </div>
         
         <div className="p-3 bg-muted/50 rounded-lg text-center">
-          <p className="text-sm text-gray-950">
+          <p className="text-sm text-foreground">
             Don't see your payroll provider?{" "}
             <Button variant="link" className="h-auto p-0 text-primary">
               Request an integration

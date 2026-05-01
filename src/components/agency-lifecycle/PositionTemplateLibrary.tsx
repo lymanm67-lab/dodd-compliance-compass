@@ -108,7 +108,7 @@ function TemplateCard({
       <AccordionContent className="px-3 pb-3">
         <div className="space-y-3">
           <div className="flex items-start justify-between">
-            <p className="text-sm text-gray-950">{template.description}</p>
+            <p className="text-sm text-foreground">{template.description}</p>
             <div className="flex items-center gap-0.5 shrink-0">
               {isCustom && onEdit && (
                 <Button variant="ghost" size="sm" onClick={onEdit} className="h-7 w-7 p-0">
@@ -393,7 +393,7 @@ export function PositionTemplateLibrary() {
           </div>
         </CardHeader>
         <CardContent className="pt-0 pb-3 px-4">
-          <p className="text-sm text-gray-950 mb-3">
+          <p className="text-sm text-foreground mb-3">
             Pre-built job templates with descriptions, requirements, certifications, and pay ranges for every role in your agency.
           </p>
           <ProviderTypeSelector
@@ -449,14 +449,14 @@ export function PositionTemplateLibrary() {
         <Card className="border-dashed">
           <CardContent className="py-8 text-center">
             <Users className="h-8 w-8 text-muted-foreground/40 mx-auto mb-2" />
-            <p className="text-sm text-gray-950">No templates match the current filter</p>
+            <p className="text-sm text-foreground">No templates match the current filter</p>
           </CardContent>
         </Card>
       ) : (
         <Card className="border-dashed">
           <CardContent className="py-8 text-center">
             <Briefcase className="h-8 w-8 text-muted-foreground/40 mx-auto mb-2" />
-            <p className="text-sm text-gray-950">Select a provider type to view position templates</p>
+            <p className="text-sm text-foreground">Select a provider type to view position templates</p>
           </CardContent>
         </Card>
       )}

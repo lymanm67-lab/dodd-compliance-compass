@@ -195,7 +195,7 @@ export default function WebinarOfferPage() {
 
         {/* Interest — brief bridge (webinar covers the rest) */}
         <section className="container mx-auto px-4 pb-6 text-center">
-          <p className="text-sm text-gray-950 max-w-lg mx-auto">
+          <p className="text-sm text-foreground max-w-lg mx-auto">
             One platform to replace the spreadsheets, binders, and guesswork — built by a former HCBS provider who's been in your shoes.
           </p>
         </section>
@@ -237,7 +237,7 @@ export default function WebinarOfferPage() {
                       <div className="mt-2">
                         {isFoundingPromo ? (
                           <>
-                            <span className="text-sm text-gray-950 line-through">${getPrice(tier)}</span>
+                            <span className="text-sm text-foreground line-through">${getPrice(tier)}</span>
                             <span className="text-2xl font-bold text-[hsl(var(--traffic-green))] ml-1">
                               ${Math.round(getPrice(tier) * 0.75)}
                             </span>
@@ -319,7 +319,7 @@ export default function WebinarOfferPage() {
         <section className="py-10 text-center">
           <div className="container mx-auto px-4 max-w-xl">
             <h2 className="text-xl md:text-2xl font-display font-bold mb-2">Ready to Lock In Your Rate?</h2>
-            <p className="text-sm text-gray-950 mb-5">
+            <p className="text-sm text-foreground mb-5">
               This exclusive webinar pricing expires when the countdown hits zero. Start your 15-day free trial now.
             </p>
             <Button

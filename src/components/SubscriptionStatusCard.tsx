@@ -101,7 +101,7 @@ export function SubscriptionStatusCard() {
             <h3 className="font-display font-semibold text-foreground mb-2">
               Unlock Premium Features
             </h3>
-            <p className="text-sm text-gray-950 mb-4">
+            <p className="text-sm text-foreground mb-4">
               Sign in to access your subscription and manage your plan.
             </p>
             <Button asChild>
@@ -176,7 +176,7 @@ export function SubscriptionStatusCard() {
             {isConsultingClient && <span className="sm:hidden"> Consult</span>}
           </Badge>
           {subscribed && (
-            <span className="text-sm text-gray-950 flex items-center gap-1">
+            <span className="text-sm text-foreground flex items-center gap-1">
               <CheckCircle2 className="h-4 w-4 text-traffic-green" />
               Active
             </span>
@@ -190,7 +190,7 @@ export function SubscriptionStatusCard() {
               <Calendar className="h-4 w-4" />
               <span className="font-medium text-sm">Trial Period</span>
             </div>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               {trialDaysRemaining} days remaining • Ends {format(parseISO(trialEnd!), "MMM d, yyyy")}
             </p>
             <Progress 
@@ -201,7 +201,7 @@ export function SubscriptionStatusCard() {
         )}
 
         {subscribed && subscriptionEnd && !isTrial && (
-          <div className="flex items-center gap-2 text-sm text-gray-950">
+          <div className="flex items-center gap-2 text-sm text-foreground">
             <Calendar className="h-4 w-4" />
             <span>
               Renews {format(parseISO(subscriptionEnd), "MMMM d, yyyy")}
@@ -215,7 +215,7 @@ export function SubscriptionStatusCard() {
         {/* Quick Upgrade Section */}
         {nextTier && nextTierDetails && (
           <div className="pt-3 border-t border-border">
-            <p className="text-sm text-gray-950 mb-3">
+            <p className="text-sm text-foreground mb-3">
               Upgrade to <span className={cn("font-medium", nextTierConfig?.color)}>{nextTierDetails.name}</span> for:
             </p>
             <ul className="space-y-1.5 mb-4">

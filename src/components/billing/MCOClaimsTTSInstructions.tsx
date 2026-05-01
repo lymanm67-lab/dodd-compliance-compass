@@ -204,7 +204,7 @@ export function MCOClaimsTTSInstructions() {
                     </TooltipContent>
                   </Tooltip>
                 </div>
-                <div className="text-sm text-gray-950 space-y-4">
+                <div className="text-sm text-foreground space-y-4">
                   <div className="space-y-2">
                     <p className="font-medium text-foreground">Step 1: Prepare Draft Claims</p>
                     <p>

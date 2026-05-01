@@ -52,7 +52,7 @@ export default function EVVPage() {
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">EVV System</h1>
             <Badge variant="default" className="bg-emerald-500 text-xs sm:text-sm">Active</Badge>
           </div>
-          <p className="text-xs sm:text-sm text-gray-950">
+          <p className="text-xs sm:text-sm text-foreground">
             GPS clock-in/out and compliance reporting
           </p>
         </div>
@@ -138,7 +138,7 @@ export default function EVVPage() {
                 <CardContent className="space-y-4">
                   <div className="p-4 rounded-lg bg-muted">
                     <h4 className="font-medium mb-2">Ohio EVV Signature Requirements</h4>
-                    <ul className="text-sm text-gray-950 space-y-1">
+                    <ul className="text-sm text-foreground space-y-1">
                       <li>• Client or guardian signature required for each visit</li>
                       <li>• Electronic signatures are acceptable per OAC 5123</li>
                       <li>• Signatures must be captured at point of service</li>
@@ -172,7 +172,7 @@ export default function EVVPage() {
                 <CardContent className="space-y-4">
                   <div className="p-4 rounded-lg bg-muted">
                     <h4 className="font-medium mb-2">How It Works</h4>
-                    <ul className="text-sm text-gray-950 space-y-1">
+                    <ul className="text-sm text-foreground space-y-1">
                       <li>• Visits are saved locally when offline</li>
                       <li>• Auto-sync when connection restored</li>
                       <li>• All data encrypted on device</li>

@@ -372,7 +372,7 @@ export default function WaiverComparisonPage() {
               </div>
               <div>
                 <h1 className="text-lg sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Waiver Comparison</h1>
-                <p className="text-xs sm:text-sm text-gray-950">Compare Ohio DD Waivers</p>
+                <p className="text-xs sm:text-sm text-foreground">Compare Ohio DD Waivers</p>
               </div>
             </div>
             {isDemoMode && <DemoDataBadge />}
@@ -466,7 +466,7 @@ export default function WaiverComparisonPage() {
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-3">
-                        <p className="text-sm text-gray-950 line-clamp-2">
+                        <p className="text-sm text-foreground line-clamp-2">
                           {individual.situation}
                         </p>
                         
@@ -665,7 +665,7 @@ export default function WaiverComparisonPage() {
                       <h4 className="font-semibold text-sm mb-2 text-muted-foreground">Limitations</h4>
                       <ul className="space-y-1">
                         {waiver.limitations.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-950">
+                          <li key={idx} className="flex items-start gap-2 text-sm text-foreground">
                             <XCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
                             {item}
                           </li>
@@ -831,7 +831,7 @@ export default function WaiverComparisonPage() {
                 <CardTitle>ICF Level of Care Explained</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-gray-950">
+                <p className="text-sm text-foreground">
                   Most waivers require "ICF/IID Level of Care" - this means the individual's 
                   needs are significant enough that they would qualify for an Intermediate Care 
                   Facility if they weren't receiving home and community-based services.

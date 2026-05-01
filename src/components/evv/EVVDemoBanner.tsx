@@ -31,7 +31,7 @@ export function EVVDemoBanner() {
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-gray-950">
+            <p className="text-sm text-foreground">
               {isDemoActive 
                 ? "You're viewing sample EVV data. Clear it anytime to start fresh."
                 : "Load sample clients, caregivers, and visits to explore EVV features."}

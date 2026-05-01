@@ -134,7 +134,7 @@ export function FloGlobalCoach() {
                 <ScrollArea className="h-[350px] p-4" ref={scrollRef}>
                   {messages.length === 0 ? (
                     <div className="space-y-4">
-                      <p className="text-sm text-gray-950 text-center py-4">
+                      <p className="text-sm text-foreground text-center py-4">
                         Hi! I'm FocusOS, your Ohio DODD compliance guide. Ask me anything about regulations, site visits, or training requirements.
                       </p>
                       <div className="space-y-2">

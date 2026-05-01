@@ -241,7 +241,7 @@ export default function DecisionsPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm text-gray-950">
+                    <span className="text-sm text-foreground">
                       {savedEvaluations.length} previous evaluation{savedEvaluations.length !== 1 ? 's' : ''}
                     </span>
                   </div>
@@ -492,7 +492,7 @@ export default function DecisionsPage() {
                       <AlertTriangle className={cn("h-5 w-5", result.overallColor === "red" ? "text-traffic-red" : "text-muted-foreground")} />
                       <span className="font-semibold text-foreground">Risk Assessment</span>
                     </div>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       {result.overallColor === "red" 
                         ? "This idea is likely to get you cited, financially strained, or burned out."
                         : result.overallColor === "yellow"
@@ -507,7 +507,7 @@ export default function DecisionsPage() {
                       <DollarSign className={cn("h-5 w-5", result.overallColor === "green" ? "text-traffic-green" : "text-muted-foreground")} />
                       <span className="font-semibold text-foreground">Opportunity Assessment</span>
                     </div>
-                    <p className="text-sm text-gray-950">
+                    <p className="text-sm text-foreground">
                       {result.overallColor === "green" 
                         ? "This idea is likely to increase revenue and quality of care."
                         : result.overallColor === "yellow"
@@ -561,7 +561,7 @@ export default function DecisionsPage() {
 
               <Card className="bg-muted/30">
                 <CardContent className="py-4">
-                  <p className="text-sm text-gray-950 text-center">
+                  <p className="text-sm text-foreground text-center">
                     <strong className="text-foreground">Remember:</strong> This tool helps you think through decisions — 
                     it doesn't replace expert advice. Consider discussing yellow or red results with your compliance advisor.
                   </p>
@@ -584,7 +584,7 @@ export default function DecisionsPage() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold text-foreground mb-1">Feeling Stuck in "I CAN'T" Thinking?</h3>
-                      <p className="text-sm text-gray-950">
+                      <p className="text-sm text-foreground">
                         Learn the I CAN'T to I WILL framework to transform your agency mindset and break free from stuck patterns.
                       </p>
                     </div>

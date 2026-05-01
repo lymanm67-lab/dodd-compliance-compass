@@ -186,7 +186,7 @@ export function DSPSurveyTTSNavigation({ activeTab }: DSPSurveyTTSNavigationProp
               <Volume2 className="h-4 w-4 text-primary" />
               Audio Transcript
             </h4>
-            <p className="text-sm text-gray-950 whitespace-pre-line leading-relaxed">
+            <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
               {currentScript.script}
             </p>
           </div>
