@@ -24,6 +24,10 @@ const _rawSteps: DemoStep[] = [
     route: "/dashboard",
     icon: "Sunrise",
     gradient: "from-sky-400 to-blue-500",
+    policyRefs: [
+      { code: "45 CFR 164.312", title: "HIPAA Security Rule — unique user authentication", url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312" },
+      { code: "OAC 5160-1-17.4", title: "Medicaid information security & access control" },
+    ],
   },
   {
     id: "command-dashboard",
@@ -35,6 +39,10 @@ const _rawSteps: DemoStep[] = [
     route: "/dashboard",
     icon: "LayoutDashboard",
     gradient: "from-violet-500 to-purple-600",
+    policyRefs: [
+      { code: "OAC 5123-2-06", title: "Provider compliance review monitoring KPIs", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-06" },
+      { code: "DODD Policy", title: "Quality Assurance & Performance Improvement Standards" },
+    ],
   },
   {
     id: "scheduling-grid",
@@ -46,6 +54,10 @@ const _rawSteps: DemoStep[] = [
     route: "/scheduling",
     icon: "Calendar",
     gradient: "from-emerald-500 to-green-600",
+    policyRefs: [
+      { code: "OAC 5123-2-09", title: "Provider staffing & shift coverage requirements", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-09" },
+      { code: "OAC 5123:2-3-01", title: "DSP qualification matching to client needs", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123:2-3-01" },
+    ],
   },
   {
     id: "compliance-monitoring",
@@ -57,6 +69,11 @@ const _rawSteps: DemoStep[] = [
     route: "/mock-audit",
     icon: "ShieldCheck",
     gradient: "from-green-500 to-emerald-600",
+    policyRefs: [
+      { code: "OAC 5123-2-06", title: "Provider compliance reviews — full scope", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-06" },
+      { code: "OAC 5123-2-04", title: "Provider certification standards (20+ categories)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-04" },
+      { code: "DODD Policy", title: "Compliance Review Protocol & Scoring Rubric" },
+    ],
   },
   {
     id: "client-management",
@@ -68,6 +85,11 @@ const _rawSteps: DemoStep[] = [
     route: "/care-plans",
     icon: "HeartHandshake",
     gradient: "from-purple-500 to-pink-500",
+    policyRefs: [
+      { code: "OAC 5123-4-02", title: "Individual Service Plan (ISP) requirements", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-4-02" },
+      { code: "OAC 5160-44-02", title: "Person-centered planning under HCBS waivers", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5160-44-02" },
+      { code: "45 CFR 164 (HIPAA)", title: "PHI safeguards for client records" },
+    ],
   },
   {
     id: "documentation",
@@ -79,6 +101,11 @@ const _rawSteps: DemoStep[] = [
     route: "/care-plans",
     icon: "FileSignature",
     gradient: "from-amber-500 to-orange-500",
+    policyRefs: [
+      { code: "ESIGN Act 15 USC §7001", title: "Federal electronic signature legal validity" },
+      { code: "ORC 1306", title: "Ohio Uniform Electronic Transactions Act", url: "https://codes.ohio.gov/ohio-revised-code/chapter-1306" },
+      { code: "45 CFR 164.316", title: "HIPAA documentation retention (6-year minimum)" },
+    ],
   },
   {
     id: "billing-revenue",
@@ -90,6 +117,11 @@ const _rawSteps: DemoStep[] = [
     route: "/billing",
     icon: "Receipt",
     gradient: "from-emerald-600 to-green-700",
+    policyRefs: [
+      { code: "OAC 5160-44-31", title: "HCBS waiver billing & claim submission", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5160-44-31" },
+      { code: "21st Century Cures Act §12006", title: "Federal EVV mandate" },
+      { code: "OAC 5160-1-17.8", title: "Electronic Visit Verification compliance", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5160-1-17.8" },
+    ],
   },
   {
     id: "staff-hr",
@@ -101,6 +133,11 @@ const _rawSteps: DemoStep[] = [
     route: "/hr-hub",
     icon: "Users",
     gradient: "from-rose-500 to-pink-600",
+    policyRefs: [
+      { code: "OAC 5123-9-19", title: "DSP wage & turnover reporting (CY2024)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-19" },
+      { code: "FLSA 29 CFR 785", title: "Federal hours-worked & PTO recordkeeping" },
+      { code: "ORC 4111", title: "Ohio minimum wage & payroll compliance", url: "https://codes.ohio.gov/ohio-revised-code/chapter-4111" },
+    ],
   },
   {
     id: "analytics-reports",
@@ -112,6 +149,10 @@ const _rawSteps: DemoStep[] = [
     route: "/financial-reports",
     icon: "BarChart3",
     gradient: "from-indigo-500 to-violet-600",
+    policyRefs: [
+      { code: "OAC 5123-2-08", title: "Provider financial recordkeeping & reporting", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
+      { code: "DODD Policy", title: "Medicaid Cost Reporting Standards" },
+    ],
   },
   {
     id: "mastery",
@@ -123,6 +164,10 @@ const _rawSteps: DemoStep[] = [
     route: "/dashboard",
     icon: "Award",
     gradient: "from-orange-500 to-red-500",
+    policyRefs: [
+      { code: "OAC 5123-2-06", title: "Sustained provider compliance review readiness", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-06" },
+      { code: "DODD Policy", title: "Continuous Quality Improvement Framework" },
+    ],
   },
 ];
 

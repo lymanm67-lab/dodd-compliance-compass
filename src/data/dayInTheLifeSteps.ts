@@ -16,6 +16,12 @@ const ACCENTS = [
   "#22c55e", "#06b6d4", "#eab308", "#6366f1", "#ec4899",
 ];
 
+export interface PolicyRef {
+  code: string;
+  title: string;
+  url?: string;
+}
+
 export interface DemoStep {
   id: string;
   time: string;
@@ -28,7 +34,7 @@ export interface DemoStep {
   gradient: string;
   image?: string;
   accent?: string;
-
+  policyRefs?: PolicyRef[];
 }
 
 const _rawSteps: DemoStep[] = [
@@ -44,6 +50,11 @@ const _rawSteps: DemoStep[] = [
     route: "/dashboard",
     icon: "Sunrise",
     gradient: "from-amber-400 to-orange-500",
+    policyRefs: [
+      { code: "OAC 5123-2-06", title: "Provider compliance reviews — daily monitoring obligations", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-06" },
+      { code: "OAC 5123-17-02", title: "MUI/UI: agency review of overnight incident reports", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
+      { code: "DODD Policy", title: "Provider Compliance & Quality Assurance Standards" },
+    ],
   },
   {
     id: "staffing-shift",
@@ -57,6 +68,11 @@ const _rawSteps: DemoStep[] = [
     route: "/scheduling",
     icon: "Users",
     gradient: "from-blue-500 to-indigo-600",
+    policyRefs: [
+      { code: "OAC 5123-2-09", title: "Provider staffing requirements & shift coverage", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-09" },
+      { code: "OAC 5123:2-3-01", title: "DSP qualifications & assignment to clients", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123:2-3-01" },
+      { code: "FLSA 29 CFR 778", title: "Federal overtime calculation for caregiver hours" },
+    ],
   },
   {
     id: "training-cert",
@@ -70,6 +86,11 @@ const _rawSteps: DemoStep[] = [
     route: "/certifications",
     icon: "GraduationCap",
     gradient: "from-emerald-500 to-teal-600",
+    policyRefs: [
+      { code: "OAC 5123-2-09", title: "Initial & ongoing DSP training requirements", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-09" },
+      { code: "OAC 5123:2-2-01", title: "First Aid, CPR, and required certification renewals", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123:2-2-01" },
+      { code: "DODD Policy", title: "Direct Support Professional Training Standards" },
+    ],
   },
   {
     id: "incident-mui",
@@ -83,6 +104,11 @@ const _rawSteps: DemoStep[] = [
     route: "/incident-tracking",
     icon: "AlertTriangle",
     gradient: "from-rose-500 to-red-600",
+    policyRefs: [
+      { code: "OAC 5123-17-02", title: "Incidents adversely affecting health & welfare (MUI/UI)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
+      { code: "OAC 5123-17-02(F)", title: "4-hour initial notification & 24-hour MUI report deadlines", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
+      { code: "DODD Policy", title: "MUI/UI Reporting & Investigation Protocol" },
+    ],
   },
   {
     id: "client-care",
@@ -96,6 +122,11 @@ const _rawSteps: DemoStep[] = [
     route: "/care-plans",
     icon: "ClipboardCheck",
     gradient: "from-purple-500 to-violet-600",
+    policyRefs: [
+      { code: "OAC 5123-4-02", title: "Individual Service Plan (ISP) development & review", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-4-02" },
+      { code: "OAC 5160-44-02", title: "Person-centered planning under HCBS waivers", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5160-44-02" },
+      { code: "45 CFR 164 (HIPAA)", title: "PHI safeguards & electronic signature audit trails" },
+    ],
   },
   {
     id: "billing-evv",
@@ -109,6 +140,11 @@ const _rawSteps: DemoStep[] = [
     route: "/billing",
     icon: "Receipt",
     gradient: "from-green-500 to-emerald-600",
+    policyRefs: [
+      { code: "OAC 5160-44-31", title: "HCBS waiver billing — claim submission requirements", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5160-44-31" },
+      { code: "21st Century Cures Act §12006", title: "Federal EVV mandate for personal care & home health" },
+      { code: "OAC 5160-1-17.8", title: "Electronic Visit Verification (EVV) compliance", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5160-1-17.8" },
+    ],
   },
   {
     id: "hiring-pipeline",
@@ -122,6 +158,11 @@ const _rawSteps: DemoStep[] = [
     route: "/applicant-sourcing",
     icon: "UserPlus",
     gradient: "from-cyan-500 to-blue-600",
+    policyRefs: [
+      { code: "ORC 5123.081", title: "Ohio DODD criminal records check requirements", url: "https://codes.ohio.gov/ohio-revised-code/section-5123.081" },
+      { code: "OAC 5123-2-02", title: "Provider applicant qualifications & disqualifying offenses", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" },
+      { code: "OAC 5123:2-2-02", title: "BCI/FBI checks for direct-care staff", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123:2-2-02" },
+    ],
   },
   {
     id: "financials",
@@ -135,6 +176,11 @@ const _rawSteps: DemoStep[] = [
     route: "/financial-reports",
     icon: "TrendingUp",
     gradient: "from-yellow-500 to-amber-600",
+    policyRefs: [
+      { code: "OAC 5123-2-08", title: "Provider financial accountability & record retention", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
+      { code: "IRS Pub 583", title: "Recordkeeping for small-business tax compliance" },
+      { code: "DODD Policy", title: "Medicaid Cost Reporting & Financial Audit Standards" },
+    ],
   },
   {
     id: "compliance-audit",
@@ -148,6 +194,11 @@ const _rawSteps: DemoStep[] = [
     route: "/mock-audit",
     icon: "ShieldCheck",
     gradient: "from-indigo-500 to-purple-600",
+    policyRefs: [
+      { code: "OAC 5123-2-06", title: "Provider compliance reviews & corrective action plans", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-06" },
+      { code: "OAC 5123-2-04", title: "Certification standards for HCBS waiver providers", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-04" },
+      { code: "DODD Policy", title: "Provider Compliance Review Protocol & Scoring Rubric" },
+    ],
   },
   {
     id: "end-of-day",
@@ -161,6 +212,11 @@ const _rawSteps: DemoStep[] = [
     route: "/dashboard",
     icon: "Moon",
     gradient: "from-slate-600 to-slate-800",
+    policyRefs: [
+      { code: "OAC 5123-2-08", title: "Documentation retention — minimum 6 years", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-08" },
+      { code: "45 CFR 164.316", title: "HIPAA documentation & audit log retention" },
+      { code: "DODD Policy", title: "Daily Operations Closeout & Audit Trail Standards" },
+    ],
   },
 ];
 
