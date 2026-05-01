@@ -52,7 +52,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { zipCode, keyword = 'direct support professional', radius = 25, limit = 10 } = await req.json();
+    const {
+      zipCode,
+      keyword = 'direct support professional',
+      synonyms = [],
+      roleKey = null,
+      radius = 25,
+      limit = 10,
+    } = await req.json();
     if (!zipCode || !/^\d{5}$/.test(zipCode)) {
       return new Response(JSON.stringify({ error: 'Valid 5-digit ZIP required' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -67,30 +74,47 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Search public job boards via Firecrawl search
-    const searchQuery = `"${keyword}" jobs near ${zipCode} site:indeed.com OR site:ziprecruiter.com OR site:simplyhired.com`;
-    console.log('Searching:', searchQuery);
+    // Build keyword variants — primary + up to 4 synonyms
+    const keywordVariants = [keyword, ...(Array.isArray(synonyms) ? synonyms : [])]
+      .filter(Boolean)
+      .slice(0, 5);
 
-    const searchRes = await fetch('https://api.firecrawl.dev/v2/search', {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${firecrawlKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query: searchQuery,
-        limit: Math.min(limit, 20),
-        scrapeOptions: { formats: ['markdown'] },
-      }),
-    });
+    const allResults: any[] = [];
+    const perVariantLimit = Math.max(2, Math.ceil(limit / keywordVariants.length));
 
-    const searchData = await searchRes.json();
-    if (!searchRes.ok) {
-      console.error('Firecrawl error:', searchData);
-      return new Response(JSON.stringify({ error: searchData.error || 'Search failed' }), {
-        status: searchRes.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    for (const kw of keywordVariants) {
+      const searchQuery = `"${kw}" jobs near ${zipCode} site:indeed.com OR site:ziprecruiter.com OR site:simplyhired.com`;
+      console.log('Searching:', searchQuery);
+
+      const searchRes = await fetch('https://api.firecrawl.dev/v2/search', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${firecrawlKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          query: searchQuery,
+          limit: Math.min(perVariantLimit, 10),
+          scrapeOptions: { formats: ['markdown'] },
+        }),
       });
+
+      const searchData = await searchRes.json();
+      if (!searchRes.ok) {
+        console.error('Firecrawl error for variant', kw, ':', searchData);
+        continue; // skip this variant, try next
+      }
+      const variantResults = searchData.data?.web || searchData.data || [];
+      allResults.push(...variantResults);
     }
 
-    const results = searchData.data?.web || searchData.data || [];
-    console.log(`Found ${results.length} raw results`);
+    // Deduplicate by URL
+    const seen = new Set<string>();
+    const results = allResults.filter((r) => {
+      const u = r.url || r.link;
+      if (!u || seen.has(u)) return false;
+      seen.add(u);
+      return true;
+    }).slice(0, limit);
+
+    console.log(`Found ${results.length} unique results across ${keywordVariants.length} variants`);
 
     // Use Lovable AI to score & extract
     const leads: ScrapedLead[] = [];
