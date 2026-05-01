@@ -57,6 +57,8 @@ function ApplicantSourcingInner() {
   const [coachLead, setCoachLead] = useState<ApplicantLead | null>(null);
   const [stageFilter, setStageFilter] = useState<string>("all");
   const [checklistLead, setChecklistLead] = useState<ApplicantLead | null>(null);
+  const [demoMode, setDemoMode] = useState(false);
+  const [showHowTo, setShowHowTo] = useState(true);
 
   const selectedRole = getRoleByKey(roleKey);
 
