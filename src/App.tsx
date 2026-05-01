@@ -105,6 +105,9 @@ const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
 const ComplianceCalendarPage = lazy(() => import("./pages/ComplianceCalendarPage"));
 const DemoTrainingPage = lazy(() => import("./pages/DemoTrainingPage"));
 const DayInTheLifeDemoPage = lazy(() => import("./pages/DayInTheLifeDemoPage"));
+const HowToUseFocusOSDemoPage = lazy(() => import("./pages/HowToUseFocusOSDemoPage"));
+const HiringLifecycleDemoPage = lazy(() => import("./pages/HiringLifecycleDemoPage"));
+const DemosHubPage = lazy(() => import("./pages/DemosHubPage"));
 import { DemoProvider } from "./contexts/DemoContext";
 import { ProviderSelectionProvider } from "./contexts/ProviderSelectionContext";
 import { PresentationProvider } from "./contexts/PresentationContext";
@@ -406,7 +409,10 @@ function AnimatedRoutes() {
                 <Route path="/teams" element={<TeamsPage />} />
                 <Route path="/calendar" element={<ComplianceCalendarPage />} />
                 <Route path="/demo-training" element={<DemoTrainingPage />} />
+                <Route path="/demos" element={<DemosHubPage />} />
                 <Route path="/demo/day-in-the-life" element={<DayInTheLifeDemoPage />} />
+                <Route path="/demo/how-to-use-focusos" element={<HowToUseFocusOSDemoPage />} />
+                <Route path="/demo/hiring-lifecycle" element={<HiringLifecycleDemoPage />} />
                 <Route path="/dodd-changes" element={<DODDChangesPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
