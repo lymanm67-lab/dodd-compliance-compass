@@ -121,7 +121,7 @@ export default function OnboardingWorkflowsPage() {
                       <span className="font-semibold text-lg">{hire.name}</span>
                       <Badge variant="secondary">{hire.role}</Badge>
                     </div>
-                    <p className="text-sm text-gray-950">Start: {hire.startDate} · Manager: {hire.manager}</p>
+                    <p className="text-sm text-gray-300">Start: {hire.startDate} · Manager: {hire.manager}</p>
                   </div>
                   <div className="text-right space-y-1 min-w-[180px]">
                     <div className="flex items-center gap-2">
