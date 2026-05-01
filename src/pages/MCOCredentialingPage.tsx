@@ -31,6 +31,7 @@ import { DEMO_MCO_CREDENTIALS } from "@/data/odhOdjfsDemoData";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const DEMO_TTS_SCRIPT = `Welcome to the MCO Credentialing Status tracker. This page helps you manage your provider enrollment with all six Ohio Medicaid Managed Care Organizations.
 
@@ -293,6 +294,7 @@ export default function MCOCredentialingPage() {
             
             return (
               <Card key={mco.id} className="relative overflow-hidden">
+      <DemoDataBadge className="mb-4" />
                 <div className={`absolute top-0 left-0 w-1 h-full ${mco.color}`} />
                 
                 <CardHeader className="pb-2">

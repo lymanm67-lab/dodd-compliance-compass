@@ -12,6 +12,7 @@ import {
   FileSignature, Send, CheckCircle, Clock, AlertTriangle, FileText,
   Plus, Eye, Download, Users, History, Shield
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const DOCUMENTS = [
   { id: "1", title: "DSP Offer Letter — Angela Martinez", template: "Offer Letter", status: "completed", signedBy: "Angela Martinez", signedAt: "Apr 8, 2026 3:42 PM", sentBy: "Sarah Thompson" },
@@ -44,6 +45,7 @@ export default function DocumentESignaturesPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
+      <DemoDataBadge className="mb-4" />
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">

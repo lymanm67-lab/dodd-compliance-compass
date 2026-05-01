@@ -10,6 +10,7 @@ import {
   Heart, Users, DollarSign, CheckCircle, Clock, AlertTriangle,
   FileText, Settings, Shield, TrendingUp, Calendar
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const PLANS = [
   { id: "1", name: "Medical — Blue Cross PPO", carrier: "Anthem Blue Cross", type: "Medical", employerCost: 450, employeeCost: 125, enrolled: 18, eligible: 24, tier: "Employee Only" },
@@ -37,6 +38,7 @@ export default function BenefitsAdminPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
+      <DemoDataBadge className="mb-4" />
       <div>
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
           <Heart className="h-7 w-7 text-rose-400" /> Benefits Administration

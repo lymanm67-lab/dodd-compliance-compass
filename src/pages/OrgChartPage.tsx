@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Network, Search, Users, Mail, Phone, MapPin, ChevronDown, ChevronRight } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface OrgNode {
   id: string;
@@ -94,6 +95,7 @@ export default function OrgChartPage() {
   return (
     <AppLayout>
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
+        <DemoDataBadge className="mb-2" />
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
             <Network className="h-7 w-7 text-indigo-400" />

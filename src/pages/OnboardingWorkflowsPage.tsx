@@ -12,6 +12,7 @@ import {
   UserPlus, CheckCircle, Clock, FileText, ClipboardList,
   AlertTriangle, Users, Plus, Send, Shield, Calendar
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface NewHire {
   id: string;
@@ -86,10 +87,7 @@ export default function OnboardingWorkflowsPage() {
         <Button className="gap-2"><Plus className="h-4 w-4" /> Start New Onboarding</Button>
       </div>
 
-      <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
-        <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0 text-amber-400" />
-        <span><strong>Demo data:</strong> The new hires shown below (Angela Martinez, David Chen, Lisa Washington) are sample records for preview purposes only. Click "Start New Onboarding" to add real employees.</span>
-      </div>
+      <DemoDataBadge message='The new hires shown below (Angela Martinez, David Chen, Lisa Washington) are sample records for preview purposes only. Click "Start New Onboarding" to add real employees.' />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[

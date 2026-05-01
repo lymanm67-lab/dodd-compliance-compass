@@ -24,6 +24,7 @@ import {
   Users
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const howToUseContent = `
 How to Use This Billable Services Guide:
@@ -131,6 +132,7 @@ export default function BillableServicesPage() {
                       key={index}
                       className="flex items-start gap-3 p-3 rounded-lg bg-background border"
                     >
+      <DemoDataBadge className="mb-4" />
                       <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary flex-shrink-0">
                         <span className="text-sm font-bold">{index + 1}</span>
                       </div>

@@ -1,59 +1,30 @@
-import { FlaskConical, RotateCcw, Trash2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { useDemo } from "@/contexts/DemoContext";
-import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import { FlaskConical } from "lucide-react";
 
 interface DemoDataBadgeProps {
+  message?: string;
   className?: string;
-  variant?: "default" | "subtle" | "inline";
 }
 
-export function DemoDataBadge({ className, variant = "default" }: DemoDataBadgeProps) {
-  const { isDemoMode } = useDemo();
-  
-  if (!isDemoMode) return null;
-  
-  if (variant === "inline") {
-    return (
-      <span className={cn(
-        "inline-flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400",
-        className
-      )}>
-        <FlaskConical className="h-3 w-3" />
-        Demo
-      </span>
-    );
-  }
-  
-  if (variant === "subtle") {
-    return (
-      <Badge 
-        variant="outline" 
-        className={cn(
-          "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] px-1.5 py-0",
-          className
-        )}
-      >
-        <FlaskConical className="h-2.5 w-2.5 mr-0.5" />
-        Demo
-      </Badge>
-    );
-  }
-  
+/**
+ * Inline notice banner indicating that the data shown is sample/demo data,
+ * not live records from the database. Use as a static, always-visible badge
+ * for pages with hardcoded mock data arrays.
+ */
+export function DemoDataBadge({
+  message = "The records shown below are sample data for preview purposes only. Add your own data to replace them.",
+  className = "",
+}: DemoDataBadgeProps) {
   return (
-    <Badge 
-      variant="outline" 
-      className={cn(
-        "border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-400 gap-1",
-        className
-      )}
+    <div
+      className={`flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200 ${className}`}
+      role="note"
+      aria-label="Demo data notice"
     >
-      <FlaskConical className="h-3 w-3" />
-      Sample Data
-    </Badge>
+      <FlaskConical className="h-4 w-4 mt-0.5 shrink-0 text-amber-400" />
+      <span>
+        <strong>Demo data:</strong> {message}
+      </span>
+    </div>
   );
 }
 
@@ -62,104 +33,36 @@ interface DemoDataIndicatorProps {
   label?: string;
   clearedLabel?: string;
   className?: string;
-  showGlow?: boolean;
   showActions?: boolean;
-  showEndDemo?: boolean;
+  showGlow?: boolean;
 }
 
-export function DemoDataIndicator({ 
-  show = true, 
-  label = "Viewing sample demo data", 
-  clearedLabel = "Demo mode active — data cleared",
-  className,
-  showGlow = false,
+/**
+ * Toggleable demo-mode indicator tied to the global `useDemo` hook.
+ * Shows a label when demo data is loaded, and an optional cleared-state label
+ * when demo mode is on but data has not been loaded.
+ */
+export function DemoDataIndicator({
+  show = true,
+  label = "Viewing sample data",
+  clearedLabel,
+  className = "",
   showActions = true,
-  showEndDemo = true,
+  showGlow = false,
 }: DemoDataIndicatorProps) {
-  const { isDemoMode, demoDataCleared, refreshDemoData, clearDemoDataState, disableDemoMode } = useDemo();
-  
-  if (!isDemoMode || !show) return null;
+  const text = show ? label : clearedLabel;
+  if (!text) return null;
 
-  const handleLoadDemo = () => {
-    refreshDemoData();
-    toast.success("Demo data loaded!");
-  };
-
-  const handleClearData = () => {
-    clearDemoDataState();
-    toast.success("Demo data cleared!");
-  };
-
-  const handleEndDemo = () => {
-    disableDemoMode();
-    toast.info("Demo mode ended. Your real data is now displayed.");
-  };
-
-  const displayLabel = demoDataCleared ? clearedLabel : label;
-  
   return (
-    <div className={cn(
-      "flex items-center justify-between gap-2 sm:gap-3 px-2 sm:px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm transition-all duration-500",
-      showGlow && "animate-demo-glow shadow-[0_0_20px_rgba(245,158,11,0.3)]",
-      className
-    )}>
-      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <FlaskConical className={cn(
-          "h-4 w-4 text-amber-500 shrink-0",
-          showGlow && "animate-spin"
-        )} />
-        <span className="text-amber-700 dark:text-amber-300 font-medium text-xs sm:text-sm whitespace-nowrap">Demo</span>
-        <span className="text-amber-600 dark:text-amber-400 text-xs hidden md:inline truncate">
-          — {displayLabel}
-        </span>
-      </div>
-      
-      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-        {showActions && (
-          <>
-            {demoDataCleared ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleLoadDemo}
-                className="h-7 w-7 sm:w-auto p-0 sm:px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span className="hidden sm:inline">Load</span>
-              </Button>
-            ) : (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleClearData}
-                className="h-7 w-7 sm:w-auto p-0 sm:px-2 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 gap-1"
-              >
-                <Trash2 className="h-3 w-3" />
-                <span className="hidden sm:inline">Clear</span>
-              </Button>
-            )}
-          </>
-        )}
-        
-        {showEndDemo && (
-          <div className="flex items-center gap-1 sm:gap-2 pl-1 sm:pl-2 border-l border-amber-400/30">
-            <span className="text-xs text-amber-700 dark:text-amber-300 hidden md:inline">End</span>
-            <Switch 
-              checked={true}
-              onCheckedChange={(checked) => {
-                if (!checked) handleEndDemo();
-              }}
-              className="data-[state=checked]:bg-amber-500 scale-90 sm:scale-100"
-            />
-          </div>
-        )}
-      </div>
+    <div
+      className={`inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-200 ${
+        showGlow ? "shadow-[0_0_20px_hsl(45_100%_60%/0.3)]" : ""
+      } ${className}`}
+      role="note"
+      aria-label="Demo mode indicator"
+    >
+      <FlaskConical className="h-3.5 w-3.5 text-amber-400" />
+      <span>{text}</span>
     </div>
   );
-}
-
-// Hook to check if demo data should be shown (considering cleared state)
-export function useDemoDataVisible() {
-  const { isDemoMode, demoDataCleared } = useDemo();
-  return isDemoMode && !demoDataCleared;
 }

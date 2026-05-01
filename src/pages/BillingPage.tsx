@@ -40,6 +40,7 @@ const quickLinks = [
 ] as const;
 
 import { colorMap } from "@/lib/colorMap";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
@@ -56,6 +57,7 @@ export default function BillingPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <DemoDataBadge className="mb-4" />
       <main className="container mx-auto px-4 py-8 space-y-8">
 
         {/* ── Hero Header ── */}

@@ -35,6 +35,7 @@ import {
   X
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 // MUI Categories per OAC 5123-17-02
 const MUI_CATEGORIES = [
@@ -571,6 +572,7 @@ export default function MUIReportingPage() {
                       key={incident.id}
                       className="p-4 border rounded-lg hover:bg-muted/50 transition-colors"
                     >
+      <DemoDataBadge className="mb-4" />
                       <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                         <div className={cn(
                           "p-2 rounded-lg flex-shrink-0",

@@ -12,6 +12,7 @@ import {
   User, FileText, CalendarDays, Heart, Clock, Download,
   Send, CheckCircle, XCircle, Eye, DollarSign, Shield
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const PAY_STUBS = [
   { id: "1", period: "Apr 1–15, 2026", grossPay: 1591, netPay: 1041, payDate: "Apr 18, 2026", status: "paid" },
@@ -41,6 +42,7 @@ export default function EmployeePortalPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-6xl">
+      <DemoDataBadge className="mb-4" />
       <div>
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
           <User className="h-7 w-7 text-sky-400" /> Employee Self-Service

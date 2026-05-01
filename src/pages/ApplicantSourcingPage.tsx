@@ -23,6 +23,7 @@ import {
   getRoleByKey,
   type LifecycleStageKey,
 } from "@/constants/doddHiringRoles";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 type ApplicantLead = {
   id: string;
@@ -250,6 +251,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="container mx-auto px-3 sm:px-4 py-4 sm:py-8 max-w-7xl">
+      <DemoDataBadge className="mb-4" />
       {/* Hero */}
       <div className="relative overflow-hidden rounded-2xl mb-6 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-rose-500 text-white shadow-xl">
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
