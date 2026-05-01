@@ -355,7 +355,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
                 <SelectContent className="max-h-96">
                   {ROLE_CATEGORIES.map((cat) => (
                     <SelectGroup key={cat}>
-                      <SelectLabel className="text-violet-700">{cat}</SelectLabel>
+                      <SelectLabel className="text-violet-300 font-semibold uppercase tracking-wide text-[11px]">{cat}</SelectLabel>
                       {DODD_HIRING_ROLES.filter((r) => r.category === cat).map((r) => (
                         <SelectItem key={r.key} value={r.key}>{r.label}</SelectItem>
                       ))}
