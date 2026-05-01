@@ -4,11 +4,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Play, Pause, SkipForward, SkipBack, RotateCcw, Volume2, VolumeX,
   Sunrise, Users, GraduationCap, AlertTriangle, ClipboardCheck,
-  Receipt, UserPlus, TrendingUp, ShieldCheck, Moon, ExternalLink,
-  Eye, EyeOff, Maximize2,
+  Receipt, UserPlus, TrendingUp, ShieldCheck, Moon, ArrowRight,
+  Eye, EyeOff, Maximize2, Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { dayInTheLifeSteps } from "@/data/dayInTheLifeSteps";
@@ -41,30 +40,21 @@ export default function DayInTheLifeDemoPage() {
 
   const step = dayInTheLifeSteps[currentStep];
   const Icon = ICONS[step.icon] ?? Sunrise;
+  const accent = step.accent ?? "#f97316";
 
-  // Sync URL ?step= when currentStep changes
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
     params.set("step", String(currentStep + 1));
     setSearchParams(params, { replace: true });
   }, [currentStep]);
 
-  const stopAudio = useCallback(() => {
-    ttsRef.current?.stop();
-    ttsRef.current = null;
-  }, []);
-
+  const stopAudio = useCallback(() => { ttsRef.current?.stop(); ttsRef.current = null; }, []);
   const clearTimer = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
+    if (intervalRef.current) { clearInterval(intervalRef.current); intervalRef.current = null; }
   }, []);
 
   const goToStep = useCallback((idx: number) => {
-    stopAudio();
-    clearTimer();
-    setProgress(0);
+    stopAudio(); clearTimer(); setProgress(0);
     setCurrentStep(Math.max(0, Math.min(idx, dayInTheLifeSteps.length - 1)));
   }, [stopAudio, clearTimer]);
 
@@ -72,47 +62,25 @@ export default function DayInTheLifeDemoPage() {
     if (currentStep < dayInTheLifeSteps.length - 1) goToStep(currentStep + 1);
     else setIsPlaying(false);
   }, [currentStep, goToStep]);
-
   const prev = useCallback(() => goToStep(currentStep - 1), [currentStep, goToStep]);
+  const restart = useCallback(() => { goToStep(0); setIsPlaying(false); }, [goToStep]);
 
-  const restart = useCallback(() => {
-    goToStep(0);
-    setIsPlaying(false);
-  }, [goToStep]);
-
-  // Auto-advance + TTS when playing
   useEffect(() => {
-    if (!isPlaying) {
-      stopAudio();
-      clearTimer();
-      return;
-    }
-
+    if (!isPlaying) { stopAudio(); clearTimer(); return; }
     if (!muted) {
-      speakWithElevenLabs(step.narration, {}).then((playback) => {
-        ttsRef.current = playback;
-      });
+      speakWithElevenLabs(step.narration, {}).then((playback) => { ttsRef.current = playback; });
     }
-
     startTimeRef.current = Date.now();
     setProgress(0);
     intervalRef.current = setInterval(() => {
       const elapsed = Date.now() - startTimeRef.current;
       const pct = Math.min(100, (elapsed / STEP_DURATION_MS) * 100);
       setProgress(pct);
-      if (elapsed >= STEP_DURATION_MS) {
-        clearTimer();
-        next();
-      }
+      if (elapsed >= STEP_DURATION_MS) { clearTimer(); next(); }
     }, 100);
-
-    return () => {
-      stopAudio();
-      clearTimer();
-    };
+    return () => { stopAudio(); clearTimer(); };
   }, [isPlaying, currentStep, muted]);
 
-  // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -137,151 +105,237 @@ export default function DayInTheLifeDemoPage() {
     <>
       <Helmet>
         <title>A Day in the Life of a DODD Agency Owner | FocusOS Demo</title>
-        <meta name="description" content="Interactive 10-step walkthrough showing how FocusOS powers a DODD agency owner's day from morning compliance to end-of-day wrap-up." />
+        <meta name="description" content="Cinematic 10-step walkthrough of how Sarah, a DODD agency owner, runs her day on FocusOS — from morning compliance to end-of-day wrap-up." />
       </Helmet>
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 px-4 py-8 md:px-8">
-        <div className="mx-auto max-w-6xl">
-          {/* Header — hidden in presenter mode */}
-          {!presenterMode && (
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-slate-900">
-                  A Day in the Life of a DODD Agency Owner
-                </h1>
-                <p className="text-sm text-slate-600 mt-1">
-                  Step {currentStep + 1} of {dayInTheLifeSteps.length} · Press Space to play/pause, ← → to navigate, N for notes, M to mute
-                </p>
-              </div>
-              <Button variant="outline" size="sm" onClick={togglePresenter}>
-                <Maximize2 className="w-4 h-4 mr-2" /> Presenter Mode
-              </Button>
-            </div>
-          )}
+      {/* Animated vivid backdrop */}
+      <div
+        className="min-h-screen relative overflow-hidden transition-colors duration-700"
+        style={{ background: `radial-gradient(1200px 600px at 20% 0%, ${accent}33, transparent 60%), radial-gradient(900px 500px at 80% 100%, ${accent}22, transparent 60%), #0b0f1a` }}
+      >
+        {/* Floating color orbs */}
+        <motion.div
+          className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full blur-3xl opacity-40 pointer-events-none"
+          style={{ background: accent }}
+          animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, 30, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute -bottom-32 -right-32 w-[600px] h-[600px] rounded-full blur-3xl opacity-30 pointer-events-none"
+          style={{ background: accent }}
+          animate={{ scale: [1.1, 1, 1.1], x: [0, -40, 0], y: [0, -20, 0] }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        />
 
-          {/* Main Stage */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={step.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4 }}
-            >
-              <Card className="overflow-hidden border-0 shadow-2xl">
-                <div className={`bg-gradient-to-r ${step.gradient} p-8 md:p-12 text-white`}>
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="bg-white/20 backdrop-blur p-4 rounded-2xl">
-                      <Icon className="w-8 h-8 md:w-10 md:h-10" />
+        <div className="relative z-10 px-4 py-8 md:px-8">
+          <div className="mx-auto max-w-7xl">
+            {!presenterMode && (
+              <div className="mb-6 flex items-center justify-between flex-wrap gap-3">
+                <div>
+                  <Badge className="mb-2 bg-white/10 text-white border-white/20 backdrop-blur">
+                    <Sparkles className="w-3 h-3 mr-1" /> Cinematic Demo · Sarah's Day
+                  </Badge>
+                  <h1 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
+                    A Day in the Life of a DODD Agency Owner
+                  </h1>
+                  <p className="text-sm text-white/70 mt-1">
+                    Step {currentStep + 1} of {dayInTheLifeSteps.length} · Space play/pause · ← → navigate · N notes · M mute
+                  </p>
+                </div>
+                <Button variant="outline" size="sm" onClick={togglePresenter} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
+                  <Maximize2 className="w-4 h-4 mr-2" /> Presenter Mode
+                </Button>
+              </div>
+            )}
+
+            {/* Cinematic stage */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={step.id}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 1.02 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10"
+              >
+                {/* Image hero with Ken Burns drift */}
+                <div className="relative h-[420px] md:h-[600px] overflow-hidden">
+                  <motion.img
+                    key={step.image}
+                    src={step.image}
+                    alt={`Sarah — ${step.title}`}
+                    width={1280}
+                    height={832}
+                    className="w-full h-full object-cover"
+                    initial={{ scale: 1.05 }}
+                    animate={{ scale: 1.15 }}
+                    transition={{ duration: 9, ease: "linear" }}
+                  />
+                  {/* Color overlay */}
+                  <div
+                    className="absolute inset-0 mix-blend-multiply opacity-30"
+                    style={{ background: `linear-gradient(135deg, ${accent}, transparent)` }}
+                  />
+                  {/* Bottom legibility gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
+
+                  {/* Floating time badge */}
+                  <motion.div
+                    initial={{ x: -30, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: 0.2 }}
+                    className="absolute top-6 left-6 flex items-center gap-3"
+                  >
+                    <div
+                      className="p-3 rounded-2xl backdrop-blur-md ring-1 ring-white/20 shadow-xl"
+                      style={{ background: `${accent}cc` }}
+                    >
+                      <Icon className="w-7 h-7 text-white" />
                     </div>
-                    <Badge className="bg-white/30 text-white border-0 text-base px-4 py-1">
+                    <Badge className="text-base px-4 py-1.5 bg-white/15 text-white border-white/30 backdrop-blur-md">
                       {step.time}
                     </Badge>
+                  </motion.div>
+
+                  {/* Title block */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+                    <motion.h2
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ delay: 0.15, duration: 0.5 }}
+                      className="text-3xl md:text-6xl font-bold text-white tracking-tight leading-tight drop-shadow-lg"
+                    >
+                      {step.title}
+                    </motion.h2>
+                    <motion.p
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ delay: 0.25, duration: 0.5 }}
+                      className="mt-3 text-lg md:text-2xl text-white/85 max-w-3xl"
+                    >
+                      {step.subtitle}
+                    </motion.p>
                   </div>
-                  <h2 className="text-3xl md:text-5xl font-bold mb-3">{step.title}</h2>
-                  <p className="text-lg md:text-xl text-white/90">{step.subtitle}</p>
                 </div>
 
-                <div className="p-6 md:p-8 bg-white">
-                  <p className="text-base md:text-lg text-slate-700 leading-relaxed">
-                    {step.narration}
-                  </p>
-
+                {/* Narration panel */}
+                <div className="bg-gradient-to-br from-slate-950 to-slate-900 p-6 md:p-10 border-t" style={{ borderColor: `${accent}40` }}>
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="hidden md:block w-1 self-stretch rounded-full"
+                      style={{ background: accent }}
+                    />
+                    <p className="text-base md:text-xl text-white/90 leading-relaxed font-light flex-1">
+                      {step.narration}
+                    </p>
+                  </div>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Link to={step.route}>
-                      <Button variant="outline" size="sm">
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Open this feature live
+                      <Button
+                        size="lg"
+                        className="text-white border-0 shadow-lg hover:shadow-xl transition-shadow"
+                        style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)` }}
+                      >
+                        Open this feature live <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
                     </Link>
                   </div>
                 </div>
-              </Card>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
 
-          {/* Presenter notes overlay */}
-          <AnimatePresence>
-            {showNotes && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="mt-4"
-              >
-                <Card className="p-4 bg-amber-50 border-amber-200">
+            {/* Presenter notes */}
+            <AnimatePresence>
+              {showNotes && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="mt-4 p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 backdrop-blur"
+                >
                   <div className="flex items-start gap-3">
-                    <Eye className="w-5 h-5 text-amber-700 mt-0.5 shrink-0" />
+                    <Eye className="w-5 h-5 text-amber-300 mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-xs font-semibold text-amber-900 uppercase tracking-wide mb-1">
-                        Speaker Notes
-                      </p>
-                      <p className="text-sm text-amber-900">{step.presenterNotes}</p>
+                      <p className="text-xs font-semibold text-amber-200 uppercase tracking-widest mb-1">Speaker Notes</p>
+                      <p className="text-sm text-amber-50">{step.presenterNotes}</p>
                     </div>
                   </div>
-                </Card>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Progress bar */}
-          <div className="mt-6">
-            <Progress value={progress} className="h-1" />
-          </div>
-
-          {/* Controls */}
-          <div className="mt-4 flex items-center justify-center gap-2 flex-wrap">
-            <Button variant="outline" size="icon" onClick={restart} title="Restart">
-              <RotateCcw className="w-4 h-4" />
-            </Button>
-            <Button variant="outline" size="icon" onClick={prev} disabled={currentStep === 0} title="Previous">
-              <SkipBack className="w-4 h-4" />
-            </Button>
-            <Button
-              size="lg"
-              onClick={() => setIsPlaying((p) => !p)}
-              className="px-8"
-            >
-              {isPlaying ? (
-                <><Pause className="w-5 h-5 mr-2" /> Pause</>
-              ) : (
-                <><Play className="w-5 h-5 mr-2" /> Play</>
+                </motion.div>
               )}
-            </Button>
-            <Button variant="outline" size="icon" onClick={next} disabled={currentStep === dayInTheLifeSteps.length - 1} title="Next">
-              <SkipForward className="w-4 h-4" />
-            </Button>
-            <Button variant="outline" size="icon" onClick={() => setMuted((m) => !m)} title="Mute">
-              {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </Button>
-            <Button variant="outline" size="icon" onClick={() => setShowNotes((s) => !s)} title="Notes">
-              {showNotes ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </Button>
-          </div>
+            </AnimatePresence>
 
-          {/* Step strip */}
-          {!presenterMode && (
-            <div className="mt-8 grid grid-cols-5 md:grid-cols-10 gap-2">
-              {dayInTheLifeSteps.map((s, i) => {
-                const StepIcon = ICONS[s.icon] ?? Sunrise;
-                return (
-                  <button
-                    key={s.id}
-                    onClick={() => goToStep(i)}
-                    className={`p-3 rounded-lg border-2 transition-all ${
-                      i === currentStep
-                        ? "border-primary bg-primary/5 scale-105"
-                        : "border-slate-200 bg-white hover:border-slate-300"
-                    }`}
-                    title={`${s.time} — ${s.title}`}
-                  >
-                    <StepIcon className={`w-5 h-5 mx-auto ${i === currentStep ? "text-primary" : "text-slate-500"}`} />
-                    <p className="text-xs text-slate-600 mt-1 truncate">{s.time}</p>
-                  </button>
-                );
-              })}
+            {/* Progress */}
+            <div className="mt-6 h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <motion.div
+                className="h-full rounded-full"
+                style={{ background: accent, width: `${progress}%` }}
+              />
             </div>
-          )}
+
+            {/* Controls */}
+            <div className="mt-5 flex items-center justify-center gap-2 flex-wrap">
+              <Button variant="outline" size="icon" onClick={restart} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
+                <RotateCcw className="w-4 h-4" />
+              </Button>
+              <Button variant="outline" size="icon" onClick={prev} disabled={currentStep === 0} className="bg-white/5 border-white/20 text-white hover:bg-white/10 disabled:opacity-30">
+                <SkipBack className="w-4 h-4" />
+              </Button>
+              <Button
+                size="lg"
+                onClick={() => setIsPlaying((p) => !p)}
+                className="px-10 text-white border-0 shadow-xl"
+                style={{ background: `linear-gradient(135deg, ${accent}, ${accent}aa)` }}
+              >
+                {isPlaying ? (<><Pause className="w-5 h-5 mr-2" /> Pause</>) : (<><Play className="w-5 h-5 mr-2" /> Play</>)}
+              </Button>
+              <Button variant="outline" size="icon" onClick={next} disabled={currentStep === dayInTheLifeSteps.length - 1} className="bg-white/5 border-white/20 text-white hover:bg-white/10 disabled:opacity-30">
+                <SkipForward className="w-4 h-4" />
+              </Button>
+              <Button variant="outline" size="icon" onClick={() => setMuted((m) => !m)} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
+                {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </Button>
+              <Button variant="outline" size="icon" onClick={() => setShowNotes((s) => !s)} className="bg-white/5 border-white/20 text-white hover:bg-white/10">
+                {showNotes ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </Button>
+            </div>
+
+            {/* Image-driven step strip */}
+            {!presenterMode && (
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-2">
+                {dayInTheLifeSteps.map((s, i) => {
+                  const StepIcon = ICONS[s.icon] ?? Sunrise;
+                  const active = i === currentStep;
+                  return (
+                    <motion.button
+                      key={s.id}
+                      onClick={() => goToStep(i)}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      className={`relative aspect-[4/5] rounded-xl overflow-hidden ring-2 transition-all ${
+                        active ? "ring-white shadow-2xl" : "ring-white/10 opacity-70 hover:opacity-100"
+                      }`}
+                      style={active ? { boxShadow: `0 0 0 3px ${s.accent}, 0 20px 40px -10px ${s.accent}80` } : {}}
+                      title={`${s.time} — ${s.title}`}
+                    >
+                      <img
+                        src={s.image}
+                        alt={s.title}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                      <div className="absolute top-1.5 right-1.5 p-1 rounded-md backdrop-blur-md" style={{ background: `${s.accent}cc` }}>
+                        <StepIcon className="w-3 h-3 text-white" />
+                      </div>
+                      <div className="absolute bottom-1 left-1.5 right-1.5">
+                        <p className="text-[10px] font-bold text-white/90 truncate">{s.time}</p>
+                      </div>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </>
