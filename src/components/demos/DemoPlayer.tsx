@@ -301,13 +301,22 @@ export default function DemoPlayer({
                     <p className="text-base md:text-xl text-white/90 leading-relaxed font-light flex-1">{step.narration}</p>
                   </div>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <Link to={step.route}>
+                    <a href={step.route} target="_blank" rel="noopener noreferrer">
                       <Button
                         size="lg"
                         className="text-white border-0 shadow-lg hover:shadow-xl transition-shadow"
                         style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)` }}
                       >
                         {ctaLabel} <ArrowRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </a>
+                    <Link to="/demos">
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className="bg-white/5 border-white/20 text-white hover:bg-white/10"
+                      >
+                        ← Back to Demos
                       </Button>
                     </Link>
                   </div>
