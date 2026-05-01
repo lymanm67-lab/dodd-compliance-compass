@@ -439,7 +439,7 @@ function AnimatedRoutes() {
                 <Route path="/paperwork-playbook" element={<PaperworkPlaybookPage />} />
                 <Route path="/succession-planning" element={<SuccessionPlanningPage />} />
                 <Route path="/billable-services" element={<BillableServicesPage />} />
-                <Route path="/forms-walkthrough" element={<FormsWalkthroughPage />} />
+                <Route path="/forms-walkthrough" element={<Navigate to="/walkthroughs?tab=forms" replace />} />
                 <Route path="/operations/forms" element={<OperationsFormsHubPage />} />
                 <Route path="/operations/forms/log" element={<OperationsFormsLogPage />} />
                 <Route path="/mui-reporting" element={<MUIReportingPage />} />
