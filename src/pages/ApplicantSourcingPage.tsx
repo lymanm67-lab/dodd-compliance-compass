@@ -406,8 +406,15 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
       {/* Leads */}
       <div className="space-y-3">
         {filteredLeads.length === 0 && (
-          <Card className="rounded-lg border bg-card shadow-sm transition-all duration-300 hover:shadow-md p-8 text-center text-sm text-gray-50">
-            No leads match this filter. Run a search above or change the stage filter.
+          <Card className="border-dashed border-2 border-violet-200 bg-gradient-to-br from-violet-50/40 via-white to-fuchsia-50/40 p-8 text-center">
+            <div className="mx-auto h-14 w-14 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-md mb-3">
+              <Users className="h-7 w-7" />
+            </div>
+            <h3 className="font-semibold text-slate-800">No leads yet</h3>
+            <p className="text-sm text-slate-600 mt-1 mb-4">Pick a role above and run a search — or click <strong>Try Demo Mode</strong> to see example candidates.</p>
+            <Button size="sm" onClick={() => setDemoMode(true)} className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700">
+              <PlayCircle className="h-4 w-4 mr-1" /> Load Example Candidates
+            </Button>
           </Card>
         )}
         {filteredLeads.map((lead) => {
