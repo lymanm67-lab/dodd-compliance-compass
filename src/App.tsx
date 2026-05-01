@@ -19,6 +19,7 @@ import { AppLayout } from "@/components/AppLayout";
 import CommandCenterRedirect from "@/components/CommandCenterRedirect";
 const FloGlobalCoach = lazy(() => import("@/components/FloGlobalCoach").then(m => ({ default: m.FloGlobalCoach })));
 const FloatingRefocusButton = lazy(() => import("@/components/FloatingRefocusButton").then(m => ({ default: m.FloatingRefocusButton })));
+const DemoReturnBanner = lazy(() => import("@/components/demos/DemoReturnBanner").then(m => ({ default: m.DemoReturnBanner })));
 const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup").then(m => ({ default: m.ExitIntentPopup })));
 const ReEngagementNudge = lazy(() => import("@/components/ReEngagementNudge").then(m => ({ default: m.ReEngagementNudge })));
 const OnboardingTour = lazy(() => import("@/components/OnboardingTour").then(m => ({ default: m.OnboardingTour })));
@@ -663,6 +664,7 @@ const App = () => (
                               <OnboardingTour />
                               <PushNotificationOptIn />
                               <RateReviewPrompt />
+                              <DemoReturnBanner />
                             </Suspense>
                             <CommandPalette />
                           </PresentationProvider>
