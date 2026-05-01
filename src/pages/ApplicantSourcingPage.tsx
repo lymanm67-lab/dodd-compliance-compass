@@ -44,6 +44,80 @@ type ApplicantLead = {
   created_at: string;
 };
 
+const CATEGORY_META: Record<string, { gradient: string; icon: any; ring: string; chip: string }> = {
+  "Direct Care":  { gradient: "from-rose-500 to-pink-500",     icon: Heart,         ring: "ring-rose-200",   chip: "bg-rose-50 text-rose-700 border-rose-200" },
+  "Clinical":     { gradient: "from-sky-500 to-cyan-500",      icon: Stethoscope,   ring: "ring-sky-200",    chip: "bg-sky-50 text-sky-700 border-sky-200" },
+  "Admin":        { gradient: "from-violet-500 to-purple-500", icon: Briefcase,     ring: "ring-violet-200", chip: "bg-violet-50 text-violet-700 border-violet-200" },
+  "Specialized":  { gradient: "from-amber-500 to-orange-500",  icon: GraduationCap, ring: "ring-amber-200",  chip: "bg-amber-50 text-amber-700 border-amber-200" },
+};
+
+const HOW_IT_WORKS = [
+  { icon: Target,         color: "from-violet-500 to-purple-600", title: "1. Pick a Role",      desc: "Choose from 25+ DODD-aligned roles. Each one searches 3-5 keyword variants automatically." },
+  { icon: Search,         color: "from-sky-500 to-cyan-600",      title: "2. Source Leads",     desc: "Pulls fresh candidates from Indeed, ZipRecruiter & SimplyHired by ZIP code in seconds." },
+  { icon: Sparkles,       color: "from-rose-500 to-pink-600",     title: "3. AI Fit Scoring",   desc: "Each lead gets a 0-100 fit score plus reasoning so you focus on the strongest matches." },
+  { icon: ClipboardCheck, color: "from-emerald-500 to-teal-600",  title: "4. Hire & Onboard",   desc: "Move through 9 lifecycle stages with auto-attached BCI/FBI compliance packets." },
+];
+
+const DEMO_LEADS: ApplicantLead[] = [
+  {
+    id: "demo-1",
+    source_url: "https://example.com/demo-1",
+    source_site: "Indeed (demo)",
+    candidate_name: "Maria S.",
+    headline: "Experienced DSP — 4 yrs supporting adults with IDD, CPR certified",
+    location: "Cleveland, OH",
+    zip_code: "44101",
+    years_experience: 4,
+    certifications: ["CPR/First Aid", "DODD 8-Hour Initial"],
+    fit_score: 92,
+    fit_reasoning: "Strong DD experience, current certs, lives within 5 miles of service area.",
+    outreach_status: "pending",
+    lifecycle_stage: "screened",
+    role_key: "dsp",
+    stage_notes: null,
+    checklist: { "BCI/FBI": true, "Abuser Registry": true, "OIG/SAM": false, "I-9": true, "W-4": true, "TB Test": false, "CPR/First Aid": true, "Abuse/Neglect Training": false },
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: "demo-2",
+    source_url: "https://example.com/demo-2",
+    source_site: "ZipRecruiter (demo)",
+    candidate_name: "James T.",
+    headline: "RN seeking DD waiver delegation role — 8 yrs LTC",
+    location: "Akron, OH",
+    zip_code: "44301",
+    years_experience: 8,
+    certifications: ["RN License Ohio", "BLS"],
+    fit_score: 78,
+    fit_reasoning: "RN license active. Would need nurse delegation training.",
+    outreach_status: "pending",
+    lifecycle_stage: "interviewing",
+    role_key: "rn",
+    stage_notes: null,
+    checklist: { "BCI/FBI": true, "OIG/SAM": true, "RN License Ohio": true, "CPR/BLS": true, "TB Test": true, "Nurse Delegation Training": false },
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: "demo-3",
+    source_url: "https://example.com/demo-3",
+    source_site: "SimplyHired (demo)",
+    candidate_name: "Aisha P.",
+    headline: "QIDP — 6 yrs ISP development, fluent in PCP planning",
+    location: "Columbus, OH",
+    zip_code: "43215",
+    years_experience: 6,
+    certifications: ["Bachelor's Human Services", "QIDP Verified"],
+    fit_score: 88,
+    fit_reasoning: "Meets QIDP qualifications, strong ISP & PCP background.",
+    outreach_status: "pending",
+    lifecycle_stage: "background_check",
+    role_key: "qidp",
+    stage_notes: null,
+    checklist: {},
+    created_at: new Date().toISOString(),
+  },
+];
+
 function ApplicantSourcingInner() {
   const navigate = useNavigate();
   const [zip, setZip] = useState("");
