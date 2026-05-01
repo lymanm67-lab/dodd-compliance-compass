@@ -49,6 +49,19 @@ const MUTED_STEP_DURATION_MS = 12000;
 const POST_NARRATION_BUFFER_MS = 1500;
 const EXTEND_MS = 10000;
 
+const FEATURE_ROUTE_ALIASES: Record<string, string> = {
+  "/dashboard": "/",
+  "/care-plans": "/ehr",
+  "/incident-tracking": "/incident-reporting",
+  "/applicant-sourcing": "/staffing-tools/applicant-sourcing",
+  "/financial-reports": "/expenses",
+};
+
+function getPreviewFeatureRoute(route: string) {
+  const target = FEATURE_ROUTE_ALIASES[route] ?? route;
+  return `${target}${target.includes("?") ? "&" : "?"}preview=1`;
+}
+
 export interface DemoPlayerProps {
   steps: DemoStep[];
   title: string;
@@ -90,6 +103,7 @@ export default function DemoPlayer({
   const step = steps[currentStep];
   const Icon = ICONS[step.icon] ?? Sparkles;
   const accent = step.accent ?? "#f97316";
+  const liveFeatureRoute = getPreviewFeatureRoute(step.route);
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -341,7 +355,7 @@ export default function DemoPlayer({
                     </div>
                   )}
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a href={`${step.route}${step.route.includes("?") ? "&" : "?"}preview=1`} target="_blank" rel="noopener noreferrer">
+                    <Link to={liveFeatureRoute} onClick={() => { stopAudio(); clearTimer(); }}>
                       <Button
                         size="lg"
                         className="text-white border-0 shadow-lg hover:shadow-xl transition-shadow"
@@ -349,7 +363,7 @@ export default function DemoPlayer({
                       >
                         {ctaLabel} <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
-                    </a>
+                    </Link>
                     <Link to="/demos">
                       <Button
                         size="lg"
