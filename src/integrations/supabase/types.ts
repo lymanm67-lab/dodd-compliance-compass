@@ -531,6 +531,78 @@ export type Database = {
         }
         Relationships: []
       }
+      applicant_leads: {
+        Row: {
+          candidate_name: string | null
+          certifications: string[] | null
+          contact_email: string | null
+          contact_phone: string | null
+          created_at: string
+          created_by: string | null
+          fit_reasoning: string | null
+          fit_score: number | null
+          headline: string | null
+          id: string
+          location: string | null
+          outreach_notes: string | null
+          outreach_status: string
+          search_query: string | null
+          search_zip: string | null
+          source_site: string
+          source_url: string
+          tags: string[] | null
+          updated_at: string
+          years_experience: number | null
+          zip_code: string | null
+        }
+        Insert: {
+          candidate_name?: string | null
+          certifications?: string[] | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          fit_reasoning?: string | null
+          fit_score?: number | null
+          headline?: string | null
+          id?: string
+          location?: string | null
+          outreach_notes?: string | null
+          outreach_status?: string
+          search_query?: string | null
+          search_zip?: string | null
+          source_site: string
+          source_url: string
+          tags?: string[] | null
+          updated_at?: string
+          years_experience?: number | null
+          zip_code?: string | null
+        }
+        Update: {
+          candidate_name?: string | null
+          certifications?: string[] | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          created_by?: string | null
+          fit_reasoning?: string | null
+          fit_score?: number | null
+          headline?: string | null
+          id?: string
+          location?: string | null
+          outreach_notes?: string | null
+          outreach_status?: string
+          search_query?: string | null
+          search_zip?: string | null
+          source_site?: string
+          source_url?: string
+          tags?: string[] | null
+          updated_at?: string
+          years_experience?: number | null
+          zip_code?: string | null
+        }
+        Relationships: []
+      }
       assessment_results: {
         Row: {
           answers: Json
