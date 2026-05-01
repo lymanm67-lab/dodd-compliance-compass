@@ -16,6 +16,12 @@ const ACCENTS = [
   "#22c55e", "#06b6d4", "#eab308", "#6366f1", "#ec4899",
 ];
 
+export interface PolicyRef {
+  code: string;
+  title: string;
+  url?: string;
+}
+
 export interface DemoStep {
   id: string;
   time: string;
@@ -28,7 +34,7 @@ export interface DemoStep {
   gradient: string;
   image?: string;
   accent?: string;
-
+  policyRefs?: PolicyRef[];
 }
 
 const _rawSteps: DemoStep[] = [
