@@ -346,7 +346,7 @@ export default function StaffOnboardingPage() {
               <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">Staff Onboarding</h1>
               {isDemoMode && <DemoDataBadge />}
             </div>
-            <p className="text-xs sm:text-sm text-gray-950 mt-1">
+            <p className="text-xs sm:text-sm mt-1 text-gray-400">
               Track new hire documentation and training
             </p>
           </div>

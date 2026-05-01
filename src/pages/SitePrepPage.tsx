@@ -299,7 +299,7 @@ export default function SitePrepPage() {
             <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
               Site Visit Prep
             </h1>
-            <p className="text-xs sm:text-sm text-gray-950 mt-1">
+            <p className="text-xs sm:text-sm mt-1 text-gray-400">
               Prepare for your next DODD survey
             </p>
           </div>

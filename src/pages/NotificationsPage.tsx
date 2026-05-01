@@ -139,7 +139,7 @@ export default function NotificationsPage() {
             <Bell className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
             Notifications
           </h1>
-          <p className="text-xs sm:text-sm text-gray-950 mt-1">
+          <p className="text-xs sm:text-sm mt-1 text-gray-400">
             Stay updated on compliance alerts
           </p>
         </div>
