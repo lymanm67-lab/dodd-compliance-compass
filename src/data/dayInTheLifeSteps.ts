@@ -26,8 +26,9 @@ export interface DemoStep {
   route: string;
   icon: string;
   gradient: string;
-  image: string;
-  accent: string;
+  image?: string;
+  accent?: string;
+
 }
 
 export const dayInTheLifeSteps: DemoStep[] = [
