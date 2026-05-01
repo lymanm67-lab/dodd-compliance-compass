@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
+import { DemoDataBadge } from "@/components/DemoDataBadge";
   BarChart3,
   TrendingUp,
   TrendingDown,
@@ -108,6 +109,7 @@ export default function ExecutiveDashboardPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">

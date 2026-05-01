@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface AgencyLocation {
   id: string;
@@ -134,6 +135,7 @@ export default function MultiLocationPage() {
 
   return (
     <div className="container mx-auto py-6 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
           <ArrowLeft className="h-5 w-5" />

@@ -16,6 +16,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const DATA_SOURCES = [
   { value: "billing_claims", label: "Billing Claims", columns: ["claim_number", "service_code", "service_date_start", "service_date_end", "billed_amount", "paid_amount", "status", "mco_name", "denial_reason"] },
@@ -131,6 +132,7 @@ export default function ReportBuilderPage() {
 
   return (
     <div className="container mx-auto py-6 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
           <ArrowLeft className="h-5 w-5" />

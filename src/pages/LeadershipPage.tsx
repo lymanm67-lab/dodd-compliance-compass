@@ -23,6 +23,7 @@ import { QuickResetCards } from "@/components/leadership/QuickResetCard";
 import { LeadershipTTSInstructions } from "@/components/LeadershipTTSInstructions";
 import { LeadershipHubTTS } from "@/components/leadership/LeadershipHubTTS";
 import { useDemo } from "@/contexts/DemoContext";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const IWILL_LETTERS = [
   { letter: "I", word: "Intention", color: "from-blue-500 to-blue-600" },
@@ -61,6 +62,7 @@ export default function LeadershipPage() {
 
   return (
     <Layout>
+      <DemoDataBadge className="mb-4" />
       <SEOHead
         title="Leadership Hub | Mindset & Self-Care"
         description="Leadership development tools for DD agency leaders including mindset transformation, self-care practices, and the I WILL framework."

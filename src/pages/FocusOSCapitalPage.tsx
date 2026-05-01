@@ -30,6 +30,7 @@ import { CapitalTierGate } from "@/components/capital/CapitalTierGate";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
+import { DemoDataBadge } from "@/components/DemoDataBadge";
   Info, LayoutDashboard, CreditCard, Shield, FileWarning, TrendingUp,
   Hospital, Wallet, Calculator, HeartPulse, ShieldCheck, Bell,
   Building2, FolderLock, BotMessageSquare, Headphones, Gauge,
@@ -90,6 +91,7 @@ function MobileTabSelector({ activeTab, onTabChange }: { activeTab: string; onTa
 
   return (
     <Select value={activeTab} onValueChange={onTabChange}>
+      <DemoDataBadge className="mb-4" />
       <SelectTrigger className="w-full bg-muted/40 border-border/50">
         <div className="flex items-center gap-2">
           <CurrentIcon className={`h-4 w-4 ${currentTab?.color || "text-muted-foreground"}`} />

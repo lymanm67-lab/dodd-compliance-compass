@@ -26,6 +26,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { toast } from "sonner";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface OASISAssessment {
   id: string;
@@ -86,6 +87,7 @@ export default function OASISClinicalPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">

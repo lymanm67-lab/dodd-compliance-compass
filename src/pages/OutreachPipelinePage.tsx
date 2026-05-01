@@ -21,6 +21,7 @@ import { TwilioCredentialForm } from "@/components/outreach/TwilioCredentialForm
 import { SequenceTemplates } from "@/components/outreach/SequenceTemplates";
 import { EmailTemplateBuilder } from "@/components/outreach/EmailTemplateBuilder";
 import { EmailMarketingIntegrationTTS } from "@/components/outreach/EmailMarketingIntegrationTTS";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface OutreachLead {
   id: string;
@@ -353,6 +354,7 @@ const OutreachPipelinePage = () => {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg">

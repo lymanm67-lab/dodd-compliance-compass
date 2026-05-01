@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { 
+import { DemoDataBadge } from "@/components/DemoDataBadge";
   Building2, 
   Users, 
   Search,
@@ -205,6 +206,7 @@ export default function CountyBoardPortalPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <PageSEOConfig page="countyBoard" />
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">

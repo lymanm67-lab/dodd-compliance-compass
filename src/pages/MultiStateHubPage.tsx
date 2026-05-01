@@ -22,6 +22,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { STATE_CONFIGS, getActiveStates, getComingSoonStates, getPlannedStates, type StateConfig } from "@/constants/stateConfigs";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
   active: { label: "Active", color: "bg-green-500/10 text-green-700 dark:text-green-400", icon: <CheckCircle2 className="h-3 w-3" /> },
@@ -87,6 +88,7 @@ export default function MultiStateHubPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
+      <DemoDataBadge className="mb-4" />
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">

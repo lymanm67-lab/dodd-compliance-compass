@@ -26,6 +26,7 @@ import { ODHODJFSEducation } from "@/components/compliance/ODHODJFSEducation";
 import { DEMO_ODH_LICENSES } from "@/data/odhOdjfsDemoData";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 const LICENSE_STATUSES = [
   { id: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' },
@@ -256,6 +257,7 @@ export default function ODHLicensurePage() {
           
           return (
             <div className="grid gap-4 sm:grid-cols-4">
+      <DemoDataBadge className="mb-4" />
               <Card>
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4">

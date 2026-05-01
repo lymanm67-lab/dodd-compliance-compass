@@ -28,6 +28,7 @@ import { format } from "date-fns";
 import { OTS_DEMO_INDIVIDUALS, OTS_DEMO_REPORTS } from "@/data/otsDemoData";
 import { OTSDemoContent } from "@/components/ots/OTSDemoContent";
 import { OTSTTSNavigation } from "@/components/ots/OTSTTSNavigation";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 // PPCE Status options per DODD OTS
 const PPCE_OPTIONS = [
@@ -540,6 +541,7 @@ export default function OTSTrackingPage() {
                       if (count === 0) return null;
                       return (
                         <Badge key={opt.value} className={`${opt.color} text-xs`}>
+      <DemoDataBadge className="mb-4" />
                           {opt.label}: {count}
                         </Badge>
                       );
