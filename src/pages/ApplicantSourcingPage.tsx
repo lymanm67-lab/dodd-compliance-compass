@@ -268,7 +268,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
 
 export default function ApplicantSourcingPage() {
   return (
-    <RoleGate allowed={["admin"]} fallback={<div className="p-8 text-center text-sm text-gray-950">Admin access required.</div>}>
+    <RoleGate allowed={["admin"]} fallback={<div className="rounded-lg border bg-card shadow-sm transition-all duration-300 hover:shadow-md p-8 text-center text-sm text-gray-50">Admin access required.</div>}>
       <ApplicantSourcingInner />
     </RoleGate>
   );
