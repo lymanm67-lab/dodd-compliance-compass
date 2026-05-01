@@ -9,6 +9,7 @@ import {
   LayoutDashboard, Calendar, FileSignature, BarChart3,
   Briefcase, Target, MessageSquare, Search, BadgeCheck, FileCheck,
   HeartHandshake, Award, Rocket, Building2, Lightbulb,
+  Scale,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
