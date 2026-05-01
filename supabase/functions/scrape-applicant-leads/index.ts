@@ -160,6 +160,18 @@ Deno.serve(async (req) => {
       leads.push(lead);
     }
 
+    // Standard 8-item compliance packet auto-attached to every new lead
+    const standardChecklist = {
+      "BCI/FBI Background Check": false,
+      "Ohio Abuser Registry Check": false,
+      "OIG/SAM Exclusion Check": false,
+      "I-9 Employment Eligibility": false,
+      "W-4 Tax Withholding": false,
+      "TB Test": false,
+      "CPR/First Aid Certification": false,
+      "Abuse/Neglect Recognition Training": false,
+    };
+
     // Insert via service role (RLS still requires admin, already verified)
     const adminClient = createClient(supabaseUrl, supabaseServiceKey);
     const inserted: any[] = [];
@@ -169,6 +181,9 @@ Deno.serve(async (req) => {
         zip_code: zipCode,
         search_query: keyword,
         search_zip: zipCode,
+        role_key: roleKey,
+        lifecycle_stage: 'sourced',
+        checklist: standardChecklist,
         created_by: user.id,
       }, { onConflict: 'source_url' }).select().maybeSingle();
       if (error) console.error('Insert error:', error);
