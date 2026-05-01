@@ -137,7 +137,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
             <Sparkles className="h-5 w-5 text-violet-500" />
             Applicant Sourcing
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground">AI-powered DSP & caregiver lead sourcing from public job boards</p>
+          <p className="text-xs sm:text-sm text-gray-950">AI-powered DSP & caregiver lead sourcing from public job boards</p>
         </div>
       </div>
 
@@ -184,7 +184,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
 
       <div className="space-y-3">
         {leads.length === 0 && (
-          <Card className="p-8 text-center text-sm text-muted-foreground">
+          <Card className="p-8 text-center text-sm text-gray-950">
             No leads yet. Run a search above to source candidates.
           </Card>
         )}
@@ -246,7 +246,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
             <DialogDescription>{outreachLead?.headline}</DialogDescription>
           </DialogHeader>
           {drafting ? (
-            <div className="flex items-center justify-center py-8 text-sm text-muted-foreground">
+            <div className="flex items-center justify-center py-8 text-sm text-gray-950">
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />Drafting...
             </div>
           ) : (
@@ -268,7 +268,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
 
 export default function ApplicantSourcingPage() {
   return (
-    <RoleGate allowed={["admin"]} fallback={<div className="p-8 text-center text-sm text-muted-foreground">Admin access required.</div>}>
+    <RoleGate allowed={["admin"]} fallback={<div className="p-8 text-center text-sm text-gray-950">Admin access required.</div>}>
       <ApplicantSourcingInner />
     </RoleGate>
   );

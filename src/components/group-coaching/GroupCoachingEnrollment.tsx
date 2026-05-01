@@ -198,7 +198,7 @@ export function GroupCoachingEnrollment() {
                   Founding Members
                 </Badge>
               </div>
-              <p className="text-sm text-muted-foreground mt-1.5">
+              <p className="text-sm text-gray-950 mt-1.5">
                 3-Day Lunch & Learn with <strong className="text-foreground">Dr. Lyman Montgomery</strong> — 
                 skip the learning curve and get your agency operational fast.
               </p>
@@ -230,7 +230,7 @@ export function GroupCoachingEnrollment() {
             <Calendar className="h-5 w-5 text-primary" />
             Enroll Now
           </CardTitle>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Reserve your spot in the FocusOS Founding Members Orientation.
           </p>
         </CardHeader>

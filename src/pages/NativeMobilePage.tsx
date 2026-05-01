@@ -27,7 +27,7 @@ export default function NativeMobilePage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
+              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -73,17 +73,17 @@ export default function NativeMobilePage() {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg bg-muted/30">
-              <p className="text-sm text-muted-foreground mb-1">Cached Clients</p>
+              <p className="text-sm text-gray-950 mb-1">Cached Clients</p>
               <p className="text-2xl font-bold text-sky-400">12</p>
               <p className="text-xs text-muted-foreground">Last updated: 2 min ago</p>
             </div>
             <div className="p-4 rounded-lg bg-muted/30">
-              <p className="text-sm text-muted-foreground mb-1">Cached Service Codes</p>
+              <p className="text-sm text-gray-950 mb-1">Cached Service Codes</p>
               <p className="text-2xl font-bold text-emerald-400">24</p>
               <p className="text-xs text-muted-foreground">All codes cached</p>
             </div>
             <div className="p-4 rounded-lg bg-muted/30">
-              <p className="text-sm text-muted-foreground mb-1">Offline Storage</p>
+              <p className="text-sm text-gray-950 mb-1">Offline Storage</p>
               <p className="text-2xl font-bold text-amber-400">4.2 MB</p>
               <Progress value={8} className="h-2 mt-1" />
               <p className="text-xs text-muted-foreground">of 50 MB limit</p>

@@ -490,7 +490,7 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
               />
             ))}
           </div>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="text-sm text-gray-950 mt-2">
             Cycle {Math.min(cycleCount + 1, totalCycles)} of {totalCycles}
           </p>
         </div>
@@ -623,7 +623,7 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
               <p className="font-medium text-sm text-blue-700 dark:text-blue-300 mb-1">
                 Why This Works
               </p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 The extended exhale (6 counts) stimulates your vagus nerve, activating the parasympathetic 
                 nervous system. This reduces cortisol, lowers heart rate, and shifts your body from 
                 "fight or flight" to calm focus.
@@ -679,7 +679,7 @@ export function GuidedBreathingTimer({ className }: GuidedBreathingTimerProps) {
           {showHistory && (
             <div className="mt-3 space-y-2">
               {sessionHistory.length === 0 ? (
-                <p className="text-sm text-muted-foreground text-center py-4">
+                <p className="text-sm text-gray-950 text-center py-4">
                   No sessions completed yet. Complete a breathing exercise to start tracking!
                 </p>
               ) : (

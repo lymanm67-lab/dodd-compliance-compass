@@ -148,7 +148,7 @@ export function DueDiligenceSection({ completedItems, toggleItem }: Props) {
                       >
                         {item.label}
                       </label>
-                      <p className="text-sm text-muted-foreground">{item.description}</p>
+                      <p className="text-sm text-gray-950">{item.description}</p>
                     </div>
                   </div>
                 ))}

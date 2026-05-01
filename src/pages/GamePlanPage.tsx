@@ -511,7 +511,7 @@ export default function GamePlanPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">Set Your Site Visit Date</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Configure your visit date to enable phase-based recommendations
                       </p>
                     </div>
@@ -550,7 +550,7 @@ export default function GamePlanPage() {
                     </div>
                     <div>
                       <p className="font-semibold">Mock Survey Ready?</p>
-                      <p className="text-sm text-muted-foreground">Use our peer review scoring sheet</p>
+                      <p className="text-sm text-gray-950">Use our peer review scoring sheet</p>
                     </div>
                   </div>
                   <PeerReviewScoringSheet />
@@ -568,7 +568,7 @@ export default function GamePlanPage() {
                     </div>
                     <div>
                       <p className="font-semibold">Practice Q&A</p>
-                      <p className="text-sm text-muted-foreground">Drill surveyor questions</p>
+                      <p className="text-sm text-gray-950">Drill surveyor questions</p>
                     </div>
                   </div>
                   <FlashCardPractice />
@@ -776,7 +776,7 @@ export default function GamePlanPage() {
                                     text={`${module.title}. ${module.description}. This section has ${module.tasks.length} tasks. ${module.tasks.map(t => `${t.title}: ${t.description}${t.oacReference ? `. Reference: ${t.oacReference}` : ''}${t.example ? `. Example: ${t.example}` : ''}`).join('. ')}`}
                                     className="h-7 w-7"
                                   />
-                                  <span className="text-sm text-muted-foreground">
+                                  <span className="text-sm text-gray-950">
                                     {completedCount}/{module.tasks.length}
                                   </span>
                                   {moduleProgress === 100 && (
@@ -831,7 +831,7 @@ export default function GamePlanPage() {
                                             </Badge>
                                           )}
                                         </div>
-                                        <p className="text-sm text-muted-foreground mt-1">
+                                        <p className="text-sm text-gray-950 mt-1">
                                           {task.description}
                                         </p>
                                         {task.oacReference && (
@@ -895,7 +895,7 @@ export default function GamePlanPage() {
                     <FileEdit className="h-6 w-6 text-primary" />
                     <div>
                       <p className="font-semibold">Need to create a Plan of Correction?</p>
-                      <p className="text-sm text-muted-foreground">Use our guided POC Helper tool</p>
+                      <p className="text-sm text-gray-950">Use our guided POC Helper tool</p>
                     </div>
                   </div>
                   <Button asChild>

@@ -183,7 +183,7 @@ export function WebinarFollowUpAutomation() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-2xl font-bold text-orange-500">{noShowCount}</div>
-                <div className="text-sm text-muted-foreground">No-Shows Awaiting Follow-up</div>
+                <div className="text-sm text-gray-950">No-Shows Awaiting Follow-up</div>
               </div>
               <UserX className="h-8 w-8 text-orange-500/30" />
             </div>
@@ -194,7 +194,7 @@ export function WebinarFollowUpAutomation() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-2xl font-bold text-blue-500">{pendingFollowUps}</div>
-                <div className="text-sm text-muted-foreground">Pending Follow-ups</div>
+                <div className="text-sm text-gray-950">Pending Follow-ups</div>
               </div>
               <Mail className="h-8 w-8 text-blue-500/30" />
             </div>
@@ -207,7 +207,7 @@ export function WebinarFollowUpAutomation() {
                 <div className="text-2xl font-bold text-green-500">
                   {sequences.filter(s => s.is_active).length}
                 </div>
-                <div className="text-sm text-muted-foreground">Active Sequences</div>
+                <div className="text-sm text-gray-950">Active Sequences</div>
               </div>
               <Zap className="h-8 w-8 text-green-500/30" />
             </div>
@@ -224,7 +224,7 @@ export function WebinarFollowUpAutomation() {
                 <UserX className="h-8 w-8 text-orange-500" />
                 <div>
                   <h3 className="font-semibold">No-Show Follow-ups Ready</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     {noShowCount} registrants haven't attended or watched the replay
                   </p>
                 </div>
@@ -271,7 +271,7 @@ export function WebinarFollowUpAutomation() {
                               : `${Math.abs(sequence.delay_hours)}h before`}
                           </Badge>
                         </div>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           Subject: {sequence.subject}
                         </p>
                       </div>

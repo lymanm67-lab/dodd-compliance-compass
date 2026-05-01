@@ -351,7 +351,7 @@ export default function MindsetFrameworkPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <h4 className="font-semibold text-foreground mb-3">Ask yourself:</h4>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <span className="text-destructive">•</span>
                     Do I delay compliance tasks hoping they will work themselves out?
@@ -376,7 +376,7 @@ export default function MindsetFrameworkPage() {
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-3">Transform with I WILL:</h4>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-start gap-2">
                     <span className="text-[hsl(var(--traffic-green))]">✓</span>
                     I WILL set my compliance direction before review season.
@@ -519,7 +519,7 @@ export default function MindsetFrameworkPage() {
             {/* Quick Start for Non-Users */}
             {!user && !showTracker && !isDemoMode && (
               <div className="text-center py-4 bg-muted/50 rounded-lg">
-                <p className="text-sm text-muted-foreground mb-2">
+                <p className="text-sm text-gray-950 mb-2">
                   Sign in to track your transformation from I CAN'T to I WILL
                 </p>
                 <Button asChild variant="outline" size="sm">
@@ -589,7 +589,7 @@ export default function MindsetFrameworkPage() {
             <h3 className="text-xl font-display font-semibold text-foreground mb-2">
               Ready to Take Action?
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Use these tools to shift from I CAN'T to I WILL:
             </p>
           </div>

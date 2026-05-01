@@ -270,7 +270,7 @@ export default function AdminMultiStatePage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Email reminders will be sent at 30, 14, and 7 days before launch dates.
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

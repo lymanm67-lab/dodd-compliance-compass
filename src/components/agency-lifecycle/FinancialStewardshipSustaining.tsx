@@ -291,7 +291,7 @@ export function FinancialStewardshipSustaining() {
               </Badge>
             )}
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Monitor and maintain your agency's financial stability
           </p>
         </div>
@@ -447,7 +447,7 @@ export function FinancialStewardshipSustaining() {
                     <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary">1</span>
                     Enter Your Numbers
                   </h4>
-                  <ul className="text-sm text-muted-foreground space-y-1 ml-7">
+                  <ul className="text-sm text-gray-950 space-y-1 ml-7">
                     <li>• <strong>Cash Balance:</strong> Money in operating accounts now</li>
                     <li>• <strong>Monthly Expenses:</strong> All recurring costs (payroll, rent, etc.)</li>
                     <li>• <strong>Accounts Receivable:</strong> Amounts owed by MCOs/County Boards</li>
@@ -461,7 +461,7 @@ export function FinancialStewardshipSustaining() {
                     <span className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold text-primary">2</span>
                     Understanding the Metrics
                   </h4>
-                  <ul className="text-sm text-muted-foreground space-y-1 ml-7">
+                  <ul className="text-sm text-gray-950 space-y-1 ml-7">
                     <li>• <strong>Days of Cash:</strong> How long you can operate without revenue</li>
                     <li>• <strong>AR Days:</strong> Average time to collect payments</li>
                     <li>• <strong>Denial Rate:</strong> % of claims rejected (target &lt;5%)</li>
@@ -495,7 +495,7 @@ export function FinancialStewardshipSustaining() {
                   <Info className="w-4 h-4 text-primary" />
                   Pro Tips
                 </h4>
-                <ul className="text-sm text-muted-foreground space-y-1">
+                <ul className="text-sm text-gray-950 space-y-1">
                   <li>• Run scenarios monthly: "What if revenue drops 20%?"</li>
                   <li>• Check the <strong>Action Triggers</strong> tab for specific steps when metrics fall into warning zones</li>
                   <li>• Model changes before they happen (adding staff, new services) to stay prepared</li>
@@ -670,7 +670,7 @@ export function FinancialStewardshipSustaining() {
                 <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-amber-600">Cash Reserve Below Target</p>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-gray-950 mt-1">
                     Your days of cash ({daysOfCash}) is below the recommended 45-day threshold. 
                     Consider accelerating collections or reviewing expenses.
                   </p>

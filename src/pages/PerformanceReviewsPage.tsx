@@ -117,7 +117,7 @@ export default function PerformanceReviewsPage() {
               <CardContent className="p-4 flex items-center gap-3">
                 <s.icon className={`h-8 w-8 ${s.color}`} />
                 <div>
-                  <p className="text-sm text-muted-foreground">{s.label}</p>
+                  <p className="text-sm text-gray-950">{s.label}</p>
                   <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
                 </div>
               </CardContent>
@@ -139,7 +139,7 @@ export default function PerformanceReviewsPage() {
                   <div className="flex items-center justify-between mb-3">
                     <div>
                       <h3 className="font-semibold text-foreground">{cycle.name}</h3>
-                      <p className="text-sm text-muted-foreground">{cycle.period}</p>
+                      <p className="text-sm text-gray-950">{cycle.period}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant="outline" className={statusColors[cycle.status]}>{cycle.status}</Badge>
@@ -165,7 +165,7 @@ export default function PerformanceReviewsPage() {
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <h3 className="font-semibold text-foreground">{goal.title}</h3>
-                      <p className="text-sm text-muted-foreground">{goal.employee} · Due {goal.dueDate}</p>
+                      <p className="text-sm text-gray-950">{goal.employee} · Due {goal.dueDate}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant="outline" className={statusColors[goal.status]}>{goal.status}</Badge>
@@ -198,7 +198,7 @@ export default function PerformanceReviewsPage() {
                       <template.icon className="h-8 w-8 text-primary mt-1" />
                       <div>
                         <h3 className="font-semibold text-foreground">{template.title}</h3>
-                        <p className="text-sm text-muted-foreground mt-1">{template.desc}</p>
+                        <p className="text-sm text-gray-950 mt-1">{template.desc}</p>
                         <p className="text-xs text-muted-foreground mt-2">{template.sections} sections</p>
                       </div>
                     </div>

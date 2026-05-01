@@ -91,7 +91,7 @@ export function WeeklyReportScheduler() {
           <div className="flex items-center justify-between p-4 rounded-lg bg-muted/50">
             <div>
               <Label className="font-medium">Enable Scheduled Reports</Label>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Automatically send compliance reports via email
               </p>
             </div>
@@ -235,7 +235,7 @@ export function WeeklyReportScheduler() {
                     Schedule Preview
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="text-sm text-muted-foreground">
+                <CardContent className="text-sm text-gray-950">
                   {settings.frequency === "daily" 
                     ? `Daily at ${settings.time} UTC`
                     : `Every ${DAYS_OF_WEEK.find(d => d.value === settings.dayOfWeek)?.label} at ${settings.time} UTC`

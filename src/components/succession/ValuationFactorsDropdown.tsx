@@ -403,7 +403,7 @@ export function ValuationFactorsDropdown({ onFactorChange }: Props) {
                   </div>
                   <div>
                     <p className="font-medium">{factor.factor}</p>
-                    <p className="text-sm text-muted-foreground line-clamp-1">{factor.impact}</p>
+                    <p className="text-sm text-gray-950 line-clamp-1">{factor.impact}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -502,7 +502,7 @@ export function ValuationFactorsDropdown({ onFactorChange }: Props) {
                       {/* Consultation CTA */}
                       <div className="p-3 rounded-lg bg-primary/5 border border-primary/20">
                         <div className="flex items-center justify-between gap-3 flex-wrap">
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             Need help optimizing your <span className="font-medium text-foreground">{factor.factor.toLowerCase()}</span> for maximum valuation?
                           </p>
                           <Link to="/consultation">

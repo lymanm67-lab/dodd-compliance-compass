@@ -78,7 +78,7 @@ export function DSPSurveyPromo() {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-foreground">What You'll Get</h3>
-                    <p className="text-sm text-muted-foreground">Instant access after submission</p>
+                    <p className="text-sm text-gray-950">Instant access after submission</p>
                   </div>
                 </div>
                 

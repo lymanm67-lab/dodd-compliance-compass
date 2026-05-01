@@ -204,7 +204,7 @@ export function EVVDashboard() {
                     <p className="font-medium">
                       {visit.evv_clients?.first_name} {visit.evv_clients?.last_name}
                     </p>
-                    <p className="text-sm text-muted-foreground truncate" title={visit.service_type}>{visit.service_type}</p>
+                    <p className="text-sm text-gray-950 truncate" title={visit.service_type}>{visit.service_type}</p>
                     <p className="text-xs text-muted-foreground">
                       {visit.actual_clock_in && new Date(visit.actual_clock_in).toLocaleString()}
                     </p>

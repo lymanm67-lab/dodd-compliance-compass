@@ -297,7 +297,7 @@ export function YouthHousingProviders() {
             <CardContent className="pt-6">
               <stat.icon className="h-8 w-8 mx-auto mb-2 text-primary" />
               <div className="text-2xl font-bold text-primary">{stat.value}</div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              <div className="text-sm text-gray-950">{stat.label}</div>
             </CardContent>
           </Card>
         ))}
@@ -378,7 +378,7 @@ export function YouthHousingProviders() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-lg">{program.name}</h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Ages {program.ageRange} • {program.agency}
                       </p>
                     </div>
@@ -397,7 +397,7 @@ export function YouthHousingProviders() {
                         </h4>
                         <ul className="space-y-1">
                           {program.eligibility.map((item, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                               <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
                               {item}
                             </li>
@@ -413,7 +413,7 @@ export function YouthHousingProviders() {
                         </h4>
                         <ul className="space-y-1">
                           {program.services.map((item, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                               <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
                               {item}
                             </li>
@@ -430,7 +430,7 @@ export function YouthHousingProviders() {
                       </h4>
                       <ul className="grid md:grid-cols-2 gap-2">
                         {program.providerRequirements.map((req, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                             <span className="text-primary">•</span> {req}
                           </li>
                         ))}
@@ -440,7 +440,7 @@ export function YouthHousingProviders() {
                     {/* Funding & Contact */}
                     <div className="flex flex-wrap gap-4 items-center justify-between p-4 rounded-lg bg-primary/5 border border-primary/20">
                       <div>
-                        <div className="text-sm text-muted-foreground">Funding Per Youth</div>
+                        <div className="text-sm text-gray-950">Funding Per Youth</div>
                         <div className="font-bold text-lg text-[hsl(var(--traffic-green))]">
                           {program.fundingPerYouth}
                         </div>
@@ -488,7 +488,7 @@ export function YouthHousingProviders() {
                       <p className="text-muted-foreground mb-3">{step.description}</p>
                       <ul className="space-y-1">
                         {step.details.map((detail, j) => (
-                          <li key={j} className="flex items-start gap-2 text-sm text-muted-foreground">
+                          <li key={j} className="flex items-start gap-2 text-sm text-gray-950">
                             <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
                             {detail}
                           </li>
@@ -561,7 +561,7 @@ export function YouthHousingProviders() {
                 <CardContent>
                   <ul className="space-y-2">
                     {data.breakdown.map((item, i) => (
-                      <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                      <li key={i} className="text-sm text-gray-950 flex items-start gap-2">
                         <DollarSign className="h-4 w-4 text-[hsl(var(--traffic-green))] shrink-0 mt-0.5" />
                         {item}
                       </li>
@@ -578,7 +578,7 @@ export function YouthHousingProviders() {
                 <AlertCircle className="h-6 w-6 text-accent shrink-0" />
                 <div>
                   <h4 className="font-semibold mb-1">Funding Note</h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Unlike DD waiver services, youth housing programs often require upfront 
                     investment before contracts are secured. However, some County PCSA offices 
                     offer startup grants or advance payments for qualified providers.

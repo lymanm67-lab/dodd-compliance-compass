@@ -346,7 +346,7 @@ export default function StaffOnboardingPage() {
               <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground">Staff Onboarding</h1>
               {isDemoMode && <DemoDataBadge />}
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+            <p className="text-xs sm:text-sm text-gray-950 mt-1">
               Track new hire documentation and training
             </p>
           </div>
@@ -396,7 +396,7 @@ export default function StaffOnboardingPage() {
                 <Sparkles className="h-5 w-5 text-accent" />
                 <div>
                   <p className="font-medium text-foreground">Demo Mode Active</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Viewing sample staff onboarding data. {newHires.length} staff members shown with varied completion progress.
                   </p>
                 </div>
@@ -493,7 +493,7 @@ export default function StaffOnboardingPage() {
                     <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
                       <div className="flex items-center gap-2 sm:gap-4">
                         <div className="text-right">
-                          <div className="text-xs sm:text-sm text-muted-foreground">Progress</div>
+                          <div className="text-xs sm:text-sm text-gray-950">Progress</div>
                           <div className="text-sm sm:text-base font-semibold text-foreground">{getProgress(hire.tasks)}%</div>
                         </div>
                         <Progress value={getProgress(hire.tasks)} className="w-20 sm:w-32" />
@@ -570,7 +570,7 @@ export default function StaffOnboardingPage() {
                                           </Badge>
                                         )}
                                       </div>
-                                      <p className="text-sm text-muted-foreground">{task.description}</p>
+                                      <p className="text-sm text-gray-950">{task.description}</p>
                                       {task.externalUrl && (
                                         <a
                                           href={task.externalUrl}

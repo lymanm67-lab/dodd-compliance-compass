@@ -173,7 +173,7 @@ export function YouthFundingNotifications() {
                 </div>
                 <div>
                   <Label className="font-medium">Email Notifications</Label>
-                  <p className="text-sm text-muted-foreground">Receive updates via email</p>
+                  <p className="text-sm text-gray-950">Receive updates via email</p>
                 </div>
               </div>
               <Switch
@@ -205,7 +205,7 @@ export function YouthFundingNotifications() {
                 </div>
                 <div>
                   <Label className="font-medium">Push Notifications</Label>
-                  <p className="text-sm text-muted-foreground">Get instant browser notifications</p>
+                  <p className="text-sm text-gray-950">Get instant browser notifications</p>
                 </div>
               </div>
               {preferences.pushEnabled ? (
@@ -336,7 +336,7 @@ export function YouthFundingNotifications() {
         </Button>
 
         {!preferences.emailEnabled && !preferences.pushEnabled && (
-          <p className="text-sm text-muted-foreground text-center">
+          <p className="text-sm text-gray-950 text-center">
             Enable at least one notification method to save preferences
           </p>
         )}

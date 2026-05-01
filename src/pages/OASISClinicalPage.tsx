@@ -290,7 +290,7 @@ export default function OASISClinicalPage() {
 
               <div className="p-4 rounded-lg border bg-muted/30">
                 <h4 className="font-medium text-sm mb-2">Submission Requirements</h4>
-                <ul className="space-y-1 text-sm text-muted-foreground">
+                <ul className="space-y-1 text-sm text-gray-950">
                   <li className="flex items-center gap-2"><CheckCircle2 className="h-3 w-3 text-green-500" />SOC assessments: Within 5 days of admission</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="h-3 w-3 text-green-500" />Recertification: Within last 5 days of certification period</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="h-3 w-3 text-green-500" />Discharge: Within 2 days of discharge</li>

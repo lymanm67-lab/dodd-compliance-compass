@@ -318,7 +318,7 @@ export function DemoDataExport() {
         <div className="space-y-4 py-4">
           {/* Selection Controls */}
           <div className="flex items-center justify-between">
-            <span className="text-sm text-muted-foreground">
+            <span className="text-sm text-gray-950">
               {selectedCategories.length} of {exportCategories.length} selected
               {selectedCategories.length > 0 && ` (${totalRecords} records)`}
             </span>

@@ -364,7 +364,7 @@ export default function PayrollIntegrationsPage() {
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{provider.description}</p>
+                      <p className="text-sm text-gray-950">{provider.description}</p>
                       
                       <div className="space-y-2">
                         <h4 className="text-xs font-semibold uppercase text-muted-foreground">Features</h4>
@@ -484,7 +484,7 @@ export default function PayrollIntegrationsPage() {
                     </div>
                     <div className="flex-1 pb-4">
                       <h4 className="font-semibold">{item.title}</h4>
-                      <p className="text-sm text-muted-foreground">{item.description}</p>
+                      <p className="text-sm text-gray-950">{item.description}</p>
                     </div>
                   </div>
                 ))}
@@ -501,7 +501,7 @@ export default function PayrollIntegrationsPage() {
                 <div className="p-4 rounded-lg bg-muted/50">
                   <Users className="h-5 w-5 text-primary mb-2" />
                   <h4 className="font-semibold">Employee Data</h4>
-                  <ul className="text-sm text-muted-foreground mt-2 space-y-1">
+                  <ul className="text-sm text-gray-950 mt-2 space-y-1">
                     <li>• Name & contact info</li>
                     <li>• Pay rate</li>
                     <li>• Department/location</li>
@@ -511,7 +511,7 @@ export default function PayrollIntegrationsPage() {
                 <div className="p-4 rounded-lg bg-muted/50">
                   <Calendar className="h-5 w-5 text-primary mb-2" />
                   <h4 className="font-semibold">Time Data</h4>
-                  <ul className="text-sm text-muted-foreground mt-2 space-y-1">
+                  <ul className="text-sm text-gray-950 mt-2 space-y-1">
                     <li>• Clock in/out times</li>
                     <li>• Service codes</li>
                     <li>• Client assignments</li>
@@ -521,7 +521,7 @@ export default function PayrollIntegrationsPage() {
                 <div className="p-4 rounded-lg bg-muted/50">
                   <FileText className="h-5 w-5 text-primary mb-2" />
                   <h4 className="font-semibold">Payroll Output</h4>
-                  <ul className="text-sm text-muted-foreground mt-2 space-y-1">
+                  <ul className="text-sm text-gray-950 mt-2 space-y-1">
                     <li>• Pay stubs</li>
                     <li>• Tax documents</li>
                     <li>• Deposit confirmations</li>
@@ -544,21 +544,21 @@ export default function PayrollIntegrationsPage() {
                 <div className="flex items-center justify-between p-4 rounded-lg border">
                   <div>
                     <h4 className="font-medium">Auto-sync approved timesheets</h4>
-                    <p className="text-sm text-muted-foreground">Automatically send approved hours to payroll</p>
+                    <p className="text-sm text-gray-950">Automatically send approved hours to payroll</p>
                   </div>
                   <Switch defaultChecked disabled={connectedCount === 0} />
                 </div>
                 <div className="flex items-center justify-between p-4 rounded-lg border">
                   <div>
                     <h4 className="font-medium">Sync frequency</h4>
-                    <p className="text-sm text-muted-foreground">How often data syncs with payroll</p>
+                    <p className="text-sm text-gray-950">How often data syncs with payroll</p>
                   </div>
                   <Badge>Real-time</Badge>
                 </div>
                 <div className="flex items-center justify-between p-4 rounded-lg border">
                   <div>
                     <h4 className="font-medium">Include overtime calculations</h4>
-                    <p className="text-sm text-muted-foreground">Auto-calculate OT based on Ohio labor laws</p>
+                    <p className="text-sm text-gray-950">Auto-calculate OT based on Ohio labor laws</p>
                   </div>
                   <Switch defaultChecked disabled={connectedCount === 0} />
                 </div>

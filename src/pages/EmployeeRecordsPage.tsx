@@ -110,7 +110,7 @@ export default function EmployeeRecordsPage() {
           ].map(s => (
             <Card key={s.label} className="bg-card border-border">
               <CardContent className="p-4">
-                <p className="text-sm text-muted-foreground">{s.label}</p>
+                <p className="text-sm text-gray-950">{s.label}</p>
                 <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
               </CardContent>
             </Card>

@@ -111,7 +111,7 @@ export function IframeLinkViewer({
                   {title}
                 </DialogTitle>
                 {description && (
-                  <DialogDescription className="text-sm text-muted-foreground mt-1">
+                  <DialogDescription className="text-sm text-gray-950 mt-1">
                     {description}
                   </DialogDescription>
                 )}
@@ -146,7 +146,7 @@ export function IframeLinkViewer({
               <div className="absolute inset-0 flex items-center justify-center bg-background/80 z-10">
                 <div className="text-center">
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-3"></div>
-                  <p className="text-sm text-muted-foreground">Loading resource...</p>
+                  <p className="text-sm text-gray-950">Loading resource...</p>
                 </div>
               </div>
             )}
@@ -159,7 +159,7 @@ export function IframeLinkViewer({
                     <AlertTriangle className="h-8 w-8 text-amber-500" />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">Unable to display in-app</h3>
-                  <p className="text-sm text-muted-foreground mb-6">
+                  <p className="text-sm text-gray-950 mb-6">
                     This website doesn't allow embedding. Click below to view it in a new tab.
                   </p>
                   <Button onClick={openInNewTab} className="gap-2">

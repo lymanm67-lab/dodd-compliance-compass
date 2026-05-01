@@ -458,7 +458,7 @@ export default function ScaleEffectBlueprintPage() {
                               Your Snapshot Result: {snapshotStatus === 'green' ? 'Strong' : snapshotStatus === 'yellow' ? 'Needs Attention' : 'Critical'}
                             </span>
                           </div>
-                          <p className="text-sm text-muted-foreground mt-2">
+                          <p className="text-sm text-gray-950 mt-2">
                             Based on your assessment, we recommend the "{orderedStrategies[0].title}" strategy below.
                           </p>
                         </div>
@@ -497,14 +497,14 @@ export default function ScaleEffectBlueprintPage() {
                                     <Target className="h-4 w-4 text-primary" />
                                     <span className="font-medium text-sm">Timeline</span>
                                   </div>
-                                  <p className="text-sm text-muted-foreground">{strategy.timeline}</p>
+                                  <p className="text-sm text-gray-950">{strategy.timeline}</p>
                                 </div>
                                 <div className="bg-muted/50 p-4 rounded-lg md:col-span-2">
                                   <div className="flex items-center gap-2 mb-2">
                                     <TrendingUp className="h-4 w-4 text-green-500" />
                                     <span className="font-medium text-sm">Expected Outcome</span>
                                   </div>
-                                  <p className="text-sm text-muted-foreground">{strategy.expectedOutcome}</p>
+                                  <p className="text-sm text-gray-950">{strategy.expectedOutcome}</p>
                                 </div>
                               </div>
 
@@ -515,7 +515,7 @@ export default function ScaleEffectBlueprintPage() {
                                 </div>
                                 <ul className="space-y-2">
                                   {strategy.actions.map((action, actionIndex) => (
-                                    <li key={actionIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                    <li key={actionIndex} className="flex items-start gap-2 text-sm text-gray-950">
                                       <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                                       {action}
                                     </li>

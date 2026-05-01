@@ -574,7 +574,7 @@ export function DODDChangesAdmin() {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                <div className="flex items-center gap-4 text-sm text-gray-950">
                   {change.effective_date && (
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3 w-3" />

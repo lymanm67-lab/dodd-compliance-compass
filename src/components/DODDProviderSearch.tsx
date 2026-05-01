@@ -30,7 +30,7 @@ export function DODDProviderSearch() {
             </div>
             <div className="flex-1">
               <h3 className="font-semibold text-lg mb-1">Ohio DODD Provider Search Map</h3>
-              <p className="text-sm text-muted-foreground mb-3">
+              <p className="text-sm text-gray-950 mb-3">
                 Use the official Ohio GIS mapping tool to search for certified DODD providers by location, 
                 service type, and availability. This interactive map provides real-time data from the 
                 Ohio Department of Developmental Disabilities.
@@ -102,7 +102,7 @@ export function DODDProviderSearch() {
                 <div className="absolute inset-0 bg-background/80 flex items-center justify-center pointer-events-none opacity-0 transition-opacity">
                   <div className="text-center">
                     <Map className="h-12 w-12 mx-auto text-primary animate-pulse mb-2" />
-                    <p className="text-sm text-muted-foreground">Loading map...</p>
+                    <p className="text-sm text-gray-950">Loading map...</p>
                   </div>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export function DODDProviderSearch() {
                     </div>
                     <div>
                       <h4 className="font-medium">Search by Location</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Use the search bar to enter an address, city, or county name. The map will zoom to that location.
                       </p>
                     </div>
@@ -154,7 +154,7 @@ export function DODDProviderSearch() {
                     </div>
                     <div>
                       <h4 className="font-medium">Filter by Service Type</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Use the layer controls to filter providers by the services they offer (residential, day services, employment, etc.).
                       </p>
                     </div>
@@ -166,7 +166,7 @@ export function DODDProviderSearch() {
                     </div>
                     <div>
                       <h4 className="font-medium">View Provider Details</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Click on any provider marker to see their contact information, services offered, and certification status.
                       </p>
                     </div>
@@ -180,7 +180,7 @@ export function DODDProviderSearch() {
                     </div>
                     <div>
                       <h4 className="font-medium">Use Your Location</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Allow location access to find providers near your current location automatically.
                       </p>
                     </div>
@@ -192,7 +192,7 @@ export function DODDProviderSearch() {
                     </div>
                     <div>
                       <h4 className="font-medium">Print or Share</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Use the map tools to print provider lists or share specific locations with others.
                       </p>
                     </div>

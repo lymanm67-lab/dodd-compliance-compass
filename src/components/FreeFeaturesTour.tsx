@@ -208,7 +208,7 @@ export function FreeFeaturesTour({ onComplete, onClose }: FreeFeaturesTourProps)
                     <Gift className="h-3 w-3 mr-1" />
                     Free Features Tour
                   </Badge>
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-gray-950">
                     {currentStep + 1} of {tourSteps.length}
                   </span>
                 </div>
@@ -254,7 +254,7 @@ export function FreeFeaturesTour({ onComplete, onClose }: FreeFeaturesTourProps)
                         {step.highlight}
                       </Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground">{step.description}</p>
+                    <p className="text-sm text-gray-950">{step.description}</p>
                   </div>
                 </div>
 

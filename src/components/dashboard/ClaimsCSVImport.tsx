@@ -220,7 +220,7 @@ Bob Johnson,2025-01-17,Adult Day Support,175.50,6,pending`;
             {isProcessing ? (
               <div className="flex flex-col items-center gap-2">
                 <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-                <p className="text-sm text-muted-foreground">Processing...</p>
+                <p className="text-sm text-gray-950">Processing...</p>
               </div>
             ) : fileName ? (
               <div className="flex flex-col items-center gap-2">
@@ -245,7 +245,7 @@ Bob Johnson,2025-01-17,Adult Day Support,175.50,6,pending`;
                 onClick={() => fileInputRef.current?.click()}
               >
                 <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Click to select a CSV file
                 </p>
               </div>

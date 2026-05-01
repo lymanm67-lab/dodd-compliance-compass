@@ -221,7 +221,7 @@ export function ClaimsDashboard() {
         <div className={`rounded-xl p-4 ${healthScore >= 75 ? 'bg-gradient-to-r from-green-500/10 to-blue-500/10' : 'bg-gradient-to-r from-amber-500/10 to-red-500/10'}`}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground font-medium">Billing Health Score</p>
+              <p className="text-sm text-gray-950 font-medium">Billing Health Score</p>
               <div className="flex items-center gap-2 mt-1">
                 <span className={`text-4xl font-bold ${healthStatus.color}`}>{healthScore}</span>
                 <Badge variant="outline" className={healthStatus.color}>{healthStatus.label}</Badge>

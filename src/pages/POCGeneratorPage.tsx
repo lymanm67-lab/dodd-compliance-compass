@@ -36,7 +36,7 @@ export default function POCGeneratorPage() {
                   <Sparkles className="h-5 w-5 text-primary" />
                   <span className="font-semibold">AI-Powered</span>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   FLO generates professional POC language
                 </p>
               </CardContent>
@@ -47,7 +47,7 @@ export default function POCGeneratorPage() {
                   <FileText className="h-5 w-5 text-accent" />
                   <span className="font-semibold">DRIVEN™ Framework</span>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Structured format surveyors expect to see
                 </p>
               </CardContent>
@@ -58,7 +58,7 @@ export default function POCGeneratorPage() {
                   <Clock className="h-5 w-5 text-green-500" />
                   <span className="font-semibold">Save Hours</span>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Generate complete POCs in under 60 seconds
                 </p>
               </CardContent>

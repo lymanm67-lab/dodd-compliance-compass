@@ -179,7 +179,7 @@ export function PlaybookPitfalls() {
             </div>
             <div>
               <CardTitle className="text-xl">Common Pitfalls to Avoid</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-gray-950 mt-1">
                 Learn from others' mistakes—these are the most common paperwork errors
               </p>
             </div>
@@ -231,7 +231,7 @@ export function PlaybookPitfalls() {
                           <config.icon className={`h-5 w-5 ${config.color}`} />
                           <div className="text-left">
                             <h4 className="font-medium">{pitfall.title}</h4>
-                            <p className="text-sm text-muted-foreground line-clamp-1">{pitfall.scenario}</p>
+                            <p className="text-sm text-gray-950 line-clamp-1">{pitfall.scenario}</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -249,7 +249,7 @@ export function PlaybookPitfalls() {
                     <CollapsibleContent>
                       <div className="p-4 space-y-4 bg-card">
                         <div>
-                          <h5 className="font-medium text-sm text-muted-foreground mb-1">The Scenario</h5>
+                          <h5 className="font-medium text-sm text-gray-950 mb-1">The Scenario</h5>
                           <p className="text-sm">{pitfall.scenario}</p>
                         </div>
                         
@@ -271,7 +271,7 @@ export function PlaybookPitfalls() {
                         
                         {pitfall.realWorldExample && (
                           <div className="p-3 bg-muted/50 rounded-lg">
-                            <h5 className="font-medium text-sm text-muted-foreground mb-1">Real-World Example</h5>
+                            <h5 className="font-medium text-sm text-gray-950 mb-1">Real-World Example</h5>
                             <p className="text-sm italic">"{pitfall.realWorldExample}"</p>
                           </div>
                         )}

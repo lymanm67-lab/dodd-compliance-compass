@@ -20,7 +20,7 @@ export function OnboardingProgressIndicator({
     return (
       <div className={cn("flex items-center gap-2", className)}>
         <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
-        <span className="text-sm text-muted-foreground">Loading...</span>
+        <span className="text-sm text-gray-950">Loading...</span>
       </div>
     );
   }
@@ -38,7 +38,7 @@ export function OnboardingProgressIndicator({
     return (
       <div className={cn("flex items-center gap-3", className)}>
         <Progress value={percentComplete} className="h-2 w-24" />
-        <span className="text-sm text-muted-foreground">{percentComplete}%</span>
+        <span className="text-sm text-gray-950">{percentComplete}%</span>
       </div>
     );
   }
@@ -47,7 +47,7 @@ export function OnboardingProgressIndicator({
     <div className={cn("space-y-4", className)}>
       <div className="flex items-center justify-between">
         <span className="text-sm font-medium">Setup Progress</span>
-        <span className="text-sm text-muted-foreground">{percentComplete}%</span>
+        <span className="text-sm text-gray-950">{percentComplete}%</span>
       </div>
       <Progress value={percentComplete} className="h-2" />
       

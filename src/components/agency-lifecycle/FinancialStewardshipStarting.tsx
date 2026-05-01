@@ -962,7 +962,7 @@ export function FinancialStewardshipStarting() {
             <PiggyBank className="w-5 h-5 text-primary" />
             Financial Planning for Launch
           </h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Plan your capital needs before starting your agency
           </p>
         </div>

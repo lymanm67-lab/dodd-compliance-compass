@@ -316,7 +316,7 @@ export function BillingHealthExport() {
         {/* Current Health Preview */}
         <div className="p-4 rounded-lg border bg-muted/30 flex items-center justify-between">
           <div>
-            <p className="text-sm text-muted-foreground">Current Health Score</p>
+            <p className="text-sm text-gray-950">Current Health Score</p>
             <div className="flex items-center gap-2 mt-1">
               <span className="text-3xl font-bold" style={{ color: healthStatus.color }}>
                 {metrics.healthScore}
@@ -327,7 +327,7 @@ export function BillingHealthExport() {
             </div>
           </div>
           <div className="text-right">
-            <p className="text-sm text-muted-foreground">{metrics.totalClaims} claims tracked</p>
+            <p className="text-sm text-gray-950">{metrics.totalClaims} claims tracked</p>
             <p className="text-lg font-semibold text-primary">{formatCurrency(metrics.totalBilled)}</p>
           </div>
         </div>

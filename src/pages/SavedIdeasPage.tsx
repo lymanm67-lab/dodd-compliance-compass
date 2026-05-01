@@ -547,7 +547,7 @@ Summary: ${idea.result?.summary || "N/A"}
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
+                      <p className="text-sm text-gray-950 line-clamp-2 mb-4">
                         {idea.description}
                       </p>
                       
@@ -636,31 +636,31 @@ Summary: ${idea.result?.summary || "N/A"}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-center">
                   <div>
                     <div className="text-2xl font-bold text-foreground">{ideas.length}</div>
-                    <div className="text-sm text-muted-foreground">Total Ideas</div>
+                    <div className="text-sm text-gray-950">Total Ideas</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-[hsl(var(--traffic-green))]">
                       {ideas.filter(i => i.result?.overallStatus === "green").length}
                     </div>
-                    <div className="text-sm text-muted-foreground">Looking Good</div>
+                    <div className="text-sm text-gray-950">Looking Good</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-[hsl(var(--traffic-yellow))]">
                       {ideas.filter(i => i.result?.overallStatus === "yellow").length}
                     </div>
-                    <div className="text-sm text-muted-foreground">Use Caution</div>
+                    <div className="text-sm text-gray-950">Use Caution</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-[hsl(var(--traffic-red))]">
                       {ideas.filter(i => i.result?.overallStatus === "red").length}
                     </div>
-                    <div className="text-sm text-muted-foreground">High Risk</div>
+                    <div className="text-sm text-gray-950">High Risk</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-muted-foreground">
                       {ideas.filter(i => !i.result).length}
                     </div>
-                    <div className="text-sm text-muted-foreground">Pending</div>
+                    <div className="text-sm text-gray-950">Pending</div>
                   </div>
                 </div>
               </CardContent>

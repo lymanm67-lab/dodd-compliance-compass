@@ -86,7 +86,7 @@ export default function NetLinkLandingPage() {
               </Button>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
+            <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-950">
               <span className="flex items-center gap-1">
                 <CheckCircle className="h-4 w-4 text-green-500" />
                 Free QR scanning
@@ -169,7 +169,7 @@ export default function NetLinkLandingPage() {
                 </div>
                 <CardTitle className="text-lg">Digital Business Card</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
+              <CardContent className="text-sm text-gray-950">
                 Create your professional card once. Share it unlimited times via QR code.
               </CardContent>
             </Card>
@@ -181,7 +181,7 @@ export default function NetLinkLandingPage() {
                 </div>
                 <CardTitle className="text-lg">Instant Scanning</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
+              <CardContent className="text-sm text-gray-950">
                 Scan any vCard QR code in 2 seconds. Contact saved automatically to your account.
               </CardContent>
             </Card>
@@ -193,7 +193,7 @@ export default function NetLinkLandingPage() {
                 </div>
                 <CardTitle className="text-lg">Reciprocal Exchange</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
+              <CardContent className="text-sm text-gray-950">
                 When you scan someone, they're prompted to share their card back. Two-way networking.
               </CardContent>
             </Card>
@@ -205,7 +205,7 @@ export default function NetLinkLandingPage() {
                 </div>
                 <CardTitle className="text-lg">Member Network</CardTitle>
               </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
+              <CardContent className="text-sm text-gray-950">
                 Connect with other FocusOS users. Find providers in your region. Build your support network.
               </CardContent>
             </Card>
@@ -259,19 +259,19 @@ export default function NetLinkLandingPage() {
           <div className="grid md:grid-cols-4 gap-8 max-w-4xl mx-auto text-center">
             <div>
               <div className="text-4xl font-bold text-primary mb-2">2 sec</div>
-              <div className="text-sm text-muted-foreground">To scan a contact</div>
+              <div className="text-sm text-gray-950">To scan a contact</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary mb-2">10x</div>
-              <div className="text-sm text-muted-foreground">More connections</div>
+              <div className="text-sm text-gray-950">More connections</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary mb-2">0</div>
-              <div className="text-sm text-muted-foreground">Paper cards needed</div>
+              <div className="text-sm text-gray-950">Paper cards needed</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary mb-2">100%</div>
-              <div className="text-sm text-muted-foreground">Contact accuracy</div>
+              <div className="text-sm text-gray-950">Contact accuracy</div>
             </div>
           </div>
         </section>

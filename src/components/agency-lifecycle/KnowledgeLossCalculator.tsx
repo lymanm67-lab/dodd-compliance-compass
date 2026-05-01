@@ -285,7 +285,7 @@ export function KnowledgeLossCalculator() {
           </div>
           <TTSButton text={GENERAL_TTS_SCRIPTS.overview} label="Listen" />
         </div>
-        <p className="text-sm text-muted-foreground mb-3">
+        <p className="text-sm text-gray-950 mb-3">
           Knowledge loss happens when staff leave with critical information that was never captured or shared:
         </p>
         <div className="flex flex-wrap gap-2 mb-4">
@@ -431,7 +431,7 @@ export function KnowledgeLossCalculator() {
         <p className="text-3xl font-bold text-red-600">
           ${totalKnowledgeLoss.toLocaleString(undefined, { maximumFractionDigits: 0 })}/year
         </p>
-        <p className="text-sm text-muted-foreground mt-2">
+        <p className="text-sm text-gray-950 mt-2">
           For {staffCount} staff at {turnoverRate}% turnover ({newHiresPerYear} new hires/year)
         </p>
 
@@ -494,7 +494,7 @@ export function KnowledgeLossCalculator() {
       {!providerData && !showSalaryScanner && (
         <div className="border border-dashed rounded-lg p-6 text-center">
           <Brain className="h-8 w-8 text-muted-foreground/40 mx-auto mb-2" />
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Select a provider type above to see tailored scenarios, examples, and key roles at risk
           </p>
         </div>

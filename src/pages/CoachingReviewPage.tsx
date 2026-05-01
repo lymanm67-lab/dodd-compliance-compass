@@ -598,7 +598,7 @@ const CoachingReviewPage = () => {
                       </div>
                       <h2 className="text-xl font-bold mt-2">{detail.title}</h2>
                       {detail.note?.completed_at && (
-                        <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
+                        <p className="text-sm text-gray-950 mt-1 flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5" />
                           {format(new Date(detail.note.completed_at), "MMMM d, yyyy 'at' h:mm a")}
                         </p>
@@ -619,7 +619,7 @@ const CoachingReviewPage = () => {
                 {detail.description && (
                   <Card className="border-l-4 border-l-blue-500">
                     <CardContent className="p-4">
-                      <p className="text-sm text-muted-foreground leading-relaxed">{detail.description}</p>
+                      <p className="text-sm text-gray-950 leading-relaxed">{detail.description}</p>
                     </CardContent>
                   </Card>
                 )}
@@ -763,7 +763,7 @@ const CoachingReviewPage = () => {
                     {!detail.note?.zoom_meeting_url ? (
                       <div className="text-center py-4">
                         <Video className="h-8 w-8 mx-auto mb-2 text-muted-foreground/30" />
-                        <p className="text-sm text-muted-foreground">No Zoom meeting linked to this session.</p>
+                        <p className="text-sm text-gray-950">No Zoom meeting linked to this session.</p>
                       </div>
                     ) : !detail.recordings ? (
                       <Button
@@ -781,7 +781,7 @@ const CoachingReviewPage = () => {
                         Load Recordings
                       </Button>
                     ) : detail.recordings.length === 0 ? (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         No cloud recordings found. Ensure Zoom cloud recording is enabled.
                       </p>
                     ) : (

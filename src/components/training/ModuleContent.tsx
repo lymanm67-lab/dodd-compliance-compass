@@ -226,7 +226,7 @@ export function ModuleContent({
                         +{caseStudy.points_value} pts
                       </Badge>
                     </div>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-gray-950">
                       Complete to test knowledge and earn bonus points!
                     </p>
                   </div>
@@ -420,7 +420,7 @@ function CaseStudyView({
                 <h4 className={`font-bold ${result.passed ? "text-traffic-green" : "text-traffic-red"}`}>
                   {result.passed ? "Excellent Work!" : "Keep Learning!"}
                 </h4>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   You scored {result.score}%. {result.passed ? "Moving to next module..." : "70% required to pass."}
                 </p>
               </div>

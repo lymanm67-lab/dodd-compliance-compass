@@ -95,7 +95,7 @@ export function SnapshotLeadCaptureCTA({
               {/* Benefits */}
               <div className="flex flex-wrap gap-4 mt-4 ml-0 md:ml-[72px]">
                 {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <div key={index} className="flex items-center gap-2 text-sm text-gray-950">
                     <benefit.icon className="w-4 h-4 text-accent" />
                     <span>{benefit.text}</span>
                   </div>

@@ -84,7 +84,7 @@ export function CapitalTierGate({ tier, children }: CapitalTierGateProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="text-center space-y-4">
-        <div className="text-sm text-muted-foreground max-w-md mx-auto">
+        <div className="text-sm text-gray-950 max-w-md mx-auto">
           {tier === "credit-intelligence" && "Access personal credit analysis, Metro2 compliance scanning, and eOSCAR dispute preparation tools."}
           {tier === "business-credit" && "Monitor PAYDEX scores, explore vendor tradelines, research banking intelligence, and plan your capital stack."}
           {tier === "agency-financial" && "Track payroll runway, Medicaid receivables, DSCR ratios, and analyze bank statements for financial health."}

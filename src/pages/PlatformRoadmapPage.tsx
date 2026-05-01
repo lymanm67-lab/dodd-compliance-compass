@@ -48,7 +48,7 @@ export default function PlatformRoadmapPage() {
             <div className="grid gap-6 md:grid-cols-2">
               <div className="space-y-4">
                 <h4 className="font-medium">Coming Features</h4>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-950">
                   <li className="flex items-center gap-2">
                     <Badge variant="outline" className="h-5 w-5 p-0 justify-center">✓</Badge>
                     Offline-first EVV clock-in/out
@@ -81,7 +81,7 @@ export default function PlatformRoadmapPage() {
                     <Android className="h-8 w-8" />
                   </div>
                 </div>
-                <p className="text-sm text-muted-foreground text-center mb-4">
+                <p className="text-sm text-gray-950 text-center mb-4">
                   Expected launch: Q1 2026
                 </p>
                 <Button variant="outline" size="sm">
@@ -93,7 +93,7 @@ export default function PlatformRoadmapPage() {
 
             <div className="mt-6 p-4 bg-muted/30 rounded-lg">
               <h4 className="font-medium mb-2">Try the Web App Now</h4>
-              <p className="text-sm text-muted-foreground mb-3">
+              <p className="text-sm text-gray-950 mb-3">
                 Install FocusOS as a Progressive Web App (PWA) on your device for an app-like experience today.
               </p>
               <Button size="sm" asChild>
@@ -127,15 +127,15 @@ export default function PlatformRoadmapPage() {
             <div className="grid gap-4 sm:grid-cols-3 text-center">
               <div className="p-4 bg-muted/50 rounded-lg">
                 <div className="text-3xl font-bold text-primary mb-1">97</div>
-                <div className="text-sm text-muted-foreground">Current Score</div>
+                <div className="text-sm text-gray-950">Current Score</div>
               </div>
               <div className="p-4 bg-muted/50 rounded-lg">
                 <div className="text-3xl font-bold text-primary mb-1">100</div>
-                <div className="text-sm text-muted-foreground">Target Score</div>
+                <div className="text-sm text-gray-950">Target Score</div>
               </div>
               <div className="p-4 bg-muted/50 rounded-lg">
                 <div className="text-3xl font-bold text-accent-foreground mb-1">+3</div>
-                <div className="text-sm text-muted-foreground">Points to Go</div>
+                <div className="text-sm text-gray-950">Points to Go</div>
               </div>
             </div>
             

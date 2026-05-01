@@ -71,7 +71,7 @@ export default function BillingPage() {
                   <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Finance & Billing</h1>
                   <Badge className="bg-primary/20 text-primary border-primary/30 text-[10px] sm:text-xs">Pro</Badge>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Claims, MCO contracts, remittance, EVV, payroll & expense tracking
                 </p>
               </div>

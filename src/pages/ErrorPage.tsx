@@ -76,7 +76,7 @@ export default function ErrorPage() {
 
           {errorStatus === 404 && (
             <div className="pt-4 border-t">
-              <p className="text-sm text-muted-foreground text-center mb-3">
+              <p className="text-sm text-gray-950 text-center mb-3">
                 Looking for something specific?
               </p>
               <div className="flex flex-wrap justify-center gap-2">

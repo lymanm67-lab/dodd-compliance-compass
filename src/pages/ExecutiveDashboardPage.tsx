@@ -233,7 +233,7 @@ export default function ExecutiveDashboardPage() {
                 <Target className="h-5 w-5 text-primary" />
                 Agency Health Score
               </h3>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-gray-950 mt-1">
                 Composite score based on compliance, financials, operations, and staff metrics
               </p>
             </div>

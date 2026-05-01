@@ -426,7 +426,7 @@ export function BillableServicesSection() {
                     <h3 className="font-display text-xl font-bold text-foreground">
                       Ohio DODD Billable Services Guide
                     </h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Interactive scenarios • Click any service to explore revenue potential
                     </p>
                   </div>
@@ -446,7 +446,7 @@ export function BillableServicesSection() {
               <div className="mb-6 p-4 rounded-lg bg-muted/50 border border-border/50">
                 <div className="flex items-start gap-3">
                   <Info className="h-5 w-5 text-muted-foreground shrink-0 mt-0.5" />
-                  <div className="text-sm text-muted-foreground">
+                  <div className="text-sm text-gray-950">
                     <strong className="text-foreground">Interactive Scenarios:</strong> Click "View Scenario" on any service to see a real-world example, 
                     calculate potential revenue, and evaluate the opportunity using our SCALE framework. Services marked with{" "}
                     <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 text-xs mx-1">
@@ -491,7 +491,7 @@ export function BillableServicesSection() {
                                 </Badge>
                               )}
                             </div>
-                            <p className="text-sm text-muted-foreground">{category.description}</p>
+                            <p className="text-sm text-gray-950">{category.description}</p>
                           </div>
                         </div>
                       </AccordionTrigger>
@@ -528,7 +528,7 @@ export function BillableServicesSection() {
                                         </Badge>
                                       )}
                                     </div>
-                                    <p className="text-sm text-muted-foreground mb-2">{service.description}</p>
+                                    <p className="text-sm text-gray-950 mb-2">{service.description}</p>
                                     <div className="flex flex-wrap gap-1 mb-3">
                                       {service.waivers.map((waiver) => (
                                         <Badge key={waiver} variant="outline" className="text-xs bg-background">
@@ -591,7 +591,7 @@ export function BillableServicesSection() {
 
               {/* Bottom CTA */}
               <div className="mt-6 p-4 rounded-lg bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/20">
-                <p className="text-sm text-muted-foreground text-center">
+                <p className="text-sm text-gray-950 text-center">
                   <strong className="text-foreground">Not maximizing your billing?</strong> Our compliance advisors 
                   can review your service plans and identify opportunities you may be missing.{" "}
                   <a href="/consultation" className="text-accent hover:underline font-medium">
@@ -614,7 +614,7 @@ export function BillableServicesSection() {
                   <h3 className="font-display text-xl font-bold text-foreground">
                     Revenue Calculator
                   </h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Add services from the guide to calculate potential revenue
                   </p>
                 </div>
@@ -626,7 +626,7 @@ export function BillableServicesSection() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <Card className="bg-primary/5 border-primary/20">
                       <CardContent className="p-4">
-                        <p className="text-sm text-muted-foreground">Total Potential Revenue</p>
+                        <p className="text-sm text-gray-950">Total Potential Revenue</p>
                         <p className="text-3xl font-bold text-primary">
                           ${items.reduce((sum, i) => sum + i.estimatedAnnual, 0).toLocaleString()}
                         </p>
@@ -635,14 +635,14 @@ export function BillableServicesSection() {
                     </Card>
                     <Card>
                       <CardContent className="p-4">
-                        <p className="text-sm text-muted-foreground">Services Selected</p>
+                        <p className="text-sm text-gray-950">Services Selected</p>
                         <p className="text-3xl font-bold">{items.length}</p>
                         <p className="text-xs text-muted-foreground">billable services</p>
                       </CardContent>
                     </Card>
                     <Card>
                       <CardContent className="p-4">
-                        <p className="text-sm text-muted-foreground">Total Clients</p>
+                        <p className="text-sm text-gray-950">Total Clients</p>
                         <p className="text-3xl font-bold">
                           {items.reduce((sum, i) => sum + i.clientCount, 0)}
                         </p>
@@ -657,7 +657,7 @@ export function BillableServicesSection() {
                       <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/50 border">
                         <div>
                           <p className="font-medium">{item.serviceName}</p>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             {item.clientCount} clients • {item.hoursPerWeek} hrs/week
                           </p>
                         </div>

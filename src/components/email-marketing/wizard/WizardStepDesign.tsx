@@ -46,7 +46,7 @@ export function WizardStepDesign({ data, onChange }: Props) {
           <Wand2 className="h-5 w-5 text-primary" />
           Design Your Email
         </h2>
-        <p className="text-sm text-muted-foreground mt-1">
+        <p className="text-sm text-gray-950 mt-1">
           Customize the email content and preview how it will look.
         </p>
       </div>

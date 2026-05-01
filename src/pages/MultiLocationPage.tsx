@@ -287,7 +287,7 @@ export default function MultiLocationPage() {
                         {LOCATION_TYPES.find(t => t.value === loc.location_type)?.label || loc.location_type}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell className="text-sm text-gray-950">
                       {[loc.address_line1, loc.city, loc.state, loc.zip_code].filter(Boolean).join(", ") || "—"}
                     </TableCell>
                     <TableCell>{loc.manager_name || "—"}</TableCell>

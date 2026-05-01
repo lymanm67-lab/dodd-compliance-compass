@@ -68,7 +68,7 @@ function OngoingEducationContent({ provider }: { provider: typeof PROVIDER_QUALI
         </div>
         <div className="flex-1">
           <h3 className="font-semibold text-lg">{provider.name} - Ongoing Requirements</h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Renewal cycles, annual CEUs, and continuing education for {provider.type} providers
           </p>
         </div>
@@ -144,7 +144,7 @@ function OngoingEducationContent({ provider }: { provider: typeof PROVIDER_QUALI
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground mb-3">
+          <p className="text-sm text-gray-950 mb-3">
             These topics require annual refresher training to maintain compliance:
           </p>
           <div className="grid sm:grid-cols-2 gap-2">

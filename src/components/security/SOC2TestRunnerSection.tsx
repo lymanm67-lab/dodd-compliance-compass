@@ -155,9 +155,9 @@ export function SOC2TestRunnerSection() {
               <History className="h-4 w-4" /> Latest test results
             </p>
             {loading ? (
-              <p className="text-sm text-muted-foreground">Loading history…</p>
+              <p className="text-sm text-gray-950">Loading history…</p>
             ) : latestPerControl.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 No tests recorded yet. Start the wizard to capture your first results.
               </p>
             ) : (

@@ -111,7 +111,7 @@ export default function TeamPage() {
                     </Badge>
                   </div>
                   <p className="text-muted-foreground font-medium">Founder & Developer</p>
-                  <p className="text-sm text-muted-foreground max-w-lg">
+                  <p className="text-sm text-gray-950 max-w-lg">
                     Creator of FocusOS™ — the compliance operating system built for Ohio DODD Providers
                     and Home Health Agencies. Turning complex regulatory requirements into streamlined,
                     audit-ready workflows.
@@ -130,7 +130,7 @@ export default function TeamPage() {
             </div>
             <div>
               <h2 className="text-xl font-semibold">AI Employees</h2>
-              <p className="text-sm text-muted-foreground">Autonomous agents that run every Monday at 9 AM ET</p>
+              <p className="text-sm text-gray-950">Autonomous agents that run every Monday at 9 AM ET</p>
             </div>
           </div>
 
@@ -164,7 +164,7 @@ export default function TeamPage() {
                           <p className="text-sm font-medium text-muted-foreground">{agent.title}</p>
                         </div>
                       </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
+                      <p className="text-sm text-gray-950 leading-relaxed">
                         {agent.description}
                       </p>
                       <div className="pt-1">

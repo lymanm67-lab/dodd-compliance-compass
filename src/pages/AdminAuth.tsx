@@ -285,7 +285,7 @@ export default function AdminAuth() {
                     setIsForgotPassword(false);
                     setErrors({});
                   }}
-                  className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                  className="text-sm text-gray-950 hover:text-accent transition-colors"
                   disabled={submitting}
                 >
                   <ArrowLeft className="inline mr-1 h-3 w-3" />
@@ -396,7 +396,7 @@ export default function AdminAuth() {
               <button
                 type="button"
                 onClick={() => setIsLogin(!isLogin)}
-                className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                className="text-sm text-gray-950 hover:text-accent transition-colors"
                 disabled={submitting}
               >
                 {isLogin 

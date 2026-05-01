@@ -137,7 +137,7 @@ export function AlternativeFundingStrategies() {
                           </div>
                         </AccordionTrigger>
                         <AccordionContent className="space-y-4 pt-2">
-                          <p className="text-sm text-muted-foreground">{option.description}</p>
+                          <p className="text-sm text-gray-950">{option.description}</p>
                           
                           <div className="grid md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -192,7 +192,7 @@ export function AlternativeFundingStrategies() {
               </TabsContent>
 
               <TabsContent value="scenarios" className="mt-4 space-y-4">
-                <p className="text-sm text-muted-foreground flex items-center gap-2">
+                <p className="text-sm text-gray-950 flex items-center gap-2">
                   <Info className="w-4 h-4" />
                   Real-world examples of how Ohio providers funded their startups
                 </p>
@@ -263,7 +263,7 @@ export function AlternativeFundingStrategies() {
                     <Shield className="w-4 h-4" />
                     Common Funding Mistakes to Avoid
                   </h4>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-gray-950 mt-1">
                     Learn from others' mistakes before they become your own
                   </p>
                 </div>
@@ -299,7 +299,7 @@ export function AlternativeFundingStrategies() {
                               {pitfall.severity}
                             </Badge>
                           </div>
-                          <p className="text-sm text-muted-foreground mb-2">{pitfall.description}</p>
+                          <p className="text-sm text-gray-950 mb-2">{pitfall.description}</p>
                           <div className="p-2 bg-emerald-500/10 rounded border border-emerald-500/20">
                             <p className="text-xs text-emerald-700 dark:text-emerald-400">
                               <strong>How to avoid:</strong> {pitfall.avoidance}

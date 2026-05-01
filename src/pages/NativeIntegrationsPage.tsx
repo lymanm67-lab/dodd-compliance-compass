@@ -86,7 +86,7 @@ export default function NativeIntegrationsPage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
+              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -116,7 +116,7 @@ export default function NativeIntegrationsPage() {
                           <CheckCircle className="h-3 w-3 mr-1" /> Live
                         </Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">Provider: {int.provider}</p>
+                      <p className="text-sm text-gray-950">Provider: {int.provider}</p>
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {int.features.map(f => (
                           <Badge key={f} variant="secondary" className="text-xs">{f}</Badge>

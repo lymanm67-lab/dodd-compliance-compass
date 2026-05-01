@@ -143,7 +143,7 @@ export function PeerBenchmarking() {
           <Badge className={badge.color}>
             {badge.label} of Ohio Providers
           </Badge>
-          <p className="mt-3 text-sm text-muted-foreground">
+          <p className="mt-3 text-sm text-gray-950">
             You outperform <span className="font-semibold">{overallPercentile}%</span> of agencies across key metrics
           </p>
         </div>

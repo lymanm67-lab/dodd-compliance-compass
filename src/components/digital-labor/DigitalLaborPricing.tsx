@@ -85,7 +85,7 @@ export function DigitalLaborPricing() {
           {!latestDigest && (
             <div className="text-center p-4 rounded-lg bg-background/60 border max-w-md mx-auto">
               <Bot className="h-8 w-8 text-primary mx-auto mb-2" />
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Run your first scan on the Overview tab to see your agency's live compliance metrics here.
               </p>
             </div>
@@ -103,7 +103,7 @@ export function DigitalLaborPricing() {
                 <p className="font-semibold text-orange-700 dark:text-orange-400">
                   Your agency has {openTasks.length} open compliance gap{openTasks.length !== 1 ? "s" : ""}
                 </p>
-                <p className="text-sm text-muted-foreground mt-1">
+                <p className="text-sm text-gray-950 mt-1">
                   The Audit Readiness Specialist catches these automatically every week and drafts fixes before your next review.
                   Each unresolved gap is a potential citation risk.
                 </p>
@@ -218,7 +218,7 @@ export function DigitalLaborPricing() {
       {/* CTA */}
       <Card>
         <CardContent className="py-6 text-center">
-          <p className="text-sm text-muted-foreground mb-4">
+          <p className="text-sm text-gray-950 mb-4">
             Included with Professional, Agency, and Enterprise plans.
           </p>
           <Button size="lg" className="gap-2">

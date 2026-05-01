@@ -88,7 +88,7 @@ export function ExitIntentPopup() {
         </DialogHeader>
 
         <div className="space-y-4">
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p className="text-sm text-gray-950 leading-relaxed">
             Get your free <span className="font-medium text-foreground">FocusOS Compliance Snapshot</span> — 
             a quick assessment across 5 key compliance domains. No account needed, instant results.
           </p>

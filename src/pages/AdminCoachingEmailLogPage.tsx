@@ -104,7 +104,7 @@ export default function AdminCoachingEmailLogPage() {
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <h1 className="text-2xl font-bold">Coaching Email Log</h1>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Zoom links sent to coaching clients in the last 24 hours.
             </p>
           </div>
@@ -161,7 +161,7 @@ export default function AdminCoachingEmailLogPage() {
                 <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
               </div>
             ) : rows.length === 0 ? (
-              <div className="p-12 text-center text-sm text-muted-foreground">
+              <div className="p-12 text-center text-sm text-gray-950">
                 No coaching Zoom-link emails in the last 24 hours.
               </div>
             ) : (
@@ -189,7 +189,7 @@ export default function AdminCoachingEmailLogPage() {
                             {meta.label}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">
+                        <TableCell className="text-sm text-gray-950">
                           {formatDistanceToNow(new Date(r.created_at), { addSuffix: true })}
                         </TableCell>
                         <TableCell className="text-xs text-red-600 max-w-[300px] truncate" title={r.error_message || ""}>

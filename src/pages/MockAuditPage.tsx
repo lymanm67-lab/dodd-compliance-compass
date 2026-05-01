@@ -29,7 +29,7 @@ export default function MockAuditPage() {
                   <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">Self-Service Mock Audit</h1>
                   <Badge className="bg-accent text-accent-foreground text-xs">AI-Powered</Badge>
                 </div>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-gray-950">
                   Simulate an Ohio DODD compliance review
                 </p>
               </div>
@@ -90,7 +90,7 @@ export default function MockAuditPage() {
                   <Shield className="h-5 w-5 text-primary" />
                   <span className="font-semibold text-sm sm:text-base">20+ OAC-Referenced Items</span>
                 </div>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-gray-950">
                   Questions aligned with actual DODD compliance review tools
                 </p>
               </CardContent>
@@ -101,7 +101,7 @@ export default function MockAuditPage() {
                   <ClipboardCheck className="h-5 w-5 text-accent" />
                   <span className="font-semibold text-sm sm:text-base">Instant Risk Assessment</span>
                 </div>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-gray-950">
                   See your compliance score and high-risk areas immediately
                 </p>
               </CardContent>
@@ -112,7 +112,7 @@ export default function MockAuditPage() {
                   <AlertTriangle className="h-5 w-5 text-amber-500" />
                   <span className="font-semibold text-sm sm:text-base">AI Action Items</span>
                 </div>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-gray-950">
                   Get personalized recommendations based on your answers
                 </p>
               </CardContent>

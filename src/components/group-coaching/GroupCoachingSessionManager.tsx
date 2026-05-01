@@ -161,7 +161,7 @@ export function GroupCoachingSessionManager() {
             <Users className="h-5 w-5 text-primary" />
             Group Coaching Sessions
           </h2>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-sm text-gray-950 mt-1">
             Create, edit, and manage sessions with auto-generated Zoom links
           </p>
         </div>
@@ -230,12 +230,12 @@ export function GroupCoachingSessionManager() {
           Upcoming ({upcomingSessions.length})
         </h3>
         {isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading...</p>
+          <p className="text-sm text-gray-950">Loading...</p>
         ) : upcomingSessions.length === 0 ? (
           <Card>
             <CardContent className="py-8 text-center">
               <Calendar className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
-              <p className="text-sm text-muted-foreground">No upcoming sessions</p>
+              <p className="text-sm text-gray-950">No upcoming sessions</p>
               <p className="text-xs text-muted-foreground mt-1">Create your first coaching session above</p>
             </CardContent>
           </Card>

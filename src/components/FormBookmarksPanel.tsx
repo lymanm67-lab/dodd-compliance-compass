@@ -17,7 +17,7 @@ export function FormBookmarksPanel({ bookmarks, onRemove }: FormBookmarksPanelPr
         <CardContent className="py-8 text-center">
           <BookmarkIcon className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
           <h3 className="font-medium text-foreground mb-1">No Bookmarked Forms</h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Click the bookmark icon on any form to save it here for quick access.
           </p>
         </CardContent>

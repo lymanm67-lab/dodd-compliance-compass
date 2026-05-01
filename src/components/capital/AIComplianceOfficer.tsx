@@ -299,7 +299,7 @@ Focus on the highest-risk areas and what specific actions the agency should take
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-sm text-muted-foreground whitespace-pre-wrap leading-relaxed">
+                <div className="text-sm text-gray-950 whitespace-pre-wrap leading-relaxed">
                   {aiInsights}
                 </div>
               </CardContent>
@@ -332,7 +332,7 @@ Focus on the highest-risk areas and what specific actions the agency should take
           </div>
           {aiResponse && (
             <ScrollArea className="max-h-[200px]">
-              <div className="text-sm text-muted-foreground bg-muted rounded-lg p-3 whitespace-pre-wrap">
+              <div className="text-sm text-gray-950 bg-muted rounded-lg p-3 whitespace-pre-wrap">
                 {aiResponse}
               </div>
             </ScrollArea>

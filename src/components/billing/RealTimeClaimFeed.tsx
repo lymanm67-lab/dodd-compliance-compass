@@ -107,7 +107,7 @@ export function RealTimeClaimFeed() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground text-center py-4">Loading...</p>
+          <p className="text-sm text-gray-950 text-center py-4">Loading...</p>
         </CardContent>
       </Card>
     );
@@ -124,7 +124,7 @@ export function RealTimeClaimFeed() {
       </CardHeader>
       <CardContent>
         {updates.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-4">
+          <p className="text-sm text-gray-950 text-center py-4">
             No recent claim activity
           </p>
         ) : (

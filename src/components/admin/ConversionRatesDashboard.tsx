@@ -175,7 +175,7 @@ export default function ConversionRatesDashboard() {
             <Target className="w-5 h-5 text-primary" />
             Conversion Rates by Segment
           </h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Track how segmented leads convert to signups
           </p>
         </div>

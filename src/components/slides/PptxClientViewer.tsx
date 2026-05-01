@@ -97,7 +97,7 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 h-full min-h-[300px]">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-        <p className="text-sm text-muted-foreground">Loading presentation...</p>
+        <p className="text-sm text-gray-950">Loading presentation...</p>
       </div>
     );
   }
@@ -108,7 +108,7 @@ export function PptxClientViewer({ fileUrl, title }: PptxClientViewerProps) {
         <AlertCircle className="h-10 w-10 text-destructive" />
         <div>
           <p className="font-medium mb-1">Could not load this file</p>
-          <p className="text-sm text-muted-foreground">{error}</p>
+          <p className="text-sm text-gray-950">{error}</p>
         </div>
         <Button onClick={() => window.open(fileUrl, "_blank")} className="gap-2">
           <Download className="h-4 w-4" />

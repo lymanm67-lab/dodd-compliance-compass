@@ -255,7 +255,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h2 className="text-base sm:text-lg font-bold">Contacts</h2>
-          <p className="text-xs sm:text-sm text-muted-foreground">{contacts.length} total</p>
+          <p className="text-xs sm:text-sm text-gray-950">{contacts.length} total</p>
         </div>
         <div className="flex gap-1.5 flex-wrap flex-shrink-0">
           <Button variant={showScraper ? "default" : "outline"} size="sm" className="h-8 text-xs" onClick={() => setShowScraper(!showScraper)}>
@@ -427,7 +427,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
               </DialogHeader>
               <div className="space-y-3 pt-2">
                 {lists.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No lists yet. Create a list first under Lists &amp; Segments.</p>
+                  <p className="text-sm text-gray-950">No lists yet. Create a list first under Lists &amp; Segments.</p>
                 ) : (
                   <div>
                     <Label>Select List</Label>
@@ -574,7 +574,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
             <DialogTitle>Import CSV — Assign to List</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 pt-2">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Choose a list to add the imported contacts to, or skip to import without assigning.
             </p>
             {lists.length > 0 ? (
@@ -592,7 +592,7 @@ export function ContactsManager({ contacts, onRefresh }: ContactsManagerProps) {
                 </Select>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">No lists created yet. Contacts will be imported without a list.</p>
+              <p className="text-sm text-gray-950">No lists created yet. Contacts will be imported without a list.</p>
             )}
             <div className="flex gap-2">
               <Button className="flex-1" onClick={() => processCSVImport(importListId || undefined)}>

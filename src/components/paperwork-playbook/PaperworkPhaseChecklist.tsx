@@ -440,7 +440,7 @@ export function PaperworkPhaseChecklist({ phase, providerType, demoScenario }: P
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="text-xl">{phaseData.title}</CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">{phaseData.description}</p>
+            <p className="text-sm text-gray-950 mt-1">{phaseData.description}</p>
           </div>
           <div className="text-right">
             <div className="text-2xl font-bold text-primary">{completedCount}/{filteredItems.length}</div>
@@ -501,7 +501,7 @@ export function PaperworkPhaseChecklist({ phase, providerType, demoScenario }: P
                           </Badge>
                         )}
                       </div>
-                      <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
+                      <p className="text-sm text-gray-950 mt-1">{item.description}</p>
                       
                       {/* Quick actions row */}
                       <div className="flex items-center gap-2 mt-2 flex-wrap">

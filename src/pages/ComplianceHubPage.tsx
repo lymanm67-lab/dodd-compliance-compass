@@ -90,7 +90,7 @@ export default function ComplianceHubPage() {
               <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-rose-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
                 Compliance Hub
               </h1>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-gray-950 mt-1">
                 Ohio regulatory management for HCBS & Home Health providers
               </p>
             </div>

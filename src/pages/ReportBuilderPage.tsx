@@ -283,7 +283,7 @@ export default function ReportBuilderPage() {
                         </TableCell>
                         <TableCell>{report.columns.length} fields</TableCell>
                         <TableCell><Badge variant="secondary">{report.report_type}</Badge></TableCell>
-                        <TableCell className="text-sm text-muted-foreground">{format(new Date(report.created_at), "MMM d, yyyy")}</TableCell>
+                        <TableCell className="text-sm text-gray-950">{format(new Date(report.created_at), "MMM d, yyyy")}</TableCell>
                         <TableCell>
                           <div className="flex gap-1">
                             <Button variant="ghost" size="icon" onClick={() => handleExportCSV(report)} title="Export CSV">

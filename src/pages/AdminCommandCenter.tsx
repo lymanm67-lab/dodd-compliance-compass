@@ -349,7 +349,7 @@ export default function AdminCommandCenter() {
                                   {client.status}
                                 </Badge>
                               </TableCell>
-                              <TableCell className="text-sm text-muted-foreground">
+                              <TableCell className="text-sm text-gray-950">
                                 {client.enrolled_at ? format(new Date(client.enrolled_at), "MMM d, yyyy") : "—"}
                               </TableCell>
                             </TableRow>
@@ -399,7 +399,7 @@ export default function AdminCommandCenter() {
                                 {lead.status || "new"}
                               </Badge>
                             </TableCell>
-                            <TableCell className="text-sm text-muted-foreground">
+                            <TableCell className="text-sm text-gray-950">
                               {lead.created_at ? format(new Date(lead.created_at), "MMM d") : "—"}
                             </TableCell>
                           </TableRow>
@@ -423,19 +423,19 @@ export default function AdminCommandCenter() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between py-3 border-b border-border">
-                    <span className="text-sm text-muted-foreground">Active Coaching Enrollments</span>
+                    <span className="text-sm text-gray-950">Active Coaching Enrollments</span>
                     <span className="font-semibold">{clients.filter(c => c.status === "active").length}</span>
                   </div>
                   <div className="flex items-center justify-between py-3 border-b border-border">
-                    <span className="text-sm text-muted-foreground">Consulting Clients</span>
+                    <span className="text-sm text-gray-950">Consulting Clients</span>
                     <span className="font-semibold">{salesData.activeClients - clients.filter(c => c.status === "active").length}</span>
                   </div>
                   <div className="flex items-center justify-between py-3 border-b border-border">
-                    <span className="text-sm text-muted-foreground">Leads in Pipeline</span>
+                    <span className="text-sm text-gray-950">Leads in Pipeline</span>
                     <span className="font-semibold">{salesData.totalLeads}</span>
                   </div>
                   <div className="flex items-center justify-between py-3">
-                    <span className="text-sm text-muted-foreground">Homework Completion Rate</span>
+                    <span className="text-sm text-gray-950">Homework Completion Rate</span>
                     <span className="font-semibold text-primary">{salesData.completionRate}%</span>
                   </div>
                 </CardContent>
@@ -488,7 +488,7 @@ export default function AdminCommandCenter() {
                         <DialogTitle>Grant Admin Master Access</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-4">
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           Enter the User ID of the person you want to grant admin access to. They must already have a FocusOS account.
                         </p>
                         <div>
@@ -540,7 +540,7 @@ export default function AdminCommandCenter() {
                             {admin.role}
                           </Badge>
                         </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">
+                        <TableCell className="text-sm text-gray-950">
                           {admin.created_at ? format(new Date(admin.created_at), "MMM d, yyyy") : "—"}
                         </TableCell>
                         <TableCell className="text-right">

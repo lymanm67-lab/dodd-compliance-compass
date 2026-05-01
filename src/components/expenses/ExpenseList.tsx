@@ -188,13 +188,13 @@ export function ExpenseList() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card>
           <CardContent className="pt-4">
-            <p className="text-sm text-muted-foreground">Total Receipts</p>
+            <p className="text-sm text-gray-950">Total Receipts</p>
             <p className="text-2xl font-bold">{receipts.length}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-4">
-            <p className="text-sm text-muted-foreground">Total Amount</p>
+            <p className="text-sm text-gray-950">Total Amount</p>
             <p className="text-2xl font-bold">
               ${receipts.reduce((sum, r) => sum + (r.total_amount || 0), 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
@@ -202,7 +202,7 @@ export function ExpenseList() {
         </Card>
         <Card>
           <CardContent className="pt-4">
-            <p className="text-sm text-muted-foreground">Verified</p>
+            <p className="text-sm text-gray-950">Verified</p>
             <p className="text-2xl font-bold text-green-600">
               {receipts.filter(r => r.user_verified).length}
             </p>
@@ -210,7 +210,7 @@ export function ExpenseList() {
         </Card>
         <Card>
           <CardContent className="pt-4">
-            <p className="text-sm text-muted-foreground">Pending Review</p>
+            <p className="text-sm text-gray-950">Pending Review</p>
             <p className="text-2xl font-bold text-amber-600">
               {receipts.filter(r => !r.user_verified).length}
             </p>

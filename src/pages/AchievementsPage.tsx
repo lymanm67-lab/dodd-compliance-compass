@@ -253,7 +253,7 @@ export default function AchievementsPage() {
                     </motion.div>
                     <div>
                       <h3 className="font-bold text-lg text-orange-400">{currentStreak} Day Streak!</h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Keep it up! Longest: {userPoints.longest_streak} days
                       </p>
                     </div>
@@ -679,7 +679,7 @@ export default function AchievementsPage() {
                         </div>
                         <div>
                           <h4 className="font-medium">{course.title}</h4>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             {course.modules?.length || 0} modules • {course.estimated_minutes} min
                           </p>
                         </div>

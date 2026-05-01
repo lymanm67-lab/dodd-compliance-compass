@@ -174,7 +174,7 @@ export function ValuationCalculator() {
               onChange={(e) => setInputs({ ...inputs, ebitdaMargin: Number(e.target.value) })}
               className="max-w-[100px]"
             />
-            <span className="text-sm text-muted-foreground">%</span>
+            <span className="text-sm text-gray-950">%</span>
           </div>
           <Slider
             value={[inputs.ebitdaMargin]}
@@ -350,7 +350,7 @@ export function ValuationCalculator() {
                       <h5 className="font-semibold text-sm text-foreground border-b pb-2 mb-3">📊 Complete Scenario: "Sunrise Supported Living"</h5>
                       
                       <div className="bg-background rounded-lg p-3 border mb-4">
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           A 12-year-old Ohio agency serving 45 individuals. Owner Sarah is planning retirement in 3 years.
                         </p>
                       </div>
@@ -428,7 +428,7 @@ export function ValuationCalculator() {
           animate={{ scale: 1, opacity: 1 }}
           className="p-6 bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl border border-primary/20"
         >
-          <p className="text-sm text-muted-foreground mb-2">Estimated Valuation Range</p>
+          <p className="text-sm text-gray-950 mb-2">Estimated Valuation Range</p>
           <div className="flex items-baseline gap-2 flex-wrap">
             <span className="text-2xl font-bold text-primary">{formatCurrency(totalLowValuation)}</span>
             <span className="text-muted-foreground">to</span>

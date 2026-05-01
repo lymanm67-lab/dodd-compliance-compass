@@ -197,7 +197,7 @@ export function RevenueDashboard({ items, onRemoveItem, onClearAll }: RevenueDas
           {isDemoMode && (
             <div className="p-3 rounded-lg bg-accent/10 border border-accent/20 flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-accent" />
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-gray-950">
                 Demo mode: Showing sample data. <Link to="/auth" className="text-primary hover:underline">Sign in</Link> to track your own services.
               </span>
             </div>
@@ -382,7 +382,7 @@ export function RevenueDashboard({ items, onRemoveItem, onClearAll }: RevenueDas
                   <h4 className="font-semibold text-foreground mb-1">
                     Ready to Maximize Your Revenue?
                   </h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Schedule a billing review with our compliance experts
                   </p>
                 </div>

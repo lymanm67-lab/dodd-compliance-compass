@@ -232,7 +232,7 @@ export function CountyBoardsComparisonTable() {
 
         {/* CTA */}
         <div className="p-6 bg-gradient-to-r from-accent/5 to-primary/5 border-t flex flex-col sm:flex-row items-center justify-center gap-4">
-          <p className="text-sm text-muted-foreground text-center">
+          <p className="text-sm text-gray-950 text-center">
             Start exploring Ohio's County Boards today
           </p>
           <div className="flex gap-3">

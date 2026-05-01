@@ -52,7 +52,7 @@ export function CombinedSocialProof() {
               <div className="text-2xl md:text-3xl font-display font-bold text-primary mb-1">
                 {stat.value}
               </div>
-              <div className="text-sm text-muted-foreground font-medium">
+              <div className="text-sm text-gray-950 font-medium">
                 {stat.label}
               </div>
             </div>
@@ -76,7 +76,7 @@ export function CombinedSocialProof() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">{benefit.title}</h3>
-                  <p className="text-sm text-muted-foreground">{benefit.description}</p>
+                  <p className="text-sm text-gray-950">{benefit.description}</p>
                 </div>
               </div>
             ))}

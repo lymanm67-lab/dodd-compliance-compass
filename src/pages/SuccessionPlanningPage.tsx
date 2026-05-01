@@ -702,7 +702,7 @@ export default function SuccessionPlanningPage() {
                           transition={{ duration: 0.2 }}
                         >
                           <CardContent className="pt-0 space-y-4">
-                            <p className="text-sm text-muted-foreground">{phase.description}</p>
+                            <p className="text-sm text-gray-950">{phase.description}</p>
 
                             <Tooltip>
                               <TooltipTrigger asChild>
@@ -762,7 +762,7 @@ export default function SuccessionPlanningPage() {
                                       )}
                                     </label>
                                     {task.description && (
-                                      <p className="text-sm text-muted-foreground">{task.description}</p>
+                                      <p className="text-sm text-gray-950">{task.description}</p>
                                     )}
                                   </div>
                                 </div>
@@ -873,7 +873,7 @@ export default function SuccessionPlanningPage() {
                     <AlertTriangle className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium text-yellow-600">Confidentiality is Critical</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Keep sale discussions confidential until a deal is finalized. Premature disclosure can cause 
                         staff turnover and uncertainty that hurts your agency's value.
                       </p>
@@ -920,7 +920,7 @@ export default function SuccessionPlanningPage() {
                     <Shield className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium text-destructive">Critical Obligation</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Your primary responsibility when closing is ensuring continuity of care for all individuals served. 
                         Work closely with SSAs to ensure smooth transitions to new providers.
                       </p>
@@ -985,7 +985,7 @@ export default function SuccessionPlanningPage() {
                           transition={{ duration: 0.2 }}
                         >
                           <CardContent className="pt-0 space-y-4">
-                            <p className="text-sm text-muted-foreground">{phase.description}</p>
+                            <p className="text-sm text-gray-950">{phase.description}</p>
 
                             <Button
                               variant="outline"
@@ -1040,7 +1040,7 @@ export default function SuccessionPlanningPage() {
                                       )}
                                     </label>
                                     {task.description && (
-                                      <p className="text-sm text-muted-foreground">{task.description}</p>
+                                      <p className="text-sm text-gray-950">{task.description}</p>
                                     )}
                                   </div>
                                 </div>

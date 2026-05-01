@@ -56,7 +56,7 @@ function RoleAuditLogContent() {
               <Loader2 className="h-5 w-5 animate-spin mr-2" /> Loading audit log…
             </div>
           ) : entries.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-6 text-center">
+            <p className="text-sm text-gray-950 py-6 text-center">
               No role changes recorded yet.
             </p>
           ) : (

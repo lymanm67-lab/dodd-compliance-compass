@@ -96,7 +96,7 @@ export function ProjectDetailPanel({
           <div>
             <CardTitle className="text-lg">{project.name}</CardTitle>
             {project.client_name && (
-              <p className="text-sm text-muted-foreground mt-0.5">{project.client_name}</p>
+              <p className="text-sm text-gray-950 mt-0.5">{project.client_name}</p>
             )}
           </div>
           <Select
@@ -116,7 +116,7 @@ export function ProjectDetailPanel({
           </Select>
         </div>
         {project.description && (
-          <p className="text-sm text-muted-foreground mt-1">{project.description}</p>
+          <p className="text-sm text-gray-950 mt-1">{project.description}</p>
         )}
         <div className="flex items-center gap-4 mt-3 text-xs text-muted-foreground">
           {project.start_date && (

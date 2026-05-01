@@ -58,7 +58,7 @@ export default function EmployeePortalPage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
+              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -82,7 +82,7 @@ export default function EmployeePortalPage() {
               <CardContent className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
                   <p className="font-medium">{stub.period}</p>
-                  <p className="text-sm text-muted-foreground">Paid: {stub.payDate}</p>
+                  <p className="text-sm text-gray-950">Paid: {stub.payDate}</p>
                 </div>
                 <div className="flex items-center gap-6">
                   <div className="text-right">
@@ -107,7 +107,7 @@ export default function EmployeePortalPage() {
                 <FileText className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <p className="font-medium">Tax Documents</p>
-                  <p className="text-sm text-muted-foreground">W-2 (2025), W-4 on file</p>
+                  <p className="text-sm text-gray-950">W-2 (2025), W-4 on file</p>
                 </div>
                 <div className="ml-auto flex gap-2">
                   <Button variant="outline" size="sm">Download W-2</Button>
@@ -128,7 +128,7 @@ export default function EmployeePortalPage() {
             ].map(b => (
               <Card key={b.label}>
                 <CardContent className="p-4 text-center">
-                  <p className="text-sm text-muted-foreground">{b.label}</p>
+                  <p className="text-sm text-gray-950">{b.label}</p>
                   <p className="text-2xl font-bold text-sky-400">{b.available} hrs</p>
                   <p className="text-xs text-muted-foreground">{b.used} used of {b.total}</p>
                 </CardContent>
@@ -171,7 +171,7 @@ export default function EmployeePortalPage() {
                   <div key={req.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
                     <div>
                       <p className="font-medium">{req.type} — {req.startDate}{req.startDate !== req.endDate ? ` to ${req.endDate}` : ""}</p>
-                      <p className="text-sm text-muted-foreground">{req.hours} hours{req.approver ? ` · Approved by ${req.approver}` : ""}</p>
+                      <p className="text-sm text-gray-950">{req.hours} hours{req.approver ? ` · Approved by ${req.approver}` : ""}</p>
                     </div>
                     <Badge className={req.status === "approved" ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}>
                       {req.status === "approved" ? <CheckCircle className="h-3 w-3 mr-1" /> : <Clock className="h-3 w-3 mr-1" />}
@@ -199,7 +199,7 @@ export default function EmployeePortalPage() {
                       {b.enrolled ? <CheckCircle className="h-4 w-4 text-emerald-400" /> : <XCircle className="h-4 w-4 text-muted-foreground" />}
                       <div>
                         <p className="font-medium">{b.name}</p>
-                        <p className="text-sm text-muted-foreground">{b.coverage} · Effective {b.effective}</p>
+                        <p className="text-sm text-gray-950">{b.coverage} · Effective {b.effective}</p>
                       </div>
                     </div>
                     <div className="text-right">

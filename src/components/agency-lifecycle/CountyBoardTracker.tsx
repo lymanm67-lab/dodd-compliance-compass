@@ -133,7 +133,7 @@ export function CountyBoardTracker() {
           County Board Application Tracker
           <Badge variant="secondary" className="ml-2">Growth</Badge>
         </CardTitle>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Track your provider certification applications across Ohio County Boards
         </p>
       </CardHeader>

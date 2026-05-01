@@ -132,7 +132,7 @@ export function EmailTemplateBuilder() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Email Templates</h3>
-          <p className="text-sm text-muted-foreground">Create and customize email templates for your outreach sequences, reminders, and notifications.</p>
+          <p className="text-sm text-gray-950">Create and customize email templates for your outreach sequences, reminders, and notifications.</p>
         </div>
         <Dialog open={showCreate} onOpenChange={setShowCreate}>
           <DialogTrigger asChild>
@@ -185,7 +185,7 @@ export function EmailTemplateBuilder() {
         <Card>
           <CardContent className="py-10 text-center">
             <FileText className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
-            <p className="text-sm text-muted-foreground">No templates yet. Create your first email template to get started.</p>
+            <p className="text-sm text-gray-950">No templates yet. Create your first email template to get started.</p>
           </CardContent>
         </Card>
       ) : (

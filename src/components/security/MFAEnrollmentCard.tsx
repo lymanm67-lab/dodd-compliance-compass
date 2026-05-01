@@ -153,7 +153,7 @@ export function MFAEnrollmentCard() {
       </CardHeader>
       <CardContent className="space-y-4">
         {loading ? (
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 text-sm text-gray-950">
             <Loader2 className="h-4 w-4 animate-spin" />
             Checking enrollment status…
           </div>

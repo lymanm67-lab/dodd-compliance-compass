@@ -325,7 +325,7 @@ export function ClientAcquisitionDashboard({
                             <span className="font-medium">{listing.service_type}</span>
                             {getStatusBadge(listing.status)}
                           </div>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             {listing.capacity_available} opening{listing.capacity_available > 1 ? "s" : ""} available
                             {listing.county && ` • ${listing.county} County`}
                           </p>
@@ -390,11 +390,11 @@ export function ClientAcquisitionDashboard({
                           </div>
                           <div className="flex items-center gap-2 flex-wrap">
                             {getProviderBadge(request.provider_type)}
-                            <span className="text-sm text-muted-foreground">
+                            <span className="text-sm text-gray-950">
                               {request.capacity_needed} referral{request.capacity_needed > 1 ? "s" : ""} requested
                             </span>
                           </div>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             Services: {request.service_types?.join(", ")}
                           </p>
                           <p className="text-xs text-muted-foreground mt-2">
@@ -432,7 +432,7 @@ export function ClientAcquisitionDashboard({
                             {getStatusBadge(lead.status)}
                             {getUrgencyBadge(lead.urgency)}
                           </div>
-                          <p className="text-sm text-muted-foreground">
+                          <p className="text-sm text-gray-950">
                             {lead.contact_email} {lead.contact_phone && `• ${lead.contact_phone}`}
                           </p>
                           <p className="text-sm">

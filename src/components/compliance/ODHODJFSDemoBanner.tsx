@@ -62,7 +62,7 @@ export function ODHODJFSDemoBanner({
                   Sample Data
                 </Badge>
               </div>
-              <p className="text-sm text-muted-foreground">{config.activeDescription}</p>
+              <p className="text-sm text-gray-950">{config.activeDescription}</p>
               {stats && (
                 <div className="flex flex-wrap gap-3 mt-2 text-xs text-muted-foreground">
                   {stats.licenses !== undefined && (
@@ -113,7 +113,7 @@ export function ODHODJFSDemoBanner({
           <Sparkles className="h-5 w-5 text-indigo-500 mt-0.5" />
           <div>
             <span className="font-medium text-indigo-700 dark:text-indigo-300">{config.title}</span>
-            <p className="text-sm text-muted-foreground">{config.description}</p>
+            <p className="text-sm text-gray-950">{config.description}</p>
           </div>
         </div>
         <Button

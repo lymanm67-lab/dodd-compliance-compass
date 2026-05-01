@@ -384,7 +384,7 @@ const OutreachPipelinePage = () => {
               <Users className="h-5 w-5 text-blue-500" />
             </div>
             <div className="text-2xl font-bold">{leads.length}</div>
-            <div className="text-sm text-muted-foreground">Total Leads</div>
+            <div className="text-sm text-gray-950">Total Leads</div>
           </CardContent>
         </Card>
         <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-transparent">
@@ -393,7 +393,7 @@ const OutreachPipelinePage = () => {
               <Zap className="h-5 w-5 text-amber-500" />
             </div>
             <div className="text-2xl font-bold">{sequences.length}</div>
-            <div className="text-sm text-muted-foreground">Sequences</div>
+            <div className="text-sm text-gray-950">Sequences</div>
           </CardContent>
         </Card>
         <Card className="border-green-500/20 bg-gradient-to-br from-green-500/5 to-transparent">
@@ -402,7 +402,7 @@ const OutreachPipelinePage = () => {
               <Send className="h-5 w-5 text-green-500" />
             </div>
             <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "active").length}</div>
-            <div className="text-sm text-muted-foreground">Active Enrollments</div>
+            <div className="text-sm text-gray-950">Active Enrollments</div>
           </CardContent>
         </Card>
         <Card className="border-purple-500/20 bg-gradient-to-br from-purple-500/5 to-transparent">
@@ -411,7 +411,7 @@ const OutreachPipelinePage = () => {
               <CheckCircle2 className="h-5 w-5 text-purple-500" />
             </div>
             <div className="text-2xl font-bold">{enrollments.filter(e => e.status === "completed").length}</div>
-            <div className="text-sm text-muted-foreground">Completed</div>
+            <div className="text-sm text-gray-950">Completed</div>
           </CardContent>
         </Card>
       </div>
@@ -444,7 +444,7 @@ const OutreachPipelinePage = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mt-4">
+              <p className="text-sm text-gray-950 mt-4">
                 🔥 <strong>Hot leads (60+ score)</strong> get 50% faster pacing. Scoring: email opens (5pts), clicks (15pts), SMS replies (20pts), calls answered (25pts).
               </p>
             </CardContent>
@@ -577,7 +577,7 @@ const OutreachPipelinePage = () => {
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <div>
                     <CardTitle className="text-lg">{seq.name}</CardTitle>
-                    {seq.description && <p className="text-sm text-muted-foreground">{seq.description}</p>}
+                    {seq.description && <p className="text-sm text-gray-950">{seq.description}</p>}
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={seq.is_active ? "default" : "secondary"}>{seq.is_active ? "Active" : "Paused"}</Badge>
@@ -783,7 +783,7 @@ const OutreachPipelinePage = () => {
               ) : (
                 <div className="text-center py-6 space-y-3">
                   <Lock className="h-10 w-10 mx-auto text-muted-foreground" />
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Call Script Preview is available on the <strong>Agency plan</strong> and above. Upgrade to hear and customize your automated call scripts before they go live.
                   </p>
                   <Button variant="outline" asChild>

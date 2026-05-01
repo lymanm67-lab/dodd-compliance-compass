@@ -1066,7 +1066,7 @@ export default function ProviderTypesPage() {
                       </div>
                       <div className="flex-1 text-left">
                         <h3 className="font-semibold text-lg">{type.name}</h3>
-                        <p className="text-sm text-muted-foreground">{type.shortDescription}</p>
+                        <p className="text-sm text-gray-950">{type.shortDescription}</p>
                       </div>
                       <div className="text-right hidden md:block mr-4">
                         <div className="text-xs text-muted-foreground">Avg Revenue</div>
@@ -1118,7 +1118,7 @@ export default function ProviderTypesPage() {
                         </h4>
                         <ul className="space-y-2">
                           {type.pros.map((pro, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                               <span className="text-[hsl(var(--traffic-green))]">+</span> {pro}
                             </li>
                           ))}
@@ -1130,7 +1130,7 @@ export default function ProviderTypesPage() {
                         </h4>
                         <ul className="space-y-2">
                           {type.cons.map((con, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                               <span className="text-amber-500">•</span> {con}
                             </li>
                           ))}
@@ -1249,10 +1249,10 @@ export default function ProviderTypesPage() {
                         <h4 className="font-semibold flex items-center gap-2 mb-3">
                           <Badge className="bg-primary/10 text-primary">HCBS Waiver Rates</Badge>
                         </h4>
-                        <p className="text-sm text-muted-foreground mb-3">
+                        <p className="text-sm text-gray-950 mb-3">
                           <strong>Rates are not negotiated by providers.</strong> They are set by:
                         </p>
-                        <ul className="space-y-1 text-sm text-muted-foreground">
+                        <ul className="space-y-1 text-sm text-gray-950">
                           <li className="flex items-start gap-2">
                             <CheckCircle2 className="h-4 w-4 text-[hsl(var(--traffic-green))] mt-0.5 shrink-0" />
                             Service type (residential habilitation, supported living, etc.)
@@ -1282,12 +1282,12 @@ export default function ProviderTypesPage() {
                         <h4 className="font-semibold flex items-center gap-2 mb-3">
                           <Badge className="bg-amber-500/10 text-amber-700">County Board Levy Rates</Badge>
                         </h4>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
+                        <ul className="space-y-2 text-sm text-gray-950">
                           <li>• Vary by county</li>
                           <li>• Often flat or negotiated</li>
                           <li>• Time-limited or purpose-specific</li>
                         </ul>
-                        <p className="mt-3 text-sm text-muted-foreground italic">
+                        <p className="mt-3 text-sm text-gray-950 italic">
                           Documentation must clearly show why levy funds were used instead of waiver funds.
                         </p>
                       </div>
@@ -1298,13 +1298,13 @@ export default function ProviderTypesPage() {
                         <h4 className="font-semibold flex items-center gap-2 mb-3">
                           <Badge className="bg-blue-500/10 text-blue-700">Medicaid State Plan Rates</Badge>
                         </h4>
-                        <p className="text-sm text-muted-foreground mb-2">Rates are set by:</p>
-                        <ul className="space-y-1 text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950 mb-2">Rates are set by:</p>
+                        <ul className="space-y-1 text-sm text-gray-950">
                           <li>• Ohio Medicaid</li>
                           <li>• Procedure codes</li>
                           <li>• Credentialed provider type</li>
                         </ul>
-                        <p className="mt-3 text-sm text-muted-foreground italic">
+                        <p className="mt-3 text-sm text-gray-950 italic">
                           These services are separate from DODD waivers and require separate enrollment.
                         </p>
                       </div>
@@ -1313,10 +1313,10 @@ export default function ProviderTypesPage() {
                         <h4 className="font-semibold flex items-center gap-2 mb-3">
                           <Badge className="bg-purple-500/10 text-purple-700">Room and Board (SSI/SSDI)</Badge>
                         </h4>
-                        <p className="text-sm text-muted-foreground mb-2">
+                        <p className="text-sm text-gray-950 mb-2">
                           <strong>This is not a service rate.</strong> Key rules:
                         </p>
-                        <ul className="space-y-1 text-sm text-muted-foreground">
+                        <ul className="space-y-1 text-sm text-gray-950">
                           <li>• Medicaid does not pay room and board</li>
                           <li>• Providers must separate housing costs from service billing</li>
                           <li>• Charges must be consistent and documented</li>
@@ -1327,8 +1327,8 @@ export default function ProviderTypesPage() {
                         <h4 className="font-semibold flex items-center gap-2 mb-3">
                           <Badge className="bg-slate-500/10 text-slate-700">Private Pay Rates</Badge>
                         </h4>
-                        <p className="text-sm text-muted-foreground mb-2">Providers set these rates, but:</p>
-                        <ul className="space-y-1 text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950 mb-2">Providers set these rates, but:</p>
+                        <ul className="space-y-1 text-sm text-gray-950">
                           <li>• They must be reasonable</li>
                           <li>• They must match the service delivered</li>
                           <li>• They must not duplicate waiver-funded services</li>
@@ -1339,7 +1339,7 @@ export default function ProviderTypesPage() {
                         <h4 className="font-semibold flex items-center gap-2 mb-3">
                           <Badge className="bg-orange-500/10 text-orange-700">ICF IID Rates</Badge>
                         </h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           Higher rates, more regulated, tied to facility costs and medical oversight. 
                           Most Ohio providers operate under HCBS instead.
                         </p>
@@ -1397,7 +1397,7 @@ export default function ProviderTypesPage() {
                       <AlertTriangle className="h-4 w-4" />
                       Key Provider Reminder
                     </p>
-                    <p className="text-sm text-muted-foreground mt-2">
+                    <p className="text-sm text-gray-950 mt-2">
                       Audits do not fail because of funding complexity. 
                       <strong> They fail because funding, documentation, and service delivery do not align.</strong>
                     </p>
@@ -1432,7 +1432,7 @@ export default function ProviderTypesPage() {
                         <CheckCircle2 className="h-4 w-4" />
                         Buckeye MAY Fund
                       </h4>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
+                      <ul className="space-y-2 text-sm text-gray-950">
                         <li>• Behavioral health services</li>
                         <li>• Physical health services</li>
                         <li>• Nursing or therapy services</li>
@@ -1445,7 +1445,7 @@ export default function ProviderTypesPage() {
                         <AlertCircle className="h-4 w-4" />
                         Buckeye Does NOT Fund
                       </h4>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
+                      <ul className="space-y-2 text-sm text-gray-950">
                         <li>• Residential habilitation</li>
                         <li>• Supported living</li>
                         <li>• DODD waiver services</li>
@@ -1458,10 +1458,10 @@ export default function ProviderTypesPage() {
                       <AlertTriangle className="h-4 w-4" />
                       Audit Risk With Buckeye
                     </h4>
-                    <p className="text-sm text-muted-foreground mb-3">
+                    <p className="text-sm text-gray-950 mb-3">
                       Risk happens when:
                     </p>
-                    <ul className="space-y-1 text-sm text-muted-foreground mb-4">
+                    <ul className="space-y-1 text-sm text-gray-950 mb-4">
                       <li>• Providers confuse waiver billing with MCO billing</li>
                       <li>• Services are billed to Buckeye without proper authorization</li>
                       <li>• Services overlap with DODD-funded supports</li>
@@ -1511,7 +1511,7 @@ export default function ProviderTypesPage() {
                       </div>
                       <div className="flex-1 text-left">
                         <h3 className="font-semibold text-lg">{source.name}</h3>
-                        <p className="text-sm text-muted-foreground">Parent: {source.parent}</p>
+                        <p className="text-sm text-gray-950">Parent: {source.parent}</p>
                       </div>
                       <div className="hidden md:flex gap-2 mr-4">
                         <Badge variant="outline">{source.phone}</Badge>
@@ -1549,7 +1549,7 @@ export default function ProviderTypesPage() {
                         </h4>
                         <ul className="space-y-1">
                           {source.keyFeatures.map((feature, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                               <span className="text-[hsl(var(--traffic-green))]">✓</span> {feature}
                             </li>
                           ))}
@@ -1562,7 +1562,7 @@ export default function ProviderTypesPage() {
                         </h4>
                         <ul className="space-y-1">
                           {source.tips.map((tip, i) => (
-                            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                            <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                               <span className="text-amber-500">•</span> {tip}
                             </li>
                           ))}
@@ -1597,28 +1597,28 @@ export default function ProviderTypesPage() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <h4 className="font-semibold mb-2">Fee-for-Service (FFS)</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Some DD waiver services are still paid directly by Ohio Medicaid rather than 
                       through MCOs. Check current DODD guidance for FFS vs. MCO billing requirements.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-semibold mb-2">County Board Contracts</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Some services may be contracted directly with your local County Board of DD. 
                       Build relationships with your SSA for additional revenue opportunities.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-semibold mb-2">Private Pay</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Families may pay privately for services not covered by waivers or for 
                       individuals who don't qualify for Medicaid. Set clear private pay rates.
                     </p>
                   </div>
                   <div>
                     <h4 className="font-semibold mb-2">OhioRISE</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Ohio's behavioral health program for youth may provide additional billing 
                       opportunities for providers serving transition-age individuals.
                     </p>
@@ -1700,7 +1700,7 @@ export default function ProviderTypesPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold">Start as Independent Provider if:</h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           You want to test the DD field with minimal investment, prefer flexibility, 
                           and want to build skills before expanding.
                         </p>
@@ -1712,7 +1712,7 @@ export default function ProviderTypesPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold">Choose Shared Living if:</h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           You want to provide care in your own home, prefer a family-like setting, 
                           and don't need high revenue volume.
                         </p>
@@ -1726,7 +1726,7 @@ export default function ProviderTypesPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold">Build an Agency if:</h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           You want to scale, employ others, offer multiple services, and build 
                           a sustainable business over time.
                         </p>
@@ -1738,7 +1738,7 @@ export default function ProviderTypesPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold">Open a Group Home if:</h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           You have capital to invest, want residential care, and are ready for 
                           24/7 operations and staffing management.
                         </p>
@@ -1761,7 +1761,7 @@ export default function ProviderTypesPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-lg mb-2">Ready to Start Your Agency?</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
+                  <p className="text-sm text-gray-950 mb-4">
                     Use our comprehensive Agency Startup Guide for step-by-step guidance on becoming a certified provider.
                   </p>
                   <Button asChild>
@@ -1782,7 +1782,7 @@ export default function ProviderTypesPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-lg mb-2">Check Your Compliance Readiness</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
+                  <p className="text-sm text-gray-950 mb-4">
                     Take our free Compliance Snapshot to assess your current standing and identify improvement areas.
                   </p>
                   <Button variant="secondary" asChild>

@@ -163,19 +163,19 @@ export function LeadScoringSystem() {
         <Card className="border-green-500/30 bg-green-500/5">
           <CardContent className="pt-6">
             <div className="text-3xl font-bold text-green-500">{hotLeads}</div>
-            <div className="text-sm text-muted-foreground">Hot Leads (80+ pts) 🔥</div>
+            <div className="text-sm text-gray-950">Hot Leads (80+ pts) 🔥</div>
           </CardContent>
         </Card>
         <Card className="border-yellow-500/30 bg-yellow-500/5">
           <CardContent className="pt-6">
             <div className="text-3xl font-bold text-yellow-500">{warmLeads}</div>
-            <div className="text-sm text-muted-foreground">Warm Leads (50-79 pts)</div>
+            <div className="text-sm text-gray-950">Warm Leads (50-79 pts)</div>
           </CardContent>
         </Card>
         <Card className="border-orange-500/30 bg-orange-500/5">
           <CardContent className="pt-6">
             <div className="text-3xl font-bold text-orange-500">{engagedLeads}</div>
-            <div className="text-sm text-muted-foreground">Engaged (25-49 pts)</div>
+            <div className="text-sm text-gray-950">Engaged (25-49 pts)</div>
           </CardContent>
         </Card>
       </div>

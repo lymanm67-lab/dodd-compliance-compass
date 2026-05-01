@@ -178,7 +178,7 @@ export function CampaignScheduler() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold">Campaign Scheduler</h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             Schedule and manage automated email campaigns
           </p>
         </div>
@@ -330,7 +330,7 @@ export function CampaignScheduler() {
                           <Badge variant="outline">A/B</Badge>
                         )}
                       </div>
-                      <div className="text-sm text-muted-foreground">
+                      <div className="text-sm text-gray-950">
                         {campaign.subject}
                       </div>
                       <div className="flex gap-4 mt-2 text-xs text-muted-foreground">

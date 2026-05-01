@@ -123,7 +123,7 @@ export function PlaybookDemoBanner({ onScenarioChange, selectedScenario }: Playb
                   {selectedScenario.name}
                 </Badge>
               </div>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 {selectedScenario.description} • {selectedScenario.county} County
               </p>
             </div>
@@ -180,7 +180,7 @@ export function PlaybookDemoBanner({ onScenarioChange, selectedScenario }: Playb
           </div>
           <div>
             <span className="font-semibold text-indigo-700 dark:text-indigo-300">Try Demo Mode</span>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               Load a sample agency scenario to explore the Paperwork Playbook
             </p>
           </div>

@@ -358,7 +358,7 @@ export function BillingResourcesSection() {
             </div>
             <div className="flex-1">
               <h3 className="font-semibold text-lg">Ohio DODD Billing Resources</h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 Comprehensive billing guidance, claim submission help, and answers to common billing questions
               </p>
             </div>
@@ -532,7 +532,7 @@ export function BillingResourcesSection() {
                         </div>
                         <div>
                           <div className="font-semibold">{category.title}</div>
-                          <div className="text-sm text-muted-foreground font-normal">
+                          <div className="text-sm text-gray-950 font-normal">
                             {category.description}
                           </div>
                         </div>
@@ -558,7 +558,7 @@ export function BillingResourcesSection() {
                                   <Badge variant="destructive" className="text-xs">Essential</Badge>
                                 )}
                               </div>
-                              <p className="text-sm text-muted-foreground">{resource.description}</p>
+                              <p className="text-sm text-gray-950">{resource.description}</p>
                             </div>
                             <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-1" />
                           </a>
@@ -580,7 +580,7 @@ export function BillingResourcesSection() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2 text-sm text-muted-foreground">
+              <ul className="space-y-2 text-sm text-gray-950">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
                   <span>Submit claims within 30 days of service for optimal cash flow</span>
@@ -701,7 +701,7 @@ export function BillingResourcesSection() {
                     <Receipt className="w-10 h-10 text-primary flex-shrink-0" />
                     <div className="flex-1">
                       <h3 className="font-semibold">Need More Billing Help?</h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-gray-950">
                         Contact the MITS Provider Helpdesk at 1-800-686-1516 or visit the DODD Provider Support page
                       </p>
                     </div>

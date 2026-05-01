@@ -80,7 +80,7 @@ export default function IndianaRegulatoryPage() {
             </div>
             <div>
               <h1 className="text-2xl font-bold text-foreground">Indiana Regulatory Module</h1>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 FSSA/DDRS rules, waiver types & Ohio-to-Indiana compliance mapping
               </p>
             </div>
@@ -133,7 +133,7 @@ export default function IndianaRegulatoryPage() {
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <p className="text-sm text-muted-foreground">{waiver.description}</p>
+                    <p className="text-sm text-gray-950">{waiver.description}</p>
                     <div>
                       <p className="text-xs font-medium text-foreground mb-1">Key Services:</p>
                       <div className="flex flex-wrap gap-1">
@@ -159,7 +159,7 @@ export default function IndianaRegulatoryPage() {
                       <CardTitle className="text-base">{body.name}</CardTitle>
                       <Badge variant="outline" className="text-[10px]">OH: {body.ohioEquiv}</Badge>
                     </div>
-                    <p className="text-sm text-muted-foreground">{body.role}</p>
+                    <p className="text-sm text-gray-950">{body.role}</p>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-1">

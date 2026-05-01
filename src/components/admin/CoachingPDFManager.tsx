@@ -271,7 +271,7 @@ export function CoachingPDFManager() {
                   </div>
                 ))}
                 {(!files?.guides || files.guides.length === 0) && (
-                  <p className="text-sm text-muted-foreground text-center py-3">
+                  <p className="text-sm text-gray-950 text-center py-3">
                     No coach guide uploaded yet.
                   </p>
                 )}

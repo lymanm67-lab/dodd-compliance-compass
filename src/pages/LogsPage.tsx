@@ -213,7 +213,7 @@ export default function LogsPage() {
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                 {pageTitle}
               </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              <p className="text-xs sm:text-sm text-gray-950 mt-1">
                 {pageSubtitle}
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function LogsPage() {
           {/* Risk Framing Note */}
           <Card className="mb-6 bg-navy/5 border-navy/20">
             <CardContent className="py-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-gray-950">
                 <strong className="text-foreground">
                   {isConsultant ? "Document everything:" : "More than record keeping:"}
                 </strong>{" "}
@@ -315,7 +315,7 @@ export default function LogsPage() {
                             <span className="text-sm font-medium text-foreground">{log.location}</span>
                           </div>
                           {log.notes && (
-                            <p className="text-sm text-muted-foreground">{log.notes}</p>
+                            <p className="text-sm text-gray-950">{log.notes}</p>
                           )}
                           <p className="text-xs text-muted-foreground mt-2">
                             {format(parseISO(log.date), "EEEE, MMMM d, yyyy")}

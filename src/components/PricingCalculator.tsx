@@ -140,7 +140,7 @@ export function PricingCalculator() {
           <Calculator className="h-5 w-5 text-primary" />
           Pricing Calculator
         </CardTitle>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Estimate costs based on your team size and feature needs
         </p>
       </CardHeader>
@@ -270,7 +270,7 @@ export function PricingCalculator() {
                 )}
               </div>
               {isAnnual && currentPrice > 0 && (
-                <p className="text-sm text-muted-foreground mt-2">
+                <p className="text-sm text-gray-950 mt-2">
                   Billed annually (${currentPrice * 12}/year)
                 </p>
               )}

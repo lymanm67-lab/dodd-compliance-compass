@@ -67,7 +67,7 @@ export function SeatLimitBanner({
                     {currentSeats}/{includedSeats} used
                   </Badge>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   {isAtLimit ? (
                     <>You've reached your included seats. Add more for <strong>${SEAT_CONFIG.pricePerSeat}/seat/month</strong>.</>
                   ) : (

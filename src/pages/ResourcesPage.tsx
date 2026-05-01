@@ -501,19 +501,19 @@ export default function ResourcesPage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                   <div className="text-center p-4 rounded-lg bg-blue-500/10">
                     <div className="text-2xl font-bold text-blue-600">0</div>
-                    <div className="text-sm text-muted-foreground">Upcoming</div>
+                    <div className="text-sm text-gray-950">Upcoming</div>
                   </div>
                   <div className="text-center p-4 rounded-lg bg-green-500/10">
                     <div className="text-2xl font-bold text-green-600">0</div>
-                    <div className="text-sm text-muted-foreground">Effective</div>
+                    <div className="text-sm text-gray-950">Effective</div>
                   </div>
                   <div className="text-center p-4 rounded-lg bg-amber-500/10">
                     <div className="text-2xl font-bold text-amber-600">0</div>
-                    <div className="text-sm text-muted-foreground">High Priority</div>
+                    <div className="text-sm text-gray-950">High Priority</div>
                   </div>
                   <div className="text-center p-4 rounded-lg bg-muted">
                     <div className="text-2xl font-bold">0</div>
-                    <div className="text-sm text-muted-foreground">Total</div>
+                    <div className="text-sm text-gray-950">Total</div>
                   </div>
                 </div>
 
@@ -585,7 +585,7 @@ export default function ResourcesPage() {
                         <div className={`w-3 h-12 rounded-full ${category.color}`} />
                         <div>
                           <h3 className="font-semibold">{category.name}</h3>
-                          <p className="text-sm text-muted-foreground">{category.count} forms</p>
+                          <p className="text-sm text-gray-950">{category.count} forms</p>
                         </div>
                       </div>
                     </CardContent>
@@ -657,7 +657,7 @@ export default function ResourcesPage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-muted-foreground mb-4">{resource.description}</p>
+                      <p className="text-sm text-gray-950 mb-4">{resource.description}</p>
                       <IframeLinkViewer
                         url={resource.url}
                         title={resource.title}
@@ -704,7 +704,7 @@ export default function ResourcesPage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-muted-foreground mb-4">{program.description}</p>
+                      <p className="text-sm text-gray-950 mb-4">{program.description}</p>
                       
                       {program.examples && program.examples.length > 0 && (
                         <div className="mb-4">
@@ -745,7 +745,7 @@ export default function ResourcesPage() {
                     <h3 className="font-semibold text-foreground mb-1">
                       Explore All DODD Programs
                     </h3>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Visit the official DODD Programs & Initiatives page for the complete list
                     </p>
                   </div>
@@ -785,7 +785,7 @@ export default function ResourcesPage() {
                           </div>
                           <div>
                             <h3 className="font-semibold text-foreground">{rule.title}</h3>
-                            <p className="text-sm text-muted-foreground mt-1">{rule.description}</p>
+                            <p className="text-sm text-gray-950 mt-1">{rule.description}</p>
                           </div>
                         </div>
                       </AccordionTrigger>
@@ -795,7 +795,7 @@ export default function ResourcesPage() {
                             <h4 className="font-medium text-sm text-foreground mb-2">Key Requirements:</h4>
                             <ul className="space-y-2">
                               {rule.keyPoints.map((point, idx) => (
-                                <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                <li key={idx} className="flex items-start gap-2 text-sm text-gray-950">
                                   <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                                   {point}
                                 </li>
@@ -853,7 +853,7 @@ export default function ResourcesPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">
+                  <p className="text-sm text-gray-950 mb-4">
                     Empathy training helps staff understand the experiences of individuals with developmental disabilities, 
                     improving care quality and reducing incidents. Look for training events marked with the 💗 Empathy badge above.
                   </p>
@@ -878,7 +878,7 @@ export default function ResourcesPage() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm text-muted-foreground mb-4">{resource.description}</p>
+                      <p className="text-sm text-gray-950 mb-4">{resource.description}</p>
                       <IframeLinkViewer
                         url={resource.url}
                         title={resource.title}
@@ -903,7 +903,7 @@ export default function ResourcesPage() {
                       <h3 className="font-semibold text-foreground mb-2">
                         Training Requirements Matrix
                       </h3>
-                      <p className="text-sm text-muted-foreground mb-4">
+                      <p className="text-sm text-gray-950 mb-4">
                         View position-based training requirements, identify compliance gaps, 
                         and generate training reports for surveyors.
                       </p>
@@ -928,7 +928,7 @@ export default function ResourcesPage() {
                       <h3 className="font-semibold text-foreground mb-2">
                         Track Staff Training with FDC SCALE
                       </h3>
-                      <p className="text-sm text-muted-foreground mb-4">
+                      <p className="text-sm text-gray-950 mb-4">
                         Use our Certification Tracker to monitor staff training compliance, 
                         set up expiration alerts, and ensure your team stays certified.
                       </p>
@@ -965,7 +965,7 @@ export default function ResourcesPage() {
                     />
                   </div>
                   <div className="mt-4 flex items-center justify-between">
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       A curated collection of compliance training videos
                     </p>
                     <IframeLinkViewer
@@ -1084,7 +1084,7 @@ export default function ResourcesPage() {
                 <div className="space-y-4">
                   <Card className="bg-accent/5 border-accent/30">
                     <CardContent className="py-4">
-                      <p className="text-sm text-muted-foreground flex items-center gap-2">
+                      <p className="text-sm text-gray-950 flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 text-accent" />
                         Live data synced from official DODD and ORC sources. 
                         Click "Sync Latest" to update.
@@ -1166,7 +1166,7 @@ export default function ResourcesPage() {
               </div>
               <div>
                 <h2 className="font-display text-2xl font-bold text-foreground">Industry Insights</h2>
-                <p className="text-sm text-muted-foreground">Data from Ohio DODD provider surveys</p>
+                <p className="text-sm text-gray-950">Data from Ohio DODD provider surveys</p>
               </div>
             </div>
             <SurveyResultsSection />

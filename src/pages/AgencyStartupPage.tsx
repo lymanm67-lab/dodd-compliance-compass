@@ -678,7 +678,7 @@ export default function AgencyStartupPage() {
               <Rocket className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
               <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">Start Your Agency</h1>
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-gray-950">
               Guide to launching your HCBS provider agency
             </p>
           </div>
@@ -686,7 +686,7 @@ export default function AgencyStartupPage() {
             {user && (
               <>
                 <div className="text-right">
-                  <div className="text-sm text-muted-foreground">Overall Progress</div>
+                  <div className="text-sm text-gray-950">Overall Progress</div>
                   <div className="text-2xl font-bold">{totalProgress()}%</div>
                 </div>
                 <div className="w-24">
@@ -741,7 +741,7 @@ export default function AgencyStartupPage() {
                 <Sparkles className="h-5 w-5 text-primary" />
                 <div>
                   <p className="font-medium">Preview Mode</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Upgrade to Agency tier to access full content, progress tracking, and resources
                   </p>
                 </div>
@@ -775,7 +775,7 @@ export default function AgencyStartupPage() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold mb-1">Provider Type Quiz</h3>
-                      <p className="text-sm text-muted-foreground mb-3">
+                      <p className="text-sm text-gray-950 mb-3">
                         Discover which provider model is right for your goals
                       </p>
                       <Button asChild size="sm" variant="outline">
@@ -797,7 +797,7 @@ export default function AgencyStartupPage() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold mb-1">Startup Cost Calculator</h3>
-                      <p className="text-sm text-muted-foreground mb-3">
+                      <p className="text-sm text-gray-950 mb-3">
                         Estimate initial investment for different provider models
                       </p>
                       <Button asChild size="sm" variant="outline">
@@ -819,7 +819,7 @@ export default function AgencyStartupPage() {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold mb-1">Explore Provider Types</h3>
-                      <p className="text-sm text-muted-foreground mb-3">
+                      <p className="text-sm text-gray-950 mb-3">
                         Compare 10 HCBS provider models and their requirements
                       </p>
                       <Button asChild size="sm" variant="outline">
@@ -1119,7 +1119,7 @@ export default function AgencyStartupPage() {
                               </div>
                               <div>
                                 <div className="font-medium">{step.title}</div>
-                                <div className="text-sm text-muted-foreground">{step.description}</div>
+                                <div className="text-sm text-gray-950">{step.description}</div>
                               </div>
                             </div>
                           </AccordionTrigger>
@@ -1137,7 +1137,7 @@ export default function AgencyStartupPage() {
                                   </div>
                                   <ul className="space-y-2">
                                     {step.tips.map((tip, i) => (
-                                      <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                      <li key={i} className="flex items-start gap-2 text-sm text-gray-950">
                                         <ChevronRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                                         {tip}
                                       </li>

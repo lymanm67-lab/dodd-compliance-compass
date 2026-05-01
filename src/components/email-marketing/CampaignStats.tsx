@@ -38,25 +38,25 @@ export function CampaignStats({ campaign, onBack }: CampaignStatsProps) {
         <Card>
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold text-primary">{campaign.total_sent}</div>
-            <div className="text-sm text-muted-foreground">Sent</div>
+            <div className="text-sm text-gray-950">Sent</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold text-green-500">{openRate}%</div>
-            <div className="text-sm text-muted-foreground">Open Rate</div>
+            <div className="text-sm text-gray-950">Open Rate</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold text-blue-500">{clickRate}%</div>
-            <div className="text-sm text-muted-foreground">Click Rate</div>
+            <div className="text-sm text-gray-950">Click Rate</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6 text-center">
             <div className="text-2xl font-bold text-destructive">{bounceRate}%</div>
-            <div className="text-sm text-muted-foreground">Bounce Rate</div>
+            <div className="text-sm text-gray-950">Bounce Rate</div>
           </CardContent>
         </Card>
       </div>

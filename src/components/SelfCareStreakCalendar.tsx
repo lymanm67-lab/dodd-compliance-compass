@@ -241,7 +241,7 @@ export function SelfCareStreakCalendar({
                 <Flame className="w-5 h-5 text-orange-600" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Current Streak</p>
+                <p className="text-sm text-gray-950">Current Streak</p>
                 <p className="text-2xl font-bold text-orange-600">{currentStreak} days</p>
               </div>
             </div>
@@ -255,7 +255,7 @@ export function SelfCareStreakCalendar({
                 <Trophy className="w-5 h-5 text-purple-600" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Longest Streak</p>
+                <p className="text-sm text-gray-950">Longest Streak</p>
                 <p className="text-2xl font-bold text-purple-600">{longestStreak} days</p>
               </div>
             </div>
@@ -269,7 +269,7 @@ export function SelfCareStreakCalendar({
                 <Award className="w-5 h-5 text-green-600" />
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Total Check-ins</p>
+                <p className="text-sm text-gray-950">Total Check-ins</p>
                 <p className="text-2xl font-bold text-green-600">{entries.length}</p>
               </div>
             </div>

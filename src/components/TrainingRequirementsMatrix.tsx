@@ -326,7 +326,7 @@ export function TrainingRequirementsMatrix({ onGenerateReport, refreshKey }: Pro
                         <div className="flex items-start justify-between mb-3">
                           <div>
                             <h4 className="font-medium">{gap.staffName}</h4>
-                            <p className="text-sm text-muted-foreground">{gap.position}</p>
+                            <p className="text-sm text-gray-950">{gap.position}</p>
                           </div>
                           <div className="flex items-center gap-2">
                             {getRiskBadge(gap.riskLevel)}

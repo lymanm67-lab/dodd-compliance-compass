@@ -206,7 +206,7 @@ export function RuleComparisonTool() {
       <CardContent className="space-y-6">
         {Object.entries(groupedByCategory).map(([category, changes]) => (
           <div key={category} className="space-y-3">
-            <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">
+            <h4 className="font-semibold text-sm text-gray-950 uppercase tracking-wider">
               {category} ({changes.length})
             </h4>
             {changes.map((change) => {
@@ -257,7 +257,7 @@ export function RuleComparisonTool() {
                             <MinusCircle className="w-4 h-4" />
                             Previous Language
                           </p>
-                          <p className="text-sm text-muted-foreground italic">{change.old_text}</p>
+                          <p className="text-sm text-gray-950 italic">{change.old_text}</p>
                         </div>
                         <div className="p-3 rounded-lg bg-accent/10 border border-accent/30">
                           <p className="text-sm font-medium text-accent mb-2 flex items-center gap-2">

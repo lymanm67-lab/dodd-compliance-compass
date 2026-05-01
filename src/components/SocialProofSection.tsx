@@ -43,7 +43,7 @@ export function SocialProofSection() {
               <div className="text-3xl md:text-4xl font-display font-bold text-primary mb-1">
                 {stat.value}
               </div>
-              <div className="text-sm text-muted-foreground font-medium">
+              <div className="text-sm text-gray-950 font-medium">
                 {stat.label}
               </div>
             </div>
@@ -83,7 +83,7 @@ export function SocialProofSection() {
                 
                 <div className="border-t border-border pt-4">
                   <p className="font-semibold text-foreground">{testimonial.author}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                  <p className="text-sm text-gray-950">{testimonial.role}</p>
                   <p className="text-xs text-muted-foreground">{testimonial.location}</p>
                 </div>
               </CardContent>
@@ -93,7 +93,7 @@ export function SocialProofSection() {
 
         {/* Trust Badges */}
         <div className="mt-12 text-center">
-          <p className="text-sm text-muted-foreground mb-4">Built for compliance excellence</p>
+          <p className="text-sm text-gray-950 mb-4">Built for compliance excellence</p>
           <div className="flex flex-wrap justify-center gap-6 items-center opacity-60">
             <div className="flex items-center gap-2 text-foreground font-semibold">
               <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">

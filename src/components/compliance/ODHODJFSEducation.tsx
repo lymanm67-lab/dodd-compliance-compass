@@ -307,7 +307,7 @@ export function ODHODJFSEducation() {
           </TabsContent>
           
           <TabsContent value="pitfalls" className="space-y-3">
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-gray-950 mb-4">
               Common mistakes that lead to compliance issues, claim denials, and survey deficiencies.
             </p>
             
@@ -425,7 +425,7 @@ export function ODHODJFSEducation() {
           </TabsContent>
           
           <TabsContent value="tools" className="space-y-3">
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-gray-950 mb-4">
               Essential Ohio portals and tools for home health compliance.
             </p>
             

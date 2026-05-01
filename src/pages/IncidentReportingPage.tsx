@@ -31,7 +31,7 @@ export default function IncidentReportingPage() {
                 <AlertTriangle className="h-6 w-6 sm:h-8 sm:w-8 text-orange-500 flex-shrink-0" />
                 MUI Reporting
               </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              <p className="text-xs sm:text-sm text-gray-950 mt-1">
                 Step-by-step MUI workflow per Ohio DODD
               </p>
               <div className="mt-3 flex justify-center sm:justify-start">

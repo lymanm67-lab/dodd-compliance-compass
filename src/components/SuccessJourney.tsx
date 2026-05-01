@@ -278,7 +278,7 @@ export function SuccessJourney({
                 <Trophy className="h-4 w-4 sm:h-5 sm:w-5 text-accent shrink-0" />
                 Your Path to Audit Success
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
+              <p className="text-xs sm:text-sm text-gray-950 whitespace-nowrap">
                 Your roadmap to compliance
               </p>
             </div>

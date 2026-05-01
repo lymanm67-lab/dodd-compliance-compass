@@ -185,7 +185,7 @@ function ROICalculator() {
             <p className="text-3xl font-display font-bold text-foreground">
               {savedHours.toLocaleString()}
             </p>
-            <p className="text-sm text-muted-foreground">Hours saved per year</p>
+            <p className="text-sm text-gray-950">Hours saved per year</p>
           </motion.div>
           
           <motion.div 
@@ -197,7 +197,7 @@ function ROICalculator() {
             <p className="text-3xl font-display font-bold text-foreground">
               ${savedMoney.toLocaleString()}
             </p>
-            <p className="text-sm text-muted-foreground">Labor cost savings</p>
+            <p className="text-sm text-gray-950">Labor cost savings</p>
           </motion.div>
           
           <motion.div 
@@ -209,7 +209,7 @@ function ROICalculator() {
             <p className="text-3xl font-display font-bold text-[hsl(var(--traffic-green))]">
               ${netSavings.toLocaleString()}
             </p>
-            <p className="text-sm text-muted-foreground">Net annual savings</p>
+            <p className="text-sm text-gray-950">Net annual savings</p>
           </motion.div>
           
           <motion.div 
@@ -227,7 +227,7 @@ function ROICalculator() {
       </div>
       
       <div className="mt-8 pt-6 border-t border-border/30 text-center">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           *Calculations based on ${hourlyRate}/hour average admin rate and 60% time savings from automated compliance tracking.
         </p>
       </div>
@@ -339,7 +339,7 @@ export function PricingSection() {
           </p>
           
           {/* Seat pricing note */}
-          <p className="text-sm text-muted-foreground max-w-2xl mx-auto mb-8 bg-muted/50 rounded-lg px-4 py-2 inline-block">
+          <p className="text-sm text-gray-950 max-w-2xl mx-auto mb-8 bg-muted/50 rounded-lg px-4 py-2 inline-block">
             <strong>Team Management:</strong> Agency & Enterprise include 5 seats. Additional seats: <strong>$25/seat/month</strong>
           </p>
           
@@ -599,7 +599,7 @@ export function PricingSection() {
             <Building2 className="h-5 w-5 text-primary" />
             <h3 className="font-display font-bold text-foreground">Need a Custom Solution?</h3>
           </div>
-          <p className="text-sm text-muted-foreground mb-4">
+          <p className="text-sm text-gray-950 mb-4">
             Have unique requirements? We offer custom onboarding, dedicated support, and tailored configurations for large organizations.
           </p>
           <Button variant="outline" className="gap-2" onClick={scrollToContact}>
@@ -608,10 +608,10 @@ export function PricingSection() {
         </motion.div>
 
         <div className="mt-8 text-center space-y-2">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             All plans include a <strong>15-day free trial</strong> with card required. Cancel anytime.
           </p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>20% with annual billing</strong>.
           </p>
           <p className="text-sm font-medium text-accent">

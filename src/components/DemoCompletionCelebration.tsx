@@ -135,7 +135,7 @@ export function DemoCompletionCelebration({
               <CheckCircle2 className="h-5 w-5 text-green-500" />
               <span className="font-semibold">Demo Tour Complete</span>
             </div>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-gray-950">
               You've visited {pagesVisited.length} of {totalPages} key pages
             </p>
             <div className="flex flex-wrap gap-1 justify-center mt-3">
@@ -147,7 +147,7 @@ export function DemoCompletionCelebration({
             </div>
           </div>
 
-          <div className="text-sm text-muted-foreground">
+          <div className="text-sm text-gray-950">
             <p className="font-medium text-foreground mb-1">What's Next?</p>
             <p>Ready to see how your agency really stacks up? Take a real FocusOS Snapshot!</p>
           </div>

@@ -294,7 +294,7 @@ export function LegalDocumentTemplates() {
           Legal Document Templates
           <Badge variant="secondary" className="ml-2">Agency</Badge>
         </CardTitle>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Customizable templates for agency sale and transition documentation
         </p>
       </CardHeader>
@@ -336,7 +336,7 @@ export function LegalDocumentTemplates() {
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1">
+                        <p className="text-sm text-gray-950 mt-1">
                           {template.description}
                         </p>
                       </div>

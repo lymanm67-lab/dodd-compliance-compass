@@ -110,7 +110,7 @@ export default function WorkspaceHubPage() {
               <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-cyan-400 via-sky-400 to-teal-400 bg-clip-text text-transparent">
                 Workspace
               </h1>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-gray-950 mt-1">
                 Daily tools for scheduling, documents & project management
               </p>
             </div>

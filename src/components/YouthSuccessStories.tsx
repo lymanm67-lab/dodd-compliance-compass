@@ -271,7 +271,7 @@ export function YouthSuccessStories() {
                           </Badge>
                         </div>
                         <h4 className="font-semibold">{story.title}</h4>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm text-gray-950">
                           {story.county} County • Age {story.age} • {story.duration}
                         </p>
                       </div>
@@ -324,7 +324,7 @@ export function YouthSuccessStories() {
         {/* Footer Note */}
         <div className="p-4 bg-muted/50 rounded-lg border text-center">
           <Heart className="h-6 w-6 mx-auto text-heart mb-2" />
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-gray-950">
             These anonymized stories represent real outcomes from Ohio youth housing programs. 
             Every young person's journey is unique, and success looks different for everyone.
           </p>

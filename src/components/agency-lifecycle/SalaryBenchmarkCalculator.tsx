@@ -207,7 +207,7 @@ export function SalaryBenchmarkCalculator() {
           </div>
         </CardHeader>
         <CardContent className="pt-0 pb-3 px-4">
-          <p className="text-sm text-muted-foreground mb-2">
+          <p className="text-sm text-gray-950 mb-2">
             See how your pay compares to Ohio market rates for each role.
           </p>
           <div className="bg-muted/50 border border-border rounded-lg p-2.5 mb-3 space-y-1.5">
@@ -434,7 +434,7 @@ export function SalaryBenchmarkCalculator() {
         <Card className="border-dashed">
           <CardContent className="py-8 text-center">
             <BarChart3 className="h-8 w-8 text-muted-foreground/40 mx-auto mb-2" />
-            <p className="text-sm text-muted-foreground">Select a provider type to benchmark your wages</p>
+            <p className="text-sm text-gray-950">Select a provider type to benchmark your wages</p>
           </CardContent>
         </Card>
       )}

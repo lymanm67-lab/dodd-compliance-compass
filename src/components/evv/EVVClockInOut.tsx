@@ -409,10 +409,10 @@ export function EVVClockInOut() {
                   <CheckCircle2 className="h-5 w-5 text-primary" />
                   <span className="font-medium">Visit In Progress</span>
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Service: {currentVisit?.service_type}
                 </p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-gray-950">
                   Started: {new Date(currentVisit?.actual_clock_in).toLocaleTimeString()}
                 </p>
                 <Badge variant="outline" className="mt-2">
@@ -459,7 +459,7 @@ export function EVVClockInOut() {
           <div className="space-y-4">
             <div className="p-4 rounded-lg bg-muted">
               <h4 className="font-medium mb-2">Ohio EVV Requirements</h4>
-              <ul className="text-sm text-muted-foreground space-y-1">
+              <ul className="text-sm text-gray-950 space-y-1">
                 <li>• GPS coordinates (preferred method)</li>
                 <li>• Manual address entry (when GPS unavailable)</li>
                 <li>• Telephony/IVR verification</li>
@@ -476,10 +476,10 @@ export function EVVClockInOut() {
                 </Badge>
                 {currentVisit.clock_in_latitude && (
                   <>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Lat: {currentVisit.clock_in_latitude?.toFixed(6)}
                     </p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-gray-950">
                       Lng: {currentVisit.clock_in_longitude?.toFixed(6)}
                     </p>
                   </>

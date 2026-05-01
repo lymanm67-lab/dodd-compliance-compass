@@ -75,7 +75,7 @@ export function PollInstructions() {
           <Monitor className="h-5 w-5 text-primary" />
           Scenario Playbook
         </h2>
-        <p className="text-sm text-muted-foreground mb-4">
+        <p className="text-sm text-gray-950 mb-4">
           Pre-built scenarios for common presentation moments. Each includes a ready-to-use question, timing advice, and presenter tips.
         </p>
 
@@ -92,7 +92,7 @@ export function PollInstructions() {
                 </div>
               </AccordionTrigger>
               <AccordionContent className="space-y-4 pb-4">
-                <p className="text-sm text-muted-foreground">{scenario.description}</p>
+                <p className="text-sm text-gray-950">{scenario.description}</p>
 
                 <div className="bg-muted/50 rounded-lg p-3">
                   <p className="text-xs font-medium text-muted-foreground mb-1">Suggested Question:</p>

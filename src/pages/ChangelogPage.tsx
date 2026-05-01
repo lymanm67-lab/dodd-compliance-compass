@@ -87,7 +87,7 @@ export default function ChangelogPage() {
                   <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                     What's New
                   </h1>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
+                  <p className="text-xs sm:text-sm text-gray-950">
                     Updates, fixes & improvements
                   </p>
                 </div>
@@ -95,12 +95,12 @@ export default function ChangelogPage() {
               
               <div className="flex flex-wrap items-center gap-4 mt-6">
                 <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30">
-                  <span className="text-sm text-muted-foreground">Current:</span>
+                  <span className="text-sm text-gray-950">Current:</span>
                   <Badge className="bg-primary text-primary-foreground font-mono">
                     v{APP_VERSION}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2 text-sm text-gray-950">
                   <Calendar className="h-4 w-4" />
                   <span>Last updated {BUILD_DATE}</span>
                 </div>
@@ -200,14 +200,14 @@ export default function ChangelogPage() {
               </div>
               <CardContent className="p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-gray-950">
                     <Rocket className="h-4 w-4" />
                     Version
                   </div>
                   <Badge variant="outline" className="font-mono">v{APP_VERSION}</Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-gray-950">
                     <Smartphone className="h-4 w-4" />
                     Platform
                   </div>
@@ -216,7 +216,7 @@ export default function ChangelogPage() {
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2 text-sm text-gray-950">
                     <Wifi className="h-4 w-4" />
                     Service Worker
                   </div>

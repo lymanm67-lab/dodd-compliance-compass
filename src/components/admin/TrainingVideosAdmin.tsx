@@ -287,7 +287,7 @@ export function TrainingVideosAdmin() {
           </div>
         )}
 
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-gray-950">
           Total: {videos.length} videos ({videos.filter((v) => v.is_featured).length} featured)
         </p>
       </CardContent>

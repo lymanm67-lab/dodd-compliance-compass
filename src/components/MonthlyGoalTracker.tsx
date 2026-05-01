@@ -176,7 +176,7 @@ export function MonthlyGoalTracker({ goals, onSaveGoals }: MonthlyGoalTrackerPro
             <span className="text-lg font-bold text-primary">{progressPercentage}%</span>
           </div>
           {totalGoals === 0 && (
-            <p className="text-sm text-muted-foreground mt-2">
+            <p className="text-sm text-gray-950 mt-2">
               Set your first goal for this month to start tracking progress!
             </p>
           )}
@@ -332,7 +332,7 @@ export function MonthlyGoalTracker({ goals, onSaveGoals }: MonthlyGoalTrackerPro
                     </div>
 
                     {goal.description && (
-                      <p className="text-sm text-muted-foreground mb-3">
+                      <p className="text-sm text-gray-950 mb-3">
                         {goal.description}
                       </p>
                     )}
@@ -389,7 +389,7 @@ export function MonthlyGoalTracker({ goals, onSaveGoals }: MonthlyGoalTrackerPro
             <CardContent className="p-8 text-center">
               <Target className="w-12 h-12 mx-auto text-muted-foreground/50 mb-4" />
               <h3 className="font-medium mb-2">No goals set for {format(new Date(), "MMMM")}</h3>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-gray-950 mb-4">
                 Setting monthly goals helps you track your leadership growth and self-care journey.
               </p>
               <Button onClick={() => setIsAddingGoal(true)} variant="outline" className="gap-2">

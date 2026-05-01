@@ -121,7 +121,7 @@ export function SurveyResultsSection() {
                   <p className="text-2xl md:text-3xl font-bold text-foreground mb-1">
                     {highlight.value}
                   </p>
-                  <p className="text-sm text-muted-foreground">{highlight.label}</p>
+                  <p className="text-sm text-gray-950">{highlight.label}</p>
                 </CardContent>
               </Card>
             </motion.div>
@@ -156,7 +156,7 @@ export function SurveyResultsSection() {
                         {metric.label}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-muted-foreground">
+                        <span className="text-sm text-gray-950">
                           {metric.score}/5
                         </span>
                         <span className="text-sm font-semibold text-primary">

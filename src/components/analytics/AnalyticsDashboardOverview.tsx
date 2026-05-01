@@ -118,7 +118,7 @@ export function AnalyticsDashboardOverview() {
                     About DSP Survey Analytics
                     <Info className="h-4 w-4 text-muted-foreground" />
                   </h3>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-gray-950">
                     Data-driven insights for Ohio I/DD providers
                   </p>
                 </div>

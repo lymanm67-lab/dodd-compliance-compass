@@ -63,7 +63,7 @@ export default function DocumentESignaturesPage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
+              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -86,7 +86,7 @@ export default function DocumentESignaturesPage() {
               <CardContent className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
                   <p className="font-medium">{doc.title}</p>
-                  <p className="text-sm text-muted-foreground">{doc.template} · Sent by {doc.sentBy}</p>
+                  <p className="text-sm text-gray-950">{doc.template} · Sent by {doc.sentBy}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   {doc.status === "completed" && (
@@ -121,7 +121,7 @@ export default function DocumentESignaturesPage() {
                   <div className="flex justify-between items-start">
                     <div>
                       <p className="font-medium">{t.name}</p>
-                      <p className="text-sm text-muted-foreground">{t.category} · {t.fields} fields</p>
+                      <p className="text-sm text-gray-950">{t.category} · {t.fields} fields</p>
                     </div>
                     <Badge variant="secondary">{t.category}</Badge>
                   </div>
@@ -167,7 +167,7 @@ export default function DocumentESignaturesPage() {
               </div>
               <div className="flex items-center gap-2">
                 <Input type="date" className="w-48" />
-                <Label className="text-sm text-muted-foreground">Signature deadline</Label>
+                <Label className="text-sm text-gray-950">Signature deadline</Label>
               </div>
               <Button className="gap-1" onClick={() => toast.success("Document sent for signature!")}>
                 <Send className="h-4 w-4" /> Send for Signature

@@ -49,7 +49,7 @@ export function StoryboardCreator({ onGenerate, generating, hasStoryboard, onRes
   if (hasStoryboard) {
     return (
       <div className="flex items-center justify-between p-4 rounded-lg border border-dashed border-primary/30 bg-primary/5">
-        <p className="text-sm text-muted-foreground">Storyboard active — edit scenes below or start fresh.</p>
+        <p className="text-sm text-gray-950">Storyboard active — edit scenes below or start fresh.</p>
         <Button variant="outline" size="sm" onClick={onReset}>
           <RotateCcw className="h-4 w-4 mr-1" /> New Storyboard
         </Button>
@@ -64,7 +64,7 @@ export function StoryboardCreator({ onGenerate, generating, hasStoryboard, onRes
           <Sparkles className="h-5 w-5 text-primary" />
           Create Your Video
         </h3>
-        <p className="text-sm text-muted-foreground">Describe your video idea and AI will generate a full multi-scene storyboard.</p>
+        <p className="text-sm text-gray-950">Describe your video idea and AI will generate a full multi-scene storyboard.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">

@@ -177,7 +177,7 @@ function TaskCard({ task, onStatusChange, isDemo }: { task: DigitalLaborTask; on
         <CollapsibleContent>
           <CardContent className="pt-0 pb-4 border-t">
             {task.description && (
-              <p className="text-sm text-muted-foreground mt-3 whitespace-pre-line">{task.description}</p>
+              <p className="text-sm text-gray-950 mt-3 whitespace-pre-line">{task.description}</p>
             )}
 
             {/* Draft Fix Section */}
