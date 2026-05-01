@@ -280,12 +280,17 @@ function PageLoader() {
 function SmartHome() {
   const { user, loading } = useAuth();
   const { isCompleted: isSetupCompleted, isLoading: isSetupLoading } = useAgencySetupCompletion();
-  
+  const { isPreviewMode } = usePreviewMode();
+
   if (loading || (user && isSetupLoading)) {
     return <PageLoader />;
   }
-  
+
   if (!user) {
+    // Allow public read-only walkthroughs of the dashboard via ?preview=1
+    if (isPreviewMode) {
+      return <CommandDashboard />;
+    }
     return <AuthPage />;
   }
 
@@ -293,7 +298,7 @@ function SmartHome() {
   if (!isSetupCompleted) {
     return <Navigate to="/welcome" replace />;
   }
-  
+
   return <CommandDashboard />;
 }
 
