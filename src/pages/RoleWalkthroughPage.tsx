@@ -1,14 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, BookOpen, PlayCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { getWalkthrough } from "@/data/roleWalkthroughs";
 import { useWalkthroughProgress } from "@/hooks/useWalkthroughProgress";
 import { SandboxTask } from "@/components/walkthroughs/SandboxTask";
+import { WalkthroughIntro } from "@/components/walkthroughs/WalkthroughIntro";
+import { ScenariosPanel } from "@/components/walkthroughs/ScenariosPanel";
+import { PitfallsPanel } from "@/components/walkthroughs/PitfallsPanel";
+import { ToolsPanel } from "@/components/walkthroughs/ToolsPanel";
+import { DemoModePanel } from "@/components/walkthroughs/DemoModePanel";
 import { SEOHead } from "@/components/SEOHead";
 
 export default function RoleWalkthroughPage() {
@@ -16,6 +22,19 @@ export default function RoleWalkthroughPage() {
   const wt = getWalkthrough(roleId);
   const { completedSteps, markStepComplete, isStepComplete, percentComplete } =
     useWalkthroughProgress(roleId);
+
+  // Show intro once per role per session
+  const [showIntro, setShowIntro] = useState(() => {
+    if (typeof window === "undefined") return true;
+    return sessionStorage.getItem(`walkthrough-intro-seen-${roleId}`) !== "1";
+  });
+
+  const handleIntroFinish = () => {
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem(`walkthrough-intro-seen-${roleId}`, "1");
+    }
+    setShowIntro(false);
+  };
 
   if (!wt) {
     return <Navigate to="/walkthroughs" replace />;
@@ -36,45 +55,87 @@ export default function RoleWalkthroughPage() {
           <ArrowLeft className="h-4 w-4 mr-1" /> All walkthroughs
         </Link>
 
-        <div className={`rounded-2xl bg-gradient-to-br ${wt.gradient} border-2 p-6 sm:p-8 mb-8`}>
-          <div className="flex items-center gap-3 mb-2">
-            <Icon className={`h-10 w-10 ${wt.accent}`} />
-            <Badge variant="outline">Walkthrough · {wt.durationMin} min</Badge>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold mb-1">{wt.role}</h1>
-          <p className="text-base sm:text-lg text-muted-foreground mb-4">{wt.tagline}</p>
-          <Progress value={pct} className="h-2" />
-          <p className="text-xs text-muted-foreground mt-2">{pct}% complete · jump to any step</p>
-        </div>
+        {showIntro ? (
+          <WalkthroughIntro walkthrough={wt} onFinish={handleIntroFinish} />
+        ) : (
+          <>
+            <div className={`rounded-2xl bg-gradient-to-br ${wt.gradient} border-2 p-6 sm:p-8 mb-6`}>
+              <div className="flex items-center gap-3 mb-2 flex-wrap">
+                <Icon className={`h-10 w-10 ${wt.accent}`} />
+                <Badge variant="outline">Walkthrough · {wt.durationMin} min</Badge>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowIntro(true)}
+                  className="ml-auto text-xs"
+                >
+                  <PlayCircle className="h-4 w-4 mr-1" /> Replay intro
+                </Button>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-bold mb-1">{wt.role}</h1>
+              <p className="text-base sm:text-lg text-muted-foreground mb-4">{wt.tagline}</p>
+              <Progress value={pct} className="h-2" />
+              <p className="text-xs text-muted-foreground mt-2">{pct}% complete · jump to any step</p>
+            </div>
 
-        <div className="space-y-4">
-          {wt.steps.map((step, idx) => {
-            const done = isStepComplete(wt.id, step.id);
-            return (
-              <StepCard
-                key={step.id}
-                idx={idx + 1}
-                step={step}
-                done={done}
-                onComplete={() => markStepComplete(wt.id, step.id)}
-              />
-            );
-          })}
-        </div>
+            <Tabs defaultValue="steps" className="w-full">
+              <TabsList className="w-full grid grid-cols-2 sm:grid-cols-5 h-auto">
+                <TabsTrigger value="steps">Steps</TabsTrigger>
+                <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
+                <TabsTrigger value="pitfalls">Pitfalls</TabsTrigger>
+                <TabsTrigger value="tools">Tools</TabsTrigger>
+                <TabsTrigger value="demo">Demo Mode</TabsTrigger>
+              </TabsList>
 
-        {completedSteps.length === wt.steps.length && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="mt-8 rounded-xl bg-emerald-50 border-2 border-emerald-200 p-6 text-center"
-          >
-            <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto mb-2" />
-            <h3 className="text-xl font-bold text-emerald-900">You finished the {wt.shortLabel} walkthrough.</h3>
-            <p className="text-sm text-emerald-800 mt-1 mb-4">Try another role or jump into the live app.</p>
-            <Link to="/walkthroughs">
-              <Button variant="default">Pick another role <ArrowRight className="h-4 w-4 ml-2" /></Button>
-            </Link>
-          </motion.div>
+              <TabsContent value="steps" className="mt-6">
+                <div className="space-y-4">
+                  {wt.steps.map((step, idx) => {
+                    const done = isStepComplete(wt.id, step.id);
+                    return (
+                      <StepCard
+                        key={step.id}
+                        idx={idx + 1}
+                        step={step}
+                        done={done}
+                        onComplete={() => markStepComplete(wt.id, step.id)}
+                      />
+                    );
+                  })}
+                </div>
+
+                {completedSteps.length === wt.steps.length && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="mt-8 rounded-xl bg-emerald-50 border-2 border-emerald-200 p-6 text-center"
+                  >
+                    <CheckCircle2 className="h-12 w-12 text-emerald-600 mx-auto mb-2" />
+                    <h3 className="text-xl font-bold text-emerald-900">You finished the {wt.shortLabel} walkthrough.</h3>
+                    <p className="text-sm text-emerald-800 mt-1 mb-4">Try another role or jump into the live app.</p>
+                    <Link to="/walkthroughs">
+                      <Button variant="default">Pick another role <ArrowRight className="h-4 w-4 ml-2" /></Button>
+                    </Link>
+                  </motion.div>
+                )}
+              </TabsContent>
+
+              <TabsContent value="scenarios" className="mt-6">
+                <ScenariosPanel scenarios={wt.scenarios} accent={wt.accent} />
+              </TabsContent>
+
+              <TabsContent value="pitfalls" className="mt-6">
+                <PitfallsPanel pitfalls={wt.pitfalls} accent={wt.accent} />
+              </TabsContent>
+
+              <TabsContent value="tools" className="mt-6">
+                <ToolsPanel tools={wt.tools} accent={wt.accent} />
+              </TabsContent>
+
+              <TabsContent value="demo" className="mt-6">
+                <DemoModePanel walkthrough={wt} />
+              </TabsContent>
+            </Tabs>
+          </>
         )}
       </main>
     </div>

@@ -2270,6 +2270,39 @@ export type Database = {
         }
         Relationships: []
       }
+      demo_walkthrough_records: {
+        Row: {
+          created_at: string
+          id: string
+          is_demo: boolean
+          payload: Json
+          record_type: string
+          updated_at: string
+          user_id: string
+          walkthrough_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          payload?: Json
+          record_type: string
+          updated_at?: string
+          user_id: string
+          walkthrough_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_demo?: boolean
+          payload?: Json
+          record_type?: string
+          updated_at?: string
+          user_id?: string
+          walkthrough_id?: string
+        }
+        Relationships: []
+      }
       digital_labor_audit_log: {
         Row: {
           action: string
