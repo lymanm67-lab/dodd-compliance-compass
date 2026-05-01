@@ -19,7 +19,12 @@ const ICONS: Record<string, any> = {
   Receipt, UserPlus, TrendingUp, ShieldCheck, Moon,
 };
 
-const STEP_DURATION_MS = 8000;
+// Fallback duration when muted (no narration to wait for)
+const MUTED_STEP_DURATION_MS = 12000;
+// Buffer added after narration ends before auto-advancing
+const POST_NARRATION_BUFFER_MS = 1500;
+// How long the +Extend button adds
+const EXTEND_MS = 10000;
 
 export default function DayInTheLifeDemoPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -33,10 +38,15 @@ export default function DayInTheLifeDemoPage() {
   const [muted, setMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [showNotes, setShowNotes] = useState(presenterMode);
+  const [autoAdvance, setAutoAdvance] = useState(true);
+  const [narrationDone, setNarrationDone] = useState(false);
+  const [extendCount, setExtendCount] = useState(0);
 
   const ttsRef = useRef<TTSPlayback | null>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const advanceTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef<number>(0);
+  const extendRef = useRef<number>(0);
 
   const step = dayInTheLifeSteps[currentStep];
   const Icon = ICONS[step.icon] ?? Sunrise;
@@ -51,10 +61,12 @@ export default function DayInTheLifeDemoPage() {
   const stopAudio = useCallback(() => { ttsRef.current?.stop(); ttsRef.current = null; }, []);
   const clearTimer = useCallback(() => {
     if (intervalRef.current) { clearInterval(intervalRef.current); intervalRef.current = null; }
+    if (advanceTimeoutRef.current) { clearTimeout(advanceTimeoutRef.current); advanceTimeoutRef.current = null; }
   }, []);
 
   const goToStep = useCallback((idx: number) => {
-    stopAudio(); clearTimer(); setProgress(0);
+    stopAudio(); clearTimer(); setProgress(0); setNarrationDone(false);
+    setExtendCount(0); extendRef.current = 0;
     setCurrentStep(Math.max(0, Math.min(idx, dayInTheLifeSteps.length - 1)));
   }, [stopAudio, clearTimer]);
 
@@ -65,21 +77,78 @@ export default function DayInTheLifeDemoPage() {
   const prev = useCallback(() => goToStep(currentStep - 1), [currentStep, goToStep]);
   const restart = useCallback(() => { goToStep(0); setIsPlaying(false); }, [goToStep]);
 
-  useEffect(() => {
-    if (!isPlaying) { stopAudio(); clearTimer(); return; }
-    if (!muted) {
-      speakWithElevenLabs(step.narration, {}).then((playback) => { ttsRef.current = playback; });
-    }
+  const extendSlide = useCallback(() => {
+    extendRef.current += EXTEND_MS;
+    setExtendCount((c) => c + 1);
+    setNarrationDone(false);
+    // Cancel any pending auto-advance — user wants more time
+    if (advanceTimeoutRef.current) { clearTimeout(advanceTimeoutRef.current); advanceTimeoutRef.current = null; }
+    // Restart progress window for the extension
     startTimeRef.current = Date.now();
     setProgress(0);
-    intervalRef.current = setInterval(() => {
-      const elapsed = Date.now() - startTimeRef.current;
-      const pct = Math.min(100, (elapsed / STEP_DURATION_MS) * 100);
-      setProgress(pct);
-      if (elapsed >= STEP_DURATION_MS) { clearTimer(); next(); }
-    }, 100);
+  }, []);
+
+  // Schedules auto-advance after narration ends (+ buffer + any extensions)
+  const scheduleAdvance = useCallback(() => {
+    if (!autoAdvance) return;
+    if (advanceTimeoutRef.current) clearTimeout(advanceTimeoutRef.current);
+    advanceTimeoutRef.current = setTimeout(() => {
+      next();
+    }, POST_NARRATION_BUFFER_MS + extendRef.current);
+  }, [autoAdvance, next]);
+
+  useEffect(() => {
+    if (!isPlaying) { stopAudio(); clearTimer(); return; }
+
+    setNarrationDone(false);
+    extendRef.current = 0;
+    setExtendCount(0);
+
+    if (!muted) {
+      // Wait for narration to finish, THEN schedule advance
+      speakWithElevenLabs(step.narration, {
+        onEnd: () => {
+          setNarrationDone(true);
+          setProgress(100);
+          scheduleAdvance();
+        },
+        onError: () => {
+          // If TTS fails, fall back to fixed timer behavior
+          setNarrationDone(true);
+          scheduleAdvance();
+        },
+      }).then((playback) => { ttsRef.current = playback; });
+
+      // Indeterminate progress while narrating (slow creep to 90%)
+      startTimeRef.current = Date.now();
+      setProgress(0);
+      intervalRef.current = setInterval(() => {
+        const elapsed = Date.now() - startTimeRef.current;
+        // Estimate ~150 wpm reading speed
+        const estDuration = Math.max(6000, (step.narration.split(" ").length / 150) * 60000);
+        const pct = Math.min(90, (elapsed / estDuration) * 90);
+        setProgress(pct);
+      }, 200);
+    } else {
+      // Muted: use fixed timer
+      startTimeRef.current = Date.now();
+      setProgress(0);
+      intervalRef.current = setInterval(() => {
+        const total = MUTED_STEP_DURATION_MS + extendRef.current;
+        const elapsed = Date.now() - startTimeRef.current;
+        const pct = Math.min(100, (elapsed / total) * 100);
+        setProgress(pct);
+        if (elapsed >= total) {
+          clearTimer();
+          setNarrationDone(true);
+          if (autoAdvance) next();
+        }
+      }, 100);
+    }
+
     return () => { stopAudio(); clearTimer(); };
   }, [isPlaying, currentStep, muted]);
+
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
