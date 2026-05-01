@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import {
+import { DemoDataBadge } from "@/components/DemoDataBadge";
   User, FileText, CalendarDays, Heart, Clock, Download,
   Send, CheckCircle, XCircle, Eye, DollarSign, Shield
 } from "lucide-react";
@@ -41,6 +42,7 @@ export default function EmployeePortalPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-6xl">
+      <DemoDataBadge className="mb-4" />
       <div>
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
           <User className="h-7 w-7 text-sky-400" /> Employee Self-Service

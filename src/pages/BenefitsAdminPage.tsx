@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 import {
+import { DemoDataBadge } from "@/components/DemoDataBadge";
   Heart, Users, DollarSign, CheckCircle, Clock, AlertTriangle,
   FileText, Settings, Shield, TrendingUp, Calendar
 } from "lucide-react";
@@ -37,6 +38,7 @@ export default function BenefitsAdminPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
+      <DemoDataBadge className="mb-4" />
       <div>
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
           <Heart className="h-7 w-7 text-rose-400" /> Benefits Administration

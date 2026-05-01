@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Award, Target, TrendingUp, Calendar, Plus, Star, MessageSquare, BarChart3, Users } from "lucide-react";
 import { toast } from "sonner";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 interface ReviewCycle {
   id: string;
@@ -65,6 +66,7 @@ export default function PerformanceReviewsPage() {
 
   return (
     <AppLayout>
+      <DemoDataBadge className="mb-4" />
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
