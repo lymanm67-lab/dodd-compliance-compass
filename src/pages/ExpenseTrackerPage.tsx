@@ -33,6 +33,8 @@ import { demoExpenses, demoExpenseSummary, demoExpenseCategories } from "@/data/
 import { toast } from "sonner";
 import { ExpenseTrackerTTSInstructions } from "@/components/ExpenseTrackerTTSInstructions";
 import { BudgetBuilder } from "@/components/expenses/BudgetBuilder";
+import { usePreviewMode } from "@/hooks/usePreviewMode";
+import { PreviewModeBanner } from "@/components/PreviewModeBanner";
 
 export default function ExpenseTrackerPage() {
   const { user, loading } = useAuth();
@@ -42,6 +44,7 @@ export default function ExpenseTrackerPage() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+  const { isPreviewMode } = usePreviewMode();
 
   const handleDemoToggle = (enabled: boolean) => {
     if (enabled) {
@@ -63,7 +66,7 @@ export default function ExpenseTrackerPage() {
   }
 
   // Allow access in demo mode without auth
-  if (!user && !isDemoMode) {
+  if (!user && !isDemoMode && !isPreviewMode) {
     return <Navigate to="/auth" replace />;
   }
 
@@ -99,6 +102,7 @@ export default function ExpenseTrackerPage() {
         url="/expenses"
       />
       <main className="container mx-auto px-4 py-8">
+        {isPreviewMode && <PreviewModeBanner />}
         {/* Demo Mode TTS Instructions */}
         <ExpenseTrackerTTSInstructions autoPlay={false} />
         

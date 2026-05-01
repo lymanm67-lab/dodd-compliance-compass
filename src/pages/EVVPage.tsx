@@ -19,17 +19,20 @@ import { EVVTTSInstructions } from "@/components/evv/EVVTTSInstructions";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { usePreviewMode } from "@/hooks/usePreviewMode";
+import { PreviewModeBanner } from "@/components/PreviewModeBanner";
 
 export default function EVVPage() {
   const { user, loading } = useAuth();
   const { isDemoMode } = useDemo();
+  const { isPreviewMode } = usePreviewMode();
   const [activeTab, setActiveTab] = useState("dashboard");
 
   if (loading) {
     return <AuthLoadingState variant="dashboard" />;
   }
 
-  if (!user) {
+  if (!user && !isPreviewMode) {
     return <Navigate to="/auth" replace />;
   }
 
@@ -42,6 +45,7 @@ export default function EVVPage() {
     <div className="min-h-screen bg-background">
       <DemoDataBadge className="mb-4" />
       <main className="container mx-auto px-4 py-8">
+        {isPreviewMode && <PreviewModeBanner />}
         <div className="mb-6 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
             <Clock className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />

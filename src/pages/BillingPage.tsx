@@ -41,17 +41,20 @@ const quickLinks = [
 
 import { colorMap } from "@/lib/colorMap";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { usePreviewMode } from "@/hooks/usePreviewMode";
+import { PreviewModeBanner } from "@/components/PreviewModeBanner";
 
 export default function BillingPage() {
   const { user, loading } = useAuth();
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
+  const { isPreviewMode } = usePreviewMode();
   const [activeTab, setActiveTab] = useState("dashboard");
 
   if (loading) {
     return <AuthLoadingState variant="dashboard" />;
   }
 
-  if (!user && !isDemoMode) {
+  if (!user && !isDemoMode && !isPreviewMode) {
     return <Navigate to="/auth" replace />;
   }
 
@@ -59,6 +62,7 @@ export default function BillingPage() {
     <div className="min-h-screen bg-background">
       <DemoDataBadge className="mb-4" />
       <main className="container mx-auto px-4 py-8 space-y-8">
+        {isPreviewMode && <PreviewModeBanner />}
 
         {/* ── Hero Header ── */}
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/10 via-blue-500/5 to-cyan-500/5 border border-primary/20 p-6 sm:p-8">
