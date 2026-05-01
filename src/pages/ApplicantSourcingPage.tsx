@@ -184,7 +184,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
 
       <div className="space-y-3">
         {leads.length === 0 && (
-          <Card className="p-8 text-center text-sm text-gray-950">
+          <Card className="rounded-lg border bg-card shadow-sm transition-all duration-300 hover:shadow-md p-8 text-center text-sm text-gray-50">
             No leads yet. Run a search above to source candidates.
           </Card>
         )}
