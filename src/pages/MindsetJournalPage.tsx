@@ -283,7 +283,7 @@ export default function MindsetJournalPage() {
               <BookOpen className="h-6 w-6 sm:h-8 sm:w-8 text-gold shrink-0" />
               Transformation Journal
             </h1>
-            <p className="text-xs sm:text-sm text-gray-950 mt-1">
+            <p className="text-xs sm:text-sm mt-1 text-gray-400">
               I CAN'T to I WILL
             </p>
           </div>

@@ -213,7 +213,7 @@ export default function LogsPage() {
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                 {pageTitle}
               </h1>
-              <p className="text-xs sm:text-sm text-gray-950 mt-1">
+              <p className="text-xs sm:text-sm mt-1 text-gray-400">
                 {pageSubtitle}
               </p>
             </div>

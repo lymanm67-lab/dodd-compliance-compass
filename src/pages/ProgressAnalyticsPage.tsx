@@ -205,7 +205,7 @@ export default function ProgressAnalyticsPage() {
               <TrendingUp className="h-6 w-6 sm:h-8 sm:w-8 text-gold shrink-0" />
               Progress Analytics
             </h1>
-            <p className="text-xs sm:text-sm text-gray-950 mt-1">
+            <p className="text-xs sm:text-sm mt-1 text-gray-400">
               Track your compliance journey
             </p>
           </div>

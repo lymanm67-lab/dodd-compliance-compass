@@ -210,7 +210,7 @@ export default function DODDChangesPage() {
               <FileText className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
               DODD Changes
             </h1>
-            <p className="text-xs sm:text-sm text-gray-950 mt-1">
+            <p className="text-xs sm:text-sm mt-1 text-gray-400">
               Regulatory updates and requirements
             </p>
           </div>
