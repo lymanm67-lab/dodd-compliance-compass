@@ -111,6 +111,9 @@ const HiringLifecycleDemoPage = lazy(() => import("./pages/HiringLifecycleDemoPa
 const DemosHubPage = lazy(() => import("./pages/DemosHubPage"));
 const RoleWalkthroughsHubPage = lazy(() => import("./pages/RoleWalkthroughsHubPage"));
 const RoleWalkthroughPage = lazy(() => import("./pages/RoleWalkthroughPage"));
+const LearnHubPage = lazy(() => import("./pages/LearnHubPage"));
+const CoachHubPage = lazy(() => import("./pages/CoachHubPage"));
+const CredentialsHubPage = lazy(() => import("./pages/CredentialsHubPage"));
 import { DemoProvider } from "./contexts/DemoContext";
 import { ProviderSelectionProvider } from "./contexts/ProviderSelectionContext";
 import { PresentationProvider } from "./contexts/PresentationContext";
@@ -419,6 +422,9 @@ function AnimatedRoutes() {
                 <Route path="/calendar" element={<ComplianceCalendarPage />} />
                 <Route path="/demo-training" element={<DemoTrainingPage />} />
                 <Route path="/demos" element={<DemosHubPage />} />
+                <Route path="/learn" element={<LearnHubPage />} />
+                <Route path="/coach" element={<CoachHubPage />} />
+                <Route path="/credentials" element={<CredentialsHubPage />} />
                 <Route path="/walkthroughs" element={<RoleWalkthroughsHubPage />} />
                 <Route path="/walkthroughs/:roleId" element={<RoleWalkthroughPage />} />
                 <Route path="/demo/day-in-the-life" element={<DayInTheLifeDemoPage />} />
