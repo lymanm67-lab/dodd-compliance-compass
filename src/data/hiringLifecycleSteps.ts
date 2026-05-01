@@ -24,6 +24,10 @@ const _rawSteps: DemoStep[] = [
     route: "/staffing-intelligence",
     icon: "Lightbulb",
     gradient: "from-orange-500 to-red-500",
+    policyRefs: [
+      { code: "OAC 5123-9-19", title: "DSP workforce planning & turnover reporting", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-19" },
+      { code: "OAC 5123-2-09", title: "Adequate staffing capacity for waiver services", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-09" },
+    ],
   },
   {
     id: "post-job",
@@ -35,6 +39,10 @@ const _rawSteps: DemoStep[] = [
     route: "/applicant-sourcing",
     icon: "Briefcase",
     gradient: "from-pink-500 to-rose-600",
+    policyRefs: [
+      { code: "EEOC Title VII", title: "Equal opportunity employment in job postings" },
+      { code: "ORC 4112", title: "Ohio civil rights & non-discrimination", url: "https://codes.ohio.gov/ohio-revised-code/chapter-4112" },
+    ],
   },
   {
     id: "review-applicants",
@@ -46,6 +54,10 @@ const _rawSteps: DemoStep[] = [
     route: "/applicant-sourcing",
     icon: "Search",
     gradient: "from-blue-500 to-indigo-600",
+    policyRefs: [
+      { code: "EEOC Uniform Guidelines", title: "Adverse impact & AI-assisted screening (29 CFR 1607)" },
+      { code: "OAC 5123-2-02", title: "Provider applicant qualification standards", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" },
+    ],
   },
   {
     id: "interview",
@@ -57,6 +69,10 @@ const _rawSteps: DemoStep[] = [
     route: "/scheduling",
     icon: "MessageSquare",
     gradient: "from-violet-500 to-purple-600",
+    policyRefs: [
+      { code: "EEOC Best Practices", title: "Structured interview consistency for fair hiring" },
+      { code: "ADA Title I", title: "Reasonable accommodation in interview scheduling" },
+    ],
   },
   {
     id: "background-check",
@@ -68,6 +84,11 @@ const _rawSteps: DemoStep[] = [
     route: "/applicant-sourcing",
     icon: "BadgeCheck",
     gradient: "from-emerald-500 to-green-600",
+    policyRefs: [
+      { code: "ORC 5123.081", title: "Mandatory DODD criminal records check", url: "https://codes.ohio.gov/ohio-revised-code/section-5123.081" },
+      { code: "OAC 5123:2-2-02", title: "BCI/FBI fingerprint check requirements", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123:2-2-02" },
+      { code: "FCRA 15 USC §1681", title: "Fair Credit Reporting Act — applicant disclosure & consent" },
+    ],
   },
   {
     id: "offer",
@@ -79,6 +100,10 @@ const _rawSteps: DemoStep[] = [
     route: "/applicant-sourcing",
     icon: "FileCheck",
     gradient: "from-amber-500 to-yellow-600",
+    policyRefs: [
+      { code: "ESIGN Act 15 USC §7001", title: "Federal e-signature legal validity" },
+      { code: "ORC 1306", title: "Ohio Uniform Electronic Transactions Act", url: "https://codes.ohio.gov/ohio-revised-code/chapter-1306" },
+    ],
   },
   {
     id: "onboarding-paperwork",
@@ -90,6 +115,11 @@ const _rawSteps: DemoStep[] = [
     route: "/paperwork-playbook",
     icon: "FileSignature",
     gradient: "from-cyan-500 to-sky-600",
+    policyRefs: [
+      { code: "USCIS Form I-9", title: "Federal employment eligibility verification (8 USC §1324a)" },
+      { code: "OAC 5123-2-02", title: "Abuser registry attestation requirement", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02" },
+      { code: "ORC 5123.52", title: "Ohio Abuser Registry check for DD providers", url: "https://codes.ohio.gov/ohio-revised-code/section-5123.52" },
+    ],
   },
   {
     id: "training",
@@ -101,6 +131,11 @@ const _rawSteps: DemoStep[] = [
     route: "/certifications",
     icon: "GraduationCap",
     gradient: "from-purple-500 to-fuchsia-600",
+    policyRefs: [
+      { code: "OAC 5123-2-09", title: "DSP initial & annual training requirements", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-09" },
+      { code: "OAC 5123-17-02", title: "MUI reporting training mandate", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-17-02" },
+      { code: "OAC 5123:2-2-01", title: "First Aid, CPR & required certifications", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123:2-2-01" },
+    ],
   },
   {
     id: "first-shift",
@@ -112,6 +147,10 @@ const _rawSteps: DemoStep[] = [
     route: "/scheduling",
     icon: "Rocket",
     gradient: "from-green-500 to-emerald-600",
+    policyRefs: [
+      { code: "21st Century Cures Act §12006", title: "Federal EVV mandate for first shift verification" },
+      { code: "OAC 5160-1-17.8", title: "Ohio EVV compliance — clock-in/out", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5160-1-17.8" },
+    ],
   },
   {
     id: "retention",
@@ -123,6 +162,11 @@ const _rawSteps: DemoStep[] = [
     route: "/hr-hub",
     icon: "Target",
     gradient: "from-red-500 to-rose-600",
+    policyRefs: [
+      { code: "OAC 5123-9-19", title: "DSP wage & turnover annual reporting (CY2024)", url: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-9-19" },
+      { code: "FLSA 29 CFR 778", title: "Overtime tracking & wage compression analysis" },
+      { code: "DODD Policy", title: "Workforce Stability & Quality Improvement Plan" },
+    ],
   },
 ];
 
