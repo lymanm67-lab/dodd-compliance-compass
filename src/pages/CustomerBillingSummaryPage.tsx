@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { CreditCard, Search, CheckCircle2, AlertCircle, Calendar, DollarSign } from "lucide-react";
+import { CreditCard, Search, CheckCircle2, AlertCircle, Calendar, DollarSign, FileText } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import ManualInvoiceSender from "@/components/admin/ManualInvoiceSender";
 import { toast } from "sonner";
 
 type Subscription = {
