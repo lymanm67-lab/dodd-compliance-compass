@@ -108,20 +108,6 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-sky-400",
     phase: "Start",
   },
-  {
-    label: "Ask DODD",
-    href: "/compliance#ask-dodd",
-    icon: Search,
-    iconColor: "text-rose-400",
-    phase: "Start",
-  },
-  {
-    label: "Waiver Levels Guide",
-    href: "/waiver-levels",
-    icon: BookOpen,
-    iconColor: "text-violet-400",
-    phase: "Start",
-  },
   // ── LEARN ──────────────────────────────────────────
   {
     label: "Learn & Grow",
@@ -133,6 +119,8 @@ export const navCategories: NavCategory[] = [
       { href: "/training-courses", label: "2. Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
       { href: "/forms-walkthrough", label: "3. Forms Walkthrough", icon: FileText, iconColor: "text-blue-400" },
       { href: "/coaching-portal", label: "4. Coaching Portal", icon: Award, iconColor: "text-amber-400" },
+      { href: "/waiver-levels", label: "5. Waiver Levels Guide", icon: BookOpen, iconColor: "text-violet-400" },
+      { href: "/compliance#ask-dodd", label: "6. Ask DODD", icon: Search, iconColor: "text-rose-400" },
     ],
   },
   // ── SUSTAIN ────────────────────────────────────────
@@ -142,53 +130,48 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-cyan-400",
     phase: "Sustain",
     items: [
-      // Compliance — regulatory foundation
-      { href: "/compliance", label: "1. Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
-      { href: "/digital-labor", label: "2. Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
-      { href: "/site-prep", label: "3. Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
+      // 1. Forms — daily electronic forms (most-used)
+      { href: "/operations/forms", label: "1.1 Forms Hub", icon: FileText, iconColor: "text-blue-400", group: "Forms" },
+      { href: "/ehr", label: "1.2 HPC Daily Log / ISP", icon: ClipboardList, iconColor: "text-blue-500", group: "Forms" },
+      { href: "/evv", label: "1.3 EVV Visit Verification", icon: ClipboardCheck, iconColor: "text-emerald-500", group: "Forms" },
+      { href: "/incident-reporting", label: "1.4 MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-500", group: "Forms" },
+      { href: "/poc-helper", label: "1.5 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Forms" },
+      { href: "/staff-onboarding", label: "1.6 Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
+      { href: "/certifications", label: "1.7 Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
 
-      // Finance
-      { href: "/billing", label: "1. Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Business" },
-      { href: "/payroll-processing", label: "2. Payroll Processing", icon: Wallet, iconColor: "text-green-400", tier: "professional", group: "Business" },
-      { href: "/expenses", label: "3. Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Business" },
-      { href: "/native-integrations", label: "4. Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Business" },
+      // 2. Compliance — regulatory foundation
+      { href: "/compliance", label: "2.1 Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
+      { href: "/digital-labor", label: "2.2 Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
+      { href: "/site-prep", label: "2.3 Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
 
-      // Forms — every electronic form staff & agency need
-      { href: "/operations/forms", label: "1. Forms Hub", icon: FileText, iconColor: "text-blue-400", group: "Forms" },
-      { href: "/ehr", label: "2. HPC Daily Log / ISP", icon: ClipboardList, iconColor: "text-blue-500", group: "Forms" },
-      { href: "/evv", label: "3. EVV Visit Verification", icon: ClipboardCheck, iconColor: "text-emerald-500", group: "Forms" },
-      { href: "/incident-reporting", label: "4. MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-500", group: "Forms" },
-      { href: "/poc-helper", label: "5. Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Forms" },
-      { href: "/staff-onboarding", label: "6. Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
-      { href: "/certifications", label: "7. Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
-      { href: "/forms-walkthrough", label: "8. Forms Walkthrough", icon: BookOpen, iconColor: "text-indigo-400", group: "Forms" },
+      // 3. Finance
+      { href: "/billing", label: "3.1 Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Finance" },
+      { href: "/payroll-processing", label: "3.2 Payroll Processing", icon: Wallet, iconColor: "text-green-400", tier: "professional", group: "Finance" },
+      { href: "/expenses", label: "3.3 Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Finance" },
+      { href: "/native-integrations", label: "3.4 Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Finance" },
 
-      // Daily Tools
-      { href: "/workspace", label: "1. Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Tools" },
+      // 4. Growth — strategy first, then execution
+      { href: "/workspace", label: "4.1 Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Growth" },
+      { href: "/leadership", label: "4.2 Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
+      { href: "/sustaining-agency", label: "4.3 Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
+      { href: "/client-acquisition", label: "4.4 Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
+      { href: "/outreach", label: "4.5 Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
+      { href: "/referral-management", label: "4.6 Referral CRM", icon: UserPlus, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
 
-      // Growth — strategy first, then execution
-      { href: "/leadership", label: "1. Leadership", icon: Compass, iconColor: "text-indigo-400", group: "Growth" },
-      { href: "/sustaining-agency", label: "2. Growth Playbook", icon: BarChart3, iconColor: "text-teal-400", group: "Growth" },
-      { href: "/client-acquisition", label: "3. Client Acquisition", icon: UserSearch, iconColor: "text-lime-500", tier: "growth", group: "Growth" },
-      { href: "/outreach", label: "4. Outreach Pipeline", icon: Mail, iconColor: "text-blue-400", tier: "growth", group: "Growth" },
-      { href: "/referral-management", label: "5. Referral CRM", icon: UserPlus, iconColor: "text-pink-400", tier: "growth", group: "Growth" },
+      // 5. Enterprise — overview first, then scaling tools
+      { href: "/executive-dashboard", label: "5.1 Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
+      { href: "/scheduling", label: "5.2 Scheduling", icon: Calendar, iconColor: "text-cyan-400", tier: "professional", group: "Enterprise" },
+      { href: "/multi-location", label: "5.3 Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
+      { href: "/report-builder", label: "5.4 Report Builder", icon: FileBarChart, iconColor: "text-sky-400", tier: "professional", group: "Enterprise" },
+      { href: "/route-optimization", label: "5.5 Route Optimization", icon: Navigation, iconColor: "text-green-400", tier: "professional", group: "Enterprise" },
+      { href: "/offline-management", label: "5.6 Offline Mode", icon: WifiOff, iconColor: "text-slate-400", group: "Enterprise" },
 
-      // Enterprise — overview first, then scaling tools
-      { href: "/executive-dashboard", label: "1. Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
-      { href: "/scheduling", label: "2. Scheduling", icon: Calendar, iconColor: "text-cyan-400", tier: "professional", group: "Enterprise" },
-      { href: "/multi-location", label: "3. Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
-      { href: "/report-builder", label: "4. Report Builder", icon: FileBarChart, iconColor: "text-sky-400", tier: "professional", group: "Enterprise" },
-      { href: "/route-optimization", label: "5. Route Optimization", icon: Navigation, iconColor: "text-green-400", tier: "professional", group: "Enterprise" },
-      { href: "/offline-management", label: "6. Offline Mode", icon: WifiOff, iconColor: "text-slate-400", group: "Enterprise" },
-
-      // HR moved to dedicated top-level group below.
-
-      // Expansion — multi-state & advanced
-      { href: "/multi-state", label: "1. Multi-State Hub", icon: Globe, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
-      { href: "/oasis-clinical", label: "2. OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
-      { href: "/security-compliance", label: "3. SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
-      { href: "/native-mobile", label: "4. Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
-      { href: "/marketplace", label: "5. Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
+      // 6. Expansion — multi-state & advanced
+      { href: "/multi-state", label: "6.1 Multi-State Hub", icon: Globe, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
+      { href: "/oasis-clinical", label: "6.2 OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
+      { href: "/security-compliance", label: "6.3 SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
+      { href: "/native-mobile", label: "6.4 Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
+      { href: "/marketplace", label: "6.5 Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
     ],
   },
   {
@@ -205,18 +188,23 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-purple-400",
     phase: "Sustain",
     items: [
-      { href: "/hr-lifecycle", label: "1. Hiring Lifecycle", icon: ClipboardList, iconColor: "text-sky-400", tier: "professional" },
-      { href: "/staffing-tools/applicant-sourcing", label: "2. Applicant Sourcing", icon: UserSearch, iconColor: "text-fuchsia-400", tier: "professional" },
-      { href: "/hr-hub", label: "3. HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional" },
-      { href: "/onboarding-workflows", label: "4. Onboarding Workflows", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional" },
-      { href: "/employee-records", label: "5. Employee Records", icon: Users, iconColor: "text-blue-400", tier: "growth" },
-      { href: "/employee-portal", label: "6. Employee Portal", icon: UserCheck, iconColor: "text-sky-400", tier: "growth" },
-      { href: "/performance-reviews", label: "7. Performance Reviews", icon: Award, iconColor: "text-amber-400", tier: "professional" },
-      { href: "/pto-management", label: "8. PTO & Leave", icon: Calendar, iconColor: "text-sky-400", tier: "growth" },
-      { href: "/benefits-admin", label: "9. Benefits Admin", icon: HeartPulse, iconColor: "text-rose-400", tier: "professional" },
-      { href: "/e-signatures", label: "10. E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional" },
-      { href: "/org-chart", label: "11. Org Chart", icon: Users, iconColor: "text-indigo-400", tier: "growth" },
-      { href: "https://www.focusoshr.com", label: "12. FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional" },
+      // 1. Hire — sourcing → onboarding
+      { href: "/hr-lifecycle", label: "1.1 Hiring Lifecycle", icon: ClipboardList, iconColor: "text-sky-400", tier: "professional", group: "Hire" },
+      { href: "/staffing-tools/applicant-sourcing", label: "1.2 Applicant Sourcing", icon: UserSearch, iconColor: "text-fuchsia-400", tier: "professional", group: "Hire" },
+      { href: "/onboarding-workflows", label: "1.3 Onboarding Workflows", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional", group: "Hire" },
+      { href: "/e-signatures", label: "1.4 E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional", group: "Hire" },
+
+      // 2. Manage — day-to-day people ops
+      { href: "/hr-hub", label: "2.1 HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Manage" },
+      { href: "/employee-records", label: "2.2 Employee Records", icon: Users, iconColor: "text-blue-400", tier: "growth", group: "Manage" },
+      { href: "/employee-portal", label: "2.3 Employee Portal", icon: UserCheck, iconColor: "text-sky-400", tier: "growth", group: "Manage" },
+      { href: "/org-chart", label: "2.4 Org Chart", icon: Users, iconColor: "text-indigo-400", tier: "growth", group: "Manage" },
+
+      // 3. Compensate & Develop
+      { href: "/pto-management", label: "3.1 PTO & Leave", icon: Calendar, iconColor: "text-sky-400", tier: "growth", group: "Compensate & Develop" },
+      { href: "/benefits-admin", label: "3.2 Benefits Admin", icon: HeartPulse, iconColor: "text-rose-400", tier: "professional", group: "Compensate & Develop" },
+      { href: "/performance-reviews", label: "3.3 Performance Reviews", icon: Award, iconColor: "text-amber-400", tier: "professional", group: "Compensate & Develop" },
+      { href: "https://www.focusoshr.com", label: "3.4 FocusOSHR™", icon: Briefcase, iconColor: "text-orange-400", tier: "professional", group: "Compensate & Develop" },
     ],
   },
   // ── EXIT ───────────────────────────────────────────
