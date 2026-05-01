@@ -43,9 +43,28 @@ export function WalkthroughIntro({ walkthrough, onFinish }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
 
-  // Speak current scene text via browser TTS
+  // Audio element for ElevenLabs (Sarah - warm female voice) narration
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
+
+  const stopAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.src = "";
+      audioRef.current = null;
+    }
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+  };
+
+  // Speak current scene via ElevenLabs welcome-tts (Sarah voice)
   useEffect(() => {
-    if (muted || typeof window === "undefined" || !window.speechSynthesis) return;
+    if (muted) {
+      stopAudio();
+      return;
+    }
     const text =
       scene === 0
         ? walkthrough.intro.hook
@@ -53,7 +72,7 @@ export function WalkthroughIntro({ walkthrough, onFinish }: Props) {
           ? walkthrough.intro.bullets[scene - 1]
           : walkthrough.intro.closer;
     if (!text) return;
-    // Spell out NMT-style acronyms with hyphens for natural TTS (per project rules)
+    // Spell out acronyms with hyphens for natural TTS (per project rules)
     const spoken = text
       .replace(/\bNMT\b/g, "N-M-T")
       .replace(/\bDODD\b/g, "D-O-D-D")
@@ -63,25 +82,40 @@ export function WalkthroughIntro({ walkthrough, onFinish }: Props) {
       .replace(/\bMUI\b/g, "M-U-I")
       .replace(/\bISP\b/g, "I-S-P")
       .replace(/\bIDD\b/g, "I-D-D");
-    const u = new SpeechSynthesisUtterance(spoken);
-    u.rate = 1.0;
-    u.pitch = 1.0;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-    return () => window.speechSynthesis.cancel();
+
+    let cancelled = false;
+    stopAudio();
+
+    (async () => {
+      try {
+        const { data, error } = await supabase.functions.invoke("welcome-tts", {
+          body: { text: spoken, voiceId: "EXAVITQu4vr4xnSDxMaL" }, // Sarah
+        });
+        if (cancelled || error || !data) return;
+        const blob = data instanceof Blob ? data : new Blob([data], { type: "audio/mpeg" });
+        const url = URL.createObjectURL(blob);
+        objectUrlRef.current = url;
+        const audio = new Audio(url);
+        audioRef.current = audio;
+        await audio.play().catch(() => {});
+      } catch (err) {
+        console.error("Walkthrough narration failed:", err);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      stopAudio();
+    };
   }, [scene, muted, walkthrough]);
 
-  // Cleanup TTS on unmount
+  // Cleanup on unmount
   useEffect(() => {
-    return () => {
-      if (typeof window !== "undefined" && window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-      }
-    };
+    return () => stopAudio();
   }, []);
 
   const handleSkip = () => {
-    if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
+    stopAudio();
     onFinish();
   };
 
