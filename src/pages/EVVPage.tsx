@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { EVVTTSInstructions } from "@/components/evv/EVVTTSInstructions";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 export default function EVVPage() {
   const { user, loading } = useAuth();
@@ -39,6 +40,7 @@ export default function EVVPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <DemoDataBadge className="mb-4" />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-6 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">

@@ -7,6 +7,7 @@ import { InPageUpgradeCTA } from "@/components/InPageUpgradeCTA";
 import { useSubscription } from "@/hooks/useSubscription";
 import { IncidentReportingTTSGuide } from "@/components/incident/IncidentReportingTTSGuide";
 import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
 
 export default function IncidentReportingPage() {
   const { hasFeatureAccess } = useSubscription();
@@ -14,6 +15,7 @@ export default function IncidentReportingPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <DemoDataBadge className="mb-4" />
       <main className="container px-4 py-6 max-w-7xl mx-auto">
         {/* Header */}
         <section className="mb-6">
