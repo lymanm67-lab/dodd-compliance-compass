@@ -95,7 +95,7 @@ export default function OnboardingWorkflowsPage() {
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-gray-950 mb-1">
+              <div className="flex items-center gap-2 text-sm text-gray-300 mb-1">
                 <c.icon className={`h-4 w-4 ${c.color}`} /> {c.label}
               </div>
               <div className="text-xl font-bold">{c.value}</div>
@@ -121,7 +121,7 @@ export default function OnboardingWorkflowsPage() {
                       <span className="font-semibold text-lg">{hire.name}</span>
                       <Badge variant="secondary">{hire.role}</Badge>
                     </div>
-                    <p className="text-sm text-gray-950">Start: {hire.startDate} · Manager: {hire.manager}</p>
+                    <p className="text-sm text-gray-300">Start: {hire.startDate} · Manager: {hire.manager}</p>
                   </div>
                   <div className="text-right space-y-1 min-w-[180px]">
                     <div className="flex items-center gap-2">
