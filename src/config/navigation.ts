@@ -110,19 +110,32 @@ export const navCategories: NavCategory[] = [
   },
   // ── LEARN ──────────────────────────────────────────
   {
-    label: "Learn & Grow",
+    label: "Learn",
+    href: "/learn",
     icon: GraduationCap,
     iconColor: "text-violet-400",
     phase: "Learn",
-    items: [
-      { href: "/demo-training", label: "1. Onboarding", icon: PlayCircle, iconColor: "text-green-400" },
-      { href: "/training-courses", label: "2. Training Courses", icon: GraduationCap, iconColor: "text-violet-400" },
-      { href: "/walkthroughs", label: "3. Walkthroughs (Roles & Forms)", icon: GraduationCap, iconColor: "text-emerald-400" },
-      { href: "/coaching-portal", label: "4. Coaching Portal", icon: Award, iconColor: "text-amber-400" },
-      { href: "/waiver-levels", label: "5. Waiver Levels Guide", icon: BookOpen, iconColor: "text-violet-400" },
-      { href: "/compliance#ask-dodd", label: "6. Ask DODD", icon: Search, iconColor: "text-rose-400" },
-      { href: "/demos", label: "7. Cinematic Demos", icon: PlayCircle, iconColor: "text-pink-400" },
-    ],
+  },
+  {
+    label: "Coach",
+    href: "/coach",
+    icon: Award,
+    iconColor: "text-amber-400",
+    phase: "Learn",
+  },
+  {
+    label: "Community",
+    href: "/community",
+    icon: Users,
+    iconColor: "text-pink-400",
+    phase: "Learn",
+  },
+  {
+    label: "Credentials",
+    href: "/credentials",
+    icon: Award,
+    iconColor: "text-yellow-400",
+    phase: "Learn",
   },
   // ── SUSTAIN ────────────────────────────────────────
   {
