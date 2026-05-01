@@ -1,3 +1,21 @@
+import img1 from "@/assets/day-life/sarah-01-morning.jpg";
+import img2 from "@/assets/day-life/sarah-02-staffing.jpg";
+import img3 from "@/assets/day-life/sarah-03-training.jpg";
+import img4 from "@/assets/day-life/sarah-04-incident.jpg";
+import img5 from "@/assets/day-life/sarah-05-careplan.jpg";
+import img6 from "@/assets/day-life/sarah-06-billing.jpg";
+import img7 from "@/assets/day-life/sarah-07-hiring.jpg";
+import img8 from "@/assets/day-life/sarah-08-financials.jpg";
+import img9 from "@/assets/day-life/sarah-09-audit.jpg";
+import img10 from "@/assets/day-life/sarah-10-endday.jpg";
+
+const STEP_IMAGES = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10];
+
+const ACCENTS = [
+  "#f97316", "#3b82f6", "#10b981", "#ef4444", "#a855f7",
+  "#22c55e", "#06b6d4", "#eab308", "#6366f1", "#ec4899",
+];
+
 export interface DemoStep {
   id: string;
   time: string;
@@ -8,9 +26,12 @@ export interface DemoStep {
   route: string;
   icon: string;
   gradient: string;
+  image?: string;
+  accent?: string;
+
 }
 
-export const dayInTheLifeSteps: DemoStep[] = [
+const _rawSteps: DemoStep[] = [
   {
     id: "morning-checkin",
     time: "7:00 AM",
@@ -142,3 +163,9 @@ export const dayInTheLifeSteps: DemoStep[] = [
     gradient: "from-slate-600 to-slate-800",
   },
 ];
+
+export const dayInTheLifeSteps: DemoStep[] = _rawSteps.map((s, i) => ({
+  ...s,
+  image: STEP_IMAGES[i],
+  accent: ACCENTS[i],
+}));
