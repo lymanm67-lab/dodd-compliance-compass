@@ -254,6 +254,30 @@ export default function OnboardingPage() {
             </div>
           </div>
 
+          {/* Role Walkthroughs Featured Banner */}
+          <Card
+            className="cursor-pointer hover:shadow-xl transition-all bg-gradient-to-br from-violet-500/10 via-fuchsia-500/5 to-orange-500/10 border-violet-500/30 group overflow-hidden"
+            onClick={() => navigate("/walkthroughs")}
+          >
+            <CardContent className="py-6 px-6 flex items-center gap-5">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white shadow-lg group-hover:scale-110 transition-transform shrink-0">
+                <PlayCircle className="w-7 h-7" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-1 flex-wrap">
+                  <h3 className="font-bold text-lg">Try a Role Walkthrough First</h3>
+                  <Badge className="bg-violet-500/20 text-violet-700 border-violet-500/30 hover:bg-violet-500/30">
+                    Recommended
+                  </Badge>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  See FocusOS through the eyes of an Owner, QA Lead, DSP, NMT Driver, Voc Hab Coach, or Day Services Lead — narrated tours with sandbox tasks. No setup required.
+                </p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-violet-500 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+            </CardContent>
+          </Card>
+
           {/* Action Cards */}
           <div className="grid gap-4 md:grid-cols-3">
             {/* Add New Profile */}
