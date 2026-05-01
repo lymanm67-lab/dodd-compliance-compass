@@ -78,9 +78,10 @@ function ApplicantSourcingInner() {
   useEffect(() => { loadLeads(); }, []);
 
   const filteredLeads = useMemo(() => {
-    if (stageFilter === "all") return leads;
-    return leads.filter((l) => l.lifecycle_stage === stageFilter);
-  }, [leads, stageFilter]);
+    const source = demoMode ? DEMO_LEADS : leads;
+    if (stageFilter === "all") return source;
+    return source.filter((l) => l.lifecycle_stage === stageFilter);
+  }, [leads, stageFilter, demoMode]);
 
   const handleSearch = async () => {
     if (!/^\d{5}$/.test(zip)) {
