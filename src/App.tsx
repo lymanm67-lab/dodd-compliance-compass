@@ -116,6 +116,7 @@ import { PresentationProvider } from "./contexts/PresentationContext";
 import { DemoUrlHandler } from "./components/DemoUrlHandler";
 import { DemoAutoEnablePrompt } from "./components/DemoAutoEnable";
 import { KeyboardShortcutsDialog } from "./components/DemoKeyboardShortcuts";
+import { usePreviewMode } from "./hooks/usePreviewMode";
 const InstallPage = lazy(() => import("./pages/InstallPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
@@ -280,12 +281,17 @@ function PageLoader() {
 function SmartHome() {
   const { user, loading } = useAuth();
   const { isCompleted: isSetupCompleted, isLoading: isSetupLoading } = useAgencySetupCompletion();
-  
+  const { isPreviewMode } = usePreviewMode();
+
   if (loading || (user && isSetupLoading)) {
     return <PageLoader />;
   }
-  
+
   if (!user) {
+    // Allow public read-only walkthroughs of the dashboard via ?preview=1
+    if (isPreviewMode) {
+      return <CommandDashboard />;
+    }
     return <AuthPage />;
   }
 
@@ -293,7 +299,7 @@ function SmartHome() {
   if (!isSetupCompleted) {
     return <Navigate to="/welcome" replace />;
   }
-  
+
   return <CommandDashboard />;
 }
 
