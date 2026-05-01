@@ -535,6 +535,7 @@ export type Database = {
         Row: {
           candidate_name: string | null
           certifications: string[] | null
+          checklist: Json
           contact_email: string | null
           contact_phone: string | null
           created_at: string
@@ -543,13 +544,16 @@ export type Database = {
           fit_score: number | null
           headline: string | null
           id: string
+          lifecycle_stage: string
           location: string | null
           outreach_notes: string | null
           outreach_status: string
+          role_key: string | null
           search_query: string | null
           search_zip: string | null
           source_site: string
           source_url: string
+          stage_notes: string | null
           tags: string[] | null
           updated_at: string
           years_experience: number | null
@@ -558,6 +562,7 @@ export type Database = {
         Insert: {
           candidate_name?: string | null
           certifications?: string[] | null
+          checklist?: Json
           contact_email?: string | null
           contact_phone?: string | null
           created_at?: string
@@ -566,13 +571,16 @@ export type Database = {
           fit_score?: number | null
           headline?: string | null
           id?: string
+          lifecycle_stage?: string
           location?: string | null
           outreach_notes?: string | null
           outreach_status?: string
+          role_key?: string | null
           search_query?: string | null
           search_zip?: string | null
           source_site: string
           source_url: string
+          stage_notes?: string | null
           tags?: string[] | null
           updated_at?: string
           years_experience?: number | null
@@ -581,6 +589,7 @@ export type Database = {
         Update: {
           candidate_name?: string | null
           certifications?: string[] | null
+          checklist?: Json
           contact_email?: string | null
           contact_phone?: string | null
           created_at?: string
@@ -589,13 +598,16 @@ export type Database = {
           fit_score?: number | null
           headline?: string | null
           id?: string
+          lifecycle_stage?: string
           location?: string | null
           outreach_notes?: string | null
           outreach_status?: string
+          role_key?: string | null
           search_query?: string | null
           search_zip?: string | null
           source_site?: string
           source_url?: string
+          stage_notes?: string | null
           tags?: string[] | null
           updated_at?: string
           years_experience?: number | null
