@@ -11,6 +11,11 @@ import img10 from "@/assets/day-life/sarah-10-endday.jpg";
 
 const STEP_IMAGES = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10];
 
+const ACCENTS = [
+  "#f97316", "#3b82f6", "#10b981", "#ef4444", "#a855f7",
+  "#22c55e", "#06b6d4", "#eab308", "#6366f1", "#ec4899",
+];
+
 export interface DemoStep {
   id: string;
   time: string;
