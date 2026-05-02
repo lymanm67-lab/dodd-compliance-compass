@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useTeams } from "@/hooks/useTeams";
-import { TOGGLEABLE_FEATURES } from "@/config/toggleableFeatures";
+import { TOGGLEABLE_FEATURES, isDefaultEnabled } from "@/config/toggleableFeatures";
 
 interface FeaturePref {
   feature_key: string;
