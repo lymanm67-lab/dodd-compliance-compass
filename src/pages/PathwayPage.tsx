@@ -32,6 +32,7 @@ type PhaseStep = {
   label: string;
   to: string;
   done: boolean;
+  description?: string;
 };
 
 type Phase = {
@@ -82,6 +83,7 @@ const resolveHrStepRoute = (s: { id: string; resumeTo?: string }) =>
 // query strings (e.g. ?tab=forms) are stripped before lookup.
 const KNOWN_ROUTES: ReadonlySet<string> = new Set([
   "/welcome",
+  "/provider-types",
   "/teams",
   "/snapshot",
   "/start-agency",
@@ -193,11 +195,12 @@ export default function PathwayPage() {
         icon: Rocket,
         accent: "text-emerald-500",
         steps: [
-          { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 || manualDone("start-startup") },
-          { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") || manualDone("start-welcome") },
-          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot") },
-          { id: "start-invite-team", label: "Invite Your Team", to: "/teams", done: manualDone("start-invite-team") },
-          { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited || manualDone("start-command") },
+          { id: "start-provider-type", label: "Choose Your Provider Type", to: "/provider-types", done: manualDone("start-provider-type"), description: "Pick your service line (Group Home, Home Health, NMT, ADS, etc.) so the whole app personalizes to you." },
+          { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 || manualDone("start-startup"), description: "Learn the journey: legal entity, DODD certification, Medicaid, insurance, and first hire." },
+          { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") || manualDone("start-welcome"), description: "Enter your agency profile, locations, services, and billing info to make FocusOS yours." },
+          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot"), description: "Get a baseline Survival Index — see strengths, gaps, and your audit-readiness score." },
+          { id: "start-invite-team", label: "Invite Your Team", to: "/teams", done: manualDone("start-invite-team"), description: "Bring staff into the workspace and assign roles (owner, QA lead, DSP, admin)." },
+          { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited || manualDone("start-command"), description: "Your daily home base: shifts, alerts, compliance status, and quick actions." },
         ],
       },
       {
@@ -512,7 +515,7 @@ export default function PathwayPage() {
                 <CollapsibleContent>
                   <CardContent>
                     <div className="grid sm:grid-cols-2 gap-2">
-                      {phase.steps.map((step) => (
+                      {phase.steps.map((step, stepIndex) => (
                         <Link
                           key={step.id}
                           to={step.to}
@@ -540,28 +543,44 @@ export default function PathwayPage() {
                             handleGuardedNav(step.to)(e);
                           }}
                           className={cn(
-                            "flex items-center justify-between gap-3 p-3 rounded-md border transition-colors group",
+                            "flex items-start justify-between gap-3 p-3 rounded-md border transition-colors group",
                             step.done
                               ? "bg-emerald-500/5 border-emerald-500/30 hover:bg-emerald-500/10"
                               : "bg-card border-border hover:bg-accent/40 hover:border-primary/40"
                           )}
                         >
-                          <div className="flex items-center gap-3 min-w-0">
-                            {step.done ? (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                            ) : (
-                              <Circle className="h-4 w-4 text-muted-foreground shrink-0" />
-                            )}
-                            <span
+                          <div className="flex items-start gap-3 min-w-0 flex-1">
+                            <div
                               className={cn(
-                                "text-sm font-medium truncate",
-                                step.done && "text-muted-foreground"
+                                "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+                                step.done
+                                  ? "bg-emerald-500/15 text-emerald-700"
+                                  : "bg-primary/10 text-primary"
                               )}
                             >
-                              {step.label}
-                            </span>
+                              {step.done ? (
+                                <CheckCircle2 className="h-3.5 w-3.5" />
+                              ) : (
+                                stepIndex + 1
+                              )}
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div
+                                className={cn(
+                                  "text-sm font-medium",
+                                  step.done && "text-muted-foreground"
+                                )}
+                              >
+                                {step.label}
+                              </div>
+                              {step.description && (
+                                <div className="text-xs text-muted-foreground mt-0.5 leading-snug">
+                                  {step.description}
+                                </div>
+                              )}
+                            </div>
                           </div>
-                          <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                         </Link>
                       ))}
                     </div>
