@@ -23,6 +23,8 @@ import {
   PlayCircle,
   ChevronDown,
   ChevronUp,
+  Plus,
+  Sparkles,
 } from "lucide-react";
 
 type PhaseStep = {
