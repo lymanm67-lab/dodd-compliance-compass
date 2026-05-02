@@ -82,6 +82,7 @@ const resolveHrStepRoute = (s: { id: string; resumeTo?: string }) =>
 // query strings (e.g. ?tab=forms) are stripped before lookup.
 const KNOWN_ROUTES: ReadonlySet<string> = new Set([
   "/welcome",
+  "/teams",
   "/snapshot",
   "/start-agency",
   "/command-center",
