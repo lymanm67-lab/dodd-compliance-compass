@@ -74,6 +74,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { format, parseISO } from "date-fns";
+import { CommandCenterWalkthroughBanner } from "@/components/dashboard/CommandCenterWalkthroughBanner";
 
 const iconMap: Record<string, React.ElementType> = {
   Structure: Building2,
@@ -309,6 +310,9 @@ export default function CommandDashboard() {
               </div>
             </div>
           </motion.div>
+
+          {/* First-visit walkthrough (replaces old Pathway "How to complete" block) */}
+          <CommandCenterWalkthroughBanner />
 
           {/* Demo banners */}
           <DemoModeActivationTip
