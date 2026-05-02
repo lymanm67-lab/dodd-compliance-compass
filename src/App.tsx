@@ -418,7 +418,8 @@ function AnimatedRoutes() {
                 <Route path="/analytics" element={<ProgressAnalyticsPage />} />
                 <Route path="/dsp-analytics" element={<AnalyticsDashboard />} />
                 <Route path="/resources" element={<ResourcesPage />} />
-                <Route path="/teams" element={<TeamsPage />} />
+                <Route path="/team" element={<Navigate to="/teams" replace />} />
+                <Route path="/teams/*" element={<TeamsPage />} />
                 <Route path="/calendar" element={<ComplianceCalendarPage />} />
                 <Route path="/demo-training" element={<DemoTrainingPage />} />
                 <Route path="/demos" element={<DemosHubPage />} />
