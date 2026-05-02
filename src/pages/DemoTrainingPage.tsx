@@ -299,6 +299,12 @@ export default function DemoTrainingPage() {
                 <p className="text-xs sm:text-sm text-primary-foreground/70">
                   Learn the platform in 7 steps — from setup to succession
                 </p>
+                <a
+                  href="/learn?tab=demos"
+                  className="inline-flex items-center gap-1.5 mt-2 text-xs sm:text-sm font-semibold text-white/95 hover:text-white underline-offset-4 hover:underline"
+                >
+                  ← Prefer to watch first? See the Cinematic Demos
+                </a>
               </div>
             </div>
 
