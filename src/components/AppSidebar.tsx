@@ -65,6 +65,7 @@ export function AppSidebar() {
   const location = useLocation();
   const { user, signOut, isAdmin } = useAuth();
   const { isDemoMode } = useDemo();
+  const { isFeatureEnabled } = useFeaturePreferences();
   const { isPresentationMode, isPageVisibleInPresentation, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
