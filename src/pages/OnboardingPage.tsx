@@ -34,6 +34,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Settings2 } from "lucide-react";
+import { WorkspaceSetupStep } from "@/components/getting-started/WorkspaceSetupStep";
 
 export default function OnboardingPage() {
   const navigate = useNavigate();
@@ -42,6 +44,10 @@ export default function OnboardingPage() {
   const [isRetake, setIsRetake] = useState(false);
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
   const [showAddConfirm, setShowAddConfirm] = useState(false);
+  const [workspaceDialogOpen, setWorkspaceDialogOpen] = useState(false);
+  const [workspaceConfigured, setWorkspaceConfigured] = useState(
+    () => typeof window !== "undefined" && localStorage.getItem("workspace-setup-complete") === "true"
+  );
 
   // Check if user has any completed profiles
   const hasCompletedSetup = profiles.length > 0;
@@ -158,6 +164,36 @@ export default function OnboardingPage() {
               <span>Listen to options</span>
             </button>
           </div>
+
+          {/* Customize Your Workspace */}
+          <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-accent/5">
+            <CardHeader className="pb-3">
+              <div className="flex items-start gap-3">
+                <div className="p-2 rounded-lg bg-primary/10">
+                  <Settings2 className="w-5 h-5 text-primary" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <CardTitle className="text-lg flex items-center gap-2 flex-wrap">
+                    Customize Your Workspace
+                    {workspaceConfigured && (
+                      <Badge variant="secondary" className="gap-1">
+                        <CheckCircle2 className="w-3 h-3" /> Configured
+                      </Badge>
+                    )}
+                  </CardTitle>
+                  <CardDescription>
+                    Pick your role to show only the tools you need. You can change this anytime in Profile → Features.
+                  </CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Button onClick={() => setWorkspaceDialogOpen(true)} className="gap-2">
+                <Sparkles className="w-4 h-4" />
+                {workspaceConfigured ? "Update preferences" : "Choose your role"}
+              </Button>
+            </CardContent>
+          </Card>
 
           {/* Profile Cards */}
           <div className="space-y-4">
@@ -368,6 +404,11 @@ export default function OnboardingPage() {
           </Card>
         </div>
       </div>
+      <WorkspaceSetupStep
+        open={workspaceDialogOpen}
+        onOpenChange={setWorkspaceDialogOpen}
+        onComplete={() => setWorkspaceConfigured(true)}
+      />
     </>
   );
 }
