@@ -85,14 +85,18 @@ export interface NavCategory {
 export const navCategories: NavCategory[] = [
   // ── START ──────────────────────────────────────────
   {
-    label: "My Pathway",
+    label: "Start Here",
+    href: "/pathway",
     icon: MapPin,
     iconColor: "text-primary",
     phase: "Start",
-    items: [
-      { href: "/pathway", label: "Start Here", icon: MapPin, iconColor: "text-primary" },
-      { href: "/snapshot", label: "FocusOS™ Snapshot", icon: Camera, iconColor: "text-emerald-400" },
-    ],
+  },
+  {
+    label: "FocusOS™ Snapshot",
+    href: "/snapshot",
+    icon: Camera,
+    iconColor: "text-emerald-400",
+    phase: "Start",
   },
   {
     label: "Command Center",
