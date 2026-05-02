@@ -195,11 +195,12 @@ export default function PathwayPage() {
         icon: Rocket,
         accent: "text-emerald-500",
         steps: [
-          { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 || manualDone("start-startup") },
-          { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") || manualDone("start-welcome") },
-          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot") },
-          { id: "start-invite-team", label: "Invite Your Team", to: "/teams", done: manualDone("start-invite-team") },
-          { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited || manualDone("start-command") },
+          { id: "start-provider-type", label: "Choose Your Provider Type", to: "/provider-types", done: manualDone("start-provider-type"), description: "Pick your service line (Group Home, Home Health, NMT, ADS, etc.) so the whole app personalizes to you." },
+          { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 || manualDone("start-startup"), description: "Learn the journey: legal entity, DODD certification, Medicaid, insurance, and first hire." },
+          { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") || manualDone("start-welcome"), description: "Enter your agency profile, locations, services, and billing info to make FocusOS yours." },
+          { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot"), description: "Get a baseline Survival Index — see strengths, gaps, and your audit-readiness score." },
+          { id: "start-invite-team", label: "Invite Your Team", to: "/teams", done: manualDone("start-invite-team"), description: "Bring staff into the workspace and assign roles (owner, QA lead, DSP, admin)." },
+          { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited || manualDone("start-command"), description: "Your daily home base: shifts, alerts, compliance status, and quick actions." },
         ],
       },
       {
