@@ -44,6 +44,10 @@ export default function OnboardingPage() {
   const [isRetake, setIsRetake] = useState(false);
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
   const [showAddConfirm, setShowAddConfirm] = useState(false);
+  const [workspaceDialogOpen, setWorkspaceDialogOpen] = useState(false);
+  const [workspaceConfigured, setWorkspaceConfigured] = useState(
+    () => typeof window !== "undefined" && localStorage.getItem("workspace-setup-complete") === "true"
+  );
 
   // Check if user has any completed profiles
   const hasCompletedSetup = profiles.length > 0;
