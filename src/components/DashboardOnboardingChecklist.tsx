@@ -14,17 +14,21 @@ import {
   BookOpen,
   Download,
   Play,
-  ClipboardCheck
+  ClipboardCheck,
+  Settings2
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
+import { WorkspaceSetupStep } from "@/components/getting-started/WorkspaceSetupStep";
 
 interface ChecklistItem {
   id: string;
   title: string;
   description: string;
   icon: React.ElementType;
-  link: string;
+  link?: string;
+  /** If set, clicking opens this action instead of navigating */
+  action?: "workspace-setup";
   localStorageKey: string;
 }
 
