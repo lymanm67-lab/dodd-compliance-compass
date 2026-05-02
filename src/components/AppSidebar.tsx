@@ -16,7 +16,9 @@ import {
   Filter,
   EyeOff,
   Search,
+  Plus,
 } from "lucide-react";
+import { AddToolsDrawer } from "@/components/AddToolsDrawer";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
@@ -357,6 +359,20 @@ export function AppSidebar() {
       {/* Streamlined Footer */}
       <SidebarFooter className="border-t border-sidebar-border">
         <SidebarMenu>
+          {/* Add Tools — progressive disclosure */}
+          {user && (
+            <SidebarMenuItem>
+              <AddToolsDrawer
+                trigger={
+                  <SidebarMenuButton tooltip="Add Tools" className="h-8 text-primary hover:text-primary">
+                    <Plus className="h-3.5 w-3.5" />
+                    {!isCollapsed && <span className="text-xs font-medium">Add Tools</span>}
+                  </SidebarMenuButton>
+                }
+              />
+            </SidebarMenuItem>
+          )}
+
           {/* Provider filter (compact) */}
           {providerConfig && (
             <SidebarMenuItem>
