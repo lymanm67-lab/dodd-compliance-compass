@@ -21,6 +21,9 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { useAuth } from "@/hooks/useAuth";
 import { SavedSnapshotResults } from "@/components/SavedSnapshotResults";
+import { ServiceLineSnapshotSection } from "@/components/snapshot/ServiceLineSnapshotSection";
+import { useServiceLines } from "@/hooks/useServiceLines";
+import { getAvailablePacks } from "@/config/snapshotPacks";
 import { Loader2, Printer, X } from "lucide-react";
 import confetti from "canvas-confetti";
 import { 
@@ -1743,8 +1746,40 @@ export default function SnapshotPage() {
               />
             </div>
           )}
+
+          {/* ── Service-Line Specific Snapshots (NMT, ADS, etc.) ─────── */}
+          <ServiceLineSnapshotPacks />
         </div>
       </main>
+    </div>
+  );
+}
+
+/**
+ * Renders one ServiceLineSnapshotSection per enabled DODD service line that
+ * has a registered question pack (e.g. NMT). Hidden if user has no matching
+ * service lines configured.
+ */
+function ServiceLineSnapshotPacks() {
+  const { enabledServices } = useServiceLines();
+  const packs = getAvailablePacks(enabledServices.map((s) => s.code));
+
+  if (packs.length === 0) return null;
+
+  return (
+    <div className="mt-10 space-y-8">
+      <div className="border-t pt-8">
+        <h2 className="text-xl font-bold text-foreground mb-1">
+          Service-Line Snapshots
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Specialized readiness checks for the DODD services your agency provides.
+          Manage in <strong>Welcome → DODD Service Lines</strong>.
+        </p>
+      </div>
+      {packs.map((pack) => (
+        <ServiceLineSnapshotSection key={pack.id} pack={pack} />
+      ))}
     </div>
   );
 }
