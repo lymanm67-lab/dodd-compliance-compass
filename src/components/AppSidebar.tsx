@@ -86,12 +86,14 @@ export function AppSidebar() {
     if (category.href) {
       if (!isPageVisibleInPresentation(category.href)) return null;
       if (!isRouteVisibleForProvider(category.href, effectiveProviderType)) return null;
+      if (!isFeatureEnabled(category.href)) return null;
       return category;
     }
     if (category.items) {
       const filteredItems = category.items.filter(item => 
         isPageVisibleInPresentation(item.href) &&
-        isRouteVisibleForProvider(item.href, effectiveProviderType)
+        isRouteVisibleForProvider(item.href, effectiveProviderType) &&
+        isFeatureEnabled(item.href)
       );
       return filteredItems.length > 0 
         ? { ...category, items: filteredItems } 
