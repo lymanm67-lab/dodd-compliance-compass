@@ -404,6 +404,11 @@ export default function OnboardingPage() {
           </Card>
         </div>
       </div>
+      <WorkspaceSetupStep
+        open={workspaceDialogOpen}
+        onOpenChange={setWorkspaceDialogOpen}
+        onComplete={() => setWorkspaceConfigured(true)}
+      />
     </>
   );
 }
