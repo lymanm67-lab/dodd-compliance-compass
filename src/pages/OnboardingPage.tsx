@@ -34,6 +34,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Settings2 } from "lucide-react";
+import { WorkspaceSetupStep } from "@/components/getting-started/WorkspaceSetupStep";
 
 export default function OnboardingPage() {
   const navigate = useNavigate();
