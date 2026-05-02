@@ -91,8 +91,7 @@ export const navCategories: NavCategory[] = [
     phase: "Start",
     items: [
       { href: "/pathway", label: "Start Here", icon: MapPin, iconColor: "text-primary" },
-      { href: "/welcome", label: "1. Agency Setup Wizard", icon: Rocket, iconColor: "text-pink-400" },
-      { href: "/snapshot", label: "2. FocusOS™ Snapshot", icon: Camera, iconColor: "text-emerald-400" },
+      { href: "/snapshot", label: "FocusOS™ Snapshot", icon: Camera, iconColor: "text-emerald-400" },
     ],
   },
   {
