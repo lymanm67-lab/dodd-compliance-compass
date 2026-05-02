@@ -1754,3 +1754,32 @@ export default function SnapshotPage() {
     </div>
   );
 }
+
+/**
+ * Renders one ServiceLineSnapshotSection per enabled DODD service line that
+ * has a registered question pack (e.g. NMT). Hidden if user has no matching
+ * service lines configured.
+ */
+function ServiceLineSnapshotPacks() {
+  const { enabledServices } = useServiceLines();
+  const packs = getAvailablePacks(enabledServices.map((s) => s.code));
+
+  if (packs.length === 0) return null;
+
+  return (
+    <div className="mt-10 space-y-8">
+      <div className="border-t pt-8">
+        <h2 className="text-xl font-bold text-foreground mb-1">
+          Service-Line Snapshots
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Specialized readiness checks for the DODD services your agency provides.
+          Manage in <strong>Welcome → DODD Service Lines</strong>.
+        </p>
+      </div>
+      {packs.map((pack) => (
+        <ServiceLineSnapshotSection key={pack.id} pack={pack} />
+      ))}
+    </div>
+  );
+}
