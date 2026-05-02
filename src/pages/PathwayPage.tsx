@@ -16,6 +16,7 @@ import {
   Users,
   TrendingUp,
   Heart,
+  ClipboardList,
   CheckCircle2,
   Circle,
   ArrowRight,
