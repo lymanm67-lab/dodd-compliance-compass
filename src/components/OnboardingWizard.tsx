@@ -99,6 +99,7 @@ const STEP_COMPONENTS: Record<string, React.FC<any>> = {
   daily_programming: DailyProgrammingStep,
   compliance_calendar: ComplianceCalendarStep,
   notifications: NotificationsStep,
+  invite_team: InviteTeamStep,
   goals: GoalsStep,
   // Consultant-specific
   practice_info: PracticeInfoStep,
