@@ -16,7 +16,9 @@ import {
   Filter,
   EyeOff,
   Search,
+  Plus,
 } from "lucide-react";
+import { AddToolsDrawer } from "@/components/AddToolsDrawer";
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
