@@ -21,6 +21,9 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { useAuth } from "@/hooks/useAuth";
 import { SavedSnapshotResults } from "@/components/SavedSnapshotResults";
+import { ServiceLineSnapshotSection } from "@/components/snapshot/ServiceLineSnapshotSection";
+import { useServiceLines } from "@/hooks/useServiceLines";
+import { getAvailablePacks } from "@/config/snapshotPacks";
 import { Loader2, Printer, X } from "lucide-react";
 import confetti from "canvas-confetti";
 import { 
@@ -1743,6 +1746,9 @@ export default function SnapshotPage() {
               />
             </div>
           )}
+
+          {/* ── Service-Line Specific Snapshots (NMT, ADS, etc.) ─────── */}
+          <ServiceLineSnapshotPacks />
         </div>
       </main>
     </div>
