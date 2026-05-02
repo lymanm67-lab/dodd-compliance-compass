@@ -193,6 +193,7 @@ export default function PathwayPage() {
         accent: "text-emerald-500",
         steps: [
           { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") || manualDone("start-welcome") },
+          { id: "start-invite-team", label: "Invite Your Team", to: "/teams", done: manualDone("start-invite-team") },
           { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot") },
           { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 || manualDone("start-startup") },
           { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited || manualDone("start-command") },
