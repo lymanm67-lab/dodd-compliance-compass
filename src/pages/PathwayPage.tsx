@@ -330,7 +330,7 @@ export default function PathwayPage() {
       <div className="space-y-2">
         <div className="flex items-center gap-2">
           <MapPin className="h-6 w-6 text-primary" />
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">My Pathway</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Start Here: Your Pathway to Success</h1>
         </div>
         <p className="text-muted-foreground max-w-2xl">
           Your step-by-step roadmap through the entire agency lifecycle — from launch and hiring to
