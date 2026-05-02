@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { AddToolsDrawer } from "@/components/AddToolsDrawer";
 import { cn } from "@/lib/utils";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 import { useJourneyCompletion } from "@/hooks/useJourneyCompletion";
