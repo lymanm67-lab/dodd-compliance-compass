@@ -17,6 +17,7 @@ import { SuccessJourney } from "@/components/SuccessJourney";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { DemoDataSummaryDashboard } from "@/components/DemoDataSummaryDashboard";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { DashboardOnboardingChecklist } from "@/components/DashboardOnboardingChecklist";
 import { SubscriptionStatusCard } from "@/components/SubscriptionStatusCard";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { DashboardTTSInstructions } from "@/components/DashboardTTSInstructions";
