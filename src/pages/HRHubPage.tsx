@@ -620,65 +620,65 @@ export default function HRHubPage() {
         {/* HR Sub-Tools Quick Links — ordered by employee lifecycle: Recruit → Onboard → Certify → Organize → Benchmark */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <Link to="/staffing-tools" className="group">
-            <Card className="border-indigo-500/20 bg-indigo-500/5 hover:bg-indigo-500/10 transition-colors cursor-pointer">
+            <Card variant="feature" phase="hire" className="cursor-pointer hover:shadow-lg">
               <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center">
-                  <Briefcase className="w-5 h-5 text-indigo-400" />
+                <div className="w-10 h-10 rounded-lg bg-sky-500/15 flex items-center justify-center">
+                  <Briefcase className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-indigo-300 group-hover:text-indigo-200 transition-colors">Staffing Tools</h3>
+                  <h3 className="text-sm font-semibold text-foreground">Staffing Tools</h3>
                   <p className="text-xs text-muted-foreground truncate">Salary benchmarks & recruitment</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
           <Link to="/staff-onboarding" className="group">
-            <Card className="border-green-500/20 bg-green-500/5 hover:bg-green-500/10 transition-colors cursor-pointer">
+            <Card variant="feature" phase="hire" className="cursor-pointer hover:shadow-lg">
               <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <UserPlus className="w-5 h-5 text-green-400" />
+                <div className="w-10 h-10 rounded-lg bg-sky-500/15 flex items-center justify-center">
+                  <UserPlus className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-green-300 group-hover:text-green-200 transition-colors">Staff Onboarding</h3>
+                  <h3 className="text-sm font-semibold text-foreground">Staff Onboarding</h3>
                   <p className="text-xs text-muted-foreground truncate">New hire checklists & setup</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
           <Link to="/certifications" className="group">
-            <Card className="border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors cursor-pointer">
+            <Card variant="feature" phase="hire" className="cursor-pointer hover:shadow-lg">
               <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
-                  <FileCheck className="w-5 h-5 text-emerald-400" />
+                <div className="w-10 h-10 rounded-lg bg-sky-500/15 flex items-center justify-center">
+                  <FileCheck className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-emerald-300 group-hover:text-emerald-200 transition-colors">Certifications</h3>
+                  <h3 className="text-sm font-semibold text-foreground">Certifications</h3>
                   <p className="text-xs text-muted-foreground truncate">Staff certification tracking</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
           <Link to="/teams" className="group">
-            <Card className="border-blue-500/20 bg-blue-500/5 hover:bg-blue-500/10 transition-colors cursor-pointer">
+            <Card variant="feature" phase="hire" className="cursor-pointer hover:shadow-lg">
               <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <Users className="w-5 h-5 text-blue-400" />
+                <div className="w-10 h-10 rounded-lg bg-sky-500/15 flex items-center justify-center">
+                  <Users className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-blue-300 group-hover:text-blue-200 transition-colors">Teams</h3>
+                  <h3 className="text-sm font-semibold text-foreground">Teams</h3>
                   <p className="text-xs text-muted-foreground truncate">Team management & roles</p>
                 </div>
               </CardContent>
             </Card>
           </Link>
           <Link to="/dsp-analytics?tab=survey" className="group">
-            <Card className="border-violet-500/20 bg-violet-500/5 hover:bg-violet-500/10 transition-colors cursor-pointer">
+            <Card variant="feature" phase="hire" className="cursor-pointer hover:shadow-lg">
               <CardContent className="py-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-violet-500/20 flex items-center justify-center">
-                  <Stethoscope className="w-5 h-5 text-violet-400" />
+                <div className="w-10 h-10 rounded-lg bg-sky-500/15 flex items-center justify-center">
+                  <Stethoscope className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-violet-300 group-hover:text-violet-200 transition-colors">DSP Survey</h3>
+                  <h3 className="text-sm font-semibold text-foreground">DSP Survey</h3>
                   <p className="text-xs text-muted-foreground truncate">Compensation & workforce data</p>
                 </div>
               </CardContent>

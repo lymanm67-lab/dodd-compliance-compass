@@ -361,7 +361,7 @@ export default function PathwayPage() {
       />
 
       {/* Browse more tools — progressive disclosure */}
-      <Card className="border-dashed border-primary/30 bg-gradient-to-br from-primary/5 via-background to-background">
+      <Card variant="dashed">
         <CardContent className="py-4 flex flex-wrap items-center gap-3">
           <div className="rounded-lg bg-gradient-to-br from-primary to-primary/60 p-2 flex-shrink-0">
             <Sparkles className="h-4 w-4 text-primary-foreground" />
@@ -384,7 +384,7 @@ export default function PathwayPage() {
       </Card>
 
       {/* Resume card */}
-      <Card className="border-primary/40 bg-gradient-to-br from-primary/5 to-transparent">
+      <Card variant="feature">
         <CardContent className="pt-6 space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
