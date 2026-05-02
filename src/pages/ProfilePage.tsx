@@ -22,8 +22,10 @@ import {
   Mail,
   Save,
   ArrowLeft,
-  Check
+  Check,
+  Sliders
 } from "lucide-react";
+import { FeatureTogglesTab } from "@/components/profile/FeatureTogglesTab";
 
 interface UserSettings {
   displayName: string;
