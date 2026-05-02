@@ -17,6 +17,7 @@ import { SuccessJourney } from "@/components/SuccessJourney";
 import { DemoDataIndicator } from "@/components/DemoDataBadge";
 import { DemoDataSummaryDashboard } from "@/components/DemoDataSummaryDashboard";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
+import { DashboardOnboardingChecklist } from "@/components/DashboardOnboardingChecklist";
 import { SubscriptionStatusCard } from "@/components/SubscriptionStatusCard";
 import { PageTooltipOverlay, RestartTooltipsButton } from "@/components/PageTooltipOverlay";
 import { DashboardTTSInstructions } from "@/components/DashboardTTSInstructions";
@@ -319,6 +320,9 @@ export default function CommandDashboard() {
           <DashboardTTSInstructions />
           <HowItWorksTTSBanner />
           <DemoDataSummaryDashboard variant="full" />
+
+          {/* Getting Started checklist (includes Customize Your Workspace) */}
+          <DashboardOnboardingChecklist />
 
           {/* ─── ASK DODD SEARCH ─── */}
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.35 }}>
