@@ -198,6 +198,7 @@ interface Step {
   content: string;
   resources?: { title: string; url: string }[];
   tips?: string[];
+  cta?: { label: string; to: string; description?: string };
 }
 
 const AGENCY_MODULES: Module[] = [
@@ -414,6 +415,11 @@ const AGENCY_MODULES: Module[] = [
           "Train staff thoroughly on all systems",
           "Have backup plans for technology failures",
         ],
+        cta: {
+          label: "Configure your agency in FocusOS",
+          to: "/welcome",
+          description: "Open the Agency Setup Wizard to enter your agency profile, locations, services, and team — the foundation for everything else in FocusOS.",
+        },
       },
     ],
   },
@@ -1143,6 +1149,28 @@ export default function AgencyStartupPage() {
                                       </li>
                                     ))}
                                   </ul>
+                                </div>
+                              )}
+
+                              {step.cta && (
+                                <div className="p-4 rounded-lg border-2 border-emerald-300 bg-emerald-50">
+                                  <div className="flex items-start gap-3">
+                                    <Sparkles className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" />
+                                    <div className="flex-1 space-y-2">
+                                      <div className="text-sm font-semibold text-slate-900">
+                                        Do this in FocusOS
+                                      </div>
+                                      {step.cta.description && (
+                                        <p className="text-sm text-slate-900">{step.cta.description}</p>
+                                      )}
+                                      <Button asChild size="sm" className="mt-1">
+                                        <Link to={step.cta.to}>
+                                          {step.cta.label}
+                                          <ArrowRight className="ml-2 h-4 w-4" />
+                                        </Link>
+                                      </Button>
+                                    </div>
+                                  </div>
                                 </div>
                               )}
 
