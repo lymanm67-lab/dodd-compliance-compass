@@ -18,6 +18,18 @@ export default function LearnHubPage() {
       seoUrl="/learn"
       tabs={[
         {
+          value: "demos",
+          label: "Cinematic Demos",
+          icon: Film,
+          loader: () => import("./DemosHubPage"),
+        },
+        {
+          value: "onboarding",
+          label: "Onboarding",
+          icon: Rocket,
+          loader: () => import("./DemoTrainingPage"),
+        },
+        {
           value: "walkthroughs",
           label: "Walkthroughs",
           icon: GraduationCap,
@@ -28,18 +40,6 @@ export default function LearnHubPage() {
           label: "Training",
           icon: GraduationCap,
           loader: () => import("./TrainingCoursesPage"),
-        },
-        {
-          value: "onboarding",
-          label: "Onboarding",
-          icon: Rocket,
-          loader: () => import("./DemoTrainingPage"),
-        },
-        {
-          value: "demos",
-          label: "Cinematic Demos",
-          icon: Film,
-          loader: () => import("./DemosHubPage"),
         },
         {
           value: "knowledge",

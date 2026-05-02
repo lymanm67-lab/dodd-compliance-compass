@@ -130,8 +130,19 @@ export default function DemosHubPage() {
             ))}
           </div>
 
-          <div className="mt-16 text-center">
-            <p className="text-sm text-slate-500">
+          <div className="mt-16 max-w-2xl mx-auto">
+            <Link
+              to="/learn?tab=onboarding"
+              className="group flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-5 text-white shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all"
+            >
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-white/80">Next step</p>
+                <p className="text-lg font-bold">Ready to set up your agency?</p>
+                <p className="text-sm text-white/85">Jump into Onboarding — guided setup in 7 steps.</p>
+              </div>
+              <ArrowRight className="w-6 h-6 shrink-0 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <p className="mt-6 text-center text-sm text-slate-500">
               All demos include narrated audio (mute anytime), keyboard shortcuts, and a presenter mode for live screenings.
             </p>
           </div>
