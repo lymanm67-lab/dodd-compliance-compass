@@ -402,6 +402,26 @@ export default function OnboardingPage() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Next Step → FocusOS Snapshot */}
+          <Card className="border-emerald-500/30 bg-gradient-to-br from-emerald-500/5 to-sky-500/5">
+            <CardContent className="p-6">
+              <div className="flex items-center gap-4 flex-wrap">
+                <div className="p-3 rounded-lg bg-emerald-500/10">
+                  <PlayCircle className="w-6 h-6 text-emerald-500" />
+                </div>
+                <div className="flex-1 min-w-[220px]">
+                  <h3 className="font-semibold text-lg">Next: Take Your FocusOS™ Snapshot</h3>
+                  <p className="text-sm text-foreground">
+                    5-minute compliance assessment. See where you stand and get a prioritized action list.
+                  </p>
+                </div>
+                <Button onClick={() => navigate("/snapshot")} className="gap-2">
+                  Take Snapshot <ArrowRight className="w-4 h-4" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
       <WorkspaceSetupStep
