@@ -80,9 +80,11 @@ export function useFeaturePreferences() {
         (f) => routePath === f.key || routePath.startsWith(f.key + "/")
       );
       if (!feature) return true; // unknown / non-toggleable → always visible
+      // Explicit overrides win
       if (userMap.has(feature.key)) return userMap.get(feature.key)!;
       if (teamMap.has(feature.key)) return teamMap.get(feature.key)!;
-      return true; // default ON
+      // Tiered default: essentials ON, packs/power OFF until pinned
+      return isDefaultEnabled(feature);
     },
     [userMap, teamMap]
   );
