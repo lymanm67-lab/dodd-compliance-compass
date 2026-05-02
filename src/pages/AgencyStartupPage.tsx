@@ -1152,6 +1152,28 @@ export default function AgencyStartupPage() {
                                 </div>
                               )}
 
+                              {step.cta && (
+                                <div className="p-4 rounded-lg border-2 border-emerald-300 bg-emerald-50">
+                                  <div className="flex items-start gap-3">
+                                    <Sparkles className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" />
+                                    <div className="flex-1 space-y-2">
+                                      <div className="text-sm font-semibold text-slate-900">
+                                        Do this in FocusOS
+                                      </div>
+                                      {step.cta.description && (
+                                        <p className="text-sm text-slate-900">{step.cta.description}</p>
+                                      )}
+                                      <Button asChild size="sm" className="mt-1">
+                                        <Link to={step.cta.to}>
+                                          {step.cta.label}
+                                          <ArrowRight className="ml-2 h-4 w-4" />
+                                        </Link>
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+
                               {/* Provider-Specific Guidance */}
                               {selectedProvider && providerGuidance && selectedProviderInfo && (
                                 <>
