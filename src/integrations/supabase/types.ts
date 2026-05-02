@@ -1632,6 +1632,87 @@ export type Database = {
         }
         Relationships: []
       }
+      compliance_snapshot_responses: {
+        Row: {
+          answer: Json
+          created_at: string
+          domains: string[]
+          id: string
+          pack_id: string
+          question_id: string
+          score: number
+          service_line: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answer: Json
+          created_at?: string
+          domains?: string[]
+          id?: string
+          pack_id: string
+          question_id: string
+          score?: number
+          service_line: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answer?: Json
+          created_at?: string
+          domains?: string[]
+          id?: string
+          pack_id?: string
+          question_id?: string
+          score?: number
+          service_line?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      compliance_snapshot_scores: {
+        Row: {
+          created_at: string
+          domain: string
+          id: string
+          last_calculated_at: string
+          questions_answered: number
+          questions_total: number
+          score: number
+          service_line: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          domain: string
+          id?: string
+          last_calculated_at?: string
+          questions_answered?: number
+          questions_total?: number
+          score?: number
+          service_line: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          domain?: string
+          id?: string
+          last_calculated_at?: string
+          questions_answered?: number
+          questions_total?: number
+          score?: number
+          service_line?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       consultant_activities: {
         Row: {
           activity_date: string
