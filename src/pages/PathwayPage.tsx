@@ -341,6 +341,29 @@ export default function PathwayPage() {
         </p>
       </div>
 
+      {/* Browse more tools — progressive disclosure */}
+      <Card className="border-dashed border-primary/30 bg-gradient-to-br from-primary/5 via-background to-background">
+        <CardContent className="py-4 flex flex-wrap items-center gap-3">
+          <div className="rounded-lg bg-gradient-to-br from-primary to-primary/60 p-2 flex-shrink-0">
+            <Sparkles className="h-4 w-4 text-primary-foreground" />
+          </div>
+          <div className="flex-1 min-w-[200px]">
+            <p className="text-sm font-semibold text-foreground">Need more tools?</p>
+            <p className="text-xs text-muted-foreground">
+              We're showing you the essentials. Add HR, scheduling, audit prep, billing extras, and more as you grow.
+            </p>
+          </div>
+          <AddToolsDrawer
+            trigger={
+              <Button size="sm" variant="outline" className="gap-2 flex-shrink-0">
+                <Plus className="h-4 w-4" />
+                Browse 40+ tools
+              </Button>
+            }
+          />
+        </CardContent>
+      </Card>
+
       {/* Resume card */}
       <Card className="border-primary/40 bg-gradient-to-br from-primary/5 to-transparent">
         <CardContent className="pt-6 space-y-4">
