@@ -16,6 +16,12 @@ const COMMON_STEPS = {
     description: "Basic information about your organization",
     icon: Building2,
   },
+  invite_team: {
+    id: "invite_team",
+    title: "Invite Your Team",
+    description: "Add users by tier (Pro, Agency, Enterprise)",
+    icon: Users,
+  },
   notifications: {
     id: "notifications",
     title: "Notifications",
@@ -223,6 +229,7 @@ const CONSULTANT_STEPS = {
 export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfig[]> = {
   "icf": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.facility_setup,
     PROVIDER_SPECIFIC_STEPS.staffing_ratios,
     PROVIDER_SPECIFIC_STEPS.compliance_calendar,
@@ -231,6 +238,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "group-home": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.home_setup,
     PROVIDER_SPECIFIC_STEPS.evv_setup,
     PROVIDER_SPECIFIC_STEPS.staff_scheduling,
@@ -239,6 +247,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "shared-living": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.host_family,
     PROVIDER_SPECIFIC_STEPS.backup_care,
     PROVIDER_SPECIFIC_STEPS.evv_setup,
@@ -247,6 +256,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "independent": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.self_employment,
     PROVIDER_SPECIFIC_STEPS.service_areas,
     PROVIDER_SPECIFIC_STEPS.evv_setup,
@@ -255,6 +265,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "agency-nonmed": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.caregiver_credentialing,
     PROVIDER_SPECIFIC_STEPS.service_types,
     PROVIDER_SPECIFIC_STEPS.staff_scheduling,
@@ -263,6 +274,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "home-health": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.mco_enrollment,
     PROVIDER_SPECIFIC_STEPS.evv_setup,
     PROVIDER_SPECIFIC_STEPS.poc_documentation,
@@ -271,6 +283,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "youth-housing": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.pcsa_relationships,
     PROVIDER_SPECIFIC_STEPS.referral_tracking,
     PROVIDER_SPECIFIC_STEPS.outcomes_setup,
@@ -279,6 +292,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "money-manager": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.beneficiary_setup,
     PROVIDER_SPECIFIC_STEPS.billing_cycles,
     COMMON_STEPS.notifications,
@@ -286,6 +300,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "medical-transport": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.fleet_info,
     PROVIDER_SPECIFIC_STEPS.routing_setup,
     PROVIDER_SPECIFIC_STEPS.medicaid_billing,
@@ -294,6 +309,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "adult-day": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.program_setup,
     PROVIDER_SPECIFIC_STEPS.transportation_config,
     PROVIDER_SPECIFIC_STEPS.daily_programming,
@@ -302,6 +318,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
   ],
   "vocational-hab": [
     COMMON_STEPS.agency_info,
+    COMMON_STEPS.invite_team,
     PROVIDER_SPECIFIC_STEPS.staffing_ratios,
     PROVIDER_SPECIFIC_STEPS.compliance_calendar,
     COMMON_STEPS.notifications,
@@ -312,6 +329,7 @@ export const ONBOARDING_FLOWS: Record<ServiceProviderTypeId, OnboardingStepConfi
 // Consultant flow
 const CONSULTANT_FLOW: OnboardingStepConfig[] = [
   CONSULTANT_STEPS.practice_info,
+  COMMON_STEPS.invite_team,
   COMMON_STEPS.notifications,
   CONSULTANT_STEPS.consulting_focus,
 ];

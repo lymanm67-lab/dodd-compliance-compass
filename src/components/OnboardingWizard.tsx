@@ -62,6 +62,7 @@ import {
   PracticeInfoStep,
   ConsultingFocusStep,
 } from "@/components/onboarding/steps/ConsultantSteps";
+import { InviteTeamStep } from "@/components/onboarding/steps/InviteTeamStep";
 
 interface OnboardingWizardProps {
   onComplete: () => void;
@@ -98,6 +99,7 @@ const STEP_COMPONENTS: Record<string, React.FC<any>> = {
   daily_programming: DailyProgrammingStep,
   compliance_calendar: ComplianceCalendarStep,
   notifications: NotificationsStep,
+  invite_team: InviteTeamStep,
   goals: GoalsStep,
   // Consultant-specific
   practice_info: PracticeInfoStep,
