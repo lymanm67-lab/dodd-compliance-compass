@@ -416,6 +416,11 @@ export default function ProfilePage() {
               </Card>
             </TabsContent>
 
+            {/* Features Tab */}
+            <TabsContent value="features">
+              <FeatureTogglesTab />
+            </TabsContent>
+
             {/* Security Tab */}
             <TabsContent value="security" className="space-y-6">
               <MFAEnrollmentCard />
