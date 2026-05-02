@@ -37,7 +37,7 @@ type PhaseStep = {
 };
 
 type Phase = {
-  id: "start" | "hire" | "sustain" | "exit";
+  id: "start" | "operate" | "hire" | "sustain" | "exit";
   title: string;
   tagline: string;
   icon: typeof Rocket;
