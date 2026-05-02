@@ -19,7 +19,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Sparkles, Settings2, ArrowRight, Check, ExternalLink } from "lucide-react";
+import { Sparkles, Settings2, ArrowRight, Check, ExternalLink, Layers } from "lucide-react";
+import { ServiceLinesDrawer } from "@/components/ServiceLinesDrawer";
+import { useServiceLines } from "@/hooks/useServiceLines";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -62,6 +64,8 @@ export function WorkspaceSetupStep({ open, onOpenChange, onComplete }: Props) {
     () => new Set(TOGGLEABLE_FEATURES.map((f) => f.key))
   );
   const [saving, setSaving] = useState(false);
+  const [serviceDrawerOpen, setServiceDrawerOpen] = useState(false);
+  const { enabledServices } = useServiceLines();
 
   const grouped = useMemo(() => groupFeaturesByCategory(), []);
 
@@ -282,6 +286,38 @@ export function WorkspaceSetupStep({ open, onOpenChange, onComplete }: Props) {
             profile, compliance) are always visible.
           </p>
         </Card>
+
+        {/* DODD Service Lines */}
+        <Card className="border-primary/30 bg-primary/5 p-3">
+          <div className="flex items-start gap-3">
+            <div className="p-2 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 text-white">
+              <Layers className="h-4 w-4" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-foreground">
+                DODD Service Lines
+              </p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {enabledServices.length > 0
+                  ? `${enabledServices.length} service${enabledServices.length === 1 ? "" : "s"} configured: ${enabledServices.slice(0, 3).map((s) => s.shortLabel).join(", ")}${enabledServices.length > 3 ? "…" : ""}`
+                  : "Tell us which DODD services you provide (HPC, NMT, ADS, VocHab…) — or add a custom one."}
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setServiceDrawerOpen(true)}
+              className="flex-shrink-0"
+            >
+              Configure
+            </Button>
+          </div>
+        </Card>
+
+        <ServiceLinesDrawer
+          open={serviceDrawerOpen}
+          onOpenChange={setServiceDrawerOpen}
+        />
 
         <DialogFooter className="flex-col sm:flex-row gap-2 sm:gap-3">
           <Link
