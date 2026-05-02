@@ -16,6 +16,12 @@ const COMMON_STEPS = {
     description: "Basic information about your organization",
     icon: Building2,
   },
+  invite_team: {
+    id: "invite_team",
+    title: "Invite Your Team",
+    description: "Add users by tier (Pro, Agency, Enterprise)",
+    icon: Users,
+  },
   notifications: {
     id: "notifications",
     title: "Notifications",
