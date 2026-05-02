@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { Helmet } from "react-helmet-async";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
+import { PageHeader } from "@/components/PageHeader";
 import { motion } from "framer-motion";
 import { 
   BarChart3, 
