@@ -415,6 +415,11 @@ const AGENCY_MODULES: Module[] = [
           "Train staff thoroughly on all systems",
           "Have backup plans for technology failures",
         ],
+        cta: {
+          label: "Configure your agency in FocusOS",
+          to: "/welcome",
+          description: "Open the Agency Setup Wizard to enter your agency profile, locations, services, and team — the foundation for everything else in FocusOS.",
+        },
       },
     ],
   },
