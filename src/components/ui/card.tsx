@@ -1,10 +1,56 @@
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
+import { getPhaseTheme, type PhaseKey } from "@/lib/phaseTheme";
 
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("rounded-lg border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-md", className)} {...props} />
-));
+const cardVariants = cva(
+  "rounded-lg border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-md",
+  {
+    variants: {
+      variant: {
+        default: "",
+        feature: "bg-gradient-to-br from-primary/5 via-background to-background border-primary/20",
+        dashed: "border-dashed border-primary/30 bg-primary/[0.03]",
+        phase: "",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+);
+
+export interface CardProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof cardVariants> {
+  /** Optional phase key; when set, applies phaseTheme border + bgSubtle.
+   * For `variant="phase"` it tints the whole card. For `variant="feature"`
+   * it overrides the default primary tint with the phase color. */
+  phase?: PhaseKey;
+}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, variant, phase, ...props }, ref) => {
+    const theme = phase ? getPhaseTheme(phase) : null;
+
+    // Phase-aware overrides for variants that should pick up the phase color
+    const phaseClasses =
+      theme && variant === "phase"
+        ? cn(theme.border, theme.bgSubtle)
+        : theme && variant === "feature"
+          ? cn("bg-gradient-to-br", theme.gradient, theme.border)
+          : "";
+
+    return (
+      <div
+        ref={ref}
+        className={cn(cardVariants({ variant }), phaseClasses, className)}
+        {...props}
+      />
+    );
+  },
+);
 Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -40,4 +86,4 @@ const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 CardFooter.displayName = "CardFooter";
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent };
+export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent, cardVariants };
