@@ -32,6 +32,7 @@ type PhaseStep = {
   label: string;
   to: string;
   done: boolean;
+  description?: string;
 };
 
 type Phase = {
