@@ -311,6 +311,9 @@ export default function CommandDashboard() {
             </div>
           </motion.div>
 
+          {/* First-visit walkthrough (replaces old Pathway "How to complete" block) */}
+          <CommandCenterWalkthroughBanner />
+
           {/* Demo banners */}
           <DemoModeActivationTip
             description="sample billing metrics, compliance data, and operational tools"
