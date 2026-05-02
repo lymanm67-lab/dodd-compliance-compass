@@ -20,6 +20,7 @@ import {
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
+import { useFeaturePreferences } from "@/hooks/useFeaturePreferences";
 import { usePresentation } from "@/contexts/PresentationContext";
 import { useSubscription, SubscriptionTier } from "@/hooks/useSubscription";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
