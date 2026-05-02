@@ -531,90 +531,70 @@ Remember: an honest self-assessment is your first line of defense against compli
 
       <div className="min-h-screen bg-background">
         {/* Hero Section */}
-        <div className="bg-gradient-to-br from-primary/10 via-background to-accent/10 border-b border-border/50">
-          <div className="container max-w-6xl mx-auto px-4 py-8 md:py-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-4"
-            >
-              <div className="flex items-center justify-between flex-wrap gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                    <BarChart3 className="w-6 h-6 text-primary-foreground" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
-                        Sustaining Your Agency
-                      </h1>
-                      {isDemo && <DemoDataBadge />}
-                    </div>
-                    <p className="text-muted-foreground">
-                      Operational rhythms for long-term compliance success
-                    </p>
-                    {/* Action buttons row - aligned horizontally */}
-                    <div className="flex items-center gap-2 mt-2 flex-wrap">
-                      {/* Demo Mode TTS Instruction - shows when NOT in demo mode */}
-                      {!isDemo && (
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={speakDemoInstruction}
-                              className="gap-1.5 text-xs"
-                            >
-                              {isDemoInstructionSpeaking ? (
-                                <>
-                                  <VolumeX className="w-3.5 h-3.5" />
-                                  <span className="hidden sm:inline">Stop</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Volume2 className="w-3.5 h-3.5" />
-                                  <span className="hidden sm:inline">Overview</span>
-                                  <span className="sm:hidden">Overview</span>
-                                </>
-                              )}
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent>
-                            {isDemoInstructionSpeaking 
-                              ? "Click to stop audio" 
-                              : "Listen to instructions on activating Demo Mode"}
-                          </TooltipContent>
-                        </Tooltip>
-                      )}
-                      
-                      {/* Export Button - Professional+ */}
-                      {hasPdfExport ? (
-                        <LifecycleReportPDF
-                          reportType="sustaining"
-                          cycleData={reportCycleData}
-                          totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 15, 0)}
-                          currentMilestone="Operations Progress"
-                          streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
-                          assessmentScore={Object.keys(assessmentAnswers).length === assessmentQuestions.length ? calculateAssessmentScore() : undefined}
-                        />
-                      ) : (
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Button variant="outline" size="sm" disabled className="gap-1.5 text-xs opacity-60">
-                              <Lock className="w-3.5 h-3.5" />
-                              <span className="hidden sm:inline">Export Report</span>
-                              <span className="sm:hidden">Export</span>
-                            </Button>
-                          </TooltipTrigger>
-                          <TooltipContent>Upgrade to Professional to export reports</TooltipContent>
-                        </Tooltip>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+        <div className="container max-w-6xl mx-auto px-4 py-8 md:py-10">
+          <PageHeader
+            title="Sustaining Your Agency"
+            subtitle="Operational rhythms for long-term compliance success"
+            icon={BarChart3}
+            phase="sustain"
+            badge={isDemo && <DemoDataBadge />}
+            actions={
+              <>
+                {!isDemo && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={speakDemoInstruction}
+                        className="gap-1.5 text-xs"
+                      >
+                        {isDemoInstructionSpeaking ? (
+                          <>
+                            <VolumeX className="w-3.5 h-3.5" />
+                            <span className="hidden sm:inline">Stop</span>
+                          </>
+                        ) : (
+                          <>
+                            <Volume2 className="w-3.5 h-3.5" />
+                            <span className="hidden sm:inline">Overview</span>
+                            <span className="sm:hidden">Overview</span>
+                          </>
+                        )}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {isDemoInstructionSpeaking
+                        ? "Click to stop audio"
+                        : "Listen to instructions on activating Demo Mode"}
+                    </TooltipContent>
+                  </Tooltip>
+                )}
+
+                {hasPdfExport ? (
+                  <LifecycleReportPDF
+                    reportType="sustaining"
+                    cycleData={reportCycleData}
+                    totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 15, 0)}
+                    currentMilestone="Operations Progress"
+                    streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
+                    assessmentScore={Object.keys(assessmentAnswers).length === assessmentQuestions.length ? calculateAssessmentScore() : undefined}
+                  />
+                ) : (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="outline" size="sm" disabled className="gap-1.5 text-xs opacity-60">
+                        <Lock className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Export Report</span>
+                        <span className="sm:hidden">Export</span>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>Upgrade to Professional to export reports</TooltipContent>
+                  </Tooltip>
+                )}
+              </>
+            }
+          />
         </div>
 
         {/* Demo Mode Activation Tip */}
