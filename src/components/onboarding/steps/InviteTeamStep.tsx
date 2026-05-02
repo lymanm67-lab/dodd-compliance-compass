@@ -147,7 +147,7 @@ export function InviteTeamStep({ formData, updateFormData }: StepProps) {
                 ))}
               </div>
               <Button
-                onClick={() => navigate("/team")}
+                onClick={() => navigate("/teams")}
                 className="w-full"
                 size="sm"
               >
