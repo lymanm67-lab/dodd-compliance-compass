@@ -16,6 +16,7 @@ import {
   Users,
   TrendingUp,
   Heart,
+  ClipboardList,
   CheckCircle2,
   Circle,
   ArrowRight,
@@ -36,7 +37,7 @@ type PhaseStep = {
 };
 
 type Phase = {
-  id: "start" | "hire" | "sustain" | "exit";
+  id: "start" | "operate" | "hire" | "sustain" | "exit";
   title: string;
   tagline: string;
   icon: typeof Rocket;
@@ -88,6 +89,9 @@ const KNOWN_ROUTES: ReadonlySet<string> = new Set([
   "/snapshot",
   "/start-agency",
   "/command-center",
+  "/first-client-roadmap",
+  "/ehr",
+  "/evv",
   "/hr-hub",
   "/hr-lifecycle",
   "/compliance",
@@ -201,6 +205,19 @@ export default function PathwayPage() {
           { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot"), description: "Get a baseline Survival Index — see strengths, gaps, and your audit-readiness score." },
           { id: "start-invite-team", label: "Invite Your Team", to: "/teams", done: manualDone("start-invite-team"), description: "Bring staff into the workspace and assign roles (owner, QA lead, DSP, admin)." },
           { id: "start-command", label: "Open Command Center", to: "/command-center", done: commandCenterVisited || manualDone("start-command"), description: "Your daily home base: shifts, alerts, compliance status, and quick actions." },
+        ],
+      },
+      {
+        id: "operate",
+        title: "Operate",
+        tagline: "Onboard your first client and prove you can deliver service.",
+        icon: ClipboardList,
+        accent: "text-amber-500",
+        steps: [
+          { id: "operate-first-client", label: "1. Onboard Your First Client", to: "/first-client-roadmap", done: manualDone("operate-first-client"), description: "Walk through intake, eligibility, county board referral, and authorization to land your first paying client." },
+          { id: "operate-care-plan", label: "2. Build Your First ISP / Care Plan", to: "/ehr", done: manualDone("operate-care-plan"), description: "Create the Individual Service Plan in the EHR — goals, supports, signatures, and POC alignment." },
+          { id: "operate-first-shift", label: "3. Log Your First Shift (EVV)", to: "/evv", done: manualDone("operate-first-shift"), description: "Capture an EVV-compliant visit: clock in/out, service codes, and required documentation." },
+          { id: "operate-first-claim", label: "4. Submit Your First Claim", to: "/billing", done: manualDone("operate-first-claim"), description: "Generate and submit a clean Medicaid/waiver claim — confirm payment hits your account." },
         ],
       },
       {
