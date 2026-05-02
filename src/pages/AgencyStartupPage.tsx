@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/Layout";
+import { PageHeader } from "@/components/PageHeader";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { HowToSchema } from "@/components/seo/StructuredData";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -678,37 +679,34 @@ export default function AgencyStartupPage() {
         />
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <div className="flex items-center justify-center sm:justify-start gap-2 mb-2">
-              <Rocket className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight">Start Your Agency</h1>
-            </div>
-            <p className="text-xs sm:text-sm text-foreground">
-              Guide to launching your HCBS provider agency
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            {user && (
-              <>
-                <div className="text-right">
-                  <div className="text-sm text-foreground">Overall Progress</div>
-                  <div className="text-2xl font-bold">{totalProgress()}%</div>
+        <PageHeader
+          title="Start Your Agency"
+          subtitle="Guide to launching your HCBS provider agency"
+          icon={Rocket}
+          phase="start"
+          actions={
+            <>
+              {user && (
+                <div className="flex items-center gap-3">
+                  <div className="text-right">
+                    <div className="text-xs text-muted-foreground">Overall Progress</div>
+                    <div className="text-xl font-bold">{totalProgress()}%</div>
+                  </div>
+                  <div className="w-24">
+                    <Progress value={totalProgress()} className="h-3" />
+                  </div>
                 </div>
-                <div className="w-24">
-                  <Progress value={totalProgress()} className="h-3" />
-                </div>
-              </>
-            )}
-            <LifecycleReportPDF
-              reportType="starting"
-              cycleData={reportCycleData}
-              totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 25, 0)}
-              currentMilestone="Startup Journey"
-              streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
-            />
-          </div>
-        </div>
+              )}
+              <LifecycleReportPDF
+                reportType="starting"
+                cycleData={reportCycleData}
+                totalPoints={Object.values(cycleProgress).reduce((sum, val) => sum + val * 25, 0)}
+                currentMilestone="Startup Journey"
+                streakDays={parseInt(localStorage.getItem("lifecycle-streak") || "0")}
+              />
+            </>
+          }
+        />
 
         {/* Instructions with TTS */}
         <Alert className="border-primary/30 bg-primary/5">

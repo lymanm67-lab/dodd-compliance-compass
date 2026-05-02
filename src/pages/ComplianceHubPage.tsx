@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SEOHead } from "@/components/SEOHead";
 import { DODDSearch } from "@/components/DODDSearch";
+import { PageHeader } from "@/components/PageHeader";
 
 const COMPLIANCE_TOOLS = [
   {
@@ -76,26 +77,12 @@ export default function ComplianceHubPage() {
 
       <div className="container max-w-4xl mx-auto py-6 px-4 space-y-6">
         {/* Hero */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-xl bg-gradient-to-br from-rose-500/15 via-purple-500/10 to-blue-500/15 p-5 sm:p-8 border border-rose-500/20"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-500/10 via-transparent to-transparent pointer-events-none" />
-          <div className="relative flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-rose-500 to-purple-500 flex items-center justify-center shadow-lg shadow-rose-500/25">
-              <Shield className="w-7 h-7 text-white" />
-            </div>
-            <div>
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-rose-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
-                Compliance Hub
-              </h1>
-              <p className="text-sm text-foreground mt-1">
-                Ohio regulatory management for HCBS & Home Health providers
-              </p>
-            </div>
-          </div>
-        </motion.div>
+        <PageHeader
+          title="Compliance Hub"
+          subtitle="Ohio regulatory management for HCBS & Home Health providers"
+          icon={Shield}
+          phase="compliance"
+        />
 
         {/* DODD AI Search */}
         <DODDSearch />

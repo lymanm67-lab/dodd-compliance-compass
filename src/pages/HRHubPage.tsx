@@ -36,6 +36,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -544,49 +545,31 @@ export default function HRHubPage() {
       />
 
       <div className="container max-w-6xl mx-auto py-6 px-4 space-y-6">
-        {/* Hero Header with Gradient */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-500/20 via-blue-500/10 to-pink-500/20 p-4 sm:p-6 border border-purple-500/20"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent pointer-events-none" />
-          <div className="relative flex flex-col items-center sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
-            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
-                <Briefcase className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent whitespace-nowrap">
-                  HR Hub
-                </h1>
-                <p className="text-xs sm:text-sm mt-1 text-gray-400">
-                  Employee relations for DD agencies
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
+        {/* Hero Header */}
+        <PageHeader
+          title="HR Hub"
+          subtitle="Employee relations for DD agencies"
+          icon={Briefcase}
+          phase="hire"
+          actions={
+            <>
               <Button
                 onClick={handlePageTTS}
                 disabled={isLoadingTTS}
-                className={cn(
-                  "gap-2 shrink-0",
-                  isSpeaking 
-                    ? "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600" 
-                    : "bg-muted/50 hover:bg-muted text-foreground border border-purple-500/30"
-                )}
+                variant="outline"
+                size="sm"
+                className="gap-2 shrink-0"
               >
                 {isLoadingTTS ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : isSpeaking ? (
                   <VolumeX className="h-4 w-4" />
                 ) : (
-                  <Volume2 className="h-4 w-4 text-purple-400" />
+                  <Volume2 className="h-4 w-4" />
                 )}
                 <span className="hidden sm:inline">{isLoadingTTS ? "Loading..." : isSpeaking ? "Stop Audio" : "Overview"}</span>
               </Button>
-              
+
               {/* Demo Mode Toggle */}
               <div className={cn(
                 "p-2 rounded-lg border flex items-center gap-2",
@@ -594,15 +577,15 @@ export default function HRHubPage() {
               )}>
                 <FlaskConical className={cn("h-4 w-4 flex-shrink-0", isDemoMode ? 'text-gold' : 'text-muted-foreground')} />
                 <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
-                <Switch 
-                  checked={isDemoMode} 
+                <Switch
+                  checked={isDemoMode}
                   onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
                   className="data-[state=checked]:bg-gold"
                 />
               </div>
-            </div>
-          </div>
-        </motion.div>
+            </>
+          }
+        />
 
         {/* Demo Mode Banner */}
         {isDemoMode && (

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { AddToolsDrawer } from "@/components/AddToolsDrawer";
+import { PageHeader } from "@/components/PageHeader";
 import { cn } from "@/lib/utils";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 import { useJourneyCompletion } from "@/hooks/useJourneyCompletion";
@@ -352,16 +353,12 @@ export default function PathwayPage() {
 
   return (
     <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-6xl">
-      <div className="space-y-2">
-        <div className="flex items-center gap-2">
-          <MapPin className="h-6 w-6 text-primary" />
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Start Here: Your Pathway to Success</h1>
-        </div>
-        <p className="text-muted-foreground max-w-2xl">
-          Your step-by-step roadmap through the entire agency lifecycle — from launch and hiring to
-          ongoing operations and succession. Pick up wherever you left off.
-        </p>
-      </div>
+      <PageHeader
+        title="Start Here: Your Pathway to Success"
+        subtitle="Your step-by-step roadmap through the entire agency lifecycle — from launch and hiring to ongoing operations and succession. Pick up wherever you left off."
+        icon={MapPin}
+        phase="neutral"
+      />
 
       {/* Browse more tools — progressive disclosure */}
       <Card className="border-dashed border-primary/30 bg-gradient-to-br from-primary/5 via-background to-background">
