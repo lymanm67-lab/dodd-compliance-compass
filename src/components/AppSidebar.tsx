@@ -20,6 +20,7 @@ import {
 import fdcLogo from "@/assets/fdc-logo-compass.png";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemo } from "@/contexts/DemoContext";
+import { useFeaturePreferences } from "@/hooks/useFeaturePreferences";
 import { usePresentation } from "@/contexts/PresentationContext";
 import { useSubscription, SubscriptionTier } from "@/hooks/useSubscription";
 import { useUpgradePrompt } from "@/components/UpgradePromptDialog";
@@ -64,6 +65,7 @@ export function AppSidebar() {
   const location = useLocation();
   const { user, signOut, isAdmin } = useAuth();
   const { isDemoMode } = useDemo();
+  const { isFeatureEnabled } = useFeaturePreferences();
   const { isPresentationMode, isPageVisibleInPresentation, togglePresentationMode } = usePresentation();
   const { tier } = useSubscription();
   const { showUpgradePrompt } = useUpgradePrompt();
@@ -84,12 +86,14 @@ export function AppSidebar() {
     if (category.href) {
       if (!isPageVisibleInPresentation(category.href)) return null;
       if (!isRouteVisibleForProvider(category.href, effectiveProviderType)) return null;
+      if (!isFeatureEnabled(category.href)) return null;
       return category;
     }
     if (category.items) {
       const filteredItems = category.items.filter(item => 
         isPageVisibleInPresentation(item.href) &&
-        isRouteVisibleForProvider(item.href, effectiveProviderType)
+        isRouteVisibleForProvider(item.href, effectiveProviderType) &&
+        isFeatureEnabled(item.href)
       );
       return filteredItems.length > 0 
         ? { ...category, items: filteredItems } 

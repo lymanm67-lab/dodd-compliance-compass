@@ -22,8 +22,10 @@ import {
   Mail,
   Save,
   ArrowLeft,
-  Check
+  Check,
+  Sliders
 } from "lucide-react";
+import { FeatureTogglesTab } from "@/components/profile/FeatureTogglesTab";
 
 interface UserSettings {
   displayName: string;
@@ -134,7 +136,7 @@ export default function ProfilePage() {
           </div>
 
           <Tabs defaultValue="profile" className="space-y-6">
-            <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-4 lg:w-auto lg:inline-grid">
+            <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">
               <TabsTrigger value="profile" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
                 <User className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Profile</span>
@@ -146,6 +148,10 @@ export default function ProfilePage() {
               <TabsTrigger value="preferences" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
                 <Palette className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Prefs</span>
+              </TabsTrigger>
+              <TabsTrigger value="features" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
+                <Sliders className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Features</span>
               </TabsTrigger>
               <TabsTrigger value="security" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[60px] gap-1">
                 <Shield className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -408,6 +414,11 @@ export default function ProfilePage() {
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+
+            {/* Features Tab */}
+            <TabsContent value="features">
+              <FeatureTogglesTab />
             </TabsContent>
 
             {/* Security Tab */}
