@@ -34,14 +34,6 @@ interface ChecklistItem {
 
 const checklistItems: ChecklistItem[] = [
   {
-    id: "workspace-setup",
-    title: "Customize Your Workspace",
-    description: "Pick your role to show only the tools you need (everything stays reachable)",
-    icon: Settings2,
-    action: "workspace-setup",
-    localStorageKey: "workspace-setup-complete",
-  },
-  {
     id: "snapshot",
     title: "Take FocusOS Snapshot",
     description: "5-minute assessment of your compliance status",
