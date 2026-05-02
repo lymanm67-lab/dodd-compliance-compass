@@ -321,6 +321,9 @@ export default function CommandDashboard() {
           <HowItWorksTTSBanner />
           <DemoDataSummaryDashboard variant="full" />
 
+          {/* Getting Started checklist (includes Customize Your Workspace) */}
+          <DashboardOnboardingChecklist />
+
           {/* ─── ASK DODD SEARCH ─── */}
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.35 }}>
             <DODDSearch />
