@@ -198,6 +198,7 @@ interface Step {
   content: string;
   resources?: { title: string; url: string }[];
   tips?: string[];
+  cta?: { label: string; to: string; description?: string };
 }
 
 const AGENCY_MODULES: Module[] = [
