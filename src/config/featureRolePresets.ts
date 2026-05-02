@@ -8,7 +8,10 @@
  * "Agency Owner" includes everything (full suite) and is the default.
  */
 
-import { Building2, ShieldCheck, HeartHandshake, Briefcase, GraduationCap, Eye, type LucideIcon } from "lucide-react";
+import {
+  Building2, ShieldCheck, HeartHandshake, Briefcase, GraduationCap, Eye,
+  Car, Sun, Hammer, Home, Stethoscope, UserRound, type LucideIcon,
+} from "lucide-react";
 import { TOGGLEABLE_FEATURES } from "./toggleableFeatures";
 
 export interface RolePreset {
@@ -86,6 +89,91 @@ export const ROLE_PRESETS: RolePreset[] = [
       "/learn", "/coach", "/community", "/training",
       "/compliance", "/digital-labor", "/mock-audit",
       "/present", "/affiliate",
+    ],
+  },
+  // ─── DODD Service-Line Provider Roles ───────────────────────────────
+  {
+    id: "independent_provider",
+    label: "Independent Provider",
+    tagline: "Solo provider, no agency",
+    description: "Lean toolkit for solo IPs: EVV, daily logs, certifications, and billing essentials.",
+    icon: UserRound,
+    gradient: "from-amber-500 to-orange-500",
+    enabledKeys: [
+      "/learn", "/credentials",
+      "/operations/forms", "/ehr", "/evv", "/incident-reporting",
+      "/scheduling", "/certifications", "/billing", "/billable-services",
+      "/expenses",
+    ],
+  },
+  {
+    id: "nmt_provider",
+    label: "Non-Medical Transportation (NMT)",
+    tagline: "I move individuals safely",
+    description: "Transportation-focused: EVV, route logs, vehicle certs, billing, and incident reporting.",
+    icon: Car,
+    gradient: "from-yellow-500 to-amber-500",
+    enabledKeys: [
+      "/learn", "/credentials",
+      "/operations/forms", "/evv", "/incident-reporting",
+      "/scheduling", "/certifications", "/billing", "/billable-services",
+      "/employees",
+    ],
+  },
+  {
+    id: "day_services_provider",
+    label: "Adult Day Services (ADS)",
+    tagline: "I run a day program",
+    description: "Day-program tools: attendance, group activities, ISP tracking, billing, and HR.",
+    icon: Sun,
+    gradient: "from-orange-500 to-red-500",
+    enabledKeys: [
+      "/learn", "/credentials",
+      "/operations/forms", "/ehr", "/evv", "/incident-reporting",
+      "/scheduling", "/certifications", "/billing", "/billable-services",
+      "/employees", "/hr-hub", "/site-prep",
+    ],
+  },
+  {
+    id: "vochab_provider",
+    label: "Vocational Habilitation (VocHab)",
+    tagline: "I provide work-readiness services",
+    description: "Vocational tracking: ISP outcomes, employer relations, attendance, and waiver billing.",
+    icon: Hammer,
+    gradient: "from-lime-500 to-green-500",
+    enabledKeys: [
+      "/learn", "/credentials", "/training",
+      "/operations/forms", "/ehr", "/incident-reporting",
+      "/scheduling", "/certifications", "/billing", "/billable-services",
+      "/employees", "/marketplace",
+    ],
+  },
+  {
+    id: "shared_living_provider",
+    label: "Shared Living / Host Home",
+    tagline: "I provide a home for individuals",
+    description: "Residential tools: ISP, daily logs, household docs, MUI, and home-environment compliance.",
+    icon: Home,
+    gradient: "from-teal-500 to-cyan-500",
+    enabledKeys: [
+      "/learn", "/credentials",
+      "/operations/forms", "/ehr", "/incident-reporting",
+      "/certifications", "/billing", "/billable-services",
+      "/site-prep", "/compliance",
+    ],
+  },
+  {
+    id: "home_health_provider",
+    label: "Home Health / Nursing",
+    tagline: "I deliver clinical care at home",
+    description: "Clinical-grade: OASIS-aware EHR, EVV, certifications, billing, and incident workflow.",
+    icon: Stethoscope,
+    gradient: "from-sky-500 to-blue-500",
+    enabledKeys: [
+      "/learn", "/credentials", "/training",
+      "/operations/forms", "/ehr", "/evv", "/incident-reporting",
+      "/scheduling", "/certifications", "/billing", "/billable-services",
+      "/compliance", "/employees",
     ],
   },
   {
