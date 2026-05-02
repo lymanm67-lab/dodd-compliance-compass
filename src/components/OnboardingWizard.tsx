@@ -62,6 +62,7 @@ import {
   PracticeInfoStep,
   ConsultingFocusStep,
 } from "@/components/onboarding/steps/ConsultantSteps";
+import { InviteTeamStep } from "@/components/onboarding/steps/InviteTeamStep";
 
 interface OnboardingWizardProps {
   onComplete: () => void;
