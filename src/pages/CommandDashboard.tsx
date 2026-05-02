@@ -74,6 +74,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { format, parseISO } from "date-fns";
+import { CommandCenterWalkthroughBanner } from "@/components/dashboard/CommandCenterWalkthroughBanner";
 
 const iconMap: Record<string, React.ElementType> = {
   Structure: Building2,
