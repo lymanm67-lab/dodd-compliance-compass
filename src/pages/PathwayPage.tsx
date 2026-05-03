@@ -215,12 +215,36 @@ export default function PathwayPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [manualDoneVersion]);
 
+  // Solo vs Team work mode (consultants/coaches typically have no agency staff).
+  // Persisted in localStorage so it survives refreshes; cleared via the prompt.
+  const WORK_MODE_KEY = "pathway:workMode";
+  const [workMode, setWorkMode] = useState<"solo" | "team" | null>(() => {
+    if (typeof window === "undefined") return null;
+    const v = window.localStorage.getItem(WORK_MODE_KEY);
+    return v === "solo" || v === "team" ? v : null;
+  });
+  const setWorkModePersisted = useCallback((mode: "solo" | "team") => {
+    setWorkMode(mode);
+    try {
+      window.localStorage.setItem(WORK_MODE_KEY, mode);
+      if (mode === "solo") {
+        window.localStorage.setItem("solo_operator", "true");
+      } else {
+        window.localStorage.removeItem("solo_operator");
+      }
+    } catch { /* ignore */ }
+  }, []);
+  const isConsultant = providerType === "consultant";
+  const isSolo = workMode === "solo" || (isConsultant && (typeof window !== "undefined" && window.localStorage.getItem("solo_operator") === "true"));
+  const showWorkModePrompt = isConsultant && workMode === null;
+
+
   const phases: Phase[] = useMemo(() => {
     const hireSteps: PhaseStep[] = HR_STEPS.map((s) => ({
       id: `hire-${s.id}`,
       label: `${s.number}. ${s.title}`,
       to: resolveHrStepRoute(s),
-      done: !!hrProgress.find((p) => p.step_id === s.id && p.completed) || manualDone(`hire-${s.id}`),
+      done: isSolo || !!hrProgress.find((p) => p.step_id === s.id && p.completed) || manualDone(`hire-${s.id}`),
     }));
 
     return [
@@ -246,10 +270,10 @@ export default function PathwayPage() {
         icon: ClipboardList,
         accent: "text-amber-500",
         steps: [
-          { id: "operate-first-client", label: "1. Onboard Your First Client", to: "/first-client-roadmap", done: manualDone("operate-first-client"), description: "Walk through intake, eligibility, county board referral, and authorization to land your first paying client." },
-          { id: "operate-care-plan", label: "2. Build Your First ISP / Care Plan", to: "/ehr", done: manualDone("operate-care-plan"), description: "Create the Individual Service Plan in the EHR — goals, supports, signatures, and POC alignment." },
-          { id: "operate-first-shift", label: "3. Log Your First Shift (EVV)", to: "/evv", done: manualDone("operate-first-shift"), description: "Capture an EVV-compliant visit: clock in/out, service codes, and required documentation." },
-          { id: "operate-first-claim", label: "4. Submit Your First Claim", to: "/billing", done: manualDone("operate-first-claim"), description: "Generate and submit a clean Medicaid/waiver claim — confirm payment hits your account." },
+          { id: "operate-first-client", label: "1. Onboard Your First Client", to: "/first-client-roadmap", done: isSolo || manualDone("operate-first-client"), description: "Walk through intake, eligibility, county board referral, and authorization to land your first paying client." },
+          { id: "operate-care-plan", label: "2. Build Your First ISP / Care Plan", to: "/ehr", done: isSolo || manualDone("operate-care-plan"), description: "Create the Individual Service Plan in the EHR — goals, supports, signatures, and POC alignment." },
+          { id: "operate-first-shift", label: "3. Log Your First Shift (EVV)", to: "/evv", done: isSolo || manualDone("operate-first-shift"), description: "Capture an EVV-compliant visit: clock in/out, service codes, and required documentation." },
+          { id: "operate-first-claim", label: "4. Submit Your First Claim", to: "/billing", done: isSolo || manualDone("operate-first-claim"), description: "Generate and submit a clean Medicaid/waiver claim — confirm payment hits your account." },
         ],
       },
       {
@@ -285,7 +309,7 @@ export default function PathwayPage() {
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone]);
+  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone, isSolo]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
@@ -422,6 +446,45 @@ export default function PathwayPage() {
         icon={MapPin}
         phase="neutral"
       />
+
+      {/* Solo vs Team prompt — only for consultants who haven't chosen yet */}
+      {showWorkModePrompt && (
+        <Card variant="feature">
+          <CardContent className="pt-6 space-y-3">
+            <div className="space-y-1">
+              <div className="text-xs uppercase tracking-widest text-primary font-semibold">Quick question</div>
+              <div className="text-lg font-bold">Are you working solo or with a team?</div>
+              <p className="text-sm text-muted-foreground">
+                You're set up as a <span className="font-medium text-foreground">Consultant/Coach</span>. If you work alone, we'll auto-complete the
+                Operate and Hire phases (those are for agencies delivering direct services). You can change this later.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => setWorkModePersisted("solo")} className="gap-2">
+                <CheckCircle2 className="h-4 w-4" />
+                Solo / Independent
+              </Button>
+              <Button variant="outline" onClick={() => setWorkModePersisted("team")} className="gap-2">
+                <Users className="h-4 w-4" />
+                I have a team
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {isSolo && !showWorkModePrompt && (
+        <div className="text-xs text-muted-foreground flex items-center gap-2 px-1">
+          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+          Solo consultant mode — Operate & Hire phases auto-completed.{" "}
+          <button
+            onClick={() => setWorkModePersisted("team")}
+            className="underline hover:text-foreground"
+          >
+            Switch to team mode
+          </button>
+        </div>
+      )}
 
       {/* Browse more tools — progressive disclosure */}
       <Card variant="dashed">
