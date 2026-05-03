@@ -82,7 +82,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "Care plans, goals, and notes in one place",
     narration: "Each client has a single profile: I-S-P goals, care plan history, MUI log, and contact tree. Sarah can update an outcome, capture a team signature, and the audit trail logs every change automatically.",
     presenterNotes: "Show SignatureCapture + audit log RLS.",
-    route: "/care-plans",
+    route: "/ehr",
     icon: "HeartHandshake",
     gradient: "from-purple-500 to-pink-500",
     policyRefs: [
@@ -98,7 +98,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "Every form digital, every signature captured",
     narration: "Forget paper. Every document — care plans, incident reports, training records — is e-signature ready. The captured canvas is HIPAA-compliant and stored to the audit log with immutable timestamps.",
     presenterNotes: "Demo SignatureCapture canvas component.",
-    route: "/care-plans",
+    route: "/ehr",
     icon: "FileSignature",
     gradient: "from-amber-500 to-orange-500",
     policyRefs: [
@@ -146,7 +146,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "Decisions backed by real data",
     narration: "Sarah opens analytics. Revenue per client, staff utilization, incident trends, and projected quarterly tax — all built on live data, no manual reconciliation. Export to P-D-F or share a live link with her county board.",
     presenterNotes: "Mention Live Page Sharing via Supabase Realtime.",
-    route: "/financial-reports",
+    route: "/expenses",
     icon: "BarChart3",
     gradient: "from-indigo-500 to-violet-600",
     policyRefs: [
