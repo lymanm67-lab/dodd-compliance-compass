@@ -260,24 +260,56 @@ export default function PathwayPage() {
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
   const overallPct = totalSteps > 0 ? Math.round((totalDone / totalSteps) * 100) : 0;
 
+  // Flat list of incomplete steps in pathway order (used for resume + Next 3).
+  const incompleteSteps = useMemo(
+    () =>
+      phases.flatMap((phase) => phase.steps.map((step) => ({ phase, step })))
+        .filter((x) => !x.step.done),
+    [phases],
+  );
+
   // Find the next incomplete step across the whole pathway.
   // Prefer a previously-saved resume step (from localStorage) if it's still incomplete,
   // so a refresh doesn't jump the user forward when progress is computed async.
   const RESUME_KEY = "pathway:lastResumeStepId";
   const resumeStep = useMemo(() => {
-    const allSteps = phases.flatMap((phase) => phase.steps.map((step) => ({ phase, step })));
-    const incomplete = allSteps.filter((x) => !x.step.done);
-    if (incomplete.length === 0) return null;
-
+    if (incompleteSteps.length === 0) return null;
     let savedId: string | null = null;
     try {
       savedId = typeof window !== "undefined" ? window.localStorage.getItem(RESUME_KEY) : null;
     } catch {
       savedId = null;
     }
-    const saved = savedId ? incomplete.find((x) => x.step.id === savedId) : undefined;
-    return saved ?? incomplete[0];
-  }, [phases]);
+    const saved = savedId ? incompleteSteps.find((x) => x.step.id === savedId) : undefined;
+    return saved ?? incompleteSteps[0];
+  }, [incompleteSteps]);
+
+  // The "next 3" set: resume step + the next two incomplete steps after it (deduped).
+  const nextSteps = useMemo(() => {
+    if (!resumeStep) return [];
+    const startIdx = incompleteSteps.findIndex((x) => x.step.id === resumeStep.step.id);
+    const slice = startIdx >= 0 ? incompleteSteps.slice(startIdx, startIdx + 3) : incompleteSteps.slice(0, 3);
+    return slice;
+  }, [incompleteSteps, resumeStep]);
+
+  // Current phase index (1-based) for the headline.
+  const currentPhaseIdx = useMemo(() => {
+    if (!resumeStep) return phases.length;
+    return phases.findIndex((p) => p.id === resumeStep.phase.id) + 1;
+  }, [phases, resumeStep]);
+
+  // Default-collapse every phase that isn't the current one. Run once when the
+  // current phase is identified; user toggles persist after that.
+  const [didInitCollapse, setDidInitCollapse] = useState(false);
+  useEffect(() => {
+    if (didInitCollapse || !resumeStep) return;
+    const next: Record<string, boolean> = {};
+    for (const p of phases) {
+      if (p.id !== resumeStep.phase.id) next[p.id] = true;
+    }
+    setCollapsedPhases(next);
+    setDidInitCollapse(true);
+  }, [didInitCollapse, resumeStep, phases]);
 
   // Persist whenever the resume step changes so refresh restores the same target.
   useEffect(() => {
@@ -389,10 +421,15 @@ export default function PathwayPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <div className="text-xs uppercase tracking-widest text-muted-foreground">
-                Overall progress
+                Where you are
               </div>
               <div className="text-2xl font-bold">
-                {totalDone} of {totalSteps} steps complete
+                {resumeStep
+                  ? `Phase ${currentPhaseIdx} of ${phases.length}: ${resumeStep.phase.title}`
+                  : "All phases complete"}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {totalDone}/{totalSteps} total steps · take them one at a time
               </div>
             </div>
             <Badge variant="outline" className="text-base px-3 py-1">
@@ -462,6 +499,51 @@ export default function PathwayPage() {
                   job descriptions are the foundation for posting, screening, and onboarding, so it's the right
                   starting point before the Hub checklist.
                 </p>
+              )}
+
+              {nextSteps.length > 1 && (
+                <div className="pt-1">
+                  <div className="text-[11px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">
+                    Do these next
+                  </div>
+                  <ol className="space-y-1.5">
+                    {nextSteps.map((x, i) => (
+                      <li key={x.step.id}>
+                        <Link
+                          to={x.step.to || HR_HUB_DEFAULT}
+                          onClick={(e) => {
+                            try {
+                              window.localStorage.setItem("pathwayActiveStep", x.step.id);
+                              window.sessionStorage.removeItem(
+                                "pathwayCoachDismissed:" + x.step.id,
+                              );
+                            } catch {
+                              // ignore
+                            }
+                            handleGuardedNav(x.step.to || HR_HUB_DEFAULT)(e);
+                          }}
+                          className="group flex items-center gap-3 rounded-md border border-border bg-card hover:bg-accent/40 hover:border-primary/40 px-3 py-2 transition-colors"
+                        >
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                            {i + 1}
+                          </span>
+                          <span className="flex-1 min-w-0">
+                            <span className="block text-sm font-medium text-foreground truncate">
+                              {x.step.label}
+                            </span>
+                            <span className="block text-[11px] text-muted-foreground">
+                              {x.phase.title}
+                            </span>
+                          </span>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="text-[11px] text-muted-foreground mt-2">
+                    The full map is below — phases are collapsed so you can focus on what's next.
+                  </p>
+                </div>
               )}
             </div>
           ) : (
