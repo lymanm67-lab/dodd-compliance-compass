@@ -274,6 +274,7 @@ export default function ComplianceDashboardPage() {
               const recommendation = getRecommendation(domain.id, status);
               const advisor = getAdvisorCTA(domain.id, status);
               const blueprintLink = getBlueprintLink(domain.id, status);
+              const plain = getPlainRecommendation(domain.id, status);
               const advisorHref = advisor
                 ? `${advisor.path}?service=${encodeURIComponent(advisor.service ?? domain.id)}&domain=${encodeURIComponent(domain.id)}&status=${status}`
                 : null;
