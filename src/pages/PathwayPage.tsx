@@ -237,6 +237,20 @@ export default function PathwayPage() {
   const isConsultant = providerType === "consultant";
   // Consultants default to solo unless they explicitly switch to team mode.
   const isSolo = workMode === "solo" || (isConsultant && workMode !== "team");
+
+  // Service delivery mode controls whether Operate phase auto-completes.
+  // Consultants default to "advisory" (no service delivery); others default to "delivers".
+  const SERVICE_MODE_KEY = "pathway:serviceMode";
+  const [serviceMode, setServiceMode] = useState<"delivers" | "advisory" | null>(() => {
+    if (typeof window === "undefined") return null;
+    const v = window.localStorage.getItem(SERVICE_MODE_KEY);
+    return v === "delivers" || v === "advisory" ? v : null;
+  });
+  const setServiceModePersisted = useCallback((mode: "delivers" | "advisory") => {
+    setServiceMode(mode);
+    try { window.localStorage.setItem(SERVICE_MODE_KEY, mode); } catch { /* ignore */ }
+  }, []);
+  const isAdvisoryOnly = serviceMode === "advisory" || (isConsultant && serviceMode !== "delivers");
   const showWorkModePrompt = false;
 
 
@@ -271,10 +285,10 @@ export default function PathwayPage() {
         icon: ClipboardList,
         accent: "text-amber-500",
         steps: [
-          { id: "operate-first-client", label: "1. Onboard Your First Client", to: "/first-client-roadmap", done: isSolo || manualDone("operate-first-client"), description: "Walk through intake, eligibility, county board referral, and authorization to land your first paying client." },
-          { id: "operate-care-plan", label: "2. Build Your First ISP / Care Plan", to: "/ehr", done: isSolo || manualDone("operate-care-plan"), description: "Create the Individual Service Plan in the EHR — goals, supports, signatures, and POC alignment." },
-          { id: "operate-first-shift", label: "3. Log Your First Shift (EVV)", to: "/evv", done: isSolo || manualDone("operate-first-shift"), description: "Capture an EVV-compliant visit: clock in/out, service codes, and required documentation." },
-          { id: "operate-first-claim", label: "4. Submit Your First Claim", to: "/billing", done: isSolo || manualDone("operate-first-claim"), description: "Generate and submit a clean Medicaid/waiver claim — confirm payment hits your account." },
+          { id: "operate-first-client", label: "1. Onboard Your First Client", to: "/first-client-roadmap", done: isAdvisoryOnly || manualDone("operate-first-client"), description: "Walk through intake, eligibility, county board referral, and authorization to land your first paying client." },
+          { id: "operate-care-plan", label: "2. Build Your First ISP / Care Plan", to: "/ehr", done: isAdvisoryOnly || manualDone("operate-care-plan"), description: "Create the Individual Service Plan in the EHR — goals, supports, signatures, and POC alignment." },
+          { id: "operate-first-shift", label: "3. Log Your First Shift (EVV)", to: "/evv", done: isAdvisoryOnly || manualDone("operate-first-shift"), description: "Capture an EVV-compliant visit: clock in/out, service codes, and required documentation." },
+          { id: "operate-first-claim", label: "4. Submit Your First Claim", to: "/billing", done: isAdvisoryOnly || manualDone("operate-first-claim"), description: "Generate and submit a clean Medicaid/waiver claim — confirm payment hits your account." },
         ],
       },
       {
@@ -310,7 +324,7 @@ export default function PathwayPage() {
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone, isSolo]);
+  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone, isSolo, isAdvisoryOnly]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
@@ -474,16 +488,33 @@ export default function PathwayPage() {
         </Card>
       )}
 
-      {isSolo && !showWorkModePrompt && (
-        <div className="text-xs text-muted-foreground flex items-center gap-2 px-1">
-          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-          Solo consultant mode — Operate & Hire phases auto-completed.{" "}
-          <button
-            onClick={() => setWorkModePersisted("team")}
-            className="underline hover:text-foreground"
-          >
-            Switch to team mode
-          </button>
+      {(isSolo || isAdvisoryOnly) && !showWorkModePrompt && (
+        <div className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 px-1">
+          {isSolo && (
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              Solo mode — Hire phase auto-completed.
+              <button onClick={() => setWorkModePersisted("team")} className="underline hover:text-foreground">
+                Switch to team
+              </button>
+            </span>
+          )}
+          {isAdvisoryOnly ? (
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              Advisory-only — Operate phase auto-completed.
+              <button onClick={() => setServiceModePersisted("delivers")} className="underline hover:text-foreground">
+                I deliver services
+              </button>
+            </span>
+          ) : isConsultant && (
+            <span className="flex items-center gap-1.5">
+              Delivering services?{" "}
+              <button onClick={() => setServiceModePersisted("advisory")} className="underline hover:text-foreground">
+                Switch to advisory-only
+              </button>
+            </span>
+          )}
         </div>
       )}
 
