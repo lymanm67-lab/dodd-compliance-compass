@@ -101,7 +101,7 @@ const _rawSteps: DemoStep[] = [
       "A D-S-P reports a medication error. Sarah opens the M-U-I form. FocusOS pre-fills client demographics, time-stamps the entry, and routes it to the investigative agent for the 24-hour deadline.",
     presenterNotes:
       "Compare to old paper process: 45min → 4min. Show auto-route to county board contact.",
-    route: "/incident-tracking",
+    route: "/incident-reporting",
     icon: "AlertTriangle",
     gradient: "from-rose-500 to-red-600",
     policyRefs: [
@@ -119,7 +119,7 @@ const _rawSteps: DemoStep[] = [
       "It's care plan review time. Sarah updates an I-S-P goal for a client, captures the team's electronic signature on the canvas, and the change is logged to the audit trail automatically.",
     presenterNotes:
       "Show SignatureCapture component. Mention HIPAA-compliant audit log uses WITH CHECK false RLS.",
-    route: "/care-plans",
+    route: "/ehr",
     icon: "ClipboardCheck",
     gradient: "from-purple-500 to-violet-600",
     policyRefs: [
@@ -155,7 +155,7 @@ const _rawSteps: DemoStep[] = [
       "Sarah reviews three new D-S-P applicants surfaced by the applicant sourcing agent. She triggers Checkr background checks and the standard new-hire compliance packet auto-attaches to each candidate.",
     presenterNotes:
       "Tie back to recently-built Applicant Sourcing. Show the auto-attached 8-item packet.",
-    route: "/applicant-sourcing",
+    route: "/staffing-tools/applicant-sourcing",
     icon: "UserPlus",
     gradient: "from-cyan-500 to-blue-600",
     policyRefs: [
@@ -173,7 +173,7 @@ const _rawSteps: DemoStep[] = [
       "Sarah checks the financial snapshot. Month-to-date revenue, cash position, and projected quarterly tax all visible without opening Quick-Books.",
     presenterNotes:
       "QuickBooks/Gusto sync via OAuth. No manual reconciliation needed.",
-    route: "/financial-reports",
+    route: "/expenses",
     icon: "TrendingUp",
     gradient: "from-yellow-500 to-amber-600",
     policyRefs: [

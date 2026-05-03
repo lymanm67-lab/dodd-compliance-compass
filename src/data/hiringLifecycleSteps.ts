@@ -21,7 +21,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "Forecast openings before they hurt",
     narration: "It starts with a need. Sarah opens the staffing intelligence suite. The knowledge-loss calculator and forecast show she will be short two D-S-Ps in thirty days. She marks the requisition open and the lifecycle begins.",
     presenterNotes: "Tie to Staffing Intelligence Suite — 91 roles + Knowledge Loss calculator.",
-    route: "/staffing-intelligence",
+    route: "/staffing-tools",
     icon: "Lightbulb",
     gradient: "from-orange-500 to-red-500",
     policyRefs: [
@@ -36,7 +36,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "One click to multiple boards",
     narration: "Sarah writes the job once. FocusOS syndicates the listing to Indeed, Z-i-p-Recruiter, the FocusOS marketplace, and the agency's career page — branded, S-E-O optimized, and tracked end-to-end.",
     presenterNotes: "Show one-click multi-board posting + UTM tracking.",
-    route: "/applicant-sourcing",
+    route: "/staffing-tools/applicant-sourcing",
     icon: "Briefcase",
     gradient: "from-pink-500 to-rose-600",
     policyRefs: [
@@ -51,7 +51,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "A-I-ranked, bias-aware shortlist",
     narration: "Applicants flow in. The applicant sourcing agent ranks each one against the role rubric — experience, certifications, distance, schedule fit — and generates a shortlist Sarah can trust without losing a half-day to resume reading.",
     presenterNotes: "Show match scores + bias-aware ranking.",
-    route: "/applicant-sourcing",
+    route: "/staffing-tools/applicant-sourcing",
     icon: "Search",
     gradient: "from-blue-500 to-indigo-600",
     policyRefs: [
@@ -81,7 +81,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "Checkr, B-C-I, and references in parallel",
     narration: "Two finalists. Sarah triggers Checkr background and B-C-I fingerprint requests with one click each. Reference check requests fire to three contacts. All results stream back into the candidate profile.",
     presenterNotes: "Show parallel background + reference automation.",
-    route: "/applicant-sourcing",
+    route: "/staffing-tools/applicant-sourcing",
     icon: "BadgeCheck",
     gradient: "from-emerald-500 to-green-600",
     policyRefs: [
@@ -97,7 +97,7 @@ const _rawSteps: DemoStep[] = [
     subtitle: "Branded, e-signable in minutes",
     narration: "The decision is made. Sarah generates a branded offer letter from the template library, the system pre-fills wage, start date, and benefits. The candidate signs electronically — no printing, no scanning.",
     presenterNotes: "Show offer template library + e-sign.",
-    route: "/applicant-sourcing",
+    route: "/staffing-tools/applicant-sourcing",
     icon: "FileCheck",
     gradient: "from-amber-500 to-yellow-600",
     policyRefs: [
