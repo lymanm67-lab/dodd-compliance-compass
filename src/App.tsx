@@ -628,6 +628,11 @@ function AnimatedRoutes() {
                 <Route path="/legacy" element={<Navigate to="/" replace />} />
                 <Route path="/assessment" element={<Navigate to="/snapshot" replace />} />
                 <Route path="/results" element={<Navigate to="/snapshot" replace />} />
+                <Route path="/care-plans" element={<Navigate to="/ehr" replace />} />
+                <Route path="/incident-tracking" element={<Navigate to="/incident-reporting" replace />} />
+                <Route path="/applicant-sourcing" element={<Navigate to="/staffing-tools/applicant-sourcing" replace />} />
+                <Route path="/financial-reports" element={<Navigate to="/expenses" replace />} />
+                <Route path="/staffing-intelligence" element={<Navigate to="/staffing-tools" replace />} />
                 
                 {/* Catch-all */}
                 <Route path="*" element={<NotFound />} />
