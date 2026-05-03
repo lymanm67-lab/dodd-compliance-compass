@@ -567,6 +567,14 @@ export const getAdvisorCTA = (domainId: string, status: TrafficLight): AdvisorCT
   return rec?.advisor[status] ?? null;
 };
 
+export const getPlainRecommendation = (
+  domainId: string,
+  status: TrafficLight,
+): PlainRecommendation | null => {
+  const rec = recommendations.find((r) => r.domainId === domainId);
+  return rec?.plain[status] ?? null;
+};
+
 export const getBlueprintLink = (domainId: string, status: TrafficLight): string => {
   const rec = recommendations.find((r) => r.domainId === domainId);
   const focus = rec?.blueprintFocus ?? domainId;
