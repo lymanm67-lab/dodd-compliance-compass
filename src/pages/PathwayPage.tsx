@@ -235,8 +235,9 @@ export default function PathwayPage() {
     } catch { /* ignore */ }
   }, []);
   const isConsultant = providerType === "consultant";
-  const isSolo = workMode === "solo" || (isConsultant && (typeof window !== "undefined" && window.localStorage.getItem("solo_operator") === "true"));
-  const showWorkModePrompt = isConsultant && workMode === null;
+  // Consultants default to solo unless they explicitly switch to team mode.
+  const isSolo = workMode === "solo" || (isConsultant && workMode !== "team");
+  const showWorkModePrompt = false;
 
 
   const phases: Phase[] = useMemo(() => {
