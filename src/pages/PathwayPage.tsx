@@ -421,10 +421,15 @@ export default function PathwayPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1">
               <div className="text-xs uppercase tracking-widest text-muted-foreground">
-                Overall progress
+                Where you are
               </div>
               <div className="text-2xl font-bold">
-                {totalDone} of {totalSteps} steps complete
+                {resumeStep
+                  ? `Phase ${currentPhaseIdx} of ${phases.length}: ${resumeStep.phase.title}`
+                  : "All phases complete"}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {totalDone}/{totalSteps} total steps · take them one at a time
               </div>
             </div>
             <Badge variant="outline" className="text-base px-3 py-1">
