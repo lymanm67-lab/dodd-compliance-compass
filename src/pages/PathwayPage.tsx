@@ -500,6 +500,51 @@ export default function PathwayPage() {
                   starting point before the Hub checklist.
                 </p>
               )}
+
+              {nextSteps.length > 1 && (
+                <div className="pt-1">
+                  <div className="text-[11px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">
+                    Do these next
+                  </div>
+                  <ol className="space-y-1.5">
+                    {nextSteps.map((x, i) => (
+                      <li key={x.step.id}>
+                        <Link
+                          to={x.step.to || HR_HUB_DEFAULT}
+                          onClick={(e) => {
+                            try {
+                              window.localStorage.setItem("pathwayActiveStep", x.step.id);
+                              window.sessionStorage.removeItem(
+                                "pathwayCoachDismissed:" + x.step.id,
+                              );
+                            } catch {
+                              // ignore
+                            }
+                            handleGuardedNav(x.step.to || HR_HUB_DEFAULT)(e);
+                          }}
+                          className="group flex items-center gap-3 rounded-md border border-border bg-card hover:bg-accent/40 hover:border-primary/40 px-3 py-2 transition-colors"
+                        >
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                            {i + 1}
+                          </span>
+                          <span className="flex-1 min-w-0">
+                            <span className="block text-sm font-medium text-foreground truncate">
+                              {x.step.label}
+                            </span>
+                            <span className="block text-[11px] text-muted-foreground">
+                              {x.phase.title}
+                            </span>
+                          </span>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="text-[11px] text-muted-foreground mt-2">
+                    The full map is below — phases are collapsed so you can focus on what's next.
+                  </p>
+                </div>
+              )}
             </div>
           ) : (
             <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium pt-2">
