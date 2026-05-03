@@ -260,24 +260,56 @@ export default function PathwayPage() {
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
   const overallPct = totalSteps > 0 ? Math.round((totalDone / totalSteps) * 100) : 0;
 
+  // Flat list of incomplete steps in pathway order (used for resume + Next 3).
+  const incompleteSteps = useMemo(
+    () =>
+      phases.flatMap((phase) => phase.steps.map((step) => ({ phase, step })))
+        .filter((x) => !x.step.done),
+    [phases],
+  );
+
   // Find the next incomplete step across the whole pathway.
   // Prefer a previously-saved resume step (from localStorage) if it's still incomplete,
   // so a refresh doesn't jump the user forward when progress is computed async.
   const RESUME_KEY = "pathway:lastResumeStepId";
   const resumeStep = useMemo(() => {
-    const allSteps = phases.flatMap((phase) => phase.steps.map((step) => ({ phase, step })));
-    const incomplete = allSteps.filter((x) => !x.step.done);
-    if (incomplete.length === 0) return null;
-
+    if (incompleteSteps.length === 0) return null;
     let savedId: string | null = null;
     try {
       savedId = typeof window !== "undefined" ? window.localStorage.getItem(RESUME_KEY) : null;
     } catch {
       savedId = null;
     }
-    const saved = savedId ? incomplete.find((x) => x.step.id === savedId) : undefined;
-    return saved ?? incomplete[0];
-  }, [phases]);
+    const saved = savedId ? incompleteSteps.find((x) => x.step.id === savedId) : undefined;
+    return saved ?? incompleteSteps[0];
+  }, [incompleteSteps]);
+
+  // The "next 3" set: resume step + the next two incomplete steps after it (deduped).
+  const nextSteps = useMemo(() => {
+    if (!resumeStep) return [];
+    const startIdx = incompleteSteps.findIndex((x) => x.step.id === resumeStep.step.id);
+    const slice = startIdx >= 0 ? incompleteSteps.slice(startIdx, startIdx + 3) : incompleteSteps.slice(0, 3);
+    return slice;
+  }, [incompleteSteps, resumeStep]);
+
+  // Current phase index (1-based) for the headline.
+  const currentPhaseIdx = useMemo(() => {
+    if (!resumeStep) return phases.length;
+    return phases.findIndex((p) => p.id === resumeStep.phase.id) + 1;
+  }, [phases, resumeStep]);
+
+  // Default-collapse every phase that isn't the current one. Run once when the
+  // current phase is identified; user toggles persist after that.
+  const [didInitCollapse, setDidInitCollapse] = useState(false);
+  useEffect(() => {
+    if (didInitCollapse || !resumeStep) return;
+    const next: Record<string, boolean> = {};
+    for (const p of phases) {
+      if (p.id !== resumeStep.phase.id) next[p.id] = true;
+    }
+    setCollapsedPhases(next);
+    setDidInitCollapse(true);
+  }, [didInitCollapse, resumeStep, phases]);
 
   // Persist whenever the resume step changes so refresh restores the same target.
   useEffect(() => {
