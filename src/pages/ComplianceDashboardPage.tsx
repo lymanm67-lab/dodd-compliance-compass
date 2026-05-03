@@ -398,11 +398,10 @@ export default function ComplianceDashboardPage() {
                                       <Link
                                         to={svc.path}
                                         onClick={() =>
-                                          logCTAClick({
-                                            cta: `dashboard-service-${domain.id}-${status}`,
-                                            page: "/compliance-dashboard",
-                                            metadata: { path: svc.path, label: svc.label },
-                                          })
+                                          logCTAClick(
+                                            `dashboard-service-${domain.id}-${status}`,
+                                            { path: svc.path, label: svc.label },
+                                          )
                                         }
                                       >
                                         {svc.label}
