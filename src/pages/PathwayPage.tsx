@@ -244,7 +244,7 @@ export default function PathwayPage() {
       id: `hire-${s.id}`,
       label: `${s.number}. ${s.title}`,
       to: resolveHrStepRoute(s),
-      done: !!hrProgress.find((p) => p.step_id === s.id && p.completed) || manualDone(`hire-${s.id}`),
+      done: isSolo || !!hrProgress.find((p) => p.step_id === s.id && p.completed) || manualDone(`hire-${s.id}`),
     }));
 
     return [
