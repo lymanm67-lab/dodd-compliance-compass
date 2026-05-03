@@ -488,16 +488,33 @@ export default function PathwayPage() {
         </Card>
       )}
 
-      {isSolo && !showWorkModePrompt && (
-        <div className="text-xs text-muted-foreground flex items-center gap-2 px-1">
-          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-          Solo consultant mode — Operate & Hire phases auto-completed.{" "}
-          <button
-            onClick={() => setWorkModePersisted("team")}
-            className="underline hover:text-foreground"
-          >
-            Switch to team mode
-          </button>
+      {(isSolo || isAdvisoryOnly) && !showWorkModePrompt && (
+        <div className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 px-1">
+          {isSolo && (
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              Solo mode — Hire phase auto-completed.
+              <button onClick={() => setWorkModePersisted("team")} className="underline hover:text-foreground">
+                Switch to team
+              </button>
+            </span>
+          )}
+          {isAdvisoryOnly ? (
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+              Advisory-only — Operate phase auto-completed.
+              <button onClick={() => setServiceModePersisted("delivers")} className="underline hover:text-foreground">
+                I deliver services
+              </button>
+            </span>
+          ) : isConsultant && (
+            <span className="flex items-center gap-1.5">
+              Delivering services?{" "}
+              <button onClick={() => setServiceModePersisted("advisory")} className="underline hover:text-foreground">
+                Switch to advisory-only
+              </button>
+            </span>
+          )}
         </div>
       )}
 
