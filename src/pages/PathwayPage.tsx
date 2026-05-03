@@ -237,6 +237,20 @@ export default function PathwayPage() {
   const isConsultant = providerType === "consultant";
   // Consultants default to solo unless they explicitly switch to team mode.
   const isSolo = workMode === "solo" || (isConsultant && workMode !== "team");
+
+  // Service delivery mode controls whether Operate phase auto-completes.
+  // Consultants default to "advisory" (no service delivery); others default to "delivers".
+  const SERVICE_MODE_KEY = "pathway:serviceMode";
+  const [serviceMode, setServiceMode] = useState<"delivers" | "advisory" | null>(() => {
+    if (typeof window === "undefined") return null;
+    const v = window.localStorage.getItem(SERVICE_MODE_KEY);
+    return v === "delivers" || v === "advisory" ? v : null;
+  });
+  const setServiceModePersisted = useCallback((mode: "delivers" | "advisory") => {
+    setServiceMode(mode);
+    try { window.localStorage.setItem(SERVICE_MODE_KEY, mode); } catch { /* ignore */ }
+  }, []);
+  const isAdvisoryOnly = serviceMode === "advisory" || (isConsultant && serviceMode !== "delivers");
   const showWorkModePrompt = false;
 
 
