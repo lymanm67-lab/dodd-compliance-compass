@@ -309,7 +309,7 @@ export default function PathwayPage() {
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone]);
+  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone, isSolo]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
