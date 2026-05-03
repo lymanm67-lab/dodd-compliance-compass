@@ -15,6 +15,7 @@ import {
   getChecklistByStatus,
   getAdvisorCTA,
   getBlueprintLink,
+  getPlainRecommendation,
   type ComplianceDomain,
   type TrafficLight as TrafficLightType,
 } from "@/complianceContent";
