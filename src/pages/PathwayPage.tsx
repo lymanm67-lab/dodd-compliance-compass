@@ -324,7 +324,7 @@ export default function PathwayPage() {
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone, isSolo]);
+  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone, isSolo, isAdvisoryOnly]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
