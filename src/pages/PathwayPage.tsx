@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { cn } from "@/lib/utils";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 import { useJourneyCompletion } from "@/hooks/useJourneyCompletion";
+import { useProviderType } from "@/hooks/useProviderType";
 import {
   Rocket,
   Users,
@@ -120,6 +121,7 @@ export default function PathwayPage() {
   }, []);
   const { progress: hrProgress, completedCount: hrCompleted } = useHRLifecycleProgress();
   const { completionStatus } = useJourneyCompletion();
+  const { providerType } = useProviderType();
   const [commandCenterVisited, setCommandCenterVisited] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     return window.localStorage.getItem("commandCenterVisited") === "true";
@@ -162,6 +164,35 @@ export default function PathwayPage() {
   const hasAgencyStep = (key: string) =>
     agencySteps.some((s) => s.step_id?.toLowerCase().includes(key) && s.completed);
 
+  const { data: onboardingSteps = [] } = useQuery({
+    queryKey: ["pathway-onboarding-progress"],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return [] as { step_id: string; completed: boolean | null; skipped: boolean | null }[];
+      const { data, error } = await supabase
+        .from("onboarding_progress")
+        .select("step_id, completed, skipped")
+        .eq("user_id", user.id);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const hasOnboardingStep = (key: string) =>
+    onboardingSteps.some((s) => s.step_id?.toLowerCase().includes(key) && (s.completed || s.skipped));
+
+  const hasStoredProviderType = () => {
+    try {
+      return Boolean(
+        providerType ||
+        window.localStorage.getItem("selected-provider-type") ||
+        window.localStorage.getItem("fdc_selectedProvider")
+      );
+    } catch {
+      return Boolean(providerType);
+    }
+  };
+
   // Track manual-done flags so the "Mark this step done" button (in PathwayBanner /
   // PathwayCoach) reflects on the map immediately.
   const [manualDoneVersion, setManualDoneVersion] = useState(0);
@@ -200,7 +231,7 @@ export default function PathwayPage() {
         icon: Rocket,
         accent: "text-emerald-500",
         steps: [
-          { id: "start-provider-type", label: "Choose Your Provider Type", to: "/provider-types", done: hasAgencyStep("provider_type") || manualDone("start-provider-type"), description: "Pick your service line (Group Home, Home Health, NMT, ADS, etc.) so the whole app personalizes to you." },
+          { id: "start-provider-type", label: "Choose Your Provider Type", to: "/provider-types", done: hasAgencyStep("provider_type") || hasOnboardingStep("provider_type") || hasStoredProviderType() || manualDone("start-provider-type"), description: "Pick your service line (Group Home, Home Health, NMT, ADS, etc.) so the whole app personalizes to you." },
           { id: "start-startup", label: "Starting an Agency Roadmap", to: "/start-agency", done: agencyDoneCount > 0 || manualDone("start-startup"), description: "Learn the journey: legal entity, DODD certification, Medicaid, insurance, and first hire." },
           { id: "start-welcome", label: "Agency Setup Wizard", to: "/welcome", done: hasAgencyStep("welcome") || hasAgencyStep("setup") || manualDone("start-welcome"), description: "Enter your agency profile, locations, services, and billing info to make FocusOS yours." },
           { id: "start-snapshot", label: "FocusOS™ Snapshot", to: "/snapshot", done: completionStatus.snapshot || hasAgencyStep("snapshot") || manualDone("start-snapshot"), description: "Get a baseline Survival Index — see strengths, gaps, and your audit-readiness score." },
@@ -254,7 +285,7 @@ export default function PathwayPage() {
         ],
       },
     ];
-  }, [hrProgress, agencySteps, agencyDoneCount, completionStatus.snapshot, commandCenterVisited, manualDone]);
+  }, [hrProgress, agencySteps, agencyDoneCount, onboardingSteps, providerType, completionStatus.snapshot, commandCenterVisited, manualDone]);
 
   const totalSteps = phases.reduce((sum, p) => sum + p.steps.length, 0);
   const totalDone = phases.reduce((sum, p) => sum + p.steps.filter((s) => s.done).length, 0);
