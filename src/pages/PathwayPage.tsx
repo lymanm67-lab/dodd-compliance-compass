@@ -215,6 +215,30 @@ export default function PathwayPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [manualDoneVersion]);
 
+  // Solo vs Team work mode (consultants/coaches typically have no agency staff).
+  // Persisted in localStorage so it survives refreshes; cleared via the prompt.
+  const WORK_MODE_KEY = "pathway:workMode";
+  const [workMode, setWorkMode] = useState<"solo" | "team" | null>(() => {
+    if (typeof window === "undefined") return null;
+    const v = window.localStorage.getItem(WORK_MODE_KEY);
+    return v === "solo" || v === "team" ? v : null;
+  });
+  const setWorkModePersisted = useCallback((mode: "solo" | "team") => {
+    setWorkMode(mode);
+    try {
+      window.localStorage.setItem(WORK_MODE_KEY, mode);
+      if (mode === "solo") {
+        window.localStorage.setItem("solo_operator", "true");
+      } else {
+        window.localStorage.removeItem("solo_operator");
+      }
+    } catch { /* ignore */ }
+  }, []);
+  const isConsultant = providerType === "consultant" || providerType === "coach";
+  const isSolo = workMode === "solo" || (isConsultant && (typeof window !== "undefined" && window.localStorage.getItem("solo_operator") === "true"));
+  const showWorkModePrompt = isConsultant && workMode === null;
+
+
   const phases: Phase[] = useMemo(() => {
     const hireSteps: PhaseStep[] = HR_STEPS.map((s) => ({
       id: `hire-${s.id}`,
