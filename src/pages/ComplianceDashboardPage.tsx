@@ -15,6 +15,7 @@ import {
   getChecklistByStatus,
   getAdvisorCTA,
   getBlueprintLink,
+  getPlainRecommendation,
   type ComplianceDomain,
   type TrafficLight as TrafficLightType,
 } from "@/complianceContent";
@@ -273,6 +274,7 @@ export default function ComplianceDashboardPage() {
               const recommendation = getRecommendation(domain.id, status);
               const advisor = getAdvisorCTA(domain.id, status);
               const blueprintLink = getBlueprintLink(domain.id, status);
+              const plain = getPlainRecommendation(domain.id, status);
               const advisorHref = advisor
                 ? `${advisor.path}?service=${encodeURIComponent(advisor.service ?? domain.id)}&domain=${encodeURIComponent(domain.id)}&status=${status}`
                 : null;
@@ -344,23 +346,75 @@ export default function ComplianceDashboardPage() {
 
                     {isOpen && (
                       <CardContent id={`domain-panel-${domain.id}`} className="pt-0 space-y-4">
-                        {/* Recommendation */}
-                        {recommendation && (
+                        {/* Plain-language recommendation */}
+                        {(plain || recommendation) && (
                           <div
                             className={cn(
-                              "p-4 rounded-lg border-l-4",
+                              "p-4 rounded-lg border-l-4 space-y-3",
                               status === "green" && "bg-traffic-green/10 border-traffic-green",
                               status === "yellow" && "bg-traffic-yellow/10 border-traffic-yellow",
                               status === "red" && "bg-traffic-red/10 border-traffic-red",
                             )}
                           >
-                            <div className="flex items-center gap-2 mb-1.5">
+                            <div className="flex items-center gap-2">
                               <Lightbulb className="w-4 h-4" />
-                              <h4 className="text-sm font-semibold">Recommendation</h4>
+                              <h4 className="text-sm font-semibold">What this means</h4>
                             </div>
-                            <p className="text-sm leading-relaxed">{recommendation}</p>
+                            <p className="text-sm leading-relaxed">
+                              {plain?.summary ?? recommendation}
+                            </p>
+
+                            {plain && plain.nextSteps.length > 0 && (
+                              <div>
+                                <h5 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">
+                                  Do this next
+                                </h5>
+                                <ul className="space-y-1.5">
+                                  {plain.nextSteps.map((step, i) => (
+                                    <li key={i} className="flex items-start gap-2 text-sm">
+                                      <span className="mt-0.5 text-muted-foreground">{i + 1}.</span>
+                                      <span>{step}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+
+                            {plain && plain.services.length > 0 && (
+                              <div>
+                                <h5 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">
+                                  Tools that help
+                                </h5>
+                                <div className="flex flex-wrap gap-2">
+                                  {plain.services.map((svc) => (
+                                    <Button
+                                      key={svc.path + svc.label}
+                                      asChild
+                                      size="sm"
+                                      variant="secondary"
+                                      className="h-auto py-1.5"
+                                      title={svc.reason}
+                                    >
+                                      <Link
+                                        to={svc.path}
+                                        onClick={() =>
+                                          logCTAClick(
+                                            `dashboard-service-${domain.id}-${status}`,
+                                            { path: svc.path, label: svc.label },
+                                          )
+                                        }
+                                      >
+                                        {svc.label}
+                                        <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                                      </Link>
+                                    </Button>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+
                             {(advisor || blueprintLink) && (
-                              <div className="flex flex-col sm:flex-row gap-2 mt-3">
+                              <div className="flex flex-col sm:flex-row gap-2 pt-1">
                                 {advisor && advisorHref && (
                                   <Button
                                     asChild

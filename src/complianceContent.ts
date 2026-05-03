@@ -23,11 +23,29 @@ export interface AdvisorCTA {
   service?: string;
 }
 
+export interface ServiceLink {
+  label: string;
+  path: string;
+  /** Plain-language reason this link helps for the current status. */
+  reason: string;
+}
+
+export interface PlainRecommendation {
+  /** One-sentence plain-language summary of the situation. */
+  summary: string;
+  /** 2-4 concrete next steps the user can take this week. */
+  nextSteps: string[];
+  /** In-app services / pages that directly help with this status. */
+  services: ServiceLink[];
+}
+
 export interface RecommendationSet {
   domainId: string;
   forGreen: string;
   forYellow: string;
   forRed: string;
+  /** Plain-language recommendation per status (summary + steps + service links). */
+  plain: Record<TrafficLight, PlainRecommendation>;
   /** Per-status CTA pointing the user to the right advisor service. */
   advisor: Record<TrafficLight, AdvisorCTA>;
   /** Hash anchor on /scale-effect-blueprint that highlights this domain's section. */
@@ -232,6 +250,44 @@ export const recommendations: RecommendationSet[] = [
     forGreen: "Your organizational structure is solid. The SCALE Effect Blueprint can help you leverage this foundation to scale your impact while maintaining compliance.",
     forYellow: "Your structure needs some attention. Focused Driven Compliance Advisors can help you build a policy framework that survives any audit.",
     forRed: "Structural gaps put your agency at risk. Let's schedule a Structure Assessment to identify critical documentation needs before your next survey.",
+    plain: {
+      green: {
+        summary: "Your foundation is strong — policies, org chart, and emergency plans are working.",
+        nextSteps: [
+          "Schedule the next annual policy review on your calendar.",
+          "Capture what's working so a new hire could replicate it.",
+        ],
+        services: [
+          { label: "Open Compliance Hub", path: "/compliance", reason: "Keep tracking your policy review dates in one place." },
+          { label: "Run a Mock Audit", path: "/mock-audit", reason: "Confirm your structure holds up under a real audit walkthrough." },
+        ],
+      },
+      yellow: {
+        summary: "Your structure mostly works, but a few documents are stale or hard to find.",
+        nextSteps: [
+          "List every policy older than 12 months and assign an owner.",
+          "Update the org chart to match who actually does the work today.",
+          "Post emergency procedures where staff can see them.",
+        ],
+        services: [
+          { label: "Compliance Hub", path: "/compliance", reason: "Centralizes policies and review dates." },
+          { label: "Org Chart Builder", path: "/org-chart", reason: "Quickly redraw reporting lines to match reality." },
+        ],
+      },
+      red: {
+        summary: "Critical structural documents are missing or out of date — surveyors will notice.",
+        nextSteps: [
+          "Pull your policy manual today and flag every section that's outdated or missing.",
+          "Rebuild your org chart and job descriptions before your next survey.",
+          "Write or refresh emergency and evacuation procedures this week.",
+        ],
+        services: [
+          { label: "Compliance Hub", path: "/compliance", reason: "Start a structured remediation plan." },
+          { label: "Mock Audit", path: "/mock-audit", reason: "See exactly which structure items would fail today." },
+          { label: "Talk to a Compliance Advisor", path: "/consultation", reason: "Get hands-on help rebuilding your foundation." },
+        ],
+      },
+    },
     advisor: {
       green: { label: "Scale your foundation", path: "/consultation", service: "structure-scale" },
       yellow: { label: "Talk to a Compliance Advisor", path: "/consultation", service: "structure-policy-framework" },
@@ -244,6 +300,45 @@ export const recommendations: RecommendationSet[] = [
     forGreen: "Your compliance systems are working well. Consider the SCALE Effect Blueprint to optimize your processes and reduce administrative burden.",
     forYellow: "Some compliance gaps need addressing. Our Compliance Audit Prep service can help you close these gaps before surveyors find them.",
     forRed: "Significant compliance risks detected. Contact Focused Driven Compliance Advisors immediately for a comprehensive compliance remediation plan.",
+    plain: {
+      green: {
+        summary: "Certifications, MUI reporting, and background checks are on track.",
+        nextSteps: [
+          "Set calendar reminders 60 days before each certification expires.",
+          "Run a quarterly spot-check on MUI reporting timeliness.",
+        ],
+        services: [
+          { label: "Training Matrix", path: "/training-matrix", reason: "Watch upcoming certification expirations." },
+          { label: "MUI / Incident Reporting", path: "/incident-reporting", reason: "Keep your incident response process sharp." },
+        ],
+      },
+      yellow: {
+        summary: "A few compliance items are slipping — likely certifications or documentation.",
+        nextSteps: [
+          "Pull a list of every staff certification expiring in the next 90 days.",
+          "Audit 5 recent service notes for billing-ready documentation.",
+          "Confirm BCI/FBI checks are on file for every active staff member.",
+        ],
+        services: [
+          { label: "Training Matrix", path: "/training-matrix", reason: "See expiring certifications at a glance." },
+          { label: "Mock Audit", path: "/mock-audit", reason: "Find the documentation gaps before surveyors do." },
+          { label: "MUI Reporting", path: "/mui-reporting", reason: "Tighten your incident reporting timeliness." },
+        ],
+      },
+      red: {
+        summary: "You have compliance risks that could trigger citations or denied claims.",
+        nextSteps: [
+          "Stop scheduling any staff with expired or missing certifications today.",
+          "Run a full background-check audit and resolve every gap this week.",
+          "Review the last 30 days of MUI reports for late or missing submissions.",
+        ],
+        services: [
+          { label: "Mock Audit", path: "/mock-audit", reason: "Get a prioritized list of what to fix first." },
+          { label: "Compliance Hub", path: "/compliance", reason: "Track remediation in one place." },
+          { label: "Talk to a Compliance Advisor", path: "/consultation", reason: "Bring in expert help before your next survey." },
+        ],
+      },
+    },
     advisor: {
       green: { label: "Optimize your compliance ops", path: "/consultation", service: "compliance-optimization" },
       yellow: { label: "Get Compliance Audit Prep", path: "/consultation", service: "compliance-audit-prep" },
@@ -256,6 +351,44 @@ export const recommendations: RecommendationSet[] = [
     forGreen: "Strong accountability systems in place. The 5 Persona Types Architecture Assessment can help your leaders maximize team performance.",
     forYellow: "Accountability documentation needs improvement. Our HR Compliance Package includes templates and systems to track staff performance.",
     forRed: "Critical accountability gaps found. This is often cited in surveys. Let us help you build supervision and performance systems that work.",
+    plain: {
+      green: {
+        summary: "Reviews, supervision logs, and training tracking are running smoothly.",
+        nextSteps: [
+          "Confirm every DSP has a documented supervision touchpoint this month.",
+          "Pick one accountability metric to share with leaders monthly.",
+        ],
+        services: [
+          { label: "HR Hub", path: "/hr-hub", reason: "Keep performance reviews on schedule." },
+          { label: "Training Matrix", path: "/training-matrix", reason: "Maintain your training-completion baseline." },
+        ],
+      },
+      yellow: {
+        summary: "Supervision or performance reviews are inconsistent across staff.",
+        nextSteps: [
+          "Build a 12-month supervision schedule with named supervisors.",
+          "Identify staff overdue for an annual review and book them this month.",
+          "Confirm MAR audits are happening on a fixed cadence.",
+        ],
+        services: [
+          { label: "HR Hub", path: "/hr-hub", reason: "Track reviews, supervision, and corrective actions." },
+          { label: "Training Matrix", path: "/training-matrix", reason: "Make training completions reportable on demand." },
+        ],
+      },
+      red: {
+        summary: "Supervision and performance documentation is too thin to defend in a survey.",
+        nextSteps: [
+          "Inventory every active staff member and flag who has no documented supervision.",
+          "Schedule overdue annual reviews within the next 30 days.",
+          "Stand up a simple MAR audit log starting this week.",
+        ],
+        services: [
+          { label: "HR Hub", path: "/hr-hub", reason: "Centralize supervision and review tracking." },
+          { label: "Mock Audit", path: "/mock-audit", reason: "See which accountability gaps would be cited first." },
+          { label: "Talk to a Compliance Advisor", path: "/consultation", reason: "Get help building a supervision system that sticks." },
+        ],
+      },
+    },
     advisor: {
       green: { label: "Take the 5 Persona Assessment", path: "/consultation", service: "persona-assessment" },
       yellow: { label: "Get the HR Compliance Package", path: "/consultation", service: "hr-compliance-package" },
@@ -268,6 +401,44 @@ export const recommendations: RecommendationSet[] = [
     forGreen: "Your leadership pipeline is healthy. Take the 5 Persona Types Architecture Assessment to further develop your leadership team's strengths.",
     forYellow: "Leadership development opportunities exist. The SCALE Effect Blueprint includes leadership frameworks tailored for DODD agencies.",
     forRed: "Leadership infrastructure needs attention. Succession planning protects your agency. Let's talk about building your leadership bench.",
+    plain: {
+      green: {
+        summary: "You have a clear vision, working communication, and a leadership bench.",
+        nextSteps: [
+          "Refresh the succession plan with names for every key role.",
+          "Pick one rising leader to invest in this quarter.",
+        ],
+        services: [
+          { label: "Leadership Center", path: "/leadership", reason: "Develop your bench with structured frameworks." },
+          { label: "Coaching Hub", path: "/coach", reason: "Pair leaders with a coach for accelerated growth." },
+        ],
+      },
+      yellow: {
+        summary: "Leadership exists, but succession and communication structures are informal.",
+        nextSteps: [
+          "Document who would step in tomorrow if any director left.",
+          "Set a recurring all-hands rhythm so info reaches every level.",
+          "Confirm leaders are completing the same trainings staff are required to complete.",
+        ],
+        services: [
+          { label: "Leadership Center", path: "/leadership", reason: "Build leadership development into your operating rhythm." },
+          { label: "Learning Hub", path: "/learn", reason: "Assign leadership courses with progress tracking." },
+        ],
+      },
+      red: {
+        summary: "If a key leader left tomorrow, your agency would struggle to keep going.",
+        nextSteps: [
+          "Write a one-page succession plan for each director-level role this week.",
+          "Confirm or refresh your mission/vision so staff can repeat it.",
+          "Stand up a monthly leadership meeting with notes you can share.",
+        ],
+        services: [
+          { label: "Leadership Center", path: "/leadership", reason: "Use proven frameworks instead of starting from scratch." },
+          { label: "Coaching Hub", path: "/coach", reason: "Get coaching support while you rebuild the bench." },
+          { label: "Talk to a Compliance Advisor", path: "/consultation", reason: "Plan succession with someone who's done it before." },
+        ],
+      },
+    },
     advisor: {
       green: { label: "Develop your leaders", path: "/leadership", service: "leadership-development" },
       yellow: { label: "See Leadership Frameworks", path: "/leadership", service: "leadership-frameworks" },
@@ -280,6 +451,44 @@ export const recommendations: RecommendationSet[] = [
     forGreen: "You're delivering excellent outcomes. The SCALE Effect Blueprint can help you document and replicate your success across all programs.",
     forYellow: "Quality improvement systems need strengthening. Our Excellence Framework helps you measure what matters and improve continuously.",
     forRed: "Service quality metrics need immediate attention. Individual outcomes drive everything. Let us help you build person-centered excellence systems.",
+    plain: {
+      green: {
+        summary: "ISP outcomes, QI processes, and incident trending are all active.",
+        nextSteps: [
+          "Pick one outcome metric to highlight in your next leadership meeting.",
+          "Document what makes your top program work so others can copy it.",
+        ],
+        services: [
+          { label: "Compliance Hub", path: "/compliance", reason: "Keep ISP and outcome tracking visible." },
+          { label: "Incident Reporting", path: "/incident-reporting", reason: "Continue trending incident data for prevention." },
+        ],
+      },
+      yellow: {
+        summary: "Outcomes are tracked, but reviews and improvement actions are inconsistent.",
+        nextSteps: [
+          "Set a monthly cadence to review ISP progress against goals.",
+          "Document one quality-improvement action per quarter with an owner.",
+          "Pull incident data and look for patterns in the last 90 days.",
+        ],
+        services: [
+          { label: "Compliance Hub", path: "/compliance", reason: "Track ISP timeliness and outcome reviews." },
+          { label: "Incident Reporting", path: "/incident-reporting", reason: "Spot incident patterns before they become citations." },
+        ],
+      },
+      red: {
+        summary: "Individual outcomes and quality systems aren't being tracked consistently.",
+        nextSteps: [
+          "Identify every individual whose ISP review is overdue and schedule it.",
+          "Stand up a simple incident-trending log this week.",
+          "Define one quality metric you can report on every month.",
+        ],
+        services: [
+          { label: "Compliance Hub", path: "/compliance", reason: "Centralize ISP and quality tracking." },
+          { label: "Incident Reporting", path: "/incident-reporting", reason: "Start trending incidents to prevent recurrence." },
+          { label: "Talk to a Compliance Advisor", path: "/consultation", reason: "Build person-centered quality systems with help." },
+        ],
+      },
+    },
     advisor: {
       green: { label: "Replicate what's working", path: "/consultation", service: "excellence-replication" },
       yellow: { label: "Get the Excellence Framework", path: "/consultation", service: "excellence-framework" },
@@ -356,6 +565,14 @@ export const getRecommendation = (domainId: string, status: TrafficLight): strin
 export const getAdvisorCTA = (domainId: string, status: TrafficLight): AdvisorCTA | null => {
   const rec = recommendations.find((r) => r.domainId === domainId);
   return rec?.advisor[status] ?? null;
+};
+
+export const getPlainRecommendation = (
+  domainId: string,
+  status: TrafficLight,
+): PlainRecommendation | null => {
+  const rec = recommendations.find((r) => r.domainId === domainId);
+  return rec?.plain[status] ?? null;
 };
 
 export const getBlueprintLink = (domainId: string, status: TrafficLight): string => {
