@@ -270,10 +270,10 @@ export default function PathwayPage() {
         icon: ClipboardList,
         accent: "text-amber-500",
         steps: [
-          { id: "operate-first-client", label: "1. Onboard Your First Client", to: "/first-client-roadmap", done: manualDone("operate-first-client"), description: "Walk through intake, eligibility, county board referral, and authorization to land your first paying client." },
-          { id: "operate-care-plan", label: "2. Build Your First ISP / Care Plan", to: "/ehr", done: manualDone("operate-care-plan"), description: "Create the Individual Service Plan in the EHR — goals, supports, signatures, and POC alignment." },
-          { id: "operate-first-shift", label: "3. Log Your First Shift (EVV)", to: "/evv", done: manualDone("operate-first-shift"), description: "Capture an EVV-compliant visit: clock in/out, service codes, and required documentation." },
-          { id: "operate-first-claim", label: "4. Submit Your First Claim", to: "/billing", done: manualDone("operate-first-claim"), description: "Generate and submit a clean Medicaid/waiver claim — confirm payment hits your account." },
+          { id: "operate-first-client", label: "1. Onboard Your First Client", to: "/first-client-roadmap", done: isSolo || manualDone("operate-first-client"), description: "Walk through intake, eligibility, county board referral, and authorization to land your first paying client." },
+          { id: "operate-care-plan", label: "2. Build Your First ISP / Care Plan", to: "/ehr", done: isSolo || manualDone("operate-care-plan"), description: "Create the Individual Service Plan in the EHR — goals, supports, signatures, and POC alignment." },
+          { id: "operate-first-shift", label: "3. Log Your First Shift (EVV)", to: "/evv", done: isSolo || manualDone("operate-first-shift"), description: "Capture an EVV-compliant visit: clock in/out, service codes, and required documentation." },
+          { id: "operate-first-claim", label: "4. Submit Your First Claim", to: "/billing", done: isSolo || manualDone("operate-first-claim"), description: "Generate and submit a clean Medicaid/waiver claim — confirm payment hits your account." },
         ],
       },
       {
