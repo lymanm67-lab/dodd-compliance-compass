@@ -23,11 +23,29 @@ export interface AdvisorCTA {
   service?: string;
 }
 
+export interface ServiceLink {
+  label: string;
+  path: string;
+  /** Plain-language reason this link helps for the current status. */
+  reason: string;
+}
+
+export interface PlainRecommendation {
+  /** One-sentence plain-language summary of the situation. */
+  summary: string;
+  /** 2-4 concrete next steps the user can take this week. */
+  nextSteps: string[];
+  /** In-app services / pages that directly help with this status. */
+  services: ServiceLink[];
+}
+
 export interface RecommendationSet {
   domainId: string;
   forGreen: string;
   forYellow: string;
   forRed: string;
+  /** Plain-language recommendation per status (summary + steps + service links). */
+  plain: Record<TrafficLight, PlainRecommendation>;
   /** Per-status CTA pointing the user to the right advisor service. */
   advisor: Record<TrafficLight, AdvisorCTA>;
   /** Hash anchor on /scale-effect-blueprint that highlights this domain's section. */
