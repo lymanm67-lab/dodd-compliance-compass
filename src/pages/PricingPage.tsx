@@ -12,6 +12,7 @@ import { CompetitiveComparison } from "@/components/CompetitiveComparison";
 import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuses";
 import { VendorPartnersCallout } from "@/components/pricing/VendorPartnersCallout";
 import { TeamAccessComparison } from "@/components/pricing/TeamAccessComparison";
+import { CoachingPackageCard } from "@/components/pricing/CoachingPackageCard";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
