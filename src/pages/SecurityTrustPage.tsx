@@ -132,7 +132,21 @@ export default function SecurityTrustPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero */}
+      <SEOHead
+        title="Trust & Security Center — SOC 2, ISO 27001, HIPAA"
+        description="FocusOS™ Trust & Security Center: SOC 2 Type II, ISO 27001, GDPR, and HIPAA safeguards protecting Ohio HCBS providers. Download our security summary PDF."
+        keywords="FocusOS security, SOC 2 Type II, ISO 27001, HIPAA compliant HCBS, Lovable AB trust center, GDPR, DODD provider data security"
+        url="/trust"
+        image="/og-image.png"
+      />
+      <FAQSchema faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "/" },
+          { name: "Trust & Security", url: "/trust" },
+        ]}
+      />
+
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-primary/5 to-background">
         <div className="container px-4 py-16 md:py-20">
           <motion.div
