@@ -219,6 +219,7 @@ const ReportBuilderPage = lazy(() => import("./pages/ReportBuilderPage"));
 const ReferralManagementPage = lazy(() => import("./pages/ReferralManagementPage"));
 const RouteOptimizationPage = lazy(() => import("./pages/RouteOptimizationPage"));
 const SecurityCompliancePage = lazy(() => import("./pages/SecurityCompliancePage"));
+const SecurityTrustPage = lazy(() => import("./pages/SecurityTrustPage"));
 const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage"));
 const APIDocumentationPage = lazy(() => import("./pages/APIDocumentationPage"));
 const OfflineManagementPage = lazy(() => import("./pages/OfflineManagementPage"));
