@@ -272,6 +272,8 @@ const AdminCoachingEmailLogPage = lazy(() => import("./pages/AdminCoachingEmailL
 const TermsPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.PrivacyPage })));
 const DisclaimerPage = lazy(() => import("./pages/LegalPages").then(m => ({ default: m.DisclaimerPage })));
+const CookiePolicyPage = lazy(() => import("./pages/CookiePolicyPage"));
+const SubprocessorsPage = lazy(() => import("./pages/SubprocessorsPage"));
 
 const queryClient = new QueryClient();
 
@@ -616,6 +618,8 @@ function AnimatedRoutes() {
                 <Route path="/terms" element={<TermsPage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/disclaimer" element={<DisclaimerPage />} />
+                <Route path="/cookies" element={<CookiePolicyPage />} />
+                <Route path="/subprocessors" element={<SubprocessorsPage />} />
                 <Route path="/ip-documentation" element={<IPDocumentationPage />} />
                 <Route path="/trademark-tracking" element={<TrademarkTrackingPage />} />
                 <Route path="/security-documentation" element={<SecurityDocumentationPage />} />
