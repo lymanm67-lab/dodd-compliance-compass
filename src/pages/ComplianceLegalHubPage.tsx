@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Lock,
   Mail,
+  ClipboardList,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { SEOHead, BreadcrumbSchema } from "@/components/SEOHead";
