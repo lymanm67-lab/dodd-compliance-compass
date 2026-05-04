@@ -181,7 +181,7 @@ const faqs = [
     a: "We'll pursue an independent FocusOS-branded SOC 2 audit as enterprise demand warrants — specifically tied to a clear milestone rather than a fixed date. Following the SaaS platform release in February/March 2026, our trigger is reaching 100 paying agencies across the Agency and Enterprise tiers. At that point, the recurring revenue justifies the audit investment without forcing a price increase on existing customers, and we'll begin a formal readiness assessment followed by Type I and then Type II. Until then, customers receive the platform's audited SOC 2 Type II + ISO 27001 controls plus our application-layer HIPAA safeguards.",
   },
   {
-    q: "What happens if there's a data breach? (Detailed)",
+    q: "What happens if there's a data breach?",
     a: "FocusOS follows a four-step incident response: (1) Detect — 24/7 platform monitoring, anomaly detection, and tamper-evident audit logs; (2) Notify — your designated security contact is informed within 72 hours of a confirmed breach involving your data, aligned with the HIPAA Breach Notification Rule (45 C.F.R. § 164.410); (3) Forensic packet — you receive scope, data categories involved, containment status, root-cause summary, and audit-log evidence needed to notify clients and HHS OCR; (4) Remediate — post-incident review, control changes, and a written remediation report. As the covered entity, you remain responsible for client and regulator notifications, but we provide everything you need to do that quickly and defensibly.",
   },
   {
