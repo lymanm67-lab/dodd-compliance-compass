@@ -163,12 +163,59 @@ export function generateSecuritySummaryPdf(opts?: { agencyName?: string }) {
   );
   y += 8;
 
+  // Section: Incident Response & Breach Notification
+  ensureSpace(40);
+  writeWrapped("Incident Response & Breach Notification", 14, "bold");
+  y += 4;
+  writeWrapped(
+    "FocusOS commits to the following incident-response posture for any security event affecting your data:",
+    10
+  );
+  y += 4;
+  writeWrapped("• Detect — 24/7 platform monitoring, anomaly detection, and tamper-evident audit logs flag suspicious activity in real time.", 10);
+  writeWrapped("• Notify within 72 hours — your designated security contact is informed within 72 hours of a confirmed breach involving your data, aligned with the HIPAA Breach Notification Rule (45 C.F.R. § 164.410).", 10);
+  writeWrapped("• Forensic packet — you receive scope, data categories involved, containment status, root-cause summary, and the audit-log evidence needed to notify clients and HHS OCR.", 10);
+  writeWrapped("• Remediate & report — post-incident review, control changes, and a written remediation report shareable with county boards, MCOs, and surveyors.", 10);
+  y += 4;
+  writeWrapped(
+    "Responsible Disclosure: report security issues to info@focuseddriven.com (subject: Security Disclosure). Acknowledgement within 2 business days; no legal action against good-faith researchers.",
+    10
+  );
+  y += 8;
+
+  // Section: Sub-processors
+  ensureSpace(40);
+  writeWrapped("Sub-processors", 14, "bold");
+  y += 4;
+  writeWrapped(
+    "FocusOS uses a small, vetted set of sub-processors. Each is bound by a Data Processing Agreement and contractual restrictions on training, retention, and re-disclosure:",
+    10
+  );
+  y += 4;
+  writeWrapped("• Lovable Cloud (Lovable AB) — Hosting, database, authentication, file storage.", 10);
+  writeWrapped("• Resend — Transactional email delivery.", 10);
+  writeWrapped("• Stripe — Subscription billing and payment processing.", 10);
+  writeWrapped("• Lovable AI Gateway — AI features such as OCR and document assistance.", 10);
+  writeWrapped("• Zoom — Group coaching sessions (opt-in only).", 10);
+  writeWrapped("• Twilio — SMS notifications (opt-in only).", 10);
+  y += 8;
+
+  // Section: Data Ownership, Export & Deletion
+  ensureSpace(40);
+  writeWrapped("Data Ownership, Export & Deletion", 14, "bold");
+  y += 4;
+  writeWrapped("• Ownership — Customer retains full ownership of all uploaded and generated data at all times.", 10);
+  writeWrapped("• Self-serve export — Client records, audit logs, billing data, and training history can be exported to CSV or PDF on demand without a support ticket.", 10);
+  writeWrapped("• Deletion SLA — On written request, customer data is purged from production within 30 days. Encrypted backups age out on a rolling 90-day cycle and are then unrecoverable.", 10);
+  writeWrapped("• Business continuity — Daily encrypted backups with point-in-time recovery; 99.9% target uptime under the underlying platform SLA.", 10);
+  y += 8;
+
   // Section: HIPAA Posture
   ensureSpace(40);
   writeWrapped("HIPAA Posture", 14, "bold");
   y += 4;
   writeWrapped(
-    "FocusOS implements HIPAA Technical Safeguards (45 C.F.R. § 164.312) including encryption, unique user identification, automatic logoff, audit controls, and integrity controls. A signed Business Associate Agreement (BAA) is available on request. Breach notification protocols meet the requirements of 45 C.F.R. § 164.410.",
+    "FocusOS implements HIPAA Technical Safeguards (45 C.F.R. § 164.312) including encryption, unique user identification, automatic logoff, audit controls, and integrity controls. A signed Business Associate Agreement (BAA) is available on request. Breach notification protocols meet the requirements of 45 C.F.R. § 164.410. FocusOS is HIPAA-aligned but is not HITRUST or FedRAMP certified at this time.",
     10
   );
   y += 10;

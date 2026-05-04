@@ -27,6 +27,14 @@ import {
   Rocket,
   ChevronUp,
   ChevronDown,
+  AlertTriangle,
+  Bell,
+  Clock,
+  LifeBuoy,
+  Users,
+  Trash2,
+  FileDown,
+  Mail,
 } from "lucide-react";
 import { useState } from "react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
@@ -88,6 +96,53 @@ const appSafeguards = [
   },
 ];
 
+const incidentSteps = [
+  {
+    icon: Eye,
+    title: "Detect",
+    desc: "24/7 platform monitoring, anomaly detection, and tamper-evident audit logs flag suspicious activity in real time.",
+  },
+  {
+    icon: Bell,
+    title: "Notify within 72 hours",
+    desc: "Confirmed breaches involving your data are reported to your designated security contact within 72 hours — aligned with the HIPAA Breach Notification Rule (45 C.F.R. § 164.410).",
+  },
+  {
+    icon: FileCheck,
+    title: "Forensic packet",
+    desc: "You receive scope, data categories involved, containment status, root-cause summary, and the audit-log evidence you need to notify clients and HHS OCR.",
+  },
+  {
+    icon: LifeBuoy,
+    title: "Remediate & report",
+    desc: "Post-incident review, control changes, and a written remediation report — shareable with county boards, MCOs, and surveyors.",
+  },
+];
+
+const dataControlItems = [
+  {
+    icon: FileDown,
+    title: "Self-serve export, anytime",
+    desc: "Export client records, audit logs, billing data, and training history to CSV or PDF on demand. No support ticket required.",
+  },
+  {
+    icon: Trash2,
+    title: "30-day deletion SLA",
+    desc: "On written request, customer data is purged from production within 30 days. Encrypted backups age out on a rolling 90-day cycle.",
+  },
+  {
+    icon: Users,
+    title: "Sub-processor transparency",
+    desc: "Lovable Cloud (hosting + database), Resend (email), Stripe (billing), Lovable AI Gateway (AI), and Zoom (coaching) — full list and DPAs available on request.",
+  },
+  {
+    icon: Clock,
+    title: "Business continuity",
+    desc: "Daily encrypted backups with point-in-time recovery, 99.9% target uptime (platform SLA), and documented disaster-recovery RPO/RTO.",
+  },
+];
+
+
 const faqs = [
   {
     q: "Is FocusOS SOC 2 certified?",
@@ -114,10 +169,6 @@ const faqs = [
     a: "Yes. FocusOS is built specifically for HCBS providers handling PHI. It enforces HIPAA Technical Safeguards (encryption, access controls, audit logs, automatic logoff), Administrative Safeguards (workforce training reminders, role-based access), and Physical Safeguards (via the underlying SOC 2 / ISO 27001 audited infrastructure). A signed Business Associate Agreement (BAA) is available on request.",
   },
   {
-    q: "What happens if there's a data breach?",
-    a: "FocusOS includes built-in breach notification protocols and incident response workflows that meet the HIPAA Breach Notification Rule. The platform layer continuously monitors for misuse and anomalous behavior, and high-risk activity is reviewed by Lovable's trust and safety team. As the covered entity, you would be notified and supported through any required reporting timelines.",
-  },
-  {
     q: "Are workspaces isolated between agencies?",
     a: "Yes. Each agency's data is logically isolated at both the application layer (Row-Level Security policies enforced by Postgres) and the platform layer (workspace and project boundaries). One agency cannot access another agency's records under any circumstance.",
   },
@@ -128,6 +179,26 @@ const faqs = [
   {
     q: "When will FocusOS be independently SOC 2 audited?",
     a: "We'll pursue an independent FocusOS-branded SOC 2 audit as enterprise demand warrants — specifically tied to a clear milestone rather than a fixed date. Following the SaaS platform release in February/March 2026, our trigger is reaching 100 paying agencies across the Agency and Enterprise tiers. At that point, the recurring revenue justifies the audit investment without forcing a price increase on existing customers, and we'll begin a formal readiness assessment followed by Type I and then Type II. Until then, customers receive the platform's audited SOC 2 Type II + ISO 27001 controls plus our application-layer HIPAA safeguards.",
+  },
+  {
+    q: "What happens if there's a data breach?",
+    a: "FocusOS follows a four-step incident response: (1) Detect — 24/7 platform monitoring, anomaly detection, and tamper-evident audit logs; (2) Notify — your designated security contact is informed within 72 hours of a confirmed breach involving your data, aligned with the HIPAA Breach Notification Rule (45 C.F.R. § 164.410); (3) Forensic packet — you receive scope, data categories involved, containment status, root-cause summary, and audit-log evidence needed to notify clients and HHS OCR; (4) Remediate — post-incident review, control changes, and a written remediation report. As the covered entity, you remain responsible for client and regulator notifications, but we provide everything you need to do that quickly and defensibly.",
+  },
+  {
+    q: "Who else has access to my data? (Sub-processors)",
+    a: "FocusOS uses a small, vetted list of sub-processors: Lovable Cloud (hosting and database, operated by Lovable AB), Resend (transactional email), Stripe (subscription billing), Lovable AI Gateway (AI features such as OCR and document assistance), and Zoom (group coaching sessions you opt into). Each sub-processor is bound by a Data Processing Agreement and contractual restrictions on training, retention, and re-disclosure. The current list and DPAs are available on request and are kept up to date in our Security Summary PDF.",
+  },
+  {
+    q: "What happens to my data if I cancel?",
+    a: "You own your data at all times. Before or after cancellation, you can self-serve export client records, audit logs, billing data, and training history to CSV or PDF — no support ticket required. On written request, customer data is purged from production systems within 30 days. Encrypted backups age out on a rolling 90-day cycle and are then unrecoverable.",
+  },
+  {
+    q: "How do I report a security issue or vulnerability?",
+    a: "Email security reports to info@focuseddriven.com with the subject line 'Security Disclosure'. We acknowledge good-faith reports within 2 business days, will not pursue legal action against researchers acting in good faith, and credit reporters in our remediation notes if requested. For platform-level infrastructure issues, you can also report directly to Lovable's security team via trust.lovable.dev.",
+  },
+  {
+    q: "Is FocusOS HITRUST or FedRAMP certified?",
+    a: "No — and we'll always be upfront about that. FocusOS is HIPAA-aligned for HCBS providers and operates on a SOC 2 Type II + ISO 27001 audited platform. We are not pursuing HITRUST or FedRAMP at this stage; if your procurement process requires either, let us know early so we can confirm fit before you invest time in onboarding.",
   },
 ];
 
@@ -390,6 +461,102 @@ export default function SecurityTrustPage() {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Incident Response & Breach Notification */}
+      <section className="py-12 md:py-16 bg-muted/30">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3 border-traffic-amber/40 text-traffic-amber">
+              <AlertTriangle className="w-3 h-3 mr-1" />
+              If something goes wrong
+            </Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Incident response & breach notification
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Our commitment if a security incident affects your data — clear timelines,
+              clear deliverables, no surprises.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4 mb-6">
+            {incidentSteps.map((s) => (
+              <Card key={s.title} className="border-traffic-amber/20">
+                <CardContent className="p-5 flex gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-traffic-amber/10 flex items-center justify-center shrink-0">
+                    <s.icon className="w-5 h-5 text-traffic-amber" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground">{s.desc}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="bg-background">
+            <CardContent className="p-5 flex items-start gap-3">
+              <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Report a security issue:</strong>{" "}
+                <a href="mailto:info@focuseddriven.com?subject=Security%20Disclosure" className="text-primary hover:underline">
+                  info@focuseddriven.com
+                </a>{" "}
+                with subject "Security Disclosure". We acknowledge good-faith reports
+                within 2 business days and don't pursue legal action against researchers
+                acting in good faith.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Data ownership, export, sub-processors */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">Your data, your control</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Ownership, export & sub-processors
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              You own your data. Here's exactly who touches it, how to get it out, and
+              what happens when you leave.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            {dataControlItems.map((item) => (
+              <Card key={item.title}>
+                <CardContent className="p-5 flex gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <item.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="mt-6 bg-muted/30">
+            <CardContent className="p-5">
+              <h3 className="font-semibold mb-3 text-sm">Current sub-processor list</h3>
+              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs text-muted-foreground">
+                <div><strong className="text-foreground">Lovable Cloud</strong> — Hosting, database, auth (Lovable AB)</div>
+                <div><strong className="text-foreground">Resend</strong> — Transactional email</div>
+                <div><strong className="text-foreground">Stripe</strong> — Subscription billing</div>
+                <div><strong className="text-foreground">Lovable AI Gateway</strong> — AI / OCR features</div>
+                <div><strong className="text-foreground">Zoom</strong> — Group coaching (opt-in)</div>
+                <div><strong className="text-foreground">Twilio</strong> — SMS notifications (opt-in)</div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
