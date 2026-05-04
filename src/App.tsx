@@ -387,6 +387,7 @@ function AnimatedRoutes() {
         >
           <Suspense fallback={<PageLoader />}>
             <ErrorBoundary>
+              <BackToComplianceHub />
               <Routes location={location}>
                 {/* Smart home route */}
                 <Route path="/" element={<SmartHome />} />
