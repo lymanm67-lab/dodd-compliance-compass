@@ -475,6 +475,8 @@ function AnimatedRoutes() {
                 <Route path="/referral-management" element={<ReferralManagementPage />} />
                 <Route path="/route-optimization" element={<RouteOptimizationPage />} />
                 <Route path="/security-compliance" element={<SecurityCompliancePage />} />
+                <Route path="/trust" element={<SecurityTrustPage />} />
+                <Route path="/security" element={<SecurityTrustPage />} />
                 <Route path="/integrations" element={<IntegrationsPage />} />
                 <Route path="/api-docs" element={<APIDocumentationPage />} />
                 <Route path="/offline-management" element={<OfflineManagementPage />} />
