@@ -1,14 +1,15 @@
-import { useState } from "react";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { SelfServiceMockAudit } from "@/components/SelfServiceMockAudit";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { ClipboardCheck, Shield, AlertTriangle, FlaskConical, RefreshCw, X } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ClipboardCheck, Shield, AlertTriangle, FlaskConical, RefreshCw, X, Gauge } from "lucide-react";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { demoMockAuditResponses } from "@/data/demoComplianceData";
+import { ComplianceSnapshotTab } from "@/components/snapshot/ComplianceSnapshotTab";
 
 export default function MockAuditPage() {
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
@@ -120,8 +121,25 @@ export default function MockAuditPage() {
           </div>
         </div>
 
-        {/* Mock Audit Tool */}
-        <SelfServiceMockAudit />
+        {/* Tabs: Mock Audit + Compliance Snapshot */}
+        <Tabs defaultValue="audit" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 max-w-md">
+            <TabsTrigger value="audit" className="gap-2">
+              <ClipboardCheck className="h-4 w-4" />
+              Mock Audit
+            </TabsTrigger>
+            <TabsTrigger value="snapshot" className="gap-2">
+              <Gauge className="h-4 w-4" />
+              Snapshot
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="audit" className="mt-4">
+            <SelfServiceMockAudit />
+          </TabsContent>
+          <TabsContent value="snapshot" className="mt-4">
+            <ComplianceSnapshotTab />
+          </TabsContent>
+        </Tabs>
       </div>
     </>
   );
