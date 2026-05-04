@@ -548,7 +548,11 @@ export default function SecurityTrustPage() {
             <CardContent className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Current sub-processor list</h3>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs text-muted-foreground">
-                <div><strong className="text-foreground">Lovable Cloud</strong> — Hosting, database, auth (Lovable AB)</div>
+                <div><strong className="text-foreground">AWS</strong> — Underlying cloud infrastructure</div>
+                <div><strong className="text-foreground">Amazon ECS</strong> — Backend service orchestration</div>
+                <div><strong className="text-foreground">Supabase</strong> — Authentication, file storage, real-time updates</div>
+                <div><strong className="text-foreground">Lovable Cloud</strong> — Application hosting platform (Lovable AB)</div>
+                <div><strong className="text-foreground">GitHub</strong> — Source code repository (two-way sync)</div>
                 <div><strong className="text-foreground">Resend</strong> — Transactional email</div>
                 <div><strong className="text-foreground">Stripe</strong> — Subscription billing</div>
                 <div><strong className="text-foreground">Lovable AI Gateway</strong> — AI / OCR features</div>
