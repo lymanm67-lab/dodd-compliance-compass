@@ -21,8 +21,11 @@ import {
   Eye,
   Database,
   KeyRound,
+  Download,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
+import { generateSecuritySummaryPdf } from "@/lib/security/generateSecuritySummaryPdf";
+import { toast } from "sonner";
 
 const platformCerts = [
   {
