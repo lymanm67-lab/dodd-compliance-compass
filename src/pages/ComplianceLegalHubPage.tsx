@@ -13,6 +13,7 @@ import {
   Lock,
   Mail,
   ClipboardList,
+  ShieldAlert,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { SEOHead, BreadcrumbSchema } from "@/components/SEOHead";
