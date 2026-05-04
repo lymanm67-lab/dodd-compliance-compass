@@ -226,6 +226,15 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-rose-400",
     phase: "Exit",
   },
+  // ── COMPLIANCE & LEGAL ─────────────────────────────
+  {
+    label: "Compliance & Legal",
+    icon: Shield,
+    iconColor: "text-emerald-500",
+    items: [
+      { href: "/trust", label: "Trust & Security", icon: Shield, iconColor: "text-emerald-500" },
+    ],
+  },
   // ── SETTINGS ───────────────────────────────────────
   {
     label: "Settings",
