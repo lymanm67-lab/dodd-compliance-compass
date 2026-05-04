@@ -232,6 +232,7 @@ export const navCategories: NavCategory[] = [
     icon: Shield,
     iconColor: "text-emerald-500",
     items: [
+      { href: "/compliance-legal", label: "Overview", icon: FileText, iconColor: "text-emerald-500" },
       { href: "/trust", label: "Trust & Security", icon: Shield, iconColor: "text-emerald-500" },
     ],
   },
