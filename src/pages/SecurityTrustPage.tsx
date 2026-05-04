@@ -435,28 +435,42 @@ export default function SecurityTrustPage() {
 
       <section id="faq" className="py-12 md:py-16 bg-muted/30">
         <div className="container px-4 max-w-3xl">
-          <div className="text-center mb-10">
+          <button
+            onClick={() => setFaqOpen(!faqOpen)}
+            className="w-full text-center mb-10 group"
+            aria-expanded={faqOpen}
+            aria-controls="faq-list"
+          >
             <Badge variant="outline" className="mb-3">FAQ</Badge>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 flex items-center justify-center gap-2">
               Security & compliance questions
+              {faqOpen ? (
+                <ChevronUp className="h-6 w-6 text-muted-foreground transition-transform group-hover:text-foreground" />
+              ) : (
+                <ChevronDown className="h-6 w-6 text-muted-foreground transition-transform group-hover:text-foreground" />
+              )}
             </h2>
             <p className="text-muted-foreground">
-              Share these answers with clients, surveyors, or your own legal team.
+              {faqOpen
+                ? "Share these answers with clients, surveyors, or your own legal team."
+                : "Click to expand answers for clients, surveyors, and legal teams."}
             </p>
-          </div>
+          </button>
 
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, idx) => (
-              <AccordionItem key={idx} value={`item-${idx}`}>
-                <AccordionTrigger className="text-left text-foreground">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          {faqOpen && (
+            <Accordion id="faq-list" type="single" collapsible className="w-full">
+              {faqs.map((f, idx) => (
+                <AccordionItem key={idx} value={`item-${idx}`}>
+                  <AccordionTrigger className="text-left text-foreground">
+                    {f.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground leading-relaxed">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          )}
         </div>
       </section>
 
