@@ -221,6 +221,7 @@ const RouteOptimizationPage = lazy(() => import("./pages/RouteOptimizationPage")
 const SecurityCompliancePage = lazy(() => import("./pages/SecurityCompliancePage"));
 const SecurityTrustPage = lazy(() => import("./pages/SecurityTrustPage"));
 const ComplianceLegalHubPage = lazy(() => import("./pages/ComplianceLegalHubPage"));
+const HIPAAAcknowledgmentPage = lazy(() => import("./pages/HIPAAAcknowledgmentPage"));
 const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage"));
 const APIDocumentationPage = lazy(() => import("./pages/APIDocumentationPage"));
 const OfflineManagementPage = lazy(() => import("./pages/OfflineManagementPage"));
@@ -480,6 +481,7 @@ function AnimatedRoutes() {
                 <Route path="/security" element={<SecurityTrustPage />} />
                 <Route path="/compliance-legal" element={<ComplianceLegalHubPage />} />
                 <Route path="/legal" element={<ComplianceLegalHubPage />} />
+                <Route path="/hipaa-acknowledgment" element={<HIPAAAcknowledgmentPage />} />
                 <Route path="/integrations" element={<IntegrationsPage />} />
                 <Route path="/api-docs" element={<APIDocumentationPage />} />
                 <Route path="/offline-management" element={<OfflineManagementPage />} />
