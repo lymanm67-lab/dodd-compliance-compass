@@ -121,6 +121,7 @@ import { DemoUrlHandler } from "./components/DemoUrlHandler";
 import { DemoAutoEnablePrompt } from "./components/DemoAutoEnable";
 import { KeyboardShortcutsDialog } from "./components/DemoKeyboardShortcuts";
 import { usePreviewMode } from "./hooks/usePreviewMode";
+import { BackToComplianceHub } from "./components/BackToComplianceHub";
 const InstallPage = lazy(() => import("./pages/InstallPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
