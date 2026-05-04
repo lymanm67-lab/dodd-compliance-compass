@@ -212,10 +212,20 @@ export default function SecurityTrustPage() {
             <h2 className="text-2xl md:text-3xl font-bold mb-3">
               Independently audited certifications
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto mb-4">
               The infrastructure that powers FocusOS is held to standards your enterprise
               clients already recognize.
             </p>
+            <a
+              href="#why-soc2"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("why-soc2")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            >
+              Why does this count if it's not FocusOS-branded? →
+            </a>
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
@@ -245,80 +255,8 @@ export default function SecurityTrustPage() {
         </div>
       </section>
 
-      {/* App-Layer Safeguards */}
-      <section className="py-12 md:py-16 bg-muted/30">
-        <div className="container px-4 max-w-5xl">
-          <div className="text-center mb-10">
-            <Badge variant="outline" className="mb-3">Application Layer</Badge>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-              FocusOS HIPAA safeguards
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              On top of the audited platform, FocusOS adds healthcare-specific controls
-              required by HIPAA and Ohio DODD.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-4">
-            {appSafeguards.map((s) => (
-              <Card key={s.title}>
-                <CardContent className="p-5 flex gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <s.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">{s.title}</h3>
-                    <p className="text-sm text-muted-foreground">{s.desc}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it protects YOUR company */}
-      <section className="py-12 md:py-16">
-        <div className="container px-4 max-w-4xl">
-          <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-background">
-            <CardContent className="p-6 md:p-8">
-              <div className="flex items-start gap-4 mb-5">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Building2 className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold mb-2">
-                    How this protects your agency
-                  </h2>
-                  <p className="text-muted-foreground">
-                    When a county board, MCO, DODD surveyor, or enterprise referral source
-                    asks how you protect client data, you have third-party-verified answers.
-                  </p>
-                </div>
-              </div>
-
-              <ul className="space-y-3">
-                {[
-                  "Pass vendor security questionnaires by pointing to SOC 2 Type II + ISO 27001 reports.",
-                  "Reduce liability exposure — the audited platform shifts infrastructure risk off your shoulders.",
-                  "Demonstrate HIPAA Technical Safeguard compliance with built-in encryption, RLS, and audit logs.",
-                  "Provide a signed BAA on request to satisfy covered-entity contracting requirements.",
-                  "Show enterprise clients (hospitals, MCOs) that your tech stack meets their procurement bar.",
-                  "Keep your data in the US by default — no surprise cross-border transfers.",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-traffic-green shrink-0 mt-0.5" />
-                    <span className="text-sm text-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
       {/* Why platform SOC 2 + Roadmap */}
-      <section className="py-12 md:py-16">
+      <section id="why-soc2" className="py-12 md:py-16 bg-muted/30 scroll-mt-20">
         <div className="container px-4 max-w-5xl">
           <div className="text-center mb-10">
             <Badge variant="outline" className="mb-3">Our Approach</Badge>
@@ -383,7 +321,7 @@ export default function SecurityTrustPage() {
             </Card>
           </div>
 
-          <Card className="bg-muted/30">
+          <Card className="bg-background">
             <CardContent className="p-6 md:p-8">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
@@ -419,7 +357,78 @@ export default function SecurityTrustPage() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* App-Layer Safeguards */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">Application Layer</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              FocusOS HIPAA safeguards
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              On top of the audited platform, FocusOS adds healthcare-specific controls
+              required by HIPAA and Ohio DODD.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            {appSafeguards.map((s) => (
+              <Card key={s.title}>
+                <CardContent className="p-5 flex gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <s.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground">{s.desc}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it protects YOUR company */}
+      <section className="py-12 md:py-16 bg-muted/30">
+        <div className="container px-4 max-w-4xl">
+          <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-background">
+            <CardContent className="p-6 md:p-8">
+              <div className="flex items-start gap-4 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Building2 className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold mb-2">
+                    How this protects your agency
+                  </h2>
+                  <p className="text-muted-foreground">
+                    When a county board, MCO, DODD surveyor, or enterprise referral source
+                    asks how you protect client data, you have third-party-verified answers.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="space-y-3">
+                {[
+                  "Pass vendor security questionnaires by pointing to SOC 2 Type II + ISO 27001 reports.",
+                  "Reduce liability exposure — the audited platform shifts infrastructure risk off your shoulders.",
+                  "Demonstrate HIPAA Technical Safeguard compliance with built-in encryption, RLS, and audit logs.",
+                  "Provide a signed BAA on request to satisfy covered-entity contracting requirements.",
+                  "Show enterprise clients (hospitals, MCOs) that your tech stack meets their procurement bar.",
+                  "Keep your data in the US by default — no surprise cross-border transfers.",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-traffic-green shrink-0 mt-0.5" />
+                    <span className="text-sm text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       <section id="faq" className="py-12 md:py-16 bg-muted/30">
         <div className="container px-4 max-w-3xl">
           <div className="text-center mb-10">
