@@ -169,10 +169,6 @@ const faqs = [
     a: "Yes. FocusOS is built specifically for HCBS providers handling PHI. It enforces HIPAA Technical Safeguards (encryption, access controls, audit logs, automatic logoff), Administrative Safeguards (workforce training reminders, role-based access), and Physical Safeguards (via the underlying SOC 2 / ISO 27001 audited infrastructure). A signed Business Associate Agreement (BAA) is available on request.",
   },
   {
-    q: "What happens if there's a data breach?",
-    a: "FocusOS includes built-in breach notification protocols and incident response workflows that meet the HIPAA Breach Notification Rule. The platform layer continuously monitors for misuse and anomalous behavior, and high-risk activity is reviewed by Lovable's trust and safety team. As the covered entity, you would be notified and supported through any required reporting timelines.",
-  },
-  {
     q: "Are workspaces isolated between agencies?",
     a: "Yes. Each agency's data is logically isolated at both the application layer (Row-Level Security policies enforced by Postgres) and the platform layer (workspace and project boundaries). One agency cannot access another agency's records under any circumstance.",
   },
