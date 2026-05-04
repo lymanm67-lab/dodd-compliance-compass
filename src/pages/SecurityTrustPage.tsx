@@ -22,6 +22,9 @@ import {
   Database,
   KeyRound,
   Download,
+  Layers,
+  Map,
+  Rocket,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
@@ -114,6 +117,14 @@ const faqs = [
   {
     q: "Are workspaces isolated between agencies?",
     a: "Yes. Each agency's data is logically isolated at both the application layer (Row-Level Security policies enforced by Postgres) and the platform layer (workspace and project boundaries). One agency cannot access another agency's records under any circumstance.",
+  },
+  {
+    q: "Why doesn't FocusOS have its own SOC 2 audit yet?",
+    a: "SOC 2 audits primarily evaluate infrastructure controls — data centers, encryption, key management, backups, access management, change management, incident response — and roughly 90% of those controls live at the platform layer, not the application layer. By building on Lovable Cloud (SOC 2 Type II + ISO 27001 audited under Lovable AB), FocusOS inherits and operates within those audited controls. This is the same model SaaS vendors use when they say 'hosted on AWS/GCP' and reference their cloud provider's SOC reports. Pursuing a separate FocusOS-branded SOC 2 audit today would add cost (typically $40K–$80K per audit cycle) without meaningfully improving the security posture clients actually receive — and that cost would be passed through to subscription pricing. Our priority is keeping Agency and Enterprise tier pricing competitive while delivering audited-platform security from day one.",
+  },
+  {
+    q: "When will FocusOS be independently SOC 2 audited?",
+    a: "We'll pursue an independent FocusOS-branded SOC 2 audit as enterprise demand warrants — specifically tied to a clear milestone rather than a fixed date. Following the SaaS platform release in February/March 2026, our trigger is reaching 100 paying agencies across the Agency and Enterprise tiers. At that point, the recurring revenue justifies the audit investment without forcing a price increase on existing customers, and we'll begin a formal readiness assessment followed by Type I and then Type II. Until then, customers receive the platform's audited SOC 2 Type II + ISO 27001 controls plus our application-layer HIPAA safeguards.",
   },
 ];
 
@@ -301,6 +312,108 @@ export default function SecurityTrustPage() {
                   </li>
                 ))}
               </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Why platform SOC 2 + Roadmap */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">Our Approach</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Why we rely on platform-level SOC 2 today
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              A transparent look at how FocusOS delivers audited security now — and our
+              roadmap to a FocusOS-branded SOC 2 audit as enterprise demand warrants.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4 mb-8">
+            <Card className="h-full">
+              <CardHeader>
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
+                  <Layers className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle className="text-lg">Shared-responsibility model</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  ~90% of SOC 2 controls (data centers, encryption, key management,
+                  backups, change management, incident response) live at the
+                  infrastructure layer — audited by Lovable AB. FocusOS owns and
+                  enforces the application-layer controls on top.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="h-full">
+              <CardHeader>
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
+                  <Shield className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle className="text-lg">Inherited + app-layer protections</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Customers get SOC 2 Type II + ISO 27001 audited infrastructure today,
+                  combined with FocusOS's HIPAA gate, RLS tenant isolation, audit
+                  logging, and RBAC — the same model SaaS vendors use when they
+                  point to their cloud provider's SOC reports.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="h-full border-primary/30">
+              <CardHeader>
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
+                  <Rocket className="w-6 h-6 text-primary" />
+                </div>
+                <CardTitle className="text-lg">Roadmap to our own audit</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  We'll pursue an independent FocusOS-branded SOC 2 audit as
+                  enterprise demand warrants — keeping Agency and Enterprise tier
+                  pricing competitive in the meantime.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Card className="bg-muted/30">
+            <CardContent className="p-6 md:p-8">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Map className="w-6 h-6 text-primary" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg md:text-xl font-bold mb-2">
+                    Milestone-based trigger
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Our SOC 2 timeline is tied to traction, not a fixed date — so the
+                    audit investment is funded by recurring revenue rather than a
+                    price increase to existing customers.
+                  </p>
+                  <ul className="space-y-2 text-sm">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-traffic-green shrink-0 mt-0.5" />
+                      <span><strong>Today:</strong> Operating under Lovable Cloud's audited SOC 2 Type II + ISO 27001 controls.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-traffic-green shrink-0 mt-0.5" />
+                      <span><strong>Feb / Mar 2026:</strong> SaaS platform release across Agency and Enterprise tiers.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-traffic-green shrink-0 mt-0.5" />
+                      <span><strong>Trigger milestone:</strong> 100 paying agencies on Agency or Enterprise tier → begin formal readiness assessment, then Type I → Type II.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
