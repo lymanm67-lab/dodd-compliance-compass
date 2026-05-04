@@ -183,6 +183,25 @@ const faqs = [
   {
     q: "When will FocusOS be independently SOC 2 audited?",
     a: "We'll pursue an independent FocusOS-branded SOC 2 audit as enterprise demand warrants — specifically tied to a clear milestone rather than a fixed date. Following the SaaS platform release in February/March 2026, our trigger is reaching 100 paying agencies across the Agency and Enterprise tiers. At that point, the recurring revenue justifies the audit investment without forcing a price increase on existing customers, and we'll begin a formal readiness assessment followed by Type I and then Type II. Until then, customers receive the platform's audited SOC 2 Type II + ISO 27001 controls plus our application-layer HIPAA safeguards.",
+  {
+    q: "What happens if there's a data breach?",
+    a: "FocusOS follows a four-step incident response: (1) Detect — 24/7 platform monitoring, anomaly detection, and tamper-evident audit logs; (2) Notify — your designated security contact is informed within 72 hours of a confirmed breach involving your data, aligned with the HIPAA Breach Notification Rule (45 C.F.R. § 164.410); (3) Forensic packet — you receive scope, data categories involved, containment status, root-cause summary, and audit-log evidence needed to notify clients and HHS OCR; (4) Remediate — post-incident review, control changes, and a written remediation report. As the covered entity, you remain responsible for client and regulator notifications, but we provide everything you need to do that quickly and defensibly.",
+  },
+  {
+    q: "Who else has access to my data? (Sub-processors)",
+    a: "FocusOS uses a small, vetted list of sub-processors: Lovable Cloud (hosting and database, operated by Lovable AB), Resend (transactional email), Stripe (subscription billing), Lovable AI Gateway (AI features such as OCR and document assistance), and Zoom (group coaching sessions you opt into). Each sub-processor is bound by a Data Processing Agreement and contractual restrictions on training, retention, and re-disclosure. The current list and DPAs are available on request and are kept up to date in our Security Summary PDF.",
+  },
+  {
+    q: "What happens to my data if I cancel?",
+    a: "You own your data at all times. Before or after cancellation, you can self-serve export client records, audit logs, billing data, and training history to CSV or PDF — no support ticket required. On written request, customer data is purged from production systems within 30 days. Encrypted backups age out on a rolling 90-day cycle and are then unrecoverable.",
+  },
+  {
+    q: "How do I report a security issue or vulnerability?",
+    a: "Email security reports to info@focuseddriven.com with the subject line 'Security Disclosure'. We acknowledge good-faith reports within 2 business days, will not pursue legal action against researchers acting in good faith, and credit reporters in our remediation notes if requested. For platform-level infrastructure issues, you can also report directly to Lovable's security team via trust.lovable.dev.",
+  },
+  {
+    q: "Is FocusOS HITRUST or FedRAMP certified?",
+    a: "No — and we'll always be upfront about that. FocusOS is HIPAA-aligned for HCBS providers and operates on a SOC 2 Type II + ISO 27001 audited platform. We are not pursuing HITRUST or FedRAMP at this stage; if your procurement process requires either, let us know early so we can confirm fit before you invest time in onboarding.",
   },
 ];
 
