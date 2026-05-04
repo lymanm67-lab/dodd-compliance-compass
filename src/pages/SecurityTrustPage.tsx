@@ -119,6 +119,16 @@ const faqs = [
 export default function SecurityTrustPage() {
   useAutoSEO();
 
+  const handleExportPdf = () => {
+    try {
+      generateSecuritySummaryPdf();
+      toast.success("Security summary PDF downloaded");
+    } catch (e) {
+      toast.error("Failed to generate PDF");
+      console.error(e);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
