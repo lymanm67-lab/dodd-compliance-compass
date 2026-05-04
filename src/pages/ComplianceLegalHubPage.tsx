@@ -51,8 +51,8 @@ const resources: ResourceCard[] = [
   {
     title: "Business Associate Agreement (BAA)",
     description:
-      "Request a signed BAA for your agency. Required for HIPAA-covered entities handling PHI.",
-    href: "mailto:info@focuseddriven.com?subject=BAA%20Request",
+      "Download our standard BAA (DRAFT v1). Required for HIPAA-covered entities handling PHI. Review with your legal counsel before execution.",
+    href: "/legal/FocusOS-BAA.pdf",
     icon: FileText,
     iconColor: "text-violet-500",
     status: "live",
@@ -103,10 +103,20 @@ const resources: ResourceCard[] = [
   {
     title: "Security Questionnaire (CAIQ-Lite)",
     description:
-      "Pre-filled CAIQ-Lite security questionnaire for your vendor review process. Available on request — typical turnaround 5 business days.",
-    href: "mailto:info@focuseddriven.com?subject=CAIQ-Lite%20Security%20Questionnaire%20Request",
+      "Download our pre-filled CAIQ-Lite security questionnaire (17 control domains, ~40 questions) for your vendor review process.",
+    href: "/legal/FocusOS-CAIQ-Lite.pdf",
     icon: ClipboardList,
     iconColor: "text-indigo-500",
+    status: "live",
+    external: true,
+  },
+  {
+    title: "Incident Response Plan",
+    description:
+      "Our documented IRP covering severity classification, 72-hour breach notification SLA, and post-incident review procedures.",
+    href: "/legal/FocusOS-Incident-Response-Plan.pdf",
+    icon: ShieldAlert,
+    iconColor: "text-red-500",
     status: "live",
     external: true,
   },
