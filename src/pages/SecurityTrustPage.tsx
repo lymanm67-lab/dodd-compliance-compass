@@ -156,19 +156,24 @@ export default function SecurityTrustPage() {
               overhead.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button asChild size="lg">
+              <Button size="lg" onClick={handleExportPdf}>
+                <Download className="mr-2 h-4 w-4" />
+                Download Security Summary PDF
+              </Button>
+              <Button asChild variant="outline" size="lg">
                 <a
                   href="https://trust.lovable.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Request SOC 2 Report <ExternalLink className="ml-2 h-4 w-4" />
+                  Trust Center <ExternalLink className="ml-2 h-4 w-4" />
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="ghost" size="lg">
                 <a href="#faq">Read FAQ</a>
               </Button>
             </div>
+
           </motion.div>
         </div>
       </section>
