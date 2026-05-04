@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Lock,
   Mail,
+  ClipboardList,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { SEOHead, BreadcrumbSchema } from "@/components/SEOHead";
@@ -98,6 +99,16 @@ const resources: ResourceCard[] = [
     icon: FileText,
     iconColor: "text-teal-500",
     status: "live",
+  },
+  {
+    title: "Security Questionnaire (CAIQ-Lite)",
+    description:
+      "Pre-filled CAIQ-Lite security questionnaire for your vendor review process. Available on request — typical turnaround 5 business days.",
+    href: "mailto:info@focuseddriven.com?subject=CAIQ-Lite%20Security%20Questionnaire%20Request",
+    icon: ClipboardList,
+    iconColor: "text-indigo-500",
+    status: "live",
+    external: true,
   },
 ];
 
@@ -220,7 +231,7 @@ export default function ComplianceLegalHubPage() {
                 <div>
                   <p className="font-semibold">Need a document not listed here?</p>
                   <p className="text-sm text-muted-foreground">
-                    Email <a href="mailto:info@focuseddriven.com" className="underline">info@focuseddriven.com</a> for custom security questionnaires, BAAs, or vendor reviews.
+                    Email <a href="mailto:info@focuseddriven.com" className="underline">info@focuseddriven.com</a> to request a signed BAA, our pre-filled CAIQ-Lite security questionnaire, or to submit your own questionnaire (typical response: 5 business days).
                   </p>
                 </div>
               </div>
