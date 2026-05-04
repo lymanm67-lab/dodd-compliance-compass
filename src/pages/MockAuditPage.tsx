@@ -121,8 +121,25 @@ export default function MockAuditPage() {
           </div>
         </div>
 
-        {/* Mock Audit Tool */}
-        <SelfServiceMockAudit />
+        {/* Tabs: Mock Audit + Compliance Snapshot */}
+        <Tabs defaultValue="audit" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 max-w-md">
+            <TabsTrigger value="audit" className="gap-2">
+              <ClipboardCheck className="h-4 w-4" />
+              Mock Audit
+            </TabsTrigger>
+            <TabsTrigger value="snapshot" className="gap-2">
+              <Gauge className="h-4 w-4" />
+              Snapshot
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="audit" className="mt-4">
+            <SelfServiceMockAudit />
+          </TabsContent>
+          <TabsContent value="snapshot" className="mt-4">
+            <ComplianceSnapshotTab />
+          </TabsContent>
+        </Tabs>
       </div>
     </>
   );
