@@ -142,6 +142,102 @@ const dataControlItems = [
   },
 ];
 
+      {/* Incident Response & Breach Notification */}
+      <section className="py-12 md:py-16 bg-muted/30">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3 border-traffic-amber/40 text-traffic-amber">
+              <AlertTriangle className="w-3 h-3 mr-1" />
+              If something goes wrong
+            </Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Incident response & breach notification
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Our commitment if a security incident affects your data — clear timelines,
+              clear deliverables, no surprises.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4 mb-6">
+            {incidentSteps.map((s) => (
+              <Card key={s.title} className="border-traffic-amber/20">
+                <CardContent className="p-5 flex gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-traffic-amber/10 flex items-center justify-center shrink-0">
+                    <s.icon className="w-5 h-5 text-traffic-amber" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground">{s.desc}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="bg-background">
+            <CardContent className="p-5 flex items-start gap-3">
+              <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Report a security issue:</strong>{" "}
+                <a href="mailto:info@focuseddriven.com?subject=Security%20Disclosure" className="text-primary hover:underline">
+                  info@focuseddriven.com
+                </a>{" "}
+                with subject "Security Disclosure". We acknowledge good-faith reports
+                within 2 business days and don't pursue legal action against researchers
+                acting in good faith.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Data ownership, export, sub-processors */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">Your data, your control</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Ownership, export & sub-processors
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              You own your data. Here's exactly who touches it, how to get it out, and
+              what happens when you leave.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            {dataControlItems.map((item) => (
+              <Card key={item.title}>
+                <CardContent className="p-5 flex gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <item.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="mt-6 bg-muted/30">
+            <CardContent className="p-5">
+              <h3 className="font-semibold mb-3 text-sm">Current sub-processor list</h3>
+              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs text-muted-foreground">
+                <div><strong className="text-foreground">Lovable Cloud</strong> — Hosting, database, auth (Lovable AB)</div>
+                <div><strong className="text-foreground">Resend</strong> — Transactional email</div>
+                <div><strong className="text-foreground">Stripe</strong> — Subscription billing</div>
+                <div><strong className="text-foreground">Lovable AI Gateway</strong> — AI / OCR features</div>
+                <div><strong className="text-foreground">Zoom</strong> — Group coaching (opt-in)</div>
+                <div><strong className="text-foreground">Twilio</strong> — SMS notifications (opt-in)</div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
 
 const faqs = [
   {
