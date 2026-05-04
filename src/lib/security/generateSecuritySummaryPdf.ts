@@ -115,6 +115,25 @@ export function generateSecuritySummaryPdf(opts?: { agencyName?: string }) {
   );
   y += 10;
 
+  // Section: Roadmap to FocusOS-branded SOC 2
+  ensureSpace(40);
+  writeWrapped("Roadmap to a FocusOS-Branded SOC 2 Audit", 14, "bold");
+  y += 4;
+  writeWrapped(
+    "SOC 2 audits primarily evaluate infrastructure controls (data centers, encryption, key management, backups, change management, incident response) — roughly 90% of which live at the platform layer. By building on Lovable Cloud (SOC 2 Type II + ISO 27001 audited under Lovable AB), FocusOS inherits and operates within those audited controls today. This is the same shared-responsibility model used by SaaS vendors who reference their cloud provider's SOC reports.",
+    10
+  );
+  y += 6;
+  writeWrapped(
+    "We will pursue an independent FocusOS-branded SOC 2 audit as enterprise demand warrants — tied to a milestone rather than a fixed date so the audit investment is funded by recurring revenue and does not force a price increase on existing customers:",
+    10
+  );
+  y += 4;
+  writeWrapped("• Today: Operating under Lovable Cloud's audited SOC 2 Type II + ISO 27001 controls.", 10);
+  writeWrapped("• Feb / Mar 2026: SaaS platform release across Agency and Enterprise tiers.", 10);
+  writeWrapped("• Trigger milestone: 100 paying agencies on Agency or Enterprise tier — begin formal readiness assessment, then Type I followed by Type II.", 10);
+  y += 6;
+
   // Section: App-Layer Safeguards
   ensureSpace(40);
   writeWrapped("FocusOS Application-Layer Safeguards", 14, "bold");
