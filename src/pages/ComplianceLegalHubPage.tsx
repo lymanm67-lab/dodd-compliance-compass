@@ -97,7 +97,7 @@ const resources: ResourceCard[] = [
     href: "/subprocessors",
     icon: FileText,
     iconColor: "text-teal-500",
-    status: "soon",
+    status: "live",
   },
 ];
 
