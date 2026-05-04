@@ -96,6 +96,53 @@ const appSafeguards = [
   },
 ];
 
+const incidentSteps = [
+  {
+    icon: Eye,
+    title: "Detect",
+    desc: "24/7 platform monitoring, anomaly detection, and tamper-evident audit logs flag suspicious activity in real time.",
+  },
+  {
+    icon: Bell,
+    title: "Notify within 72 hours",
+    desc: "Confirmed breaches involving your data are reported to your designated security contact within 72 hours — aligned with the HIPAA Breach Notification Rule (45 C.F.R. § 164.410).",
+  },
+  {
+    icon: FileCheck,
+    title: "Forensic packet",
+    desc: "You receive scope, data categories involved, containment status, root-cause summary, and the audit-log evidence you need to notify clients and HHS OCR.",
+  },
+  {
+    icon: LifeBuoy,
+    title: "Remediate & report",
+    desc: "Post-incident review, control changes, and a written remediation report — shareable with county boards, MCOs, and surveyors.",
+  },
+];
+
+const dataControlItems = [
+  {
+    icon: FileDown,
+    title: "Self-serve export, anytime",
+    desc: "Export client records, audit logs, billing data, and training history to CSV or PDF on demand. No support ticket required.",
+  },
+  {
+    icon: Trash2,
+    title: "30-day deletion SLA",
+    desc: "On written request, customer data is purged from production within 30 days. Encrypted backups age out on a rolling 90-day cycle.",
+  },
+  {
+    icon: Users,
+    title: "Sub-processor transparency",
+    desc: "Lovable Cloud (hosting + database), Resend (email), Stripe (billing), Lovable AI Gateway (AI), and Zoom (coaching) — full list and DPAs available on request.",
+  },
+  {
+    icon: Clock,
+    title: "Business continuity",
+    desc: "Daily encrypted backups with point-in-time recovery, 99.9% target uptime (platform SLA), and documented disaster-recovery RPO/RTO.",
+  },
+];
+
+
 const faqs = [
   {
     q: "Is FocusOS SOC 2 certified?",
