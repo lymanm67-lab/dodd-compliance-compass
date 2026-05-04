@@ -184,6 +184,10 @@ export function Footer() {
                 Privacy Policy
               </Link>
               <span>•</span>
+              <Link to="/trust" className="hover:text-accent transition-colors">
+                Trust & Security
+              </Link>
+              <span>•</span>
               <Link to="/disclaimer" className="hover:text-accent transition-colors">
                 Disclaimer
               </Link>
