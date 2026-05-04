@@ -481,6 +481,7 @@ function AnimatedRoutes() {
                 <Route path="/security" element={<SecurityTrustPage />} />
                 <Route path="/compliance-legal" element={<ComplianceLegalHubPage />} />
                 <Route path="/legal" element={<ComplianceLegalHubPage />} />
+                <Route path="/hipaa-acknowledgment" element={<HIPAAAcknowledgmentPage />} />
                 <Route path="/integrations" element={<IntegrationsPage />} />
                 <Route path="/api-docs" element={<APIDocumentationPage />} />
                 <Route path="/offline-management" element={<OfflineManagementPage />} />
