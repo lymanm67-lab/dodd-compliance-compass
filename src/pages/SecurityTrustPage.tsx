@@ -329,15 +329,19 @@ export default function SecurityTrustPage() {
             Enterprise clients and county boards can request signed agreements and audit
             documentation directly.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button asChild size="lg">
-              <a href="mailto:info@focuseddriven.com?subject=Security%20Documentation%20Request">
-                Request Documentation
-              </a>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
+            <Button size="lg" onClick={handleExportPdf}>
+              <Download className="mr-2 h-4 w-4" />
+              Download Security Summary PDF
             </Button>
             <Button asChild variant="outline" size="lg">
+              <a href="mailto:info@focuseddriven.com?subject=Security%20Documentation%20Request">
+                Request BAA / DPA
+              </a>
+            </Button>
+            <Button asChild variant="ghost" size="lg">
               <Link to="/security-compliance">
-                View Internal Compliance Dashboard
+                Internal Compliance Dashboard
               </Link>
             </Button>
           </div>
