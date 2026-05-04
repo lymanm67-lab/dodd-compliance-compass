@@ -21,8 +21,11 @@ import {
   Eye,
   Database,
   KeyRound,
+  Download,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
+import { generateSecuritySummaryPdf } from "@/lib/security/generateSecuritySummaryPdf";
+import { toast } from "sonner";
 
 const platformCerts = [
   {
@@ -116,6 +119,16 @@ const faqs = [
 export default function SecurityTrustPage() {
   useAutoSEO();
 
+  const handleExportPdf = () => {
+    try {
+      generateSecuritySummaryPdf();
+      toast.success("Security summary PDF downloaded");
+    } catch (e) {
+      toast.error("Failed to generate PDF");
+      console.error(e);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
@@ -143,19 +156,24 @@ export default function SecurityTrustPage() {
               overhead.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button asChild size="lg">
+              <Button size="lg" onClick={handleExportPdf}>
+                <Download className="mr-2 h-4 w-4" />
+                Download Security Summary PDF
+              </Button>
+              <Button asChild variant="outline" size="lg">
                 <a
                   href="https://trust.lovable.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Request SOC 2 Report <ExternalLink className="ml-2 h-4 w-4" />
+                  Trust Center <ExternalLink className="ml-2 h-4 w-4" />
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="ghost" size="lg">
                 <a href="#faq">Read FAQ</a>
               </Button>
             </div>
+
           </motion.div>
         </div>
       </section>
@@ -311,15 +329,19 @@ export default function SecurityTrustPage() {
             Enterprise clients and county boards can request signed agreements and audit
             documentation directly.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button asChild size="lg">
-              <a href="mailto:info@focuseddriven.com?subject=Security%20Documentation%20Request">
-                Request Documentation
-              </a>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
+            <Button size="lg" onClick={handleExportPdf}>
+              <Download className="mr-2 h-4 w-4" />
+              Download Security Summary PDF
             </Button>
             <Button asChild variant="outline" size="lg">
+              <a href="mailto:info@focuseddriven.com?subject=Security%20Documentation%20Request">
+                Request BAA / DPA
+              </a>
+            </Button>
+            <Button asChild variant="ghost" size="lg">
               <Link to="/security-compliance">
-                View Internal Compliance Dashboard
+                Internal Compliance Dashboard
               </Link>
             </Button>
           </div>
