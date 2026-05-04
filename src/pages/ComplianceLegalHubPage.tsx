@@ -63,7 +63,7 @@ const resources: ResourceCard[] = [
     href: "/terms",
     icon: ScrollText,
     iconColor: "text-amber-500",
-    status: "soon",
+    status: "live",
   },
   {
     title: "Privacy Policy",
@@ -72,7 +72,7 @@ const resources: ResourceCard[] = [
     href: "/privacy",
     icon: Lock,
     iconColor: "text-rose-500",
-    status: "soon",
+    status: "live",
   },
   {
     title: "Cookie & Tracking Policy",
@@ -80,7 +80,7 @@ const resources: ResourceCard[] = [
     href: "/cookies",
     icon: Cookie,
     iconColor: "text-orange-500",
-    status: "soon",
+    status: "live",
   },
   {
     title: "Data Processing Agreement (DPA)",
