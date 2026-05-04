@@ -150,6 +150,9 @@ export default function PricingPage() {
         {/* 5. Upsell — App + Consultation */}
         <ConsultationValueComparison />
 
+        {/* 5b. Coaching Package — $500/mo x 6 months */}
+        <CoachingPackageCard />
+
         {/* 6. ROI Justification */}
         <section className="py-10 bg-background">
           <div className="container px-4 max-w-5xl mx-auto">
