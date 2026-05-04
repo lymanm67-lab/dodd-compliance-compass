@@ -23,3 +23,4 @@ export function getAvailablePacks(enabledServiceCodes: string[]): SnapshotPack[]
 }
 
 export * from "./types";
+export * from "./recommendations";

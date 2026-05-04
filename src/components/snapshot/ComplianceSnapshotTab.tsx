@@ -11,6 +11,7 @@ import { SNAPSHOT_PACKS } from "@/config/snapshotPacks";
 import type { AnswerValue, SnapshotPack } from "@/config/snapshotPacks";
 import { rollupDomains } from "@/config/snapshotPacks";
 import { TrafficLightDomainGrid } from "./TrafficLightDomainGrid";
+import { DomainRecommendationsPanel } from "./DomainRecommendationsPanel";
 import { toast } from "sonner";
 
 const STORAGE_PREFIX = "focusos.snapshot.v1.";
@@ -220,6 +221,8 @@ export function ComplianceSnapshotTab() {
       </Card>
 
       <TrafficLightDomainGrid rollups={rollups} />
+
+      <DomainRecommendationsPanel rollups={rollups} />
 
       <Card>
         <CardHeader>
