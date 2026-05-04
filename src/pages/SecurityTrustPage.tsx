@@ -133,6 +133,7 @@ const faqs = [
 
 export default function SecurityTrustPage() {
   useAutoSEO();
+  const [faqOpen, setFaqOpen] = useState(true);
 
   const handleExportPdf = () => {
     try {
