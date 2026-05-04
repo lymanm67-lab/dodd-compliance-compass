@@ -118,6 +118,14 @@ const faqs = [
     q: "Are workspaces isolated between agencies?",
     a: "Yes. Each agency's data is logically isolated at both the application layer (Row-Level Security policies enforced by Postgres) and the platform layer (workspace and project boundaries). One agency cannot access another agency's records under any circumstance.",
   },
+  {
+    q: "Why doesn't FocusOS have its own SOC 2 audit yet?",
+    a: "SOC 2 audits primarily evaluate infrastructure controls — data centers, encryption, key management, backups, access management, change management, incident response — and roughly 90% of those controls live at the platform layer, not the application layer. By building on Lovable Cloud (SOC 2 Type II + ISO 27001 audited under Lovable AB), FocusOS inherits and operates within those audited controls. This is the same model SaaS vendors use when they say 'hosted on AWS/GCP' and reference their cloud provider's SOC reports. Pursuing a separate FocusOS-branded SOC 2 audit today would add cost (typically $40K–$80K per audit cycle) without meaningfully improving the security posture clients actually receive — and that cost would be passed through to subscription pricing. Our priority is keeping Agency and Enterprise tier pricing competitive while delivering audited-platform security from day one.",
+  },
+  {
+    q: "When will FocusOS be independently SOC 2 audited?",
+    a: "We'll pursue an independent FocusOS-branded SOC 2 audit as enterprise demand warrants — specifically tied to a clear milestone rather than a fixed date. Following the SaaS platform release in February/March 2026, our trigger is reaching 100 paying agencies across the Agency and Enterprise tiers. At that point, the recurring revenue justifies the audit investment without forcing a price increase on existing customers, and we'll begin a formal readiness assessment followed by Type I and then Type II. Until then, customers receive the platform's audited SOC 2 Type II + ISO 27001 controls plus our application-layer HIPAA safeguards.",
+  },
 ];
 
 export default function SecurityTrustPage() {
