@@ -24,6 +24,7 @@ import {
   Download,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
+import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { generateSecuritySummaryPdf } from "@/lib/security/generateSecuritySummaryPdf";
 import { toast } from "sonner";
 
