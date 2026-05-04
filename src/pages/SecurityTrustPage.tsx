@@ -25,7 +25,10 @@ import {
   Layers,
   Map,
   Rocket,
+  ChevronUp,
+  ChevronDown,
 } from "lucide-react";
+import { useState } from "react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
 import { generateSecuritySummaryPdf } from "@/lib/security/generateSecuritySummaryPdf";
