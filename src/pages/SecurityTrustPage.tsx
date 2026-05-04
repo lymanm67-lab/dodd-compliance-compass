@@ -515,7 +515,89 @@ export default function SecurityTrustPage() {
       </section>
 
       {/* Data ownership, export, sub-processors */}
+      {/* Infrastructure & code ownership */}
       <section className="py-12 md:py-16">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">Infrastructure & code ownership</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Built on AWS. Powered by Supabase. Owned by you.
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              FocusOS runs on enterprise-grade infrastructure you already trust — and the
+              source code stays exportable so you're never locked in.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <Card>
+              <CardContent className="p-5 flex gap-4">
+                <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center shrink-0">
+                  <Server className="w-5 h-5 text-amber-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-1">AWS-backed cloud platform</h3>
+                  <p className="text-sm text-muted-foreground">
+                    The Lovable Cloud platform that hosts FocusOS runs on Amazon Web
+                    Services — the same infrastructure trusted by Fortune 500 healthcare
+                    and government workloads.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-5 flex gap-4">
+                <div className="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center shrink-0">
+                  <Layers className="w-5 h-5 text-sky-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-1">Amazon ECS for backend services</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Backend services and edge functions are orchestrated by Amazon ECS,
+                    giving FocusOS automatic scaling, isolated containers, and
+                    self-healing deployments.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-5 flex gap-4">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center shrink-0">
+                  <Database className="w-5 h-5 text-emerald-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-1">Supabase for auth, storage & realtime</h3>
+                  <p className="text-sm text-muted-foreground">
+                    User authentication, file storage, and real-time data updates are
+                    powered by Supabase — open-source Postgres with row-level security
+                    on every record.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-5 flex gap-4">
+                <div className="w-10 h-10 rounded-lg bg-violet-500/10 flex items-center justify-center shrink-0">
+                  <FileDown className="w-5 h-5 text-violet-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-1">GitHub two-way sync — you own the code</h3>
+                  <p className="text-sm text-muted-foreground">
+                    FocusOS source code is mirrored to GitHub via two-way synchronization.
+                    Enterprise customers can export the full codebase, self-host, or
+                    fork — there is no proprietary lock-in.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16 bg-muted/30">
         <div className="container px-4 max-w-5xl">
           <div className="text-center mb-10">
             <Badge variant="outline" className="mb-3">Your data, your control</Badge>
@@ -548,7 +630,11 @@ export default function SecurityTrustPage() {
             <CardContent className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Current sub-processor list</h3>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs text-muted-foreground">
-                <div><strong className="text-foreground">Lovable Cloud</strong> — Hosting, database, auth (Lovable AB)</div>
+                <div><strong className="text-foreground">AWS</strong> — Underlying cloud infrastructure</div>
+                <div><strong className="text-foreground">Amazon ECS</strong> — Backend service orchestration</div>
+                <div><strong className="text-foreground">Supabase</strong> — Authentication, file storage, real-time updates</div>
+                <div><strong className="text-foreground">Lovable Cloud</strong> — Application hosting platform (Lovable AB)</div>
+                <div><strong className="text-foreground">GitHub</strong> — Source code repository (two-way sync)</div>
                 <div><strong className="text-foreground">Resend</strong> — Transactional email</div>
                 <div><strong className="text-foreground">Stripe</strong> — Subscription billing</div>
                 <div><strong className="text-foreground">Lovable AI Gateway</strong> — AI / OCR features</div>
