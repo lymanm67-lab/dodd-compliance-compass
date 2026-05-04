@@ -244,7 +244,12 @@ export default function ComplianceLegalHubPage() {
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
               >
                 {r.external ? (
-                  <a href={r.href} target={r.href.startsWith("http") || r.href.endsWith(".pdf") ? "_blank" : undefined} rel="noopener noreferrer">
+                  <a
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    {...(r.href.endsWith(".pdf") ? { download: "" } : {})}
+                  >
                     {inner}
                   </a>
                 ) : (
