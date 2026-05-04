@@ -123,6 +123,26 @@ const resources: ResourceCard[] = [
     status: "live",
     external: true,
   },
+  {
+    title: "Acceptable Use Policy",
+    description:
+      "Permitted use, prohibited activities, AI output guardrails, and enforcement procedures for all FocusOS users.",
+    href: "/legal/FocusOS-Acceptable-Use-Policy.pdf",
+    icon: Gavel,
+    iconColor: "text-fuchsia-500",
+    status: "live",
+    external: true,
+  },
+  {
+    title: "Data Retention & Deletion Policy",
+    description:
+      "Retention schedule for PHI, audit logs, billing, and backups — including 30-day off-boarding window and secure deletion method.",
+    href: "/legal/FocusOS-Data-Retention-Policy.pdf",
+    icon: Database,
+    iconColor: "text-cyan-500",
+    status: "live",
+    external: true,
+  },
 ];
 
 export default function ComplianceLegalHubPage() {
