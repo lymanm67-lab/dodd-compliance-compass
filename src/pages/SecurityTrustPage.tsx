@@ -594,6 +594,50 @@ export default function SecurityTrustPage() {
               </CardContent>
             </Card>
           </div>
+
+          {/* Platform certifications via Lovable Trust Center */}
+          <div className="mt-10">
+            <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
+              <CardContent className="p-6 md:p-8">
+                <div className="flex flex-col md:flex-row gap-6 items-start">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <Shield className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold mb-2">
+                      Platform certifications — SOC 2 Type II, ISO 27001, GDPR
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      The Lovable Cloud platform that powers FocusOS is independently audited
+                      and certified. View the live attestations, security policies, and
+                      compliance reports at the Lovable Trust Center.
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      <Badge variant="outline" className="border-emerald-500/40 text-emerald-600">
+                        <CheckCircle2 className="w-3 h-3 mr-1" /> SOC 2 Type II
+                      </Badge>
+                      <Badge variant="outline" className="border-emerald-500/40 text-emerald-600">
+                        <CheckCircle2 className="w-3 h-3 mr-1" /> ISO 27001
+                      </Badge>
+                      <Badge variant="outline" className="border-emerald-500/40 text-emerald-600">
+                        <CheckCircle2 className="w-3 h-3 mr-1" /> GDPR
+                      </Badge>
+                    </div>
+                    <Button asChild variant="default" size="sm">
+                      <a
+                        href="https://trust.lovable.dev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit Lovable Trust Center
+                        <ExternalLink className="w-4 h-4 ml-2" />
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
 
