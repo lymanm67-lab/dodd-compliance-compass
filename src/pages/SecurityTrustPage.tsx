@@ -1,0 +1,330 @@
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  Shield,
+  Lock,
+  Server,
+  FileCheck,
+  CheckCircle2,
+  ExternalLink,
+  Building2,
+  Globe,
+  Eye,
+  Database,
+  KeyRound,
+} from "lucide-react";
+import { useAutoSEO } from "@/hooks/useAutoSEO";
+
+const platformCerts = [
+  {
+    icon: Shield,
+    name: "SOC 2 Type II",
+    issuer: "Lovable AB (platform provider)",
+    desc: "Independently audited controls for security, availability, and confidentiality — verified over time, not a point-in-time snapshot.",
+  },
+  {
+    icon: FileCheck,
+    name: "ISO 27001",
+    issuer: "Lovable AB (platform provider)",
+    desc: "International standard for information security management systems (ISMS).",
+  },
+  {
+    icon: Globe,
+    name: "GDPR Compliant",
+    issuer: "Lovable AB (platform provider)",
+    desc: "EU data protection compliance with regional data residency (US, EU, Australia).",
+  },
+];
+
+const appSafeguards = [
+  {
+    icon: Lock,
+    title: "256-bit AES Encryption",
+    desc: "All Protected Health Information encrypted in transit (TLS 1.2+) and at rest.",
+  },
+  {
+    icon: FileCheck,
+    title: "Mandatory HIPAA Acknowledgment Gate",
+    desc: "Every user must review and digitally sign a HIPAA compliance agreement before accessing any client data.",
+  },
+  {
+    icon: Database,
+    title: "Row-Level Security (RLS)",
+    desc: "Each agency's data is logically siloed at the database layer. Staff can never query another provider's records.",
+  },
+  {
+    icon: Eye,
+    title: "Comprehensive Audit Trails",
+    desc: "Every read, edit, and deletion of sensitive data is logged with timestamp, user ID, and action type — append-only, tamper-evident.",
+  },
+  {
+    icon: KeyRound,
+    title: "Role-Based Access Control",
+    desc: "Granular permissions for owner, QA lead, DSP, and admin roles — enforced server-side, not client-side.",
+  },
+  {
+    icon: Server,
+    title: "Zero Data Selling",
+    desc: "Your PHI and your clients' data are never sold, shared, or used to train AI models.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Is FocusOS SOC 2 certified?",
+    a: "FocusOS runs on the Lovable Cloud platform, which is SOC 2 Type II certified, ISO 27001 certified, and GDPR compliant under Lovable AB. This means the underlying infrastructure — servers, databases, authentication, network, and backups — has passed an independent third-party audit covering security, availability, and confidentiality controls. FocusOS itself is not separately audited as a product (this is standard for early-stage SaaS), but it inherits and operates within the platform's audited controls.",
+  },
+  {
+    q: "How does this protect MY company as a provider?",
+    a: "It gives you third-party-verified evidence that the platform storing your client records meets recognized security standards. When a county board, MCO, DODD surveyor, or enterprise client asks how you protect data, you can point to (1) the platform's SOC 2 Type II + ISO 27001 reports, (2) FocusOS's HIPAA acknowledgment gate and audit logs, and (3) your signed BAA. This satisfies most vendor security questionnaires and reduces your liability exposure if a client ever questions your data-handling practices.",
+  },
+  {
+    q: "How can my client get a copy of the SOC 2 report?",
+    a: "The full SOC 2 Type II report is available from Lovable's Trust Center at trust.lovable.dev. Your client (or their security team) can request access there — they'll sign a standard NDA and then download the report, ISO 27001 certificate, and Data Processing Agreement directly. The report shows the audited entity name, the CPA firm, the audit period, and the Trust Services Criteria covered.",
+  },
+  {
+    q: "Where is my data stored?",
+    a: "Customer data is hosted in the United States by default. The Lovable Cloud platform supports regional data residency in the US, EU, and Australia. Data does not move across regions without explicit configuration.",
+  },
+  {
+    q: "Is my data used to train AI models?",
+    a: "No. Customer data, prompts, and workspace content are never used to train Lovable's AI models. Where third-party AI providers are used (e.g., for OCR or document processing), contractual agreements restrict training and retention.",
+  },
+  {
+    q: "What about HIPAA — is FocusOS HIPAA compliant?",
+    a: "Yes. FocusOS is built specifically for HCBS providers handling PHI. It enforces HIPAA Technical Safeguards (encryption, access controls, audit logs, automatic logoff), Administrative Safeguards (workforce training reminders, role-based access), and Physical Safeguards (via the underlying SOC 2 / ISO 27001 audited infrastructure). A signed Business Associate Agreement (BAA) is available on request.",
+  },
+  {
+    q: "What happens if there's a data breach?",
+    a: "FocusOS includes built-in breach notification protocols and incident response workflows that meet the HIPAA Breach Notification Rule. The platform layer continuously monitors for misuse and anomalous behavior, and high-risk activity is reviewed by Lovable's trust and safety team. As the covered entity, you would be notified and supported through any required reporting timelines.",
+  },
+  {
+    q: "Are workspaces isolated between agencies?",
+    a: "Yes. Each agency's data is logically isolated at both the application layer (Row-Level Security policies enforced by Postgres) and the platform layer (workspace and project boundaries). One agency cannot access another agency's records under any circumstance.",
+  },
+];
+
+export default function SecurityTrustPage() {
+  useAutoSEO();
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-primary/5 to-background">
+        <div className="container px-4 py-16 md:py-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <Badge variant="outline" className="mb-4 border-traffic-green/50 text-traffic-green">
+              <Shield className="w-3 h-3 mr-1" />
+              Trust & Security Center
+            </Badge>
+            <h1 className="text-3xl md:text-5xl font-bold mb-5 leading-tight">
+              Audited security your{" "}
+              <span className="text-primary">clients can verify</span>.
+            </h1>
+            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+              FocusOS™ is built on the Lovable Cloud platform — an independently audited
+              infrastructure with <strong>SOC 2 Type II</strong>, <strong>ISO 27001</strong>,
+              and <strong>GDPR</strong> certifications. Combined with our HIPAA-first
+              application controls, you get enterprise-grade security without enterprise
+              overhead.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button asChild size="lg">
+                <a
+                  href="https://trust.lovable.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Request SOC 2 Report <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href="#faq">Read FAQ</a>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Platform Certifications */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">Platform Layer</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Independently audited certifications
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              The infrastructure that powers FocusOS is held to standards your enterprise
+              clients already recognize.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            {platformCerts.map((cert, idx) => (
+              <motion.div
+                key={cert.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+              >
+                <Card className="h-full border-traffic-green/20">
+                  <CardHeader>
+                    <div className="w-12 h-12 rounded-xl bg-traffic-green/10 flex items-center justify-center mb-3">
+                      <cert.icon className="w-6 h-6 text-traffic-green" />
+                    </div>
+                    <CardTitle className="text-lg">{cert.name}</CardTitle>
+                    <p className="text-xs text-muted-foreground">{cert.issuer}</p>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">{cert.desc}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* App-Layer Safeguards */}
+      <section className="py-12 md:py-16 bg-muted/30">
+        <div className="container px-4 max-w-5xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">Application Layer</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              FocusOS HIPAA safeguards
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              On top of the audited platform, FocusOS adds healthcare-specific controls
+              required by HIPAA and Ohio DODD.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            {appSafeguards.map((s) => (
+              <Card key={s.title}>
+                <CardContent className="p-5 flex gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <s.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground">{s.desc}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it protects YOUR company */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 max-w-4xl">
+          <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-background">
+            <CardContent className="p-6 md:p-8">
+              <div className="flex items-start gap-4 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Building2 className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold mb-2">
+                    How this protects your agency
+                  </h2>
+                  <p className="text-muted-foreground">
+                    When a county board, MCO, DODD surveyor, or enterprise referral source
+                    asks how you protect client data, you have third-party-verified answers.
+                  </p>
+                </div>
+              </div>
+
+              <ul className="space-y-3">
+                {[
+                  "Pass vendor security questionnaires by pointing to SOC 2 Type II + ISO 27001 reports.",
+                  "Reduce liability exposure — the audited platform shifts infrastructure risk off your shoulders.",
+                  "Demonstrate HIPAA Technical Safeguard compliance with built-in encryption, RLS, and audit logs.",
+                  "Provide a signed BAA on request to satisfy covered-entity contracting requirements.",
+                  "Show enterprise clients (hospitals, MCOs) that your tech stack meets their procurement bar.",
+                  "Keep your data in the US by default — no surprise cross-border transfers.",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-traffic-green shrink-0 mt-0.5" />
+                    <span className="text-sm text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-12 md:py-16 bg-muted/30">
+        <div className="container px-4 max-w-3xl">
+          <div className="text-center mb-10">
+            <Badge variant="outline" className="mb-3">FAQ</Badge>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">
+              Security & compliance questions
+            </h2>
+            <p className="text-muted-foreground">
+              Share these answers with clients, surveyors, or your own legal team.
+            </p>
+          </div>
+
+          <Accordion type="single" collapsible className="w-full">
+            {faqs.map((f, idx) => (
+              <AccordionItem key={idx} value={`item-${idx}`}>
+                <AccordionTrigger className="text-left text-foreground">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="py-12 border-t border-border">
+        <div className="container px-4 max-w-2xl text-center">
+          <h2 className="text-xl md:text-2xl font-bold mb-3">
+            Need a BAA, DPA, or the full SOC 2 report?
+          </h2>
+          <p className="text-muted-foreground mb-6">
+            Enterprise clients and county boards can request signed agreements and audit
+            documentation directly.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button asChild size="lg">
+              <a href="mailto:info@focuseddriven.com?subject=Security%20Documentation%20Request">
+                Request Documentation
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/security-compliance">
+                View Internal Compliance Dashboard
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
