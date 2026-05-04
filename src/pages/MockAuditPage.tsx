@@ -1,14 +1,15 @@
-import { useState } from "react";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { SelfServiceMockAudit } from "@/components/SelfServiceMockAudit";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { ClipboardCheck, Shield, AlertTriangle, FlaskConical, RefreshCw, X } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ClipboardCheck, Shield, AlertTriangle, FlaskConical, RefreshCw, X, Gauge } from "lucide-react";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { demoMockAuditResponses } from "@/data/demoComplianceData";
+import { ComplianceSnapshotTab } from "@/components/snapshot/ComplianceSnapshotTab";
 
 export default function MockAuditPage() {
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
