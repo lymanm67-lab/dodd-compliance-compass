@@ -22,6 +22,9 @@ import {
   Database,
   KeyRound,
   Download,
+  Layers,
+  Map,
+  Rocket,
 } from "lucide-react";
 import { useAutoSEO } from "@/hooks/useAutoSEO";
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
