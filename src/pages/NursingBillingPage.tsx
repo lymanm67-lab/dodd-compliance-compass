@@ -110,7 +110,15 @@ function CollapsibleSection({
   );
 }
 
+type PayerMode = "waiver" | "mco";
+type VisitMode = "in-person" | "telehealth";
+
 export default function NursingBillingPage() {
+  const [payerMode, setPayerMode] = useState<PayerMode>("waiver");
+  const [visitMode, setVisitMode] = useState<VisitMode>("in-person");
+  const isWaiver = payerMode === "waiver";
+  const isTele = visitMode === "telehealth";
+
   return (
     <div className="container mx-auto p-4 md:p-6 max-w-6xl space-y-6">
       <Helmet>
@@ -299,94 +307,178 @@ export default function NursingBillingPage() {
       <CollapsibleSection
         icon={<Receipt className="h-5 w-5 text-emerald-500" />}
         title="Demo Billing Scenarios — Worked Examples"
-        description="Real-world claim walk-throughs for DODD waiver, Medicaid FFS, MCO, and Medicare. Estimates only — verify against your contracts."
+        description="Real-world claim walk-throughs. Toggle assumptions below to see how the code path changes."
         variant="feature"
         className="border-emerald-500/40"
       >
+        {/* Assumption Toggles */}
+        <div className="mb-4 p-3 rounded-lg border bg-muted/30 flex flex-wrap items-center gap-3">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Assumptions:</span>
+          <div className="inline-flex rounded-md border bg-background p-0.5">
+            <button
+              type="button"
+              onClick={() => setPayerMode("waiver")}
+              className={`px-3 py-1 text-xs rounded ${isWaiver ? "bg-emerald-600 text-white" : "text-foreground/70 hover:bg-muted"}`}
+            >
+              DODD Waiver
+            </button>
+            <button
+              type="button"
+              onClick={() => setPayerMode("mco")}
+              className={`px-3 py-1 text-xs rounded ${!isWaiver ? "bg-sky-600 text-white" : "text-foreground/70 hover:bg-muted"}`}
+            >
+              Medicaid MCO
+            </button>
+          </div>
+          <div className="inline-flex rounded-md border bg-background p-0.5">
+            <button
+              type="button"
+              onClick={() => setVisitMode("in-person")}
+              className={`px-3 py-1 text-xs rounded ${!isTele ? "bg-violet-600 text-white" : "text-foreground/70 hover:bg-muted"}`}
+            >
+              In-Person
+            </button>
+            <button
+              type="button"
+              onClick={() => setVisitMode("telehealth")}
+              className={`px-3 py-1 text-xs rounded ${isTele ? "bg-rose-600 text-white" : "text-foreground/70 hover:bg-muted"}`}
+            >
+              Telehealth
+            </button>
+          </div>
+          <span className="text-xs text-muted-foreground ml-auto">
+            Showing: <strong className="text-foreground">{isWaiver ? "DODD Waiver" : "Medicaid MCO"}</strong> · <strong className="text-foreground">{isTele ? "Telehealth" : "In-Person"}</strong>
+          </span>
+        </div>
+
         <div className="space-y-4">
-          {/* Scenario 1 */}
+          {/* Scenario 1: RN Nursing visit */}
           <div className="p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/5">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-emerald-600">Scenario 1</Badge>
-              <h4 className="font-semibold text-sm">DODD IO Waiver — RN weekly med setup (60 min)</h4>
+              <h4 className="font-semibold text-sm">RN nursing visit — weekly med setup (60 min)</h4>
             </div>
-            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Individual's home, IO Waiver authorized for skilled nursing.</p>
-            <ul className="text-sm space-y-1 list-disc pl-5">
-              <li><strong>Bill:</strong> <code>T1002 × 4 units</code> (RN, 15 min each = 60 min)</li>
-              <li><strong>Payer:</strong> ODM via MITS (DODD waiver claim, not MCO)</li>
-              <li><strong>Modifier:</strong> <code>U1</code> if county adds wage add-on (varies by county board)</li>
-              <li><strong>Auth:</strong> Must match ISP-authorized units; SSA approval required</li>
-              <li><strong>Est. payment:</strong> ~$36-52 ($9-13 × 4 units)</li>
-              <li><strong>Documentation:</strong> Nursing note, EVV check-in/out, MAR, ISP linkage</li>
-            </ul>
+            <p className="text-xs text-muted-foreground mb-2">
+              <strong>Setting:</strong> {isTele ? "Telehealth nursing check-in (limited — most hands-on tasks require in-person)." : "Individual's home, skilled nursing authorized."}
+            </p>
+            {isWaiver ? (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li><strong>Bill:</strong> <code>T1002 × 4 units</code> (RN, 15 min each = 60 min){isTele && <> + <code>GT</code> modifier (audio/video, where allowed)</>}</li>
+                <li><strong>Payer:</strong> ODM via MITS (DODD waiver claim — NOT MCO)</li>
+                <li><strong>Modifier:</strong> <code>U1</code> if county wage add-on applies{isTele && <>; <code>GT</code> for telehealth</>}</li>
+                <li><strong>Auth:</strong> ISP-authorized units; SSA approval required</li>
+                <li><strong>Est. payment:</strong> ~$36-52 ($9-13 × 4 units)</li>
+                {isTele && <li className="text-amber-700 dark:text-amber-400"><strong>⚠ Caution:</strong> Most DODD waiver nursing tasks (med admin, wound care, EVV check-in) require in-person delivery. Telehealth limited to assessment/teaching only.</li>}
+              </ul>
+            ) : (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li><strong>Bill:</strong> <code>99214</code> (NP E&amp;M, 30-39 min) — MCO doesn't pay T1002 for outpatient nursing</li>
+                <li><strong>Payer:</strong> Ohio Medicaid MCO (CareSource, Molina, Buckeye, UHC, AmeriHealth Caritas)</li>
+                <li><strong>Modifier:</strong> <code>SA</code> (NP independent){isTele && <> + <code>95</code> (synchronous AV) + POS <code>10</code></>}</li>
+                <li><strong>Est. payment:</strong> ~$131{isTele && " (parity with in-person under Ohio rules)"}</li>
+                <li><strong>Note:</strong> If patient is dual-eligible &amp; on a waiver, T-codes still go to ODM separately.</li>
+              </ul>
+            )}
           </div>
 
-          {/* Scenario 2 */}
+          {/* Scenario 2: PMHNP psych eval */}
           <div className="p-4 rounded-lg border border-violet-500/30 bg-violet-500/5">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-violet-600">Scenario 2</Badge>
               <h4 className="font-semibold text-sm">PMHNP-BC — New psych eval + 30 min therapy add-on</h4>
             </div>
-            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Outpatient mental health, NP billing independently under own NPI.</p>
-            <ul className="text-sm space-y-1 list-disc pl-5">
-              <li><strong>Bill:</strong> <code>90792</code> (psych eval w/ medical) + <code>+90833</code> (30 min therapy add-on)</li>
-              <li><strong>Modifier:</strong> <code>SA</code> (NP billing independently — Ohio Medicaid requirement)</li>
-              <li><strong>Payer:</strong> Ohio Medicaid MCO (CareSource, Molina, etc.) or OhioRISE for kids</li>
-              <li><strong>Est. payment:</strong> ~$251 ($185 + $66)</li>
-              <li><strong>Documentation:</strong> DSM-5 dx, MSE, med plan, separate therapy note for +90833</li>
-            </ul>
+            <p className="text-xs text-muted-foreground mb-2">
+              <strong>Setting:</strong> {isTele ? "Video psych intake from NP's office to patient's home." : "In-office outpatient mental health intake."}
+            </p>
+            {isWaiver ? (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li className="text-amber-700 dark:text-amber-400"><strong>⚠ Heads up:</strong> Psych eval (90792) is NOT a DODD waiver service. Bill it to MCO/Medicaid behavioral health, not ODM waiver.</li>
+                <li><strong>Switch to MCO mode</strong> above to see the correct code path.</li>
+              </ul>
+            ) : (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li><strong>Bill:</strong> <code>90792</code> (psych eval w/ medical) + <code>+90833</code> (30 min therapy add-on)</li>
+                <li><strong>Modifier:</strong> <code>SA</code> (NP independent — Ohio Medicaid){isTele && <> + <code>95</code> (synchronous AV) + POS <code>10</code></>}</li>
+                <li><strong>Payer:</strong> Ohio Medicaid MCO, or <strong>OhioRISE (Aetna)</strong> for behavioral-health-intensive kids</li>
+                <li><strong>Est. payment:</strong> ~$251 ($185 + $66){isTele && " (parity)"}</li>
+                <li><strong>Documentation:</strong> DSM-5 dx, MSE, med plan, separate therapy note for +90833</li>
+                {isTele && <li><strong>Audio-only?</strong> Use <code>93</code> modifier instead of <code>95</code> for behavioral health phone-only visits.</li>}
+              </ul>
+            )}
           </div>
 
-          {/* Scenario 3 */}
+          {/* Scenario 3: Established E&M */}
           <div className="p-4 rounded-lg border border-sky-500/30 bg-sky-500/5">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-sky-600">Scenario 3</Badge>
-              <h4 className="font-semibold text-sm">Established patient E&M — moderate complexity (35 min)</h4>
+              <h4 className="font-semibold text-sm">Established patient E&amp;M — moderate complexity (35 min)</h4>
             </div>
-            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> NP follow-up visit, MCO-enrolled patient.</p>
-            <ul className="text-sm space-y-1 list-disc pl-5">
-              <li><strong>Bill:</strong> <code>99214</code> (established, moderate, 30-39 min)</li>
-              <li><strong>Modifier:</strong> <code>SA</code> if NP not billing incident-to a physician</li>
-              <li><strong>Payer:</strong> Ohio Medicaid MCO</li>
-              <li><strong>Est. payment:</strong> ~$131</li>
-              <li><strong>Tip:</strong> If physician was on-site &amp; supervising, can bill incident-to under MD NPI at 100% (no SA modifier)</li>
-            </ul>
+            <p className="text-xs text-muted-foreground mb-2">
+              <strong>Setting:</strong> NP follow-up{isTele ? ", video visit" : ", in-office"}.
+            </p>
+            {isWaiver ? (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li className="text-amber-700 dark:text-amber-400"><strong>⚠ Heads up:</strong> E&amp;M codes (99214) are billed to medical Medicaid/MCO, not the DODD waiver.</li>
+                <li><strong>Switch to MCO mode</strong> above to see the correct code path.</li>
+              </ul>
+            ) : (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li><strong>Bill:</strong> <code>99214</code> (established, moderate, 30-39 min)</li>
+                <li><strong>Modifier:</strong> <code>SA</code> if NP not billing incident-to{isTele && <> + <code>95</code> (synchronous AV)</>}</li>
+                <li><strong>Place of Service:</strong> {isTele ? <><code>10</code> (patient home) or <code>02</code> (other)</> : <><code>11</code> (office)</>}</li>
+                <li><strong>Payer:</strong> Ohio Medicaid MCO</li>
+                <li><strong>Est. payment:</strong> ~$131{isTele && " (telehealth parity)"}</li>
+                {!isTele && <li><strong>Tip:</strong> If MD on-site &amp; supervising, bill incident-to under MD NPI at 100% (no SA).</li>}
+              </ul>
+            )}
           </div>
 
-          {/* Scenario 4 */}
+          {/* Scenario 4: Home Health Medicare */}
           <div className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/5">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-amber-600">Scenario 4</Badge>
               <h4 className="font-semibold text-sm">Home Health skilled nursing visit (Medicare)</h4>
             </div>
-            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Medicare-certified home health agency, post-discharge wound care.</p>
+            <p className="text-xs text-muted-foreground mb-2">
+              <strong>Setting:</strong> Medicare-certified home health agency, post-discharge wound care.
+            </p>
             <ul className="text-sm space-y-1 list-disc pl-5">
-              <li><strong>Bill:</strong> <code>G0299</code> (RN visit, home health) — bundled into PDGM episode payment</li>
-              <li><strong>Payer:</strong> Medicare Part A via PDGM 30-day episode</li>
+              <li><strong>Bill:</strong> <code>G0299</code> (RN visit, home health) — bundled into PDGM episode</li>
+              <li><strong>Payer:</strong> Medicare Part A via PDGM 30-day episode (independent of waiver/MCO toggle)</li>
               <li><strong>Auth:</strong> Physician F2F encounter within 90 days prior / 30 days after SOC</li>
-              <li><strong>Est. payment:</strong> Episode-based ($1,800-3,500 per 30-day period depending on case-mix)</li>
+              <li><strong>Est. payment:</strong> Episode-based (~$1,800-3,500 per 30-day period, case-mix adjusted)</li>
               <li><strong>Documentation:</strong> OASIS-E1, 485 plan of care signed by MD, visit notes</li>
+              {isTele && <li className="text-amber-700 dark:text-amber-400"><strong>⚠ Note:</strong> Medicare home health LUPA visits must be in-person to count; telehealth doesn't substitute for billable visits under PDGM.</li>}
             </ul>
           </div>
 
-          {/* Scenario 5 */}
+          {/* Scenario 5: NP visit (mode-aware) */}
           <div className="p-4 rounded-lg border border-rose-500/30 bg-rose-500/5">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-rose-600">Scenario 5</Badge>
-              <h4 className="font-semibold text-sm">Telehealth E&M — established patient (20 min)</h4>
+              <h4 className="font-semibold text-sm">NP established patient visit (20 min)</h4>
             </div>
-            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Video visit from NP's office to patient's home.</p>
-            <ul className="text-sm space-y-1 list-disc pl-5">
-              <li><strong>Bill:</strong> <code>99213</code> + place-of-service <code>10</code> (patient home) or <code>02</code> (other)</li>
-              <li><strong>Modifier:</strong> <code>95</code> (synchronous audiovisual) + <code>SA</code> if NP independent</li>
-              <li><strong>Payer:</strong> Ohio Medicaid MCO (audio-only allowed for behavioral health w/ <code>93</code> modifier)</li>
-              <li><strong>Est. payment:</strong> ~$92 (parity with in-person under current Ohio rules)</li>
-            </ul>
+            <p className="text-xs text-muted-foreground mb-2">
+              <strong>Setting:</strong> {isTele ? "Video visit from NP's office to patient's home." : "In-office NP follow-up."}
+            </p>
+            {isWaiver ? (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li className="text-amber-700 dark:text-amber-400"><strong>⚠ Heads up:</strong> NP office visits aren't a DODD waiver service. Bill to MCO/Medicaid medical.</li>
+                <li><strong>Switch to MCO mode</strong> above for the correct code path.</li>
+              </ul>
+            ) : (
+              <ul className="text-sm space-y-1 list-disc pl-5">
+                <li><strong>Bill:</strong> <code>99213</code> (established, low complexity, 20-29 min)</li>
+                <li><strong>Place of Service:</strong> {isTele ? <><code>10</code> (patient home) or <code>02</code> (other)</> : <><code>11</code> (office)</>}</li>
+                <li><strong>Modifier:</strong> {isTele ? <><code>95</code> (synchronous AV) + <code>SA</code> if NP independent</> : <><code>SA</code> if NP independent</>}</li>
+                <li><strong>Payer:</strong> Ohio Medicaid MCO {isTele && <>(audio-only allowed for behavioral health w/ <code>93</code> modifier)</>}</li>
+                <li><strong>Est. payment:</strong> ~$92{isTele && " (parity with in-person)"}</li>
+              </ul>
+            )}
           </div>
         </div>
       </CollapsibleSection>
 
-      {/* Pitfalls to Avoid */}
       <CollapsibleSection
         icon={<XCircle className="h-5 w-5 text-rose-500" />}
         title="Pitfalls to Avoid — Common Billing Errors"
