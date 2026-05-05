@@ -360,6 +360,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   
   return (
     <AppLayout>
+      <BackToCoachBanner />
       {children}
       <Suspense fallback={null}>
         <FloatingRefocusButton />
