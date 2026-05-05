@@ -480,11 +480,25 @@ export default function CoachingPortalPage() {
                             <BookOpen className="h-4 w-4" /> Topics Covered
                           </h4>
                           <ul className="text-sm text-foreground space-y-1.5">
-                            {session.topics.map((t, i) => (
-                              <li key={i} className="flex items-start gap-2">
-                                <span className="text-indigo-500 mt-0.5">•</span> {t}
-                              </li>
-                            ))}
+                            {session.topics.map((t, i) => {
+                              const route = getCoachingTopicRoute(t);
+                              return (
+                                <li key={i} className="flex items-start gap-2">
+                                  <span className="text-indigo-500 mt-0.5">•</span>
+                                  {route ? (
+                                    <Link
+                                      to={`${route}?from=coach`}
+                                      className="text-indigo-700 dark:text-indigo-300 hover:underline inline-flex items-center gap-1"
+                                    >
+                                      {t}
+                                      <ArrowUpRight className="h-3 w-3 opacity-70" />
+                                    </Link>
+                                  ) : (
+                                    <span>{t}</span>
+                                  )}
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       )}
