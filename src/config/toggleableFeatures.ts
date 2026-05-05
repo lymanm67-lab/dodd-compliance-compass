@@ -50,7 +50,7 @@ export const TOGGLEABLE_FEATURES: ToggleableFeature[] = [
 
   // ── LEARN phase — training, demos, coaching, community ──
   { key: "/learn", label: "Learn Hub", description: "Onboarding, demos, walkthroughs, and training", category: "LEARN", tier: "essential" },
-  { key: "/coach", label: "Coaching Hub", description: "1-on-1 and group coaching sessions", category: "LEARN", tier: "pack-growth" },
+  { key: "/coach", label: "Coaching Hub", description: "1-on-1 and group coaching sessions", category: "LEARN", tier: "essential" },
   { key: "/community", label: "Community Forum", description: "Peer-to-peer provider knowledge hub", category: "LEARN", tier: "pack-growth" },
   { key: "/credentials", label: "Credentials Hub", description: "MCO enrollment & credential tracking", category: "LEARN", tier: "pack-clients" },
   { key: "/training", label: "Training Academy", description: "Structured courses & certifications", category: "LEARN", tier: "pack-hiring" },
