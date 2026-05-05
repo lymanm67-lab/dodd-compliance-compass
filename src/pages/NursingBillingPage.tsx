@@ -351,6 +351,57 @@ export default function NursingBillingPage() {
           </span>
         </div>
 
+        {/* Mode-Aware Warning Panel */}
+        {(() => {
+          const warnings: { scenario: string; reason: string }[] = [];
+          if (isWaiver) {
+            warnings.push({ scenario: "Scenario 2 (PMHNP psych eval)", reason: "Psych eval (90792) is NOT a DODD waiver service — bill to MCO behavioral health instead." });
+            warnings.push({ scenario: "Scenario 3 (E&M 99214)", reason: "Office E&M codes are billed to medical Medicaid/MCO, not the DODD waiver." });
+            warnings.push({ scenario: "Scenario 5 (NP follow-up)", reason: "NP office visits aren't a waiver service — switch to MCO mode for the correct path." });
+          }
+          if (isTele) {
+            warnings.push({ scenario: "Scenario 1 (RN nursing visit)", reason: "Most waiver nursing tasks (med admin, wound care, EVV) require in-person delivery; telehealth is limited to assessment/teaching." });
+            warnings.push({ scenario: "Scenario 4 (Medicare home health)", reason: "PDGM LUPA visits must be in-person — telehealth doesn't substitute for billable home-health visits." });
+          }
+
+          if (warnings.length === 0) {
+            return (
+              <div className="mb-4 p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 flex items-start gap-2">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                <div className="text-sm">
+                  <p className="font-semibold text-emerald-700 dark:text-emerald-300">All 5 scenarios apply under current assumptions</p>
+                  <p className="text-xs text-foreground/70 mt-0.5">
+                    {isWaiver ? "DODD Waiver" : "Medicaid MCO"} · {isTele ? "Telehealth" : "In-Person"} — every scenario below shows a valid code path.
+                  </p>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <div className="mb-4 p-3 rounded-lg border border-amber-500/40 bg-amber-500/10">
+              <div className="flex items-start gap-2 mb-2">
+                <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-sm text-amber-800 dark:text-amber-200">
+                    {warnings.length} scenario{warnings.length > 1 ? "s" : ""} limited or disabled under current assumptions
+                  </p>
+                  <p className="text-xs text-foreground/70 mt-0.5">
+                    Showing: <strong>{isWaiver ? "DODD Waiver" : "Medicaid MCO"}</strong> · <strong>{isTele ? "Telehealth" : "In-Person"}</strong>. Toggle above to see the standard code path.
+                  </p>
+                </div>
+              </div>
+              <ul className="space-y-1 pl-7">
+                {warnings.map((w, i) => (
+                  <li key={i} className="text-xs text-foreground/80">
+                    <strong className="text-amber-700 dark:text-amber-300">{w.scenario}:</strong> {w.reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })()}
+
         <div className="space-y-4">
           {/* Scenario 1: RN Nursing visit */}
           <div className="p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/5">
