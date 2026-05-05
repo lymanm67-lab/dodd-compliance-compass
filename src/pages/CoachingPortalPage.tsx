@@ -9,7 +9,9 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpen, CheckCircle2, Circle, ClipboardList, FileText, GraduationCap, Loader2, Lock, Trophy, Video, Rocket, Target, Sparkles, Download, MessageSquare, Calendar, Star } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, ClipboardList, FileText, GraduationCap, Loader2, Lock, Trophy, Video, Rocket, Target, Sparkles, Download, MessageSquare, Calendar, Star, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { getCoachingTopicRoute } from "@/lib/coachingTopicRoutes";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
