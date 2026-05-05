@@ -154,7 +154,6 @@ export const navCategories: NavCategory[] = [
       
 
       // 2. Compliance — regulatory foundation
-      { href: "/compliance#ask-dodd", label: "Ask DODD", icon: Search, iconColor: "text-sky-400" },
       { href: "/compliance", label: "2.1 Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
       { href: "/digital-labor", label: "2.2 Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
       { href: "/site-prep", label: "2.3 Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
