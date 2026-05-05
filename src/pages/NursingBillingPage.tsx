@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Stethoscope, ExternalLink, AlertTriangle, CheckCircle2, FileText, ChevronDown, ChevronUp } from "lucide-react";
+import { Stethoscope, ExternalLink, AlertTriangle, CheckCircle2, FileText, ChevronDown, ChevronUp, Receipt, XCircle } from "lucide-react";
 
 const CPT_CODES = [
   { code: "99202", description: "New patient E&M, straightforward (15-29 min)", rate: "~$74", payer: "Medicaid FFS / MCO" },
@@ -292,6 +292,167 @@ export default function NursingBillingPage() {
             <li><strong>Contract with each MCO</strong> separately (CareSource, Buckeye, Molina, UHC, AmeriHealth, Anthem, Aetna OhioRISE).</li>
             <li><strong>Submit claims</strong> through PNM (FFS, replaces MITS) or each MCO's portal/clearinghouse (837P format).</li>
           </ol>
+        </div>
+      </CollapsibleSection>
+
+      {/* Demo Billing Scenarios */}
+      <CollapsibleSection
+        icon={<Receipt className="h-5 w-5 text-emerald-500" />}
+        title="Demo Billing Scenarios — Worked Examples"
+        description="Real-world claim walk-throughs for DODD waiver, Medicaid FFS, MCO, and Medicare. Estimates only — verify against your contracts."
+        variant="feature"
+        className="border-emerald-500/40"
+      >
+        <div className="space-y-4">
+          {/* Scenario 1 */}
+          <div className="p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/5">
+            <div className="flex items-center gap-2 mb-2">
+              <Badge className="bg-emerald-600">Scenario 1</Badge>
+              <h4 className="font-semibold text-sm">DODD IO Waiver — RN weekly med setup (60 min)</h4>
+            </div>
+            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Individual's home, IO Waiver authorized for skilled nursing.</p>
+            <ul className="text-sm space-y-1 list-disc pl-5">
+              <li><strong>Bill:</strong> <code>T1002 × 4 units</code> (RN, 15 min each = 60 min)</li>
+              <li><strong>Payer:</strong> ODM via MITS (DODD waiver claim, not MCO)</li>
+              <li><strong>Modifier:</strong> <code>U1</code> if county adds wage add-on (varies by county board)</li>
+              <li><strong>Auth:</strong> Must match ISP-authorized units; SSA approval required</li>
+              <li><strong>Est. payment:</strong> ~$36-52 ($9-13 × 4 units)</li>
+              <li><strong>Documentation:</strong> Nursing note, EVV check-in/out, MAR, ISP linkage</li>
+            </ul>
+          </div>
+
+          {/* Scenario 2 */}
+          <div className="p-4 rounded-lg border border-violet-500/30 bg-violet-500/5">
+            <div className="flex items-center gap-2 mb-2">
+              <Badge className="bg-violet-600">Scenario 2</Badge>
+              <h4 className="font-semibold text-sm">PMHNP-BC — New psych eval + 30 min therapy add-on</h4>
+            </div>
+            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Outpatient mental health, NP billing independently under own NPI.</p>
+            <ul className="text-sm space-y-1 list-disc pl-5">
+              <li><strong>Bill:</strong> <code>90792</code> (psych eval w/ medical) + <code>+90833</code> (30 min therapy add-on)</li>
+              <li><strong>Modifier:</strong> <code>SA</code> (NP billing independently — Ohio Medicaid requirement)</li>
+              <li><strong>Payer:</strong> Ohio Medicaid MCO (CareSource, Molina, etc.) or OhioRISE for kids</li>
+              <li><strong>Est. payment:</strong> ~$251 ($185 + $66)</li>
+              <li><strong>Documentation:</strong> DSM-5 dx, MSE, med plan, separate therapy note for +90833</li>
+            </ul>
+          </div>
+
+          {/* Scenario 3 */}
+          <div className="p-4 rounded-lg border border-sky-500/30 bg-sky-500/5">
+            <div className="flex items-center gap-2 mb-2">
+              <Badge className="bg-sky-600">Scenario 3</Badge>
+              <h4 className="font-semibold text-sm">Established patient E&M — moderate complexity (35 min)</h4>
+            </div>
+            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> NP follow-up visit, MCO-enrolled patient.</p>
+            <ul className="text-sm space-y-1 list-disc pl-5">
+              <li><strong>Bill:</strong> <code>99214</code> (established, moderate, 30-39 min)</li>
+              <li><strong>Modifier:</strong> <code>SA</code> if NP not billing incident-to a physician</li>
+              <li><strong>Payer:</strong> Ohio Medicaid MCO</li>
+              <li><strong>Est. payment:</strong> ~$131</li>
+              <li><strong>Tip:</strong> If physician was on-site &amp; supervising, can bill incident-to under MD NPI at 100% (no SA modifier)</li>
+            </ul>
+          </div>
+
+          {/* Scenario 4 */}
+          <div className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/5">
+            <div className="flex items-center gap-2 mb-2">
+              <Badge className="bg-amber-600">Scenario 4</Badge>
+              <h4 className="font-semibold text-sm">Home Health skilled nursing visit (Medicare)</h4>
+            </div>
+            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Medicare-certified home health agency, post-discharge wound care.</p>
+            <ul className="text-sm space-y-1 list-disc pl-5">
+              <li><strong>Bill:</strong> <code>G0299</code> (RN visit, home health) — bundled into PDGM episode payment</li>
+              <li><strong>Payer:</strong> Medicare Part A via PDGM 30-day episode</li>
+              <li><strong>Auth:</strong> Physician F2F encounter within 90 days prior / 30 days after SOC</li>
+              <li><strong>Est. payment:</strong> Episode-based ($1,800-3,500 per 30-day period depending on case-mix)</li>
+              <li><strong>Documentation:</strong> OASIS-E1, 485 plan of care signed by MD, visit notes</li>
+            </ul>
+          </div>
+
+          {/* Scenario 5 */}
+          <div className="p-4 rounded-lg border border-rose-500/30 bg-rose-500/5">
+            <div className="flex items-center gap-2 mb-2">
+              <Badge className="bg-rose-600">Scenario 5</Badge>
+              <h4 className="font-semibold text-sm">Telehealth E&M — established patient (20 min)</h4>
+            </div>
+            <p className="text-xs text-muted-foreground mb-2"><strong>Setting:</strong> Video visit from NP's office to patient's home.</p>
+            <ul className="text-sm space-y-1 list-disc pl-5">
+              <li><strong>Bill:</strong> <code>99213</code> + place-of-service <code>10</code> (patient home) or <code>02</code> (other)</li>
+              <li><strong>Modifier:</strong> <code>95</code> (synchronous audiovisual) + <code>SA</code> if NP independent</li>
+              <li><strong>Payer:</strong> Ohio Medicaid MCO (audio-only allowed for behavioral health w/ <code>93</code> modifier)</li>
+              <li><strong>Est. payment:</strong> ~$92 (parity with in-person under current Ohio rules)</li>
+            </ul>
+          </div>
+        </div>
+      </CollapsibleSection>
+
+      {/* Pitfalls to Avoid */}
+      <CollapsibleSection
+        icon={<XCircle className="h-5 w-5 text-rose-500" />}
+        title="Pitfalls to Avoid — Common Billing Errors"
+        description="The denial reasons we see most often across DODD, Medicaid, MCO, and Medicare claims."
+        variant="feature"
+        className="border-rose-500/40"
+      >
+        <div className="space-y-3">
+          {[
+            {
+              title: "Billing add-on therapy codes standalone",
+              detail: "+90833, +90836, +90838 MUST be billed with an E&M code (99212-99215 or 90792) on the same date of service. Standalone submission = automatic denial.",
+            },
+            {
+              title: "Missing SA modifier on independent NP claims",
+              detail: "Ohio Medicaid requires SA when an NP bills independently (not incident-to a physician). Forgetting it underpays at 85% or triggers a recoup.",
+            },
+            {
+              title: "Incident-to billed when MD wasn't on-site",
+              detail: "Incident-to requires the supervising physician to be physically present in the office suite. Telephone supervision doesn't count. This is a top OIG audit target.",
+            },
+            {
+              title: "DODD waiver T-codes billed to MCO instead of ODM",
+              detail: "T1002/T1003/T1001 for IO Waiver go to ODM via MITS — NOT to managed care plans. Wrong payer = denial + delayed cash.",
+            },
+            {
+              title: "Double-billing nursing under waiver AND State Plan",
+              detail: "If you bill T1002 (waiver) for the same time you billed G0299 (home health Medicare), it's a duplicate. Pick one funding source per visit.",
+            },
+            {
+              title: "EVV check-in/out missing or outside service window",
+              detail: "Ohio requires EVV for waiver nursing (T1001-T1003). No EVV = claim rejected at MITS edit. Missed clock-out auto-shortens the unit count.",
+            },
+            {
+              title: "Time documentation doesn't match units billed",
+              detail: "T1002 is per 15-minute unit. A 50-minute visit = 3 units (rounded), not 4. CMS 8-minute rule: only bill an additional unit if ≥8 min into it.",
+            },
+            {
+              title: "Place-of-service code wrong on telehealth",
+              detail: "Use POS 10 (patient home) or POS 02 (other), NOT POS 11 (office). Wrong POS triggers MCO recoups even when modifier 95 is present.",
+            },
+            {
+              title: "Missing physician 485 / F2F for home health",
+              detail: "G0299/G0300 require a signed plan of care (485) and physician F2F encounter. CMS will deny the entire 30-day PDGM episode if missing.",
+            },
+            {
+              title: "Billing PMHNP services without OhioRISE credential (kids)",
+              detail: "Behavioral-health-intensive Medicaid kids are carved into OhioRISE (Aetna). You must credential separately or claims route to the wrong payer.",
+            },
+            {
+              title: "Not tracking MCO-specific timely filing windows",
+              detail: "CareSource: 365 days. Molina: 365 days. Buckeye: 180 days. UnitedHealthcare: 90 days. Miss the window = write-off.",
+            },
+            {
+              title: "Charging waiver units beyond ISP authorization",
+              detail: "If ISP authorizes 8 hrs/wk of T1002 and you bill 10, the overage is denied AND can trigger a county board compliance review.",
+            },
+          ].map((pitfall, i) => (
+            <div key={i} className="flex gap-3 p-3 rounded-lg border border-rose-500/20 bg-rose-500/5">
+              <AlertTriangle className="h-5 w-5 text-rose-500 shrink-0 mt-0.5" />
+              <div>
+                <h4 className="font-semibold text-sm">{pitfall.title}</h4>
+                <p className="text-xs text-muted-foreground mt-1">{pitfall.detail}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </CollapsibleSection>
 
