@@ -37,7 +37,7 @@ interface HomeworkProgress {
 }
 
 interface SessionCompletion {
-  session_number: number;
+  session_id: string;
   session_completed: boolean | null;
 }
 
@@ -140,14 +140,17 @@ export default function CoachingPortalPage() {
         supabase.from("coaching_sessions").select("*").eq("program_id", enrollData.program_id).order("session_number"),
         supabase.from("coaching_homework").select("*").order("sort_order"),
         supabase.from("coaching_homework_progress").select("*").eq("enrollment_id", enrollData.id),
-        supabase.from("coaching_session_notes").select("session_number, session_completed").eq("enrollment_id", enrollData.id),
+        supabase.from("coaching_session_notes").select("session_id, session_completed").eq("enrollment_id", enrollData.id),
       ]);
 
-      setSessions((sessRes.data || []) as Session[]);
+      const sessionData = (sessRes.data || []) as Session[];
+      setSessions(sessionData);
       setHomework((hwRes.data || []) as Homework[]);
+      const sessionNumberById = new Map(sessionData.map(session => [session.id, session.session_number]));
       setCompletedSessions(
         ((sessionNotesRes.data || []) as SessionCompletion[]).reduce<Record<number, boolean>>((acc, note) => {
-          acc[note.session_number] = note.session_completed === true;
+          const sessionNumber = sessionNumberById.get(note.session_id);
+          if (sessionNumber) acc[sessionNumber] = note.session_completed === true;
           return acc;
         }, {})
       );
