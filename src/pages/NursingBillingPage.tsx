@@ -404,7 +404,7 @@ export default function NursingBillingPage() {
 
         <div className="space-y-4">
           {/* Scenario 1: RN Nursing visit */}
-          <div className="p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/5">
+          <div id="scenario-1" className="p-4 rounded-lg border border-emerald-500/30 bg-emerald-500/5 scroll-mt-24 transition-shadow target:ring-4 target:ring-emerald-400/60">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-emerald-600">Scenario 1</Badge>
               <h4 className="font-semibold text-sm">RN nursing visit — weekly med setup (60 min)</h4>
@@ -433,7 +433,7 @@ export default function NursingBillingPage() {
           </div>
 
           {/* Scenario 2: PMHNP psych eval */}
-          <div className="p-4 rounded-lg border border-violet-500/30 bg-violet-500/5">
+          <div id="scenario-2" className="p-4 rounded-lg border border-violet-500/30 bg-violet-500/5 scroll-mt-24 transition-shadow target:ring-4 target:ring-violet-400/60">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-violet-600">Scenario 2</Badge>
               <h4 className="font-semibold text-sm">PMHNP-BC — New psych eval + 30 min therapy add-on</h4>
@@ -459,7 +459,7 @@ export default function NursingBillingPage() {
           </div>
 
           {/* Scenario 3: Established E&M */}
-          <div className="p-4 rounded-lg border border-sky-500/30 bg-sky-500/5">
+          <div id="scenario-3" className="p-4 rounded-lg border border-sky-500/30 bg-sky-500/5 scroll-mt-24 transition-shadow target:ring-4 target:ring-sky-400/60">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-sky-600">Scenario 3</Badge>
               <h4 className="font-semibold text-sm">Established patient E&amp;M — moderate complexity (35 min)</h4>
@@ -485,7 +485,7 @@ export default function NursingBillingPage() {
           </div>
 
           {/* Scenario 4: Home Health Medicare */}
-          <div className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/5">
+          <div id="scenario-4" className="p-4 rounded-lg border border-amber-500/30 bg-amber-500/5 scroll-mt-24 transition-shadow target:ring-4 target:ring-amber-400/60">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-amber-600">Scenario 4</Badge>
               <h4 className="font-semibold text-sm">Home Health skilled nursing visit (Medicare)</h4>
@@ -504,7 +504,7 @@ export default function NursingBillingPage() {
           </div>
 
           {/* Scenario 5: NP visit (mode-aware) */}
-          <div className="p-4 rounded-lg border border-rose-500/30 bg-rose-500/5">
+          <div id="scenario-5" className="p-4 rounded-lg border border-rose-500/30 bg-rose-500/5 scroll-mt-24 transition-shadow target:ring-4 target:ring-rose-400/60">
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-rose-600">Scenario 5</Badge>
               <h4 className="font-semibold text-sm">NP established patient visit (20 min)</h4>
