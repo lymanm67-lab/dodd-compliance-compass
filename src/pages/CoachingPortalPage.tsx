@@ -36,6 +36,11 @@ interface HomeworkProgress {
   notes: string | null;
 }
 
+interface SessionCompletion {
+  session_id: string;
+  session_completed: boolean | null;
+}
+
 interface Enrollment {
   id: string;
   program_id: string;
@@ -52,6 +57,7 @@ export default function CoachingPortalPage() {
   const [sessions, setSessions] = useState<Session[]>([]);
   const [homework, setHomework] = useState<Homework[]>([]);
   const [progress, setProgress] = useState<HomeworkProgress[]>([]);
+  const [completedSessions, setCompletedSessions] = useState<Record<number, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -130,14 +136,24 @@ export default function CoachingPortalPage() {
       setEnrollment(enrollData as Enrollment);
 
       // Get sessions & homework
-      const [sessRes, hwRes, progRes] = await Promise.all([
+      const [sessRes, hwRes, progRes, sessionNotesRes] = await Promise.all([
         supabase.from("coaching_sessions").select("*").eq("program_id", enrollData.program_id).order("session_number"),
         supabase.from("coaching_homework").select("*").order("sort_order"),
         supabase.from("coaching_homework_progress").select("*").eq("enrollment_id", enrollData.id),
+        supabase.from("coaching_session_notes").select("session_id, session_completed").eq("enrollment_id", enrollData.id),
       ]);
 
-      setSessions((sessRes.data || []) as Session[]);
+      const sessionData = (sessRes.data || []) as Session[];
+      setSessions(sessionData);
       setHomework((hwRes.data || []) as Homework[]);
+      const sessionNumberById = new Map(sessionData.map(session => [session.id, session.session_number]));
+      setCompletedSessions(
+        ((sessionNotesRes.data || []) as SessionCompletion[]).reduce<Record<number, boolean>>((acc, note) => {
+          const sessionNumber = sessionNumberById.get(note.session_id);
+          if (sessionNumber) acc[sessionNumber] = note.session_completed === true;
+          return acc;
+        }, {})
+      );
       
       const progData = (progRes.data || []) as HomeworkProgress[];
       setProgress(progData);
@@ -380,7 +396,7 @@ export default function CoachingPortalPage() {
             const isLocked = session.session_number > unlockedSessions;
             const sessionHw = getSessionHomework(session.id);
             const sessionProg = getSessionProgress(session.id);
-            const allDone = sessionProg === 100 && sessionHw.length > 0;
+            const allDone = completedSessions[session.session_number] || (sessionProg === 100 && sessionHw.length > 0);
             const SessionIcon = getSessionIcon(session.session_number);
             const colorGrad = sessionColors[(session.session_number - 1) % sessionColors.length];
 
