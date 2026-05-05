@@ -36,6 +36,11 @@ interface HomeworkProgress {
   notes: string | null;
 }
 
+interface SessionCompletion {
+  session_number: number;
+  session_completed: boolean | null;
+}
+
 interface Enrollment {
   id: string;
   program_id: string;
@@ -52,6 +57,7 @@ export default function CoachingPortalPage() {
   const [sessions, setSessions] = useState<Session[]>([]);
   const [homework, setHomework] = useState<Homework[]>([]);
   const [progress, setProgress] = useState<HomeworkProgress[]>([]);
+  const [completedSessions, setCompletedSessions] = useState<Record<number, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -130,14 +136,21 @@ export default function CoachingPortalPage() {
       setEnrollment(enrollData as Enrollment);
 
       // Get sessions & homework
-      const [sessRes, hwRes, progRes] = await Promise.all([
+      const [sessRes, hwRes, progRes, sessionNotesRes] = await Promise.all([
         supabase.from("coaching_sessions").select("*").eq("program_id", enrollData.program_id).order("session_number"),
         supabase.from("coaching_homework").select("*").order("sort_order"),
         supabase.from("coaching_homework_progress").select("*").eq("enrollment_id", enrollData.id),
+        supabase.from("coaching_session_notes").select("session_number, session_completed").eq("enrollment_id", enrollData.id),
       ]);
 
       setSessions((sessRes.data || []) as Session[]);
       setHomework((hwRes.data || []) as Homework[]);
+      setCompletedSessions(
+        ((sessionNotesRes.data || []) as SessionCompletion[]).reduce<Record<number, boolean>>((acc, note) => {
+          acc[note.session_number] = note.session_completed === true;
+          return acc;
+        }, {})
+      );
       
       const progData = (progRes.data || []) as HomeworkProgress[];
       setProgress(progData);
