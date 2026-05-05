@@ -131,7 +131,78 @@ export default function NursingBillingPage() {
         </CardContent>
       </Card>
 
-      {/* Nursing HCPCS */}
+      {/* PMHNP-BC Psychiatric NP */}
+      <Card variant="feature" className="border-violet-500/40">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Stethoscope className="h-5 w-5 text-violet-500" />
+            PMHNP-BC — Psychiatric Mental Health Nurse Practitioner
+          </CardTitle>
+          <CardDescription>
+            Board-certified Psychiatric NPs (ANCC PMHNP-BC) provide psychiatric evaluations,
+            medication management, and psychotherapy. They bill Medicaid, all 7 Ohio MCOs, and Medicare —
+            and are highly sought after for I/DD dual-diagnosis (mental health + developmental disability) populations.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid md:grid-cols-2 gap-3 text-sm">
+            <div className="rounded-lg border border-violet-500/30 bg-violet-500/5 p-3">
+              <p className="font-semibold text-violet-700 dark:text-violet-400 mb-1">Credentialing checklist</p>
+              <ul className="space-y-1 text-foreground/80">
+                <li>✓ Active Ohio APRN-CNP license (psychiatric population focus)</li>
+                <li>✓ PMHNP-BC certification (ANCC)</li>
+                <li>✓ DEA registration (Schedule II–V) + Ohio CTP</li>
+                <li>✓ NPI Type 1 (individual) — apply at <span className="font-mono">nppes.cms.hhs.gov</span></li>
+                <li>✓ CAQH ProView profile (re-attest every 120 days)</li>
+                <li>✓ Collaborating physician agreement (Ohio APRN requirement)</li>
+                <li>✓ Malpractice $1M / $3M minimum</li>
+              </ul>
+            </div>
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+              <p className="font-semibold text-emerald-700 dark:text-emerald-400 mb-1">Typical comp & demand</p>
+              <ul className="space-y-1 text-foreground/80">
+                <li>💰 Hourly: <strong>$55–$90/hr</strong> (1099) or <strong>$120K–$180K</strong> salary</li>
+                <li>📈 Telehealth-friendly — high demand for I/DD populations</li>
+                <li>🧠 Bills via MCO/Medicare (NOT DODD waiver)</li>
+                <li>⏱ Avg visit: 15–30 min med-management, 60 min intake</li>
+                <li>🎯 Productivity benchmark: 12–18 patients/day</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-left">
+                  <th className="py-2 pr-4 font-semibold">CPT Code</th>
+                  <th className="py-2 pr-4 font-semibold">Description</th>
+                  <th className="py-2 pr-4 font-semibold">Est. Rate</th>
+                  <th className="py-2 font-semibold">Payer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PMHNP_CODES.map((c) => (
+                  <tr key={c.code} className="border-b last:border-0">
+                    <td className="py-2 pr-4 font-mono font-bold text-violet-600">{c.code}</td>
+                    <td className="py-2 pr-4">{c.description}</td>
+                    <td className="py-2 pr-4"><Badge variant="secondary">{c.rate}</Badge></td>
+                    <td className="py-2 text-muted-foreground text-xs">{c.payer}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs space-y-1">
+            <p className="font-semibold text-amber-700 dark:text-amber-400">⚠ Ohio-specific notes</p>
+            <p>• Add-on therapy codes (+90833 / +90836 / +90838) MUST be billed with an E/M code on the same day — never standalone.</p>
+            <p>• Ohio Medicaid requires the <strong>SA modifier</strong> when an NP bills independently (not "incident-to").</p>
+            <p>• OhioRISE (Aetna) handles behavioral-health-intensive Medicaid kids — credential separately.</p>
+          </div>
+        </CardContent>
+      </Card>
+
+
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
