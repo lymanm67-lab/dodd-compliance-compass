@@ -1,8 +1,9 @@
+import { useState, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Stethoscope, ExternalLink, AlertTriangle, CheckCircle2, FileText } from "lucide-react";
+import { Stethoscope, ExternalLink, AlertTriangle, CheckCircle2, FileText, ChevronDown, ChevronUp } from "lucide-react";
 
 const CPT_CODES = [
   { code: "99202", description: "New patient E&M, straightforward (15-29 min)", rate: "~$74", payer: "Medicaid FFS / MCO" },
@@ -59,6 +60,56 @@ const MCO_PORTALS = [
   { name: "Aetna Better Health of Ohio (OhioRISE)", url: "https://www.aetnabetterhealth.com/ohio/providers.html" },
 ];
 
+interface CollapsibleSectionProps {
+  title: ReactNode;
+  description?: ReactNode;
+  icon?: ReactNode;
+  defaultOpen?: boolean;
+  variant?: "default" | "feature";
+  className?: string;
+  children: ReactNode;
+}
+
+function CollapsibleSection({
+  title,
+  description,
+  icon,
+  defaultOpen = true,
+  variant = "default",
+  className,
+  children,
+}: CollapsibleSectionProps) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <Card variant={variant} className={className}>
+      <CardHeader className="cursor-pointer select-none" onClick={() => setOpen((o) => !o)}>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex-1 min-w-0">
+            <CardTitle className="flex items-center gap-2 text-lg">
+              {icon}
+              {title}
+            </CardTitle>
+            {description && <CardDescription className="mt-1">{description}</CardDescription>}
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={open ? "Collapse section" : "Expand section"}
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen((o) => !o);
+            }}
+            className="shrink-0"
+          >
+            {open ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
+          </Button>
+        </div>
+      </CardHeader>
+      {open && <CardContent>{children}</CardContent>}
+    </Card>
+  );
+}
+
 export default function NursingBillingPage() {
   return (
     <div className="container mx-auto p-4 md:p-6 max-w-6xl space-y-6">
@@ -81,70 +132,34 @@ export default function NursingBillingPage() {
       </div>
 
       {/* Key Rule Callout */}
-      <Card variant="feature" className="border-amber-500/40">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <AlertTriangle className="h-5 w-5 text-amber-500" />
-            The #1 Rule
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="text-sm space-y-2">
+      <CollapsibleSection
+        variant="feature"
+        className="border-amber-500/40"
+        icon={<AlertTriangle className="h-5 w-5 text-amber-500" />}
+        title="The #1 Rule"
+      >
+        <div className="text-sm space-y-2">
           <p><strong>NPs do NOT bill DODD waiver services directly.</strong> DODD waivers (IO, Level One, SELF) reimburse <em>habilitation</em>, not medical services.</p>
-          <p>NP services are billed through <strong>Ohio Medicaid (ODM) FFS</strong> or one of the <strong>7 Ohio Medicaid MCOs</strong> — using standard CPT E&M codes.</p>
+          <p>NP services are billed through <strong>Ohio Medicaid (ODM) FFS</strong> or one of the <strong>7 Ohio Medicaid MCOs</strong> — using standard CPT E&amp;M codes.</p>
           <p>The exception: <strong>Skilled nursing visits</strong> (RN/LPN) <em>can</em> be billed under the DODD IO waiver using HCPCS T-codes when on the ISP.</p>
-        </CardContent>
-      </Card>
+        </div>
+      </CollapsibleSection>
 
-      {/* CPT Codes */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <FileText className="h-5 w-5 text-primary" />
-            NP Billing Codes (CPT — bill via MCO/ODM)
-          </CardTitle>
-          <CardDescription>Standard Evaluation & Management codes Nurse Practitioners use. Rates are Ohio Medicaid estimates; MCO contracts vary.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b text-left">
-                  <th className="py-2 pr-4 font-semibold">Code</th>
-                  <th className="py-2 pr-4 font-semibold">Description</th>
-                  <th className="py-2 pr-4 font-semibold">Est. Rate</th>
-                  <th className="py-2 font-semibold">Payer</th>
-                </tr>
-              </thead>
-              <tbody>
-                {CPT_CODES.map((c) => (
-                  <tr key={c.code} className="border-b last:border-0">
-                    <td className="py-2 pr-4 font-mono font-bold text-primary">{c.code}</td>
-                    <td className="py-2 pr-4">{c.description}</td>
-                    <td className="py-2 pr-4"><Badge variant="secondary">{c.rate}</Badge></td>
-                    <td className="py-2 text-muted-foreground text-xs">{c.payer}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-muted-foreground mt-3">NPs bill at <strong>85% of the physician fee schedule</strong> when not "incident-to" a physician.</p>
-        </CardContent>
-      </Card>
-
-      {/* PMHNP-BC Psychiatric NP */}
-      <Card variant="feature" className="border-violet-500/40">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Stethoscope className="h-5 w-5 text-violet-500" />
-            PMHNP-BC — Psychiatric Mental Health Nurse Practitioner
-          </CardTitle>
-          <CardDescription>
+      {/* PMHNP-BC Psychiatric NP — moved above NP Billing Codes */}
+      <CollapsibleSection
+        variant="feature"
+        className="border-violet-500/40"
+        icon={<Stethoscope className="h-5 w-5 text-violet-500" />}
+        title="PMHNP-BC — Psychiatric Mental Health Nurse Practitioner"
+        description={
+          <>
             Board-certified Psychiatric NPs (ANCC PMHNP-BC) provide psychiatric evaluations,
             medication management, and psychotherapy. They bill Medicaid, all 7 Ohio MCOs, and Medicare —
             and are highly sought after for I/DD dual-diagnosis (mental health + developmental disability) populations.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+          </>
+        }
+      >
+        <div className="space-y-4">
           <div className="grid md:grid-cols-2 gap-3 text-sm">
             <div className="rounded-lg border border-violet-500/30 bg-violet-500/5 p-3">
               <p className="font-semibold text-violet-700 dark:text-violet-400 mb-1">Credentialing checklist</p>
@@ -199,53 +214,76 @@ export default function NursingBillingPage() {
             <p>• Ohio Medicaid requires the <strong>SA modifier</strong> when an NP bills independently (not "incident-to").</p>
             <p>• OhioRISE (Aetna) handles behavioral-health-intensive Medicaid kids — credential separately.</p>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </CollapsibleSection>
 
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <FileText className="h-5 w-5 text-emerald-500" />
-            Nursing Codes (HCPCS — DODD Waiver / Home Health)
-          </CardTitle>
-          <CardDescription>RN/LPN visits authorized on the ISP. Requires nursing service line on the waiver.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b text-left">
-                  <th className="py-2 pr-4 font-semibold">Code</th>
-                  <th className="py-2 pr-4 font-semibold">Description</th>
-                  <th className="py-2 pr-4 font-semibold">Est. Rate</th>
-                  <th className="py-2 font-semibold">Payer</th>
+      {/* CPT Codes */}
+      <CollapsibleSection
+        icon={<FileText className="h-5 w-5 text-primary" />}
+        title="NP Billing Codes (CPT — bill via MCO/ODM)"
+        description="Standard Evaluation & Management codes Nurse Practitioners use. Rates are Ohio Medicaid estimates; MCO contracts vary."
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b text-left">
+                <th className="py-2 pr-4 font-semibold">Code</th>
+                <th className="py-2 pr-4 font-semibold">Description</th>
+                <th className="py-2 pr-4 font-semibold">Est. Rate</th>
+                <th className="py-2 font-semibold">Payer</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CPT_CODES.map((c) => (
+                <tr key={c.code} className="border-b last:border-0">
+                  <td className="py-2 pr-4 font-mono font-bold text-primary">{c.code}</td>
+                  <td className="py-2 pr-4">{c.description}</td>
+                  <td className="py-2 pr-4"><Badge variant="secondary">{c.rate}</Badge></td>
+                  <td className="py-2 text-muted-foreground text-xs">{c.payer}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {NURSING_HCPCS.map((c) => (
-                  <tr key={c.code} className="border-b last:border-0">
-                    <td className="py-2 pr-4 font-mono font-bold text-emerald-600">{c.code}</td>
-                    <td className="py-2 pr-4">{c.description}</td>
-                    <td className="py-2 pr-4"><Badge variant="secondary">{c.rate}</Badge></td>
-                    <td className="py-2 text-muted-foreground text-xs">{c.payer}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted-foreground mt-3">NPs bill at <strong>85% of the physician fee schedule</strong> when not "incident-to" a physician.</p>
+      </CollapsibleSection>
+
+      {/* Nursing HCPCS */}
+      <CollapsibleSection
+        icon={<FileText className="h-5 w-5 text-emerald-500" />}
+        title="Nursing Codes (HCPCS — DODD Waiver / Home Health)"
+        description="RN/LPN visits authorized on the ISP. Requires nursing service line on the waiver."
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b text-left">
+                <th className="py-2 pr-4 font-semibold">Code</th>
+                <th className="py-2 pr-4 font-semibold">Description</th>
+                <th className="py-2 pr-4 font-semibold">Est. Rate</th>
+                <th className="py-2 font-semibold">Payer</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NURSING_HCPCS.map((c) => (
+                <tr key={c.code} className="border-b last:border-0">
+                  <td className="py-2 pr-4 font-mono font-bold text-emerald-600">{c.code}</td>
+                  <td className="py-2 pr-4">{c.description}</td>
+                  <td className="py-2 pr-4"><Badge variant="secondary">{c.rate}</Badge></td>
+                  <td className="py-2 text-muted-foreground text-xs">{c.payer}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </CollapsibleSection>
 
       {/* PNM Enrollment */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <CheckCircle2 className="h-5 w-5 text-indigo-500" />
-            Step-by-Step: NP Enrollment in Ohio
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="text-sm space-y-3">
+      <CollapsibleSection
+        icon={<CheckCircle2 className="h-5 w-5 text-indigo-500" />}
+        title="Step-by-Step: NP Enrollment in Ohio"
+      >
+        <div className="text-sm space-y-3">
           <ol className="list-decimal list-inside space-y-2">
             <li><strong>Get an NPI</strong> at <a href="https://nppes.cms.hhs.gov" target="_blank" rel="noopener noreferrer" className="text-primary underline">NPPES</a> (Type 1 individual + Type 2 if you own a practice).</li>
             <li><strong>Verify your APRN-CNP license</strong> + Certificate to Prescribe (CTP) on the Ohio Board of Nursing portal.</li>
@@ -254,43 +292,45 @@ export default function NursingBillingPage() {
             <li><strong>Contract with each MCO</strong> separately (CareSource, Buckeye, Molina, UHC, AmeriHealth, Anthem, Aetna OhioRISE).</li>
             <li><strong>Submit claims</strong> through PNM (FFS, replaces MITS) or each MCO's portal/clearinghouse (837P format).</li>
           </ol>
-        </CardContent>
-      </Card>
+        </div>
+      </CollapsibleSection>
 
       {/* Portals */}
-      <div className="grid md:grid-cols-2 gap-4">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Enrollment & Credentialing Portals</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {PORTALS.map((p) => (
-              <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="block p-3 rounded-lg border hover:border-primary hover:bg-primary/5 transition">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-sm">{p.name}</span>
-                  <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0" />
-                </div>
-                <p className="text-xs text-muted-foreground mt-1">{p.description}</p>
-              </a>
-            ))}
-          </CardContent>
-        </Card>
+      <CollapsibleSection
+        icon={<ExternalLink className="h-5 w-5 text-sky-500" />}
+        title="Enrollment, Credentialing & MCO Portals"
+        description="Click any link to open in a new tab."
+      >
+        <div className="grid md:grid-cols-2 gap-4">
+          <div>
+            <h4 className="font-semibold text-sm mb-2">Enrollment & Credentialing</h4>
+            <div className="space-y-2">
+              {PORTALS.map((p) => (
+                <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="block p-3 rounded-lg border hover:border-primary hover:bg-primary/5 transition">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-sm">{p.name}</span>
+                    <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0" />
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">{p.description}</p>
+                </a>
+              ))}
+            </div>
+          </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Ohio Medicaid MCO Provider Portals</CardTitle>
-            <CardDescription className="text-xs">Contract & credential with each separately.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {MCO_PORTALS.map((p) => (
-              <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-lg border hover:border-primary hover:bg-primary/5 transition">
-                <span className="font-medium text-sm">{p.name}</span>
-                <ExternalLink className="h-4 w-4 text-muted-foreground" />
-              </a>
-            ))}
-          </CardContent>
-        </Card>
-      </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-2">Ohio Medicaid MCO Provider Portals</h4>
+            <p className="text-xs text-muted-foreground mb-2">Contract & credential with each separately.</p>
+            <div className="space-y-2">
+              {MCO_PORTALS.map((p) => (
+                <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-lg border hover:border-primary hover:bg-primary/5 transition">
+                  <span className="font-medium text-sm">{p.name}</span>
+                  <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </CollapsibleSection>
 
       <p className="text-xs text-muted-foreground text-center">
         Rates are estimates based on publicly available Ohio Medicaid fee schedules. Always verify current rates with ODM and your MCO contracts.
