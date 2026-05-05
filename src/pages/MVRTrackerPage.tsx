@@ -245,11 +245,92 @@ export default function MVRTrackerPage() {
 
       {/* How-to */}
       <Card>
-        <CardHeader><CardTitle className="text-base">How to pull a driver's abstract (MVR)</CardTitle></CardHeader>
-        <CardContent className="text-sm text-muted-foreground space-y-2">
-          <p><strong>Ohio:</strong> Order an Ohio BMV 3-year or 5-year driving record at <a className="underline text-primary" href="https://bmv.ohio.gov/services/odr.aspx" target="_blank" rel="noopener noreferrer">bmv.ohio.gov</a> ($5/$8) or in-person at any deputy registrar.</p>
-          <p><strong>Other states:</strong> Each state's DMV/BMV issues an MVR. National services like <a className="underline text-primary" href="https://www.samba.com" target="_blank" rel="noopener noreferrer">SambaSafety</a> or <a className="underline text-primary" href="https://www.checkr.com" target="_blank" rel="noopener noreferrer">Checkr</a> can pull multi-state MVRs in bulk.</p>
-          <p><strong>DODD requirement:</strong> Pull a fresh MVR at hire and at least every 12 months for any staff providing transportation. Keep a copy in the personnel file.</p>
+        <CardHeader>
+          <CardTitle className="text-base">How to pull a driver's abstract (MVR) — step by step</CardTitle>
+        </CardHeader>
+        <CardContent className="text-sm space-y-5">
+          {/* Ohio */}
+          <div>
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h3 className="font-semibold text-foreground">Option 1 — Ohio BMV (online, official)</h3>
+              <Button asChild size="sm" variant="outline">
+                <a href="https://bmvonline.dps.ohio.gov/bmvonline/recordrequest/index" target="_blank" rel="noopener noreferrer">
+                  Open Ohio BMV Record Request →
+                </a>
+              </Button>
+            </div>
+            <ol className="list-decimal pl-5 space-y-1 text-muted-foreground">
+              <li>Click the button above to open the Ohio BMV Certified Record Request portal.</li>
+              <li>Accept the R.C. 4501.27 Terms &amp; Conditions (you must keep the record for 5 years — required anyway for DODD).</li>
+              <li>Choose <strong>Requester type:</strong> "Employer / Prospective Employer" (driver must sign DPS-0301 consent first — keep on file).</li>
+              <li>Select <strong>Record Type: 3-year</strong> ($5) or <strong>5-year unabridged</strong> ($8). Most agencies use 3-year.</li>
+              <li>Enter the driver's <strong>license number, DOB, and full name</strong> exactly as on their license.</li>
+              <li>Select reason: <strong>"Employment"</strong> (permitted use under DPPA).</li>
+              <li>Pay by credit/debit card. PDF is emailed within minutes.</li>
+              <li>Save the PDF, then return here and click <strong>Add Driver</strong> — set "Last MVR Pull Date" to today.</li>
+            </ol>
+          </div>
+
+          {/* Deputy Registrar */}
+          <div>
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h3 className="font-semibold text-foreground">Option 2 — In person at a Deputy Registrar (Ohio)</h3>
+              <Button asChild size="sm" variant="outline">
+                <a href="https://services.dps.ohio.gov/BMVOnlineFinalLocator/" target="_blank" rel="noopener noreferrer">
+                  Find a Deputy Registrar →
+                </a>
+              </Button>
+            </div>
+            <ol className="list-decimal pl-5 space-y-1 text-muted-foreground">
+              <li>Driver visits any Deputy Registrar with their license + payment ($5 / $8).</li>
+              <li>Request a "Certified 3-Year Driving Record" (BMV 1173).</li>
+              <li>Bring printed copy back to the office; scan and upload to the personnel file.</li>
+            </ol>
+          </div>
+
+          {/* Multi-state / bulk */}
+          <div>
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h3 className="font-semibold text-foreground">Option 3 — Multi-state / bulk MVR services</h3>
+              <div className="flex gap-2">
+                <Button asChild size="sm" variant="outline">
+                  <a href="https://sambasafety.com/products/mvr/" target="_blank" rel="noopener noreferrer">SambaSafety →</a>
+                </Button>
+                <Button asChild size="sm" variant="outline">
+                  <a href="https://checkr.com/screenings/motor-vehicle-records" target="_blank" rel="noopener noreferrer">Checkr →</a>
+                </Button>
+              </div>
+            </div>
+            <ol className="list-decimal pl-5 space-y-1 text-muted-foreground">
+              <li>Best if you have 5+ drivers or drivers licensed in multiple states.</li>
+              <li>Create an account, upload signed driver consent (FCRA-compliant).</li>
+              <li>Run individual or batch MVR pulls — typically $5–$15 per state per driver.</li>
+              <li>Set up <strong>continuous monitoring</strong> so you're alerted on new violations between annual pulls.</li>
+            </ol>
+          </div>
+
+          {/* Other states */}
+          <div>
+            <h3 className="font-semibold text-foreground mb-2">Other state DMV/BMV portals</h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-muted-foreground">
+              <li>• <a className="underline text-primary" href="https://www.in.gov/bmv/licenses-permits-ids/driving-records/" target="_blank" rel="noopener noreferrer">Indiana BMV</a></li>
+              <li>• <a className="underline text-primary" href="https://drive.ky.gov/driver-licensing/Pages/Driving-History-Record.aspx" target="_blank" rel="noopener noreferrer">Kentucky DOT</a></li>
+              <li>• <a className="underline text-primary" href="https://www.michigan.gov/sos/license-id/driving-records" target="_blank" rel="noopener noreferrer">Michigan SOS</a></li>
+              <li>• <a className="underline text-primary" href="https://www.dmv.pa.gov/Driver-Services/Driver-Records/Pages/Request-Driver-Record.aspx" target="_blank" rel="noopener noreferrer">Pennsylvania DMV</a></li>
+              <li>• <a className="underline text-primary" href="https://transportation.wv.gov/DMV/DMVFormSearch/DMV-DRR-1.pdf" target="_blank" rel="noopener noreferrer">West Virginia DMV</a></li>
+            </ul>
+          </div>
+
+          {/* Compliance reminder */}
+          <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-amber-900">
+            <div className="flex gap-2">
+              <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                <p className="font-semibold">DODD / OAC 5123-2-09 requirement</p>
+                <p>Pull a fresh MVR <strong>at hire</strong> and at least <strong>every 12 months</strong> for every staff member who transports individuals. Disqualify drivers with suspended licenses, DUI/OVI in the last 6 years, or 6+ active points. Keep the signed driver consent + MVR PDF in the personnel file for 6 years after separation.</p>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>
