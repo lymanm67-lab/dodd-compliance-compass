@@ -40,6 +40,7 @@ import {
   MapPin,
   FileBarChart,
   Shield,
+  ShieldCheck,
   Code,
   Navigation,
   WifiOff,
@@ -164,6 +165,7 @@ export const navCategories: NavCategory[] = [
       { href: "/expenses", label: "3.3 Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Finance" },
       { href: "/native-integrations", label: "3.4 Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Finance" },
       { href: "/nursing-billing", label: "3.5 NP / Nursing Billing", icon: Stethoscope, iconColor: "text-sky-500", group: "Finance" },
+      { href: "/mco-credentialing", label: "3.6 MCO Credentialing Tracker", icon: ShieldCheck, iconColor: "text-indigo-500", group: "Finance" },
 
       // 4. Growth — strategy first, then execution
       { href: "/workspace", label: "4.1 Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Growth" },

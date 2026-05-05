@@ -117,6 +117,7 @@ const CoachHubPage = lazy(() => import("./pages/CoachHubPage"));
 const CredentialsHubPage = lazy(() => import("./pages/CredentialsHubPage"));
 const MVRTrackerPage = lazy(() => import("./pages/MVRTrackerPage"));
 const NursingBillingPage = lazy(() => import("./pages/NursingBillingPage"));
+const MCOCredentialingTrackerPage = lazy(() => import("./pages/MCOCredentialingTrackerPage"));
 import { DemoProvider } from "./contexts/DemoContext";
 import { ProviderSelectionProvider } from "./contexts/ProviderSelectionContext";
 import { PresentationProvider } from "./contexts/PresentationContext";
@@ -439,6 +440,7 @@ function AnimatedRoutes() {
                 <Route path="/credentials" element={<CredentialsHubPage />} />
                 <Route path="/mvr-tracker" element={<MVRTrackerPage />} />
                 <Route path="/nursing-billing" element={<NursingBillingPage />} />
+                <Route path="/mco-credentialing" element={<MCOCredentialingTrackerPage />} />
                 <Route path="/walkthroughs" element={<RoleWalkthroughsHubPage />} />
                 <Route path="/walkthroughs/:roleId" element={<RoleWalkthroughPage />} />
                 <Route path="/demo/day-in-the-life" element={<DayInTheLifeDemoPage />} />
