@@ -48,6 +48,7 @@ import {
   AppWindow,
   Gauge,
   Brain,
+  Car,
   Search,
   Wallet,
   UserCheck,
@@ -149,6 +150,7 @@ export const navCategories: NavCategory[] = [
       { href: "/poc-helper", label: "1.5 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Forms" },
       { href: "/staff-onboarding", label: "1.6 Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
       { href: "/certifications", label: "1.7 Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
+      { href: "/mvr-tracker", label: "1.8 MVR / Driver Abstract", icon: Car, iconColor: "text-sky-500", group: "Forms" },
 
       // 2. Compliance — regulatory foundation
       { href: "/compliance", label: "2.1 Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
