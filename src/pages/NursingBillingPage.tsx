@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Stethoscope, ExternalLink, AlertTriangle, CheckCircle2, FileText, ChevronDown, ChevronUp, Receipt, XCircle, BookOpen } from "lucide-react";
+import { BILLING_GLOSSARY, BILLING_SCENARIO_LABELS } from "@/complianceContent";
 
 const CPT_CODES = [
   { code: "99202", description: "New patient E&M, straightforward (15-29 min)", rate: "~$74", payer: "Medicaid FFS / MCO" },
