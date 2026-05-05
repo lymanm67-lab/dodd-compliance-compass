@@ -85,7 +85,9 @@ export default function ComplianceHubPage() {
         />
 
         {/* DODD AI Search */}
-        <DODDSearch />
+        <div id="ask-dodd" className="scroll-mt-20">
+          <DODDSearch />
+        </div>
 
         {/* Tool Cards */}
         <div className="space-y-3">
