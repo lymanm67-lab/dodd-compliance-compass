@@ -40,6 +40,8 @@ const PMHNP_CODES = [
   { code: "90839", description: "Psychotherapy for crisis, first 60 min", rate: "~$160", payer: "Medicaid / MCO" },
   { code: "99441-99443", description: "Telephone E/M (5-30 min)", rate: "$30-95", payer: "Medicaid / MCO" },
 ];
+
+const PORTALS = [
   { name: "Ohio PNM (Provider Network Management)", url: "https://ohpnm.omes.maximus.com/OH_PNM_PROD/Account/Login.aspx", description: "Primary enrollment portal for ALL Ohio Medicaid providers (NPs, agencies, individuals)." },
   { name: "Ohio Medicaid (ODM) Provider Page", url: "https://medicaid.ohio.gov/resources-for-providers/enrollment-and-support/enrollment-and-support", description: "Official enrollment instructions, manuals, and provider type lists." },
   { name: "PNM / Next Generation Portal (replaces MITS)", url: "https://ohpnm.omes.maximus.com/OH_PNM_PROD/Account/Login.aspx", description: "FFS claim submission, eligibility checks, prior auth lookups. (MITS retired 2022 — now consolidated into PNM.)" },
