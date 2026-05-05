@@ -396,7 +396,7 @@ export default function CoachingPortalPage() {
             const isLocked = session.session_number > unlockedSessions;
             const sessionHw = getSessionHomework(session.id);
             const sessionProg = getSessionProgress(session.id);
-            const allDone = sessionProg === 100 && sessionHw.length > 0;
+            const allDone = completedSessions[session.session_number] || (sessionProg === 100 && sessionHw.length > 0);
             const SessionIcon = getSessionIcon(session.session_number);
             const colorGrad = sessionColors[(session.session_number - 1) % sessionColors.length];
 
