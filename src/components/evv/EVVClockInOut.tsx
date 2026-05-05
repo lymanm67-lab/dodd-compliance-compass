@@ -7,10 +7,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Clock, MapPin, Play, Square, CheckCircle2, AlertCircle, Phone, Home, Fingerprint } from "lucide-react";
+import { Clock, MapPin, Play, Square, CheckCircle2, AlertCircle, Phone, Home, Fingerprint, Navigation, ShieldAlert, ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { geocodeAddress, haversineMeters } from "@/lib/geo";
+
+const GEOFENCE_RADIUS_M = 150; // meters — flagged but not blocked beyond this
 
 type VerificationMethod = "gps" | "manual_address" | "telephony" | "fvv";
 
@@ -39,6 +42,12 @@ export function EVVClockInOut() {
   const [manualAddress, setManualAddress] = useState("");
   const [telephonyCode, setTelephonyCode] = useState("");
 
+  // Live GPS state
+  const [liveCoords, setLiveCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [liveAccuracy, setLiveAccuracy] = useState<number | null>(null);
+  const [clientGeo, setClientGeo] = useState<{ lat: number; lng: number } | null>(null);
+  const [geocoding, setGeocoding] = useState(false);
+
   useEffect(() => {
     if (user) {
       fetchClients();
@@ -47,13 +56,45 @@ export function EVVClockInOut() {
     }
   }, [user]);
 
+  // Live watch position whenever GPS is the chosen method
+  useEffect(() => {
+    if (verificationMethod !== "gps" || !navigator.geolocation) return;
+    const watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        setLiveCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setLiveAccuracy(pos.coords.accuracy);
+        setGpsAvailable(true);
+      },
+      () => {
+        setLiveCoords(null);
+        setLiveAccuracy(null);
+      },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+    );
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, [verificationMethod]);
+
+  // Geocode the selected client's address for geofence comparison
+  useEffect(() => {
+    const client = clients.find((c) => c.id === selectedClient);
+    if (!client?.address) {
+      setClientGeo(null);
+      return;
+    }
+    const fullAddress = `${client.address}, ${client.city || ""}, ${client.state || ""} ${client.zip_code || ""}`.trim();
+    setGeocoding(true);
+    setClientGeo(null);
+    geocodeAddress(fullAddress)
+      .then((coords) => setClientGeo(coords))
+      .finally(() => setGeocoding(false));
+  }, [selectedClient, clients]);
+
   const checkGPSAvailability = () => {
     if (!navigator.geolocation) {
       setGpsAvailable(false);
       setVerificationMethod("manual_address");
       return;
     }
-    
     navigator.geolocation.getCurrentPosition(
       () => setGpsAvailable(true),
       (error) => {
@@ -119,10 +160,19 @@ export function EVVClockInOut() {
           toast.error("GPS unavailable. Please select an alternative verification method.");
           return null;
         }
+        let geofenceNote: string | undefined;
+        if (clientGeo) {
+          const dist = Math.round(haversineMeters(loc, clientGeo));
+          if (dist > GEOFENCE_RADIUS_M) {
+            toast.warning(`Outside geofence: ${dist}m from client address. Visit will be flagged.`);
+            geofenceNote = `GEOFENCE FLAG: ${dist}m from client address (limit ${GEOFENCE_RADIUS_M}m)`;
+          }
+        }
         return {
           clock_in_latitude: loc.lat,
           clock_in_longitude: loc.lng,
-          clock_in_method: "gps"
+          clock_in_method: "gps",
+          ...(geofenceNote ? { visit_notes: geofenceNote } : {}),
         };
       case "manual_address":
         if (!manualAddress.trim()) {
@@ -351,6 +401,61 @@ export function EVVClockInOut() {
                   </div>
                 </RadioGroup>
               </div>
+
+              {/* Live GPS + Geofence Panel */}
+              {verificationMethod === "gps" && gpsAvailable && (() => {
+                const distance =
+                  liveCoords && clientGeo ? haversineMeters(liveCoords, clientGeo) : null;
+                const insideFence = distance !== null && distance <= GEOFENCE_RADIUS_M;
+                const accColor =
+                  liveAccuracy === null
+                    ? "text-muted-foreground"
+                    : liveAccuracy <= 20
+                    ? "text-emerald-600"
+                    : liveAccuracy <= 100
+                    ? "text-amber-600"
+                    : "text-red-600";
+                return (
+                  <div className="rounded-lg border p-3 space-y-2 bg-muted/30">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="flex items-center gap-2 font-medium">
+                        <Navigation className="h-4 w-4" /> Live GPS
+                      </span>
+                      <span className={`font-mono ${accColor}`}>
+                        {liveAccuracy !== null ? `±${Math.round(liveAccuracy)}m` : "Acquiring…"}
+                      </span>
+                    </div>
+                    {liveCoords && (
+                      <p className="text-xs text-muted-foreground font-mono">
+                        {liveCoords.lat.toFixed(6)}, {liveCoords.lng.toFixed(6)}
+                      </p>
+                    )}
+                    {selectedClient ? (
+                      geocoding ? (
+                        <p className="text-xs text-muted-foreground">Locating client address…</p>
+                      ) : !clientGeo ? (
+                        <p className="text-xs text-amber-600">
+                          Could not geocode client address — geofence check skipped.
+                        </p>
+                      ) : distance === null ? (
+                        <p className="text-xs text-muted-foreground">Waiting for GPS fix…</p>
+                      ) : insideFence ? (
+                        <div className="flex items-center gap-2 text-xs text-emerald-700">
+                          <ShieldCheck className="h-4 w-4" />
+                          Inside geofence ({Math.round(distance)}m from client address, limit {GEOFENCE_RADIUS_M}m)
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2 text-xs text-red-700">
+                          <ShieldAlert className="h-4 w-4" />
+                          Outside geofence ({Math.round(distance)}m from client address) — visit will be flagged
+                        </div>
+                      )
+                    ) : (
+                      <p className="text-xs text-muted-foreground">Select a client to enable geofence check.</p>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* Alternative Method Inputs */}
               {verificationMethod === "manual_address" && (
