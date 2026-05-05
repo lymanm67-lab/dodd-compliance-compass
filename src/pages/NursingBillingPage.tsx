@@ -567,6 +567,8 @@ export default function NursingBillingPage() {
       </CollapsibleSection>
 
       <CollapsibleSection
+        icon={<XCircle className="h-5 w-5 text-rose-500" />}
+        title="Pitfalls to Avoid — Common Billing Errors"
         description="The denial reasons we see most often across DODD, Medicaid, MCO, and Medicare claims."
         variant="feature"
         className="border-rose-500/40"
