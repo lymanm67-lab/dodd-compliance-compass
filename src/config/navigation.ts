@@ -94,6 +94,13 @@ export const navCategories: NavCategory[] = [
     phase: "Start",
   },
   {
+    label: "Ask DODD",
+    href: "/compliance#ask-dodd",
+    icon: Search,
+    iconColor: "text-sky-400",
+    phase: "Start",
+  },
+  {
     label: "FocusOS™ Snapshot",
     href: "/snapshot",
     icon: Camera,
