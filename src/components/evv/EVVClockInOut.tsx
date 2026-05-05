@@ -160,10 +160,19 @@ export function EVVClockInOut() {
           toast.error("GPS unavailable. Please select an alternative verification method.");
           return null;
         }
+        let geofenceNote: string | undefined;
+        if (clientGeo) {
+          const dist = Math.round(haversineMeters(loc, clientGeo));
+          if (dist > GEOFENCE_RADIUS_M) {
+            toast.warning(`Outside geofence: ${dist}m from client address. Visit will be flagged.`);
+            geofenceNote = `GEOFENCE FLAG: ${dist}m from client address (limit ${GEOFENCE_RADIUS_M}m)`;
+          }
+        }
         return {
           clock_in_latitude: loc.lat,
           clock_in_longitude: loc.lng,
-          clock_in_method: "gps"
+          clock_in_method: "gps",
+          ...(geofenceNote ? { visit_notes: geofenceNote } : {}),
         };
       case "manual_address":
         if (!manualAddress.trim()) {
