@@ -75,7 +75,7 @@ function CollapsibleSection({
   title,
   description,
   icon,
-  defaultOpen = true,
+  defaultOpen = false,
   variant = "default",
   className,
   children,
