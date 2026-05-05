@@ -41,6 +41,8 @@ export function EVVClockInOut() {
   const [gpsAvailable, setGpsAvailable] = useState(true);
   const [manualAddress, setManualAddress] = useState("");
   const [telephonyCode, setTelephonyCode] = useState("");
+  const [fvvCode, setFvvCode] = useState("");
+  const [fvvDeviceId, setFvvDeviceId] = useState("");
 
   // Live GPS state
   const [liveCoords, setLiveCoords] = useState<{ lat: number; lng: number } | null>(null);
@@ -192,11 +194,26 @@ export function EVVClockInOut() {
           clock_in_method: "telephony",
           visit_notes: `Telephony Code: ${telephonyCode}`
         };
-      case "fvv":
+      case "fvv": {
+        const code = fvvCode.trim();
+        const deviceId = fvvDeviceId.trim();
+        if (!/^\d{6}$/.test(code)) {
+          toast.error("FVV code must be exactly 6 digits");
+          return null;
+        }
+        if (!deviceId) {
+          toast.error("Please enter the FVV Device ID (printed on the device)");
+          return null;
+        }
+        if (deviceId.length > 50) {
+          toast.error("Device ID is too long (max 50 characters)");
+          return null;
+        }
         return {
           clock_in_method: "fvv",
-          visit_notes: "Fixed Visit Verification device used"
+          visit_notes: `FVV Device ID: ${deviceId} | Code: ${code} | Entered: ${new Date().toISOString()}`
         };
+      }
       default:
         return null;
     }
@@ -553,10 +570,35 @@ export function EVVClockInOut() {
               )}
 
               {verificationMethod === "fvv" && (
-                <div className="p-3 rounded-lg bg-muted text-sm">
-                  <p>Using Fixed Visit Verification device at client's home.</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Ensure the FVV device displays a green confirmation light.
+                <div className="space-y-3">
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">FVV Device ID</label>
+                    <Input
+                      value={fvvDeviceId}
+                      onChange={(e) => setFvvDeviceId(e.target.value.slice(0, 50))}
+                      placeholder="e.g. SAND-04827 (printed on device)"
+                      maxLength={50}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium">6-Digit Visit Code</label>
+                    <Input
+                      value={fvvCode}
+                      onChange={(e) => setFvvCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                      placeholder="123456"
+                      inputMode="numeric"
+                      maxLength={6}
+                      className="font-mono text-lg tracking-widest text-center"
+                    />
+                    {fvvCode.length > 0 && fvvCode.length < 6 && (
+                      <p className="text-xs text-amber-600">Code must be 6 digits ({fvvCode.length}/6)</p>
+                    )}
+                    {fvvCode.length === 6 && (
+                      <p className="text-xs text-emerald-600">✓ Valid format — ready to clock in</p>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Press the button on the FVV device, then enter the code shown. Codes expire after 7 days.
                   </p>
                 </div>
               )}
