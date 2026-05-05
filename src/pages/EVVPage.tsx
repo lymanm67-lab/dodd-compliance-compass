@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AuthLoadingState } from "@/components/AuthLoadingState";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Users, Calendar, FileCheck, PenLine, WifiOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Clock, Users, Calendar, FileCheck, PenLine, WifiOff, Play } from "lucide-react";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
 import { EVVVisitList } from "@/components/evv/EVVVisitList";
 import { EVVClientManager } from "@/components/evv/EVVClientManager";
@@ -21,12 +22,14 @@ import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { usePreviewMode } from "@/hooks/usePreviewMode";
 import { PreviewModeBanner } from "@/components/PreviewModeBanner";
+import { EVVDemoWalkthrough } from "@/components/evv/EVVDemoWalkthrough";
 
 export default function EVVPage() {
   const { user, loading } = useAuth();
   const { isDemoMode } = useDemo();
   const { isPreviewMode } = usePreviewMode();
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [demoOpen, setDemoOpen] = useState(false);
 
   if (loading) {
     return <AuthLoadingState variant="dashboard" />;
@@ -46,16 +49,29 @@ export default function EVVPage() {
       <DemoDataBadge className="mb-4" />
       <main className="container mx-auto px-4 py-8">
         {isPreviewMode && <PreviewModeBanner />}
-        <div className="mb-6 text-center sm:text-left">
-          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
-            <Clock className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">EVV System</h1>
-            <Badge variant="default" className="bg-emerald-500 text-xs sm:text-sm">Active</Badge>
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 mb-2">
+              <Clock className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold whitespace-nowrap">EVV System</h1>
+              <Badge variant="default" className="bg-emerald-500 text-xs sm:text-sm">Active</Badge>
+            </div>
+            <p className="text-xs sm:text-sm text-foreground">
+              GPS clock-in/out and compliance reporting
+            </p>
           </div>
-          <p className="text-xs sm:text-sm text-foreground">
-            GPS clock-in/out and compliance reporting
-          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setDemoOpen(true)}
+            className="gap-2 self-center sm:self-start"
+          >
+            <Play className="h-4 w-4 text-primary" />
+            Watch Demo
+          </Button>
         </div>
+
+        <EVVDemoWalkthrough open={demoOpen} onOpenChange={setDemoOpen} />
 
         {/* Demo Mode Activation Tip */}
         <DemoModeActivationTip
