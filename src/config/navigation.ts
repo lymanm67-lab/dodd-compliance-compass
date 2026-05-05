@@ -211,6 +211,8 @@ export const navCategories: NavCategory[] = [
       { href: "/onboarding-workflows", label: "1.3 Onboarding Workflows", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional", group: "Hire" },
       { href: "/e-signatures", label: "1.4 E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional", group: "Hire" },
       { href: "/mvr-tracker", label: "1.5 MVR / Driver Abstract", icon: Car, iconColor: "text-sky-500", group: "Hire" },
+      { href: "/nursing-billing", label: "1.6 NP / Nursing Billing", icon: Stethoscope, iconColor: "text-sky-500", group: "Hire" },
+      { href: "/mco-credentialing", label: "1.7 MCO Credentialing Tracker", icon: ShieldCheck, iconColor: "text-indigo-500", group: "Hire" },
 
       // 2. Manage — day-to-day people ops
       { href: "/hr-hub", label: "2.1 HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Manage" },
