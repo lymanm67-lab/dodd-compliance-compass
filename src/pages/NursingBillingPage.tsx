@@ -538,83 +538,73 @@ export default function NursingBillingPage() {
         variant="feature"
         className="border-indigo-500/40"
       >
-        <div className="grid md:grid-cols-2 gap-3">
-          {[
-            {
-              term: "Incident-to",
-              def: "Billing an NP/PA visit under the supervising physician's NPI at 100% of the fee schedule. Requires the MD to be physically present in the office suite (not just on call), the patient to be established with the MD, and the MD to have initiated the plan of care. Common audit target.",
-            },
-            {
-              term: "SA Modifier",
-              def: "Ohio Medicaid modifier appended when a Nurse Practitioner bills independently under their own NPI (not incident-to a physician). Without SA, claims may be underpaid at 85% or denied.",
-            },
-            {
-              term: "Add-on Code (+)",
-              def: "A CPT code (prefixed with +) that CANNOT be billed alone — it must accompany a primary code on the same date of service. Example: +90833 (30-min therapy add-on) requires an E&M code like 99214 or 90792.",
-            },
-            {
-              term: "T-Code Overlap",
-              def: "When DODD waiver T-codes (T1001-T1003) are billed for the same time window as Medicaid State Plan or Medicare codes (G0299, 99214). This creates a duplicate-service denial. Pick one funding source per visit.",
-            },
-            {
-              term: "E&M (Evaluation & Management)",
-              def: "The CPT code family (99202-99215) used for office visits. Level is driven by complexity of medical decision-making OR total time spent on the date of encounter.",
-            },
-            {
-              term: "Modifier 95",
-              def: "Indicates a service was delivered via synchronous (real-time) audiovisual telehealth. Append to the CPT code. For audio-only behavioral health, use modifier 93 instead.",
-            },
-            {
-              term: "Place of Service (POS)",
-              def: "2-digit code on the claim showing where service was rendered. POS 11 = office, POS 10 = patient's home (telehealth), POS 02 = telehealth other location, POS 12 = home (in-person).",
-            },
-            {
-              term: "EVV (Electronic Visit Verification)",
-              def: "Required for Ohio waiver nursing (T1001-T1003) and personal care. GPS-stamped check-in/out logged via Sandata or aggregator. Missing EVV = automatic MITS rejection.",
-            },
-            {
-              term: "PDGM (Patient-Driven Groupings Model)",
-              def: "Medicare home health payment model. Pays a single bundled amount per 30-day episode based on case-mix; individual G0299/G0300 visits are NOT paid line-item.",
-            },
-            {
-              term: "MITS",
-              def: "Medicaid Information Technology System — Ohio's claim adjudication system for ODM fee-for-service and waiver claims (including DODD T-codes).",
-            },
-            {
-              term: "PNM",
-              def: "Provider Network Management — Ohio's centralized portal for Medicaid enrollment, revalidation, and credentialing. Replaced the legacy MITS provider portal.",
-            },
-            {
-              term: "OhioRISE",
-              def: "Aetna Better Health-administered specialty MCO for behavioral-health-intensive Medicaid kids. Requires separate credentialing from the standard Medicaid MCOs.",
-            },
-            {
-              term: "ISP (Individual Service Plan)",
-              def: "DODD-required care plan that authorizes specific waiver services and unit counts. Billing more units than the ISP authorizes triggers denial and county board review.",
-            },
-            {
-              term: "8-Minute Rule",
-              def: "CMS rule for time-based 15-minute units (e.g. T1002): bill an additional unit only if you spent ≥8 minutes into it. A 22-min visit = 1 unit, a 23-min visit = 2 units.",
-            },
-            {
-              term: "F2F Encounter",
-              def: "Face-to-Face physician encounter required by Medicare for home health certification — must occur within 90 days before or 30 days after Start of Care.",
-            },
-            {
-              term: "Timely Filing",
-              def: "The window after date of service in which a claim must be submitted. Varies by payer: CareSource/Molina 365 days, Buckeye 180 days, UHC 90 days, Medicare 1 year.",
-            },
-          ].map((g) => (
-            <div key={g.term} className="p-3 rounded-lg border border-indigo-500/20 bg-indigo-500/5">
-              <div className="flex items-start gap-2 mb-1">
-                <code className="text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded">
-                  {g.term}
-                </code>
-              </div>
-              <p className="text-xs text-foreground/80 leading-relaxed">{g.def}</p>
+        {(() => {
+          const SCENARIO_LABELS: Record<string, string> = {
+            "scenario-1": "Scenario 1 — RN visit",
+            "scenario-2": "Scenario 2 — PMHNP",
+            "scenario-3": "Scenario 3 — E&M 99214",
+            "scenario-4": "Scenario 4 — Home Health",
+            "scenario-5": "Scenario 5 — NP follow-up",
+          };
+          const jumpToScenario = (id: string) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            el.classList.add("ring-4", "ring-offset-2", "ring-amber-400");
+            window.setTimeout(() => {
+              el.classList.remove("ring-4", "ring-offset-2", "ring-amber-400");
+            }, 2000);
+          };
+
+          const GLOSSARY: { term: string; def: string; scenarios: string[] }[] = [
+            { term: "Incident-to", def: "Billing an NP/PA visit under the supervising physician's NPI at 100% of the fee schedule. Requires the MD to be physically present in the office suite (not just on call), the patient to be established with the MD, and the MD to have initiated the plan of care. Common audit target.", scenarios: ["scenario-3", "scenario-5"] },
+            { term: "SA Modifier", def: "Ohio Medicaid modifier appended when a Nurse Practitioner bills independently under their own NPI (not incident-to a physician). Without SA, claims may be underpaid at 85% or denied.", scenarios: ["scenario-1", "scenario-2", "scenario-3", "scenario-5"] },
+            { term: "Add-on Code (+)", def: "A CPT code (prefixed with +) that CANNOT be billed alone — it must accompany a primary code on the same date of service. Example: +90833 (30-min therapy add-on) requires an E&M code like 99214 or 90792.", scenarios: ["scenario-2"] },
+            { term: "T-Code Overlap", def: "When DODD waiver T-codes (T1001-T1003) are billed for the same time window as Medicaid State Plan or Medicare codes (G0299, 99214). This creates a duplicate-service denial. Pick one funding source per visit.", scenarios: ["scenario-1", "scenario-4"] },
+            { term: "E&M (Evaluation & Management)", def: "The CPT code family (99202-99215) used for office visits. Level is driven by complexity of medical decision-making OR total time spent on the date of encounter.", scenarios: ["scenario-1", "scenario-3", "scenario-5"] },
+            { term: "Modifier 95", def: "Indicates a service was delivered via synchronous (real-time) audiovisual telehealth. Append to the CPT code. For audio-only behavioral health, use modifier 93 instead.", scenarios: ["scenario-2", "scenario-3", "scenario-5"] },
+            { term: "Place of Service (POS)", def: "2-digit code on the claim showing where service was rendered. POS 11 = office, POS 10 = patient's home (telehealth), POS 02 = telehealth other location, POS 12 = home (in-person).", scenarios: ["scenario-3", "scenario-5"] },
+            { term: "EVV (Electronic Visit Verification)", def: "Required for Ohio waiver nursing (T1001-T1003) and personal care. GPS-stamped check-in/out logged via Sandata or aggregator. Missing EVV = automatic MITS rejection.", scenarios: ["scenario-1"] },
+            { term: "PDGM (Patient-Driven Groupings Model)", def: "Medicare home health payment model. Pays a single bundled amount per 30-day episode based on case-mix; individual G0299/G0300 visits are NOT paid line-item.", scenarios: ["scenario-4"] },
+            { term: "MITS", def: "Medicaid Information Technology System — Ohio's claim adjudication system for ODM fee-for-service and waiver claims (including DODD T-codes).", scenarios: ["scenario-1"] },
+            { term: "PNM", def: "Provider Network Management — Ohio's centralized portal for Medicaid enrollment, revalidation, and credentialing. Replaced the legacy MITS provider portal.", scenarios: [] },
+            { term: "OhioRISE", def: "Aetna Better Health-administered specialty MCO for behavioral-health-intensive Medicaid kids. Requires separate credentialing from the standard Medicaid MCOs.", scenarios: ["scenario-2"] },
+            { term: "ISP (Individual Service Plan)", def: "DODD-required care plan that authorizes specific waiver services and unit counts. Billing more units than the ISP authorizes triggers denial and county board review.", scenarios: ["scenario-1"] },
+            { term: "8-Minute Rule", def: "CMS rule for time-based 15-minute units (e.g. T1002): bill an additional unit only if you spent ≥8 minutes into it. A 22-min visit = 1 unit, a 23-min visit = 2 units.", scenarios: ["scenario-1"] },
+            { term: "F2F Encounter", def: "Face-to-Face physician encounter required by Medicare for home health certification — must occur within 90 days before or 30 days after Start of Care.", scenarios: ["scenario-4"] },
+            { term: "Timely Filing", def: "The window after date of service in which a claim must be submitted. Varies by payer: CareSource/Molina 365 days, Buckeye 180 days, UHC 90 days, Medicare 1 year.", scenarios: [] },
+          ];
+
+          return (
+            <div className="grid md:grid-cols-2 gap-3">
+              {GLOSSARY.map((g) => (
+                <div key={g.term} className="p-3 rounded-lg border border-indigo-500/20 bg-indigo-500/5">
+                  <div className="flex items-start gap-2 mb-1">
+                    <code className="text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded">
+                      {g.term}
+                    </code>
+                  </div>
+                  <p className="text-xs text-foreground/80 leading-relaxed">{g.def}</p>
+                  {g.scenarios.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      <span className="text-[10px] uppercase tracking-wide text-muted-foreground font-semibold">See:</span>
+                      {g.scenarios.map((sid) => (
+                        <button
+                          key={sid}
+                          type="button"
+                          onClick={() => jumpToScenario(sid)}
+                          className="text-[11px] px-2 py-0.5 rounded border border-indigo-400/40 bg-background hover:bg-indigo-500/10 hover:border-indigo-500 text-indigo-700 dark:text-indigo-300 transition"
+                        >
+                          {SCENARIO_LABELS[sid]}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          );
+        })()}
       </CollapsibleSection>
 
       <CollapsibleSection
