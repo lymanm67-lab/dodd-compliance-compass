@@ -385,7 +385,7 @@ const curatedForms: ScrapedForm[] = [
   
   // Staff Compliance
   { id: "f-020", name: "BCI/FBI Background Check Request", description: "Criminal background check request form - required before hire", url: "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck", category: "Staff Compliance", form_number: null, critical: true },
-  { id: "f-021", name: "DODD Abuser Registry Check Request", description: "Registry check form - must be completed before staff work with individuals", url: "https://dodd.ohio.gov/about-us/resources/abuser-registry", category: "Staff Compliance", form_number: null, critical: true },
+  { id: "f-021", name: "DODD Abuser Registry Check Request", description: "Registry check form - must be completed before staff work with individuals", url: "https://its.prodapps.dodd.ohio.gov/abr_default.aspx", category: "Staff Compliance", form_number: null, critical: true },
   { id: "f-022", name: "Staff Training Documentation Log", description: "Log template for tracking required training completions by staff", url: "https://dodd.ohio.gov/providers/provider-certification", category: "Staff Compliance", form_number: null, critical: false },
   { id: "f-023", name: "New Employee Orientation Checklist", description: "Checklist ensuring all orientation requirements are completed", url: "https://dodd.ohio.gov/providers/provider-certification", category: "Staff Compliance", form_number: null, critical: true },
   { id: "f-024", name: "Individual-Specific Training Documentation", description: "Form documenting staff training on individual-specific needs and plans", url: "https://dodd.ohio.gov/providers/provider-certification", category: "Staff Compliance", form_number: null, critical: true },

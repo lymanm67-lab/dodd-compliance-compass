@@ -28,7 +28,7 @@ const NURSING_HCPCS = [
 const PORTALS = [
   { name: "Ohio PNM (Provider Network Management)", url: "https://ohpnm.omes.maximus.com/OH_PNM_PROD/Account/Login.aspx", description: "Primary enrollment portal for ALL Ohio Medicaid providers (NPs, agencies, individuals)." },
   { name: "Ohio Medicaid (ODM) Provider Page", url: "https://medicaid.ohio.gov/resources-for-providers/enrollment-and-support/enrollment-and-support", description: "Official enrollment instructions, manuals, and provider type lists." },
-  { name: "MITS / Next Generation Portal", url: "https://portal.medicaid.ohio.gov/", description: "FFS claim submission, eligibility checks, prior auth lookups." },
+  { name: "PNM / Next Generation Portal (replaces MITS)", url: "https://ohpnm.omes.maximus.com/OH_PNM_PROD/Account/Login.aspx", description: "FFS claim submission, eligibility checks, prior auth lookups. (MITS retired 2022 — now consolidated into PNM.)" },
   { name: "Ohio CAQH ProView", url: "https://proview.caqh.org/", description: "Required for credentialing with all 6 Ohio MCOs." },
   { name: "Ohio Board of Nursing", url: "https://nursing.ohio.gov/", description: "APRN-CNP license verification, prescriptive authority, CTP." },
 ];
@@ -165,7 +165,7 @@ export default function NursingBillingPage() {
             <li><strong>Enroll in Ohio Medicaid via PNM</strong> — Provider Type 72 (Nurse Practitioner). Takes 30-60 days.</li>
             <li><strong>Complete CAQH ProView</strong> profile — required by all 6 MCOs. Re-attest every 120 days.</li>
             <li><strong>Contract with each MCO</strong> separately (CareSource, Buckeye, Molina, UHC, AmeriHealth, Anthem, Aetna OhioRISE).</li>
-            <li><strong>Submit claims</strong> through MITS (FFS) or each MCO's portal/clearinghouse (837P format).</li>
+            <li><strong>Submit claims</strong> through PNM (FFS, replaces MITS) or each MCO's portal/clearinghouse (837P format).</li>
           </ol>
         </CardContent>
       </Card>
