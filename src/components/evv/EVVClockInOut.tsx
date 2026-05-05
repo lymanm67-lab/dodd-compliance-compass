@@ -393,6 +393,61 @@ export function EVVClockInOut() {
                 </RadioGroup>
               </div>
 
+              {/* Live GPS + Geofence Panel */}
+              {verificationMethod === "gps" && gpsAvailable && (() => {
+                const distance =
+                  liveCoords && clientGeo ? haversineMeters(liveCoords, clientGeo) : null;
+                const insideFence = distance !== null && distance <= GEOFENCE_RADIUS_M;
+                const accColor =
+                  liveAccuracy === null
+                    ? "text-muted-foreground"
+                    : liveAccuracy <= 20
+                    ? "text-emerald-600"
+                    : liveAccuracy <= 100
+                    ? "text-amber-600"
+                    : "text-red-600";
+                return (
+                  <div className="rounded-lg border p-3 space-y-2 bg-muted/30">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="flex items-center gap-2 font-medium">
+                        <Navigation className="h-4 w-4" /> Live GPS
+                      </span>
+                      <span className={`font-mono ${accColor}`}>
+                        {liveAccuracy !== null ? `±${Math.round(liveAccuracy)}m` : "Acquiring…"}
+                      </span>
+                    </div>
+                    {liveCoords && (
+                      <p className="text-xs text-muted-foreground font-mono">
+                        {liveCoords.lat.toFixed(6)}, {liveCoords.lng.toFixed(6)}
+                      </p>
+                    )}
+                    {selectedClient ? (
+                      geocoding ? (
+                        <p className="text-xs text-muted-foreground">Locating client address…</p>
+                      ) : !clientGeo ? (
+                        <p className="text-xs text-amber-600">
+                          Could not geocode client address — geofence check skipped.
+                        </p>
+                      ) : distance === null ? (
+                        <p className="text-xs text-muted-foreground">Waiting for GPS fix…</p>
+                      ) : insideFence ? (
+                        <div className="flex items-center gap-2 text-xs text-emerald-700">
+                          <ShieldCheck className="h-4 w-4" />
+                          Inside geofence ({Math.round(distance)}m from client address, limit {GEOFENCE_RADIUS_M}m)
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2 text-xs text-red-700">
+                          <ShieldAlert className="h-4 w-4" />
+                          Outside geofence ({Math.round(distance)}m from client address) — visit will be flagged
+                        </div>
+                      )
+                    ) : (
+                      <p className="text-xs text-muted-foreground">Select a client to enable geofence check.</p>
+                    )}
+                  </div>
+                );
+              })()}
+
               {/* Alternative Method Inputs */}
               {verificationMethod === "manual_address" && (
                 <div className="space-y-2">
