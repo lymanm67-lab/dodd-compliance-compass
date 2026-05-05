@@ -217,11 +217,63 @@ export default function NursingBillingPage() {
             </table>
           </div>
 
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs space-y-1">
-            <p className="font-semibold text-amber-700 dark:text-amber-400">⚠ Ohio-specific notes</p>
-            <p>• Add-on therapy codes (+90833 / +90836 / +90838) MUST be billed with an E/M code on the same day — never standalone.</p>
-            <p>• Ohio Medicaid requires the <strong>SA modifier</strong> when an NP bills independently (not "incident-to").</p>
-            <p>• OhioRISE (Aetna) handles behavioral-health-intensive Medicaid kids — credential separately.</p>
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-xs space-y-4">
+            <p className="font-semibold text-sm text-amber-700 dark:text-amber-400">⚠ Ohio-specific rules — Definitions & How To Bill Correctly</p>
+
+            {/* Rule 1: Add-on therapy codes */}
+            <div className="space-y-2 pb-3 border-b border-amber-500/20">
+              <p className="font-semibold text-foreground">1. Add-on therapy codes (+90833 / +90836 / +90838) — never standalone</p>
+              <p className="text-foreground/80">
+                <strong>Definition:</strong> CPT codes prefixed with "+" are <em>add-ons</em> — they describe additional time/work performed during a primary service. They have no independent reimbursement value and CMS will deny any claim where they appear alone.
+              </p>
+              <ul className="list-disc pl-5 space-y-0.5 text-foreground/80">
+                <li><code>+90833</code> = 30 min psychotherapy with E/M (16-37 min)</li>
+                <li><code>+90836</code> = 45 min psychotherapy with E/M (38-52 min)</li>
+                <li><code>+90838</code> = 60 min psychotherapy with E/M (53+ min)</li>
+              </ul>
+              <p className="font-semibold text-foreground mt-1">How to bill correctly:</p>
+              <ol className="list-decimal pl-5 space-y-0.5 text-foreground/80">
+                <li>Bill a primary E/M code first (<code>99212-99215</code> for est. patients, or <code>90792</code> for psych eval).</li>
+                <li>Add the +9083x code on the <strong>same claim line / same date of service</strong>.</li>
+                <li>Document the E/M and the therapy as <strong>separate notes</strong>: medical management for the E/M, therapy content + technique + minutes for the +9083x.</li>
+                <li>Time spent on therapy must NOT overlap or be double-counted with E/M time.</li>
+              </ol>
+              <p className="text-foreground/80"><strong>Example:</strong> <code>99214 + +90833</code> on 5/12/2026 → ~$197 ($131 + $66) from Ohio Medicaid MCO.</p>
+            </div>
+
+            {/* Rule 2: SA modifier */}
+            <div className="space-y-2 pb-3 border-b border-amber-500/20">
+              <p className="font-semibold text-foreground">2. SA modifier — required when an NP bills independently (not "incident-to")</p>
+              <p className="text-foreground/80">
+                <strong>Definition:</strong> The <code>SA</code> modifier tells Ohio Medicaid that a Nurse Practitioner (or CNS/CNM) personally rendered the service under their own NPI, without a supervising physician physically present in the office suite. Without SA, the claim may be denied or paid at 85% as if it were physician-billed.
+              </p>
+              <p className="font-semibold text-foreground mt-1">How to bill correctly:</p>
+              <ol className="list-decimal pl-5 space-y-0.5 text-foreground/80">
+                <li>Confirm the rendering provider is the NP (not the MD).</li>
+                <li>Use the <strong>NP's individual NPI</strong> in box 24J of the CMS-1500 (or the rendering loop on 837P).</li>
+                <li>Append <code>SA</code> as the first modifier on every CPT/HCPCS line.</li>
+                <li>If telehealth, stack modifiers: <code>SA</code> + <code>95</code> (sync AV) or <code>93</code> (audio-only behavioral health).</li>
+                <li>Do NOT use SA when billing incident-to (MD physically on-site, MD initiated POC, established patient) — use the MD's NPI with no SA instead.</li>
+              </ol>
+              <p className="text-foreground/80"><strong>Quick test:</strong> Was a supervising MD physically in the office suite the whole visit? <strong>No</strong> → bill independent w/ SA. <strong>Yes</strong> → can bill incident-to under MD NPI at 100% (no SA).</p>
+            </div>
+
+            {/* Rule 3: OhioRISE */}
+            <div className="space-y-2">
+              <p className="font-semibold text-foreground">3. OhioRISE (Aetna) — separate credentialing for behavioral-health-intensive Medicaid kids</p>
+              <p className="text-foreground/80">
+                <strong>Definition:</strong> OhioRISE is a specialty managed care plan administered by <strong>Aetna Better Health of Ohio</strong>. It carves out behavioral-health-intensive Medicaid services for children &amp; youth (ages 0-20) with the most complex needs (multi-system involvement, recent inpatient psych, MRSS referrals, etc.). It is <strong>separate</strong> from standard Medicaid MCOs (CareSource, Molina, Buckeye, UHC, Anthem) — being credentialed with them does NOT enroll you with OhioRISE.
+              </p>
+              <p className="font-semibold text-foreground mt-1">How to credential &amp; bill correctly:</p>
+              <ol className="list-decimal pl-5 space-y-0.5 text-foreground/80">
+                <li><strong>Credential separately:</strong> Apply at <a href="https://www.aetnabetterhealth.com/ohio/providers.html" target="_blank" rel="noopener noreferrer" className="text-sky-600 hover:underline">Aetna Better Health Ohio Providers portal</a> → "Join Our Network" → submit Ohio Medicaid PNM ID + CAQH.</li>
+                <li><strong>Verify enrollment</strong> via Ohio MITS eligibility — kids enrolled in OhioRISE will show "OhioRISE" as the assigned plan, NOT a standard MCO.</li>
+                <li><strong>Submit claims</strong> directly to Aetna Better Health Ohio (Payer ID 128OH or via Availity), NOT to the kid's prior MCO.</li>
+                <li><strong>Authorizations:</strong> Many BH services (CPST, IHBT, MRSS, Therapeutic Foster Care) require OhioRISE prior auth; standard MCO auths do not transfer.</li>
+                <li><strong>Care coordination:</strong> Each OhioRISE-enrolled child has a Care Management Entity (CME) — coordinate POC and progress with them.</li>
+              </ol>
+              <p className="text-foreground/80"><strong>Common pitfall:</strong> Billing PMHNP services (90792, +90833, 99214) for an OhioRISE-enrolled child to CareSource or Molina → claim rejects with "patient not enrolled with this payer." Always re-check eligibility before each visit.</p>
+            </div>
           </div>
         </div>
       </CollapsibleSection>
