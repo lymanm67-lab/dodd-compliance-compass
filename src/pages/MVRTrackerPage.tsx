@@ -115,7 +115,7 @@ export default function MVRTrackerPage() {
         title="MVR / Driver Abstract Tracker"
         subtitle="Track driver's license validity and Motor Vehicle Record (driver's abstract) checks. DODD requires current MVRs within the last 12 months for all transporting staff."
         icon={Car}
-        phase="Sustain"
+        phase="sustain"
         actions={
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
