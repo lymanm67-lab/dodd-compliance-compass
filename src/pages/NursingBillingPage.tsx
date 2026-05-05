@@ -570,7 +570,7 @@ export default function NursingBillingPage() {
                           onClick={() => jumpToScenario(sid)}
                           className="text-[11px] px-2 py-0.5 rounded border border-indigo-400/40 bg-background hover:bg-indigo-500/10 hover:border-indigo-500 text-indigo-700 dark:text-indigo-300 transition"
                         >
-                          {SCENARIO_LABELS[sid]}
+                          {BILLING_SCENARIO_LABELS[sid]}
                         </button>
                       ))}
                     </div>
