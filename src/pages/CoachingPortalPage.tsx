@@ -9,7 +9,9 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { BookOpen, CheckCircle2, Circle, ClipboardList, FileText, GraduationCap, Loader2, Lock, Trophy, Video, Rocket, Target, Sparkles, Download, MessageSquare, Calendar, Star } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, ClipboardList, FileText, GraduationCap, Loader2, Lock, Trophy, Video, Rocket, Target, Sparkles, Download, MessageSquare, Calendar, Star, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { getCoachingTopicRoute } from "@/lib/coachingTopicRoutes";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
@@ -478,11 +480,25 @@ export default function CoachingPortalPage() {
                             <BookOpen className="h-4 w-4" /> Topics Covered
                           </h4>
                           <ul className="text-sm text-foreground space-y-1.5">
-                            {session.topics.map((t, i) => (
-                              <li key={i} className="flex items-start gap-2">
-                                <span className="text-indigo-500 mt-0.5">•</span> {t}
-                              </li>
-                            ))}
+                            {session.topics.map((t, i) => {
+                              const route = getCoachingTopicRoute(t);
+                              return (
+                                <li key={i} className="flex items-start gap-2">
+                                  <span className="text-indigo-500 mt-0.5">•</span>
+                                  {route ? (
+                                    <Link
+                                      to={`${route}?from=coach`}
+                                      className="text-indigo-700 dark:text-indigo-300 hover:underline inline-flex items-center gap-1"
+                                    >
+                                      {t}
+                                      <ArrowUpRight className="h-3 w-3 opacity-70" />
+                                    </Link>
+                                  ) : (
+                                    <span>{t}</span>
+                                  )}
+                                </li>
+                              );
+                            })}
                           </ul>
                         </div>
                       )}

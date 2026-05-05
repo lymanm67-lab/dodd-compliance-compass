@@ -16,6 +16,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
+import { BackToCoachBanner } from "@/components/coaching/BackToCoachBanner";
 import CommandCenterRedirect from "@/components/CommandCenterRedirect";
 const FloGlobalCoach = lazy(() => import("@/components/FloGlobalCoach").then(m => ({ default: m.FloGlobalCoach })));
 const FloatingRefocusButton = lazy(() => import("@/components/FloatingRefocusButton").then(m => ({ default: m.FloatingRefocusButton })));
@@ -360,6 +361,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   
   return (
     <AppLayout>
+      <BackToCoachBanner />
       {children}
       <Suspense fallback={null}>
         <FloatingRefocusButton />
