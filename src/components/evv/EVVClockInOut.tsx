@@ -42,6 +42,12 @@ export function EVVClockInOut() {
   const [manualAddress, setManualAddress] = useState("");
   const [telephonyCode, setTelephonyCode] = useState("");
 
+  // Live GPS state
+  const [liveCoords, setLiveCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [liveAccuracy, setLiveAccuracy] = useState<number | null>(null);
+  const [clientGeo, setClientGeo] = useState<{ lat: number; lng: number } | null>(null);
+  const [geocoding, setGeocoding] = useState(false);
+
   useEffect(() => {
     if (user) {
       fetchClients();
@@ -50,13 +56,45 @@ export function EVVClockInOut() {
     }
   }, [user]);
 
+  // Live watch position whenever GPS is the chosen method
+  useEffect(() => {
+    if (verificationMethod !== "gps" || !navigator.geolocation) return;
+    const watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        setLiveCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setLiveAccuracy(pos.coords.accuracy);
+        setGpsAvailable(true);
+      },
+      () => {
+        setLiveCoords(null);
+        setLiveAccuracy(null);
+      },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+    );
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, [verificationMethod]);
+
+  // Geocode the selected client's address for geofence comparison
+  useEffect(() => {
+    const client = clients.find((c) => c.id === selectedClient);
+    if (!client?.address) {
+      setClientGeo(null);
+      return;
+    }
+    const fullAddress = `${client.address}, ${client.city || ""}, ${client.state || ""} ${client.zip_code || ""}`.trim();
+    setGeocoding(true);
+    setClientGeo(null);
+    geocodeAddress(fullAddress)
+      .then((coords) => setClientGeo(coords))
+      .finally(() => setGeocoding(false));
+  }, [selectedClient, clients]);
+
   const checkGPSAvailability = () => {
     if (!navigator.geolocation) {
       setGpsAvailable(false);
       setVerificationMethod("manual_address");
       return;
     }
-    
     navigator.geolocation.getCurrentPosition(
       () => setGpsAvailable(true),
       (error) => {
