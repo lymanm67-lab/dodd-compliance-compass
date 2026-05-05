@@ -130,7 +130,7 @@ const doddForms = {
       id: "abuser-registry",
       name: "DODD Abuser Registry Check",
       description: "Required registry check before hire",
-      url: "https://dodd.ohio.gov/wps/portal/gov/dodd/about-us/resources/abuser-registry",
+      url: "https://its.prodapps.dodd.ohio.gov/abr_default.aspx",
       category: "Staff Compliance",
       critical: true,
     },

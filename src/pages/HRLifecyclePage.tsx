@@ -179,7 +179,7 @@ const STEPS: LifecycleStep[] = [
     links: [
       { label: "HR Hub – Background Check How-To", to: "/hr-hub#background-check-howto", kind: "internal", description: "BCI/FBI + Rapback walkthrough", preview: "Walkthrough for ordering BCI and FBI checks, enrolling staff in Rapback, and the 5-year database recheck cadence required by DODD." },
       { label: "Ohio AG Webcheck Locations", to: "https://services.ohioattorneygeneral.gov/webcheck/", kind: "external", preview: "Official Ohio Attorney General lookup to find the nearest fingerprinting location for BCI and FBI background checks." },
-      { label: "ARCS Provider Portal (DODD)", to: "https://dodd.ohio.gov/forms-and-applications/provider/abuser-registry", kind: "external", preview: "DODD Abuser Registry & Conviction Search portal — required check before hire and every 5 years for all DSPs." },
+      { label: "ARCS Provider Portal (DODD)", to: "https://its.prodapps.dodd.ohio.gov/abr_default.aspx", kind: "external", preview: "DODD Abuser Registry & Conviction Search portal — required check before hire and every 5 years for all DSPs." },
       { label: "OAC 5123-2-02 – Background investigations", to: "https://codes.ohio.gov/ohio-administrative-code/rule-5123-2-02", kind: "external", preview: "Administrative rule defining mandatory background investigation requirements, timing, and acceptable documentation for DODD-certified providers." },
       { label: "SAM.gov Exclusions search", to: "https://sam.gov/search/?index=ex", kind: "external", preview: "Federal exclusions database — billing Medicaid for an excluded employee triggers immediate recoupment, so check every new hire." },
     ],
