@@ -402,6 +402,70 @@ export function EVVClockInOut() {
                 </RadioGroup>
               </div>
 
+              {/* How-to instructions for the selected method */}
+              <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  {verificationMethod === "gps" && <MapPin className="h-4 w-4 text-primary" />}
+                  {verificationMethod === "manual_address" && <Home className="h-4 w-4 text-primary" />}
+                  {verificationMethod === "telephony" && <Phone className="h-4 w-4 text-primary" />}
+                  {verificationMethod === "fvv" && <Fingerprint className="h-4 w-4 text-primary" />}
+                  <h4 className="font-medium text-sm">
+                    How to use{" "}
+                    {verificationMethod === "gps"
+                      ? "GPS Location"
+                      : verificationMethod === "manual_address"
+                        ? "Manual Address Entry"
+                        : verificationMethod === "telephony"
+                          ? "Telephony Verification"
+                          : "Fixed Visit Verification (FVV) Device"}
+                  </h4>
+                </div>
+
+                {verificationMethod === "gps" && (
+                  <ol className="text-xs sm:text-sm text-foreground space-y-1 list-decimal list-inside">
+                    <li>Allow location access when your browser/phone prompts you (required once).</li>
+                    <li>Stand inside or just outside the client's home before tapping Clock In.</li>
+                    <li>Wait for the live accuracy badge to turn <span className="text-emerald-600 font-medium">green (≤20m)</span> for best results.</li>
+                    <li>The geofence panel shows your distance from the client's address — stay within 150m.</li>
+                    <li>Tap <strong>Clock In</strong>. If outside the geofence, a flag is logged but the visit still records.</li>
+                    <li>At end of visit, return to this screen and tap <strong>Clock Out</strong>.</li>
+                  </ol>
+                )}
+
+                {verificationMethod === "manual_address" && (
+                  <ol className="text-xs sm:text-sm text-foreground space-y-1 list-decimal list-inside">
+                    <li>Use this method when GPS is unavailable, denied, or inaccurate (e.g., rural area).</li>
+                    <li>Type the <strong>full street address</strong> where the service is being delivered.</li>
+                    <li>Include apartment/unit number if applicable.</li>
+                    <li>Tap <strong>Clock In</strong> — the address is saved as the verification record.</li>
+                    <li>DODD requires a brief reason GPS wasn't used (add to visit notes if needed).</li>
+                    <li>Repeat the address entry at clock-out to confirm location.</li>
+                  </ol>
+                )}
+
+                {verificationMethod === "telephony" && (
+                  <ol className="text-xs sm:text-sm text-foreground space-y-1 list-decimal list-inside">
+                    <li>Use the client's <strong>landline or registered home phone</strong> to call the EVV verification line.</li>
+                    <li>Follow the IVR prompts — you'll receive a unique verification code.</li>
+                    <li>Enter that code in the field below.</li>
+                    <li>Tap <strong>Clock In</strong> — the call's caller-ID confirms you were at the client's location.</li>
+                    <li>Repeat the call and code entry at clock-out.</li>
+                    <li>Best for clients without reliable mobile/GPS access.</li>
+                  </ol>
+                )}
+
+                {verificationMethod === "fvv" && (
+                  <ol className="text-xs sm:text-sm text-foreground space-y-1 list-decimal list-inside">
+                    <li>FVV is a small tamper-resistant device installed in the client's home (one-time setup).</li>
+                    <li>At arrival, press the device button — it generates a time-stamped <strong>6-digit code</strong>.</li>
+                    <li>Enter the code on this screen and tap <strong>Clock In</strong>.</li>
+                    <li>Press the device again at end of visit and enter the new code at <strong>Clock Out</strong>.</li>
+                    <li>Use this method when neither GPS nor a phone is available at the home.</li>
+                    <li>Codes can be entered up to 7 days later if the device was offline.</li>
+                  </ol>
+                )}
+              </div>
+
               {/* Live GPS + Geofence Panel */}
               {verificationMethod === "gps" && gpsAvailable && (() => {
                 const distance =
