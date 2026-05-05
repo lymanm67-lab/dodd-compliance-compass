@@ -150,7 +150,7 @@ export const navCategories: NavCategory[] = [
       { href: "/poc-helper", label: "1.5 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Forms" },
       { href: "/staff-onboarding", label: "1.6 Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
       { href: "/certifications", label: "1.7 Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
-      { href: "/mvr-tracker", label: "1.8 MVR / Driver Abstract", icon: Car, iconColor: "text-sky-500", group: "Forms" },
+      
 
       // 2. Compliance — regulatory foundation
       { href: "/compliance", label: "2.1 Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
@@ -207,6 +207,7 @@ export const navCategories: NavCategory[] = [
       { href: "/staffing-tools/applicant-sourcing", label: "1.2 Applicant Sourcing", icon: UserSearch, iconColor: "text-fuchsia-400", tier: "professional", group: "Hire" },
       { href: "/onboarding-workflows", label: "1.3 Onboarding Workflows", icon: ClipboardPlus, iconColor: "text-lime-400", tier: "professional", group: "Hire" },
       { href: "/e-signatures", label: "1.4 E-Signatures", icon: FileSignature, iconColor: "text-violet-400", tier: "professional", group: "Hire" },
+      { href: "/mvr-tracker", label: "1.5 MVR / Driver Abstract", icon: Car, iconColor: "text-sky-500", group: "Hire" },
 
       // 2. Manage — day-to-day people ops
       { href: "/hr-hub", label: "2.1 HR Hub", icon: Users, iconColor: "text-purple-400", tier: "professional", group: "Manage" },
