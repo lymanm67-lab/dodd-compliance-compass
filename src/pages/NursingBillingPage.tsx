@@ -25,7 +25,21 @@ const NURSING_HCPCS = [
   { code: "T1503", description: "Medication admin, IV/IO push", rate: "$15-25/visit", payer: "Medicaid FFS" },
 ];
 
-const PORTALS = [
+const PMHNP_CODES = [
+  { code: "90792", description: "Psychiatric diagnostic eval WITH medical services (initial intake)", rate: "~$185", payer: "Medicaid / MCO / Medicare" },
+  { code: "90791", description: "Psychiatric diagnostic eval (no medical services)", rate: "~$165", payer: "Medicaid / MCO" },
+  { code: "99213", description: "Med management — established pt, low complexity (20-29 min)", rate: "~$92", payer: "Medicaid / MCO / Medicare" },
+  { code: "99214", description: "Med management — established pt, moderate (30-39 min)", rate: "~$131", payer: "Medicaid / MCO / Medicare" },
+  { code: "99215", description: "Med management — established pt, high complexity (40-54 min)", rate: "~$184", payer: "Medicaid / MCO / Medicare" },
+  { code: "+90833", description: "Psychotherapy 30 min add-on to E/M", rate: "+$66", payer: "Medicaid / MCO" },
+  { code: "+90836", description: "Psychotherapy 45 min add-on to E/M", rate: "+$87", payer: "Medicaid / MCO" },
+  { code: "+90838", description: "Psychotherapy 60 min add-on to E/M", rate: "+$115", payer: "Medicaid / MCO" },
+  { code: "90832", description: "Psychotherapy 30 min (standalone)", rate: "~$78", payer: "Medicaid / MCO" },
+  { code: "90834", description: "Psychotherapy 45 min (standalone)", rate: "~$104", payer: "Medicaid / MCO" },
+  { code: "90837", description: "Psychotherapy 60 min (standalone)", rate: "~$155", payer: "Medicaid / MCO" },
+  { code: "90839", description: "Psychotherapy for crisis, first 60 min", rate: "~$160", payer: "Medicaid / MCO" },
+  { code: "99441-99443", description: "Telephone E/M (5-30 min)", rate: "$30-95", payer: "Medicaid / MCO" },
+];
   { name: "Ohio PNM (Provider Network Management)", url: "https://ohpnm.omes.maximus.com/OH_PNM_PROD/Account/Login.aspx", description: "Primary enrollment portal for ALL Ohio Medicaid providers (NPs, agencies, individuals)." },
   { name: "Ohio Medicaid (ODM) Provider Page", url: "https://medicaid.ohio.gov/resources-for-providers/enrollment-and-support/enrollment-and-support", description: "Official enrollment instructions, manuals, and provider type lists." },
   { name: "PNM / Next Generation Portal (replaces MITS)", url: "https://ohpnm.omes.maximus.com/OH_PNM_PROD/Account/Login.aspx", description: "FFS claim submission, eligibility checks, prior auth lookups. (MITS retired 2022 — now consolidated into PNM.)" },
