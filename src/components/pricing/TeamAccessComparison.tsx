@@ -5,7 +5,7 @@ import { Check, Minus, User, Users, Building2, ArrowRight, Zap, Star, Rocket } f
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-type TierKey = "starter" | "growth" | "professional" | "agency" | "enterprise";
+type TierKey = "starter" | "professional" | "agency";
 
 const TIERS: Array<{
   key: TierKey;
