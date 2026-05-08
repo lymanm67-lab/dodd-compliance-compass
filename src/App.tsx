@@ -103,6 +103,7 @@ const OTSTrackingPage = lazy(() => import("./pages/OTSTrackingPage"));
 const AgencyFocusModePage = lazy(() => import("./pages/AgencyFocusModePage"));
 const DODDComplianceTrainingPage = lazy(() => import("./pages/DODDComplianceTrainingPage"));
 const DODDTrainingInquiriesPage = lazy(() => import("./pages/DODDTrainingInquiriesPage"));
+const DODDTrainingPortalPage = lazy(() => import("./pages/DODDTrainingPortalPage"));
 
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
@@ -400,6 +401,7 @@ function AnimatedRoutes() {
                 {/* Smart home route */}
                 <Route path="/" element={<SmartHome />} />
                 <Route path="/dodd-compliance-training" element={<DODDComplianceTrainingPage />} />
+                <Route path="/dodd-training/portal" element={<DODDTrainingPortalPage />} />
                 
                 {/* Main compliance features */}
                 <Route path="/site-prep" element={<SitePrepPage />} />
