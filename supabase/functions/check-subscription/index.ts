@@ -14,12 +14,16 @@ const logStep = (step: string, details?: any) => {
 
 // Product IDs mapped to tiers (updated 2026-02-01 with QUARTERLY billing)
 const PRODUCT_TO_TIER: Record<string, string> = {
-  // Quarterly billing products (2026-02-01) - Current pricing
-  "prod_Ttv6bThmrySQyY": "starter",      // $237/quarter ($79/mo equivalent)
-  "prod_Ttv6Png8nsxHtE": "growth",       // $447/quarter ($149/mo equivalent)
-  "prod_Ttv6CVaI73XDWG": "professional", // $747/quarter ($249/mo equivalent)
-  "prod_Ttv6ZnW9Ff9BUz": "agency",       // $1,047/quarter ($349/mo equivalent)
-  "prod_Ttv63LX8HAU0mM": "enterprise",   // $1,797/quarter ($599/mo equivalent)
+  // Current pricing (2026-05-08) - 3-tier structure
+  "prod_UTqfMldk9yY9aX": "starter",      // $447/quarter, $1,430/year ($149/mo equivalent)
+  "prod_UTqmvCPmU0Dc72": "professional", // $1,437/quarter, $4,598/year ($479/mo equivalent)
+  "prod_UTqnlLS31JBiTc": "agency",       // $2,247/quarter, $7,190/year ($749/mo equivalent)
+  // Legacy quarterly products (grandfathered)
+  "prod_Ttv6bThmrySQyY": "starter",      // legacy $327/quarter
+  "prod_Ttv6Png8nsxHtE": "growth",       // legacy $627/quarter
+  "prod_Ttv6CVaI73XDWG": "professional", // legacy $1,047/quarter
+  "prod_Ttv6ZnW9Ff9BUz": "agency",       // legacy $1,467/quarter
+  "prod_Ttv63LX8HAU0mM": "enterprise",   // legacy $2,517/quarter
   // Annual billing products (20% discount) - Updated 2026-02-07
   "prod_TvzWVJ7zrIOV10": "starter",      // $1,046/year
   "prod_TvzW9ohlaiMxs3": "growth",       // $2,006/year
