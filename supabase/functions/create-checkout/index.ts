@@ -20,7 +20,7 @@ const QUARTERLY_PRICE_IDS = {
   growth: "price_1Sw7GMLMtnFcNpvTeB5ieIeX",        // legacy $627/quarter
   professional: "price_1TUuHeKM3bFtsNWNrv43I00b",  // $2,697/quarter (coaching bundled)
   agency: "price_1TUt61KM3bFtsNWNr0QD3j0H",        // $4,197/quarter (coaching bundled)
-  enterprise: "price_1Sw7GPLMtnFcNpvTmLAZ3nYf",    // legacy — Enterprise now via contact form
+  enterprise: "price_1TUuLtKM3bFtsNWNtOmcor86",    // $5,097/quarter
 };
 
 // Annual prices (20% discount)
@@ -29,7 +29,7 @@ const ANNUAL_PRICE_IDS = {
   growth: "price_1Sy7XhLMtnFcNpvTQdId5e8O",        // legacy $2,006/year
   professional: "price_1TUuB9KM3bFtsNWNLTk5FL14",  // $8,630/year (coaching bundled)
   agency: "price_1TUtBWKM3bFtsNWNzlYbpsad",        // $13,430/year (coaching bundled)
-  enterprise: "price_1Sy7XjLMtnFcNpvTqfwTVAGe",    // legacy
+  enterprise: "price_1TUuMwKM3bFtsNWNqcBCPkaP",    // $16,310/year
 };
 
 // Trials disabled — checkout charges immediately

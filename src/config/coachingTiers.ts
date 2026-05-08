@@ -30,7 +30,7 @@ export const COACHING_TIERS: CoachingTier[] = [
     orgSize: "1–5 clients",
     monthlyPrice: 780,
     sixMonthTotal: 4680,
-    priceId: null, // TODO: paste price_xxx for "FocusOS Coaching — Essentials" ($780/mo)
+    priceId: "price_1TUuR4KM3bFtsNWNL5bCIW4u",
     productName: "FocusOS Coaching — Essentials",
     highlights: [
       "1× 1-on-1 coaching call per month (60 min)",
@@ -46,7 +46,7 @@ export const COACHING_TIERS: CoachingTier[] = [
     orgSize: "5–15 clients",
     monthlyPrice: 1040,
     sixMonthTotal: 6240,
-    priceId: null, // TODO: paste price_xxx for "FocusOS Coaching — Growth" ($1,040/mo)
+    priceId: "price_1TUuRqKM3bFtsNWN1YFg3Erx",
     productName: "FocusOS Coaching — Growth",
     highlights: [
       "2× 1-on-1 coaching calls per month (60 min each)",
@@ -62,7 +62,7 @@ export const COACHING_TIERS: CoachingTier[] = [
     orgSize: "15–50 clients",
     monthlyPrice: 1300,
     sixMonthTotal: 7800,
-    priceId: null, // TODO: paste price_xxx for "FocusOS Coaching — Professional" ($1,300/mo)
+    priceId: "price_1TUuSbKM3bFtsNWNXs8jt0JP",
     productName: "FocusOS Coaching — Professional",
     highlights: [
       "Bi-weekly 1-on-1 coaching calls (60 min each)",
@@ -79,7 +79,7 @@ export const COACHING_TIERS: CoachingTier[] = [
     orgSize: "50+ clients",
     monthlyPrice: 1950,
     sixMonthTotal: 11700,
-    priceId: null, // TODO: paste price_xxx for "FocusOS Coaching — Agency+" ($1,950/mo)
+    priceId: "price_1TUuTPKM3bFtsNWNxzmnMj4r",
     productName: "FocusOS Coaching — Agency+",
     highlights: [
       "Weekly 1-on-1 coaching calls (60 min each)",
