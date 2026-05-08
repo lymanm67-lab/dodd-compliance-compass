@@ -162,9 +162,10 @@ export const navCategories: NavCategory[] = [
 
       // 2. Compliance — regulatory foundation
       { href: "/compliance", label: "2.1 Compliance", icon: AlertCircle, iconColor: "text-rose-400", tier: "growth", group: "Compliance" },
-      { href: "/digital-labor", label: "2.2 Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
-      { href: "/site-prep", label: "2.3 Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
-      { href: "/mock-audit", label: "2.4 Mock Audit & Snapshot", icon: Gauge, iconColor: "text-emerald-500", group: "Compliance" },
+      { href: "/dodd-compliance-training", label: "2.2 DODD Training", icon: GraduationCap, iconColor: "text-blue-400", group: "Compliance" },
+      { href: "/digital-labor", label: "2.3 Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
+      { href: "/site-prep", label: "2.4 Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
+      { href: "/mock-audit", label: "2.5 Mock Audit & Snapshot", icon: Gauge, iconColor: "text-emerald-500", group: "Compliance" },
 
       // 3. Finance
       { href: "/billing", label: "3.1 Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Finance" },
