@@ -16,20 +16,20 @@ const logStep = (step: string, details?: any) => {
 // Price IDs for each tier - Updated 2026-02-01 with QUARTERLY billing (prevents churn)
 // Quarterly prices
 const QUARTERLY_PRICE_IDS = {
-  starter: "price_1Sw7GLLMtnFcNpvTxCEP5TKi",       // $237/quarter ($79/mo equivalent)
-  growth: "price_1Sw7GMLMtnFcNpvTeB5ieIeX",        // $447/quarter ($149/mo equivalent)
-  professional: "price_1Sw7GNLMtnFcNpvT4yziiEzu",  // $747/quarter ($249/mo equivalent)
-  agency: "price_1Sw7GOLMtnFcNpvTghvwQ6AA",        // $1,047/quarter ($349/mo equivalent)
-  enterprise: "price_1Sw7GPLMtnFcNpvTmLAZ3nYf",    // $1,797/quarter ($599/mo equivalent)
+  starter: "price_1TUsyDKM3bFtsNWNvRcYvYHZ",       // $447/quarter ($149/mo equivalent)
+  growth: "price_1Sw7GMLMtnFcNpvTeB5ieIeX",        // legacy $627/quarter ($209/mo)
+  professional: "price_1TUt5DKM3bFtsNWNXjjzxYLs",  // $1,437/quarter ($479/mo equivalent)
+  agency: "price_1TUt61KM3bFtsNWNr0QD3j0H",        // $2,247/quarter ($749/mo equivalent)
+  enterprise: "price_1Sw7GPLMtnFcNpvTmLAZ3nYf",    // legacy $2,517/quarter ($839/mo)
 };
 
 // Annual prices (20% discount)
 const ANNUAL_PRICE_IDS = {
-  starter: "price_1Sy7XgLMtnFcNpvTN187Oe8h",       // $1,046/year ($87/mo equivalent)
-  growth: "price_1Sy7XhLMtnFcNpvTQdId5e8O",        // $2,006/year ($167/mo equivalent)
-  professional: "price_1Sy7XiLMtnFcNpvT1THgZKaW",  // $3,350/year ($279/mo equivalent)
-  agency: "price_1Sy7XjLMtnFcNpvTCipWyZWY",        // $4,694/year ($391/mo equivalent)
-  enterprise: "price_1Sy7XjLMtnFcNpvTqfwTVAGe",    // $8,054/year ($671/mo equivalent)
+  starter: "price_1TUtA0KM3bFtsNWNNGwq00lt",       // $1,430/year ($119/mo equivalent)
+  growth: "price_1Sy7XhLMtnFcNpvTQdId5e8O",        // legacy $2,006/year
+  professional: "price_1TUtAnKM3bFtsNWN94uf6a9o",  // $4,598/year ($383/mo equivalent)
+  agency: "price_1TUtBWKM3bFtsNWNzlYbpsad",        // $7,190/year ($599/mo equivalent)
+  enterprise: "price_1Sy7XjLMtnFcNpvTqfwTVAGe",    // legacy $8,054/year
 };
 
 // All tiers are eligible for 15-day free trial (card required upfront, charged after trial)
