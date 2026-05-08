@@ -20,7 +20,7 @@ const TIERS: Array<{
   {
     key: "starter",
     name: "Starter",
-    tagline: "Solo provider (<5 clients)",
+    tagline: "Solo provider (<4 clients)",
     seats: "1 user",
     icon: Zap,
     gradient: "from-slate-500 to-slate-700",
