@@ -591,10 +591,6 @@ export function PricingSection() {
 
         {/* Lightweight links: Free tier + Enterprise — keep them out of the main 3-card decision */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          <Link to="/auth" className="underline-offset-2 hover:underline hover:text-foreground">
-            Just exploring? Start with our Free tier →
-          </Link>
-          <span className="hidden sm:inline text-border">|</span>
           <button onClick={scrollToContact} className="underline-offset-2 hover:underline hover:text-foreground">
             50+ clients or multi-site? Talk to us about Enterprise →
           </button>
