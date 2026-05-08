@@ -336,7 +336,7 @@ export function PricingSection() {
             Choose Your Compliance Plan
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-            Cancel anytime. No long-term contracts.
+            6-month minimum commitment, then cancel anytime month-to-month.
           </p>
           
           {/* Seat pricing note */}
@@ -650,7 +650,7 @@ export function PricingSection() {
 
         <div className="mt-8 text-center space-y-2">
           <p className="text-sm text-foreground">
-            Cancel anytime. No long-term contracts.
+            6-month minimum commitment, then month-to-month — cancel anytime with 30 days notice.
           </p>
           <p className="text-sm text-foreground">
             All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>20% with annual billing</strong>.
