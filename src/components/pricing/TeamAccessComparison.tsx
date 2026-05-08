@@ -24,16 +24,7 @@ const TIERS: Array<{
     seats: "1 user",
     icon: Zap,
     gradient: "from-slate-500 to-slate-700",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
-  },
-  {
-    key: "growth",
-    name: "Growth",
-    tagline: "Small agency (5–15 clients)",
-    seats: "1 user",
-    icon: Star,
-    gradient: "from-amber-500 to-orange-600",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
+    cta: { label: "Get Started", to: "/pricing#pricing-cards" },
   },
   {
     key: "professional",
@@ -43,7 +34,7 @@ const TIERS: Array<{
     icon: Rocket,
     gradient: "from-blue-500 to-indigo-600",
     badge: "Most Popular",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
+    cta: { label: "Get Started", to: "/pricing#pricing-cards" },
   },
   {
     key: "agency",
@@ -52,16 +43,7 @@ const TIERS: Array<{
     seats: "5 users included",
     icon: Users,
     gradient: "from-cyan-500 to-blue-600",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
-  },
-  {
-    key: "enterprise",
-    name: "Enterprise",
-    tagline: "Multi-location (100+ clients)",
-    seats: "Unlimited users",
-    icon: Building2,
-    gradient: "from-emerald-500 to-teal-600",
-    cta: { label: "Talk to Sales", to: "/contact" },
+    cta: { label: "Get Started", to: "/pricing#pricing-cards" },
   },
 ];
 
