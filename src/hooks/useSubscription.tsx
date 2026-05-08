@@ -223,8 +223,8 @@ export const SUBSCRIPTION_TIERS: Record<string, {
     priceId: "price_1TUsyDKM3bFtsNWNvRcYvYHZ",
     annualPriceId: "price_1TUtA0KM3bFtsNWNNGwq00lt",
     productId: "prod_UTqfMldk9yY9aX",
-    tagline: "Solo providers (<5 clients)",
-    clientRange: "1-5 clients",
+    tagline: "Solo providers (<4 clients)",
+    clientRange: "<4 clients",
     trialDays: 15,
     features: [
       "Operations Assessment",
@@ -266,8 +266,8 @@ export const SUBSCRIPTION_TIERS: Record<string, {
     priceId: "price_1TUt5DKM3bFtsNWNXjjzxYLs",
     annualPriceId: "price_1TUtAnKM3bFtsNWN94uf6a9o",
     productId: "prod_UTqmvCPmU0Dc72",
-    tagline: "Mid-size agencies (15-50 clients)",
-    clientRange: "15-50 clients",
+    tagline: "Mid-size agencies (5-15 clients)",
+    clientRange: "5-15 clients",
     trialDays: 15,
     features: [
       "Everything in Starter",
@@ -296,8 +296,8 @@ export const SUBSCRIPTION_TIERS: Record<string, {
     priceId: "price_1TUt61KM3bFtsNWNr0QD3j0H",
     annualPriceId: "price_1TUtBWKM3bFtsNWNzlYbpsad",
     productId: "prod_UTqnlLS31JBiTc",
-    tagline: "Large agencies (50-100 clients)",
-    clientRange: "50-100 clients",
+    tagline: "Large agencies (15-30 clients)",
+    clientRange: "15-30 clients",
     trialDays: 15,
     features: [
       "Everything in Professional",
@@ -321,8 +321,8 @@ export const SUBSCRIPTION_TIERS: Record<string, {
     priceId: "price_1Sw7GPLMtnFcNpvTmLAZ3nYf",
     annualPriceId: "price_1Sy7XjLMtnFcNpvTqfwTVAGe",
     productId: "prod_Ttv63LX8HAU0mM",
-    tagline: "Multi-location (100+ clients)",
-    clientRange: "100+ clients",
+    tagline: "Multi-location (30+ clients)",
+    clientRange: "30+ clients",
     trialDays: 15,
     features: [
       "Everything in Agency",
