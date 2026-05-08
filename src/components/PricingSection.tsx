@@ -589,11 +589,63 @@ export function PricingSection() {
           );
         })()}
 
-        {/* Lightweight links: Free tier + Enterprise — keep them out of the main 3-card decision */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          <button onClick={scrollToContact} className="underline-offset-2 hover:underline hover:text-foreground">
-            50+ clients or multi-site? Talk to us about Enterprise →
-          </button>
+        {/* Free tier + Enterprise — kept out of the main 3-card decision */}
+        <div className="mt-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Free tier card */}
+          <Card className="border-dashed border-border/70 bg-muted/20">
+            <CardContent className="p-5">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center shrink-0">
+                  <Zap className="h-4 w-4 text-muted-foreground" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="font-semibold text-foreground">Free Tier</h3>
+                    <Badge variant="outline" className="text-[10px]">$0</Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground mb-2">
+                    Very limited — try-before-you-buy. Most agencies outgrow it in week 1.
+                  </p>
+                  <p className="text-xs text-foreground">
+                    Includes: 2 FocusOS Snapshots/year, MUI Reporting Guide, Waiver Comparison, LifeCourse Framework, Paperwork Playbook, Billable Services Guide.
+                  </p>
+                  <Link
+                    to="/auth?mode=signup"
+                    className="inline-flex items-center gap-1 mt-3 text-xs font-medium text-primary hover:underline"
+                  >
+                    Start free <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Enterprise contact card */}
+          <Card className="border-2 border-primary/30 bg-primary/5">
+            <CardContent className="p-5">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                  <Crown className="h-4 w-4 text-[hsl(var(--gold-500))]" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3 className="font-semibold text-foreground">Enterprise</h3>
+                    <Badge className="text-[10px] bg-primary/10 text-primary border-primary/20" variant="outline">Custom</Badge>
+                  </div>
+                  <p className="text-xs text-muted-foreground mb-2">
+                    For 50+ clients, multi-site, or multi-state agencies. Unlimited seats, white-label, API access, SOC 2, dedicated success manager.
+                  </p>
+                  <Button
+                    onClick={scrollToContact}
+                    size="sm"
+                    className="mt-2 gap-1.5"
+                  >
+                    Contact our office <ArrowRight className="h-3 w-3" />
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="mt-8 text-center space-y-2">
