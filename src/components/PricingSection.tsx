@@ -341,7 +341,7 @@ export function PricingSection() {
           
           {/* Seat pricing note */}
           <p className="text-sm text-foreground max-w-2xl mx-auto mb-8 bg-muted/50 rounded-lg px-4 py-2 inline-block">
-            <strong>Team Management:</strong> Agency & Enterprise include 5 seats. Additional seats: <strong>$25/seat/month</strong>
+            <strong>Team Management:</strong> Agency & Enterprise include 5 seats. Additional seats: <strong>$50/seat/month</strong>
           </p>
           
           {isConsultingClient && (
