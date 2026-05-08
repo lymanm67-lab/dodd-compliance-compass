@@ -306,6 +306,16 @@ export default function DODDTrainingPortalPage() {
         </Card>
       ) : (
         <div className="space-y-6">
+          <div className="rounded-lg border-2 border-amber-500/40 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+            <p className="font-medium mb-1">Training responsibility notice</p>
+            <p>
+              Focused Driven Compliance, LLC provides agency-paid training, consulting, and
+              readiness support. We are not DODD, a county board, legal counsel, or a Medicaid
+              billing authority. <strong>Provider agencies remain responsible</strong> for
+              confirming whether any training delivered through this portal meets applicable
+              Ohio DODD, county board, Medicaid, payer, and internal policy requirements.
+            </p>
+          </div>
           {activeAgency && (
             <Card>
               <CardContent className="p-4 flex flex-wrap gap-4 items-center">
