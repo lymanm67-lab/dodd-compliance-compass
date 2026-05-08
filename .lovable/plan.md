@@ -1,126 +1,127 @@
-# Phase 1: Visual Consistency Foundation
 
-Lock in the building blocks so every future page looks like the same product. No mass-migration of existing pages — we only add the primitives now and adopt them when pages are next touched.
+# Agency-Paid DODD Compliance Training — Build Plan
 
-## Current state (verified)
+Heads up: this is a large build. Toggling **Plan Mode** before approving keeps credit usage predictable. Below is the full scope broken into 3 shippable phases so we can pause/adjust between phases instead of building blind.
 
-- `src/lib/colorMap.ts` exists but only has 10 raw color keys (`green`, `blue`, etc.) tuned for **dark** themes (e.g. `text-green-400`, `bg-green-500/5`). It has no concept of phases (start/operate/hire/sustain/exit) and no light-theme tokens.
-- `src/components/PageTemplate.tsx` exists with a basic header but is only used in a few pages. Most pages roll their own header markup with inconsistent icon sizes, gradients, and spacing.
-- shadcn `Card` has no variants — every page hand-rolls `className="border-dashed bg-gradient-to-br ..."`.
+---
 
-## What we're building
+## Phase 1 — Public Landing Page (`/dodd-compliance-training`)
 
-### 1. New file: `src/lib/phaseTheme.ts`
+Single SEO-optimized marketing page covering all 16 content sections you provided.
 
-Single source of truth mapping every "phase" / domain to a consistent token bundle.
+Sections built:
+1. Hero (headline, subheadline, dual CTA, Dr. Lyman trust line)
+2. Problem (7 pain points)
+3. Solution
+4. Service cards (6 services with icons + CTAs that scroll to lead form)
+5. Three-step process (Assess → Train → Implement)
+6. Who this IS for (checkmarks)
+7. Who this is NOT for
+8. Deliverables
+9. Certificate disclaimer
+10. Pricing (3 tiers, no Stripe yet — CTAs scroll to form)
+11. Lead capture form (all 13 fields, posts to existing `consultation-request` edge function)
+12. Final CTA section
+13. Persistent compliance disclaimer banner repeated near hero, after services, and in footer of page
 
-Phase keys: `start`, `operate`, `hire`, `sustain`, `exit`, `learn`, `compliance`, `billing`, `growth`, `neutral`.
+Design:
+- Deep navy + gold + white using existing semantic tokens (no hardcoded colors)
+- Uses `<PageHeader />`, `getPhaseTheme()`, `<Card variant>`, `colorMap` per project memory
+- `framer-motion` section reveals
+- `useAutoSEO` for title/description/canonical + JSON-LD Service schema
+- Public route, no auth required, registered in `App.tsx` via `ConditionalLayout`
 
-Each entry returns:
+Files:
+- `src/pages/DODDComplianceTrainingPage.tsx` (main page)
+- `src/components/dodd-training/` — `HeroSection`, `ServiceCards`, `PricingCards`, `LeadCaptureForm`, `ComplianceDisclaimer` (split for readability)
+- `src/App.tsx` — add lazy route
+- `public/sitemap-main.xml` — add URL
 
-```text
-{
-  accent:     "text-emerald-500",          // icon + accent color
-  iconBg:     "bg-emerald-500/10",         // icon chip background
-  border:     "border-emerald-500/20",     // card border
-  bgSubtle:   "bg-emerald-500/5",          // card subtle bg
-  gradient:   "from-emerald-500/10 via-background to-background",
-  badge:      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-}
-```
+Lead form: extends existing `consultation-request` edge function payload via `metadata` jsonb (no new edge function, no schema change). All 13 fields submitted; `source: "dodd_training"` for filtering.
 
-Helper export: `getPhaseTheme(phase: PhaseKey)` returns the bundle (with `neutral` fallback).
+---
 
-This sits alongside `colorMap.ts` (we don't break existing usage). New code uses `phaseTheme`.
+## Phase 2 — Admin Inquiry Dashboard
 
-### 2. New file: `src/components/PageHeader.tsx`
+Admin-only page at `/admin/dodd-training-inquiries` (gated with `<RoleGate allowed={["admin"]}>`).
 
-Standardized page top. Replaces the 5 different header patterns currently in use.
+Features:
+- Table of all inquiries where `source = 'dodd_training'`
+- Status pipeline tags: New Inquiry → Consultation Scheduled → Proposal Sent → Training Scheduled → Training Completed → Certificate Issued → Follow-Up Needed → Converted to Monthly Support → Closed
+- Inline status update, notes field, follow-up date
+- Filter by status, search by agency name
+- Tracks: agency, contact, service requested, consultation status, proposal status, training date/type, # participants, payment status, certificate issued, follow-up needed, FocusOS onboarding status, notes, signed agreement status
 
-Props:
+Schema (one migration):
+- `dodd_training_inquiries` table with all admin tracking columns + FK link to original `consultation_requests` row
+- Storage bucket `dodd-training-docs` (private) for uploaded proposals/agreements/certificates
+- RLS: admin-only read/write via `has_role(auth.uid(), 'admin')`
+- Length validation trigger per project memory
 
-```text
-{
-  title:        string;
-  subtitle?:    string;
-  icon?:        LucideIcon;
-  phase?:       PhaseKey;          // drives icon chip color
-  badge?:       ReactNode;         // small status pill, top-right of title
-  actions?:     ReactNode;         // CTA slot (right side)
-  breadcrumbs?: ReactNode;         // optional crumb row above title
-  className?:   string;
-}
-```
+Files:
+- migration (new table + bucket + RLS + trigger)
+- `src/pages/admin/DODDTrainingInquiriesPage.tsx`
+- `src/components/dodd-training/admin/InquiryTable.tsx`, `InquiryDetailDrawer.tsx`, `StatusPill.tsx`
+- `src/App.tsx` route
 
-Layout:
-- Icon chip (gradient bg from `phaseTheme`) + title + subtitle on left
-- Actions slot on right (wraps to new line on mobile)
-- Icon size locked to `h-6 w-6` (header tier)
-- Title: `text-2xl md:text-3xl font-bold tracking-tight`
-- Subtitle: `text-sm md:text-base text-muted-foreground max-w-2xl`
+---
 
-### 3. Extend `src/components/ui/card.tsx` with variants
+## Phase 3 — Agency Client Portal
 
-Add a `variant` prop via `cva`. Existing `<Card>` calls without `variant` keep working unchanged (default behavior identical to today).
+Agency-scoped portal at `/dodd-training/portal` (auth-required).
 
-Variants:
-- `default` — what we have today (no change)
-- `feature` — gradient subtle bg + colored border, for highlight/CTA cards
-- `dashed` — dashed border + tinted bg, for "Browse / Add more" prompts
-- `phase` — accepts a `phase` prop, applies `phaseTheme` border + bgSubtle
+Features per agency:
+- Scheduled trainings list
+- Training materials (download)
+- Certificates (download)
+- Attendance records
+- Compliance checklists
+- Assigned action items (mark complete)
+- FocusOS onboarding step tracker
+- Uploaded documents
+- Monthly support notes
+- Next meeting date
 
-Implementation: `cardVariants` cva with these 4 options. Card component reads `variant` and `phase` props, composes className. Backwards compatible.
+Schema (one migration):
+- `dodd_training_agencies` (id, owner_user_id, agency_name, …) — membership of portal
+- `dodd_training_sessions` (agency_id, title, scheduled_at, type, materials_path, certificate_path, attendance_json)
+- `dodd_training_action_items` (agency_id, title, due_date, completed_at, assigned_to)
+- `dodd_training_onboarding_steps` (agency_id, step_key, status, completed_at)
+- `dodd_training_documents` (agency_id, name, storage_path, uploaded_by)
+- `dodd_training_notes` (agency_id, body, author_user_id, visible_to_agency bool)
+- RLS: agency members can SELECT only rows where `agency_id` matches one they belong to (via `dodd_training_agency_members` join + security-definer helper to avoid recursion); admins full access
+- Reuses `dodd-training-docs` bucket with per-agency folder pathing
 
-### 4. Icon size convention (documentation only)
+Files:
+- migration (5 tables + members table + helper function + RLS + bucket policies)
+- `src/pages/dodd-training/PortalDashboardPage.tsx`
+- `src/components/dodd-training/portal/` — `SessionsList`, `ActionItems`, `DocumentsList`, `OnboardingTracker`, `NotesFeed`
+- `src/hooks/useDODDTrainingPortal.ts`
+- `src/App.tsx` route gated by auth
 
-Add a short comment block at top of `phaseTheme.ts` documenting the 3-tier icon scale:
-- `h-4 w-4` — inline / table / button icons
-- `h-5 w-5` — card body icons, list items
-- `h-6 w-6` — page header icons
+---
 
-No code enforcement yet — we'll lint via review when touching pages.
+## Compliance disclaimer
 
-### 5. Update memory
+The exact disclaimer text you provided will appear in:
+- A persistent strip directly under the hero
+- A standalone box right above the lead form
+- The certificate disclaimer section (verbatim)
+- Footer of the landing page
+- Inside the agency portal header
 
-Add memory file `mem://style/visual-consistency-primitives` describing the new primitives so future sessions reach for them automatically. Update index.
+---
 
-## Files touched
+## What's intentionally NOT in this build
 
-```text
-NEW   src/lib/phaseTheme.ts                              ~80 LOC
-NEW   src/components/PageHeader.tsx                      ~70 LOC
-EDIT  src/components/ui/card.tsx                         +cva variants, ~30 LOC delta
-NEW   mem://style/visual-consistency-primitives          memory file
-EDIT  mem://index.md                                     add reference line
-```
+- No Stripe checkout on pricing cards (CTAs scroll to lead form). Add later if you want one-click purchase.
+- No automated certificate PDF generator. Phase 2 admin can mark "Certificate Issued" and upload a file. Generator can be a follow-up.
+- No email automations beyond what `consultation-request` already does. Can wire transactional emails later.
 
-5 file changes total. Zero existing pages modified — pure additive.
+---
 
-## What this does NOT do (intentional)
+## Recommended order
 
-- No mass migration of existing pages (Phase 2, deferred to natural edits).
-- No removal of `colorMap.ts` (kept for backward compat with cards already using it).
-- No theme/palette changes — works with all 7 existing palettes.
-- No font, spacing, or layout overhauls.
+I'll build **Phase 1 first**, hand it to you to review, then proceed to Phase 2 and Phase 3 only after you confirm Phase 1 looks right. This keeps credit spend tight and lets you redirect if the visual direction needs tweaks.
 
-## Acceptance check
-
-After build, you should be able to write a brand-new page in ~10 lines:
-
-```tsx
-<PageHeader
-  title="Compliance Hub"
-  subtitle="Track audits, citations, and remediation."
-  icon={ShieldCheck}
-  phase="compliance"
-  actions={<Button>New audit</Button>}
-/>
-<Card variant="feature" phase="compliance">...</Card>
-<Card variant="dashed">...</Card>
-```
-
-…and it will visually match every other page using the primitives.
-
-## Risk
-
-Low. Additive changes only. Existing `<Card>` calls untouched. `colorMap` untouched. No route or data changes.
+Reply **"go"** to start Phase 1, or tell me to adjust scope first.
