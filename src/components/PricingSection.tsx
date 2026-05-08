@@ -248,8 +248,9 @@ export function PricingSection() {
   const FOUNDING_COUPON_ID = "ERx1cC4i";
 
   const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
-  // Show all 5 tiers in display order: Starter, Growth, Professional (center), Agency, Enterprise
-  const DISPLAY_ORDER = ["starter", "growth", "professional", "agency", "enterprise"];
+  // Show 3 focused tiers: Starter (entry), Professional (anchor — Most Popular), Agency (premium).
+  // Growth + Enterprise are intentionally hidden — Growth folds into Starter→Professional, Enterprise = Contact Us link below.
+  const DISPLAY_ORDER = ["starter", "professional", "agency"];
   const tiers = DISPLAY_ORDER.filter(key => key in SUBSCRIPTION_TIERS).map(key => [key, SUBSCRIPTION_TIERS[key]] as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]);
 
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
@@ -577,7 +578,7 @@ export function PricingSection() {
           return (
             <motion.div 
               id="pricing-cards"
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 max-w-[1400px] mx-auto items-stretch"
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto items-stretch"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -588,24 +589,16 @@ export function PricingSection() {
           );
         })()}
 
-        {/* Need more? CTA */}
-        <motion.div
-          className="mt-10 text-center bg-muted/50 rounded-xl p-6 max-w-2xl mx-auto border border-border/50"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Building2 className="h-5 w-5 text-primary" />
-            <h3 className="font-display font-bold text-foreground">Need a Custom Solution?</h3>
-          </div>
-          <p className="text-sm text-foreground mb-4">
-            Have unique requirements? We offer custom onboarding, dedicated support, and tailored configurations for large organizations.
-          </p>
-          <Button variant="outline" className="gap-2" onClick={scrollToContact}>
-            Contact Us <ArrowRight className="h-4 w-4" />
-          </Button>
-        </motion.div>
+        {/* Lightweight links: Free tier + Enterprise — keep them out of the main 3-card decision */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <Link to="/auth" className="underline-offset-2 hover:underline hover:text-foreground">
+            Just exploring? Start with our Free tier →
+          </Link>
+          <span className="hidden sm:inline text-border">|</span>
+          <button onClick={scrollToContact} className="underline-offset-2 hover:underline hover:text-foreground">
+            50+ clients or multi-site? Talk to us about Enterprise →
+          </button>
+        </div>
 
         <div className="mt-8 text-center space-y-2">
           <p className="text-sm text-foreground">
@@ -618,8 +611,6 @@ export function PricingSection() {
             🎁 <strong>Enterprise access FREE</strong> with any 6-month consultation package!
           </p>
         </div>
-
-        <ROICalculator />
       </div>
     </section>
   );
