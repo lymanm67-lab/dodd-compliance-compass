@@ -54,59 +54,41 @@ const ROWS: Row[] = [
     feature: "User seats included",
     values: {
       starter: "1 user",
-      growth: "1 user",
       professional: "3 users",
       agency: "5 users",
-      enterprise: "Unlimited",
-    },
+    } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Additional seats",
     values: {
       starter: "$25 / seat / mo",
-      growth: "$25 / seat / mo",
       professional: "$25 / seat / mo",
       agency: "$25 / seat / mo",
-      enterprise: "Volume pricing",
-    },
+    } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Role-based access (Owner, QA Lead, DSP, Admin)",
-    values: { starter: false, growth: true, professional: true, agency: true, enterprise: true },
+    values: { starter: false, professional: true, agency: true } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Per-user audit logs",
-    values: { starter: false, growth: false, professional: true, agency: true, enterprise: true },
-  },
-  {
-    feature: "Multi-location / multi-agency",
-    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
-  },
-  {
-    feature: "Single Sign-On (SSO / SAML)",
-    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
+    values: { starter: false, professional: true, agency: true } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Signed Business Associate Agreement (BAA)",
     values: {
       starter: "On request",
-      growth: "On request",
       professional: "Included",
       agency: "Included",
-      enterprise: "Pre-negotiated",
-    },
+    } as Record<TierKey, boolean | string>,
   },
   {
     feature: "SOC 2 Type II report access",
-    values: { starter: false, growth: false, professional: false, agency: true, enterprise: true },
-  },
-  {
-    feature: "Dedicated onboarding & CSM",
-    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
+    values: { starter: false, professional: false, agency: true } as Record<TierKey, boolean | string>,
   },
   {
     feature: "County board / MCO partner portal",
-    values: { starter: false, growth: false, professional: true, agency: true, enterprise: true },
+    values: { starter: false, professional: true, agency: true } as Record<TierKey, boolean | string>,
   },
 ];
 
