@@ -401,6 +401,7 @@ function AnimatedRoutes() {
                 {/* Smart home route */}
                 <Route path="/" element={<SmartHome />} />
                 <Route path="/dodd-compliance-training" element={<DODDComplianceTrainingPage />} />
+                <Route path="/dodd-training/portal" element={<DODDTrainingPortalPage />} />
                 
                 {/* Main compliance features */}
                 <Route path="/site-prep" element={<SitePrepPage />} />
