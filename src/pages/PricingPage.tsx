@@ -127,51 +127,51 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* 1. Problem/Solution — Why FocusOS */}
-        <ComparisonSection />
-        
-        {/* 2. Social Proof — How we stack up */}
-        <CompetitiveComparison />
-        
-        {/* 3. Founding Member Urgency — Act now (prime before pricing) */}
-        <FoundingMemberBonuses />
-        
-        {/* 4. Pricing Cards — Make your choice */}
-        <div className="flex justify-center mb-4">
-          <HIPAATrustBadge />
-        </div>
-        <PricingSection />
+        {/* 1. Pricing Cards — lead with the offer */}
+        <section className="pt-4">
+          <div className="container px-4 max-w-6xl mx-auto flex justify-center mb-4">
+            <HIPAATrustBadge />
+          </div>
+          <PricingSection />
+        </section>
 
-        {/* 4b. App Alone vs. App + Coaching — directly under the tier grid */}
-        <ConsultationValueComparison />
-
-        {/* 4c. Coaching Tiers — $600/$800/$1000/$1500 per month, 6-mo min */}
-        <CoachingTiersSection />
-
-        {/* 4d. Vendor Partner Network — clarify what "networking" actually means */}
-        <VendorPartnersCallout />
-
-        {/* 4e. Team Access Comparison — multi-team / multi-site decision aid */}
-        <TeamAccessComparison />
-
-        {/* 6. ROI Justification */}
-        <section className="py-10 bg-background">
+        {/* 2. ROI Calculator — justify the price you just showed (open, not collapsed) */}
+        <section className="py-12 bg-muted/30 border-y border-border/50">
           <div className="container px-4 max-w-5xl mx-auto">
-            <CollapsiblePageSection
-              title="ROI Calculator"
-              description="See how much time and money FocusOS saves your agency"
-              icon={<BarChart3 className="w-5 h-5 md:w-6 md:h-6 text-primary" />}
-            >
-              <div className="container px-4 max-w-5xl mx-auto">
-                <PricingCalculator />
-              </div>
-            </CollapsiblePageSection>
+            <div className="text-center mb-6">
+              <Badge variant="secondary" className="mb-3">
+                <BarChart3 className="h-3 w-3 mr-1" />
+                ROI Calculator
+              </Badge>
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
+                See What FocusOS Saves Your Agency
+              </h2>
+              <p className="text-muted-foreground">Most agencies recover their subscription in the first month.</p>
+            </div>
+            <PricingCalculator />
           </div>
         </section>
 
-        {/* 7. Detailed Features — Due diligence */}
+        {/* 3. App Alone vs App + Coaching — bridge into coaching */}
+        <ConsultationValueComparison />
+
+        {/* 4. Coaching Tiers — $600 / $800 / $1,000 / $1,500 */}
+        <CoachingTiersSection />
+
+        {/* 5. Founding Member Urgency — AFTER value + price has landed */}
+        <FoundingMemberBonuses />
+
+        {/* 6. Why teams switch — combined social proof / competitive context */}
+        <ComparisonSection />
+        <CompetitiveComparison />
+
+        {/* 7. What else you get — partners + team access */}
+        <VendorPartnersCallout />
+        <TeamAccessComparison />
+
+        {/* 8. Due diligence drawers — Full features + County Boards */}
         <section className="py-10 bg-muted/30">
-          <div className="container px-4 max-w-7xl mx-auto">
+          <div className="container px-4 max-w-7xl mx-auto space-y-4">
             <CollapsiblePageSection
               title="Full Feature Comparison"
               description="See exactly what's included in every plan"
@@ -179,12 +179,7 @@ export default function PricingPage() {
             >
               <FeatureComparisonTable />
             </CollapsiblePageSection>
-          </div>
-        </section>
 
-        {/* 8. County Boards Comparison */}
-        <section className="py-10 bg-background">
-          <div className="container px-4 max-w-6xl mx-auto">
             <CollapsiblePageSection
               title="County Boards Comparison"
               description="Compare features across Ohio's 88 County Boards of DD"
@@ -194,8 +189,35 @@ export default function PricingPage() {
             </CollapsiblePageSection>
           </div>
         </section>
-        
-        {/* 9. Final CTA */}
+
+        {/* 9. FAQ — visible, not just SEO schema */}
+        <section className="py-12 bg-background">
+          <div className="container px-4 max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <Badge variant="secondary" className="mb-3">
+                <HelpCircle className="h-3 w-3 mr-1" />
+                Frequently Asked Questions
+              </Badge>
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+                Questions before you subscribe
+              </h2>
+            </div>
+            <Accordion type="single" collapsible className="w-full">
+              {pricingFAQs.map((faq, i) => (
+                <AccordionItem key={i} value={`faq-${i}`}>
+                  <AccordionTrigger className="text-left text-foreground font-semibold">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
+        {/* 10. Final CTA */}
         <ContactSection />
       </main>
     </div>
