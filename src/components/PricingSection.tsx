@@ -633,7 +633,7 @@ export function PricingSection() {
                     <Badge className="text-[10px] bg-primary/10 text-primary border-primary/20" variant="outline">Custom</Badge>
                   </div>
                   <p className="text-xs text-muted-foreground mb-2">
-                    For 50+ clients, multi-site, or multi-state agencies. Unlimited seats, white-label, API access, SOC 2, dedicated success manager.
+                    For 30+ clients, multi-site, or multi-state agencies. Unlimited seats, white-label, API access, SOC 2, dedicated success manager.
                   </p>
                   <Button
                     onClick={scrollToContact}
