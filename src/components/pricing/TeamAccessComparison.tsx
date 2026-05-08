@@ -5,7 +5,7 @@ import { Check, Minus, User, Users, Building2, ArrowRight, Zap, Star, Rocket } f
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-type TierKey = "starter" | "growth" | "professional" | "agency" | "enterprise";
+type TierKey = "starter" | "professional" | "agency";
 
 const TIERS: Array<{
   key: TierKey;
@@ -24,16 +24,7 @@ const TIERS: Array<{
     seats: "1 user",
     icon: Zap,
     gradient: "from-slate-500 to-slate-700",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
-  },
-  {
-    key: "growth",
-    name: "Growth",
-    tagline: "Small agency (5–15 clients)",
-    seats: "1 user",
-    icon: Star,
-    gradient: "from-amber-500 to-orange-600",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
+    cta: { label: "Get Started", to: "/pricing#pricing-cards" },
   },
   {
     key: "professional",
@@ -43,7 +34,7 @@ const TIERS: Array<{
     icon: Rocket,
     gradient: "from-blue-500 to-indigo-600",
     badge: "Most Popular",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
+    cta: { label: "Get Started", to: "/pricing#pricing-cards" },
   },
   {
     key: "agency",
@@ -52,16 +43,7 @@ const TIERS: Array<{
     seats: "5 users included",
     icon: Users,
     gradient: "from-cyan-500 to-blue-600",
-    cta: { label: "Start Trial", to: "/pricing#pricing-cards" },
-  },
-  {
-    key: "enterprise",
-    name: "Enterprise",
-    tagline: "Multi-location (100+ clients)",
-    seats: "Unlimited users",
-    icon: Building2,
-    gradient: "from-emerald-500 to-teal-600",
-    cta: { label: "Talk to Sales", to: "/contact" },
+    cta: { label: "Get Started", to: "/pricing#pricing-cards" },
   },
 ];
 
@@ -72,59 +54,41 @@ const ROWS: Row[] = [
     feature: "User seats included",
     values: {
       starter: "1 user",
-      growth: "1 user",
       professional: "3 users",
       agency: "5 users",
-      enterprise: "Unlimited",
-    },
+    } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Additional seats",
     values: {
       starter: "$25 / seat / mo",
-      growth: "$25 / seat / mo",
       professional: "$25 / seat / mo",
       agency: "$25 / seat / mo",
-      enterprise: "Volume pricing",
-    },
+    } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Role-based access (Owner, QA Lead, DSP, Admin)",
-    values: { starter: false, growth: true, professional: true, agency: true, enterprise: true },
+    values: { starter: false, professional: true, agency: true } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Per-user audit logs",
-    values: { starter: false, growth: false, professional: true, agency: true, enterprise: true },
-  },
-  {
-    feature: "Multi-location / multi-agency",
-    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
-  },
-  {
-    feature: "Single Sign-On (SSO / SAML)",
-    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
+    values: { starter: false, professional: true, agency: true } as Record<TierKey, boolean | string>,
   },
   {
     feature: "Signed Business Associate Agreement (BAA)",
     values: {
       starter: "On request",
-      growth: "On request",
       professional: "Included",
       agency: "Included",
-      enterprise: "Pre-negotiated",
-    },
+    } as Record<TierKey, boolean | string>,
   },
   {
     feature: "SOC 2 Type II report access",
-    values: { starter: false, growth: false, professional: false, agency: true, enterprise: true },
-  },
-  {
-    feature: "Dedicated onboarding & CSM",
-    values: { starter: false, growth: false, professional: false, agency: false, enterprise: true },
+    values: { starter: false, professional: false, agency: true } as Record<TierKey, boolean | string>,
   },
   {
     feature: "County board / MCO partner portal",
-    values: { starter: false, growth: false, professional: true, agency: true, enterprise: true },
+    values: { starter: false, professional: true, agency: true } as Record<TierKey, boolean | string>,
   },
 ];
 
@@ -172,7 +136,7 @@ export function TeamAccessComparison() {
         </motion.div>
 
         {/* Tier headers (mobile: stacked summary cards; desktop: 5-column row) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 max-w-5xl mx-auto">
           {TIERS.map((tier, i) => (
             <motion.div
               key={tier.key}
