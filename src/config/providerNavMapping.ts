@@ -9,6 +9,7 @@ import type { ProviderTypeId } from "@/constants/providerTypes";
 
 // Routes that ALL provider types see — no filtering needed
 export const UNIVERSAL_ROUTES = new Set([
+  "/dodd-compliance-training",
   "/command-center",
   "/welcome",
   "/snapshot",
