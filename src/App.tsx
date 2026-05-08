@@ -102,6 +102,7 @@ const ClientAcquisitionPage = lazy(() => import("./pages/ClientAcquisition"));
 const OTSTrackingPage = lazy(() => import("./pages/OTSTrackingPage"));
 const AgencyFocusModePage = lazy(() => import("./pages/AgencyFocusModePage"));
 const DODDComplianceTrainingPage = lazy(() => import("./pages/DODDComplianceTrainingPage"));
+const DODDTrainingInquiriesPage = lazy(() => import("./pages/DODDTrainingInquiriesPage"));
 
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
