@@ -277,6 +277,9 @@ export const SUBSCRIPTION_TIERS: Record<string, {
       "Full Audit Scenarios",
       "PDF/Print Exports",
       "Basic HR Hub",
+      "Weekly Group Coaching (Office Hours, recorded)",
+      "Private Provider Community Access",
+      "On-Demand Coaching Library",
     ],
     popular: true,
   },
@@ -301,6 +304,8 @@ export const SUBSCRIPTION_TIERS: Record<string, {
       "Full HR Hub Access",
       "Vendor Partner Network (Payroll, MCO, Insurance, Lending)",
       "Audit Readiness History",
+      "Monthly 1:1 Strategy Call (30 min)",
+      "Priority Slack/DM Support",
     ],
   },
   enterprise: {
