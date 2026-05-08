@@ -445,7 +445,7 @@ export function PricingSection() {
                         <Users className="h-3 w-3" />
                         {TIER_SEATS[key]}
                         {key !== "enterprise" && (
-                          <span className="text-muted-foreground font-normal">· +$25/seat/mo</span>
+                          <span className="text-muted-foreground font-normal">· +$50/seat/mo</span>
                         )}
                       </div>
                     )}
