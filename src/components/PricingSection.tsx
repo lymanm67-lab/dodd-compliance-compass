@@ -52,7 +52,7 @@ const FEATURE_EXPLANATIONS: Record<string, string> = {
   "API Access": "REST API + webhooks to push data into your data warehouse, BI tools, or custom apps.",
 };
 
-// Seats included per tier (additional seats: $25/seat/month).
+// Seats included per tier (additional seats: $50/seat/month).
 const TIER_SEATS: Record<string, string> = {
   starter: "1 user",
   growth: "1 user",
