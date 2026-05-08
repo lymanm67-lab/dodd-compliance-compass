@@ -12,7 +12,7 @@ import { CompetitiveComparison } from "@/components/CompetitiveComparison";
 import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuses";
 import { VendorPartnersCallout } from "@/components/pricing/VendorPartnersCallout";
 import { TeamAccessComparison } from "@/components/pricing/TeamAccessComparison";
-import { CoachingPackageCard } from "@/components/pricing/CoachingPackageCard";
+import { CoachingTiersSection } from "@/components/pricing/CoachingTiersSection";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
@@ -29,8 +29,8 @@ const pricingFAQs = [
   { question: "Can I cancel my subscription anytime?", answer: "Absolutely. You can cancel your subscription at any time with no cancellation fees." },
   { question: "Do you offer discounts for multiple agencies?", answer: "Yes, we offer volume discounts for organizations managing multiple agencies. Contact us for enterprise pricing." },
   { question: "Is my data secure?", answer: "Yes, we use enterprise-grade encryption and comply with HIPAA requirements to keep your compliance data secure." },
-  { question: "What does the 6-month Compliance Coaching Package include?", answer: "$500/month for 6 months ($3,000 total) gets you bi-weekly 1-on-1 video coaching (12 sessions), a personalized 90-day roadmap refreshed monthly, mock audits and DODD site-visit prep, direct review of your policies and POCs, priority message access between sessions, and Enterprise-tier app access for the full 6 months (a $2,094 value bundled in). It's designed for new and growing HCBS agencies who want a real human in their corner — not just software." },
-  { question: "Why is coaching priced as a 6-month commitment instead of monthly?", answer: "Because real compliance change doesn't happen in 30 days. Most agencies don't stabilize billing, staffing, and documentation until month 4–6, and your first DODD site visit usually lands in that window. A single consult can't catch that — sustained coaching can. The 6-month commitment also keeps the per-session cost down (~$75/session effective) while protecting you from the $2K–$15K mistakes (denied claims, MUI mishandling, missed credentialing) that wipe out a year of subscription savings." },
+  { question: "What coaching tiers do you offer and how is it priced?", answer: "Four tiers, sized to your agency: Essentials ($600/mo, 1–5 clients), Growth ($800/mo, 5–15 clients), Professional ($1,000/mo, 15–50 clients — most popular), and Agency+ ($1,500/mo, 50+ clients). Coaching is billed monthly with a 6-month minimum commitment, then month-to-month — cancel anytime with 30 days notice. Coaching is an add-on; it stacks on top of any FocusOS app subscription." },
+  { question: "Why a 6-month minimum commitment?", answer: "Real compliance change doesn't happen in 30 days. Most agencies don't stabilize billing, staffing, and documentation until month 4–6, and your first DODD site visit usually lands in that window. A 6-month commitment lets your coach actually move the needle — and protects you from the $2K–$15K mistakes (denied claims, MUI mishandling, missed credentialing) that wipe out a year of subscription savings. After month 6, you're month-to-month." },
 ];
 
 export default function PricingPage() {
@@ -140,18 +140,18 @@ export default function PricingPage() {
           <HIPAATrustBadge />
         </div>
         <PricingSection />
-        
-        {/* 4b. Vendor Partner Network — clarify what "networking" actually means */}
-        <VendorPartnersCallout />
 
-        {/* 4c. Team Access Comparison — multi-team / multi-site decision aid */}
-        <TeamAccessComparison />
-        
-        {/* 5. Upsell — App + Consultation */}
+        {/* 4b. App Alone vs. App + Coaching — directly under the tier grid */}
         <ConsultationValueComparison />
 
-        {/* 5b. Coaching Package — $500/mo x 6 months */}
-        <CoachingPackageCard />
+        {/* 4c. Coaching Tiers — $600/$800/$1000/$1500 per month, 6-mo min */}
+        <CoachingTiersSection />
+
+        {/* 4d. Vendor Partner Network — clarify what "networking" actually means */}
+        <VendorPartnersCallout />
+
+        {/* 4e. Team Access Comparison — multi-team / multi-site decision aid */}
+        <TeamAccessComparison />
 
         {/* 6. ROI Justification */}
         <section className="py-10 bg-background">
