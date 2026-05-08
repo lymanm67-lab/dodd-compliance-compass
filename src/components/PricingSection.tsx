@@ -336,7 +336,7 @@ export function PricingSection() {
             Choose Your Compliance Plan
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-            All plans include a <strong>15-day free trial</strong>. Card required — cancel anytime before you're charged.
+            Cancel anytime. No long-term contracts.
           </p>
           
           {/* Seat pricing note */}
@@ -563,7 +563,7 @@ export function PricingSection() {
                           </>
                         ) : (
                           <>
-                            Start 15-Day Trial
+                            Get Started
                             <ArrowRight className="h-4 w-4" />
                           </>
                         )}
@@ -602,7 +602,7 @@ export function PricingSection() {
 
         <div className="mt-8 text-center space-y-2">
           <p className="text-sm text-foreground">
-            All plans include a <strong>15-day free trial</strong> with card required. Cancel anytime.
+            Cancel anytime. No long-term contracts.
           </p>
           <p className="text-sm text-foreground">
             All plans are <strong>billed quarterly</strong> (every 3 months). Save <strong>20% with annual billing</strong>.

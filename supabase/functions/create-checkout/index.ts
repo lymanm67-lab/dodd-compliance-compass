@@ -32,8 +32,8 @@ const ANNUAL_PRICE_IDS = {
   enterprise: "price_1Sy7XjLMtnFcNpvTqfwTVAGe",    // legacy $8,054/year
 };
 
-// All tiers are eligible for 15-day free trial (card required upfront, charged after trial)
-const TRIAL_ELIGIBLE_TIERS = ["starter", "growth", "professional", "agency", "enterprise"];
+// Trials disabled — checkout charges immediately
+const TRIAL_ELIGIBLE_TIERS: string[] = [];
 
 // Get tier from price ID (check both quarterly and annual)
 const getTierFromPriceId = (priceId: string): string | null => {
