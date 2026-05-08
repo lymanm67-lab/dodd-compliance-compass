@@ -2873,6 +2873,50 @@ export type Database = {
         }
         Relationships: []
       }
+      dodd_training_inquiries: {
+        Row: {
+          assigned_to: string | null
+          created_at: string
+          follow_up_at: string | null
+          id: string
+          internal_notes: string | null
+          last_contacted_at: string | null
+          lead_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          created_at?: string
+          follow_up_at?: string | null
+          id?: string
+          internal_notes?: string | null
+          last_contacted_at?: string | null
+          lead_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          created_at?: string
+          follow_up_at?: string | null
+          id?: string
+          internal_notes?: string | null
+          last_contacted_at?: string | null
+          lead_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dodd_training_inquiries_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       domain_warmup_schedule: {
         Row: {
           actual_volume: number | null
