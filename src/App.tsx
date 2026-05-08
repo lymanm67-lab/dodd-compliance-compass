@@ -102,6 +102,7 @@ const ClientAcquisitionPage = lazy(() => import("./pages/ClientAcquisition"));
 const OTSTrackingPage = lazy(() => import("./pages/OTSTrackingPage"));
 const AgencyFocusModePage = lazy(() => import("./pages/AgencyFocusModePage"));
 const DODDComplianceTrainingPage = lazy(() => import("./pages/DODDComplianceTrainingPage"));
+const DODDTrainingInquiriesPage = lazy(() => import("./pages/DODDTrainingInquiriesPage"));
 
 const TeamsPage = lazy(() => import("./pages/TeamsPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
@@ -550,6 +551,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/customer-billing" element={<ProtectedAdminRoute><CustomerBillingSummaryPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/analytics" element={<ProtectedAdminRoute><AdminAnalyticsPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/leads" element={<ProtectedAdminRoute><AdminLeadsPage /></ProtectedAdminRoute>} />
+                <Route path="/admin/dodd-training-inquiries" element={<ProtectedAdminRoute><DODDTrainingInquiriesPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/ab-testing" element={<ProtectedAdminRoute><AdminABTestingPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/funnel" element={<ProtectedAdminRoute><AdminFunnelDashboard /></ProtectedAdminRoute>} />
                 <Route path="/admin/email-analytics" element={<ProtectedAdminRoute><AdminEmailAnalyticsPage /></ProtectedAdminRoute>} />
