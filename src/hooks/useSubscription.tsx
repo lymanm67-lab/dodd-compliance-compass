@@ -270,7 +270,10 @@ export const SUBSCRIPTION_TIERS: Record<string, {
     clientRange: "15-50 clients",
     trialDays: 15,
     features: [
-      "Everything in Growth",
+      "Everything in Starter",
+      "EVV Mobile Clock-In",
+      "County Board Tracker",
+      "Compliance Reminders",
       "837P Claims Automation",
       "MCO Claim Submission",
       "Staff Retention Dashboard",
