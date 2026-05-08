@@ -551,6 +551,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/customer-billing" element={<ProtectedAdminRoute><CustomerBillingSummaryPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/analytics" element={<ProtectedAdminRoute><AdminAnalyticsPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/leads" element={<ProtectedAdminRoute><AdminLeadsPage /></ProtectedAdminRoute>} />
+                <Route path="/admin/dodd-training-inquiries" element={<ProtectedAdminRoute><DODDTrainingInquiriesPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/ab-testing" element={<ProtectedAdminRoute><AdminABTestingPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/funnel" element={<ProtectedAdminRoute><AdminFunnelDashboard /></ProtectedAdminRoute>} />
                 <Route path="/admin/email-analytics" element={<ProtectedAdminRoute><AdminEmailAnalyticsPage /></ProtectedAdminRoute>} />
