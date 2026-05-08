@@ -57,7 +57,7 @@ const TIER_SEATS: Record<string, string> = {
   starter: "1 user",
   growth: "1 user",
   professional: "3 users included",
-  agency: "6 users included",
+  agency: "5 users included",
   enterprise: "Unlimited users",
 };
 
