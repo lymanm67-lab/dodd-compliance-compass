@@ -2828,6 +2828,167 @@ export type Database = {
         }
         Relationships: []
       }
+      dodd_training_action_items: {
+        Row: {
+          agency_id: string
+          assigned_to: string | null
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          due_date: string | null
+          id: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          agency_id: string
+          assigned_to?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          agency_id?: string
+          assigned_to?: string | null
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dodd_training_action_items_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "dodd_training_agencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dodd_training_agencies: {
+        Row: {
+          county: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          lead_id: string | null
+          name: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          county?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lead_id?: string | null
+          name: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          county?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          lead_id?: string | null
+          name?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dodd_training_agencies_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dodd_training_agency_members: {
+        Row: {
+          agency_id: string
+          created_at: string
+          id: string
+          member_role: string
+          user_id: string
+        }
+        Insert: {
+          agency_id: string
+          created_at?: string
+          id?: string
+          member_role?: string
+          user_id: string
+        }
+        Update: {
+          agency_id?: string
+          created_at?: string
+          id?: string
+          member_role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dodd_training_agency_members_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "dodd_training_agencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dodd_training_documents: {
+        Row: {
+          agency_id: string
+          category: string | null
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          agency_id: string
+          category?: string | null
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          agency_id?: string
+          category?: string | null
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dodd_training_documents_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "dodd_training_agencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       dodd_training_events: {
         Row: {
           created_at: string
@@ -2913,6 +3074,41 @@ export type Database = {
             columns: ["lead_id"]
             isOneToOne: true
             referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dodd_training_notes: {
+        Row: {
+          agency_id: string
+          author_id: string | null
+          body: string
+          created_at: string
+          id: string
+          visibility: string
+        }
+        Insert: {
+          agency_id: string
+          author_id?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          visibility?: string
+        }
+        Update: {
+          agency_id?: string
+          author_id?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dodd_training_notes_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "dodd_training_agencies"
             referencedColumns: ["id"]
           },
         ]
@@ -10204,6 +10400,10 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_dodd_agency_member: {
+        Args: { _agency_id: string; _user_id: string }
         Returns: boolean
       }
       is_email_invited: { Args: { _email: string }; Returns: boolean }
