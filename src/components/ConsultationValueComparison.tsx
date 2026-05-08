@@ -254,11 +254,6 @@ export function ConsultationValueComparison() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/pricing">
-                View Pricing Plans
-              </Link>
-            </Button>
           </div>
         </motion.div>
       </div>
