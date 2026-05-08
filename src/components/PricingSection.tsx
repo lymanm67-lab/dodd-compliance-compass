@@ -52,7 +52,7 @@ const FEATURE_EXPLANATIONS: Record<string, string> = {
   "API Access": "REST API + webhooks to push data into your data warehouse, BI tools, or custom apps.",
 };
 
-// Seats included per tier (additional seats: $25/seat/month).
+// Seats included per tier (additional seats: $50/seat/month).
 const TIER_SEATS: Record<string, string> = {
   starter: "1 user",
   growth: "1 user",
@@ -341,7 +341,7 @@ export function PricingSection() {
           
           {/* Seat pricing note */}
           <p className="text-sm text-foreground max-w-2xl mx-auto mb-8 bg-muted/50 rounded-lg px-4 py-2 inline-block">
-            <strong>Team Management:</strong> Agency & Enterprise include 5 seats. Additional seats: <strong>$25/seat/month</strong>
+            <strong>Team Management:</strong> Agency & Enterprise include 5 seats. Additional seats: <strong>$50/seat/month</strong>
           </p>
           
           {isConsultingClient && (
@@ -445,7 +445,7 @@ export function PricingSection() {
                         <Users className="h-3 w-3" />
                         {TIER_SEATS[key]}
                         {key !== "enterprise" && (
-                          <span className="text-muted-foreground font-normal">· +$25/seat/mo</span>
+                          <span className="text-muted-foreground font-normal">· +$50/seat/mo</span>
                         )}
                       </div>
                     )}

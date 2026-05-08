@@ -7,7 +7,7 @@ import { toast } from "sonner";
 // Seat configuration
 export const SEAT_CONFIG = {
   includedSeats: 5, // Agency and Enterprise include 5 seats
-  pricePerSeat: 25, // $25/seat/month
+  pricePerSeat: 50, // $50/seat/month
   eligibleTiers: ["agency", "enterprise"] as const,
 };
 

@@ -131,7 +131,7 @@ export function TeamAccessComparison() {
           <p className="text-sm sm:text-base text-muted-foreground mt-2 max-w-2xl mx-auto">
             FocusOS scales from a single owner to multi-location enterprise agencies.
             Pick the tier that matches how many users need access — additional seats are{" "}
-            <strong>$25/seat/month</strong> on any tier.
+            <strong>$50/seat/month</strong> on any tier.
           </p>
         </motion.div>
 

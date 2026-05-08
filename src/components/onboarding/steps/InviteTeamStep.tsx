@@ -31,7 +31,7 @@ const TIERS = [
     id: "agency",
     name: "Agency",
     price: "$149/mo",
-    seats: "Up to 5 seats ($25/seat after)",
+    seats: "Up to 5 seats ($50/seat after)",
     icon: Building2,
     color: "from-emerald-500 to-teal-500",
     badge: "bg-emerald-100 text-emerald-900 border-emerald-200",
