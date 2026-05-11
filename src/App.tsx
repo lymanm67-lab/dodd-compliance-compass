@@ -166,6 +166,7 @@ const HRLifecyclePage = lazy(() => import("./pages/HRLifecyclePage"));
 const PathwayPage = lazy(() => import("./pages/PathwayPage"));
 const MyAccessPage = lazy(() => import("./pages/MyAccessPage"));
 const RoleAuditLogPage = lazy(() => import("./pages/admin/RoleAuditLogPage"));
+const AdminFinancingPage = lazy(() => import("./pages/AdminFinancingPage"));
 const StaffingToolsPage = lazy(() => import("./pages/StaffingToolsPage"));
 const ApplicantSourcingPage = lazy(() => import("./pages/ApplicantSourcingPage"));
 const SuccessionPlanningPage = lazy(() => import("./pages/SuccessionPlanningPage"));
@@ -562,6 +563,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/onboarding-guide" element={<ProtectedAdminRoute><AdminOnboardingGuidePage /></ProtectedAdminRoute>} />
                 <Route path="/admin/command-center" element={<ProtectedAdminRoute><AdminCommandCenter /></ProtectedAdminRoute>} />
                 <Route path="/admin/coaching-email-log" element={<ProtectedAdminRoute><AdminCoachingEmailLogPage /></ProtectedAdminRoute>} />
+                <Route path="/admin/financing" element={<ProtectedAdminRoute><AdminFinancingPage /></ProtectedAdminRoute>} />
                 
                 {/* Public pages */}
                 {/* /welcome is handled as an authenticated route above */}
