@@ -5036,6 +5036,60 @@ export type Database = {
         }
         Relationships: []
       }
+      financing_options: {
+        Row: {
+          application_url: string | null
+          apr_estimate: string | null
+          created_at: string
+          description: string | null
+          display_name: string
+          display_order: number
+          enabled: boolean
+          id: string
+          max_amount_cents: number
+          min_amount_cents: number
+          notes: string | null
+          provider: string
+          term_months_max: number | null
+          term_months_min: number | null
+          updated_at: string
+        }
+        Insert: {
+          application_url?: string | null
+          apr_estimate?: string | null
+          created_at?: string
+          description?: string | null
+          display_name: string
+          display_order?: number
+          enabled?: boolean
+          id?: string
+          max_amount_cents?: number
+          min_amount_cents?: number
+          notes?: string | null
+          provider: string
+          term_months_max?: number | null
+          term_months_min?: number | null
+          updated_at?: string
+        }
+        Update: {
+          application_url?: string | null
+          apr_estimate?: string | null
+          created_at?: string
+          description?: string | null
+          display_name?: string
+          display_order?: number
+          enabled?: boolean
+          id?: string
+          max_amount_cents?: number
+          min_amount_cents?: number
+          notes?: string | null
+          provider?: string
+          term_months_max?: number | null
+          term_months_min?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       focus_assessments: {
         Row: {
           answers: Json
