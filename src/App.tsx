@@ -146,6 +146,7 @@ const AdminOnboardingGuidePage = lazy(() => import("./pages/AdminOnboardingGuide
 const AdminCommandCenter = lazy(() => import("./pages/AdminCommandCenter"));
 const ScaleEffectBlueprintPage = lazy(() => import("./pages/ScaleEffectBlueprintPage"));
 const SubscriptionSuccessPage = lazy(() => import("./pages/SubscriptionSuccessPage"));
+const PrepaySuccessPage = lazy(() => import("./pages/PrepaySuccessPage"));
 const WebinarPage = lazy(() => import("./pages/WebinarPage"));
 const WebinarOfferPage = lazy(() => import("./pages/WebinarOfferPage"));
 const PostWebinarPage = lazy(() => import("./pages/PostWebinarPage"));
@@ -577,6 +578,7 @@ function AnimatedRoutes() {
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/subscription-success" element={<SubscriptionSuccessPage />} />
+                <Route path="/prepay-success" element={<PrepaySuccessPage />} />
                 <Route path="/coaching-success" element={<CoachingSuccessPage />} />
                 <Route path="/case-study/:id" element={<CaseStudyPage />} />
                 <Route path="/user-guide" element={<UserGuidePage />} />
