@@ -594,6 +594,32 @@ export function PricingSection() {
                         )}
                       </Button>
                     )}
+
+                    {/* Prepay 12 Months — only on Annual toggle for Agency/Enterprise (BNPL eligible) */}
+                    {isAnnual && (key === "agency" || key === "enterprise") && !isCurrent && (
+                      <div className="mt-3 pt-3 border-t border-border space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-semibold text-foreground">Or pay upfront with financing</span>
+                          <Badge variant="secondary" className="text-[10px]">Affirm · Klarna</Badge>
+                        </div>
+                        <Button
+                          variant="default"
+                          className="w-full gap-2 bg-gradient-to-r from-primary to-accent"
+                          onClick={() => handlePrepay(key as "agency" | "enterprise")}
+                          disabled={loadingTier === `${key}-prepay`}
+                        >
+                          {loadingTier === `${key}-prepay` ? (
+                            <><Loader2 className="h-4 w-4 animate-spin" /> Loading...</>
+                          ) : (
+                            <>Prepay 12 Months — ${tier.annualPrice.toLocaleString()}</>
+                          )}
+                        </Button>
+                        <FinancingCalculator priceUsd={tier.annualPrice} />
+                        <p className="text-[10px] text-muted-foreground leading-relaxed">
+                          One-time charge. Auto-converts to ${tier.quarterlyPrice.toLocaleString()}/quarter at the end of 12 months. Cancel anytime.
+                        </p>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
