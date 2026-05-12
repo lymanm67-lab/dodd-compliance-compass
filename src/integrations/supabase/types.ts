@@ -7428,6 +7428,60 @@ export type Database = {
         }
         Relationships: []
       }
+      prepaid_access: {
+        Row: {
+          amount_paid: number
+          auto_convert_price_id: string | null
+          auto_converted_at: string | null
+          created_at: string
+          currency: string
+          email: string
+          expires_at: string
+          id: string
+          starts_at: string
+          status: string
+          stripe_customer_id: string | null
+          stripe_session_id: string
+          tier: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_paid: number
+          auto_convert_price_id?: string | null
+          auto_converted_at?: string | null
+          created_at?: string
+          currency?: string
+          email: string
+          expires_at: string
+          id?: string
+          starts_at?: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_session_id: string
+          tier: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_paid?: number
+          auto_convert_price_id?: string | null
+          auto_converted_at?: string | null
+          created_at?: string
+          currency?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          starts_at?: string
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_session_id?: string
+          tier?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       project_tasks: {
         Row: {
           assigned_to: string | null
