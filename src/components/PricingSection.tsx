@@ -251,9 +251,8 @@ export function PricingSection() {
   const FOUNDING_COUPON_ID = "ERx1cC4i";
 
   const allTiers = Object.entries(SUBSCRIPTION_TIERS) as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]][];
-  // Show 3 focused tiers: Starter (entry), Professional (anchor — Most Popular), Agency (premium).
-  // Growth + Enterprise are intentionally hidden — Growth folds into Starter→Professional, Enterprise = Contact Us link below.
-  const DISPLAY_ORDER = ["starter", "professional", "agency"];
+  // Show 4 tiers: Starter, Professional, Agency (Most Popular), Enterprise.
+  const DISPLAY_ORDER = ["starter", "professional", "agency", "enterprise"];
   const tiers = DISPLAY_ORDER.filter(key => key in SUBSCRIPTION_TIERS).map(key => [key, SUBSCRIPTION_TIERS[key]] as [keyof typeof SUBSCRIPTION_TIERS, typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]]);
 
   const handleSubscribe = async (tierKey: string, tier: typeof SUBSCRIPTION_TIERS[keyof typeof SUBSCRIPTION_TIERS]) => {
@@ -629,7 +628,7 @@ export function PricingSection() {
           return (
             <motion.div 
               id="pricing-cards"
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto items-stretch"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
