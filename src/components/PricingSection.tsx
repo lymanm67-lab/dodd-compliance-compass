@@ -594,8 +594,8 @@ export function PricingSection() {
                       </Button>
                     )}
 
-                    {/* Prepay 12 Months — only on Annual toggle for Agency/Enterprise (BNPL eligible) */}
-                    {isAnnual && (key === "agency" || key === "enterprise") && !isCurrent && (
+                    {/* Prepay 12 Months — Annual toggle for Agency/Enterprise (BNPL eligible) */}
+                    {isAnnual && (key === "agency" || key === "enterprise") && (
                       <div className="mt-3 pt-3 border-t border-border space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-semibold text-foreground">Or pay upfront with financing</span>
