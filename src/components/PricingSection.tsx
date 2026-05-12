@@ -639,8 +639,8 @@ export function PricingSection() {
           );
         })()}
 
-        {/* Free tier + Enterprise — kept out of the main 3-card decision */}
-        <div className="mt-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Free tier — kept out of the main 4-card decision */}
+        <div className="mt-8 max-w-3xl mx-auto">
           {/* Free tier card */}
           <Card className="border-dashed border-border/70 bg-muted/20">
             <CardContent className="p-5">
@@ -665,33 +665,6 @@ export function PricingSection() {
                   >
                     Start free <ArrowRight className="h-3 w-3" />
                   </Link>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Enterprise contact card */}
-          <Card className="border-2 border-primary/30 bg-primary/5">
-            <CardContent className="p-5">
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                  <Crown className="h-4 w-4 text-[hsl(var(--gold-500))]" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold text-foreground">Enterprise</h3>
-                    <Badge className="text-[10px] bg-primary/10 text-primary border-primary/20" variant="outline">Custom</Badge>
-                  </div>
-                  <p className="text-xs text-muted-foreground mb-2">
-                    For 30+ clients, multi-site, or multi-state agencies. Unlimited seats, white-label, API access, SOC 2, dedicated success manager.
-                  </p>
-                  <Button
-                    onClick={scrollToContact}
-                    size="sm"
-                    className="mt-2 gap-1.5"
-                  >
-                    Contact our office <ArrowRight className="h-3 w-3" />
-                  </Button>
                 </div>
               </div>
             </CardContent>
