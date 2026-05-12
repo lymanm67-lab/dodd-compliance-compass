@@ -259,10 +259,10 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   professional: {
     name: "Professional",
     quarterlyPrice: 2697,
-    annualPrice: 8630,
+    annualPrice: 9709,
     monthlyEquivalent: 899,
-    annualMonthlyEquivalent: 719,
-    annualDiscount: 20,
+    annualMonthlyEquivalent: 809,
+    annualDiscount: 10,
     priceId: "price_1TUuHeKM3bFtsNWNrv43I00b",
     annualPriceId: "price_1TUuB9KM3bFtsNWNLTk5FL14",
     productId: "prod_UTqmvCPmU0Dc72",
