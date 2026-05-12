@@ -288,10 +288,10 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   agency: {
     name: "Agency",
     quarterlyPrice: 4197,
-    annualPrice: 13430,
+    annualPrice: 15109,
     monthlyEquivalent: 1399,
-    annualMonthlyEquivalent: 1119,
-    annualDiscount: 20,
+    annualMonthlyEquivalent: 1259,
+    annualDiscount: 10,
     priceId: "price_1TUt61KM3bFtsNWNr0QD3j0H",
     annualPriceId: "price_1TUtBWKM3bFtsNWNzlYbpsad",
     productId: "prod_UTqnlLS31JBiTc",
