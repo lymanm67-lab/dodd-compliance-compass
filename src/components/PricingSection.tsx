@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import bestOfBestAward from "@/assets/best-of-best-award.png";
 import { FoundingMemberBanner } from "@/components/pricing/FoundingMemberBanner";
 import { isFoundingPromoActive, getFoundingPromoExpiry } from "@/hooks/useFoundingMember";
-import { FinancingCalculator } from "@/components/FinancingCalculator";
+
 
 // Plain-English explanation shown on hover for every feature checkmark.
 const FEATURE_EXPLANATIONS: Record<string, string> = {
@@ -505,10 +505,6 @@ export function PricingSection() {
                       )}
                     </div>
 
-                    <FinancingCalculator
-                      priceUsd={isFoundingPromo ? Math.round(getPrice(tier) * 0.75) : getPrice(tier)}
-                      className="mt-3"
-                    />
                   </CardHeader>
                   
                   <CardContent className="space-y-4">
