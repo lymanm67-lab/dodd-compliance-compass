@@ -506,7 +506,7 @@ export function PricingSection() {
                         </motion.div>
                       </AnimatePresence>
                       
-                      {isAnnual && !isFoundingPromo && (
+                      {isAnnual && !isFoundingPromo && getAnnualSavings(tier) > 0 && (
                         <motion.p
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
