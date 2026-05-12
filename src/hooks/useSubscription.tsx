@@ -216,10 +216,10 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   starter: {
     name: "Starter",
     quarterlyPrice: 447,
-    annualPrice: 1430,
+    annualPrice: 1609,
     monthlyEquivalent: 149,
-    annualMonthlyEquivalent: 119,
-    annualDiscount: 20,
+    annualMonthlyEquivalent: 134,
+    annualDiscount: 10,
     priceId: "price_1TUu8tKM3bFtsNWNOpl1AJck",
     annualPriceId: "price_1TUtA0KM3bFtsNWNNGwq00lt",
     productId: "prod_UTqfMldk9yY9aX",
