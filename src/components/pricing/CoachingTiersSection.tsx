@@ -3,7 +3,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
-import { CheckCircle2, ArrowRight, Sparkles, Users } from "lucide-react";
+import { CheckCircle2, ArrowRight, Sparkles, Users, Star } from "lucide-react";
+import { COACHING_TIERS, COACHING_COMMITMENT_MONTHS } from "@/config/coachingTiers";
+import { FinancingCalculator } from "@/components/FinancingCalculator";
 
 /**
  * Coaching is BUNDLED into Professional and Agency tiers — no separate monthly bill.
@@ -80,7 +82,7 @@ export function CoachingTiersSection() {
         </div>
 
         {/* Low-friction link for the few who want deeper dedicated 1:1 */}
-        <div className="max-w-3xl mx-auto bg-muted/40 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="max-w-3xl mx-auto bg-muted/40 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
           <div className="flex items-start gap-3">
             <Users className="w-5 h-5 text-primary shrink-0 mt-0.5" />
             <div>
@@ -88,16 +90,77 @@ export function CoachingTiersSection() {
                 Need dedicated 1-on-1 coaching beyond what's included?
               </p>
               <p className="text-xs text-muted-foreground">
-                Optional deeper coaching packages sized to agencies with 1–50+ clients.
+                Optional deeper coaching packages sized to agencies with 1–50+ clients. Financing available.
               </p>
             </div>
           </div>
           <Button asChild variant="outline" size="sm" className="gap-2 shrink-0">
             <Link to="/consultation">
-              See coaching add-ons
+              Talk to a coach
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
+        </div>
+
+        {/* 1:1 Coaching Add-On Tiers with financing */}
+        <div className="text-center mb-6">
+          <Badge variant="outline" className="mb-3">
+            Optional Add-On
+          </Badge>
+          <h3 className="text-xl md:text-2xl font-display font-bold text-foreground mb-2">
+            Dedicated 1-on-1 Coaching Packages
+          </h3>
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+            {COACHING_COMMITMENT_MONTHS}-month commitment, then month-to-month. Spread the cost
+            over time with Affirm, Klarna, or PayPal Pay Later — you choose at checkout.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {COACHING_TIERS.map((tier) => (
+            <Card
+              key={tier.key}
+              className={`relative ${tier.popular ? "border-2 border-primary shadow-lg" : "border border-border/60"}`}
+            >
+              {tier.popular && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <Badge className="gap-1">
+                    <Star className="h-3 w-3" /> Most Popular
+                  </Badge>
+                </div>
+              )}
+              <CardContent className="p-5 space-y-3">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">{tier.name}</p>
+                  <p className="text-xs text-muted-foreground">{tier.orgSize}</p>
+                </div>
+                <div>
+                  <span className="text-2xl font-display font-bold text-foreground">
+                    ${tier.monthlyPrice.toLocaleString()}
+                  </span>
+                  <span className="text-xs text-muted-foreground">/mo</span>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    ${tier.sixMonthTotal.toLocaleString()} over {COACHING_COMMITMENT_MONTHS} months
+                  </p>
+                </div>
+
+                <FinancingCalculator priceUsd={tier.sixMonthTotal} />
+
+                <ul className="space-y-1.5 pt-1">
+                  {tier.highlights.slice(0, 3).map((h) => (
+                    <li key={h} className="flex items-start gap-1.5 text-xs">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-traffic-green shrink-0 mt-0.5" />
+                      <span className="text-muted-foreground">{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Button asChild size="sm" variant={tier.popular ? "default" : "outline"} className="w-full">
+                  <Link to="/consultation">Reserve a seat</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
