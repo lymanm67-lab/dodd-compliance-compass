@@ -237,10 +237,10 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   growth: {
     name: "Growth",
     quarterlyPrice: 627,
-    annualPrice: 2006,
+    annualPrice: 2257,
     monthlyEquivalent: 209,
-    annualMonthlyEquivalent: 167,
-    annualDiscount: 20,
+    annualMonthlyEquivalent: 188,
+    annualDiscount: 10,
     priceId: "price_1Sw7GMLMtnFcNpvTeB5ieIeX",
     annualPriceId: "price_1Sy7XhLMtnFcNpvTQdId5e8O",
     productId: "prod_Ttv6Png8nsxHtE",
