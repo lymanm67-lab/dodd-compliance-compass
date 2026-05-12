@@ -309,7 +309,7 @@ export const SUBSCRIPTION_TIERS: Record<string, {
       "Monthly 1:1 Strategy Call (30 min)",
       "Priority Slack/DM Support",
     ],
-    popular: true,
+    
   },
   enterprise: {
     name: "Enterprise",
