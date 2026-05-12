@@ -505,10 +505,6 @@ export function PricingSection() {
                       )}
                     </div>
 
-                    <FinancingCalculator
-                      priceUsd={isFoundingPromo ? Math.round(getPrice(tier) * 0.75) : getPrice(tier)}
-                      className="mt-3"
-                    />
                   </CardHeader>
                   
                   <CardContent className="space-y-4">
