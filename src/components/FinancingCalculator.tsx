@@ -73,6 +73,32 @@ export const FinancingCalculator = ({ priceUsd, className = "" }: Props) => {
                 {eligible.length} financing options available at checkout
               </p>
             )}
+            <Popover>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  className="mt-2 inline-flex items-center gap-1 text-xs text-primary hover:underline"
+                >
+                  <HelpCircle className="h-3 w-3" />
+                  How does Buy Now, Pay Later work?
+                </button>
+              </PopoverTrigger>
+              <PopoverContent className="w-80 text-sm" side="top">
+                <div className="space-y-3">
+                  <div>
+                    <p className="font-semibold">At checkout you'll see:</p>
+                    <ul className="mt-1 ml-4 list-disc space-y-1 text-xs text-muted-foreground">
+                      <li><span className="font-medium text-foreground">Affirm</span> — 3, 6, 12, or 36 monthly payments. Soft credit check, instant decision, 0–36% APR.</li>
+                      <li><span className="font-medium text-foreground">Klarna</span> — Split into 4 interest-free payments every 2 weeks. No credit impact.</li>
+                      <li><span className="font-medium text-foreground">PayPal Pay Later</span> — Pay in 4 (interest-free) or monthly over 6–24 months via your PayPal account.</li>
+                    </ul>
+                  </div>
+                  <div className="rounded-md bg-muted/50 p-2 text-xs text-muted-foreground">
+                    <span className="font-medium text-foreground">You get paid in full upfront</span> — the financing provider collects from the client. No risk to you.
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
           </div>
         </div>
       </CardContent>
