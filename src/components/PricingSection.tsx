@@ -14,6 +14,8 @@ import { toast } from "sonner";
 import bestOfBestAward from "@/assets/best-of-best-award.png";
 import { FoundingMemberBanner } from "@/components/pricing/FoundingMemberBanner";
 import { isFoundingPromoActive, getFoundingPromoExpiry } from "@/hooks/useFoundingMember";
+import { FinancingCalculator } from "@/components/FinancingCalculator";
+import { supabase } from "@/integrations/supabase/client";
 
 
 // Plain-English explanation shown on hover for every feature checkmark.
@@ -283,6 +285,27 @@ export function PricingSection() {
       await openCustomerPortal();
     } catch (error) {
       toast.error("Failed to open subscription management");
+    }
+  };
+
+  const handlePrepay = async (tierKey: "agency" | "enterprise") => {
+    if (!user) {
+      toast.info("Please sign in to continue");
+      navigate(`/?redirect=/pricing&tier=${tierKey}&prepay=1`);
+      return;
+    }
+    setLoadingTier(`${tierKey}-prepay`);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-prepay-checkout", {
+        body: { tier: tierKey },
+      });
+      if (error) throw error;
+      if (data?.url) window.open(data.url, "_blank");
+    } catch (e: any) {
+      console.error("Prepay checkout error:", e);
+      toast.error("Failed to start checkout. Please try again.");
+    } finally {
+      setLoadingTier(null);
     }
   };
 
@@ -570,6 +593,32 @@ export function PricingSection() {
                           </>
                         )}
                       </Button>
+                    )}
+
+                    {/* Prepay 12 Months — only on Annual toggle for Agency/Enterprise (BNPL eligible) */}
+                    {isAnnual && (key === "agency" || key === "enterprise") && !isCurrent && (
+                      <div className="mt-3 pt-3 border-t border-border space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-semibold text-foreground">Or pay upfront with financing</span>
+                          <Badge variant="secondary" className="text-[10px]">Affirm · Klarna</Badge>
+                        </div>
+                        <Button
+                          variant="default"
+                          className="w-full gap-2 bg-gradient-to-r from-primary to-accent"
+                          onClick={() => handlePrepay(key as "agency" | "enterprise")}
+                          disabled={loadingTier === `${key}-prepay`}
+                        >
+                          {loadingTier === `${key}-prepay` ? (
+                            <><Loader2 className="h-4 w-4 animate-spin" /> Loading...</>
+                          ) : (
+                            <>Prepay 12 Months — ${tier.annualPrice.toLocaleString()}</>
+                          )}
+                        </Button>
+                        <FinancingCalculator priceUsd={tier.annualPrice} />
+                        <p className="text-[10px] text-muted-foreground leading-relaxed">
+                          One-time charge. Auto-converts to ${tier.quarterlyPrice.toLocaleString()}/quarter at the end of 12 months. Cancel anytime.
+                        </p>
+                      </div>
                     )}
                   </CardContent>
                 </Card>
