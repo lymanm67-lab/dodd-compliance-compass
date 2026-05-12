@@ -110,6 +110,32 @@ serve(async (req) => {
     const user = userData.user;
     logStep("User authenticated", { userId: user.id, email: user.email });
 
+    // Check for active prepaid 12-month access (Agency/Enterprise prepay)
+    const { data: prepaid } = await supabaseClient
+      .from("prepaid_access")
+      .select("tier, expires_at, status")
+      .eq("user_id", user.id)
+      .eq("status", "active")
+      .gt("expires_at", new Date().toISOString())
+      .order("expires_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (prepaid) {
+      logStep("Active prepaid access found", { tier: prepaid.tier, expiresAt: prepaid.expires_at });
+      return new Response(JSON.stringify({
+        subscribed: true,
+        tier: prepaid.tier,
+        subscription_end: prepaid.expires_at,
+        is_consulting_client: false,
+        is_trial: false,
+        is_prepaid: true,
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      });
+    }
+
     // First check if user is a consulting client with active access
     const { data: consultingClient } = await supabaseClient
       .from("consulting_clients")
