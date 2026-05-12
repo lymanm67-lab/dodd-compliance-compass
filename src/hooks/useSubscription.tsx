@@ -313,9 +313,9 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   },
   enterprise: {
     name: "Enterprise",
-    quarterlyPrice: 5097,
+    quarterlyPrice: 6250,
     annualPrice: 22500,
-    monthlyEquivalent: 1699,
+    monthlyEquivalent: 2083,
     annualMonthlyEquivalent: 1875,
     annualDiscount: 10,
     priceId: "price_1TUuLtKM3bFtsNWNtOmcor86",
