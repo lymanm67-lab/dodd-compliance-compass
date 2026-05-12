@@ -14,6 +14,8 @@ import { toast } from "sonner";
 import bestOfBestAward from "@/assets/best-of-best-award.png";
 import { FoundingMemberBanner } from "@/components/pricing/FoundingMemberBanner";
 import { isFoundingPromoActive, getFoundingPromoExpiry } from "@/hooks/useFoundingMember";
+import { FinancingCalculator } from "@/components/FinancingCalculator";
+import { supabase } from "@/integrations/supabase/client";
 
 
 // Plain-English explanation shown on hover for every feature checkmark.
@@ -283,6 +285,27 @@ export function PricingSection() {
       await openCustomerPortal();
     } catch (error) {
       toast.error("Failed to open subscription management");
+    }
+  };
+
+  const handlePrepay = async (tierKey: "agency" | "enterprise") => {
+    if (!user) {
+      toast.info("Please sign in to continue");
+      navigate(`/?redirect=/pricing&tier=${tierKey}&prepay=1`);
+      return;
+    }
+    setLoadingTier(`${tierKey}-prepay`);
+    try {
+      const { data, error } = await supabase.functions.invoke("create-prepay-checkout", {
+        body: { tier: tierKey },
+      });
+      if (error) throw error;
+      if (data?.url) window.open(data.url, "_blank");
+    } catch (e: any) {
+      console.error("Prepay checkout error:", e);
+      toast.error("Failed to start checkout. Please try again.");
+    } finally {
+      setLoadingTier(null);
     }
   };
 
