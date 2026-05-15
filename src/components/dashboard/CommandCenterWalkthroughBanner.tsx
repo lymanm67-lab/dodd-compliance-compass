@@ -65,13 +65,13 @@ export function CommandCenterWalkthroughBanner() {
               </p>
               <ol className="list-decimal list-inside space-y-1 text-sm text-foreground mt-3">
                 <li>
-                  Scan the <span className="font-medium">Overview</span> tab — review your Survival Index, cash reserves, and open alerts.
+                  Scroll down to the dashboard tabs and open <span className="font-medium">Overview</span> — review your Survival Index, cash reserves, and open alerts.
                 </li>
                 <li>
-                  Open the <span className="font-medium">Operations</span> tab and check today's shifts, EVV exceptions, and pending tasks.
+                  Switch to the <span className="font-medium">Operations</span> tab and check today's shifts, EVV exceptions, and pending tasks.
                 </li>
                 <li>
-                  Open the <span className="font-medium">Compliance</span> tab and resolve any red/yellow items flagged by Audit Readiness.
+                  Switch to the <span className="font-medium">Compliance</span> tab and resolve any red/yellow items flagged by Audit Readiness.
                 </li>
                 <li>
                   Return to your Pathway anytime — this step will be marked complete, and you can move on to the <span className="font-medium">Hire</span> phase.
