@@ -55,9 +55,9 @@ export const PATHWAY_INSTRUCTIONS: PathwayInstruction[] = [
     label: "Open Command Center",
     pathnames: ["/", "/command-center"],
     steps: [
-      "Review the Overview tab — Survival Index, cash, alerts.",
-      "Open Operations: today's shifts, EVV exceptions, tasks.",
-      "Open Compliance: clear any red/yellow Audit Readiness items.",
+      "Scroll down to the dashboard tabs and review Overview — Survival Index, cash, alerts.",
+      "Switch to the Operations tab: today's shifts, EVV exceptions, tasks.",
+      "Switch to the Compliance tab: clear any red/yellow Audit Readiness items.",
       "Visiting this page already marked the step done — head back when ready.",
     ],
     doneKey: "commandCenterVisited",
