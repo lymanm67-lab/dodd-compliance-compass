@@ -285,6 +285,7 @@ export const navCategories: NavCategory[] = [
       { href: "/admin/role-audit-log", label: "Role Audit Log", icon: History, iconColor: "text-amber-400" },
       { href: "/api-docs", label: "API Docs", icon: Code, iconColor: "text-violet-400" },
       { href: "/app-store-readiness", label: "App Store", icon: AppWindow, iconColor: "text-blue-400" },
+      { href: "/directory", label: "Site Directory", icon: Compass, iconColor: "text-teal-400" },
     ],
   },
 ];
