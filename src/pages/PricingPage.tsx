@@ -1,6 +1,5 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import { PricingSection } from "@/components/PricingSection";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { ContactSection } from "@/components/ContactSection";
 import { FeatureComparisonTable } from "@/components/FeatureComparisonTable";
@@ -9,11 +8,12 @@ import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuse
 import { CoachingTiersSection } from "@/components/pricing/CoachingTiersSection";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PricingRecommenderSurvey } from "@/components/pricing/PricingRecommenderSurvey";
-import { RecommendedTierCard } from "@/components/pricing/RecommendedTierCard";
+import { PlanComparisonGrid } from "@/components/pricing/PlanComparisonGrid";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Loader2, BarChart3, Table2, MapPin, HelpCircle, GraduationCap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Loader2, BarChart3, Table2, MapPin, HelpCircle, GraduationCap, RotateCcw } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { toast } from "sonner";
@@ -38,18 +38,13 @@ export default function PricingPage() {
 
   // Survey state
   const [answers, setAnswers] = useState<SurveyAnswers | null>(null);
-  const [showAllPlans, setShowAllPlans] = useState(false);
   const [skippedSurvey, setSkippedSurvey] = useState(false);
-  const allPlansRef = useRef<HTMLDivElement>(null);
 
   const recommendation: Recommendation | null = answers ? recommend(answers) : null;
+  const showGrid = recommendation !== null || skippedSurvey;
 
   const handleSkipSurvey = () => {
     setSkippedSurvey(true);
-    setShowAllPlans(true);
-    setTimeout(() => {
-      allPlansRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 100);
   };
 
   // Scroll to hash anchor
@@ -89,16 +84,8 @@ export default function PricingPage() {
     }
   }, [user, searchParams, createCheckout, setSearchParams, autoCheckoutProcessing]);
 
-  function handleSeeAllPlans() {
-    setShowAllPlans(true);
-    setTimeout(() => {
-      allPlansRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 80);
-  }
-
   function handleReset() {
     setAnswers(null);
-    setShowAllPlans(false);
     setSkippedSurvey(false);
   }
 
@@ -121,47 +108,29 @@ export default function PricingPage() {
       <FAQSchema faqs={pricingFAQs} />
 
       <main className="flex-grow">
-        {/* 1. Survey OR Result */}
-        {!recommendation && !skippedSurvey ? (
+        {/* 1. Survey first */}
+        {!showGrid && (
           <PricingRecommenderSurvey
             onComplete={setAnswers}
             onSkip={handleSkipSurvey}
           />
-        ) : recommendation ? (
-          <RecommendedTierCard
-            recommendation={recommendation}
-            answers={answers!}
-            onReset={handleReset}
-            onSeeAllPlans={handleSeeAllPlans}
-          />
-        ) : (
-          // Survey skipped — show a default App-vs-Bundle comparison (Professional tier) above the grid
-          <RecommendedTierCard
-            recommendation={{
-              tier: "professional",
-              showBundleFirst: true,
-              defaultOnboarding: "intensive",
-              urgencyBadge: null,
-              whyText: "Default comparison · most agencies start here. Retake the survey for a tailored fit.",
-            }}
-            answers={{ clients: "b15_50", journey: "established", urgency: "none", coaching: "maybe" }}
-            onReset={handleReset}
-            onSeeAllPlans={handleSeeAllPlans}
-          />
         )}
 
-        {/* 2. All plans grid — revealed on demand */}
-        {showAllPlans && (
-          <div ref={allPlansRef}>
-            <div className="container px-4 max-w-3xl mx-auto pt-6 text-center">
-              <h2 className="text-xl font-display font-semibold text-foreground mb-1">All plans</h2>
-              <p className="text-sm text-muted-foreground">Side-by-side comparison of every tier.</p>
-            </div>
-            <section className="pt-4">
-              <PricingSection />
-            </section>
-          </div>
+        {/* 2. Unified plan comparison grid (recommended tier highlighted if survey completed) */}
+        {showGrid && (
+          <>
+            {(recommendation || skippedSurvey) && (
+              <div className="container px-4 max-w-7xl mx-auto pt-6 flex justify-end">
+                <Button variant="ghost" size="sm" onClick={handleReset} className="text-muted-foreground">
+                  <RotateCcw className="h-3.5 w-3.5 mr-1.5" />
+                  {recommendation ? "Retake survey" : "Take the survey"}
+                </Button>
+              </div>
+            )}
+            <PlanComparisonGrid recommendedTier={recommendation?.tier ?? null} />
+          </>
         )}
+
 
         {/* 3. Collapsible details */}
         <section className="py-10 bg-muted/30 border-y border-border/50">
