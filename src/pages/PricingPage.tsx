@@ -1,6 +1,5 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import { PricingSection } from "@/components/PricingSection";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { ContactSection } from "@/components/ContactSection";
 import { FeatureComparisonTable } from "@/components/FeatureComparisonTable";
@@ -9,11 +8,12 @@ import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuse
 import { CoachingTiersSection } from "@/components/pricing/CoachingTiersSection";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PricingRecommenderSurvey } from "@/components/pricing/PricingRecommenderSurvey";
-import { RecommendedTierCard } from "@/components/pricing/RecommendedTierCard";
+import { PlanComparisonGrid } from "@/components/pricing/PlanComparisonGrid";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Loader2, BarChart3, Table2, MapPin, HelpCircle, GraduationCap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Loader2, BarChart3, Table2, MapPin, HelpCircle, GraduationCap, RotateCcw } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { toast } from "sonner";
