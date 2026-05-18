@@ -59,8 +59,8 @@ export const CHECKOUT_PRICES: Partial<Record<TierKey, TierBundle>> = {
   },
 };
 
-// Fix enterprise app annual id (literal copy from Stripe response)
-CHECKOUT_PRICES.enterprise!.app.annual.priceId = "price_1TYVmKKM3bFtsNWNdOUcdeab";
+
+
 
 export const TIER_LABELS: Record<TierKey, string> = {
   starter: "Starter",
