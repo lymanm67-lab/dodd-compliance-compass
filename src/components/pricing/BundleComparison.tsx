@@ -142,7 +142,7 @@ export function BundleComparison() {
 
         <p className="text-center text-xs text-muted-foreground mt-6">
           Quarterly app billing · Coaching billed monthly (6-mo minimum) · Onboarding one-time.
-          {" "}Agency tier shows original {fmt(1500)}/qtr crossed out.
+          {" "}3-Day Intensive onboarding is <span className="font-semibold text-emerald-600 dark:text-emerald-400">included free</span> on Agency &amp; Enterprise.
         </p>
       </div>
     </section>
