@@ -43,6 +43,8 @@ import NotFound from "./pages/NotFound";
 // Main compliance features
 const SiteDirectoryPage = lazy(() => import("./pages/SiteDirectoryPage"));
 const EvidenceLibraryPage = lazy(() => import("./pages/EvidenceLibraryPage"));
+const TrustCenterPublicPage = lazy(() => import("./pages/TrustCenterPublicPage"));
+const TrustCenterEditorPage = lazy(() => import("./pages/TrustCenterEditorPage"));
 const SitePrepPage = lazy(() => import("./pages/SitePrepPage"));
 const GamePlanPage = lazy(() => import("./pages/GamePlanPage"));
 const TrainingMatrixPage = lazy(() => import("./pages/TrainingMatrixPage"));
@@ -332,6 +334,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   useSessionTimeout();
   
   const noSidebarRoutes = [
+    '/trust/',
     '/ad-lander',
      '/webinar',
      '/webinar-next',
@@ -407,6 +410,8 @@ function AnimatedRoutes() {
                 <Route path="/directory" element={<SiteDirectoryPage />} />
                 <Route path="/sitemap" element={<SiteDirectoryPage />} />
                 <Route path="/evidence" element={<EvidenceLibraryPage />} />
+                <Route path="/trust/:slug" element={<TrustCenterPublicPage />} />
+                <Route path="/settings/trust-center" element={<TrustCenterEditorPage />} />
                 <Route path="/dodd-compliance-training" element={<DODDComplianceTrainingPage />} />
                 <Route path="/dodd-training/portal" element={<DODDTrainingPortalPage />} />
                 

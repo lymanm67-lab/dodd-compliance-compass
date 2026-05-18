@@ -9406,6 +9406,175 @@ export type Database = {
         }
         Relationships: []
       }
+      trust_center_doc_requests: {
+        Row: {
+          created_at: string
+          document_requested: string
+          id: string
+          owner_user_id: string
+          purpose: string | null
+          requester_company: string | null
+          requester_email: string
+          requester_name: string
+          status: string
+          trust_center_id: string
+        }
+        Insert: {
+          created_at?: string
+          document_requested: string
+          id?: string
+          owner_user_id: string
+          purpose?: string | null
+          requester_company?: string | null
+          requester_email: string
+          requester_name: string
+          status?: string
+          trust_center_id: string
+        }
+        Update: {
+          created_at?: string
+          document_requested?: string
+          id?: string
+          owner_user_id?: string
+          purpose?: string | null
+          requester_company?: string | null
+          requester_email?: string
+          requester_name?: string
+          status?: string
+          trust_center_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trust_center_doc_requests_trust_center_id_fkey"
+            columns: ["trust_center_id"]
+            isOneToOne: false
+            referencedRelation: "trust_centers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trust_center_sections: {
+        Row: {
+          body: string | null
+          created_at: string
+          icon: string | null
+          id: string
+          is_gated: boolean
+          is_visible: boolean
+          section_type: string
+          sort_order: number
+          title: string
+          trust_center_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          icon?: string | null
+          id?: string
+          is_gated?: boolean
+          is_visible?: boolean
+          section_type: string
+          sort_order?: number
+          title: string
+          trust_center_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          icon?: string | null
+          id?: string
+          is_gated?: boolean
+          is_visible?: boolean
+          section_type?: string
+          sort_order?: number
+          title?: string
+          trust_center_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trust_center_sections_trust_center_id_fkey"
+            columns: ["trust_center_id"]
+            isOneToOne: false
+            referencedRelation: "trust_centers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trust_centers: {
+        Row: {
+          agency_name: string
+          contact_email: string | null
+          contact_phone: string | null
+          created_at: string
+          custom_intro: string | null
+          id: string
+          is_published: boolean
+          logo_url: string | null
+          primary_color: string | null
+          show_baa: boolean
+          show_certifications: boolean
+          show_hipaa: boolean
+          show_mui_stats: boolean
+          show_soc2: boolean
+          slug: string
+          tagline: string | null
+          updated_at: string
+          user_id: string
+          view_count: number
+          website_url: string | null
+        }
+        Insert: {
+          agency_name: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          custom_intro?: string | null
+          id?: string
+          is_published?: boolean
+          logo_url?: string | null
+          primary_color?: string | null
+          show_baa?: boolean
+          show_certifications?: boolean
+          show_hipaa?: boolean
+          show_mui_stats?: boolean
+          show_soc2?: boolean
+          slug: string
+          tagline?: string | null
+          updated_at?: string
+          user_id: string
+          view_count?: number
+          website_url?: string | null
+        }
+        Update: {
+          agency_name?: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          custom_intro?: string | null
+          id?: string
+          is_published?: boolean
+          logo_url?: string | null
+          primary_color?: string | null
+          show_baa?: boolean
+          show_certifications?: boolean
+          show_hipaa?: boolean
+          show_mui_stats?: boolean
+          show_soc2?: boolean
+          slug?: string
+          tagline?: string | null
+          updated_at?: string
+          user_id?: string
+          view_count?: number
+          website_url?: string | null
+        }
+        Relationships: []
+      }
       user_achievements: {
         Row: {
           achievement_category: string
