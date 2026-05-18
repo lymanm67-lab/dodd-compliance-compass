@@ -12,14 +12,14 @@ interface Props {
   recommendedTier?: TierKey | null;
 }
 
-const TIER_ORDER: TierKey[] = ["starter", "growth", "professional", "agency", "enterprise"];
+const TIER_ORDER: TierKey[] = ["starter", "professional", "agency", "enterprise"];
 
 const CLIENT_BAND: Record<TierKey, string> = {
-  starter: "Under 5 clients",
-  growth: "5–15 clients",
-  professional: "15–30 clients",
-  agency: "30–100 clients",
-  enterprise: "100+ / multi-location",
+  starter: "4 clients · 1 user",
+  growth: "5–15 clients · 2 users",
+  professional: "5–15 clients · 3 users",
+  agency: "15–30 clients · 5 users",
+  enterprise: "30+ clients · unlimited users",
 };
 
 // App + Coaching quarterly bundle price (overrides computed value when set)
