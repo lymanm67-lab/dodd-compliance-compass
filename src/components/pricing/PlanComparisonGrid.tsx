@@ -24,6 +24,7 @@ const CLIENT_BAND: Record<TierKey, string> = {
 
 // App + Coaching quarterly bundle price (overrides computed value when set)
 const BUNDLE_QUARTERLY: Partial<Record<TierKey, number>> = {
+  starter: 1997,
   professional: 2697,
   agency: 4197,
   enterprise: 6250,
