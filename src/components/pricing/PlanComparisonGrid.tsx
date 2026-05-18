@@ -65,8 +65,21 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
     }
   }
 
-  function handleBundleCTA(tier: TierKey) {
-    window.location.href = `/consultation?tier=${tier}&coaching=1`;
+  async function handleBundleCTA(tier: TierKey) {
+    const priceId = BUNDLE_PRICE_ID[tier];
+    if (!priceId) {
+      window.location.href = `/consultation?tier=${tier}&coaching=1`;
+      return;
+    }
+    setLoadingTier(tier);
+    try {
+      const url = await createCheckout(priceId, false);
+      if (url) window.location.href = url;
+    } catch {
+      toast.error("Could not start checkout. Please try again.");
+    } finally {
+      setLoadingTier(null);
+    }
   }
 
   return (
