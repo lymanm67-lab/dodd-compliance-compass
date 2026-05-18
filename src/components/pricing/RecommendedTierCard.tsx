@@ -29,7 +29,8 @@ interface Props {
 const fmt = (n: number) => `$${n.toLocaleString()}`;
 
 export function RecommendedTierCard({ recommendation, answers, onReset, onSeeAllPlans }: Props) {
-  const [onboarding, setOnboarding] = useState<OnboardingKey>(recommendation.defaultOnboarding);
+  // Default to 3-Day Intensive so the comparison reflects the standard onboarding the user expects
+  const [onboarding, setOnboarding] = useState<OnboardingKey>("intensive");
   const { createCheckout } = useSubscription();
   const [loading, setLoading] = useState(false);
 
