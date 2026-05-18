@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { useSubscription } from "@/hooks/useSubscription";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/hooks/useAuth";
 import { CHECKOUT_PRICES, TIER_LABELS, type BundleType, type Cadence } from "@/config/checkoutPrices";
 import type { TierKey } from "@/lib/pricing/recommenderLogic";
 
