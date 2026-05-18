@@ -4438,6 +4438,74 @@ export type Database = {
         }
         Relationships: []
       }
+      evidence_items: {
+        Row: {
+          ai_confidence: number | null
+          ai_suggested_controls: Json
+          ai_summary: string | null
+          captured_at: string | null
+          control_ids: string[]
+          created_at: string
+          external_id: string | null
+          external_url: string | null
+          file_name: string
+          id: string
+          metadata: Json
+          mime_type: string | null
+          size_bytes: number | null
+          source_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ai_confidence?: number | null
+          ai_suggested_controls?: Json
+          ai_summary?: string | null
+          captured_at?: string | null
+          control_ids?: string[]
+          created_at?: string
+          external_id?: string | null
+          external_url?: string | null
+          file_name: string
+          id?: string
+          metadata?: Json
+          mime_type?: string | null
+          size_bytes?: number | null
+          source_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_confidence?: number | null
+          ai_suggested_controls?: Json
+          ai_summary?: string | null
+          captured_at?: string | null
+          control_ids?: string[]
+          created_at?: string
+          external_id?: string | null
+          external_url?: string | null
+          file_name?: string
+          id?: string
+          metadata?: Json
+          mime_type?: string | null
+          size_bytes?: number | null
+          source_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_items_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "evidence_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       evidence_requirements: {
         Row: {
           created_at: string
@@ -4493,6 +4561,92 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      evidence_runs: {
+        Row: {
+          created_at: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          items_added: number
+          items_updated: number
+          source_id: string
+          started_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          items_added?: number
+          items_updated?: number
+          source_id: string
+          started_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          items_added?: number
+          items_updated?: number
+          source_id?: string
+          started_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_runs_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "evidence_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      evidence_sources: {
+        Row: {
+          config: Json
+          connector_type: string
+          created_at: string
+          display_name: string
+          id: string
+          last_error: string | null
+          last_synced_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          config?: Json
+          connector_type: string
+          created_at?: string
+          display_name: string
+          id?: string
+          last_error?: string | null
+          last_synced_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          config?: Json
+          connector_type?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          last_error?: string | null
+          last_synced_at?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       evv_caregivers: {
         Row: {
