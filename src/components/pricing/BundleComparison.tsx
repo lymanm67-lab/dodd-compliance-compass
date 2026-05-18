@@ -26,7 +26,8 @@ const ROWS: Row[] = [
   { name: "Starter", quarterly: 327, coachingMonthly: 780, coachingTier: "Essentials", clients: "<5 clients" },
   { name: "Growth", quarterly: 627, coachingMonthly: 1040, coachingTier: "Growth", clients: "5–15 clients" },
   { name: "Professional", quarterly: 1047, coachingMonthly: 1300, coachingTier: "Professional", clients: "15–50 clients", popular: true },
-  { name: "Agency", quarterly: 1467, originalQuarterly: 1500, coachingMonthly: 1950, coachingTier: "Agency+", clients: "50–100 clients" },
+  { name: "Agency", quarterly: 1467, originalQuarterly: 1500, coachingMonthly: 1950, coachingTier: "Agency+", clients: "50–100 clients", freeIntensiveOnboarding: true },
+  { name: "Enterprise", quarterly: 2517, coachingMonthly: 1950, coachingTier: "Agency+", clients: "100+ clients", freeIntensiveOnboarding: true },
 ];
 
 const fmt = (n: number) => `$${n.toLocaleString()}`;
