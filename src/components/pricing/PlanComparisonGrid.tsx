@@ -30,6 +30,14 @@ const BUNDLE_QUARTERLY: Partial<Record<TierKey, number>> = {
   enterprise: 6250,
 };
 
+// Live Stripe price IDs for the App + Year of Coaching quarterly bundle
+const BUNDLE_PRICE_ID: Partial<Record<TierKey, string>> = {
+  starter: "price_1TYVdTKM3bFtsNWN9fqjrG41",
+  professional: "price_1TYVdWKM3bFtsNWNv3hMEruX",
+  agency: "price_1TYVdcKM3bFtsNWNdaeTDNai",
+  enterprise: "price_1TYVdhKM3bFtsNWNs0aP2umT",
+};
+
 const fmt = (n: number) =>
   n % 1 === 0
     ? `$${n.toLocaleString()}`
