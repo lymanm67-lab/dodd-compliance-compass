@@ -42,6 +42,7 @@ import NotFound from "./pages/NotFound";
 // Lazy-loaded pages — split into chunks by category
 // Main compliance features
 const SiteDirectoryPage = lazy(() => import("./pages/SiteDirectoryPage"));
+const EvidenceLibraryPage = lazy(() => import("./pages/EvidenceLibraryPage"));
 const SitePrepPage = lazy(() => import("./pages/SitePrepPage"));
 const GamePlanPage = lazy(() => import("./pages/GamePlanPage"));
 const TrainingMatrixPage = lazy(() => import("./pages/TrainingMatrixPage"));
@@ -405,6 +406,7 @@ function AnimatedRoutes() {
                 <Route path="/" element={<SmartHome />} />
                 <Route path="/directory" element={<SiteDirectoryPage />} />
                 <Route path="/sitemap" element={<SiteDirectoryPage />} />
+                <Route path="/evidence" element={<EvidenceLibraryPage />} />
                 <Route path="/dodd-compliance-training" element={<DODDComplianceTrainingPage />} />
                 <Route path="/dodd-training/portal" element={<DODDTrainingPortalPage />} />
                 

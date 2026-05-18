@@ -174,6 +174,7 @@ export const navCategories: NavCategory[] = [
       { href: "/native-integrations", label: "3.4 Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Finance" },
       { href: "/nursing-billing", label: "3.5 NP / Nursing Billing", icon: Stethoscope, iconColor: "text-sky-500", group: "Finance" },
       { href: "/mco-credentialing", label: "3.6 MCO Credentialing Tracker", icon: ShieldCheck, iconColor: "text-indigo-500", group: "Finance" },
+      { href: "/evidence", label: "3.7 Evidence Library", icon: ShieldCheck, iconColor: "text-violet-500", group: "Finance" },
 
       // 4. Growth — strategy first, then execution
       { href: "/workspace", label: "4.1 Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Growth" },
