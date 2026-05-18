@@ -83,7 +83,9 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
             const isRecommended = recommendedTier === tier;
             const annualApp = cfg.quarterlyPrice * 4;
             const annualCoaching = COACHING_MONTHLY[tier] * 12;
-            const bundleTotal = annualApp + annualCoaching;
+            const bundleQuarterly =
+              BUNDLE_QUARTERLY[tier] ?? cfg.quarterlyPrice + COACHING_MONTHLY[tier] * 3;
+            const bundleTotal = bundleQuarterly * 4;
             const bundleSavings = Math.round(annualCoaching * 0.1);
 
             return (
