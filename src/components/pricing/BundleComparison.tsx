@@ -79,9 +79,10 @@ export function BundleComparison() {
           {ROWS.map((row, i) => {
             const annualApp = row.quarterly * 4;
             const annualCoaching = row.coachingMonthly * 12;
-            const bundleTotal = annualApp + annualCoaching + ob.price;
-            const standaloneCoachingMonthly = row.coachingMonthly;
-            const savings = Math.round(standaloneCoachingMonthly * 12 * 0.1); // illustrative bundle saving
+            const intensiveFree = onboarding === "intensive" && row.freeIntensiveOnboarding;
+            const onboardingCost = intensiveFree ? 0 : ob.price;
+            const bundleTotal = annualApp + annualCoaching + onboardingCost;
+            const savings = Math.round(row.coachingMonthly * 12 * 0.1) + (intensiveFree ? ob.price : 0);
             return (
               <motion.div
                 key={row.name}
