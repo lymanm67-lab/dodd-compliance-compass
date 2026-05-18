@@ -76,7 +76,7 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {TIER_ORDER.map((tier, idx) => {
             const cfg = SUBSCRIPTION_TIERS[tier];
             const isEnterprise = tier === "enterprise";
