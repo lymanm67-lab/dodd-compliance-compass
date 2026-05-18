@@ -83,7 +83,7 @@ export const COACHING_MONTHLY: Record<TierKey, number> = {
   growth: 1040,
   professional: 1300,
   agency: 1950,
-  enterprise: 1950,
+  enterprise: 2600,
 };
 
 export const ONBOARDING_PRICE: Record<OnboardingKey, number> = {
