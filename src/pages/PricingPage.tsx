@@ -13,6 +13,7 @@ import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuse
 import { VendorPartnersCallout } from "@/components/pricing/VendorPartnersCallout";
 import { TeamAccessComparison } from "@/components/pricing/TeamAccessComparison";
 import { CoachingTiersSection } from "@/components/pricing/CoachingTiersSection";
+import { BundleComparison } from "@/components/pricing/BundleComparison";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
@@ -157,6 +158,10 @@ export default function PricingPage() {
 
         {/* 4. Coaching Tiers — $600 / $800 / $1,000 / $1,500 */}
         <CoachingTiersSection />
+
+        {/* 4b. Bundle Comparison — app vs app+coaching with onboarding choice */}
+        <BundleComparison />
+
 
         {/* 5. Founding Member Urgency — AFTER value + price has landed */}
         <FoundingMemberBonuses />
