@@ -146,8 +146,9 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                     <div className="text-[10px] uppercase tracking-wider text-primary font-semibold mb-1 flex items-center gap-1">
                       <GraduationCap className="h-3 w-3" /> App + Year of Coaching
                     </div>
-                    <div className="text-2xl font-bold text-foreground">{fmt(bundleTotal)}</div>
-                    <div className="text-[11px] text-muted-foreground mb-2">/ year all-in</div>
+                    <div className="text-2xl font-bold text-foreground">{fmt(bundleQuarterly)}</div>
+                    <div className="text-[11px] text-muted-foreground">/ quarter (billed every 3 mo)</div>
+                    <div className="text-[11px] text-muted-foreground mb-2">or {fmt(bundleTotal)}/yr all-in</div>
                     <ul className="text-[11px] text-foreground/80 space-y-1 mb-3 flex-1">
                       <li className="flex gap-1">
                         <Check className="h-3 w-3 text-primary mt-0.5 shrink-0" />
