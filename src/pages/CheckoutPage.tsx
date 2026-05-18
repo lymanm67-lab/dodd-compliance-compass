@@ -42,7 +42,7 @@ export default function CheckoutPage() {
   async function handleContinue() {
     if (!user) {
       toast.error("Please sign in to continue to checkout.");
-      navigate(`/auth?redirect=/checkout?tier=${tier}%26bundle=${bundle}`);
+      navigate(`/auth?redirect=${encodeURIComponent(`/checkout?tier=${tier}&bundle=${bundle}`)}`);
       return;
     }
     const option = bundle && cadence ? tierBundle?.[bundle][cadence] : null;
