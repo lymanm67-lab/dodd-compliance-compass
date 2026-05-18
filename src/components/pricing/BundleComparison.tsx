@@ -20,13 +20,15 @@ interface Row {
   coachingTier: string;
   clients: string;
   popular?: boolean;
+  freeIntensiveOnboarding?: boolean;
 }
 
 const ROWS: Row[] = [
   { name: "Starter", quarterly: 327, coachingMonthly: 780, coachingTier: "Essentials", clients: "<5 clients" },
   { name: "Growth", quarterly: 627, coachingMonthly: 1040, coachingTier: "Growth", clients: "5–15 clients" },
   { name: "Professional", quarterly: 1047, coachingMonthly: 1300, coachingTier: "Professional", clients: "15–50 clients", popular: true },
-  { name: "Agency", quarterly: 1467, originalQuarterly: 1500, coachingMonthly: 1950, coachingTier: "Agency+", clients: "50–100 clients" },
+  { name: "Agency", quarterly: 1467, originalQuarterly: 1500, coachingMonthly: 1950, coachingTier: "Agency+", clients: "50–100 clients", freeIntensiveOnboarding: true },
+  { name: "Enterprise", quarterly: 2517, coachingMonthly: 1950, coachingTier: "Agency+", clients: "100+ clients", freeIntensiveOnboarding: true },
 ];
 
 const fmt = (n: number) => `$${n.toLocaleString()}`;
@@ -73,13 +75,14 @@ export function BundleComparison() {
         </div>
         <p className="text-center text-xs text-muted-foreground mb-8">{ob.blurb} — one-time</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {ROWS.map((row, i) => {
             const annualApp = row.quarterly * 4;
             const annualCoaching = row.coachingMonthly * 12;
-            const bundleTotal = annualApp + annualCoaching + ob.price;
-            const standaloneCoachingMonthly = row.coachingMonthly;
-            const savings = Math.round(standaloneCoachingMonthly * 12 * 0.1); // illustrative bundle saving
+            const intensiveFree = onboarding === "intensive" && row.freeIntensiveOnboarding;
+            const onboardingCost = intensiveFree ? 0 : ob.price;
+            const bundleTotal = annualApp + annualCoaching + onboardingCost;
+            const savings = Math.round(row.coachingMonthly * 12 * 0.1) + (intensiveFree ? ob.price : 0);
             return (
               <motion.div
                 key={row.name}
@@ -124,7 +127,7 @@ export function BundleComparison() {
                       <ul className="text-xs text-foreground/80 mt-2 space-y-1">
                         <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {fmt(annualApp)} app subscription</li>
                         <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {fmt(annualCoaching)} coaching (12 × {fmt(row.coachingMonthly)})</li>
-                        <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {fmt(ob.price)} {ob.label} onboarding</li>
+                        <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {intensiveFree ? (<span><span className="line-through text-muted-foreground mr-1">{fmt(ob.price)}</span><span className="font-semibold text-emerald-600 dark:text-emerald-400">FREE</span> {ob.label} onboarding</span>) : (<>{fmt(ob.price)} {ob.label} onboarding</>)}</li>
                       </ul>
                       <div className="mt-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                         Bundle credit: ~{fmt(savings)} vs buying separately
@@ -139,7 +142,7 @@ export function BundleComparison() {
 
         <p className="text-center text-xs text-muted-foreground mt-6">
           Quarterly app billing · Coaching billed monthly (6-mo minimum) · Onboarding one-time.
-          {" "}Agency tier shows original {fmt(1500)}/qtr crossed out.
+          {" "}3-Day Intensive onboarding is <span className="font-semibold text-emerald-600 dark:text-emerald-400">included free</span> on Agency &amp; Enterprise.
         </p>
       </div>
     </section>
