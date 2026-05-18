@@ -170,7 +170,7 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                       className="w-full"
                       onClick={() => handleBundleCTA(tier)}
                     >
-                      {isEnterprise ? "Talk to sales" : "Reserve coaching"}
+                      Reserve coaching
                       <ArrowRight className="ml-1 h-3 w-3" />
                     </Button>
                   </div>
