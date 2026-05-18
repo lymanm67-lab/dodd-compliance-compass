@@ -121,19 +121,19 @@ export default function PricingPage() {
 
       <main className="flex-grow">
         {/* 1. Survey OR Result */}
-        {!recommendation ? (
+        {!recommendation && !skippedSurvey ? (
           <PricingRecommenderSurvey
             onComplete={setAnswers}
-            onSkip={() => setShowAllPlans(true)}
+            onSkip={handleSkipSurvey}
           />
-        ) : (
+        ) : recommendation ? (
           <RecommendedTierCard
             recommendation={recommendation}
             answers={answers!}
             onReset={handleReset}
             onSeeAllPlans={handleSeeAllPlans}
           />
-        )}
+        ) : null}
 
         {/* 2. All plans grid — revealed on demand */}
         {(showAllPlans || !recommendation) && (
@@ -141,7 +141,7 @@ export default function PricingPage() {
             {!recommendation && (
               <div className="container px-4 max-w-3xl mx-auto pt-6 text-center">
                 <h2 className="text-xl font-display font-semibold text-foreground mb-1">
-                  Or browse all plans
+                  {skippedSurvey ? "All plans" : "Or browse all plans"}
                 </h2>
                 <p className="text-sm text-muted-foreground">Side-by-side comparison of every tier.</p>
               </div>
