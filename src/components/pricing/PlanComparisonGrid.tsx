@@ -111,6 +111,15 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                     <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mb-3 flex items-center gap-1">
                       <Check className="h-3 w-3" /> Free 3-Day Intensive onboarding
                     </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => goCheckout(tier, "app")}
+                    >
+                      Get App only
+                      <ArrowRight className="ml-1 h-3 w-3" />
+                    </Button>
                   </div>
 
                   {/* Bundle block */}
