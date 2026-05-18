@@ -158,9 +158,9 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                       variant={isRecommended ? "default" : "secondary"}
                       size="sm"
                       className="w-full"
-                      onClick={() => handleBundleCTA(tier)}
+                      onClick={() => goCheckout(tier, "coaching")}
                     >
-                      Reserve coaching
+                      Get App + Year of Coaching
                       <ArrowRight className="ml-1 h-3 w-3" />
                     </Button>
                   </div>
