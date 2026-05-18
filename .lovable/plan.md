@@ -1,67 +1,79 @@
 ## Goal
 
-Replace the confusing two-layer "default tier card + separate all-plans grid" with **one unified comparison grid** that always shows all 4 tiers side-by-side, each with two prices: app-only vs app + year-long coaching. Free 3-Day Intensive onboarding included in every cell.
+Replace the single "Reserve coaching" / app-only buttons with a 2-stage flow:
 
-## Layout
+1. **Pricing card** — for each tier, two buttons: **Get App only** and **Get App + Year of Coaching**. Clicking sends the user to a new `/checkout` page with the tier + bundle type preselected.
+2. **/checkout page** — confirms tier and bundle type, then lets the user pick **billing cadence**: Quarterly (recurring) or Annual paid upfront with financing (Affirm / Klarna / Afterpay). Clicking "Continue to payment" launches the right Stripe Checkout session.
+
+## Checkout page behavior
+
+Header shows tier name, what's included (App only OR App + Year of Coaching), and a toggle between the two if the user wants to switch on the page.
+
+Two cadence cards:
+
+- **Quarterly** — "$X / quarter, billed every 3 months. Cancel anytime." → Stripe Checkout in `subscription` mode using the existing quarterly recurring price.
+- **Annual (pay over time)** — "$Y / year. Split into 4 interest-free payments or finance over months with Affirm / Klarna / Afterpay." Shows discounted annual total (~10% off paying upfront vs. 4× quarterly). → Stripe Checkout in `payment` mode (one-time charge) with `payment_method_types: ['card','affirm','klarna','afterpay_clearpay']`, granting 12 months of access.
+
+Stripe BNPL methods only work on one-time `payment` sessions, so the annual option must be a one-time charge, not a recurring subscription. Access expiry is tracked via subscription metadata `access_until = now + 12 months` written on success.
+
+## Prices to create in Stripe (live)
+
+Quarterly recurring (already exist):
+- App-only: existing per-tier `priceId` in `SUBSCRIPTION_TIERS`
+- Bundle: existing `BUNDLE_PRICE_ID` in `PlanComparisonGrid.tsx`
+
+Annual one-time (NEW, ~10% off paying upfront vs 4× quarterly):
+
+| Tier | App-only annual | Bundle annual |
+|---|---|---|
+| Starter | $1,609 (existing recurring → recreate as one-time) | ~$7,189 (10% off $7,988) |
+| Professional | $3,769 (existing recurring → recreate as one-time) | ~$9,709 (10% off $10,788) |
+| Agency | $5,283 (existing recurring → recreate as one-time) | ~$15,109 (10% off $16,788) |
+| Enterprise | $9,061 (existing recurring → recreate as one-time) | ~$22,500 (10% off $25,000) |
+
+All 8 new prices created as `type: one_time` on the existing products. Existing recurring annual prices stay untouched but are unused by the new flow.
+
+## Code changes
 
 ```text
-                       [Take 30-sec survey to get a recommendation →]
+src/pages/PricingPage.tsx
+  └─ unchanged
 
-┌──────────────┬──────────────┬──────────────┬──────────────┐
-│   Starter    │ Professional │    Agency    │  Enterprise  │  ← tier headers
-│  <4 clients  │ 5–15 clients │ 15–30 clients│  30+ clients │
-├──────────────┼──────────────┼──────────────┼──────────────┤
-│  App only    │  App only    │  App only    │  App only    │
-│  $1,788/yr   │  $5,388/yr   │  $7,788/yr   │   Custom     │
-│  + free 3-Day│  + free 3-Day│  + free 3-Day│              │
-│  [Start app] │  [Start app] │  [Start app] │  [Talk sales]│
-├──────────────┼──────────────┼──────────────┼──────────────┤
-│ App + Year   │ App + Year   │ App + Year   │ App + Year   │
-│ of Coaching  │ of Coaching  │ of Coaching  │ of Coaching  │
-│  $11,148/yr  │  $20,988/yr  │  $31,188/yr  │   Custom     │
-│ Save ~$X     │ Save ~$X     │ Save ~$X     │              │
-│ [Reserve]    │ [Reserve]    │ [Reserve]    │  [Talk sales]│
-└──────────────┴──────────────┴──────────────┴──────────────┘
+src/components/pricing/PlanComparisonGrid.tsx
+  ├─ replace single "Reserve coaching" button with two buttons:
+  │    [Get App only] [Get App + Year of Coaching]
+  └─ both navigate to /checkout?tier={tier}&bundle={app|coaching}
+
+src/pages/CheckoutPage.tsx                              (NEW)
+  ├─ reads ?tier= and ?bundle= from query
+  ├─ shows tier summary + bundle toggle
+  ├─ two cadence cards: Quarterly / Annual-financed
+  └─ on Continue → invokes create-checkout edge fn
+
+src/App.tsx
+  └─ add <Route path="/checkout" element={<CheckoutPage />} />
+
+src/config/checkoutPrices.ts                            (NEW)
+  └─ centralised map: { tier, bundle, cadence } → { priceId, mode }
+
+supabase/functions/create-checkout/index.ts
+  ├─ accept new request fields: { priceId, mode }
+  ├─ when mode === "payment": create one-time session with
+  │   payment_method_types: ['card','affirm','klarna','afterpay_clearpay']
+  │   metadata.access_until = ISO date 12 months from now
+  └─ when mode === "subscription": existing recurring flow
 ```
 
-When the user completes the survey, the recommended tier column gets a "Recommended for you" badge and primary border; nothing else changes.
+The hook `useSubscription.createCheckout` gets a second arg shape `{ priceId, mode }` (backwards compatible).
 
-## Implementation
+## Open items I'll need to action during build
 
-1. **New component** `src/components/pricing/PlanComparisonGrid.tsx`
-   - Props: `recommendedTier?: TierKey` (optional highlight)
-   - Renders 4 tier columns using `SUBSCRIPTION_TIERS` + `COACHING_MONTHLY` from `recommenderLogic.ts`
-   - Each column = card with header (name, client band), then two stacked price blocks (app-only, app+coaching), each with its own CTA
-   - "Free 3-Day Intensive included" note in every cell
-   - Coaching block shows bundle savings line
-   - Enterprise column shows "Custom" + "Talk to sales" → `/consultation`
-   - App-only CTA → existing `createCheckout(priceId)` flow
-   - Coaching CTA → `/consultation?tier={tier}&coaching=1`
-
-2. **Update** `src/pages/PricingPage.tsx`
-   - Remove the default-Professional `RecommendedTierCard` fallback (the confusing one)
-   - Remove the separate "show all plans" toggle + `PricingSection` block
-   - Page flow becomes: Survey → (on complete OR skip) → `PlanComparisonGrid` with optional `recommendedTier`
-   - Add a small "Retake survey" link above the grid when survey was completed
-   - Keep collapsible details, FAQ, contact sections as-is
-
-3. **Delete / archive** `RecommendedTierCard.tsx` (no longer used)
-   - Or keep as fallback for `/consultation` — verify no other importers first
-
-4. **Pricing math** (reuse `recommenderLogic.ts` helpers)
-   - `annualApp = quarterlyPrice × 4`
-   - `annualCoaching = COACHING_MONTHLY[tier] × 12`
-   - `bundleSavings = round(annualCoaching × 0.10)` (10% bundle credit)
-   - Onboarding always shown as "FREE" — no toggle needed since it's always free
+1. Use `stripe_api_execute` to create the 8 new one-time prices on existing products.
+2. Confirm Affirm/Klarna/Afterpay are enabled on the Stripe account (in live mode). If any aren't, checkout will reject those `payment_method_types`. I'll surface a clear error and fall back to card-only if not enabled.
+3. Update `check-subscription` to also recognise one-time annual payments via `customer.charges` + metadata `access_until` (so annual buyers show as subscribed for 12 months). This keeps existing recurring users unaffected.
 
 ## Out of scope
 
-- No billing-period toggle (quarterly vs annual) — annual all-in for simplicity
-- No changes to Stripe price IDs or checkout flow
-- No changes to survey questions or logic
-
-## Files touched
-
-- **Create:** `src/components/pricing/PlanComparisonGrid.tsx`
-- **Edit:** `src/pages/PricingPage.tsx`
-- **Delete:** `src/components/pricing/RecommendedTierCard.tsx` (after verifying no other imports)
+- Refund/proration logic if a user upgrades mid-annual term — keep manual for now.
+- Changing the recommender / 4-tier grid layout.
+- Coaching delivery automation — bundle still creates the coaching customer record the same way the current "Reserve coaching" path did.
