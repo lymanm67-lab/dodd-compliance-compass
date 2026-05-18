@@ -134,7 +134,21 @@ export default function PricingPage() {
             onReset={handleReset}
             onSeeAllPlans={handleSeeAllPlans}
           />
-        ) : null}
+        ) : (
+          // Survey skipped — show a default App-vs-Bundle comparison (Professional tier) above the grid
+          <RecommendedTierCard
+            recommendation={{
+              tier: "professional",
+              showBundleFirst: true,
+              defaultOnboarding: "intensive",
+              urgencyBadge: null,
+              whyText: "Default comparison · most agencies start here. Retake the survey for a tailored fit.",
+            }}
+            answers={{ clients: "b15_50", journey: "established", urgency: "none", coaching: "maybe" }}
+            onReset={handleReset}
+            onSeeAllPlans={handleSeeAllPlans}
+          />
+        )}
 
         {/* 2. All plans grid — revealed on demand */}
         {showAllPlans && (

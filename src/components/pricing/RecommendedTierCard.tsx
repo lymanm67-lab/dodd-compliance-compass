@@ -29,7 +29,8 @@ interface Props {
 const fmt = (n: number) => `$${n.toLocaleString()}`;
 
 export function RecommendedTierCard({ recommendation, answers, onReset, onSeeAllPlans }: Props) {
-  const [onboarding, setOnboarding] = useState<OnboardingKey>(recommendation.defaultOnboarding);
+  // Default to 3-Day Intensive so the comparison reflects the standard onboarding the user expects
+  const [onboarding, setOnboarding] = useState<OnboardingKey>("intensive");
   const { createCheckout } = useSubscription();
   const [loading, setLoading] = useState(false);
 
@@ -142,8 +143,11 @@ export function RecommendedTierCard({ recommendation, answers, onReset, onSeeAll
               </ToggleGroup>
             </div>
 
-            {/* Two price blocks stacked */}
-            <div className="p-6 space-y-4">
+            {/* Two price blocks side-by-side comparison */}
+            <div className="p-6 grid md:grid-cols-2 gap-4">
+              <div className="md:col-span-2 -mb-2 text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                Compare: App alone vs. App + Year-long Coaching
+              </div>
               {/* Base option */}
               <div className={`rounded-xl border p-5 ${recommendation.showBundleFirst ? "border-border bg-muted/30" : "border-primary bg-primary/5"}`}>
                 <div className="flex items-start justify-between flex-wrap gap-3">
