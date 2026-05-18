@@ -22,6 +22,13 @@ const CLIENT_BAND: Record<TierKey, string> = {
   enterprise: "100+ / multi-location",
 };
 
+// App + Coaching quarterly bundle price (overrides computed value when set)
+const BUNDLE_QUARTERLY: Partial<Record<TierKey, number>> = {
+  professional: 2697,
+  agency: 4197,
+  enterprise: 6250,
+};
+
 const fmt = (n: number) =>
   n % 1 === 0
     ? `$${n.toLocaleString()}`
