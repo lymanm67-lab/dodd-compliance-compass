@@ -137,6 +137,7 @@ import { BackToComplianceHub } from "./components/BackToComplianceHub";
 const InstallPage = lazy(() => import("./pages/InstallPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
+const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage"));
 const UserGuidePage = lazy(() => import("./pages/UserGuidePage"));
 const ConsultationPage = lazy(() => import("./pages/ConsultationPage"));
