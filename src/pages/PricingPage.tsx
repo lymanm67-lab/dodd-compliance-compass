@@ -159,6 +159,10 @@ export default function PricingPage() {
         {/* 4. Coaching Tiers — $600 / $800 / $1,000 / $1,500 */}
         <CoachingTiersSection />
 
+        {/* 4b. Bundle Comparison — app vs app+coaching with onboarding choice */}
+        <BundleComparison />
+
+
         {/* 5. Founding Member Urgency — AFTER value + price has landed */}
         <FoundingMemberBonuses />
 
