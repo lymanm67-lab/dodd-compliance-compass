@@ -590,6 +590,7 @@ function AnimatedRoutes() {
                 <Route path="/get-started" element={<OnboardingPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/pricing" element={<PricingPage />} />
+                <Route path="/checkout" element={<CheckoutPage />} />
                 <Route path="/subscription-success" element={<SubscriptionSuccessPage />} />
                 <Route path="/prepay-success" element={<PrepaySuccessPage />} />
                 <Route path="/coaching-success" element={<CoachingSuccessPage />} />
