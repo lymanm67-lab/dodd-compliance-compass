@@ -531,6 +531,89 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_visibility_prompts: {
+        Row: {
+          category: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          prompt: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          prompt: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          prompt?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ai_visibility_results: {
+        Row: {
+          answer_excerpt: string | null
+          citations: string[] | null
+          competitors_mentioned: string[] | null
+          engine: string
+          full_answer: string | null
+          id: string
+          mention_position: number | null
+          mentioned: boolean
+          model: string | null
+          prompt_id: string
+          ran_at: string
+          sentiment: string | null
+        }
+        Insert: {
+          answer_excerpt?: string | null
+          citations?: string[] | null
+          competitors_mentioned?: string[] | null
+          engine: string
+          full_answer?: string | null
+          id?: string
+          mention_position?: number | null
+          mentioned?: boolean
+          model?: string | null
+          prompt_id: string
+          ran_at?: string
+          sentiment?: string | null
+        }
+        Update: {
+          answer_excerpt?: string | null
+          citations?: string[] | null
+          competitors_mentioned?: string[] | null
+          engine?: string
+          full_answer?: string | null
+          id?: string
+          mention_position?: number | null
+          mentioned?: boolean
+          model?: string | null
+          prompt_id?: string
+          ran_at?: string
+          sentiment?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_visibility_results_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: false
+            referencedRelation: "ai_visibility_prompts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       applicant_leads: {
         Row: {
           candidate_name: string | null
@@ -8515,6 +8598,101 @@ export type Database = {
           subject_variant?: string | null
           template_html?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_keyword_rankings: {
+        Row: {
+          checked_at: string
+          id: string
+          keyword_id: string
+          position: number | null
+          raw: Json | null
+          serp_features: string[] | null
+          source: string
+          url: string | null
+        }
+        Insert: {
+          checked_at?: string
+          id?: string
+          keyword_id: string
+          position?: number | null
+          raw?: Json | null
+          serp_features?: string[] | null
+          source?: string
+          url?: string | null
+        }
+        Update: {
+          checked_at?: string
+          id?: string
+          keyword_id?: string
+          position?: number | null
+          raw?: Json | null
+          serp_features?: string[] | null
+          source?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seo_keyword_rankings_keyword_id_fkey"
+            columns: ["keyword_id"]
+            isOneToOne: false
+            referencedRelation: "seo_keywords"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seo_keywords: {
+        Row: {
+          competition: number | null
+          cpc: number | null
+          created_at: string
+          created_by: string | null
+          database: string
+          difficulty: number | null
+          id: string
+          intent: string | null
+          keyword: string
+          last_enriched_at: string | null
+          notes: string | null
+          status: string
+          target_url: string | null
+          updated_at: string
+          volume: number | null
+        }
+        Insert: {
+          competition?: number | null
+          cpc?: number | null
+          created_at?: string
+          created_by?: string | null
+          database?: string
+          difficulty?: number | null
+          id?: string
+          intent?: string | null
+          keyword: string
+          last_enriched_at?: string | null
+          notes?: string | null
+          status?: string
+          target_url?: string | null
+          updated_at?: string
+          volume?: number | null
+        }
+        Update: {
+          competition?: number | null
+          cpc?: number | null
+          created_at?: string
+          created_by?: string | null
+          database?: string
+          difficulty?: number | null
+          id?: string
+          intent?: string | null
+          keyword?: string
+          last_enriched_at?: string | null
+          notes?: string | null
+          status?: string
+          target_url?: string | null
+          updated_at?: string
+          volume?: number | null
         }
         Relationships: []
       }

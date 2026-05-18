@@ -1,94 +1,119 @@
+# FocusOS SEO + AI Search + Trust Optimization System
 
-# Plan: 3 Vanta-Style Features for FocusOS
+A 19-module admin suite to make focusosapp.com easier to **find** (Google), **understand** (AI engines: ChatGPT, Perplexity, Gemini, Claude), **trust** (DODD providers), and **choose** (convert to demo/trial/paid).
 
-Ship in **3 phases**, one feature per phase. Each phase is independently shippable so you can pause/test between them.
-
----
-
-## Phase 1 — Integration-Based Evidence Auto-Collection
-
-**Goal:** Stop providers from manually re-uploading the same proof files. FocusOS pulls evidence from connected systems and tags it to OAC/HIPAA/SOC2 controls automatically.
-
-### What gets built
-- **Page:** `/evidence` — Evidence Library hub with 3 tabs: *Sources* (connected systems), *Evidence* (collected items + control mapping), *Runs* (sync history).
-- **Connectors used (already available):** Google Drive, Microsoft OneDrive, AWS S3, Gmail (training receipts), QuickBooks/Gusto (already wired for payroll), and a generic "Manual Upload" fallback.
-- **Edge function:** `evidence-collector` — runs per source, lists new files since `last_synced_at`, stores metadata + signed-URL reference, runs Gemini-flash classification to suggest control mapping (e.g., "DSP training certificate" → OAC 5123-2-09).
-- **Cron:** Daily 6 AM ET sweep across all active sources.
-- **Tagging UI:** One-click approve/reassign AI-suggested control mapping.
-
-### Database
-- `evidence_sources` (user_id, connector_type, config jsonb, last_synced_at, status)
-- `evidence_items` (source_id, external_id, file_name, mime, size, captured_at, control_ids[], ai_suggested_controls[], status, signed_url_cache)
-- `evidence_runs` (source_id, started_at, finished_at, items_added, status, error)
-- All RLS scoped to `user_id`; length + status validation triggers.
-
-### Out of scope (Phase 1)
-- Two-way sync back to source systems (Vanta doesn't either).
-- Auto-remediation when evidence is missing — just flag it.
+Grouped into **5 phases**, each independently shippable. You approve/cut per phase before I build it.
 
 ---
 
-## Phase 2 — Public Trust Center per Provider
+## What already exists (reused, not rebuilt)
 
-**Goal:** Each agency gets a public page (`focusosapp.com/trust/:slug`) they can share with county boards, MCOs, and families — instant credibility instead of emailing PDFs.
-
-### What gets built
-- **Public route:** `/trust/:slug` (no auth, indexed) — shows agency logo, certifications, HIPAA/BAA status, SOC 2 progress %, MUI rate, last site visit score, downloadable public docs (W-9, BAA template, COI), "Request access to private docs" CTA.
-- **Admin editor:** `/settings/trust-center` — toggle sections on/off, set slug, upload logo, add custom sections (Markdown), choose what's public vs gated.
-- **Auto-pulled data:** HIPAA acknowledgment date, SOC 2 test run pass rate, MUI count last 12 mo, site visit results — pulled live from existing tables, never stale.
-- **Edge function:** `trust-center-public` — read-only proxy that returns only opted-in fields (no PHI leak).
-- **Trust Badge:** Embeddable `<script>` snippet + downloadable PNG badge.
-- **SEO:** JSON-LD `Organization` + `Service` schema, sitemap entry, OG image.
-
-### Database
-- `trust_centers` (user_id, slug unique, is_published, logo_url, primary_color, custom_sections jsonb, gated_doc_request_email)
-- `trust_center_visibility` (trust_center_id, section_key, is_public) — explicit allowlist per section
-- `trust_center_doc_requests` (trust_center_id, requester_name, email, message, status) — leads from the gated CTA
-- Public RLS: `SELECT` allowed where `is_published = true`; everything else owner-only.
-
-### Out of scope
-- Custom domains per Trust Center (Phase 2.5 if asked).
-- Email verification on doc requests — just rate-limit + honeypot edge function (existing pattern).
+- Trust Center tables (Phase 2 prior work) → powers Modules #3, #10
+- `evidence_items` + AI classification pattern → reused for Module #5
+- `useAutoSEO`, sitemap generators, `public/llms.txt` → extended for Modules #4, #15, #18
+- `PageHeader`, `getPhaseTheme('sustain')`, `Card`, `useDataFetch`, `sonner`, Lovable AI Gateway → all reused
 
 ---
 
-## Phase 3 — AI-Answered Credentialing Questionnaires
+## Phase A — Foundation: Keyword Intelligence + Visibility Tracking (3 modules)
 
-**Goal:** When CareSource/Molina/Buckeye sends a 200-row credentialing or RFP spreadsheet, FocusOS drafts answers from the agency's existing data and past answers. Human reviews and exports.
+**Goal:** Know what to write, watch how it ranks, watch how AI engines describe FocusOS.
 
-### What gets built
-- **Page:** `/credentialing/questionnaires` — list of uploaded questionnaires with status (draft/in-review/sent), avg AI confidence.
-- **Upload flow:** CSV/XLSX upload → parser detects Question column + Answer column → preview → confirm.
-- **AI drafting:** Edge function `questionnaire-ai-draft` calls Lovable AI Gateway (`google/gemini-3-flash-preview` default, `gpt-5.2` opt-in for hard ones) with: question text + agency profile + retrieved past answers (vector search on `answer_library`) + relevant evidence_items. Returns answer + confidence + source citations.
-- **Reviewer UI:** Side-by-side question / AI answer / source citations / "edit", "approve", "needs research" buttons. Bulk approve high-confidence rows.
-- **Answer Library:** Every approved answer goes into a reusable library, vector-embedded for the next questionnaire (the loop gets smarter over time).
-- **Export:** Back to original CSV/XLSX structure, ready to email/upload to MCO portal.
+1. **SEO Keyword Intelligence Dashboard** — track target keywords (DODD provider compliance, OAC 5123 software, Ohio HCBS billing software, etc.). Manual seed list + Semrush enrichment (volume, difficulty, CPC). Status: targeting / ranking / won.
+2. **Rank Tracker** — daily edge function pulls Google position for each tracked keyword via Semrush. Trend chart + alerts on drop ≥3 positions.
+6. **AI Search Visibility Monitor** — weekly job asks ChatGPT/Perplexity/Gemini/Claude (via Lovable AI Gateway) 30 buyer-intent questions ("best DODD compliance software", "how do Ohio HCBS providers track OAC 5123"). Detects whether FocusOS is mentioned, position, sentiment, citations.
 
-### Database
-- `questionnaires` (user_id, name, mco_name, source_file_url, status, total_questions, answered_count, avg_confidence)
-- `questionnaire_questions` (questionnaire_id, row_index, question_text, ai_answer, ai_confidence, ai_sources jsonb, human_answer, status)
-- `answer_library` (user_id, question_text, answer_text, embedding vector(1536), tags[], times_used, last_used_at)
-- pgvector extension enabled for similarity search.
-
-### Out of scope
-- Direct submission to MCO portals (those don't have APIs).
-- Multi-language questionnaires.
+**Tables:** `seo_keywords`, `seo_keyword_rankings`, `ai_visibility_prompts`, `ai_visibility_results`
+**Edge functions:** `seo-rank-sync` (daily cron), `ai-visibility-probe` (weekly cron)
+**Route:** `/admin/seo` with 3 tabs
 
 ---
 
-## Technical Notes
+## Phase B — Content Engine: AI-Optimized Pages + FAQ + Schema (5 modules)
 
-- **Stack:** Reuses existing pattern — `PageHeader`, `getPhaseTheme('sustain')`, `Card variant`, `framer-motion`, `useDataFetch`, `AuthLoadingState`, `sonner`. No new libraries except `pgvector` (Phase 3) and `xlsx` parser (Phase 3).
-- **AI:** Lovable AI Gateway only (no new API keys). Default `gemini-3-flash-preview`.
-- **Storage:** New bucket `evidence-cache` (private) for Phase 1; reuses `documents` for Phase 2/3.
-- **Pricing/tier:** All three land behind the existing `featureKey` toggle system so they can be Tier 2 add-ons in *Add Tools* drawer. Default ON for Enterprise tier, opt-in for Pro.
-- **Navigation:** All three slot under **SUSTAIN** phase in the sidebar (existing IA), not new top-level items.
+**Goal:** Ship pages Google + AI engines love. Each page auto-gets schema, FAQ, internal links, and is added to sitemap.
+
+4. **Content Brief Generator** — given a target keyword → generates outline, H1/H2s, target length, related entities, FAQ pairs, internal link suggestions, suggested CTAs. Gemini-2.5-pro powered.
+5. **Schema Markup Generator** — drops correct JSON-LD per page type (SoftwareApplication, FAQPage, HowTo, BreadcrumbList, Organization, Service, LocalBusiness, Review). Stored per route, injected via `useAutoSEO` extension.
+7. **FAQ Block Manager** — reusable FAQ blocks per topic, auto-embedded into matching pages with FAQPage schema. (AI engines love structured Q&A.)
+8. **Internal Linking Map** — graph of every page, suggested hub→spoke links based on shared keywords, one-click insert.
+14. **Comparison Page Builder** — templated long-form comparison pages (FocusOS vs Therap, FocusOS vs spreadsheets, FocusOS vs generic EHR for DODD). Pre-fills feature matrix from existing feature catalog.
+
+**Tables:** `seo_pages` (route, primary_keyword, brief jsonb, status), `seo_faqs`, `seo_schema_blocks`, `seo_internal_links`, `comparison_pages`
+**Edge function:** `seo-brief-generator`
+**Routes:** `/admin/seo/content`, `/admin/seo/schema`, `/admin/seo/faqs`, `/admin/seo/links`, `/admin/seo/comparisons`
 
 ---
 
-## Estimated scope
-- **Phase 1:** ~7 files (1 page, 3 components, 1 edge function, 1 migration, 1 cron insert). ~1 build session.
-- **Phase 2:** ~9 files (1 public page, 1 admin page, 2 edge functions, 1 migration, badge generator). ~1 build session.
-- **Phase 3:** ~11 files (2 pages, 4 components, 2 edge functions, 1 migration with pgvector, xlsx parser). ~1–2 build sessions.
+## Phase C — Local + Conversion Layer (4 modules)
 
-**Recommendation:** Approve this plan, then I build **Phase 1 first** in build mode. You test it end-to-end before I start Phase 2.
+**Goal:** Win Ohio county-level searches and convert visitors who land.
+
+9. **Local SEO Page Builder** — auto-generates "DODD provider software in {county}" pages for all 88 Ohio counties. Pulls live county board data (already in `useFavoriteCountyBoards`), MCO contacts, county-specific compliance notes. LocalBusiness + Service schema.
+11. **CTA & Conversion Optimizer** — A/B test framework on top of existing `useABTest`. Per-page CTA variants (Book Demo / Start Free Trial / Join Webinar / Download Toolkit). Tracks impressions, clicks, conversions, win rate.
+12. **Lead Magnet Library** — DODD-specific PDFs (OAC Cheat Sheet, Site Visit Prep Kit, MUI Reporting Template, First-Year Agency Checklist). Each is gated → captures email → triggers nurture sequence (reuses existing email automations).
+13. **Webinar / Demo Registration Hub** — central page listing all upcoming webinars + demos with one form, calendar add, auto Zoom reminder (reuses Zoom integration). Schema: Event.
+
+**Tables:** `local_seo_pages`, `cta_experiments`, `cta_results`, `lead_magnets`, `lead_magnet_downloads`, `webinar_events`
+**Edge functions:** `local-seo-generate`, `lead-magnet-deliver`
+**Routes:** `/admin/seo/local`, `/admin/seo/cta`, `/admin/seo/lead-magnets`, `/webinars` (public) + `/admin/webinars`
+
+---
+
+## Phase D — Trust + Proof Layer (3 modules)
+
+**Goal:** Make trust visible to humans + machines.
+
+3. **Trust Builder (extends existing Trust Center)** — adds review snippets, county board endorsements, badge gallery, founder photo + bio block, "as seen in" logos. Toggle per Trust Center.
+10. **Proof Vault** — case studies, testimonials, agency success metrics (% increase in compliance pass rate, hours saved on MUI reports). Auto-published to relevant pages + structured as Review/Rating schema.
+16. **Trust Signal Audit** — automated checklist: HTTPS ✓, privacy policy ✓, BAA available ✓, contact NAP consistent ✓, team page exists ✓, real testimonials ≥10 ✓. Score 0-100 with fix-it queue.
+
+**Tables:** `proof_items` (case_study / testimonial / metric), `trust_audit_runs`, `trust_audit_findings`
+**Extends:** `trust_center_sections` with new section types
+**Routes:** `/admin/seo/proof`, `/admin/seo/trust-audit`
+
+---
+
+## Phase E — AI Engine Optimization + Operations (4 modules)
+
+**Goal:** Be the answer AI engines cite. Run the system continuously.
+
+15. **AI Engine Optimization Pack** — extends `public/llms.txt` with structured FocusOS knowledge file (features, pricing, who-it's-for, comparisons, FAQs). Generates `/ai-overview` page that AI crawlers prefer. Adds `<meta name="ai-summary">`, conversational FAQ format.
+17. **Content Calendar** — Kanban (idea → drafting → published) with auto-suggestions from Module #4 + keyword gaps from `semrush--competitive_analysis`. Assignees, due dates, status sync to `seo_pages`.
+18. **SEO Maintenance Checklist** — extends existing `seoMaintenanceChecklist` data. Weekly automated audit: broken internal links, missing alt text, pages with thin content (<300 words), pages missing schema, orphan pages. Existing `scripts/check-external-links.mjs` reused.
+19. **SEO Command Center (dashboard)** — single page that summarizes: total tracked keywords, % in top 10, AI visibility score, organic traffic trend, conversions this week, top winning pages, top losing pages, open audit issues. Home of `/admin/seo`.
+
+**Tables:** `content_calendar_items`, `seo_audit_runs`, `seo_audit_findings`
+**Edge functions:** `seo-weekly-audit` (cron), `ai-overview-rebuild`
+**Routes:** `/admin/seo` (command center is the index), `/admin/seo/calendar`, `/admin/seo/audit`, `/ai-overview` (public)
+
+---
+
+## Navigation
+
+Single new admin sidebar item: **SEO & AI Visibility** (admin-only via `AdminOnly`), under SUSTAIN phase. Internal tabs match phases above. Public routes (`/webinars`, `/ai-overview`, local SEO pages, comparison pages, lead-magnet pages) added to `noSidebarRoutes` and sitemap.
+
+## Technical notes
+
+- **Stack:** all existing primitives — no new dependencies.
+- **AI:** Lovable AI Gateway only. Default `gemini-2.5-flash`; `gemini-2.5-pro` for content briefs; `gpt-5-mini` for AI-visibility probes (independent voice).
+- **External data:** Semrush via existing connector (already wired). No new keys.
+- **Cron:** rank sync daily, AI visibility weekly, SEO audit weekly.
+- **Permissions:** entire suite admin-only. Public output (pages, schema, magnets) is anonymous-readable.
+
+## Estimated scope per phase
+
+| Phase | Files | Tables | Edge fns | Sessions |
+|---|---|---|---|---|
+| A | ~10 | 4 | 2 | 1 |
+| B | ~14 | 5 | 1 | 1–2 |
+| C | ~12 | 6 | 2 | 1–2 |
+| D | ~8 | 3 | 0 | 1 |
+| E | ~10 | 3 | 2 | 1 |
+| **Total** | **~54** | **21** | **7** | **5–7** |
+
+## Recommendation
+
+Approve this plan, then I build **Phase A first** (single dashboard, immediately useful, lowest risk). You test it end-to-end before I touch Phase B.
+
+**Want to cut anything?** Common cuts: drop Module #14 (Comparison Pages) if you'd rather write those manually; drop Module #11 (CTA A/B) if you already use a third-party tool; merge Phases D + E if you want fewer milestones.
