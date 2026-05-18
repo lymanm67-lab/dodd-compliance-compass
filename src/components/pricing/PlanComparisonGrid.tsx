@@ -137,43 +137,31 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                     <div className="text-[10px] uppercase tracking-wider text-primary font-semibold mb-1 flex items-center gap-1">
                       <GraduationCap className="h-3 w-3" /> App + Year of Coaching
                     </div>
-                    {isEnterprise ? (
-                      <div className="text-2xl font-bold text-foreground mb-1">Custom</div>
-                    ) : (
-                      <>
-                        <div className="text-2xl font-bold text-foreground">{fmt(bundleTotal)}</div>
-                        <div className="text-[11px] text-muted-foreground mb-2">/ year all-in</div>
-                      </>
-                    )}
+                    <div className="text-2xl font-bold text-foreground">{fmt(bundleTotal)}</div>
+                    <div className="text-[11px] text-muted-foreground mb-2">/ year all-in</div>
                     <ul className="text-[11px] text-foreground/80 space-y-1 mb-3 flex-1">
-                      {!isEnterprise && (
-                        <>
-                          <li className="flex gap-1">
-                            <Check className="h-3 w-3 text-primary mt-0.5 shrink-0" />
-                            <span>{fmt(annualApp)} app</span>
-                          </li>
-                          <li className="flex gap-1">
-                            <Check className="h-3 w-3 text-primary mt-0.5 shrink-0" />
-                            <span>
-                              {fmt(annualCoaching)} coaching (12 × {fmt(COACHING_MONTHLY[tier])})
-                            </span>
-                          </li>
-                        </>
-                      )}
+                      <li className="flex gap-1">
+                        <Check className="h-3 w-3 text-primary mt-0.5 shrink-0" />
+                        <span>{fmt(annualApp)} app</span>
+                      </li>
+                      <li className="flex gap-1">
+                        <Check className="h-3 w-3 text-primary mt-0.5 shrink-0" />
+                        <span>
+                          {fmt(annualCoaching)} coaching (12 × {fmt(COACHING_MONTHLY[tier])})
+                        </span>
+                      </li>
                       <li className="flex gap-1">
                         <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
                         <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                           Free 3-Day Intensive onboarding
                         </span>
                       </li>
-                      {!isEnterprise && (
-                        <li className="flex gap-1">
-                          <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
-                          <span className="text-emerald-700 dark:text-emerald-400 font-medium">
-                            Save ~{fmt(bundleSavings)} vs. monthly
-                          </span>
-                        </li>
-                      )}
+                      <li className="flex gap-1">
+                        <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
+                        <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                          Save ~{fmt(bundleSavings)} vs. monthly
+                        </span>
+                      </li>
                     </ul>
                     <Button
                       variant={isRecommended ? "default" : "secondary"}
