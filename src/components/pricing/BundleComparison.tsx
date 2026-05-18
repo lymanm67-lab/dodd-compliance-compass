@@ -20,6 +20,7 @@ interface Row {
   coachingTier: string;
   clients: string;
   popular?: boolean;
+  freeIntensiveOnboarding?: boolean;
 }
 
 const ROWS: Row[] = [
