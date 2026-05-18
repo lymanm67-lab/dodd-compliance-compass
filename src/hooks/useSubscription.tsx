@@ -258,7 +258,7 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   },
   professional: {
     name: "Professional",
-    quarterlyPrice: 1047.15,
+    quarterlyPrice: 1047,
     annualPrice: 3769.74,
     monthlyEquivalent: 349.05,
     annualMonthlyEquivalent: 314.15,
@@ -287,7 +287,7 @@ export const SUBSCRIPTION_TIERS: Record<string, {
   },
   agency: {
     name: "Agency",
-    quarterlyPrice: 1467.50,
+    quarterlyPrice: 1468,
     annualPrice: 5283,
     monthlyEquivalent: 489.17,
     annualMonthlyEquivalent: 440.25,
