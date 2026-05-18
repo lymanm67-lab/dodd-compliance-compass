@@ -262,7 +262,7 @@ export default function SeoCommandCenterPage() {
       <PageHeader
         icon={Search}
         title="SEO & AI Visibility"
-        description="Track Google rankings and how AI engines describe FocusOS."
+        subtitle="Track Google rankings and how AI engines describe FocusOS."
         phase="sustain"
       />
 
