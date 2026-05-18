@@ -45,6 +45,7 @@ const SiteDirectoryPage = lazy(() => import("./pages/SiteDirectoryPage"));
 const EvidenceLibraryPage = lazy(() => import("./pages/EvidenceLibraryPage"));
 const TrustCenterPublicPage = lazy(() => import("./pages/TrustCenterPublicPage"));
 const TrustCenterEditorPage = lazy(() => import("./pages/TrustCenterEditorPage"));
+const SeoCommandCenterPage = lazy(() => import("./pages/admin/SeoCommandCenterPage"));
 const SitePrepPage = lazy(() => import("./pages/SitePrepPage"));
 const GamePlanPage = lazy(() => import("./pages/GamePlanPage"));
 const TrainingMatrixPage = lazy(() => import("./pages/TrainingMatrixPage"));
@@ -562,6 +563,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/auth" element={<AdminAuth />} />
                 <Route path="/admin/reset-password" element={<ResetPassword />} />
                 <Route path="/admin" element={<ProtectedAdminRoute><AdminPage /></ProtectedAdminRoute>} />
+                <Route path="/admin/seo" element={<ProtectedAdminRoute><SeoCommandCenterPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/customer-billing" element={<ProtectedAdminRoute><CustomerBillingSummaryPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/analytics" element={<ProtectedAdminRoute><AdminAnalyticsPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/leads" element={<ProtectedAdminRoute><AdminLeadsPage /></ProtectedAdminRoute>} />
