@@ -96,7 +96,7 @@ export const ONBOARDING_LABEL: Record<OnboardingKey, string> = {
   intensive: "3-Day Intensive",
 };
 
-// Agency & Enterprise get 3-Day Intensive free
-export function isIntensiveFree(tier: TierKey): boolean {
-  return tier === "agency" || tier === "enterprise";
+// 3-Day Intensive onboarding is included free with every plan
+export function isIntensiveFree(_tier: TierKey): boolean {
+  return true;
 }
