@@ -1,29 +1,23 @@
-import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
-import { useSearchParams } from "react-router-dom";
+import { useEffect, useState, useRef } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { PricingSection } from "@/components/PricingSection";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { ContactSection } from "@/components/ContactSection";
-import { ComparisonSection } from "@/components/ComparisonSection";
 import { FeatureComparisonTable } from "@/components/FeatureComparisonTable";
 import { CountyBoardsComparisonTable } from "@/components/CountyBoardsComparisonTable";
-import { ConsultationValueComparison } from "@/components/ConsultationValueComparison";
-import { CompetitiveComparison } from "@/components/CompetitiveComparison";
 import { FoundingMemberBonuses } from "@/components/pricing/FoundingMemberBonuses";
-import { VendorPartnersCallout } from "@/components/pricing/VendorPartnersCallout";
-import { TeamAccessComparison } from "@/components/pricing/TeamAccessComparison";
 import { CoachingTiersSection } from "@/components/pricing/CoachingTiersSection";
-import { BundleComparison } from "@/components/pricing/BundleComparison";
 import { CollapsiblePageSection } from "@/components/CollapsiblePageSection";
+import { PricingRecommenderSurvey } from "@/components/pricing/PricingRecommenderSurvey";
+import { RecommendedTierCard } from "@/components/pricing/RecommendedTierCard";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { FAQSchema } from "@/components/seo/StructuredData";
-import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Shield, Loader2, BarChart3, Table2, MapPin, HelpCircle } from "lucide-react";
-import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
+import { Loader2, BarChart3, Table2, MapPin, HelpCircle, GraduationCap } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { toast } from "sonner";
+import { recommend, type SurveyAnswers, type Recommendation } from "@/lib/pricing/recommenderLogic";
 
 const pricingFAQs = [
   { question: "Is there a free plan?", answer: "Yes! Our Free tier includes the FocusOS Snapshot assessment, Command Center, MUI Reporting Guide, Waiver Comparison Tool, LifeCourse Framework, Billable Services Guide, and the Paperwork Playbook." },
@@ -32,7 +26,7 @@ const pricingFAQs = [
   { question: "Do you offer discounts for multiple agencies?", answer: "Yes, we offer volume discounts for organizations managing multiple agencies. Contact us for enterprise pricing." },
   { question: "Is my data secure?", answer: "Yes, we use enterprise-grade encryption and comply with HIPAA requirements to keep your compliance data secure." },
   { question: "What coaching tiers do you offer and how is it priced?", answer: "Coaching is bundled into your subscription — no separate monthly bill. Professional includes weekly group office hours, the private provider community, and an on-demand library; Agency adds a monthly 1:1 strategy call and priority Slack support. If you want deeper, dedicated 1-on-1 coaching beyond what's bundled, we offer four optional add-on tiers: Essentials ($780/mo, <4 clients), Growth ($1,040/mo, 5–15 clients), Professional ($1,300/mo, 15–30 clients — most popular), and Agency+ ($1,950/mo, 30+ clients). Coaching add-ons are billed monthly with a 6-month minimum, then month-to-month — cancel anytime with 30 days notice." },
-  { question: "Why a 6-month minimum commitment?", answer: "Real compliance change doesn't happen in 30 days. Most agencies don't stabilize billing, staffing, and documentation until month 4–6, and your first DODD site visit usually lands in that window. A 6-month commitment lets your coach actually move the needle — and protects you from the $2K–$15K mistakes (denied claims, MUI mishandling, missed credentialing) that wipe out a year of subscription savings. After month 6, you're month-to-month." },
+  { question: "Why a 6-month minimum commitment?", answer: "Real compliance change doesn't happen in 30 days. Most agencies don't stabilize billing, staffing, and documentation until month 4–6, and your first DODD site visit usually lands in that window. A 6-month commitment lets your coach actually move the needle." },
 ];
 
 export default function PricingPage() {
@@ -42,7 +36,14 @@ export default function PricingPage() {
   const { createCheckout } = useSubscription();
   const [autoCheckoutProcessing, setAutoCheckoutProcessing] = useState(false);
 
-  // Scroll to hash anchor on navigation (e.g., /pricing#pricing-cards)
+  // Survey state
+  const [answers, setAnswers] = useState<SurveyAnswers | null>(null);
+  const [showAllPlans, setShowAllPlans] = useState(false);
+  const allPlansRef = useRef<HTMLDivElement>(null);
+
+  const recommendation: Recommendation | null = answers ? recommend(answers) : null;
+
+  // Scroll to hash anchor
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace("#", "");
@@ -52,46 +53,44 @@ export default function PricingPage() {
     }
   }, [location.hash]);
 
-  // Persist referral code from URL to localStorage
+  // Persist referral code
   useEffect(() => {
     const ref = searchParams.get("ref");
-    if (ref) {
-      localStorage.setItem("focusos_referral_code", ref);
-    }
+    if (ref) localStorage.setItem("focusos_referral_code", ref);
   }, [searchParams]);
 
-  // Handle auto-checkout when user logs in with tier parameter
+  // Auto-checkout on tier param
   useEffect(() => {
     const tier = searchParams.get("tier");
     const annual = searchParams.get("annual") === "true";
-    
     if (tier && user && !autoCheckoutProcessing) {
       const tierConfig = SUBSCRIPTION_TIERS[tier as keyof typeof SUBSCRIPTION_TIERS];
       if (tierConfig) {
         setAutoCheckoutProcessing(true);
         toast.info(`Starting checkout for ${tierConfig.name} plan...`);
-        
-        // Clear the URL params
         setSearchParams({});
-        
-        // Use annual or quarterly price ID based on URL param
         const priceId = annual ? tierConfig.annualPriceId : tierConfig.priceId;
-        
-        // Trigger checkout
         createCheckout(priceId, annual)
-          .then((url) => {
-            if (url) {
-              window.location.href = url;
-            }
-          })
-          .catch((error) => {
-            console.error("Auto-checkout error:", error);
+          .then((url) => { if (url) window.location.href = url; })
+          .catch(() => {
             toast.error("Failed to start checkout. Please try again.");
             setAutoCheckoutProcessing(false);
           });
       }
     }
   }, [user, searchParams, createCheckout, setSearchParams, autoCheckoutProcessing]);
+
+  function handleSeeAllPlans() {
+    setShowAllPlans(true);
+    setTimeout(() => {
+      allPlansRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  }
+
+  function handleReset() {
+    setAnswers(null);
+    setShowAllPlans(false);
+  }
 
   if (autoCheckoutProcessing) {
     return (
@@ -110,73 +109,59 @@ export default function PricingPage() {
     <div className="min-h-screen flex flex-col bg-background">
       <PageSEOConfig page="pricing" />
       <FAQSchema faqs={pricingFAQs} />
-      
+
       <main className="flex-grow">
-        {/* Tagline Hero */}
-        <section className="py-10 bg-gradient-to-b from-primary/5 to-background">
-          <div className="container px-4 max-w-4xl mx-auto text-center">
-            <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary border-primary/20">
-              <Shield className="h-3 w-3 mr-1 text-emerald-500" />
-              HCBS Provider Toolkit
-            </Badge>
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2">
-              The <span className="bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent">Compliance OS</span> for Ohio DODD & HCBS Providers
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Tools, resources, and training built for HCBS agencies — from the Paperwork Playbook and LifeCourse Framework to audit-ready documentation and waiver comparisons.
-            </p>
+        {/* 1. Survey OR Result */}
+        {!recommendation ? (
+          <PricingRecommenderSurvey
+            onComplete={setAnswers}
+            onSkip={() => setShowAllPlans(true)}
+          />
+        ) : (
+          <RecommendedTierCard
+            recommendation={recommendation}
+            answers={answers!}
+            onReset={handleReset}
+            onSeeAllPlans={handleSeeAllPlans}
+          />
+        )}
+
+        {/* 2. All plans grid — revealed on demand */}
+        {(showAllPlans || !recommendation) && (
+          <div ref={allPlansRef}>
+            {!recommendation && (
+              <div className="container px-4 max-w-3xl mx-auto pt-6 text-center">
+                <h2 className="text-xl font-display font-semibold text-foreground mb-1">
+                  Or browse all plans
+                </h2>
+                <p className="text-sm text-muted-foreground">Side-by-side comparison of every tier.</p>
+              </div>
+            )}
+            <section className="pt-4">
+              <PricingSection />
+            </section>
           </div>
-        </section>
+        )}
 
-        {/* 1. Pricing Cards — lead with the offer */}
-        <section className="pt-4">
-          <div className="container px-4 max-w-6xl mx-auto flex justify-center mb-4">
-            <HIPAATrustBadge />
-          </div>
-          <PricingSection />
-        </section>
+        {/* 3. Collapsible details */}
+        <section className="py-10 bg-muted/30 border-y border-border/50">
+          <div className="container px-4 max-w-5xl mx-auto space-y-4">
+            <CollapsiblePageSection
+              title="ROI Calculator"
+              description="See what FocusOS saves your agency"
+              icon={<BarChart3 className="w-5 h-5 md:w-6 md:h-6 text-primary" />}
+            >
+              <PricingCalculator />
+            </CollapsiblePageSection>
 
-        {/* 2. ROI Calculator — justify the price you just showed (open, not collapsed) */}
-        <section className="py-12 bg-muted/30 border-y border-border/50">
-          <div className="container px-4 max-w-5xl mx-auto">
-            <div className="text-center mb-6">
-              <Badge variant="secondary" className="mb-3">
-                <BarChart3 className="h-3 w-3 mr-1" />
-                ROI Calculator
-              </Badge>
-              <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-                See What FocusOS Saves Your Agency
-              </h2>
-              <p className="text-muted-foreground">Most agencies recover their subscription in the first month.</p>
-            </div>
-            <PricingCalculator />
-          </div>
-        </section>
+            <CollapsiblePageSection
+              title="Coaching Tiers (1:1 add-on)"
+              description="Four dedicated coaching levels you can pair with any plan"
+              icon={<GraduationCap className="w-5 h-5 md:w-6 md:h-6 text-primary" />}
+            >
+              <CoachingTiersSection />
+            </CollapsiblePageSection>
 
-        {/* 3. App Alone vs App + Coaching — bridge into coaching */}
-        <ConsultationValueComparison />
-
-        {/* 4. Coaching Tiers — $600 / $800 / $1,000 / $1,500 */}
-        <CoachingTiersSection />
-
-        {/* 4b. Bundle Comparison — app vs app+coaching with onboarding choice */}
-        <BundleComparison />
-
-
-        {/* 5. Founding Member Urgency — AFTER value + price has landed */}
-        <FoundingMemberBonuses />
-
-        {/* 6. Why teams switch — combined social proof / competitive context */}
-        <ComparisonSection />
-        <CompetitiveComparison />
-
-        {/* 7. What else you get — partners + team access */}
-        <VendorPartnersCallout />
-        <TeamAccessComparison />
-
-        {/* 8. Due diligence drawers — Full features + County Boards */}
-        <section className="py-10 bg-muted/30">
-          <div className="container px-4 max-w-7xl mx-auto space-y-4">
             <CollapsiblePageSection
               title="Full Feature Comparison"
               description="See exactly what's included in every plan"
@@ -195,14 +180,17 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* 9. FAQ — visible, not just SEO schema */}
+        {/* 4. Founding member urgency */}
+        <FoundingMemberBonuses />
+
+        {/* 5. FAQ */}
         <section className="py-12 bg-background">
           <div className="container px-4 max-w-3xl mx-auto">
             <div className="text-center mb-8">
-              <Badge variant="secondary" className="mb-3">
-                <HelpCircle className="h-3 w-3 mr-1" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
+                <HelpCircle className="h-3 w-3" />
                 Frequently Asked Questions
-              </Badge>
+              </div>
               <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground">
                 Questions before you subscribe
               </h2>
@@ -222,7 +210,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* 10. Final CTA */}
+        {/* 6. Contact */}
         <ContactSection />
       </main>
     </div>
