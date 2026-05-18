@@ -180,7 +180,7 @@ export default function TrustCenterEditorPage() {
     <div className="p-6 max-w-5xl mx-auto space-y-6">
       <PageHeader
         title="Trust Center"
-        description="Build a public-facing security & compliance page that buyers, partners, and counties can review."
+        subtitle="Build a public-facing security & compliance page that buyers, partners, and counties can review."
         icon={ShieldCheck}
         phase="sustain"
       />
