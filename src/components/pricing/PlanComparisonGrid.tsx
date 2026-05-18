@@ -22,7 +22,10 @@ const CLIENT_BAND: Record<TierKey, string> = {
   enterprise: "100+ / multi-location",
 };
 
-const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
+const fmt = (n: number) =>
+  n % 1 === 0
+    ? `$${n.toLocaleString()}`
+    : `$${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export function PlanComparisonGrid({ recommendedTier }: Props) {
   const { createCheckout } = useSubscription();
@@ -109,17 +112,11 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                     <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold mb-1">
                       App only
                     </div>
-                    {isEnterprise ? (
-                      <div className="text-2xl font-bold text-foreground mb-1">Custom</div>
-                    ) : (
-                      <>
-                        <div className="text-2xl font-bold text-foreground">{fmt(cfg.quarterlyPrice)}</div>
-                        <div className="text-[11px] text-muted-foreground">/ quarter (billed every 3 mo)</div>
-                        <div className="text-[11px] text-muted-foreground mb-2">
-                          or {fmt(annualApp)}/yr all-in
-                        </div>
-                      </>
-                    )}
+                    <div className="text-2xl font-bold text-foreground">{fmt(cfg.quarterlyPrice)}</div>
+                    <div className="text-[11px] text-muted-foreground">/ quarter (billed every 3 mo)</div>
+                    <div className="text-[11px] text-muted-foreground mb-2">
+                      or {fmt(annualApp)}/yr all-in
+                    </div>
                     <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mb-3 flex items-center gap-1">
                       <Check className="h-3 w-3" /> Free 3-Day Intensive onboarding
                     </div>
