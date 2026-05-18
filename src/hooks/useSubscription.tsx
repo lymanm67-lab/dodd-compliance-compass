@@ -463,7 +463,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     }
   }, [user]);
 
-  const createCheckout = useCallback(async (priceId: string, isAnnual = false, couponId?: string): Promise<string | null> => {
+  const createCheckout = useCallback(async (priceId: string, isAnnual = false, couponId?: string, mode?: "subscription" | "payment"): Promise<string | null> => {
     if (!session?.access_token) {
       throw new Error("You must be logged in to subscribe");
     }
@@ -474,7 +474,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
 
     try {
       const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: { priceId, isAnnual, couponId, referralCode },
+        body: { priceId, isAnnual, couponId, referralCode, mode },
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },
