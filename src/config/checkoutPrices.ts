@@ -50,7 +50,7 @@ export const CHECKOUT_PRICES: Partial<Record<TierKey, TierBundle>> = {
   enterprise: {
     app: {
       quarterly: { priceId: "price_1TYVLlKM3bFtsNWNL6wrIs5h", amount: 2517, mode: "subscription" },
-      annual: { priceId: "price_1TYVmKKM3bFtsNWNqcBCPkaP".replace("qcBCPkaP", "qcBCPkaP"), amount: 9061, mode: "payment" },
+      annual: { priceId: "price_1TYVmKKM3bFtsNWNdOUcdeab", amount: 9061, mode: "payment" },
     },
     coaching: {
       quarterly: { priceId: "price_1TYVdhKM3bFtsNWNs0aP2umT", amount: 6250, mode: "subscription" },
