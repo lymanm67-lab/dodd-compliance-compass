@@ -12,14 +12,14 @@ interface Props {
   recommendedTier?: TierKey | null;
 }
 
-const TIER_ORDER: TierKey[] = ["starter", "growth", "professional", "agency", "enterprise"];
+const TIER_ORDER: TierKey[] = ["starter", "professional", "agency", "enterprise"];
 
 const CLIENT_BAND: Record<TierKey, string> = {
-  starter: "Under 5 clients",
-  growth: "5–15 clients",
-  professional: "15–30 clients",
-  agency: "30–100 clients",
-  enterprise: "100+ / multi-location",
+  starter: "4 clients · 1 user",
+  growth: "5–15 clients · 2 users",
+  professional: "5–15 clients · 3 users",
+  agency: "15–30 clients · 5 users",
+  enterprise: "30+ clients · unlimited users",
 };
 
 // App + Coaching quarterly bundle price (overrides computed value when set)
@@ -76,7 +76,7 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {TIER_ORDER.map((tier, idx) => {
             const cfg = SUBSCRIPTION_TIERS[tier];
             const isEnterprise = tier === "enterprise";
