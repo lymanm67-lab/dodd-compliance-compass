@@ -17,7 +17,7 @@ interface SubscriptionState {
 
 interface SubscriptionContextType extends SubscriptionState {
   checkSubscription: () => Promise<void>;
-  createCheckout: (priceId: string, isAnnual?: boolean, couponId?: string) => Promise<string | null>;
+  createCheckout: (priceId: string, isAnnual?: boolean, couponId?: string, mode?: "subscription" | "payment") => Promise<string | null>;
   openCustomerPortal: () => Promise<void>;
   hasFeatureAccess: (feature: string) => boolean;
 }
