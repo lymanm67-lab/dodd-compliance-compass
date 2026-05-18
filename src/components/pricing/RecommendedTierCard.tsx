@@ -143,8 +143,11 @@ export function RecommendedTierCard({ recommendation, answers, onReset, onSeeAll
               </ToggleGroup>
             </div>
 
-            {/* Two price blocks stacked */}
-            <div className="p-6 space-y-4">
+            {/* Two price blocks side-by-side comparison */}
+            <div className="p-6 grid md:grid-cols-2 gap-4">
+              <div className="md:col-span-2 -mb-2 text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                Compare: App alone vs. App + Year-long Coaching
+              </div>
               {/* Base option */}
               <div className={`rounded-xl border p-5 ${recommendation.showBundleFirst ? "border-border bg-muted/30" : "border-primary bg-primary/5"}`}>
                 <div className="flex items-start justify-between flex-wrap gap-3">
