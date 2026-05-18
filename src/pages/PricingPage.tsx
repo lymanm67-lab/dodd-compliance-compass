@@ -99,6 +99,7 @@ export default function PricingPage() {
   function handleReset() {
     setAnswers(null);
     setShowAllPlans(false);
+    setSkippedSurvey(false);
   }
 
   if (autoCheckoutProcessing) {
@@ -136,16 +137,12 @@ export default function PricingPage() {
         ) : null}
 
         {/* 2. All plans grid — revealed on demand */}
-        {(showAllPlans || !recommendation) && (
+        {showAllPlans && (
           <div ref={allPlansRef}>
-            {!recommendation && (
-              <div className="container px-4 max-w-3xl mx-auto pt-6 text-center">
-                <h2 className="text-xl font-display font-semibold text-foreground mb-1">
-                  {skippedSurvey ? "All plans" : "Or browse all plans"}
-                </h2>
-                <p className="text-sm text-muted-foreground">Side-by-side comparison of every tier.</p>
-              </div>
-            )}
+            <div className="container px-4 max-w-3xl mx-auto pt-6 text-center">
+              <h2 className="text-xl font-display font-semibold text-foreground mb-1">All plans</h2>
+              <p className="text-sm text-muted-foreground">Side-by-side comparison of every tier.</p>
+            </div>
             <section className="pt-4">
               <PricingSection />
             </section>
