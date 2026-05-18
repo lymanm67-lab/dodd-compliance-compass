@@ -39,9 +39,18 @@ export default function PricingPage() {
   // Survey state
   const [answers, setAnswers] = useState<SurveyAnswers | null>(null);
   const [showAllPlans, setShowAllPlans] = useState(false);
+  const [skippedSurvey, setSkippedSurvey] = useState(false);
   const allPlansRef = useRef<HTMLDivElement>(null);
 
   const recommendation: Recommendation | null = answers ? recommend(answers) : null;
+
+  const handleSkipSurvey = () => {
+    setSkippedSurvey(true);
+    setShowAllPlans(true);
+    setTimeout(() => {
+      allPlansRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
 
   // Scroll to hash anchor
   useEffect(() => {
