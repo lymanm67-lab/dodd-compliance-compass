@@ -22,6 +22,13 @@ const CLIENT_BAND: Record<TierKey, string> = {
   enterprise: "100+ / multi-location",
 };
 
+// App + Coaching quarterly bundle price (overrides computed value when set)
+const BUNDLE_QUARTERLY: Partial<Record<TierKey, number>> = {
+  professional: 2697,
+  agency: 4197,
+  enterprise: 6250,
+};
+
 const fmt = (n: number) =>
   n % 1 === 0
     ? `$${n.toLocaleString()}`
@@ -76,7 +83,9 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
             const isRecommended = recommendedTier === tier;
             const annualApp = cfg.quarterlyPrice * 4;
             const annualCoaching = COACHING_MONTHLY[tier] * 12;
-            const bundleTotal = annualApp + annualCoaching;
+            const bundleQuarterly =
+              BUNDLE_QUARTERLY[tier] ?? cfg.quarterlyPrice + COACHING_MONTHLY[tier] * 3;
+            const bundleTotal = bundleQuarterly * 4;
             const bundleSavings = Math.round(annualCoaching * 0.1);
 
             return (
@@ -137,8 +146,9 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                     <div className="text-[10px] uppercase tracking-wider text-primary font-semibold mb-1 flex items-center gap-1">
                       <GraduationCap className="h-3 w-3" /> App + Year of Coaching
                     </div>
-                    <div className="text-2xl font-bold text-foreground">{fmt(bundleTotal)}</div>
-                    <div className="text-[11px] text-muted-foreground mb-2">/ year all-in</div>
+                    <div className="text-2xl font-bold text-foreground">{fmt(bundleQuarterly)}</div>
+                    <div className="text-[11px] text-muted-foreground">/ quarter (billed every 3 mo)</div>
+                    <div className="text-[11px] text-muted-foreground mb-2">or {fmt(bundleTotal)}/yr all-in</div>
                     <ul className="text-[11px] text-foreground/80 space-y-1 mb-3 flex-1">
                       <li className="flex gap-1">
                         <Check className="h-3 w-3 text-primary mt-0.5 shrink-0" />
