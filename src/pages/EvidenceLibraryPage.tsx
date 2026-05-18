@@ -104,9 +104,9 @@ export default function EvidenceLibraryPage() {
       supabase.from("evidence_items").select("*").order("created_at", { ascending: false }).limit(200),
       supabase.from("evidence_runs").select("*").order("started_at", { ascending: false }).limit(50),
     ]);
-    if (s.data) setSources(s.data as EvidenceSource[]);
-    if (i.data) setItems(i.data as EvidenceItem[]);
-    if (r.data) setRuns(r.data as EvidenceRun[]);
+    if (s.data) setSources(s.data as unknown as EvidenceSource[]);
+    if (i.data) setItems(i.data as unknown as EvidenceItem[]);
+    if (r.data) setRuns(r.data as unknown as EvidenceRun[]);
     setLoading(false);
   }, [user]);
 
