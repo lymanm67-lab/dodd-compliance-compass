@@ -127,7 +127,7 @@ export function BundleComparison() {
                       <ul className="text-xs text-foreground/80 mt-2 space-y-1">
                         <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {fmt(annualApp)} app subscription</li>
                         <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {fmt(annualCoaching)} coaching (12 × {fmt(row.coachingMonthly)})</li>
-                        <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {fmt(ob.price)} {ob.label} onboarding</li>
+                        <li className="flex gap-1.5"><Check className="h-3 w-3 text-primary mt-0.5 shrink-0" /> {intensiveFree ? (<span><span className="line-through text-muted-foreground mr-1">{fmt(ob.price)}</span><span className="font-semibold text-emerald-600 dark:text-emerald-400">FREE</span> {ob.label} onboarding</span>) : (<>{fmt(ob.price)} {ob.label} onboarding</>)}</li>
                       </ul>
                       <div className="mt-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                         Bundle credit: ~{fmt(savings)} vs buying separately
