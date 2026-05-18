@@ -22,7 +22,7 @@ const CLIENT_BAND: Record<TierKey, string> = {
   enterprise: "100+ / multi-location",
 };
 
-const fmt = (n: number) => `$${n.toLocaleString()}`;
+const fmt = (n: number) => `$${Math.round(n).toLocaleString()}`;
 
 export function PlanComparisonGrid({ recommendedTier }: Props) {
   const { createCheckout } = useSubscription();
