@@ -113,8 +113,11 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                       <div className="text-2xl font-bold text-foreground mb-1">Custom</div>
                     ) : (
                       <>
-                        <div className="text-2xl font-bold text-foreground">{fmt(annualApp)}</div>
-                        <div className="text-[11px] text-muted-foreground mb-2">/ year all-in</div>
+                        <div className="text-2xl font-bold text-foreground">{fmt(cfg.quarterlyPrice)}</div>
+                        <div className="text-[11px] text-muted-foreground">/ quarter (billed every 3 mo)</div>
+                        <div className="text-[11px] text-muted-foreground mb-2">
+                          or {fmt(annualApp)}/yr all-in
+                        </div>
                       </>
                     )}
                     <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mb-3 flex items-center gap-1">
