@@ -71,8 +71,8 @@ serve(async (req) => {
   try {
     logStep("Function started");
 
-    const { priceId, isAnnual, couponId, referralCode } = await req.json();
-    logStep("Request body", { priceId, isAnnual, couponId, referralCode });
+    const { priceId, isAnnual, couponId, referralCode, mode: requestedMode } = await req.json();
+    logStep("Request body", { priceId, isAnnual, couponId, referralCode, requestedMode });
 
     const authHeader = req.headers.get("Authorization")!;
     const token = authHeader.replace("Bearer ", "");
@@ -93,51 +93,73 @@ serve(async (req) => {
       logStep("Existing customer found", { customerId });
     }
 
-    // For annual billing, we'll pass metadata
     const origin = req.headers.get("origin") || "https://lovable.dev";
-    
-    // Determine if this tier is eligible for free trial (Growth and above)
+
+    // Determine mode: explicit requestedMode wins; otherwise infer from price
+    let mode: "subscription" | "payment" = "subscription";
+    if (requestedMode === "payment" || requestedMode === "subscription") {
+      mode = requestedMode;
+    } else {
+      try {
+        const price = await stripe.prices.retrieve(priceId);
+        mode = price.type === "one_time" ? "payment" : "subscription";
+      } catch (_) {
+        mode = "subscription";
+      }
+    }
+    logStep("Resolved checkout mode", { mode });
+
     const tier = getTierFromPriceId(priceId);
-    const isTrialEligible = tier && TRIAL_ELIGIBLE_TIERS.includes(tier);
-    logStep("Trial eligibility check", { tier, isTrialEligible });
-    
+    const isTrialEligible = mode === "subscription" && tier && TRIAL_ELIGIBLE_TIERS.includes(tier);
+
+    const accessUntil = new Date();
+    accessUntil.setFullYear(accessUntil.getFullYear() + 1);
+
     const sessionConfig: any = {
       customer: customerId,
       customer_email: customerId ? undefined : user.email,
-      line_items: [
-        {
-          price: priceId,
-          quantity: 1,
-        },
-      ],
-      mode: "subscription",
+      line_items: [{ price: priceId, quantity: 1 }],
+      mode,
       success_url: `${origin}/subscription-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/pricing`,
-      subscription_data: {
-        // 15-day trial for Growth and above only
+      ...(couponId
+        ? { discounts: [{ coupon: couponId }] }
+        : { allow_promotion_codes: true }),
+    };
+
+    if (mode === "subscription") {
+      sessionConfig.subscription_data = {
         ...(isTrialEligible ? { trial_period_days: 15 } : {}),
         metadata: {
           user_id: user.id,
           is_annual: isAnnual ? "true" : "false",
           tier: tier || "unknown",
           ...(referralCode ? { referral_code: referralCode } : {}),
+          ...(couponId ? { founding_member: "true", promo_code: "FOUNDING2026" } : {}),
         },
-      },
-      // If a founding member coupon is provided, apply it directly
-      // Otherwise allow manual promo code entry
-      ...(couponId ? { discounts: [{ coupon: couponId }] } : { allow_promotion_codes: true }),
-    };
-
-    // If founding member coupon was used, record it after successful checkout
-    if (couponId) {
-      logStep("Founding member coupon applied", { couponId });
-      // Store in subscription metadata for tracking
-      sessionConfig.subscription_data.metadata.founding_member = "true";
-      sessionConfig.subscription_data.metadata.promo_code = "FOUNDING2026";
+      };
+    } else {
+      // One-time annual payment: enable BNPL & include card
+      sessionConfig.payment_method_types = ["card", "affirm", "klarna", "afterpay_clearpay"];
+      sessionConfig.payment_intent_data = {
+        metadata: {
+          user_id: user.id,
+          tier: tier || "unknown",
+          cadence: "annual_onetime",
+          access_until: accessUntil.toISOString(),
+          ...(referralCode ? { referral_code: referralCode } : {}),
+        },
+      };
+      sessionConfig.metadata = {
+        user_id: user.id,
+        tier: tier || "unknown",
+        cadence: "annual_onetime",
+        access_until: accessUntil.toISOString(),
+      };
     }
 
     const session = await stripe.checkout.sessions.create(sessionConfig);
-    logStep("Checkout session created", { sessionId: session.id });
+    logStep("Checkout session created", { sessionId: session.id, mode });
 
     return new Response(JSON.stringify({ url: session.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

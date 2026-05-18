@@ -1,12 +1,11 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Check, Sparkles, GraduationCap, ArrowRight, CalendarDays } from "lucide-react";
-import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
+import { SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { COACHING_MONTHLY, type TierKey } from "@/lib/pricing/recommenderLogic";
-import { toast } from "sonner";
 
 interface Props {
   recommendedTier?: TierKey | null;
@@ -22,20 +21,12 @@ const CLIENT_BAND: Record<TierKey, string> = {
   enterprise: "30+ clients · unlimited users",
 };
 
-// App + Coaching quarterly bundle price (overrides computed value when set)
+// App + Coaching quarterly bundle price (display only)
 const BUNDLE_QUARTERLY: Partial<Record<TierKey, number>> = {
   starter: 1997,
   professional: 2697,
   agency: 4197,
   enterprise: 6250,
-};
-
-// Live Stripe price IDs for the App + Year of Coaching quarterly bundle
-const BUNDLE_PRICE_ID: Partial<Record<TierKey, string>> = {
-  starter: "price_1TYVdTKM3bFtsNWN9fqjrG41",
-  professional: "price_1TYVdWKM3bFtsNWNv3hMEruX",
-  agency: "price_1TYVdcKM3bFtsNWNdaeTDNai",
-  enterprise: "price_1TYVdhKM3bFtsNWNs0aP2umT",
 };
 
 const fmt = (n: number) =>
@@ -44,43 +35,12 @@ const fmt = (n: number) =>
     : `$${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export function PlanComparisonGrid({ recommendedTier }: Props) {
-  const { createCheckout } = useSubscription();
-  const [loadingTier, setLoadingTier] = useState<TierKey | null>(null);
+  const navigate = useNavigate();
 
-  async function handleAppCheckout(tier: TierKey) {
-    if (tier === "enterprise") {
-      window.location.href = "/consultation";
-      return;
-    }
-    const tierConfig = SUBSCRIPTION_TIERS[tier];
-    if (!tierConfig) return;
-    setLoadingTier(tier);
-    try {
-      const url = await createCheckout(tierConfig.priceId, false);
-      if (url) window.location.href = url;
-    } catch {
-      toast.error("Could not start checkout. Please try again.");
-    } finally {
-      setLoadingTier(null);
-    }
+  function goCheckout(tier: TierKey, bundle: "app" | "coaching") {
+    navigate(`/checkout?tier=${tier}&bundle=${bundle}`);
   }
 
-  async function handleBundleCTA(tier: TierKey) {
-    const priceId = BUNDLE_PRICE_ID[tier];
-    if (!priceId) {
-      window.location.href = `/consultation?tier=${tier}&coaching=1`;
-      return;
-    }
-    setLoadingTier(tier);
-    try {
-      const url = await createCheckout(priceId, false);
-      if (url) window.location.href = url;
-    } catch {
-      toast.error("Could not start checkout. Please try again.");
-    } finally {
-      setLoadingTier(null);
-    }
-  }
 
   return (
     <section className="py-10 bg-background">
@@ -151,6 +111,15 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                     <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mb-3 flex items-center gap-1">
                       <Check className="h-3 w-3" /> Free 3-Day Intensive onboarding
                     </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => goCheckout(tier, "app")}
+                    >
+                      Get App only
+                      <ArrowRight className="ml-1 h-3 w-3" />
+                    </Button>
                   </div>
 
                   {/* Bundle block */}
@@ -189,9 +158,9 @@ export function PlanComparisonGrid({ recommendedTier }: Props) {
                       variant={isRecommended ? "default" : "secondary"}
                       size="sm"
                       className="w-full"
-                      onClick={() => handleBundleCTA(tier)}
+                      onClick={() => goCheckout(tier, "coaching")}
                     >
-                      Reserve coaching
+                      Get App + Year of Coaching
                       <ArrowRight className="ml-1 h-3 w-3" />
                     </Button>
                   </div>
