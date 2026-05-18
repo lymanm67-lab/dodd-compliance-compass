@@ -406,6 +406,7 @@ function AnimatedRoutes() {
                 <Route path="/" element={<SmartHome />} />
                 <Route path="/directory" element={<SiteDirectoryPage />} />
                 <Route path="/sitemap" element={<SiteDirectoryPage />} />
+                <Route path="/evidence" element={<EvidenceLibraryPage />} />
                 <Route path="/dodd-compliance-training" element={<DODDComplianceTrainingPage />} />
                 <Route path="/dodd-training/portal" element={<DODDTrainingPortalPage />} />
                 
