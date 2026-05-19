@@ -1032,3 +1032,152 @@ function DemoTimeClock({ onGoTab }: { onGoTab: (t: string) => void }) {
     </div>
   );
 }
+
+// ====================================================================
+// EmployeeAccessWalkthrough — collapsible "how to invite employees" demo
+// ====================================================================
+function EmployeeAccessWalkthrough() {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+
+  const steps = [
+    {
+      icon: Mail,
+      title: "1. Share the portal link with your employee",
+      color: "from-sky-500 to-blue-600",
+      body: (
+        <>
+          Send each employee the direct link:{" "}
+          <code className="px-1.5 py-0.5 rounded bg-muted text-foreground text-xs">
+            {typeof window !== "undefined" ? window.location.origin : ""}/employee-portal
+          </code>
+          . They'll land on this same page.
+        </>
+      ),
+    },
+    {
+      icon: UserPlus,
+      title: "2. Employee creates their own account",
+      color: "from-emerald-500 to-teal-600",
+      body: (
+        <>
+          They click <strong>"Sign in to add real data"</strong> at the top of the portal, then choose{" "}
+          <strong>Sign Up</strong>. They enter their <em>work email</em> + a password (or use Google).
+          No admin invite needed — each employee owns their own login.
+        </>
+      ),
+    },
+    {
+      icon: KeyRound,
+      title: "3. Their data is private & secure",
+      color: "from-violet-500 to-purple-600",
+      body: (
+        <>
+          Row-level security automatically scopes every record (pay stubs, PTO, time clock, profile) to
+          that user's ID. Employees only see <strong>their own</strong> data — never another employee's,
+          even on the same agency account.
+        </>
+      ),
+    },
+    {
+      icon: LogIn,
+      title: "4. They log in & start clocking in",
+      color: "from-amber-500 to-orange-600",
+      body: (
+        <>
+          On return visits, they sign in and the portal loads their live records. They can clock in/out,
+          request PTO, update emergency contacts, and download pay stubs — all self-serve.
+        </>
+      ),
+    },
+  ];
+
+  const current = steps[step];
+  const Icon = current.icon;
+
+  return (
+    <Card className="border-sky-500/30 bg-gradient-to-br from-sky-500/5 via-background to-violet-500/5">
+      <CardHeader className="pb-3">
+        <button
+          onClick={() => setOpen(o => !o)}
+          className="flex items-center justify-between w-full text-left group"
+        >
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-sky-500 to-violet-600 flex items-center justify-center shadow-md">
+              <Sparkles className="h-5 w-5 text-white" />
+            </div>
+            <div>
+              <CardTitle className="text-base flex items-center gap-2">
+                How do I give my employees access?
+                <Badge variant="secondary" className="text-xs">4-step walkthrough</Badge>
+              </CardTitle>
+              <CardDescription className="mt-0.5">
+                Each employee signs themselves up — no manual user creation required.
+              </CardDescription>
+            </div>
+          </div>
+          {open ? <ChevronUp className="h-5 w-5 text-muted-foreground" /> : <ChevronDown className="h-5 w-5 text-muted-foreground" />}
+        </button>
+      </CardHeader>
+
+      {open && (
+        <CardContent className="space-y-4">
+          <div className="flex items-center gap-2">
+            {steps.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setStep(i)}
+                className={`h-1.5 flex-1 rounded-full transition-all ${
+                  i === step ? "bg-sky-500" : i < step ? "bg-emerald-500" : "bg-muted"
+                }`}
+                aria-label={`Go to step ${i + 1}`}
+              />
+            ))}
+          </div>
+
+          <div className="rounded-lg border bg-card p-5">
+            <div className="flex items-start gap-4">
+              <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${current.color} flex items-center justify-center shadow-md shrink-0`}>
+                <Icon className="h-6 w-6 text-white" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h4 className="font-semibold text-base mb-2">{current.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">{current.body}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setStep(s => Math.max(0, s - 1))}
+              disabled={step === 0}
+            >
+              Previous
+            </Button>
+            <span className="text-xs text-muted-foreground">Step {step + 1} of {steps.length}</span>
+            {step < steps.length - 1 ? (
+              <Button size="sm" onClick={() => setStep(s => s + 1)}>
+                Next step
+              </Button>
+            ) : (
+              <Button size="sm" asChild>
+                <Link to="/auth">Try the sign-up flow</Link>
+              </Button>
+            )}
+          </div>
+
+          <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200 flex gap-2">
+            <Shield className="h-4 w-4 shrink-0 mt-0.5" />
+            <span>
+              <strong>Admin tip:</strong> Want to pre-approve employees or assign roles? Use{" "}
+              <Link to="/team" className="underline font-medium">Team Management</Link> to send branded
+              invites (owner, qa_lead, dsp).
+            </span>
+          </div>
+        </CardContent>
+      )}
+    </Card>
+  );
+}
