@@ -740,7 +740,22 @@ export default function HRLifecyclePage() {
                     </CardHeader>
                     <CardContent>
                       {section === "overview" && (
-                        <p className="text-sm leading-relaxed text-muted-foreground">{step.overview}</p>
+                        <div className="space-y-4">
+                          <p className="text-sm leading-relaxed text-muted-foreground">{step.overview}</p>
+                          {step.checklist && step.checklist.length > 0 && (
+                            <div className="rounded-lg border bg-muted/30 p-4">
+                              <p className="text-sm font-semibold mb-3 text-foreground">Required steps, in order:</p>
+                              <ol className="space-y-3">
+                                {step.checklist.map((item, i) => (
+                                  <li key={i} className="text-sm">
+                                    <p className="font-medium text-foreground">{item.title}</p>
+                                    <p className="text-muted-foreground mt-0.5">{item.detail}</p>
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
+                        </div>
                       )}
                       {section === "scenarios" && (
                         <ul className="space-y-2">
