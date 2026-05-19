@@ -192,6 +192,9 @@ export default function EmployeePortalPage() {
         )}
       </div>
 
+      {/* How to grant employees access — walkthrough */}
+      <EmployeeAccessWalkthrough />
+
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
