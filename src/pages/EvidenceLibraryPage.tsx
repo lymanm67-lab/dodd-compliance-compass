@@ -542,6 +542,77 @@ const DEMO_EVIDENCE = [
   { file: "Background-Check-Log.csv", control: "OAC 5123-2-02", framework: "OAC", classified: "Background Check", confidence: 0.93 },
 ];
 
+const DEMO_EVIDENCE = [
+  { file: "HIPAA-Privacy-Policy-v3.pdf", control: "HIPAA §164.530", framework: "HIPAA", classified: "Policy", confidence: 0.96 },
+  { file: "Annual-MUI-Analysis-CY2025.pdf", control: "OAC 5123-17-02(K)", framework: "OAC", classified: "Annual Report", confidence: 0.94 },
+  { file: "DSP-Training-Roster-Q1.xlsx", control: "OAC 5123-2-09", framework: "OAC", classified: "Training Log", confidence: 0.91 },
+  { file: "Incident-Response-Plan.docx", control: "SOC 2 CC7.3", framework: "SOC 2", classified: "Procedure", confidence: 0.89 },
+  { file: "Background-Check-Log.csv", control: "OAC 5123-2-02", framework: "OAC", classified: "Background Check", confidence: 0.93 },
+];
+
+const EVIDENCE_SCENARIOS = [
+  {
+    icon: AlertTriangle,
+    iconBg: "bg-rose-500/10",
+    iconColor: "text-rose-600",
+    title: "Surprise DODD site visit",
+    scenario: "A surveyor calls Monday morning and will be on-site Wednesday to review your last 12 months of MUI documentation.",
+    without: "Two days of digging through Google Drive, email threads, and shared folders. Hope nothing is missing.",
+    with: "Open Evidence → filter by OAC 5123-17-02 → export ZIP. Surveyor packet ready in under 5 minutes with a control-to-evidence index PDF.",
+    tags: ["OAC 5123-17-02", "Site review"],
+  },
+  {
+    icon: Clock,
+    iconBg: "bg-amber-500/10",
+    iconColor: "text-amber-600",
+    title: "Annual training came due",
+    scenario: "It is January and you need proof every DSP completed the 8 required annual trainings last year.",
+    without: "Chase 14 staff members for certificates. Some forward old PDFs, some never reply.",
+    with: "Training Log evidence is auto-collected from your LMS. Gap alert flagged 2 missing certs in November — you fixed it then, not now.",
+    tags: ["OAC 5123-2-09", "Training"],
+  },
+  {
+    icon: UserCheck,
+    iconBg: "bg-sky-500/10",
+    iconColor: "text-sky-600",
+    title: "New hire personnel file",
+    scenario: "HR onboards a new DSP — BCI, FBI, abuser registry, MVR, TB test, I-9, signed handbook.",
+    without: "Paper folder in a cabinet. Half the docs scanned, half not. Audit risk on day one.",
+    with: "Each artifact is auto-classified and linked to the employee record. A green checkmark appears on the personnel-file control only when all 7 are present.",
+    tags: ["OAC 5123-2-02", "HR"],
+  },
+  {
+    icon: FileText,
+    iconBg: "bg-violet-500/10",
+    iconColor: "text-violet-600",
+    title: "Plan of Correction (POC) response",
+    scenario: "DODD issued a citation. You have 30 days to produce updated policy, retraining records, and a corrective action memo.",
+    without: "Rebuild the evidence trail from scratch under deadline pressure.",
+    with: "POC Helper pulls linked policy revisions + training sign-offs directly from the Library and drops them into the response template.",
+    tags: ["POC", "Citation response"],
+  },
+  {
+    icon: ShieldAlert,
+    iconBg: "bg-orange-500/10",
+    iconColor: "text-orange-600",
+    title: "Stale evidence alert",
+    scenario: "Your bloodborne pathogen training expires every 12 months. You forgot to renew for 3 DSPs.",
+    without: "Discover it during a site visit — automatic citation.",
+    with: "Red gap flag on the Compliance dashboard 30 days before expiration. Email reminder routes to the assigned owner.",
+    tags: ["Retention", "Auto-alert"],
+  },
+  {
+    icon: FileCheck,
+    iconBg: "bg-emerald-500/10",
+    iconColor: "text-emerald-600",
+    title: "SOC 2 / HIPAA dual export",
+    scenario: "Your enterprise client requests SOC 2 Type II evidence and your BAA partner requests a HIPAA risk-assessment packet — same week.",
+    without: "Two separate scrambles. Duplicate work assembling the same artifacts twice.",
+    with: "One library, two exports. Pick the framework, click Export — each artifact maps to the right control automatically.",
+    tags: ["SOC 2", "HIPAA"],
+  },
+];
+
 function EvidenceOverviewSection() {
   const [open, setOpen] = useState(true);
   const [showDemo, setShowDemo] = useState(false);
