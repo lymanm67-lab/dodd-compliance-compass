@@ -111,7 +111,9 @@ export default function EmployeePortalPage() {
   const [shifts, setShifts] = useState<TimeClock[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const isDemo = !user;
+  const [showDemo, setShowDemo] = useState(false);
+  const hasNoLiveData = !!user && !profile && payStubs.length === 0 && balances.length === 0 && requests.length === 0 && benefits.length === 0 && shifts.length === 0;
+  const isDemo = !user || showDemo;
 
   const loadAll = useCallback(async () => {
     if (!user) return;
@@ -135,6 +137,11 @@ export default function EmployeePortalPage() {
 
   useEffect(() => { loadAll(); }, [loadAll]);
 
+  // Auto-enable demo preview for signed-in users with no data yet
+  useEffect(() => {
+    if (!loading && hasNoLiveData) setShowDemo(true);
+  }, [loading, hasNoLiveData]);
+
   // Display data (live for signed-in, demo otherwise)
   const dProfile = isDemo ? DEMO_PROFILE : profile;
   const dPayStubs = isDemo ? DEMO_PAY_STUBS : payStubs;
@@ -142,6 +149,7 @@ export default function EmployeePortalPage() {
   const dRequests = isDemo ? DEMO_REQUESTS : requests;
   const dBenefits = isDemo ? DEMO_BENEFITS : benefits;
   const dShifts = isDemo ? [] : shifts;
+
 
   // Computed stats
   const stats = useMemo(() => {
