@@ -235,6 +235,7 @@ const BlogPage = lazy(() => import("./pages/BlogPage"));
 const VideoWorkerPage = lazy(() => import("./pages/VideoWorkerPage"));
 const YouTubeCallbackPage = lazy(() => import("./pages/YouTubeCallbackPage"));
 const SchedulingPage = lazy(() => import("./pages/SchedulingPage"));
+const CaregiverMatcherPage = lazy(() => import("./pages/CaregiverMatcherPage"));
 const FocusOSCapitalPage = lazy(() => import("./pages/FocusOSCapitalPage"));
 const OutreachPipelinePage = lazy(() => import("./pages/OutreachPipelinePage"));
 const MultiLocationPage = lazy(() => import("./pages/MultiLocationPage"));
@@ -517,6 +518,8 @@ function AnimatedRoutes() {
                 <Route path="/white-label" element={<WhiteLabelPage />} />
                 <Route path="/digital-labor" element={<DigitalLaborPage />} />
                 <Route path="/scheduling" element={<SchedulingPage />} />
+                <Route path="/match" element={<CaregiverMatcherPage />} />
+                <Route path="/caregiver-matcher" element={<CaregiverMatcherPage />} />
                 <Route path="/multi-location" element={<MultiLocationPage />} />
                 <Route path="/report-builder" element={<ReportBuilderPage />} />
                 <Route path="/referral-management" element={<ReferralManagementPage />} />
