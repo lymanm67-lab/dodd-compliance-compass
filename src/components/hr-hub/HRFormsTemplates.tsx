@@ -45,7 +45,7 @@ const RELATED_EXTERNAL_FORMS = [
     id: "arcs",
     title: "ARCS Registry Check",
     description: "Abuser Registry Check System for Ohio DD providers",
-    url: "https://its.prodapps.dodd.ohio.gov/ARCS_Internet/",
+    url: "https://dodd.ohio.gov/providers/initial-renewal-certification/Background-Check-ARCS",
     icon: Shield
   }
 ];

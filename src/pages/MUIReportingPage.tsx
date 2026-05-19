@@ -1067,7 +1067,7 @@ export default function MUIReportingPage() {
                   </a>
                 </Button>
                 <Button variant="outline" className="w-full justify-start" asChild>
-                  <a href="https://dodd.ohio.gov/forms-and-rules/mui-ui" target="_blank" rel="noopener noreferrer">
+                  <a href="https://dodd.ohio.gov/health-and-welfare/ui-mui/mui-reporting" target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="h-4 w-4 mr-2" />
                     DODD MUI/UI Rule and Reporting Guidance
                   </a>
