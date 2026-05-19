@@ -9,6 +9,8 @@ import { IncidentStepContent, IncidentData } from "@/components/incident/Inciden
 import { IncidentReportActions, IncidentCompletionCard } from "@/components/incident/IncidentReportActions";
 import { useDemo } from "@/contexts/DemoContext";
 import { DEMO_INCIDENTS } from "@/hooks/useIncidentDemoData";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
+import { PDF_BRANDING, getPDFHeader, getPDFFooter, getPDFHeaderStyles } from "@/lib/pdfBranding";
 
 const WORKFLOW_STEPS = [
   { id: 1, title: "Ensure Safety First", shortTitle: "Safety" },
