@@ -368,7 +368,7 @@ export default function ReportingCalendarPage() {
                       const key = `${cadence}-${i}`;
                       const isOpen = expanded.has(key);
                       return (
-                        <>
+                        <Fragment key={key}>
                           <tr
                             key={key}
                             className="border-b last:border-0 hover:bg-muted/40 cursor-pointer"
@@ -416,7 +416,7 @@ export default function ReportingCalendarPage() {
                               </td>
                             </tr>
                           )}
-                        </>
+                        </Fragment>
                       );
                     })}
                     {filtered.length === 0 && (
