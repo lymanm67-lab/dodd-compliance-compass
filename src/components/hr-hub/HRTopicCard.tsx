@@ -417,7 +417,7 @@ export function HRTopicCard({ topic, isDemo }: HRTopicCardProps) {
                     const externalUrls: Record<string, string> = {
                       "BCI/FBI Request Form": "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/WebCheck/Webcheck-Community-Listing",
                       "Rapback Enrollment Form": "https://www.ohioattorneygeneral.gov/Business/Services-for-Business/RAPBACK",
-                      "ARCS Registry Check": "https://its.prodapps.dodd.ohio.gov/ARCS_Internet/"
+                      "ARCS Registry Check": "https://dodd.ohio.gov/providers/initial-renewal-certification/Background-Check-ARCS"
                     };
                     
                     const externalUrl = externalUrls[form];
