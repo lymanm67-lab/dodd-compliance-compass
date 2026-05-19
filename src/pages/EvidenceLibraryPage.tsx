@@ -13,6 +13,16 @@ import {
   ExternalLink,
   Loader2,
   Trash2,
+  ChevronDown,
+  ChevronUp,
+  FlaskConical,
+  Cloud,
+  FileCheck,
+  Link2,
+  ScanSearch,
+  ShieldAlert,
+  FolderTree,
+
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -230,7 +240,10 @@ export default function EvidenceLibraryPage() {
         }
       />
 
+      <EvidenceOverviewSection />
+
       <Tabs defaultValue="sources" className="mt-6">
+
         <TabsList>
           <TabsTrigger value="sources">
             <Plug className="h-4 w-4 mr-2" /> Sources ({sources.length})
@@ -505,5 +518,176 @@ export default function EvidenceLibraryPage() {
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Overview + Demo Data section
+// ──────────────────────────────────────────────────────────────────────────────
+
+const DEMO_SOURCES = [
+  { name: "Google Drive — Policies", type: "Google Drive", status: "Connected", items: 47, lastSync: "12 min ago" },
+  { name: "Dropbox — HR Files", type: "Dropbox", status: "Connected", items: 23, lastSync: "1 hr ago" },
+  { name: "OneDrive — Training Records", type: "OneDrive", status: "Syncing", items: 18, lastSync: "just now" },
+];
+
+const DEMO_EVIDENCE = [
+  { file: "HIPAA-Privacy-Policy-v3.pdf", control: "HIPAA §164.530", framework: "HIPAA", classified: "Policy", confidence: 0.96 },
+  { file: "Annual-MUI-Analysis-CY2025.pdf", control: "OAC 5123-17-02(K)", framework: "OAC", classified: "Annual Report", confidence: 0.94 },
+  { file: "DSP-Training-Roster-Q1.xlsx", control: "OAC 5123-2-09", framework: "OAC", classified: "Training Log", confidence: 0.91 },
+  { file: "Incident-Response-Plan.docx", control: "SOC 2 CC7.3", framework: "SOC 2", classified: "Procedure", confidence: 0.89 },
+  { file: "Background-Check-Log.csv", control: "OAC 5123-2-02", framework: "OAC", classified: "Background Check", confidence: 0.93 },
+];
+
+function EvidenceOverviewSection() {
+  const [open, setOpen] = useState(true);
+  const [showDemo, setShowDemo] = useState(false);
+
+  const steps = [
+    { icon: Plug, title: "1. Connect a source", body: "Click Add Source and link Google Drive, Dropbox, OneDrive, or S3. We use read-only OAuth — no files leave your tenant." },
+    { icon: Cloud, title: "2. Initial sync", body: "FocusOS scans shared folders for policies, training rosters, incident logs, signed consents, and more. Typical first sync: 2–5 minutes per 100 files." },
+    { icon: ScanSearch, title: "3. AI classification", body: "Each file is tagged with a document type (Policy, Training Log, BSP, MUI Report, etc.) and mapped to one or more OAC, HIPAA, or SOC 2 controls." },
+    { icon: Link2, title: "4. Auto-link to controls", body: "When a surveyor or Mock Audit asks \"Show me your Annual MUI Analysis,\" the file is already linked — one click, no scrambling." },
+    { icon: ShieldAlert, title: "5. Gap alerts", body: "If a required control has no evidence (or evidence is stale beyond its retention window), you get a red flag on the Compliance dashboard." },
+    { icon: FileCheck, title: "6. Audit export", body: "Generate a single ZIP per framework (OAC site review, HIPAA risk assessment, SOC 2 Type II) with every linked artifact + a control-to-evidence index PDF." },
+  ];
+
+  return (
+    <Card className="mt-6 border-primary/20">
+      <CardHeader className="pb-3">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="flex w-full items-start justify-between gap-3 text-left"
+        >
+          <div>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <FolderTree className="h-5 w-5 text-primary" />
+              How the Evidence Library works
+            </CardTitle>
+            <p className="text-xs text-muted-foreground mt-1">
+              Auto-collect, AI-classify, and audit-package your compliance artifacts. Tap to {open ? "collapse" : "expand"}.
+            </p>
+          </div>
+          {open ? (
+            <ChevronUp className="h-5 w-5 shrink-0 text-muted-foreground mt-1" />
+          ) : (
+            <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground mt-1" />
+          )}
+        </button>
+      </CardHeader>
+
+      {open && (
+        <CardContent className="space-y-6">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {steps.map((s, i) => (
+              <div key={i} className="rounded-lg border bg-muted/30 p-3 space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10">
+                    <s.icon className="h-4 w-4 text-primary" />
+                  </span>
+                  <p className="font-medium text-sm text-foreground">{s.title}</p>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{s.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-lg border bg-accent/30 p-4 space-y-3">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2">
+                <FlaskConical className="h-4 w-4 text-primary" />
+                <p className="font-semibold text-sm text-foreground">Demo data — see it in action</p>
+              </div>
+              <Button size="sm" variant={showDemo ? "secondary" : "default"} onClick={() => setShowDemo((v) => !v)}>
+                {showDemo ? "Hide demo" : "Show demo"}
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Sample sources, AI-classified files, and control mappings — exactly what you'll see after connecting your first source.
+            </p>
+
+            {showDemo && (
+              <div className="space-y-4">
+                <div>
+                  <p className="text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Connected sources (sample)</p>
+                  <div className="grid gap-2 md:grid-cols-3">
+                    {DEMO_SOURCES.map((src) => (
+                      <div key={src.name} className="rounded-md border bg-background p-3">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Cloud className="h-4 w-4 text-primary" />
+                          <p className="text-xs font-medium text-foreground truncate">{src.name}</p>
+                        </div>
+                        <p className="text-[10px] text-muted-foreground">{src.type}</p>
+                        <div className="flex items-center justify-between mt-2">
+                          <Badge variant="outline" className="text-[10px]">
+                            {src.status === "Connected" ? (
+                              <CheckCircle2 className="h-2.5 w-2.5 mr-1 text-emerald-500" />
+                            ) : (
+                              <RefreshCw className="h-2.5 w-2.5 mr-1 animate-spin" />
+                            )}
+                            {src.status}
+                          </Badge>
+                          <span className="text-[10px] text-muted-foreground">{src.items} files</span>
+                        </div>
+                        <p className="text-[10px] text-muted-foreground mt-1">Synced {src.lastSync}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-xs font-semibold text-foreground mb-2 uppercase tracking-wide">Auto-classified evidence (sample)</p>
+                  <div className="rounded-md border bg-background overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead className="bg-muted/50 text-muted-foreground">
+                        <tr>
+                          <th className="text-left p-2 font-medium">File</th>
+                          <th className="text-left p-2 font-medium">Classified as</th>
+                          <th className="text-left p-2 font-medium">Mapped control</th>
+                          <th className="text-left p-2 font-medium">Framework</th>
+                          <th className="text-right p-2 font-medium">Confidence</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {DEMO_EVIDENCE.map((e) => (
+                          <tr key={e.file} className="border-t">
+                            <td className="p-2 text-foreground truncate max-w-[180px]">{e.file}</td>
+                            <td className="p-2 text-muted-foreground">{e.classified}</td>
+                            <td className="p-2 text-muted-foreground font-mono text-[11px]">{e.control}</td>
+                            <td className="p-2">
+                              <Badge variant="outline" className="text-[10px]">{e.framework}</Badge>
+                            </td>
+                            <td className="p-2 text-right">
+                              <span className={e.confidence >= 0.9 ? "text-emerald-600 font-medium" : "text-amber-600 font-medium"}>
+                                {Math.round(e.confidence * 100)}%
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-[10px] text-muted-foreground mt-2">
+                    Files below 85% confidence are queued for human review on the Evidence tab.
+                  </p>
+                </div>
+
+                <div className="rounded-md border bg-background p-3">
+                  <p className="text-xs font-semibold text-foreground mb-1">Try it yourself</p>
+                  <ol className="text-xs text-muted-foreground space-y-1 list-decimal pl-4">
+                    <li>Click <span className="font-medium text-foreground">+ Add Source</span> at the top of the page.</li>
+                    <li>Pick a connector (Google Drive is the fastest test) and authorize read-only access.</li>
+                    <li>Wait ~2 minutes — files appear under the Evidence tab as they're classified.</li>
+                    <li>Open Mock Audit → any required artifact already in the Library will auto-attach.</li>
+                  </ol>
+                </div>
+              </div>
+            )}
+          </div>
+        </CardContent>
+      )}
+    </Card>
   );
 }
