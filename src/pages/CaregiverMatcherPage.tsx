@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Sparkles, MapPin, ShieldCheck, Clock, TrendingUp, AlertTriangle, CheckCircle2, Loader2, UserCheck, Star } from "lucide-react";
+import { Sparkles, MapPin, ShieldCheck, Clock, TrendingUp, AlertTriangle, CheckCircle2, Loader2, UserCheck, Star, Info, ChevronDown } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 
