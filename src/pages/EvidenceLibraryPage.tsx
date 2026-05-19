@@ -534,13 +534,6 @@ const DEMO_SOURCES = [
   { name: "OneDrive — Training Records", type: "OneDrive", status: "Syncing", items: 18, lastSync: "just now" },
 ];
 
-const DEMO_EVIDENCE = [
-  { file: "HIPAA-Privacy-Policy-v3.pdf", control: "HIPAA §164.530", framework: "HIPAA", classified: "Policy", confidence: 0.96 },
-  { file: "Annual-MUI-Analysis-CY2025.pdf", control: "OAC 5123-17-02(K)", framework: "OAC", classified: "Annual Report", confidence: 0.94 },
-  { file: "DSP-Training-Roster-Q1.xlsx", control: "OAC 5123-2-09", framework: "OAC", classified: "Training Log", confidence: 0.91 },
-  { file: "Incident-Response-Plan.docx", control: "SOC 2 CC7.3", framework: "SOC 2", classified: "Procedure", confidence: 0.89 },
-  { file: "Background-Check-Log.csv", control: "OAC 5123-2-02", framework: "OAC", classified: "Background Check", confidence: 0.93 },
-];
 
 const DEMO_EVIDENCE = [
   { file: "HIPAA-Privacy-Policy-v3.pdf", control: "HIPAA §164.530", framework: "HIPAA", classified: "Policy", confidence: 0.96 },
