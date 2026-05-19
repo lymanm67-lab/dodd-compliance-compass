@@ -154,10 +154,8 @@ export const navCategories: NavCategory[] = [
       { href: "/operations/forms", label: "1.1 Forms Hub", icon: FileText, iconColor: "text-blue-400", group: "Forms" },
       { href: "/ehr", label: "1.2 HPC Daily Log / ISP", icon: ClipboardList, iconColor: "text-blue-500", group: "Forms" },
       { href: "/evv", label: "1.3 EVV Visit Verification", icon: ClipboardCheck, iconColor: "text-emerald-500", group: "Forms" },
-      { href: "/incident-reporting", label: "1.4 MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-500", group: "Forms" },
-      { href: "/poc-helper", label: "1.5 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Forms" },
-      { href: "/staff-onboarding", label: "1.6 Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
-      { href: "/certifications", label: "1.7 Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
+      { href: "/staff-onboarding", label: "1.4 Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
+      { href: "/certifications", label: "1.5 Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
       
 
       // 2. Compliance — regulatory foundation
@@ -166,6 +164,10 @@ export const navCategories: NavCategory[] = [
       { href: "/digital-labor", label: "2.3 Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
       { href: "/site-prep", label: "2.4 Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
       { href: "/mock-audit", label: "2.5 Mock Audit & Snapshot", icon: Gauge, iconColor: "text-emerald-500", group: "Compliance" },
+      { href: "/mui-reporting", label: "2.6 MUI / UI Reporting", icon: AlertTriangle, iconColor: "text-orange-500", group: "Compliance" },
+      { href: "/incident-reporting", label: "2.7 MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-400", group: "Compliance" },
+      { href: "/poc-helper", label: "2.8 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Compliance" },
+      { href: "/evidence", label: "2.9 Evidence Library", icon: ShieldCheck, iconColor: "text-violet-500", group: "Compliance" },
 
       // 3. Finance
       { href: "/billing", label: "3.1 Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Finance" },
@@ -174,9 +176,8 @@ export const navCategories: NavCategory[] = [
       { href: "/native-integrations", label: "3.4 Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Finance" },
       { href: "/nursing-billing", label: "3.5 NP / Nursing Billing", icon: Stethoscope, iconColor: "text-sky-500", group: "Finance" },
       { href: "/mco-credentialing", label: "3.6 MCO Credentialing Tracker", icon: ShieldCheck, iconColor: "text-indigo-500", group: "Finance" },
-      { href: "/evidence", label: "3.7 Evidence Library", icon: ShieldCheck, iconColor: "text-violet-500", group: "Finance" },
-      { href: "/settings/trust-center", label: "3.8 Trust Center", icon: Globe, iconColor: "text-violet-600", group: "Finance" },
-      { href: "/admin/seo", label: "3.9 SEO & AI Visibility", icon: Search, iconColor: "text-violet-500", group: "Finance" },
+      { href: "/settings/trust-center", label: "3.7 Trust Center", icon: Globe, iconColor: "text-violet-600", group: "Finance" },
+      { href: "/admin/seo", label: "3.8 SEO & AI Visibility", icon: Search, iconColor: "text-violet-500", group: "Finance" },
 
       // 4. Growth — strategy first, then execution
       { href: "/workspace", label: "4.1 Workspace", icon: FolderOpen, iconColor: "text-cyan-400", tier: "growth", group: "Growth" },
