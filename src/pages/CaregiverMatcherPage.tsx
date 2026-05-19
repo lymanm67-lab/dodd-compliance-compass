@@ -18,7 +18,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { DEMO_CAREGIVERS } from "@/data/demoCaregivers";
 import { scoreCaregivers, type Certification, type ServiceLine, type OpenShift, type MatchResult } from "@/lib/caregiverMatching";
 import { geocodeAddress } from "@/lib/geo";
-import { useAutoSEO } from "@/hooks/useAutoSEO";
+
 
 const ALL_CERTS: Certification[] = ["CPR", "First Aid", "MUI", "DSP", "Med Admin", "Driver's License", "BLS"];
 const SERVICE_LINES: ServiceLine[] = ["HPC", "On-Site/On-Call", "Vocational Habilitation", "Adult Day Support", "NMT", "Home Health"];
