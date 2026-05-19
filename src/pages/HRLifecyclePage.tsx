@@ -501,6 +501,84 @@ export default function HRLifecyclePage() {
         </div>
       </div>
 
+      {/* End-to-end visual workflow */}
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-lg">End-to-End Workflow</CardTitle>
+          <CardDescription>
+            The full hire-to-exit journey. Click any step to jump to its details, links, and notes.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto -mx-2 px-2 pb-2">
+            <ol className="flex items-stretch gap-2 min-w-max">
+              {STEPS.map((step, idx) => {
+                const Icon = step.icon;
+                const done = getStep(step.id)?.completed;
+                const isActive = activeStep === step.id;
+                return (
+                  <li key={step.id} className="flex items-center">
+                    <button
+                      type="button"
+                      onClick={() => jumpToStep(step.id)}
+                      aria-label={`Jump to Step ${step.number}: ${step.title}`}
+                      aria-current={isActive ? "step" : undefined}
+                      className={cn(
+                        "group relative w-[140px] rounded-xl border-2 p-3 text-left transition-all hover:shadow-md hover:-translate-y-0.5",
+                        isActive
+                          ? "border-primary bg-primary/5 shadow-sm"
+                          : done
+                          ? "border-emerald-500/50 bg-emerald-500/5 hover:border-emerald-500"
+                          : "border-border bg-card hover:border-primary/40"
+                      )}
+                    >
+                      <div className="flex items-center justify-between mb-2">
+                        <div className={cn("p-1.5 rounded-lg bg-muted", step.iconColor)}>
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        {done ? (
+                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        ) : (
+                          <span className="text-[10px] font-bold text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
+                            {step.number}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-xs font-semibold leading-tight text-foreground">
+                        {step.title}
+                      </div>
+                      <div className="text-[10px] text-muted-foreground mt-1">
+                        {step.links.length} resource{step.links.length === 1 ? "" : "s"}
+                      </div>
+                    </button>
+                    {idx < STEPS.length - 1 && (
+                      <ArrowRight
+                        className={cn(
+                          "h-4 w-4 mx-1 shrink-0 transition-colors",
+                          done ? "text-emerald-500" : "text-muted-foreground/40"
+                        )}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[11px] text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <span className="inline-block w-3 h-3 rounded-sm border-2 border-primary bg-primary/5" /> Active
+            </span>
+            <span className="flex items-center gap-1">
+              <span className="inline-block w-3 h-3 rounded-sm border-2 border-emerald-500/50 bg-emerald-500/5" /> Complete
+            </span>
+            <span className="flex items-center gap-1">
+              <span className="inline-block w-3 h-3 rounded-sm border-2 border-border bg-card" /> Pending
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardContent className="pt-6 space-y-3">
           <div className="flex items-center justify-between text-sm">
