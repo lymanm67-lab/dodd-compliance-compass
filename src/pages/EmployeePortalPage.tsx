@@ -111,7 +111,9 @@ export default function EmployeePortalPage() {
   const [shifts, setShifts] = useState<TimeClock[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const isDemo = !user;
+  const [showDemo, setShowDemo] = useState(false);
+  const hasNoLiveData = !!user && !profile && payStubs.length === 0 && balances.length === 0 && requests.length === 0 && benefits.length === 0 && shifts.length === 0;
+  const isDemo = !user || showDemo;
 
   const loadAll = useCallback(async () => {
     if (!user) return;
@@ -135,6 +137,11 @@ export default function EmployeePortalPage() {
 
   useEffect(() => { loadAll(); }, [loadAll]);
 
+  // Auto-enable demo preview for signed-in users with no data yet
+  useEffect(() => {
+    if (!loading && hasNoLiveData) setShowDemo(true);
+  }, [loading, hasNoLiveData]);
+
   // Display data (live for signed-in, demo otherwise)
   const dProfile = isDemo ? DEMO_PROFILE : profile;
   const dPayStubs = isDemo ? DEMO_PAY_STUBS : payStubs;
@@ -142,6 +149,7 @@ export default function EmployeePortalPage() {
   const dRequests = isDemo ? DEMO_REQUESTS : requests;
   const dBenefits = isDemo ? DEMO_BENEFITS : benefits;
   const dShifts = isDemo ? [] : shifts;
+
 
   // Computed stats
   const stats = useMemo(() => {
@@ -165,14 +173,20 @@ export default function EmployeePortalPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-6xl">
-      {isDemo ? (
+      {!user ? (
         <DemoDataBadge className="mb-4" />
+      ) : showDemo ? (
+        <div className="rounded-lg border bg-amber-500/10 border-amber-500/30 px-4 py-2 text-sm text-amber-700 dark:text-amber-300 flex items-center justify-between gap-3 flex-wrap">
+          <span><strong>Demo preview</strong> — sample employee data so you can explore the portal. Your real data will replace this once you add records.</span>
+          <Button size="sm" variant="outline" onClick={() => setShowDemo(false)}>Switch to my data</Button>
+        </div>
       ) : (
-        <div className="rounded-lg border bg-emerald-500/10 border-emerald-500/30 px-4 py-2 text-sm text-emerald-700 dark:text-emerald-300 flex items-center justify-between gap-3">
-          <span><strong>Live data</strong> — your real employee records. Add and edit using the buttons in each section.</span>
-          {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+        <div className="rounded-lg border bg-emerald-500/10 border-emerald-500/30 px-4 py-2 text-sm text-emerald-700 dark:text-emerald-300 flex items-center justify-between gap-3 flex-wrap">
+          <span className="flex items-center gap-2"><strong>Live data</strong> — your real employee records. Add and edit using the buttons in each section.{loading && <Loader2 className="h-4 w-4 animate-spin" />}</span>
+          <Button size="sm" variant="outline" onClick={() => setShowDemo(true)}>View demo data</Button>
         </div>
       )}
+
 
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
