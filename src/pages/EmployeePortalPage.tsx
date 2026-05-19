@@ -313,14 +313,7 @@ export default function EmployeePortalPage() {
         {/* ============ TIME CLOCK ============ */}
         <TabsContent value="timeclock" className="space-y-4">
           {isDemo ? (
-            <Card>
-              <CardContent className="p-6 text-center space-y-3">
-                <Clock className="h-10 w-10 mx-auto text-sky-400" />
-                <p className="font-medium">Time Clock is available for signed-in employees</p>
-                <p className="text-sm text-muted-foreground">Clock in and out, track break time, and see weekly totals that sync to payroll.</p>
-                <Button asChild><Link to="/auth">Sign in</Link></Button>
-              </CardContent>
-            </Card>
+            <DemoTimeClock onGoTab={setActiveTab} />
           ) : (
             <TimeClockTab shifts={dShifts} onChanged={loadAll} userId={user!.id} />
           )}
