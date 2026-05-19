@@ -1,12 +1,22 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight, Play, Sunrise, LayoutDashboard, UserPlus } from "lucide-react";
+import {
+  Sparkles, ArrowRight, Play,
+  Sunrise, LayoutDashboard, UserPlus,
+  Car, HeartHandshake, ClipboardList, ShieldCheck, CalendarClock, Receipt,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Helmet } from "react-helmet-async";
 
 import dayCover from "@/assets/day-life/sarah-01-morning.jpg";
 import tourCover from "@/assets/focusos-tour/sarah-02-dashboard.jpg";
 import hiringCover from "@/assets/hiring-lifecycle/sarah-04-interview.jpg";
+import nmtCover from "@/assets/role-demos/nmt-driver-cover.jpg";
+import dspCover from "@/assets/role-demos/dsp-cover.jpg";
+import qidpCover from "@/assets/role-demos/qidp-cover.jpg";
+import qaCover from "@/assets/role-demos/qa-cover.jpg";
+import schedulerCover from "@/assets/role-demos/scheduler-cover.jpg";
+import billingCover from "@/assets/role-demos/billing-cover.jpg";
 
 const DEMOS = [
   {
@@ -41,6 +51,72 @@ const DEMOS = [
     Icon: UserPlus,
     accent: "#ec4899",
     audience: "For HR & operations leaders",
+  },
+  {
+    id: "nmt-driver",
+    title: "NMT Driver",
+    subtitle: "Role demo · 10 chapters",
+    description: "Ride along with a Non-Medical Transportation driver — pre-trip checks, EVV clock-in, route execution, incident handling, and end-of-day mileage logging.",
+    href: "/demo/nmt-driver",
+    cover: nmtCover,
+    Icon: Car,
+    accent: "#0ea5e9",
+    audience: "For NMT drivers & ops",
+  },
+  {
+    id: "dsp",
+    title: "Direct Support Professional",
+    subtitle: "Role demo · 10 chapters",
+    description: "Walk through a DSP shift — ISP review, medication pass, T-log documentation, MUI awareness, and shift handoff. Built for new hires and refresher training.",
+    href: "/demo/dsp",
+    cover: dspCover,
+    Icon: HeartHandshake,
+    accent: "#10b981",
+    audience: "For DSPs & supervisors",
+  },
+  {
+    id: "qidp",
+    title: "QIDP / Service Coordinator",
+    subtitle: "Role demo · 10 chapters",
+    description: "See a QIDP's day — ISP development, team meetings, outcome tracking, monthly reviews, and family communication. Built for new QIDPs and program managers.",
+    href: "/demo/qidp",
+    cover: qidpCover,
+    Icon: ClipboardList,
+    accent: "#6366f1",
+    audience: "For QIDPs & coordinators",
+  },
+  {
+    id: "qa-lead",
+    title: "QA / Compliance Lead",
+    subtitle: "Role demo · 10 chapters",
+    description: "Shadow a QA Lead through chart audits, MUI/UI tracking, mock site visits, corrective action plans, and DODD reporting. Built for compliance teams.",
+    href: "/demo/qa-lead",
+    cover: qaCover,
+    Icon: ShieldCheck,
+    accent: "#ef4444",
+    audience: "For QA & compliance leads",
+  },
+  {
+    id: "scheduler",
+    title: "Scheduler / Operations Manager",
+    subtitle: "Role demo · 10 chapters",
+    description: "Manage a week of scheduling — coverage gaps, AI caregiver matching, call-offs, overtime control, and EVV reconciliation. Built for ops managers.",
+    href: "/demo/scheduler",
+    cover: schedulerCover,
+    Icon: CalendarClock,
+    accent: "#f59e0b",
+    audience: "For schedulers & ops",
+  },
+  {
+    id: "billing",
+    title: "Billing / Revenue Specialist",
+    subtitle: "Role demo · 10 chapters",
+    description: "Walk a billing cycle — EVV-to-claim conversion, HCPCS coding, 837P submission, denial prevention, and remittance posting. Built for billing teams.",
+    href: "/demo/billing",
+    cover: billingCover,
+    Icon: Receipt,
+    accent: "#14b8a6",
+    audience: "For billing & revenue teams",
   },
 ];
 
