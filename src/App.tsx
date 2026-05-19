@@ -472,6 +472,12 @@ function AnimatedRoutes() {
                 <Route path="/demo/day-in-the-life" element={<DayInTheLifeDemoPage />} />
                 <Route path="/demo/how-to-use-focusos" element={<HowToUseFocusOSDemoPage />} />
                 <Route path="/demo/hiring-lifecycle" element={<HiringLifecycleDemoPage />} />
+                <Route path="/demo/nmt-driver" element={<NMTDriverDemoPage />} />
+                <Route path="/demo/dsp" element={<DSPDemoPage />} />
+                <Route path="/demo/qidp" element={<QIDPDemoPage />} />
+                <Route path="/demo/qa-lead" element={<QADemoPage />} />
+                <Route path="/demo/scheduler" element={<SchedulerDemoPage />} />
+                <Route path="/demo/billing" element={<BillingDemoPage />} />
                 <Route path="/dodd-changes" element={<DODDChangesPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
