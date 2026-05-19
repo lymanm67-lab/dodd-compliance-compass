@@ -311,6 +311,7 @@ export default function HRLifecyclePage() {
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
+  const [expandedChecklists, setExpandedChecklists] = useState<Record<string, boolean>>({});
   const tabsListRef = useRef<HTMLDivElement>(null);
 
   // Voice gender preference (persisted across sessions)
