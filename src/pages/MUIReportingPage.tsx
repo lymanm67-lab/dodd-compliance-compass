@@ -432,6 +432,7 @@ const QUICK_CONTACTS = [
 
 export default function MUIReportingPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [annualCoreOpen, setAnnualCoreOpen] = useState(false);
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
 
   const getSeverityColor = (severity: string) => {
