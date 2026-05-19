@@ -97,8 +97,10 @@ export default function CaregiverMatcherPage() {
         phase="operate"
         badge={<Badge variant="secondary" className="text-xs">{qualified.length} qualified · {disqualified.length} screened out</Badge>}
       />
+      <HowItWorks />
 
       <div className="grid gap-6 lg:grid-cols-[420px_1fr]">
+
         {/* ------------- LEFT: Open Shift Form ------------- */}
         <Card variant="feature">
           <CardHeader>
