@@ -30,10 +30,7 @@ function todayISOAt(hour: number, minute = 0): string {
 }
 
 export default function CaregiverMatcherPage() {
-  useAutoSEO({
-    title: "AI Caregiver Matcher | FocusOS",
-    description: "Match open shifts to the best-fit caregiver in seconds. Ranks staff by proximity, certifications, availability, performance, and overtime risk.",
-  });
+
 
   const [clientName, setClientName] = useState("Jamie R.");
   const [address, setAddress] = useState("Columbus, OH");
