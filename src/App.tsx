@@ -235,6 +235,7 @@ const BlogPage = lazy(() => import("./pages/BlogPage"));
 const VideoWorkerPage = lazy(() => import("./pages/VideoWorkerPage"));
 const YouTubeCallbackPage = lazy(() => import("./pages/YouTubeCallbackPage"));
 const SchedulingPage = lazy(() => import("./pages/SchedulingPage"));
+const CaregiverMatcherPage = lazy(() => import("./pages/CaregiverMatcherPage"));
 const FocusOSCapitalPage = lazy(() => import("./pages/FocusOSCapitalPage"));
 const OutreachPipelinePage = lazy(() => import("./pages/OutreachPipelinePage"));
 const MultiLocationPage = lazy(() => import("./pages/MultiLocationPage"));
