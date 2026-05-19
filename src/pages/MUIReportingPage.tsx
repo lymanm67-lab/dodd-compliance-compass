@@ -866,6 +866,69 @@ export default function MUIReportingPage() {
             </div>
           </TabsContent>
 
+          {/* Annual Analysis Tab */}
+          <TabsContent value="annual" className="space-y-6">
+            <Alert>
+              <TrendingUp className="h-4 w-4" />
+              <AlertTitle>Annual MUI/UI Analysis — OAC 5123-17-02(K)</AlertTitle>
+              <AlertDescription>
+                Every certified provider must complete a written annual analysis of all MUIs and UIs by <strong>January 31</strong> for the prior calendar year. The analysis must identify trends, patterns, and prevention strategies, be reviewed by leadership, and be available for DODD review for at least 7 years.
+              </AlertDescription>
+            </Alert>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-primary" />
+                  What the annual analysis must include
+                </CardTitle>
+                <CardDescription>Required elements per OAC 5123-17-02(K) and DODD guidance.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ol className="space-y-3 text-sm">
+                  {[
+                    { t: "Aggregate counts by MUI category", d: "Total MUIs and UIs for the year, broken out by category (Death, Neglect, Physical Abuse, Sexual Abuse, Misappropriation, Exploitation, Medical Emergency, Law Enforcement, Missing, PRN Psychotropic, Prohibited Sexual Relations, Rights Code, Significant Injury, Unapproved Behavior Support, Unscheduled Hospitalization)." },
+                    { t: "Trends and patterns", d: "Compare current year to prior years. Identify spikes by category, location/site, shift, day of week, individual served, or staff member." },
+                    { t: "Root-cause themes", d: "Summarize contributing factors (staffing, training gaps, environmental hazards, medication systems, behavioral support plan fidelity)." },
+                    { t: "Prevention plan", d: "Specific, measurable corrective and preventive actions with owners and due dates. Tie each action to a trend identified above." },
+                    { t: "Training implications", d: "Document any new or refresher training, policy updates, or BSP revisions triggered by the analysis." },
+                    { t: "Leadership review & signature", d: "Reviewed and signed by the CEO/Administrator and shared with the governing body. Keep signature page in the file." },
+                    { t: "Distribution", d: "Share results with staff (all-staff meeting or memo) and make summary available to individuals served and guardians on request." },
+                    { t: "Retention", d: "Retain the analysis and supporting incident logs for at least 7 years; readily available during DODD survey." },
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">{i + 1}</span>
+                      <div>
+                        <p className="font-medium text-foreground">{item.t}</p>
+                        <p className="text-muted-foreground mt-0.5">{item.d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Suggested timeline</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm space-y-2 text-muted-foreground">
+                <p><strong className="text-foreground">Dec 1–15:</strong> Pull full-year MUI/UI log from ITS; reconcile against internal incident tracker.</p>
+                <p><strong className="text-foreground">Dec 15–31:</strong> Draft trend analysis and prevention plan with QA Lead.</p>
+                <p><strong className="text-foreground">Jan 1–15:</strong> Leadership review and signature.</p>
+                <p><strong className="text-foreground">Jan 15–31:</strong> Distribute to staff, file final copy, update training calendar.</p>
+              </CardContent>
+            </Card>
+
+            <Alert variant="destructive">
+              <AlertTriangle className="h-4 w-4" />
+              <AlertTitle>Common audit findings</AlertTitle>
+              <AlertDescription>
+                Missing or late analysis, no leadership signature, no trend comparison to prior year, prevention plan with no owners or due dates, no evidence of staff distribution.
+              </AlertDescription>
+            </Alert>
+          </TabsContent>
+
           {/* Resources Tab */}
           <TabsContent value="resources" className="space-y-6">
             <div className="grid gap-4 md:grid-cols-2">
