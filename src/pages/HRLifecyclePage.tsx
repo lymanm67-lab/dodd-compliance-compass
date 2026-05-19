@@ -26,6 +26,8 @@ import {
   ArrowRight,
   Headphones,
   Volume2,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
