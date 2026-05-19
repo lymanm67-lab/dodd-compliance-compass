@@ -26,6 +26,8 @@ import {
   ArrowRight,
   Headphones,
   Volume2,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
@@ -309,6 +311,7 @@ export default function HRLifecyclePage() {
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
+  const [expandedChecklists, setExpandedChecklists] = useState<Record<string, boolean>>({});
   const tabsListRef = useRef<HTMLDivElement>(null);
 
   // Voice gender preference (persisted across sessions)
@@ -743,16 +746,37 @@ export default function HRLifecyclePage() {
                         <div className="space-y-4">
                           <p className="text-sm leading-relaxed text-muted-foreground">{step.overview}</p>
                           {step.checklist && step.checklist.length > 0 && (
-                            <div className="rounded-lg border bg-muted/30 p-4">
-                              <p className="text-sm font-semibold mb-3 text-foreground">Required steps, in order:</p>
-                              <ol className="space-y-3">
-                                {step.checklist.map((item, i) => (
-                                  <li key={i} className="text-sm">
-                                    <p className="font-medium text-foreground">{item.title}</p>
-                                    <p className="text-muted-foreground mt-0.5">{item.detail}</p>
-                                  </li>
-                                ))}
-                              </ol>
+                            <div className="rounded-lg border bg-muted/30">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedChecklists((prev) => ({
+                                    ...prev,
+                                    [step.id]: !(prev[step.id] ?? true),
+                                  }))
+                                }
+                                className="w-full flex items-center justify-between p-4 text-left hover:bg-muted/50 transition-colors rounded-lg"
+                                aria-expanded={expandedChecklists[step.id] ?? true}
+                              >
+                                <span className="text-sm font-semibold text-foreground">
+                                  Required steps, in order ({step.checklist.length})
+                                </span>
+                                {(expandedChecklists[step.id] ?? true) ? (
+                                  <ChevronUp className="h-4 w-4 text-muted-foreground" />
+                                ) : (
+                                  <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                                )}
+                              </button>
+                              {(expandedChecklists[step.id] ?? true) && (
+                                <ol className="space-y-3 px-4 pb-4">
+                                  {step.checklist.map((item, i) => (
+                                    <li key={i} className="text-sm">
+                                      <p className="font-medium text-foreground">{item.title}</p>
+                                      <p className="text-muted-foreground mt-0.5">{item.detail}</p>
+                                    </li>
+                                  ))}
+                                </ol>
+                              )}
                             </div>
                           )}
                         </div>
