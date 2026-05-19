@@ -878,19 +878,54 @@ export default function MUIReportingPage() {
 
             <Card>
               <CardHeader>
+                <CardTitle className="text-base">Why this matters</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-muted-foreground space-y-2">
+                <p>OAC 5123-17-02 requires every agency providing waiver services to complete an annual analysis of MUIs and UIs. The report helps your agency spot trends and patterns and adjust policies, procedures, and staff training to prevent future occurrences.</p>
+                <p>Failing to complete the analysis — or to act on its findings — can lead to citations during a DODD compliance review and put your certification at risk. More importantly, a thorough analysis improves the safety and well-being of the individuals you serve.</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <FileText className="h-5 w-5 text-primary" />
-                  What the annual analysis must include
+                  Four core sections of the annual report
                 </CardTitle>
-                <CardDescription>Required elements per OAC 5123-17-02(K) and DODD guidance.</CardDescription>
+                <CardDescription>Required content per OAC 5123-17-02 and DODD MUI/UI reporting guidance.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ol className="space-y-3 text-sm">
+                  {[
+                    { t: "Trends and Patterns", d: "Look for common themes in the types of incidents, locations/sites, individuals involved, staff involved, shift, day of week, and times of day. Compare current year to prior years." },
+                    { t: "Systemic Issues", d: "Identify system-wide problems that may be contributing to incidents — staffing levels, training gaps, communication breakdowns, medication systems, environmental hazards, or BSP fidelity." },
+                    { t: "Corrective Actions", d: "Document the actions your agency has taken or plans to take to address the identified issues and prevent recurrence. Each action should have an owner and a due date." },
+                    { t: "Effectiveness of Actions", d: "Evaluate whether previous corrective actions have actually reduced incidents. Tie this year's data back to last year's prevention plan." },
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">{i + 1}</span>
+                      <div>
+                        <p className="font-medium text-foreground">{item.t}</p>
+                        <p className="text-muted-foreground mt-0.5">{item.d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-primary" />
+                  Additional required elements
+                </CardTitle>
+                <CardDescription>Operational items DODD surveyors look for alongside the four core sections.</CardDescription>
               </CardHeader>
               <CardContent>
                 <ol className="space-y-3 text-sm">
                   {[
                     { t: "Aggregate counts by MUI category", d: "Total MUIs and UIs for the year, broken out by category (Death, Neglect, Physical Abuse, Sexual Abuse, Misappropriation, Exploitation, Medical Emergency, Law Enforcement, Missing, PRN Psychotropic, Prohibited Sexual Relations, Rights Code, Significant Injury, Unapproved Behavior Support, Unscheduled Hospitalization)." },
-                    { t: "Trends and patterns", d: "Compare current year to prior years. Identify spikes by category, location/site, shift, day of week, individual served, or staff member." },
-                    { t: "Root-cause themes", d: "Summarize contributing factors (staffing, training gaps, environmental hazards, medication systems, behavioral support plan fidelity)." },
-                    { t: "Prevention plan", d: "Specific, measurable corrective and preventive actions with owners and due dates. Tie each action to a trend identified above." },
                     { t: "Training implications", d: "Document any new or refresher training, policy updates, or BSP revisions triggered by the analysis." },
                     { t: "Leadership review & signature", d: "Reviewed and signed by the CEO/Administrator and shared with the governing body. Keep signature page in the file." },
                     { t: "Distribution", d: "Share results with staff (all-staff meeting or memo) and make summary available to individuals served and guardians on request." },
@@ -924,9 +959,29 @@ export default function MUIReportingPage() {
               <AlertTriangle className="h-4 w-4" />
               <AlertTitle>Common audit findings</AlertTitle>
               <AlertDescription>
-                Missing or late analysis, no leadership signature, no trend comparison to prior year, prevention plan with no owners or due dates, no evidence of staff distribution.
+                Missing or late analysis, no leadership signature, no trend comparison to prior year, prevention plan with no owners or due dates, no evaluation of last year's corrective actions, no evidence of staff distribution.
               </AlertDescription>
             </Alert>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Sources</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm space-y-2">
+                <Button variant="outline" className="w-full justify-start" asChild>
+                  <a href="https://codes.ohio.gov/ohio-administrative-code/rule/5123-17-02" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    OAC 5123-17-02 — Analysis of trends and patterns of MUIs and UIs
+                  </a>
+                </Button>
+                <Button variant="outline" className="w-full justify-start" asChild>
+                  <a href="https://dodd.ohio.gov/forms-and-rules/mui-ui" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    DODD MUI/UI Rule and Reporting Guidance
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           {/* Resources Tab */}
