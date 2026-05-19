@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -7,56 +7,197 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import {
   User, FileText, CalendarDays, Heart, Clock, Download,
-  Send, CheckCircle, XCircle, Eye, DollarSign, Shield
+  Send, CheckCircle, XCircle, Eye, DollarSign, Shield,
+  Play, Square, Plus, Loader2, Trash2,
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { Link } from "react-router-dom";
 
-const PAY_STUBS = [
-  { id: "1", period: "Apr 1–15, 2026", grossPay: 1591, netPay: 1041, payDate: "Apr 18, 2026", status: "paid" },
-  { id: "2", period: "Mar 16–31, 2026", grossPay: 1480, netPay: 968.88, payDate: "Apr 4, 2026", status: "paid" },
-  { id: "3", period: "Mar 1–15, 2026", grossPay: 1554, netPay: 1017, payDate: "Mar 21, 2026", status: "paid" },
-  { id: "4", period: "Feb 16–28, 2026", grossPay: 1480, netPay: 968.88, payDate: "Mar 7, 2026", status: "paid" },
+// =========================================================
+// Types
+// =========================================================
+type Profile = {
+  id: string; user_id: string;
+  display_name: string | null; employee_id: string | null;
+  job_title: string | null; department: string | null;
+  hire_date: string | null; phone: string | null; address: string | null;
+  emergency_contact_name: string | null; emergency_contact_phone: string | null;
+};
+type PayStub = {
+  id: string; period_start: string; period_end: string; paid_date: string | null;
+  gross_amount: number; net_amount: number; pdf_url: string | null; notes: string | null;
+};
+type PtoBalance = {
+  id: string; pto_type: string;
+  available_hours: number; used_hours: number; total_hours: number;
+};
+type PtoRequest = {
+  id: string; pto_type: string; start_date: string; end_date: string;
+  hours: number; reason: string | null; status: string;
+};
+type Benefit = {
+  id: string; plan_type: string; plan_name: string; provider: string | null;
+  monthly_cost: number; coverage_start: string | null; status: string;
+};
+type TimeClock = {
+  id: string; clock_in_at: string; clock_out_at: string | null;
+  break_minutes: number; notes: string | null; location: string | null;
+};
+
+const fmt = (n: number) => `$${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const fmtDate = (d: string | null) => d ? new Date(d + (d.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—";
+const fmtPeriod = (s: string, e: string) => {
+  const sd = new Date(s + "T00:00:00"); const ed = new Date(e + "T00:00:00");
+  const sm = sd.toLocaleDateString("en-US", { month: "short" });
+  const em = ed.toLocaleDateString("en-US", { month: "short" });
+  if (sm === em) return `${sm} ${sd.getDate()}–${ed.getDate()}, ${ed.getFullYear()}`;
+  return `${sm} ${sd.getDate()} – ${em} ${ed.getDate()}, ${ed.getFullYear()}`;
+};
+const PTO_TYPES = ["vacation", "sick", "personal", "bereavement", "jury_duty", "other"];
+const PLAN_TYPES = ["health", "dental", "vision", "retirement_401k", "life", "disability", "hsa", "fsa", "other"];
+
+// =========================================================
+// Demo data (used when signed out)
+// =========================================================
+const DEMO_PAY_STUBS = [
+  { id: "d1", period_start: "2026-04-01", period_end: "2026-04-15", paid_date: "2026-04-18", gross_amount: 1591, net_amount: 1041, pdf_url: null, notes: null },
+  { id: "d2", period_start: "2026-03-16", period_end: "2026-03-31", paid_date: "2026-04-04", gross_amount: 1480, net_amount: 968.88, pdf_url: null, notes: null },
+  { id: "d3", period_start: "2026-03-01", period_end: "2026-03-15", paid_date: "2026-03-21", gross_amount: 1554, net_amount: 1017, pdf_url: null, notes: null },
+  { id: "d4", period_start: "2026-02-16", period_end: "2026-02-28", paid_date: "2026-03-07", gross_amount: 1480, net_amount: 968.88, pdf_url: null, notes: null },
+] as PayStub[];
+const DEMO_BALANCES: PtoBalance[] = [
+  { id: "b1", pto_type: "vacation", available_hours: 48, used_hours: 16, total_hours: 80 },
+  { id: "b2", pto_type: "sick", available_hours: 16, used_hours: 8, total_hours: 24 },
+  { id: "b3", pto_type: "personal", available_hours: 8, used_hours: 0, total_hours: 16 },
 ];
-
-const PTO_REQUESTS = [
-  { id: "1", type: "Vacation", startDate: "May 5, 2026", endDate: "May 9, 2026", hours: 40, status: "approved", approver: "Sarah Thompson" },
-  { id: "2", type: "Sick", startDate: "Apr 2, 2026", endDate: "Apr 2, 2026", hours: 8, status: "approved", approver: "Sarah Thompson" },
-  { id: "3", type: "Personal", startDate: "Jun 20, 2026", endDate: "Jun 20, 2026", hours: 8, status: "pending", approver: null },
+const DEMO_REQUESTS: PtoRequest[] = [
+  { id: "r1", pto_type: "vacation", start_date: "2026-05-05", end_date: "2026-05-09", hours: 40, reason: null, status: "approved" },
+  { id: "r2", pto_type: "sick", start_date: "2026-04-02", end_date: "2026-04-02", hours: 8, reason: null, status: "approved" },
+  { id: "r3", pto_type: "personal", start_date: "2026-06-20", end_date: "2026-06-20", hours: 8, reason: null, status: "pending" },
 ];
-
-const BENEFITS = [
-  { name: "Medical — Blue Cross PPO", enrolled: true, monthlyCost: 125, coverage: "Employee Only", effective: "Jan 1, 2026" },
-  { name: "Dental — Delta Dental", enrolled: true, monthlyCost: 28, coverage: "Employee Only", effective: "Jan 1, 2026" },
-  { name: "Vision — VSP", enrolled: false, monthlyCost: 12, coverage: "—", effective: "—" },
-  { name: "401(k) Retirement", enrolled: true, monthlyCost: 0, coverage: "3% match", effective: "Jan 1, 2026" },
-  { name: "Life Insurance — $50,000", enrolled: true, monthlyCost: 8, coverage: "Basic", effective: "Jan 1, 2026" },
+const DEMO_BENEFITS: Benefit[] = [
+  { id: "be1", plan_type: "health", plan_name: "Blue Cross PPO", provider: "Blue Cross", monthly_cost: 125, coverage_start: "2026-01-01", status: "active" },
+  { id: "be2", plan_type: "dental", plan_name: "Delta Dental", provider: "Delta", monthly_cost: 28, coverage_start: "2026-01-01", status: "active" },
+  { id: "be3", plan_type: "retirement_401k", plan_name: "Fidelity 401(k) — 3% match", provider: "Fidelity", monthly_cost: 0, coverage_start: "2026-01-01", status: "active" },
+  { id: "be4", plan_type: "life", plan_name: "Life Insurance — $50,000", provider: "MetLife", monthly_cost: 8, coverage_start: "2026-01-01", status: "active" },
 ];
+const DEMO_PROFILE: Profile = {
+  id: "p0", user_id: "demo", display_name: "Maria Johnson", employee_id: "EMP-0042",
+  job_title: "Direct Support Professional", department: "Adult Day Services",
+  hire_date: "2024-03-15", phone: "(614) 555-0123", address: "1234 Oak St, Columbus, OH 43215",
+  emergency_contact_name: "John Johnson", emergency_contact_phone: "(614) 555-0456",
+};
 
-const fmt = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
-
+// =========================================================
+// Page
+// =========================================================
 export default function EmployeePortalPage() {
+  const { user, loading: authLoading } = useAuth();
   const [activeTab, setActiveTab] = useState("paystubs");
+
+  // Live data
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [payStubs, setPayStubs] = useState<PayStub[]>([]);
+  const [balances, setBalances] = useState<PtoBalance[]>([]);
+  const [requests, setRequests] = useState<PtoRequest[]>([]);
+  const [benefits, setBenefits] = useState<Benefit[]>([]);
+  const [shifts, setShifts] = useState<TimeClock[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  const isDemo = !user;
+
+  const loadAll = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    const [p, ps, pb, pr, b, tc] = await Promise.all([
+      supabase.from("employee_profiles").select("*").eq("user_id", user.id).maybeSingle(),
+      supabase.from("employee_pay_stubs").select("*").eq("user_id", user.id).order("period_end", { ascending: false }),
+      supabase.from("employee_pto_balances").select("*").eq("user_id", user.id),
+      supabase.from("employee_pto_requests").select("*").eq("user_id", user.id).order("start_date", { ascending: false }),
+      supabase.from("employee_benefits").select("*").eq("user_id", user.id),
+      supabase.from("employee_time_clock").select("*").eq("user_id", user.id).order("clock_in_at", { ascending: false }).limit(20),
+    ]);
+    setProfile((p.data as Profile) || null);
+    setPayStubs((ps.data as PayStub[]) || []);
+    setBalances((pb.data as PtoBalance[]) || []);
+    setRequests((pr.data as PtoRequest[]) || []);
+    setBenefits((b.data as Benefit[]) || []);
+    setShifts((tc.data as TimeClock[]) || []);
+    setLoading(false);
+  }, [user]);
+
+  useEffect(() => { loadAll(); }, [loadAll]);
+
+  // Display data (live for signed-in, demo otherwise)
+  const dProfile = isDemo ? DEMO_PROFILE : profile;
+  const dPayStubs = isDemo ? DEMO_PAY_STUBS : payStubs;
+  const dBalances = isDemo ? DEMO_BALANCES : balances;
+  const dRequests = isDemo ? DEMO_REQUESTS : requests;
+  const dBenefits = isDemo ? DEMO_BENEFITS : benefits;
+  const dShifts = isDemo ? [] : shifts;
+
+  // Computed stats
+  const stats = useMemo(() => {
+    const ytd = dPayStubs.reduce((acc, s) => {
+      const yr = new Date(s.period_end).getFullYear();
+      return yr === new Date().getFullYear() ? acc + Number(s.gross_amount) : acc;
+    }, 0);
+    const pto = dBalances.reduce((a, b) => a + Number(b.available_hours), 0);
+    const nextPay = dPayStubs
+      .map((s) => s.paid_date ? new Date(s.paid_date) : null)
+      .filter((d): d is Date => !!d && d > new Date())
+      .sort((a, b) => a.getTime() - b.getTime())[0];
+    const monthlyBenefits = dBenefits.filter((b) => b.status === "active").reduce((a, b) => a + Number(b.monthly_cost), 0);
+    return {
+      ytd: ytd > 0 ? fmt(ytd) : "—",
+      pto: dBalances.length ? `${pto} hrs` : "—",
+      nextPay: nextPay ? nextPay.toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "—",
+      benefits: monthlyBenefits > 0 ? `${fmt(monthlyBenefits)}/mo` : "—",
+    };
+  }, [dPayStubs, dBalances, dBenefits]);
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-6xl">
-      <DemoDataBadge className="mb-4" />
-      <div>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
-          <User className="h-7 w-7 text-sky-400" /> Employee Self-Service
-        </h1>
-        <p className="text-muted-foreground mt-1">View pay stubs, request time off, manage benefits & personal info</p>
+      {isDemo ? (
+        <DemoDataBadge className="mb-4" />
+      ) : (
+        <div className="rounded-lg border bg-emerald-500/10 border-emerald-500/30 px-4 py-2 text-sm text-emerald-700 dark:text-emerald-300 flex items-center justify-between gap-3">
+          <span><strong>Live data</strong> — your real employee records. Add and edit using the buttons in each section.</span>
+          {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+        </div>
+      )}
+
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
+            <User className="h-7 w-7 text-sky-400" /> Employee Self-Service
+          </h1>
+          <p className="text-muted-foreground mt-1">
+            {isDemo
+              ? "Sign in to add and manage your real pay stubs, PTO, benefits, and time clock entries."
+              : "View pay stubs, request time off, manage benefits & personal info"}
+          </p>
+        </div>
+        {isDemo && (
+          <Button asChild>
+            <Link to="/auth">Sign in to add real data</Link>
+          </Button>
+        )}
       </div>
 
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "YTD Earnings", value: "$14,328", icon: DollarSign, color: "text-emerald-400" },
-          { label: "PTO Balance", value: "72 hrs", icon: CalendarDays, color: "text-sky-400" },
-          { label: "Next Pay Date", value: "Apr 30", icon: Clock, color: "text-amber-400" },
-          { label: "Benefits Cost", value: "$161/mo", icon: Heart, color: "text-rose-400" },
+          { label: "YTD Earnings", value: stats.ytd, icon: DollarSign, color: "text-emerald-400" },
+          { label: "PTO Balance", value: stats.pto, icon: CalendarDays, color: "text-sky-400" },
+          { label: "Next Pay Date", value: stats.nextPay, icon: Clock, color: "text-amber-400" },
+          { label: "Benefits Cost", value: stats.benefits, icon: Heart, color: "text-rose-400" },
         ].map(c => (
           <Card key={c.label}>
             <CardContent className="p-4">
@@ -70,115 +211,98 @@ export default function EmployeePortalPage() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
+        <TabsList className="flex w-full overflow-x-auto">
           <TabsTrigger value="paystubs">Pay Stubs</TabsTrigger>
           <TabsTrigger value="pto">Time Off</TabsTrigger>
+          <TabsTrigger value="timeclock">Time Clock</TabsTrigger>
           <TabsTrigger value="benefits">Benefits</TabsTrigger>
           <TabsTrigger value="profile">Personal Info</TabsTrigger>
         </TabsList>
 
-        {/* PAY STUBS */}
+        {/* ============ PAY STUBS ============ */}
         <TabsContent value="paystubs" className="space-y-4">
-          {PAY_STUBS.map(stub => (
+          {!isDemo && (
+            <div className="flex justify-end">
+              <PayStubDialog onSaved={loadAll} />
+            </div>
+          )}
+          {dPayStubs.length === 0 ? (
+            <EmptyState icon={FileText} title="No pay stubs yet" hint="Add your first pay stub to start tracking earnings." />
+          ) : dPayStubs.map(stub => (
             <Card key={stub.id}>
               <CardContent className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                  <p className="font-medium">{stub.period}</p>
-                  <p className="text-sm text-foreground">Paid: {stub.payDate}</p>
+                  <p className="font-medium">{fmtPeriod(stub.period_start, stub.period_end)}</p>
+                  <p className="text-sm text-muted-foreground">Paid: {fmtDate(stub.paid_date)}</p>
                 </div>
-                <div className="flex items-center gap-6">
-                  <div className="text-right">
-                    <p className="text-xs text-muted-foreground">Gross</p>
-                    <p className="font-medium">{fmt(stub.grossPay)}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs text-muted-foreground">Net</p>
-                    <p className="font-semibold text-emerald-400">{fmt(stub.netPay)}</p>
-                  </div>
+                <div className="flex items-center gap-6 flex-wrap">
+                  <div className="text-right"><p className="text-xs text-muted-foreground">Gross</p><p className="font-medium">{fmt(stub.gross_amount)}</p></div>
+                  <div className="text-right"><p className="text-xs text-muted-foreground">Net</p><p className="font-semibold text-emerald-400">{fmt(stub.net_amount)}</p></div>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm" className="gap-1"><Eye className="h-3 w-3" /> View</Button>
-                    <Button variant="outline" size="sm" className="gap-1"><Download className="h-3 w-3" /> PDF</Button>
+                    {stub.pdf_url ? (
+                      <Button variant="outline" size="sm" className="gap-1" asChild>
+                        <a href={stub.pdf_url} target="_blank" rel="noopener noreferrer"><Eye className="h-3 w-3" /> View</a>
+                      </Button>
+                    ) : (
+                      <Button variant="outline" size="sm" className="gap-1" disabled><Eye className="h-3 w-3" /> View</Button>
+                    )}
+                    {!isDemo && (
+                      <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_pay_stubs", stub.id, loadAll)}>
+                        <Trash2 className="h-3 w-3" />
+                      </Button>
+                    )}
                   </div>
                 </div>
               </CardContent>
             </Card>
           ))}
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex items-center gap-3">
-                <FileText className="h-5 w-5 text-muted-foreground" />
-                <div>
-                  <p className="font-medium">Tax Documents</p>
-                  <p className="text-sm text-foreground">W-2 (2025), W-4 on file</p>
-                </div>
-                <div className="ml-auto flex gap-2">
-                  <Button variant="outline" size="sm">Download W-2</Button>
-                  <Button variant="outline" size="sm">Update W-4</Button>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
         </TabsContent>
 
-        {/* PTO */}
+        {/* ============ PTO ============ */}
         <TabsContent value="pto" className="space-y-4">
-          <div className="grid grid-cols-3 gap-4">
-            {[
-              { label: "Vacation", available: 48, used: 16, total: 80 },
-              { label: "Sick", available: 16, used: 8, total: 24 },
-              { label: "Personal", available: 8, used: 0, total: 16 },
-            ].map(b => (
-              <Card key={b.label}>
-                <CardContent className="p-4 text-center">
-                  <p className="text-sm text-foreground">{b.label}</p>
-                  <p className="text-2xl font-bold text-sky-400">{b.available} hrs</p>
-                  <p className="text-xs text-muted-foreground">{b.used} used of {b.total}</p>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="flex justify-between items-center gap-2 flex-wrap">
+            <h2 className="text-lg font-semibold">PTO Balances</h2>
+            {!isDemo && <BalanceDialog onSaved={loadAll} />}
           </div>
+          {dBalances.length === 0 ? (
+            <EmptyState icon={CalendarDays} title="No PTO balances yet" hint="Add a balance for vacation, sick, or personal time." />
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {dBalances.map(b => (
+                <Card key={b.id}>
+                  <CardContent className="p-4 text-center">
+                    <p className="text-sm text-foreground capitalize">{b.pto_type.replace("_", " ")}</p>
+                    <p className="text-2xl font-bold text-sky-400">{b.available_hours} hrs</p>
+                    <p className="text-xs text-muted-foreground">{b.used_hours} used of {b.total_hours}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
 
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="text-lg">Request Time Off</CardTitle>
+              <PtoRequestDialog onSaved={loadAll} disabled={isDemo} />
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="space-y-2">
-                  <Label>Type</Label>
-                  <Select defaultValue="vacation">
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="vacation">Vacation</SelectItem>
-                      <SelectItem value="sick">Sick</SelectItem>
-                      <SelectItem value="personal">Personal</SelectItem>
-                      <SelectItem value="bereavement">Bereavement</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-2"><Label>Start Date</Label><Input type="date" /></div>
-                <div className="space-y-2"><Label>End Date</Label><Input type="date" /></div>
-                <div className="space-y-2"><Label>Hours</Label><Input type="number" defaultValue="8" /></div>
-              </div>
-              <div className="space-y-2"><Label>Notes (optional)</Label><Textarea placeholder="Reason for time off..." /></div>
-              <Button className="gap-1"><Send className="h-4 w-4" /> Submit Request</Button>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader><CardTitle className="text-lg">Request History</CardTitle></CardHeader>
             <CardContent>
-              <div className="space-y-3">
-                {PTO_REQUESTS.map(req => (
-                  <div key={req.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+              {isDemo && <p className="text-sm text-muted-foreground">Sign in to submit a real PTO request.</p>}
+              {!isDemo && dRequests.length === 0 && <p className="text-sm text-muted-foreground">No requests yet — click "New Request" above.</p>}
+              <div className="space-y-3 mt-3">
+                {dRequests.map(req => (
+                  <div key={req.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 gap-2 flex-wrap">
                     <div>
-                      <p className="font-medium">{req.type} — {req.startDate}{req.startDate !== req.endDate ? ` to ${req.endDate}` : ""}</p>
-                      <p className="text-sm text-foreground">{req.hours} hours{req.approver ? ` · Approved by ${req.approver}` : ""}</p>
+                      <p className="font-medium capitalize">{req.pto_type.replace("_", " ")} — {fmtDate(req.start_date)}{req.start_date !== req.end_date ? ` to ${fmtDate(req.end_date)}` : ""}</p>
+                      <p className="text-sm text-muted-foreground">{req.hours} hours{req.reason ? ` · ${req.reason}` : ""}</p>
                     </div>
-                    <Badge className={req.status === "approved" ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-400"}>
-                      {req.status === "approved" ? <CheckCircle className="h-3 w-3 mr-1" /> : <Clock className="h-3 w-3 mr-1" />}
-                      {req.status}
-                    </Badge>
+                    <div className="flex items-center gap-2">
+                      <StatusBadge status={req.status} />
+                      {!isDemo && (
+                        <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_pto_requests", req.id, loadAll)}>
+                          <Trash2 className="h-3 w-3" />
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -186,58 +310,499 @@ export default function EmployeePortalPage() {
           </Card>
         </TabsContent>
 
-        {/* BENEFITS */}
+        {/* ============ TIME CLOCK ============ */}
+        <TabsContent value="timeclock" className="space-y-4">
+          {isDemo ? (
+            <Card>
+              <CardContent className="p-6 text-center space-y-3">
+                <Clock className="h-10 w-10 mx-auto text-sky-400" />
+                <p className="font-medium">Time Clock is available for signed-in employees</p>
+                <p className="text-sm text-muted-foreground">Clock in and out, track break time, and see weekly totals that sync to payroll.</p>
+                <Button asChild><Link to="/auth">Sign in</Link></Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <TimeClockTab shifts={dShifts} onChanged={loadAll} userId={user!.id} />
+          )}
+        </TabsContent>
+
+        {/* ============ BENEFITS ============ */}
         <TabsContent value="benefits" className="space-y-4">
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Heart className="h-5 w-5 text-rose-400" /> Current Benefits</CardTitle>
-              <CardDescription>Open enrollment period: Nov 1–30, 2026</CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between gap-2 flex-wrap">
+              <div>
+                <CardTitle className="flex items-center gap-2"><Heart className="h-5 w-5 text-rose-400" /> Current Benefits</CardTitle>
+                <CardDescription>Manage your enrolled plans</CardDescription>
+              </div>
+              {!isDemo && <BenefitDialog onSaved={loadAll} />}
             </CardHeader>
             <CardContent>
-              <div className="space-y-3">
-                {BENEFITS.map(b => (
-                  <div key={b.name} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
-                    <div className="flex items-center gap-3">
-                      {b.enrolled ? <CheckCircle className="h-4 w-4 text-emerald-400" /> : <XCircle className="h-4 w-4 text-muted-foreground" />}
-                      <div>
-                        <p className="font-medium">{b.name}</p>
-                        <p className="text-sm text-foreground">{b.coverage} · Effective {b.effective}</p>
+              {dBenefits.length === 0 ? (
+                <EmptyState icon={Heart} title="No benefits enrolled" hint="Add a plan you're enrolled in (health, dental, 401k, etc)." />
+              ) : (
+                <div className="space-y-3">
+                  {dBenefits.map(b => (
+                    <div key={b.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 gap-2 flex-wrap">
+                      <div className="flex items-center gap-3">
+                        {b.status === "active" ? <CheckCircle className="h-4 w-4 text-emerald-400" /> : <XCircle className="h-4 w-4 text-muted-foreground" />}
+                        <div>
+                          <p className="font-medium">{b.plan_name}</p>
+                          <p className="text-sm text-muted-foreground capitalize">
+                            {b.plan_type.replace("_", " ")}{b.provider ? ` · ${b.provider}` : ""}{b.coverage_start ? ` · Effective ${fmtDate(b.coverage_start)}` : ""}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        {Number(b.monthly_cost) > 0 && <p className="font-medium">{fmt(b.monthly_cost)}/mo</p>}
+                        {!isDemo && (
+                          <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_benefits", b.id, loadAll)}>
+                            <Trash2 className="h-3 w-3" />
+                          </Button>
+                        )}
                       </div>
                     </div>
-                    <div className="text-right">
-                      {b.monthlyCost > 0 && <p className="font-medium">{fmt(b.monthlyCost)}/mo</p>}
-                      <Button variant="link" size="sm" className="h-auto p-0 text-xs">
-                        {b.enrolled ? "View Details" : "Enroll"}
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
 
-        {/* PERSONAL INFO */}
+        {/* ============ PERSONAL INFO ============ */}
         <TabsContent value="profile" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Shield className="h-5 w-5 text-sky-400" /> Personal Information</CardTitle>
-              <CardDescription>Update your contact info and emergency contacts</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2"><Label>Full Name</Label><Input defaultValue="Maria Johnson" /></div>
-                <div className="space-y-2"><Label>Email</Label><Input defaultValue="maria.j@provider.com" /></div>
-                <div className="space-y-2"><Label>Phone</Label><Input defaultValue="(614) 555-0123" /></div>
-                <div className="space-y-2"><Label>Address</Label><Input defaultValue="1234 Oak St, Columbus, OH 43215" /></div>
-                <div className="space-y-2"><Label>Emergency Contact</Label><Input defaultValue="John Johnson — (614) 555-0456" /></div>
-                <div className="space-y-2"><Label>Hire Date</Label><Input defaultValue="2024-03-15" disabled /></div>
-              </div>
-              <Button onClick={() => toast.success("Profile updated")}>Save Changes</Button>
-            </CardContent>
-          </Card>
+          <ProfileForm profile={dProfile} disabled={isDemo} userId={user?.id} onSaved={loadAll} />
         </TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+// =========================================================
+// Helpers
+// =========================================================
+async function deleteRow(table: "employee_pay_stubs" | "employee_pto_requests" | "employee_benefits" | "employee_pto_balances" | "employee_time_clock", id: string, refresh: () => void) {
+  if (!confirm("Delete this entry?")) return;
+  const { error } = await supabase.from(table).delete().eq("id", id);
+  if (error) toast.error(error.message);
+  else { toast.success("Deleted"); refresh(); }
+}
+
+function EmptyState({ icon: Icon, title, hint }: { icon: React.ElementType; title: string; hint: string }) {
+  return (
+    <Card>
+      <CardContent className="p-8 text-center space-y-2">
+        <Icon className="h-10 w-10 mx-auto text-muted-foreground" />
+        <p className="font-medium">{title}</p>
+        <p className="text-sm text-muted-foreground">{hint}</p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function StatusBadge({ status }: { status: string }) {
+  const map: Record<string, string> = {
+    approved: "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400",
+    pending: "bg-amber-500/20 text-amber-600 dark:text-amber-400",
+    denied: "bg-rose-500/20 text-rose-600 dark:text-rose-400",
+    cancelled: "bg-muted text-muted-foreground",
+  };
+  return <Badge className={map[status] || map.pending}>{status === "approved" ? <CheckCircle className="h-3 w-3 mr-1" /> : <Clock className="h-3 w-3 mr-1" />}{status}</Badge>;
+}
+
+// =========================================================
+// Dialog: Pay stub
+// =========================================================
+function PayStubDialog({ onSaved }: { onSaved: () => void }) {
+  const { user } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ period_start: "", period_end: "", paid_date: "", gross_amount: "", net_amount: "", pdf_url: "" });
+
+  const save = async () => {
+    if (!user || !form.period_start || !form.period_end) { toast.error("Period dates required"); return; }
+    setSaving(true);
+    const { error } = await supabase.from("employee_pay_stubs").insert({
+      user_id: user.id,
+      period_start: form.period_start,
+      period_end: form.period_end,
+      paid_date: form.paid_date || null,
+      gross_amount: Number(form.gross_amount) || 0,
+      net_amount: Number(form.net_amount) || 0,
+      pdf_url: form.pdf_url || null,
+    });
+    setSaving(false);
+    if (error) toast.error(error.message);
+    else {
+      toast.success("Pay stub added");
+      setForm({ period_start: "", period_end: "", paid_date: "", gross_amount: "", net_amount: "", pdf_url: "" });
+      setOpen(false); onSaved();
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild><Button size="sm" className="gap-1"><Plus className="h-4 w-4" /> Add Pay Stub</Button></DialogTrigger>
+      <DialogContent>
+        <DialogHeader><DialogTitle>Add Pay Stub</DialogTitle><DialogDescription>Log a pay period and its earnings.</DialogDescription></DialogHeader>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-1"><Label>Period Start</Label><Input type="date" value={form.period_start} onChange={e => setForm({ ...form, period_start: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Period End</Label><Input type="date" value={form.period_end} onChange={e => setForm({ ...form, period_end: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Paid Date</Label><Input type="date" value={form.paid_date} onChange={e => setForm({ ...form, paid_date: e.target.value })} /></div>
+          <div className="space-y-1"><Label>PDF URL (optional)</Label><Input value={form.pdf_url} onChange={e => setForm({ ...form, pdf_url: e.target.value })} placeholder="https://..." /></div>
+          <div className="space-y-1"><Label>Gross ($)</Label><Input type="number" step="0.01" value={form.gross_amount} onChange={e => setForm({ ...form, gross_amount: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Net ($)</Label><Input type="number" step="0.01" value={form.net_amount} onChange={e => setForm({ ...form, net_amount: e.target.value })} /></div>
+        </div>
+        <DialogFooter><Button onClick={save} disabled={saving}>{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save"}</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// =========================================================
+// Dialog: PTO Balance
+// =========================================================
+function BalanceDialog({ onSaved }: { onSaved: () => void }) {
+  const { user } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ pto_type: "vacation", available_hours: "", used_hours: "0", total_hours: "" });
+
+  const save = async () => {
+    if (!user) return;
+    setSaving(true);
+    const { error } = await supabase.from("employee_pto_balances").upsert({
+      user_id: user.id,
+      pto_type: form.pto_type,
+      available_hours: Number(form.available_hours) || 0,
+      used_hours: Number(form.used_hours) || 0,
+      total_hours: Number(form.total_hours) || 0,
+    }, { onConflict: "user_id,pto_type" });
+    setSaving(false);
+    if (error) toast.error(error.message);
+    else { toast.success("Balance saved"); setOpen(false); onSaved(); }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild><Button size="sm" variant="outline" className="gap-1"><Plus className="h-4 w-4" /> Add/Update Balance</Button></DialogTrigger>
+      <DialogContent>
+        <DialogHeader><DialogTitle>PTO Balance</DialogTitle></DialogHeader>
+        <div className="space-y-3">
+          <div><Label>Type</Label>
+            <Select value={form.pto_type} onValueChange={(v) => setForm({ ...form, pto_type: v })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>{PTO_TYPES.map(t => <SelectItem key={t} value={t} className="capitalize">{t.replace("_", " ")}</SelectItem>)}</SelectContent>
+            </Select>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <div><Label>Available</Label><Input type="number" step="0.5" value={form.available_hours} onChange={e => setForm({ ...form, available_hours: e.target.value })} /></div>
+            <div><Label>Used</Label><Input type="number" step="0.5" value={form.used_hours} onChange={e => setForm({ ...form, used_hours: e.target.value })} /></div>
+            <div><Label>Total</Label><Input type="number" step="0.5" value={form.total_hours} onChange={e => setForm({ ...form, total_hours: e.target.value })} /></div>
+          </div>
+        </div>
+        <DialogFooter><Button onClick={save} disabled={saving}>{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save"}</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// =========================================================
+// Dialog: PTO Request
+// =========================================================
+function PtoRequestDialog({ onSaved, disabled }: { onSaved: () => void; disabled: boolean }) {
+  const { user } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ pto_type: "vacation", start_date: "", end_date: "", hours: "8", reason: "" });
+
+  const save = async () => {
+    if (!user || !form.start_date || !form.end_date) { toast.error("Dates required"); return; }
+    setSaving(true);
+    const { error } = await supabase.from("employee_pto_requests").insert({
+      user_id: user.id,
+      pto_type: form.pto_type,
+      start_date: form.start_date,
+      end_date: form.end_date,
+      hours: Number(form.hours) || 0,
+      reason: form.reason || null,
+      status: "pending",
+    });
+    setSaving(false);
+    if (error) toast.error(error.message);
+    else { toast.success("Request submitted"); setForm({ pto_type: "vacation", start_date: "", end_date: "", hours: "8", reason: "" }); setOpen(false); onSaved(); }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild><Button size="sm" className="gap-1" disabled={disabled}><Send className="h-4 w-4" /> New Request</Button></DialogTrigger>
+      <DialogContent>
+        <DialogHeader><DialogTitle>Request Time Off</DialogTitle></DialogHeader>
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-2">
+            <div><Label>Type</Label>
+              <Select value={form.pto_type} onValueChange={(v) => setForm({ ...form, pto_type: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>{PTO_TYPES.map(t => <SelectItem key={t} value={t} className="capitalize">{t.replace("_", " ")}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+            <div><Label>Hours</Label><Input type="number" step="0.5" value={form.hours} onChange={e => setForm({ ...form, hours: e.target.value })} /></div>
+            <div><Label>Start</Label><Input type="date" value={form.start_date} onChange={e => setForm({ ...form, start_date: e.target.value })} /></div>
+            <div><Label>End</Label><Input type="date" value={form.end_date} onChange={e => setForm({ ...form, end_date: e.target.value })} /></div>
+          </div>
+          <div><Label>Reason (optional)</Label><Textarea value={form.reason} onChange={e => setForm({ ...form, reason: e.target.value })} maxLength={2000} /></div>
+        </div>
+        <DialogFooter><Button onClick={save} disabled={saving}>{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Submit"}</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// =========================================================
+// Dialog: Benefit
+// =========================================================
+function BenefitDialog({ onSaved }: { onSaved: () => void }) {
+  const { user } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ plan_type: "health", plan_name: "", provider: "", monthly_cost: "", coverage_start: "", status: "active" });
+
+  const save = async () => {
+    if (!user || !form.plan_name) { toast.error("Plan name required"); return; }
+    setSaving(true);
+    const { error } = await supabase.from("employee_benefits").insert({
+      user_id: user.id,
+      plan_type: form.plan_type,
+      plan_name: form.plan_name,
+      provider: form.provider || null,
+      monthly_cost: Number(form.monthly_cost) || 0,
+      coverage_start: form.coverage_start || null,
+      status: form.status,
+    });
+    setSaving(false);
+    if (error) toast.error(error.message);
+    else { toast.success("Benefit added"); setForm({ plan_type: "health", plan_name: "", provider: "", monthly_cost: "", coverage_start: "", status: "active" }); setOpen(false); onSaved(); }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild><Button size="sm" className="gap-1"><Plus className="h-4 w-4" /> Add Benefit</Button></DialogTrigger>
+      <DialogContent>
+        <DialogHeader><DialogTitle>Add Benefit</DialogTitle></DialogHeader>
+        <div className="space-y-3">
+          <div className="grid grid-cols-2 gap-2">
+            <div><Label>Plan Type</Label>
+              <Select value={form.plan_type} onValueChange={(v) => setForm({ ...form, plan_type: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>{PLAN_TYPES.map(t => <SelectItem key={t} value={t} className="capitalize">{t.replace("_", " ")}</SelectItem>)}</SelectContent>
+              </Select>
+            </div>
+            <div><Label>Status</Label>
+              <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {["active", "pending", "ended", "waived"].map(s => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div><Label>Plan Name</Label><Input value={form.plan_name} onChange={e => setForm({ ...form, plan_name: e.target.value })} maxLength={200} /></div>
+          <div className="grid grid-cols-2 gap-2">
+            <div><Label>Provider</Label><Input value={form.provider} onChange={e => setForm({ ...form, provider: e.target.value })} maxLength={200} /></div>
+            <div><Label>Monthly Cost ($)</Label><Input type="number" step="0.01" value={form.monthly_cost} onChange={e => setForm({ ...form, monthly_cost: e.target.value })} /></div>
+          </div>
+          <div><Label>Coverage Start</Label><Input type="date" value={form.coverage_start} onChange={e => setForm({ ...form, coverage_start: e.target.value })} /></div>
+        </div>
+        <DialogFooter><Button onClick={save} disabled={saving}>{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save"}</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// =========================================================
+// Profile Form (inline edit)
+// =========================================================
+function ProfileForm({ profile, disabled, userId, onSaved }: { profile: Profile | null; disabled: boolean; userId?: string; onSaved: () => void }) {
+  const [form, setForm] = useState<Partial<Profile>>(profile || {});
+  const [saving, setSaving] = useState(false);
+  useEffect(() => { setForm(profile || {}); }, [profile]);
+
+  const save = async () => {
+    if (!userId) return;
+    setSaving(true);
+    const payload = {
+      user_id: userId,
+      display_name: form.display_name || null,
+      employee_id: form.employee_id || null,
+      job_title: form.job_title || null,
+      department: form.department || null,
+      hire_date: form.hire_date || null,
+      phone: form.phone || null,
+      address: form.address || null,
+      emergency_contact_name: form.emergency_contact_name || null,
+      emergency_contact_phone: form.emergency_contact_phone || null,
+    };
+    const { error } = await supabase.from("employee_profiles").upsert(payload, { onConflict: "user_id" });
+    setSaving(false);
+    if (error) toast.error(error.message);
+    else { toast.success("Profile saved"); onSaved(); }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2"><Shield className="h-5 w-5 text-sky-400" /> Personal Information</CardTitle>
+        <CardDescription>{disabled ? "Sign in to edit your real profile." : "Update your contact info and emergency contact."}</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1"><Label>Full Name</Label><Input value={form.display_name || ""} disabled={disabled} maxLength={200} onChange={e => setForm({ ...form, display_name: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Employee ID</Label><Input value={form.employee_id || ""} disabled={disabled} maxLength={50} onChange={e => setForm({ ...form, employee_id: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Job Title</Label><Input value={form.job_title || ""} disabled={disabled} maxLength={200} onChange={e => setForm({ ...form, job_title: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Department</Label><Input value={form.department || ""} disabled={disabled} maxLength={200} onChange={e => setForm({ ...form, department: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Phone</Label><Input value={form.phone || ""} disabled={disabled} maxLength={50} onChange={e => setForm({ ...form, phone: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Hire Date</Label><Input type="date" value={form.hire_date || ""} disabled={disabled} onChange={e => setForm({ ...form, hire_date: e.target.value })} /></div>
+          <div className="space-y-1 md:col-span-2"><Label>Address</Label><Input value={form.address || ""} disabled={disabled} maxLength={500} onChange={e => setForm({ ...form, address: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Emergency Contact Name</Label><Input value={form.emergency_contact_name || ""} disabled={disabled} maxLength={200} onChange={e => setForm({ ...form, emergency_contact_name: e.target.value })} /></div>
+          <div className="space-y-1"><Label>Emergency Contact Phone</Label><Input value={form.emergency_contact_phone || ""} disabled={disabled} maxLength={50} onChange={e => setForm({ ...form, emergency_contact_phone: e.target.value })} /></div>
+        </div>
+        <Button onClick={save} disabled={disabled || saving}>{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save Changes"}</Button>
+      </CardContent>
+    </Card>
+  );
+}
+
+// =========================================================
+// Time Clock Tab
+// =========================================================
+function TimeClockTab({ shifts, onChanged, userId }: { shifts: TimeClock[]; onChanged: () => void; userId: string }) {
+  const openShift = shifts.find((s) => !s.clock_out_at);
+  const [now, setNow] = useState(Date.now());
+  const [busy, setBusy] = useState(false);
+  const [breakMin, setBreakMin] = useState("0");
+  const [notes, setNotes] = useState("");
+
+  useEffect(() => {
+    if (!openShift) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [openShift]);
+
+  const elapsed = openShift ? Math.max(0, now - new Date(openShift.clock_in_at).getTime()) : 0;
+  const hh = Math.floor(elapsed / 3600000);
+  const mm = Math.floor((elapsed % 3600000) / 60000);
+  const ss = Math.floor((elapsed % 60000) / 1000);
+
+  const clockIn = async () => {
+    setBusy(true);
+    const { error } = await supabase.from("employee_time_clock").insert({
+      user_id: userId,
+      clock_in_at: new Date().toISOString(),
+      break_minutes: 0,
+    });
+    setBusy(false);
+    if (error) toast.error(error.message);
+    else { toast.success("Clocked in"); onChanged(); }
+  };
+
+  const clockOut = async () => {
+    if (!openShift) return;
+    setBusy(true);
+    const { error } = await supabase.from("employee_time_clock").update({
+      clock_out_at: new Date().toISOString(),
+      break_minutes: Number(breakMin) || 0,
+      notes: notes || null,
+    }).eq("id", openShift.id);
+    setBusy(false);
+    if (error) toast.error(error.message);
+    else { toast.success("Clocked out"); setBreakMin("0"); setNotes(""); onChanged(); }
+  };
+
+  // Weekly totals
+  const weekStart = useMemo(() => {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - d.getDay()); return d;
+  }, []);
+  const weeklyMin = shifts.filter((s) => s.clock_out_at && new Date(s.clock_in_at) >= weekStart)
+    .reduce((acc, s) => {
+      const mins = (new Date(s.clock_out_at!).getTime() - new Date(s.clock_in_at).getTime()) / 60000 - Number(s.break_minutes || 0);
+      return acc + Math.max(0, mins);
+    }, 0);
+  const weeklyHours = Math.floor(weeklyMin / 60);
+  const weeklyRemMin = Math.round(weeklyMin % 60);
+
+  return (
+    <>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><Clock className="h-5 w-5 text-sky-400" /> Time Clock</CardTitle>
+          <CardDescription>Clock in when you start working. Hours sync to payroll & attendance.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {openShift ? (
+            <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <p className="text-sm text-muted-foreground">Currently clocked in since {new Date(openShift.clock_in_at).toLocaleTimeString()}</p>
+                  <p className="text-3xl font-mono font-bold text-emerald-500">
+                    {String(hh).padStart(2, "0")}:{String(mm).padStart(2, "0")}:{String(ss).padStart(2, "0")}
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div><Label>Break (min)</Label><Input type="number" min="0" value={breakMin} onChange={e => setBreakMin(e.target.value)} /></div>
+                <div><Label>Notes (optional)</Label><Input value={notes} onChange={e => setNotes(e.target.value)} maxLength={2000} /></div>
+              </div>
+              <Button onClick={clockOut} disabled={busy} className="gap-2 w-full sm:w-auto" variant="destructive">
+                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Square className="h-4 w-4" />} Clock Out
+              </Button>
+            </div>
+          ) : (
+            <Button onClick={clockIn} disabled={busy} size="lg" className="gap-2 w-full sm:w-auto">
+              {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <Play className="h-5 w-5" />} Clock In
+            </Button>
+          )}
+
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="p-3 rounded bg-muted/30">
+              <p className="text-xs text-muted-foreground">This week</p>
+              <p className="text-xl font-bold">{weeklyHours}h {weeklyRemMin}m</p>
+            </div>
+            <div className="p-3 rounded bg-muted/30">
+              <p className="text-xs text-muted-foreground">Recent shifts</p>
+              <p className="text-xl font-bold">{shifts.filter(s => s.clock_out_at).length}</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle className="text-lg">Recent Shifts</CardTitle></CardHeader>
+        <CardContent>
+          {shifts.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No shifts yet. Clock in to record your first shift.</p>
+          ) : (
+            <div className="space-y-2">
+              {shifts.map(s => {
+                const mins = s.clock_out_at ? (new Date(s.clock_out_at).getTime() - new Date(s.clock_in_at).getTime()) / 60000 - Number(s.break_minutes || 0) : 0;
+                const h = Math.floor(mins / 60); const m = Math.round(mins % 60);
+                return (
+                  <div key={s.id} className="flex items-center justify-between p-3 rounded bg-muted/30 gap-2 flex-wrap">
+                    <div>
+                      <p className="font-medium">{new Date(s.clock_in_at).toLocaleString()}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {s.clock_out_at ? `→ ${new Date(s.clock_out_at).toLocaleTimeString()} · ${h}h ${m}m` : "In progress"}
+                        {s.break_minutes ? ` · ${s.break_minutes}m break` : ""}
+                      </p>
+                    </div>
+                    <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_time_clock", s.id, onChanged)}>
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </>
   );
 }
