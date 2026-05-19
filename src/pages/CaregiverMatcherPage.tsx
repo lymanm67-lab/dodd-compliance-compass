@@ -99,7 +99,7 @@ export default function CaregiverMatcherPage() {
 
       <div className="grid gap-6 lg:grid-cols-[420px_1fr]">
         {/* ------------- LEFT: Open Shift Form ------------- */}
-        <Card variant="elevated">
+        <Card variant="feature">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <UserCheck className="h-5 w-5 text-primary" /> Open Shift
