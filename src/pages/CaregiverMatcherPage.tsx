@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Sparkles, MapPin, ShieldCheck, Clock, TrendingUp, AlertTriangle, CheckCircle2, Loader2, UserCheck, Star } from "lucide-react";
+import { Sparkles, MapPin, ShieldCheck, Clock, TrendingUp, AlertTriangle, CheckCircle2, Loader2, UserCheck, Star, Info, ChevronDown } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 
@@ -96,8 +97,10 @@ export default function CaregiverMatcherPage() {
         phase="operate"
         badge={<Badge variant="secondary" className="text-xs">{qualified.length} qualified · {disqualified.length} screened out</Badge>}
       />
+      <HowItWorks />
 
       <div className="grid gap-6 lg:grid-cols-[420px_1fr]">
+
         {/* ------------- LEFT: Open Shift Form ------------- */}
         <Card variant="feature">
           <CardHeader>
@@ -307,5 +310,68 @@ function ScoreBar({ icon: Icon, label, value, max, tip }: { icon: typeof MapPin;
       </TooltipTrigger>
       <TooltipContent><p className="text-xs">{tip}</p></TooltipContent>
     </Tooltip>
+  );
+}
+
+function HowItWorks() {
+  const [open, setOpen] = useState(false);
+  const steps = [
+    {
+      n: 1,
+      title: "Describe the open shift",
+      body: "Enter the client, address, start/end times, service line, and any required certifications or preferences. Click the pin to geocode the address so proximity can be scored.",
+    },
+    {
+      n: 2,
+      title: "We rank your caregivers instantly",
+      body: "Every available caregiver is scored 0–100 using a weighted model: Proximity 30, Certifications 25 (hard-fail if missing required), Availability 20 (hard-fail on conflict), Performance 15, Overtime risk 10.",
+    },
+    {
+      n: 3,
+      title: "Review the breakdown",
+      body: "Each card shows the score plus per-criterion bars and flags (e.g. 'Missing MUI cert', 'Pushes weekly hours past 40'). Disqualified staff are listed separately so nothing is hidden.",
+    },
+    {
+      n: 4,
+      title: "Assign the best match",
+      body: "Click Assign on the top pick. Today this fires a confirmation toast in demo mode. Once your staff_schedules table is wired up, the same button will write the shift assignment, notify the caregiver, and update the schedule in real time.",
+    },
+  ];
+  return (
+    <Collapsible open={open} onOpenChange={setOpen}>
+      <Card variant="feature">
+        <CollapsibleTrigger asChild>
+          <button className="w-full flex items-center justify-between p-4 text-left hover:bg-muted/30 transition rounded-lg">
+            <div className="flex items-center gap-2">
+              <Info className="h-4 w-4 text-primary" />
+              <span className="font-medium text-sm">How the AI Caregiver Matcher works (4 steps)</span>
+            </div>
+            <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
+          </button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <div className="px-4 pb-4 space-y-3">
+            <div className="grid gap-3 md:grid-cols-2">
+              {steps.map(s => (
+                <div key={s.n} className="flex gap-3 p-3 rounded-md bg-muted/40 border">
+                  <div className="shrink-0 h-7 w-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-semibold">
+                    {s.n}
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-sm font-medium">{s.title}</div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{s.body}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="text-xs text-muted-foreground rounded-md border border-dashed p-3 bg-background">
+              <strong className="text-foreground">Find it again:</strong> Sidebar → <em>Sustain</em> → <em>Operations</em> → <em>Scheduling</em> → <em>Open AI Caregiver Matcher</em>. Direct link: <code className="text-[11px]">/match</code>.
+              <br />
+              <strong className="text-foreground">Demo vs. live:</strong> The 12 caregivers shown are sample data. To go live, replace <code className="text-[11px]">DEMO_CAREGIVERS</code> with a query against your staff table (lat/lng, certs, weekly hours used, performance rating, availability windows) — the scoring engine works unchanged.
+            </div>
+          </div>
+        </CollapsibleContent>
+      </Card>
+    </Collapsible>
   );
 }
