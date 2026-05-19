@@ -56,6 +56,7 @@ interface LifecycleStep {
   icon: typeof ClipboardList;
   iconColor: string;
   overview: string;
+  checklist?: { title: string; detail: string }[];
   scenarios: string[];
   pitfalls: string[];
   links: StepLink[];
