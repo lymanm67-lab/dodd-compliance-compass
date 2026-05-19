@@ -9,6 +9,8 @@ import { IncidentStepContent, IncidentData } from "@/components/incident/Inciden
 import { IncidentReportActions, IncidentCompletionCard } from "@/components/incident/IncidentReportActions";
 import { useDemo } from "@/contexts/DemoContext";
 import { DEMO_INCIDENTS } from "@/hooks/useIncidentDemoData";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
+import { PDF_BRANDING, getPDFHeader, getPDFFooter, getPDFHeaderStyles } from "@/lib/pdfBranding";
 
 const WORKFLOW_STEPS = [
   { id: 1, title: "Ensure Safety First", shortTitle: "Safety" },
@@ -125,7 +127,76 @@ export function IncidentReportingWorkflow() {
   };
 
   const handleExport = () => {
-    toast.info("PDF export coming soon");
+    const esc = (s: string) =>
+      String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!)
+      );
+    const list = (items: string[]) =>
+      items.filter(Boolean).length
+        ? `<ul>${items.filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+        : `<p class="muted">—</p>`;
+    const categoryLabel = selectedMUI?.label || incidentData.category || "Uncategorized";
+
+    const html = `<!doctype html>
+<html><head><meta charset="utf-8" />
+<title>MUI Incident Report — ${esc(incidentData.date)}</title>
+<style>
+  @page { size: Letter; margin: 0.6in; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color:#1a1a1a; font-size: 11pt; }
+  h2 { color: ${PDF_BRANDING.primaryColor}; margin: 16px 0 6px; font-size: 12.5pt; border-bottom: 1px solid #e5e7eb; padding-bottom:4px; }
+  .meta-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 8px 0 12px; font-size: 10.5pt; }
+  .label { color:#555; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  .muted { color:#777; font-size: 10pt; }
+  .desc { white-space: pre-wrap; }
+  .badge { display:inline-block; padding: 2px 8px; border-radius: 999px; background:${PDF_BRANDING.primaryColor}; color:#fff; font-size: 9pt; }
+  .steps { font-size: 10pt; color:#374151; }
+  ${getPDFHeaderStyles()}
+</style></head>
+<body onload="window.focus()">
+  ${getPDFHeader("MUI Incident Report", categoryLabel)}
+
+  <div class="meta-grid">
+    <div><div class="label">Category</div><div><span class="badge">${esc(categoryLabel)}</span></div></div>
+    <div><div class="label">Date / Time</div><div>${esc(incidentData.date)} &nbsp; ${esc(incidentData.time)}</div></div>
+    <div><div class="label">Reported To</div><div>${esc(incidentData.reportedTo) || "—"}</div></div>
+    <div><div class="label">Steps Completed</div><div class="steps">${completedSteps.length} of ${WORKFLOW_STEPS.length}</div></div>
+  </div>
+
+  <h2>Location(s)</h2>
+  ${list(incidentData.locations)}
+
+  <h2>Individual(s) Involved</h2>
+  ${list(incidentData.individuals)}
+
+  <h2>Staff Involved</h2>
+  ${list(incidentData.staffInvolved)}
+
+  <h2>Description of Incident</h2>
+  <p class="desc">${esc(incidentData.description) || '<span class="muted">No description provided.</span>'}</p>
+
+  <h2>Immediate Actions Taken</h2>
+  <p class="desc">${esc(incidentData.immediateActions) || '<span class="muted">None recorded.</span>'}</p>
+
+  <h2>Witnesses</h2>
+  <p class="desc">${esc(incidentData.witnesses) || '<span class="muted">None recorded.</span>'}</p>
+
+  <h2>Workflow Steps</h2>
+  <ul class="steps">
+    ${WORKFLOW_STEPS.map(
+      (s) =>
+        `<li>${completedSteps.includes(s.id) ? "✓" : "○"} <strong>${esc(s.title)}</strong></li>`
+    ).join("")}
+  </ul>
+
+  ${getPDFFooter()}
+</body></html>`;
+
+    openPrintableContent(html, {
+      title: `Incident Report - ${incidentData.date}`,
+      onError: (e) => toast.error(e),
+    });
+    toast.success("Opening print dialog — choose 'Save as PDF'.");
   };
 
   const handleStartNew = () => {

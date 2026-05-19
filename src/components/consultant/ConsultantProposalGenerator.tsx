@@ -27,6 +27,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { ProposalTemplateSelector } from "./ProposalTemplateSelector";
 import { ProposalTemplate } from "@/lib/proposalTemplates";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
+import { PDF_BRANDING, getPDFHeader, getPDFFooter, getPDFHeaderStyles } from "@/lib/pdfBranding";
 
 interface LineItem {
   id: string;
@@ -152,7 +154,104 @@ export function ConsultantProposalGenerator() {
   };
 
   const handleDownloadPDF = () => {
-    toast.info("PDF export coming soon!");
+    const esc = (s: string) =>
+      String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!)
+      );
+    const lineRows = proposal.lineItems
+      .map(
+        (li) => `
+          <tr>
+            <td>
+              <div class="svc">${esc(li.service || "Unnamed Service")}</div>
+              ${li.description ? `<div class="desc">${esc(li.description)}</div>` : ""}
+            </td>
+            <td class="type">${
+              li.type === "monthly" ? "Monthly" : li.type === "per-assessment" ? "Per Use" : "One-time"
+            }</td>
+            <td class="price">$${Number(li.price || 0).toLocaleString()}</td>
+          </tr>`
+      )
+      .join("");
+
+    const html = `<!doctype html>
+<html><head><meta charset="utf-8" />
+<title>Proposal — ${esc(proposal.clientCompany || proposal.clientName || "Client")}</title>
+<style>
+  @page { size: Letter; margin: 0.6in; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color:#1a1a1a; font-size: 11pt; }
+  h2 { color: ${PDF_BRANDING.primaryColor}; margin: 18px 0 6px; font-size: 13pt; }
+  .meta { color:#555; font-size: 10pt; margin-bottom: 12px; }
+  table { width:100%; border-collapse: collapse; margin: 6px 0 14px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  th { background:#f3f4f6; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .03em; color:#374151; }
+  td.price, th.price { text-align:right; white-space: nowrap; }
+  td.type { white-space: nowrap; color:#374151; }
+  .svc { font-weight: 600; }
+  .desc { color:#555; font-size: 9.5pt; margin-top: 2px; }
+  .totals { background:#f8fafc; border:1px solid #e5e7eb; border-radius: 6px; padding: 12px 14px; }
+  .totals .row { display:flex; justify-content: space-between; padding: 3px 0; }
+  .totals .grand { border-top: 1px solid #e5e7eb; margin-top: 6px; padding-top: 8px; font-weight: 700; color:${PDF_BRANDING.primaryColor}; }
+  .terms { font-size: 10pt; color:#374151; margin-top: 10px; }
+  .notes { white-space: pre-wrap; }
+  ${getPDFHeaderStyles()}
+  @media print { .no-print { display:none } }
+</style></head>
+<body onload="window.focus()">
+  ${getPDFHeader("Consulting Proposal", proposal.projectTitle || "HCBS Compliance Consulting Engagement")}
+  <div class="meta">
+    <strong>Prepared for:</strong> ${esc(proposal.clientName || "[Client]")}${
+      proposal.clientCompany ? ` &middot; ${esc(proposal.clientCompany)}` : ""
+    }<br/>
+    ${proposal.clientEmail ? `<strong>Email:</strong> ${esc(proposal.clientEmail)}<br/>` : ""}
+    <strong>Start:</strong> ${esc(proposal.startDate || "TBD")} &nbsp; <strong>Duration:</strong> ${esc(
+      proposal.duration.replace("-", " ")
+    )}
+  </div>
+
+  ${
+    proposal.executiveSummary
+      ? `<h2>Executive Summary</h2><p>${esc(proposal.executiveSummary).replace(/\n/g, "<br/>")}</p>`
+      : ""
+  }
+
+  <h2>Scope of Services</h2>
+  <table>
+    <thead><tr><th>Service</th><th>Type</th><th class="price">Price</th></tr></thead>
+    <tbody>${lineRows}</tbody>
+  </table>
+
+  <h2>Investment Summary</h2>
+  <div class="totals">
+    <div class="row"><span>One-time Fees</span><span>$${totalFixed.toLocaleString()}</span></div>
+    <div class="row"><span>Monthly Recurring</span><span>$${totalMonthly.toLocaleString()}/mo</span></div>
+    ${
+      totalPerAssessment > 0
+        ? `<div class="row"><span>Per-Use Fees</span><span>$${totalPerAssessment.toLocaleString()}/each</span></div>`
+        : ""
+    }
+    <div class="row grand"><span>12-Month Engagement Total</span><span>$${(
+      totalFixed +
+      totalMonthly * 12
+    ).toLocaleString()}</span></div>
+  </div>
+
+  <h2>Terms</h2>
+  <div class="terms">
+    <div><strong>Payment Terms:</strong> ${esc(
+      proposal.paymentTerms.replace("-", " ").replace("net", "Net")
+    )}</div>
+    ${proposal.notes ? `<div style="margin-top:6px"><strong>Notes:</strong> <span class="notes">${esc(proposal.notes)}</span></div>` : ""}
+  </div>
+
+  ${getPDFFooter()}
+</body></html>`;
+
+    openPrintableContent(html, {
+      title: `Proposal - ${proposal.clientCompany || proposal.clientName || "Client"}`,
+      onError: (e) => toast.error(e),
+    });
+    toast.success("Opening print dialog — choose 'Save as PDF'.");
   };
 
   const handleSendProposal = () => {
