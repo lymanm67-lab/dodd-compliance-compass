@@ -651,6 +651,10 @@ export default function MUIReportingPage() {
               <span className="sm:hidden">Steps</span>
               <span className="hidden sm:inline">Investigation Steps</span>
             </TabsTrigger>
+            <TabsTrigger value="annual" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+              <span className="sm:hidden">Annual</span>
+              <span className="hidden sm:inline">Annual Analysis</span>
+            </TabsTrigger>
             <TabsTrigger value="resources" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
               Resources
             </TabsTrigger>
