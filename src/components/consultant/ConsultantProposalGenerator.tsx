@@ -27,6 +27,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import { ProposalTemplateSelector } from "./ProposalTemplateSelector";
 import { ProposalTemplate } from "@/lib/proposalTemplates";
+import { openPrintableContent } from "@/lib/pdfExportUtils";
+import { PDF_BRANDING, getPDFHeader, getPDFFooter, getPDFHeaderStyles } from "@/lib/pdfBranding";
 
 interface LineItem {
   id: string;
