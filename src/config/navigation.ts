@@ -164,10 +164,11 @@ export const navCategories: NavCategory[] = [
       { href: "/digital-labor", label: "2.3 Audit Specialist", icon: Bot, iconColor: "text-violet-500", tier: "professional", group: "Compliance" },
       { href: "/site-prep", label: "2.4 Site Prep", icon: ClipboardCheck, iconColor: "text-amber-400", tier: "professional", group: "Compliance" },
       { href: "/mock-audit", label: "2.5 Mock Audit & Snapshot", icon: Gauge, iconColor: "text-emerald-500", group: "Compliance" },
-      { href: "/mui-reporting", label: "2.6 MUI / UI Reporting", icon: AlertTriangle, iconColor: "text-orange-500", group: "Compliance" },
-      { href: "/incident-reporting", label: "2.7 MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-400", group: "Compliance" },
-      { href: "/poc-helper", label: "2.8 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Compliance" },
-      { href: "/evidence", label: "2.9 Evidence Library", icon: ShieldCheck, iconColor: "text-violet-500", group: "Compliance" },
+      { href: "/reporting-calendar", label: "2.6 Reporting Calendar", icon: Calendar, iconColor: "text-emerald-400", group: "Compliance" },
+      { href: "/mui-reporting", label: "2.7 MUI / UI Reporting", icon: AlertTriangle, iconColor: "text-orange-500", group: "Compliance" },
+      { href: "/incident-reporting", label: "2.8 MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-400", group: "Compliance" },
+      { href: "/poc-helper", label: "2.9 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Compliance" },
+      { href: "/evidence", label: "2.10 Evidence Library", icon: ShieldCheck, iconColor: "text-violet-500", group: "Compliance" },
 
       // 3. Finance
       { href: "/billing", label: "3.1 Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Finance" },

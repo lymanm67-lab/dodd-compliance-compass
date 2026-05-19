@@ -180,6 +180,7 @@ const SuccessionPlanningPage = lazy(() => import("./pages/SuccessionPlanningPage
 const BillableServicesPage = lazy(() => import("./pages/BillableServicesPage"));
 const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
 const MUIReportingPage = lazy(() => import("./pages/MUIReportingPage"));
+const ReportingCalendarPage = lazy(() => import("./pages/ReportingCalendarPage"));
 const IncidentReportingPage = lazy(() => import("./pages/IncidentReportingPage"));
 const WaiverComparisonPage = lazy(() => import("./pages/WaiverComparisonPage"));
 const LifeCoursePage = lazy(() => import("./pages/LifeCoursePage"));
@@ -484,6 +485,7 @@ function AnimatedRoutes() {
                 <Route path="/operations/forms" element={<OperationsFormsHubPage />} />
                 <Route path="/operations/forms/log" element={<OperationsFormsLogPage />} />
                 <Route path="/mui-reporting" element={<MUIReportingPage />} />
+                <Route path="/reporting-calendar" element={<ReportingCalendarPage />} />
                 <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
                 <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
                 <Route path="/compliance" element={<ComplianceHubPage />} />
