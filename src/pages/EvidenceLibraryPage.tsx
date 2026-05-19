@@ -240,7 +240,10 @@ export default function EvidenceLibraryPage() {
         }
       />
 
+      <EvidenceOverviewSection />
+
       <Tabs defaultValue="sources" className="mt-6">
+
         <TabsList>
           <TabsTrigger value="sources">
             <Plug className="h-4 w-4 mr-2" /> Sources ({sources.length})
