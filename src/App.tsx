@@ -117,6 +117,12 @@ const DemoTrainingPage = lazy(() => import("./pages/DemoTrainingPage"));
 const DayInTheLifeDemoPage = lazy(() => import("./pages/DayInTheLifeDemoPage"));
 const HowToUseFocusOSDemoPage = lazy(() => import("./pages/HowToUseFocusOSDemoPage"));
 const HiringLifecycleDemoPage = lazy(() => import("./pages/HiringLifecycleDemoPage"));
+const NMTDriverDemoPage = lazy(() => import("./pages/NMTDriverDemoPage"));
+const DSPDemoPage = lazy(() => import("./pages/DSPDemoPage"));
+const QIDPDemoPage = lazy(() => import("./pages/QIDPDemoPage"));
+const QADemoPage = lazy(() => import("./pages/QADemoPage"));
+const SchedulerDemoPage = lazy(() => import("./pages/SchedulerDemoPage"));
+const BillingDemoPage = lazy(() => import("./pages/BillingDemoPage"));
 const DemosHubPage = lazy(() => import("./pages/DemosHubPage"));
 const RoleWalkthroughsHubPage = lazy(() => import("./pages/RoleWalkthroughsHubPage"));
 const RoleWalkthroughPage = lazy(() => import("./pages/RoleWalkthroughPage"));
@@ -466,6 +472,12 @@ function AnimatedRoutes() {
                 <Route path="/demo/day-in-the-life" element={<DayInTheLifeDemoPage />} />
                 <Route path="/demo/how-to-use-focusos" element={<HowToUseFocusOSDemoPage />} />
                 <Route path="/demo/hiring-lifecycle" element={<HiringLifecycleDemoPage />} />
+                <Route path="/demo/nmt-driver" element={<NMTDriverDemoPage />} />
+                <Route path="/demo/dsp" element={<DSPDemoPage />} />
+                <Route path="/demo/qidp" element={<QIDPDemoPage />} />
+                <Route path="/demo/qa-lead" element={<QADemoPage />} />
+                <Route path="/demo/scheduler" element={<SchedulerDemoPage />} />
+                <Route path="/demo/billing" element={<BillingDemoPage />} />
                 <Route path="/dodd-changes" element={<DODDChangesPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
