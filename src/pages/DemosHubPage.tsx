@@ -125,7 +125,7 @@ export default function DemosHubPage() {
     <>
       <Helmet>
         <title>FocusOS Interactive Demos — See It in Action</title>
-        <meta name="description" content="Three cinematic demos of FocusOS for DODD agency owners: a day in the life, the daily power-user tour, and the complete DSP hiring lifecycle." />
+        <meta name="description" content="Nine cinematic demos of FocusOS for DODD agency owners — day-in-the-life, power-user tour, hiring lifecycle, and six role-specific walkthroughs (NMT, DSP, QIDP, QA, Scheduler, Billing)." />
       </Helmet>
 
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
@@ -138,11 +138,11 @@ export default function DemosHubPage() {
               See FocusOS in Action
             </h1>
             <p className="mt-4 text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">
-              Three narrated walkthroughs starring Sarah — pick the one that fits your audience.
+              Nine narrated walkthroughs — pick by audience or by role.
             </p>
           </div>
 
-          <div className="grid gap-6 md:gap-8 md:grid-cols-3">
+          <div className="grid gap-6 md:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {DEMOS.map((demo, i) => (
               <motion.div
                 key={demo.id}
