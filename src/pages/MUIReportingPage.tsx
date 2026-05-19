@@ -33,6 +33,8 @@ import {
   FlaskConical,
   RefreshCw,
   TrendingUp,
+  ChevronDown,
+  ChevronUp,
   X
 
 } from "lucide-react";
