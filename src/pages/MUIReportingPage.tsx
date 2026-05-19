@@ -32,7 +32,9 @@ import {
   Info,
   FlaskConical,
   RefreshCw,
+  TrendingUp,
   X
+
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
