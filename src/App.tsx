@@ -518,6 +518,8 @@ function AnimatedRoutes() {
                 <Route path="/white-label" element={<WhiteLabelPage />} />
                 <Route path="/digital-labor" element={<DigitalLaborPage />} />
                 <Route path="/scheduling" element={<SchedulingPage />} />
+                <Route path="/match" element={<CaregiverMatcherPage />} />
+                <Route path="/caregiver-matcher" element={<CaregiverMatcherPage />} />
                 <Route path="/multi-location" element={<MultiLocationPage />} />
                 <Route path="/report-builder" element={<ReportBuilderPage />} />
                 <Route path="/referral-management" element={<ReferralManagementPage />} />
