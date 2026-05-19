@@ -4482,6 +4482,258 @@ export type Database = {
         }
         Relationships: []
       }
+      employee_benefits: {
+        Row: {
+          coverage_end: string | null
+          coverage_start: string | null
+          created_at: string
+          id: string
+          monthly_cost: number
+          notes: string | null
+          plan_name: string
+          plan_type: string
+          provider: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          coverage_end?: string | null
+          coverage_start?: string | null
+          created_at?: string
+          id?: string
+          monthly_cost?: number
+          notes?: string | null
+          plan_name: string
+          plan_type: string
+          provider?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          coverage_end?: string | null
+          coverage_start?: string | null
+          created_at?: string
+          id?: string
+          monthly_cost?: number
+          notes?: string | null
+          plan_name?: string
+          plan_type?: string
+          provider?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      employee_pay_stubs: {
+        Row: {
+          created_at: string
+          deductions: Json
+          gross_amount: number
+          id: string
+          net_amount: number
+          notes: string | null
+          paid_date: string | null
+          pdf_url: string | null
+          period_end: string
+          period_start: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          deductions?: Json
+          gross_amount?: number
+          id?: string
+          net_amount?: number
+          notes?: string | null
+          paid_date?: string | null
+          pdf_url?: string | null
+          period_end: string
+          period_start: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          deductions?: Json
+          gross_amount?: number
+          id?: string
+          net_amount?: number
+          notes?: string | null
+          paid_date?: string | null
+          pdf_url?: string | null
+          period_end?: string
+          period_start?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      employee_profiles: {
+        Row: {
+          address: string | null
+          created_at: string
+          department: string | null
+          display_name: string | null
+          emergency_contact_name: string | null
+          emergency_contact_phone: string | null
+          employee_id: string | null
+          hire_date: string | null
+          id: string
+          job_title: string | null
+          phone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          department?: string | null
+          display_name?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          employee_id?: string | null
+          hire_date?: string | null
+          id?: string
+          job_title?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          department?: string | null
+          display_name?: string | null
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          employee_id?: string | null
+          hire_date?: string | null
+          id?: string
+          job_title?: string | null
+          phone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      employee_pto_balances: {
+        Row: {
+          accrual_rate: number | null
+          available_hours: number
+          created_at: string
+          id: string
+          pto_type: string
+          total_hours: number
+          updated_at: string
+          used_hours: number
+          user_id: string
+        }
+        Insert: {
+          accrual_rate?: number | null
+          available_hours?: number
+          created_at?: string
+          id?: string
+          pto_type: string
+          total_hours?: number
+          updated_at?: string
+          used_hours?: number
+          user_id: string
+        }
+        Update: {
+          accrual_rate?: number | null
+          available_hours?: number
+          created_at?: string
+          id?: string
+          pto_type?: string
+          total_hours?: number
+          updated_at?: string
+          used_hours?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      employee_pto_requests: {
+        Row: {
+          approver_note: string | null
+          created_at: string
+          end_date: string
+          hours: number
+          id: string
+          pto_type: string
+          reason: string | null
+          start_date: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          approver_note?: string | null
+          created_at?: string
+          end_date: string
+          hours?: number
+          id?: string
+          pto_type: string
+          reason?: string | null
+          start_date: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          approver_note?: string | null
+          created_at?: string
+          end_date?: string
+          hours?: number
+          id?: string
+          pto_type?: string
+          reason?: string | null
+          start_date?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      employee_time_clock: {
+        Row: {
+          break_minutes: number
+          clock_in_at: string
+          clock_out_at: string | null
+          created_at: string
+          id: string
+          location: string | null
+          notes: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          break_minutes?: number
+          clock_in_at: string
+          clock_out_at?: string | null
+          created_at?: string
+          id?: string
+          location?: string | null
+          notes?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          break_minutes?: number
+          clock_in_at?: string
+          clock_out_at?: string | null
+          created_at?: string
+          id?: string
+          location?: string | null
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       evaluated_ideas: {
         Row: {
           created_at: string

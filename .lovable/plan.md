@@ -1,79 +1,46 @@
-## Goal
+# Employee Self-Service → Real Data
 
-Replace the single "Reserve coaching" / app-only buttons with a 2-stage flow:
+## Outcome
+Logged-in employees can view and edit their own pay stubs, PTO, benefits, personal info, and time clock entries. Demo data still shows for signed-out previews.
 
-1. **Pricing card** — for each tier, two buttons: **Get App only** and **Get App + Year of Coaching**. Clicking sends the user to a new `/checkout` page with the tier + bundle type preselected.
-2. **/checkout page** — confirms tier and bundle type, then lets the user pick **billing cadence**: Quarterly (recurring) or Annual paid upfront with financing (Affirm / Klarna / Afterpay). Clicking "Continue to payment" launches the right Stripe Checkout session.
+## Database (1 migration, 6 new tables)
 
-## Checkout page behavior
+All tables use `user_id uuid NOT NULL` scoped to `auth.users(id)`, RLS enabled, self-only read/write policies (`auth.uid() = user_id`), validation triggers for length limits, `updated_at` triggers.
 
-Header shows tier name, what's included (App only OR App + Year of Coaching), and a toggle between the two if the user wants to switch on the page.
+| Table | Key fields |
+|-------|------------|
+| `employee_profiles` | display_name, employee_id, job_title, department, hire_date, phone, address, emergency_contact_name, emergency_contact_phone |
+| `employee_pay_stubs` | period_start, period_end, paid_date, gross_amount, net_amount, deductions jsonb, pdf_url |
+| `employee_pto_balances` | pto_type (vacation/sick/personal), available_hours, used_hours, total_hours, accrual_rate |
+| `employee_pto_requests` | pto_type, start_date, end_date, hours, reason, status (pending/approved/denied), approver_note |
+| `employee_benefits` | plan_type (health/dental/vision/401k/life), plan_name, provider, monthly_cost, coverage_start, status |
+| `employee_time_clock` | clock_in_at, clock_out_at, break_minutes, total_minutes (generated), notes, location |
 
-Two cadence cards:
+## Frontend (`src/pages/EmployeePortalPage.tsx` + 5 new dialog components)
 
-- **Quarterly** — "$X / quarter, billed every 3 months. Cancel anytime." → Stripe Checkout in `subscription` mode using the existing quarterly recurring price.
-- **Annual (pay over time)** — "$Y / year. Split into 4 interest-free payments or finance over months with Affirm / Klarna / Afterpay." Shows discounted annual total (~10% off paying upfront vs. 4× quarterly). → Stripe Checkout in `payment` mode (one-time charge) with `payment_method_types: ['card','affirm','klarna','afterpay_clearpay']`, granting 12 months of access.
+1. **Auth gate**: if not signed in → keep demo banner + sample data (current behavior). If signed in → load real rows via `useDataFetch`, show empty states with "Add your first ___" CTAs.
+2. **New "Time Clock" tab** (5th tab) — big Clock In/Out button with live elapsed timer; today's hours; last 7 shifts.
+3. **Dialogs** (Zod-validated forms, sonner toasts):
+   - `AddPersonalInfoDialog` — first time setup + edit
+   - `RequestPtoDialog` — wires existing UI to insert real row
+   - `AddBenefitDialog` — enroll/edit plan
+   - `LogPayStubDialog` — manual entry (until payroll auto-sync)
+   - Clock In/Out inline (no dialog)
+4. **Top stat cards** recompute from live data (YTD earnings = sum gross; PTO Balance = available hours; Next Pay Date = next period_end; Benefits Cost = sum monthly_cost).
 
-Stripe BNPL methods only work on one-time `payment` sessions, so the annual option must be a one-time charge, not a recurring subscription. Access expiry is tracked via subscription metadata `access_until = now + 12 months` written on success.
+## Files
+- 1 migration (tables + RLS + triggers)
+- `src/pages/EmployeePortalPage.tsx` (rewrite tabs/data)
+- `src/components/employee-portal/AddPersonalInfoDialog.tsx`
+- `src/components/employee-portal/RequestPtoDialog.tsx`
+- `src/components/employee-portal/AddBenefitDialog.tsx`
+- `src/components/employee-portal/LogPayStubDialog.tsx`
+- `src/components/employee-portal/TimeClockTab.tsx`
 
-## Prices to create in Stripe (live)
+## Out of scope (next iteration)
+- HR/admin view of other employees' records
+- Auto-sync from QuickBooks/Gusto into `employee_pay_stubs`
+- Approver workflow for PTO requests (status stays editable by employee for now)
+- Geofenced clock-in / EVV integration
 
-Quarterly recurring (already exist):
-- App-only: existing per-tier `priceId` in `SUBSCRIPTION_TIERS`
-- Bundle: existing `BUNDLE_PRICE_ID` in `PlanComparisonGrid.tsx`
-
-Annual one-time (NEW, ~10% off paying upfront vs 4× quarterly):
-
-| Tier | App-only annual | Bundle annual |
-|---|---|---|
-| Starter | $1,609 (existing recurring → recreate as one-time) | ~$7,189 (10% off $7,988) |
-| Professional | $3,769 (existing recurring → recreate as one-time) | ~$9,709 (10% off $10,788) |
-| Agency | $5,283 (existing recurring → recreate as one-time) | ~$15,109 (10% off $16,788) |
-| Enterprise | $9,061 (existing recurring → recreate as one-time) | ~$22,500 (10% off $25,000) |
-
-All 8 new prices created as `type: one_time` on the existing products. Existing recurring annual prices stay untouched but are unused by the new flow.
-
-## Code changes
-
-```text
-src/pages/PricingPage.tsx
-  └─ unchanged
-
-src/components/pricing/PlanComparisonGrid.tsx
-  ├─ replace single "Reserve coaching" button with two buttons:
-  │    [Get App only] [Get App + Year of Coaching]
-  └─ both navigate to /checkout?tier={tier}&bundle={app|coaching}
-
-src/pages/CheckoutPage.tsx                              (NEW)
-  ├─ reads ?tier= and ?bundle= from query
-  ├─ shows tier summary + bundle toggle
-  ├─ two cadence cards: Quarterly / Annual-financed
-  └─ on Continue → invokes create-checkout edge fn
-
-src/App.tsx
-  └─ add <Route path="/checkout" element={<CheckoutPage />} />
-
-src/config/checkoutPrices.ts                            (NEW)
-  └─ centralised map: { tier, bundle, cadence } → { priceId, mode }
-
-supabase/functions/create-checkout/index.ts
-  ├─ accept new request fields: { priceId, mode }
-  ├─ when mode === "payment": create one-time session with
-  │   payment_method_types: ['card','affirm','klarna','afterpay_clearpay']
-  │   metadata.access_until = ISO date 12 months from now
-  └─ when mode === "subscription": existing recurring flow
-```
-
-The hook `useSubscription.createCheckout` gets a second arg shape `{ priceId, mode }` (backwards compatible).
-
-## Open items I'll need to action during build
-
-1. Use `stripe_api_execute` to create the 8 new one-time prices on existing products.
-2. Confirm Affirm/Klarna/Afterpay are enabled on the Stripe account (in live mode). If any aren't, checkout will reject those `payment_method_types`. I'll surface a clear error and fall back to card-only if not enabled.
-3. Update `check-subscription` to also recognise one-time annual payments via `customer.charges` + metadata `access_until` (so annual buyers show as subscribed for 12 months). This keeps existing recurring users unaffected.
-
-## Out of scope
-
-- Refund/proration logic if a user upgrades mid-annual term — keep manual for now.
-- Changing the recommender / 4-tier grid layout.
-- Coaching delivery automation — bundle still creates the coaching customer record the same way the current "Reserve coaching" path did.
+Approve to proceed — I'll run the migration first, then wire the UI.
