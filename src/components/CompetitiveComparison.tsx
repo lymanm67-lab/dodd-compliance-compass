@@ -135,46 +135,58 @@ const renderValue = (value: boolean | string) => {
   return <span className="text-xs text-muted-foreground">{value}</span>;
 };
 
+// Compute "features fully met" per column from the actual comparison data.
+// Strings like "Manual", "Limited", "Coming Soon", or price strings do NOT count.
+const countFullyMet = (key: keyof Omit<ComparisonFeature, "feature">) =>
+  comparisonData.filter((r) => r[key] === true).length;
+
+const totalScorable = comparisonData.length - 1; // exclude the "Cost (Monthly)" row
+
 export function CompetitiveComparison() {
+  const focusOSMet = countFullyMet("focusOS");
+  const enterpriseMet = countFullyMet("enterprisePlatforms");
+  const regionalMet = countFullyMet("regionalSoftware");
+  const consultantMet = countFullyMet("traditionalConsultants");
+
   const rankings = [
     {
       rank: 1,
       title: "FocusOS",
-      score: "99/100",
+      score: `${focusOSMet}/${totalScorable}`,
       icon: Trophy,
       color: "text-accent",
       bgColor: "bg-accent/10",
-      description: "Complete Ohio DODD compliance platform with AI-powered tools",
+      description: "Ohio DODD-focused compliance platform with AI-assisted tools. EVV on roadmap.",
       features: ["24/7 AI Coach", "Self-Service Mock Audit", "Automated POC"],
     },
     {
       rank: 2,
       title: "Enterprise I/DD Platforms",
-      score: "65/100",
+      score: `${enterpriseMet}/${totalScorable}`,
       icon: Zap,
       color: "text-blue-500",
       bgColor: "bg-blue-500/10",
-      description: "Generic platforms, not Ohio-specific, expensive",
+      description: "Broad national platforms, generally not Ohio-specific; strong EVV/billing.",
       features: ["EVV", "Billing", "EHR"],
     },
     {
       rank: 3,
       title: "Regional Software",
-      score: "58/100",
+      score: `${regionalMet}/${totalScorable}`,
       icon: Shield,
       color: "text-secondary-foreground",
       bgColor: "bg-secondary/10",
-      description: "Ohio-focused but limited compliance tools",
+      description: "Ohio-focused, primarily billing & documentation.",
       features: ["Billing", "Documentation"],
     },
     {
       rank: 4,
       title: "Traditional Consulting",
-      score: "45/100",
+      score: `${consultantMet}/${totalScorable}`,
       icon: Clock,
       color: "text-muted-foreground",
       bgColor: "bg-muted/30",
-      description: "Expert guidance but no daily tools, very expensive",
+      description: "Human expertise without a daily software layer.",
       features: ["Human expertise"],
     },
   ];
@@ -194,7 +206,11 @@ export function CompetitiveComparison() {
             How Does <span className="text-primary">FocusOS</span> Compare?
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            See why Ohio DODD agencies choose FocusOS over traditional solutions
+            See why Ohio DODD agencies choose FocusOS over traditional solutions.
+          </p>
+          <p className="text-xs text-muted-foreground/80 mt-3 max-w-2xl mx-auto">
+            Scores reflect features fully met out of {totalScorable} tracked capabilities (cost row excluded).
+            Competitor categories are generalized; individual vendors may vary. Updated {new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })}.
           </p>
         </motion.div>
 
