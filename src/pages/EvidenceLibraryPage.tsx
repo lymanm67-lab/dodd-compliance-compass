@@ -762,3 +762,57 @@ function EvidenceOverviewSection() {
     </Card>
   );
 }
+
+function ExamplesScenariosSection() {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="rounded-lg border bg-background p-4 space-y-3">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between gap-2 text-left"
+        aria-expanded={open}
+      >
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-4 w-4 text-primary" />
+          <p className="font-semibold text-sm text-foreground">Examples &amp; scenarios</p>
+        </div>
+        {open ? (
+          <ChevronUp className="h-4 w-4 text-muted-foreground" />
+        ) : (
+          <ChevronDown className="h-4 w-4 text-muted-foreground" />
+        )}
+      </button>
+
+      {open && (
+        <>
+          <p className="text-xs text-muted-foreground">
+            Real moments where the Evidence Library saves hours — or saves a citation.
+          </p>
+          <div className="grid gap-3 md:grid-cols-2">
+            {EVIDENCE_SCENARIOS.map((sc) => (
+              <div key={sc.title} className="rounded-md border bg-muted/20 p-3 space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className={`flex h-7 w-7 items-center justify-center rounded-full ${sc.iconBg}`}>
+                    <sc.icon className={`h-4 w-4 ${sc.iconColor}`} />
+                  </span>
+                  <p className="text-sm font-semibold text-foreground">{sc.title}</p>
+                </div>
+                <div className="text-xs space-y-1.5">
+                  <p><span className="font-medium text-foreground">Scenario:</span> <span className="text-muted-foreground">{sc.scenario}</span></p>
+                  <p><span className="font-medium text-foreground">Without the Library:</span> <span className="text-muted-foreground">{sc.without}</span></p>
+                  <p><span className="font-medium text-emerald-700 dark:text-emerald-400">With the Library:</span> <span className="text-muted-foreground">{sc.with}</span></p>
+                  <div className="flex flex-wrap gap-1 pt-1">
+                    {sc.tags.map((t) => (
+                      <Badge key={t} variant="outline" className="text-[10px]">{t}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
