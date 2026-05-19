@@ -33,6 +33,8 @@ import {
   FlaskConical,
   RefreshCw,
   TrendingUp,
+  ChevronDown,
+  ChevronUp,
   X
 
 } from "lucide-react";
@@ -432,6 +434,7 @@ const QUICK_CONTACTS = [
 
 export default function MUIReportingPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [annualCoreOpen, setAnnualCoreOpen] = useState(false);
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
 
   const getSeverityColor = (severity: string) => {
@@ -887,31 +890,120 @@ export default function MUIReportingPage() {
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary" />
-                  Four core sections of the annual report
-                </CardTitle>
-                <CardDescription>Required content per OAC 5123-17-02 and DODD MUI/UI reporting guidance.</CardDescription>
+              <CardHeader className="pb-3">
+                <button
+                  type="button"
+                  onClick={() => setAnnualCoreOpen((v) => !v)}
+                  aria-expanded={annualCoreOpen}
+                  className="flex w-full items-start justify-between gap-3 text-left"
+                >
+                  <div>
+                    <CardTitle className="flex items-center gap-2">
+                      <FileText className="h-5 w-5 text-primary" />
+                      Four core sections of the annual report
+                    </CardTitle>
+                    <CardDescription className="mt-1">
+                      Required content per OAC 5123-17-02 and DODD MUI/UI reporting guidance. Tap to {annualCoreOpen ? "collapse" : "expand"} sections + a walkthrough demo.
+                    </CardDescription>
+                  </div>
+                  {annualCoreOpen ? (
+                    <ChevronUp className="h-5 w-5 shrink-0 text-muted-foreground mt-1" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground mt-1" />
+                  )}
+                </button>
               </CardHeader>
-              <CardContent>
-                <ol className="space-y-3 text-sm">
-                  {[
-                    { t: "Trends and Patterns", d: "Look for common themes in the types of incidents, locations/sites, individuals involved, staff involved, shift, day of week, and times of day. Compare current year to prior years." },
-                    { t: "Systemic Issues", d: "Identify system-wide problems that may be contributing to incidents — staffing levels, training gaps, communication breakdowns, medication systems, environmental hazards, or BSP fidelity." },
-                    { t: "Corrective Actions", d: "Document the actions your agency has taken or plans to take to address the identified issues and prevent recurrence. Each action should have an owner and a due date." },
-                    { t: "Effectiveness of Actions", d: "Evaluate whether previous corrective actions have actually reduced incidents. Tie this year's data back to last year's prevention plan." },
-                  ].map((item, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">{i + 1}</span>
-                      <div>
-                        <p className="font-medium text-foreground">{item.t}</p>
-                        <p className="text-muted-foreground mt-0.5">{item.d}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </CardContent>
+              {annualCoreOpen && (
+                <CardContent className="space-y-6">
+                  <ol className="space-y-3 text-sm">
+                    {[
+                      { t: "Trends and Patterns", d: "Look for common themes in the types of incidents, locations/sites, individuals involved, staff involved, shift, day of week, and times of day. Compare current year to prior years." },
+                      { t: "Systemic Issues", d: "Identify system-wide problems that may be contributing to incidents — staffing levels, training gaps, communication breakdowns, medication systems, environmental hazards, or BSP fidelity." },
+                      { t: "Corrective Actions", d: "Document the actions your agency has taken or plans to take to address the identified issues and prevent recurrence. Each action should have an owner and a due date." },
+                      { t: "Effectiveness of Actions", d: "Evaluate whether previous corrective actions have actually reduced incidents. Tie this year's data back to last year's prevention plan." },
+                    ].map((item, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">{i + 1}</span>
+                        <div>
+                          <p className="font-medium text-foreground">{item.t}</p>
+                          <p className="text-muted-foreground mt-0.5">{item.d}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+
+                  <div className="rounded-lg border bg-muted/30 p-4 space-y-4">
+                    <div className="flex items-center gap-2">
+                      <FlaskConical className="h-4 w-4 text-primary" />
+                      <h4 className="font-semibold text-foreground">Demo: how to complete &amp; submit the annual analysis</h4>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Walkthrough using a sample agency (Sunrise Supports, CY {new Date().getFullYear() - 1}) with 42 UIs and 7 MUIs.
+                    </p>
+
+                    <ol className="space-y-3 text-sm">
+                      {[
+                        {
+                          t: "Step 1 — Pull the full-year log",
+                          d: "In MyLearning → ITS, run \"MUI/UI Log by Date Range\" for 1/1–12/31. Export to CSV. Reconcile against your internal incident tracker so counts match before analysis."
+                        },
+                        {
+                          t: "Step 2 — Build the trend table",
+                          d: "Group incidents by category, site, shift, individual, and staff. Demo example: 18 of 42 UIs occurred on 2nd shift at the Elm St. site → flag as trend."
+                        },
+                        {
+                          t: "Step 3 — Write Trends & Patterns",
+                          d: "One paragraph per trend with the number, comparison to prior year, and the population/location affected. Example: \"2nd-shift UIs at Elm St. rose from 9 (CY-1) to 18 (CY) — a 100% increase.\""
+                        },
+                        {
+                          t: "Step 4 — Identify Systemic Issues",
+                          d: "For each trend, name the root cause(s). Example: \"Elm St. 2nd shift ran 4 of 12 weeks below 1:3 ratio; 2 new DSPs had not completed BSP training before working independently.\""
+                        },
+                        {
+                          t: "Step 5 — Write Corrective Actions",
+                          d: "Each action needs Owner + Due Date + Measure. Example: \"QA Lead will require BSP sign-off before solo shifts by 3/1; HR will hire 1 FTE for Elm St. 2nd shift by 4/15.\""
+                        },
+                        {
+                          t: "Step 6 — Evaluate last year's actions",
+                          d: "Pull last year's prevention plan. For each action, mark Effective / Partially Effective / Not Effective with evidence. Example: \"CY-1 med-pass retraining → med errors dropped from 11 to 4 = Effective.\""
+                        },
+                        {
+                          t: "Step 7 — Leadership review & signature",
+                          d: "CEO/Administrator signs and dates the cover page. Present to governing body and capture meeting minutes referencing the analysis."
+                        },
+                        {
+                          t: "Step 8 — Distribute to staff",
+                          d: "Share at all-staff meeting (or email memo if remote). Document distribution: sign-in sheet or email receipt. Post a summary where individuals/guardians can request it."
+                        },
+                        {
+                          t: "Step 9 — File & retain",
+                          d: "Save signed PDF in your QA binder (digital + physical). Retain for 7 years. Add to your DODD survey \"ready file\" so it's pulled instantly during inspection."
+                        },
+                        {
+                          t: "Step 10 — Submit / make available",
+                          d: "DODD does not require upload — the analysis must be available on request during compliance review or site visit. County boards and MCOs may request a copy; email PDF with cover letter when asked."
+                        },
+                      ].map((item, i) => (
+                        <li key={i} className="flex gap-3">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{i + 1}</span>
+                          <div>
+                            <p className="font-medium text-foreground">{item.t}</p>
+                            <p className="text-muted-foreground mt-0.5">{item.d}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+
+                    <Alert>
+                      <Info className="h-4 w-4" />
+                      <AlertTitle>Tip</AlertTitle>
+                      <AlertDescription className="text-xs">
+                        Toggle Demo Mode at the top of this page to populate the trend tables with the Sunrise Supports sample data and walk through steps 2–6 against real-looking numbers.
+                      </AlertDescription>
+                    </Alert>
+                  </div>
+                </CardContent>
+              )}
             </Card>
 
             <Card>
