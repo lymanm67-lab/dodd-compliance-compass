@@ -56,6 +56,7 @@ interface LifecycleStep {
   icon: typeof ClipboardList;
   iconColor: string;
   overview: string;
+  checklist?: { title: string; detail: string }[];
   scenarios: string[];
   pitfalls: string[];
   links: StepLink[];
@@ -166,6 +167,21 @@ const STEPS: LifecycleStep[] = [
     iconColor: "text-rose-500",
     overview:
       "DODD requires BCI and FBI fingerprint checks, abuser registry checks (Ohio Nurse Aide Registry, OIG, SAM.gov, sex offender registry), and a Database Review per OAC 5123-2-02. Re-check the abuser registries every 5 years. Never let a DSP work unsupervised before the BCI clears.",
+    checklist: [
+      { title: "1. Conditional offer + signed consent", detail: "Issue conditional offer letter and obtain the candidate's signed background check & fingerprint consent form before running any check. Keep in personnel file." },
+      { title: "2. BCI fingerprint check (Ohio)", detail: "Send candidate to an Ohio AG Webcheck location for BCI electronic fingerprints. Results typically return in 3–10 business days." },
+      { title: "3. FBI fingerprint check", detail: "Required if candidate has lived outside Ohio in the last 5 years (and best practice for all hires). Submitted at the same Webcheck appointment as BCI; returns in 4–8 weeks." },
+      { title: "4. ARCS – Abuser Registry & Conviction Search (DODD)", detail: "Search the DODD ARCS portal. Required pre-hire and every 5 years thereafter. Document the search date, searcher name, and result." },
+      { title: "5. Ohio Nurse Aide Registry (ONAR)", detail: "Check ODH's Nurse Aide Registry for any abuse, neglect, or misappropriation findings. Required for all direct-care staff." },
+      { title: "6. OIG LEIE exclusion check", detail: "Search the HHS Office of Inspector General List of Excluded Individuals/Entities. Billing Medicaid for an excluded employee triggers recoupment." },
+      { title: "7. SAM.gov exclusion check", detail: "Search the federal System for Award Management exclusions list. Required for any Medicaid-funded provider; document monthly re-checks." },
+      { title: "8. Sex Offender Registry (eSORN)", detail: "Check Ohio's Electronic Sex Offender Registration & Notification database and the National Sex Offender Public Website (NSOPW)." },
+      { title: "9. Database Review (OAC 5123-2-02)", detail: "Complete the consolidated Database Review covering ARCS, ONAR, OIG, SAM, and eSORN. Save the dated screenshots/printouts to the personnel file." },
+      { title: "10. Enroll in Rapback", detail: "Enroll the employee in Ohio BCI's Rapback program so the agency is notified of any future arrests. Required to satisfy continuous monitoring expectations." },
+      { title: "11. MIS / Provider Compliance entry", detail: "Enter the new employee, BCI/FBI clearance dates, and registry-check dates into DODD MIS (Provider Compliance) so the staff record shows up on your provider profile." },
+      { title: "12. Determination & documentation", detail: "If BCI/FBI returns a hit, compare against the OAC 5123-2-02 disqualifying offense list. Document the hire/no-hire determination, reviewer name, and date. Notify candidate of adverse action per FCRA if declining." },
+      { title: "13. Calendar the 5-year recheck", detail: "Add a reminder for the 5-year ARCS/registry recheck and monthly OIG/SAM exclusion sweeps. Missed rechecks are a top Tier 1 audit citation." },
+    ],
     scenarios: [
       "BCI returns a hit — pull the disqualifying offense list and document the determination.",
       "Out-of-state candidate — order both Ohio BCI and FBI prints; FBI takes 4-8 weeks.",
@@ -724,7 +740,22 @@ export default function HRLifecyclePage() {
                     </CardHeader>
                     <CardContent>
                       {section === "overview" && (
-                        <p className="text-sm leading-relaxed text-muted-foreground">{step.overview}</p>
+                        <div className="space-y-4">
+                          <p className="text-sm leading-relaxed text-muted-foreground">{step.overview}</p>
+                          {step.checklist && step.checklist.length > 0 && (
+                            <div className="rounded-lg border bg-muted/30 p-4">
+                              <p className="text-sm font-semibold mb-3 text-foreground">Required steps, in order:</p>
+                              <ol className="space-y-3">
+                                {step.checklist.map((item, i) => (
+                                  <li key={i} className="text-sm">
+                                    <p className="font-medium text-foreground">{item.title}</p>
+                                    <p className="text-muted-foreground mt-0.5">{item.detail}</p>
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
+                        </div>
                       )}
                       {section === "scenarios" && (
                         <ul className="space-y-2">
