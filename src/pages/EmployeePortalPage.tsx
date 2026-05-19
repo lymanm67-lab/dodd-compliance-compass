@@ -13,6 +13,7 @@ import {
   User, FileText, CalendarDays, Heart, Clock, Download,
   Send, CheckCircle, XCircle, Eye, DollarSign, Shield,
   Play, Square, Plus, Loader2, Trash2,
+  UserPlus, Mail, KeyRound, LogIn, ChevronDown, ChevronUp, Sparkles,
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { supabase } from "@/integrations/supabase/client";
