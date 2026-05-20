@@ -390,6 +390,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   
   return (
     <AppLayout>
+      <TrialBanner />
       <BackToCoachBanner />
       {children}
       <Suspense fallback={null}>
