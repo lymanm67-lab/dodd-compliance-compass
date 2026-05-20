@@ -33,4 +33,7 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
 
   // ---- Pre-clearance / remote ----
   { seed_key: "trainee_remote",       name: "Remote Training – Pre-Background Check", role: "Trainee", start_time: "09:00:00", end_time: "13:00:00", location: "Remote / LMS only — no client contact", days_of_week: [1,2,3,4,5] },
+
+  // ---- Awake overnight ----
+  { seed_key: "awake_overnight",      name: "Awake Overnight (8hr)",       role: "DSP",     start_time: "23:00:00", end_time: "23:59:00", location: "Residential — awake required", days_of_week: [0,1,2,3,4,5,6] },
 ];
