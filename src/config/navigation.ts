@@ -58,6 +58,7 @@ import {
   HeartPulse,
   Store,
   Plug,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
