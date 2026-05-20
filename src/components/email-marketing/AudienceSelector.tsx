@@ -8,8 +8,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
-import { Users, Filter, CheckCircle, Mail, Database } from "lucide-react";
+import { toast } from "sonner";
+import { Users, Filter, CheckCircle, Mail, Database, UserPlus, X, Plus } from "lucide-react";
 
 export interface SelectedRecipient {
   email: string;
