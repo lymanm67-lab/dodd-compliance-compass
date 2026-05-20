@@ -321,7 +321,8 @@ export default function AdvancedScheduler() {
                 </div>
               </div>
             );
-          })}
+            })}
+          </div>
         </div>
       )}
 
