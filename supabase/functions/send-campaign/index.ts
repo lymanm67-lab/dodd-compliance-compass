@@ -57,8 +57,8 @@ serve(async (req: Request) => {
 
     const ccList = Array.isArray(cc) ? cc.filter(Boolean) : undefined;
     const bccList = Array.isArray(bcc) ? bcc.filter(Boolean) : undefined;
-    const defaultFrom = "FocusOS™ <notifications@focusOSapp.com>";
-    const buildFrom = (name?: string) => name ? `${name} <notifications@focusOSapp.com>` : defaultFrom;
+    const defaultFrom = "FocusOS™ <notifications@focuseddrivencompliance.com>";
+    const buildFrom = (name?: string) => name ? `${name} <notifications@focuseddrivencompliance.com>` : defaultFrom;
 
     // === TEST SEND PATH ===
     if (testEmail) {
@@ -84,7 +84,7 @@ serve(async (req: Request) => {
       html = html.replace(/\{\{\w+\}\}/g, "");
       subject = subject.replace(/\{\{\w+\}\}/g, "");
 
-      const result = await resend.emails.send({
+      const result: any = await resend.emails.send({
         from: buildFrom(testFromName),
         to: [testEmail],
         cc: ccList && ccList.length > 0 ? ccList : undefined,
@@ -93,8 +93,18 @@ serve(async (req: Request) => {
         html,
       });
 
+      console.log("[send-campaign] test send result:", JSON.stringify(result));
+
+      if (result?.error) {
+        const errMsg = result.error?.message || JSON.stringify(result.error);
+        return new Response(
+          JSON.stringify({ error: `Resend rejected: ${errMsg}`, details: result.error }),
+          { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+
       return new Response(
-        JSON.stringify({ success: true, test: true, to: testEmail, id: (result as any)?.data?.id }),
+        JSON.stringify({ success: true, test: true, to: testEmail, id: result?.data?.id }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
