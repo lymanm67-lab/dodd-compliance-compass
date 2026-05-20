@@ -412,7 +412,7 @@ function HowItWorks() {
               ))}
             </div>
             <div className="text-xs text-muted-foreground rounded-md border border-dashed p-3 bg-background">
-              <strong className="text-foreground">Find it again:</strong> Sidebar → <em>Sustain</em> → <em>Operations</em> → <em>Scheduling</em> → <em>Open AI Caregiver Matcher</em>. Direct link: <code className="text-[11px]">/match</code>.
+              <strong className="text-foreground">Find it again:</strong> Sidebar → <em>HR</em> → <em>Manage</em> → <em>AI Caregiver Matcher</em>. Direct link: <code className="text-[11px]">/match</code>.
               <br />
               <strong className="text-foreground">Demo vs. live:</strong> The 12 caregivers shown are sample data. To go live, replace <code className="text-[11px]">DEMO_CAREGIVERS</code> with a query against your staff table (lat/lng, certs, weekly hours used, performance rating, availability windows) — the scoring engine works unchanged.
             </div>
