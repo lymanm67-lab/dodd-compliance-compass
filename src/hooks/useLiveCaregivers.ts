@@ -39,7 +39,7 @@ export function useLiveCaregivers(enabled: boolean) {
       setLoading(true);
       setError(null);
       const { data, error: err } = await supabase
-        .from("staff_members")
+        .from("evv_caregivers")
         .select("id, first_name, last_name, certifications, status")
         .eq("user_id", user.id)
         .eq("status", "active")
@@ -49,7 +49,7 @@ export function useLiveCaregivers(enabled: boolean) {
         setError(err.message);
         setCaregivers([]);
       } else {
-        const mapped: Caregiver[] = (data ?? []).map((row) => ({
+        const mapped: Caregiver[] = (data ?? []).map((row: any) => ({
           id: row.id,
           name: `${row.first_name} ${row.last_name}`.trim(),
           lat: 0,
