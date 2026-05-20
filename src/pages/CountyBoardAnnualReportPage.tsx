@@ -472,7 +472,23 @@ export default function CountyBoardAnnualReportPage() {
             <Mail className="h-4 w-4 mr-2" />
             Email to Board
           </Button>
+      </div>
+
+      <div className="p-3 rounded-lg border bg-muted/30 border-border flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <FlaskConical className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+          <span className="text-sm text-foreground truncate">
+            {demoMode
+              ? "Demo mode ON — sample incidents, flagged individuals, and narratives loaded. Toggle off to use your real data."
+              : "Enable demo mode to preview the report with sample MUI incidents and pre-filled narratives."}
+          </span>
         </div>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <span className="text-xs text-muted-foreground">Demo</span>
+          <Switch checked={demoMode} onCheckedChange={handleDemoToggle} className="data-[state=checked]:bg-gold" />
+        </div>
+      </div>
+
       </div>
 
       <Card>
