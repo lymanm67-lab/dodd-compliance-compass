@@ -44,7 +44,7 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
   const [manualName, setManualName] = useState("");
   const [manualCompany, setManualCompany] = useState("");
 
-  const addManualContact = () => {
+  const addManualContact = async () => {
     const email = manualEmail.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       toast.error("Enter a valid email address");
@@ -55,18 +55,49 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
       return;
     }
     const name = manualName.trim() || email;
+    const company = manualCompany.trim();
     const next = [...manualContacts, {
       email,
       name,
-      merge_data: { name, company: manualCompany.trim() },
+      merge_data: { name, company },
     }];
     setManualContacts(next);
     onRecipientsChange(next);
     setManualEmail("");
     setManualName("");
     setManualCompany("");
-    toast.success(`Added ${email}`);
+
+    // Persist to contact list (upsert by user_id+email)
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        const [first_name, ...rest] = manualName.trim().split(/\s+/);
+        const last_name = rest.join(" ") || null;
+        const { error } = await supabase.from("email_contacts").upsert({
+          user_id: user.id,
+          email,
+          first_name: first_name || null,
+          last_name,
+          company: company || null,
+          source: "manual",
+          subscribed: true,
+        }, { onConflict: "user_id,email" });
+        if (error) {
+          console.warn("Save to contact list failed:", error);
+          toast.success(`Added ${email} (not saved to list: ${error.message})`);
+        } else {
+          toast.success(`Added ${email} and saved to contact list`);
+          // Refresh local email contacts cache
+          loadData();
+        }
+      } else {
+        toast.success(`Added ${email}`);
+      }
+    } catch (e: any) {
+      toast.success(`Added ${email}`);
+    }
   };
+
 
   const removeManualContact = (email: string) => {
     const next = manualContacts.filter(c => c.email !== email);
