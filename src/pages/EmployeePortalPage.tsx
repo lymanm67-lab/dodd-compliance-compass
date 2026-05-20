@@ -22,6 +22,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
 import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
 import { ClockInOverrideDialog } from "@/components/employee-portal/ClockInOverrideDialog";
+import { EmployeeCredentialsManager } from "@/components/employees/EmployeeCredentialsManager";
 
 
 // =========================================================
