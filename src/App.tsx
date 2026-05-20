@@ -99,7 +99,10 @@ const POCGeneratorPage = lazy(() => import("./pages/POCGeneratorPage"));
 const POCBuilderPage = lazy(() => import("./pages/POCBuilderPage"));
 const EVVPage = lazy(() => import("./pages/EVVPage"));
 const EnterpriseTrialPage = lazy(() => import("./pages/EnterpriseTrialPage"));
+const AgencyTrialPage = lazy(() => import("./pages/AgencyTrialPage"));
+const ProfessionalTrialPage = lazy(() => import("./pages/ProfessionalTrialPage"));
 const TrialTeamPage = lazy(() => import("./pages/TrialTeamPage"));
+
 import { TrialBanner } from "@/components/trial/TrialBanner";
 import { TrialExpiredScreen } from "@/components/trial/TrialExpiredScreen";
 const BillingPage = lazy(() => import("./pages/BillingPage"));
