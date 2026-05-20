@@ -9096,6 +9096,104 @@ export type Database = {
         }
         Relationships: []
       }
+      schedule_shift_templates: {
+        Row: {
+          created_at: string
+          days_of_week: number[]
+          end_time: string
+          id: string
+          location: string | null
+          name: string
+          role: string
+          start_time: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          days_of_week?: number[]
+          end_time: string
+          id?: string
+          location?: string | null
+          name: string
+          role?: string
+          start_time: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          days_of_week?: number[]
+          end_time?: string
+          id?: string
+          location?: string | null
+          name?: string
+          role?: string
+          start_time?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      schedule_shifts: {
+        Row: {
+          client_name: string | null
+          created_at: string
+          employee_profile_id: string | null
+          end_time: string
+          id: string
+          location: string | null
+          match_score: number | null
+          notes: string | null
+          role: string
+          shift_date: string
+          start_time: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          client_name?: string | null
+          created_at?: string
+          employee_profile_id?: string | null
+          end_time: string
+          id?: string
+          location?: string | null
+          match_score?: number | null
+          notes?: string | null
+          role?: string
+          shift_date: string
+          start_time: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          client_name?: string | null
+          created_at?: string
+          employee_profile_id?: string | null
+          end_time?: string
+          id?: string
+          location?: string | null
+          match_score?: number | null
+          notes?: string | null
+          role?: string
+          shift_date?: string
+          start_time?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "schedule_shifts_employee_profile_id_fkey"
+            columns: ["employee_profile_id"]
+            isOneToOne: false
+            referencedRelation: "employee_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       scheduled_campaigns: {
         Row: {
           created_at: string
