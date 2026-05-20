@@ -9108,6 +9108,7 @@ export type Database = {
           location: string | null
           name: string
           role: string
+          seed_key: string | null
           start_time: string
           updated_at: string
           user_id: string
@@ -9120,6 +9121,7 @@ export type Database = {
           location?: string | null
           name: string
           role?: string
+          seed_key?: string | null
           start_time: string
           updated_at?: string
           user_id: string
@@ -9132,6 +9134,7 @@ export type Database = {
           location?: string | null
           name?: string
           role?: string
+          seed_key?: string | null
           start_time?: string
           updated_at?: string
           user_id?: string

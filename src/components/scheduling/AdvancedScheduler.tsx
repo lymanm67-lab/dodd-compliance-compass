@@ -26,6 +26,9 @@ import StaffEditorDialog, { type StaffRow } from "./StaffEditorDialog";
 import ShiftEditorDialog, { type ShiftRow } from "./ShiftEditorDialog";
 import TemplateEditorDialog, { type TemplateRow } from "./TemplateEditorDialog";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
+import AISchedulerAssist from "./AISchedulerAssist";
+import { SEED_TEMPLATES } from "./seedTemplates";
+
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -117,6 +120,17 @@ export default function AdvancedScheduler() {
     const { error } = await supabase.from("schedule_shifts").insert(rows);
     if (error) { toast.error(error.message); return; }
     toast.success(`Applied "${template.name}" — ${rows.length} shifts created`);
+    loadAll();
+  };
+
+  const loadSampleTemplates = async () => {
+    if (!userId) { toast.error("Sign in first"); return; }
+    const rows = SEED_TEMPLATES.map(t => ({ ...t, user_id: userId }));
+    const { error } = await supabase
+      .from("schedule_shift_templates")
+      .upsert(rows, { onConflict: "user_id,seed_key", ignoreDuplicates: true });
+    if (error) { toast.error(error.message); return; }
+    toast.success(`Loaded ${SEED_TEMPLATES.length} sample templates`);
     loadAll();
   };
 
@@ -230,17 +244,24 @@ export default function AdvancedScheduler() {
             </Button>
           )}
           {activeView === "templates" && (
-            <Button size="sm" onClick={() => { setEditingTemplate(null); setTemplateDialogOpen(true); }}>
-              <Plus className="h-4 w-4 mr-1" />New Template
-            </Button>
+            <>
+              <Button size="sm" variant="outline" onClick={loadSampleTemplates}>
+                <Sparkles className="h-4 w-4 mr-1" />Load Sample Templates
+              </Button>
+              <Button size="sm" onClick={() => { setEditingTemplate(null); setTemplateDialogOpen(true); }}>
+                <Plus className="h-4 w-4 mr-1" />New Template
+              </Button>
+            </>
           )}
         </div>
       </div>
 
       {/* Week View */}
       {activeView === "week" && (
-        <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
-          {weekDays.map(day => {
+        <div className="space-y-3">
+          <AISchedulerAssist weekStart={weekStart} userId={userId} onApplied={loadAll} />
+          <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
+            {weekDays.map(day => {
             const dayShifts = shifts.filter(s => isSameDay(parseISO(s.shift_date), day));
             const isToday = isSameDay(day, new Date());
             return (
@@ -300,7 +321,8 @@ export default function AdvancedScheduler() {
                 </div>
               </div>
             );
-          })}
+            })}
+          </div>
         </div>
       )}
 
