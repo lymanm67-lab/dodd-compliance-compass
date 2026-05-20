@@ -83,7 +83,8 @@ export default function CaregiverMatcherPage() {
     maxMiles,
   }), [clientName, address, coords, startISO, endISO, requiredCerts, serviceLine, preferredGender, preferredLanguage, maxMiles]);
 
-  const results = useMemo(() => scoreCaregivers(shift, DEMO_CAREGIVERS), [shift]);
+  const sourceCaregivers = mode === "live" ? liveCaregivers : DEMO_CAREGIVERS;
+  const results = useMemo(() => scoreCaregivers(shift, sourceCaregivers), [shift, sourceCaregivers]);
   const qualified = results.filter(r => !r.disqualified);
   const disqualified = results.filter(r => r.disqualified);
 
