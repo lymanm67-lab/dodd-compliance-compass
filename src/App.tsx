@@ -159,6 +159,7 @@ const AdminLeadsPage = lazy(() => import("./pages/AdminLeadsPage"));
 const AdminABTestingPage = lazy(() => import("./pages/AdminABTestingPage"));
 const AdminFunnelDashboard = lazy(() => import("./pages/AdminFunnelDashboard"));
 const AdminEmailAnalyticsPage = lazy(() => import("./pages/AdminEmailAnalyticsPage"));
+const AdminEmailDeliveryLogPage = lazy(() => import("./pages/AdminEmailDeliveryLogPage"));
 const AdminMultiStatePage = lazy(() => import("./pages/AdminMultiStatePage"));
 const AdminLandingPagesPage = lazy(() => import("./pages/AdminLandingPagesPage"));
 const AdminOnboardingGuidePage = lazy(() => import("./pages/AdminOnboardingGuidePage"));
