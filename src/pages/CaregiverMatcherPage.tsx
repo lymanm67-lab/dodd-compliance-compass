@@ -19,6 +19,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { DEMO_CAREGIVERS } from "@/data/demoCaregivers";
 import { scoreCaregivers, type Certification, type ServiceLine, type OpenShift, type MatchResult } from "@/lib/caregiverMatching";
 import { geocodeAddress } from "@/lib/geo";
+import { useLiveCaregivers } from "@/hooks/useLiveCaregivers";
+import { Switch } from "@/components/ui/switch";
+import { Link } from "react-router-dom";
 
 
 const ALL_CERTS: Certification[] = ["CPR", "First Aid", "MUI", "DSP", "Med Admin", "Driver's License", "BLS"];
@@ -32,6 +35,9 @@ function todayISOAt(hour: number, minute = 0): string {
 
 export default function CaregiverMatcherPage() {
 
+
+  const [mode, setMode] = useState<"demo" | "live">("demo");
+  const { caregivers: liveCaregivers, loading: liveLoading, error: liveError } = useLiveCaregivers(mode === "live");
 
   const [clientName, setClientName] = useState("Jamie R.");
   const [address, setAddress] = useState("Columbus, OH");
@@ -77,7 +83,8 @@ export default function CaregiverMatcherPage() {
     maxMiles,
   }), [clientName, address, coords, startISO, endISO, requiredCerts, serviceLine, preferredGender, preferredLanguage, maxMiles]);
 
-  const results = useMemo(() => scoreCaregivers(shift, DEMO_CAREGIVERS), [shift]);
+  const sourceCaregivers = mode === "live" ? liveCaregivers : DEMO_CAREGIVERS;
+  const results = useMemo(() => scoreCaregivers(shift, sourceCaregivers), [shift, sourceCaregivers]);
   const qualified = results.filter(r => !r.disqualified);
   const disqualified = results.filter(r => r.disqualified);
 
@@ -97,6 +104,46 @@ export default function CaregiverMatcherPage() {
         phase="operate"
         badge={<Badge variant="secondary" className="text-xs">{qualified.length} qualified · {disqualified.length} screened out</Badge>}
       />
+
+      {/* Data source toggle */}
+      <Card variant="feature" className="border-dashed">
+        <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <div className="flex items-center gap-3">
+            <div className={`h-2 w-2 rounded-full ${mode === "live" ? "bg-emerald-500 animate-pulse" : "bg-amber-500"}`} />
+            <div>
+              <div className="text-sm font-semibold">
+                {mode === "live" ? "Live data" : "Demo data"} — {sourceCaregivers.length} caregiver{sourceCaregivers.length === 1 ? "" : "s"}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {mode === "live"
+                  ? "Pulling from your active staff in real time."
+                  : "Showing 12 sample caregivers. Flip to Live to score against your real staff."}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Label htmlFor="mode" className="text-xs text-muted-foreground">Demo</Label>
+            <Switch id="mode" checked={mode === "live"} onCheckedChange={(v) => setMode(v ? "live" : "demo")} />
+            <Label htmlFor="mode" className="text-xs text-muted-foreground">Live</Label>
+          </div>
+        </CardContent>
+        {mode === "live" && liveError && (
+          <CardContent className="pt-0 text-xs text-destructive">Couldn't load live staff: {liveError}</CardContent>
+        )}
+        {mode === "live" && !liveLoading && liveCaregivers.length === 0 && !liveError && (
+          <CardContent className="pt-0">
+            <div className="rounded-md border bg-amber-50 dark:bg-amber-950/20 p-3 text-sm flex items-center justify-between gap-3 flex-wrap">
+              <span className="text-amber-900 dark:text-amber-200">
+                No active staff found. Add your team to start matching real shifts.
+              </span>
+              <Button asChild size="sm" variant="outline">
+                <Link to="/certifications">Add staff</Link>
+              </Button>
+            </div>
+          </CardContent>
+        )}
+      </Card>
+
       <HowItWorks />
 
       <div className="grid gap-6 lg:grid-cols-[420px_1fr]">
