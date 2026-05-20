@@ -39,7 +39,7 @@ import {
   CREDENTIAL_STATUSES,
   EmployeeCredential,
 } from "@/hooks/useEmployeeCredentials";
-import { InlineLoadingState } from "@/components/common/AuthLoadingState";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 
 interface Props {
   employeeProfileId?: string;
