@@ -745,6 +745,7 @@ const App = () => (
                             <HIPAAComplianceGate>
                               <AnimatedRoutes />
                             </HIPAAComplianceGate>
+                            <TrialExpiredScreen />
                             <Suspense fallback={null}>
                               <FloGlobalCoach />
                               <ExitIntentPopup />
