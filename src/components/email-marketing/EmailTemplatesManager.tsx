@@ -140,7 +140,7 @@ export function EmailTemplatesManager({ onUseTemplate }: EmailTemplatesManagerPr
       </div>
 
       {/* Template Grid */}
-      {filtered.length === 1 ? (
+      {filtered.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">
           <LayoutTemplate className="h-8 w-8 mx-auto mb-3 opacity-50" />
           <p className="text-sm">No templates match your search.</p>
