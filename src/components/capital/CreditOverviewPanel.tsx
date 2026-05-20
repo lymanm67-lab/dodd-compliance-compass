@@ -63,12 +63,25 @@ export function CreditOverviewPanel({ onNavigate }: CreditOverviewPanelProps) {
   }, {});
   const barData = Object.entries(typeCounts).map(([name, balance]) => ({ name, balance }));
 
+  const handleNavigate = (tab: string) => {
+    if (tab === "credit") {
+      document.getElementById("credit-importer")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    onNavigate?.(tab);
+  };
+
   return (
     <div className="space-y-6">
       <TabTTSGuidance config={creditOverviewTTS} accentColor="emerald" />
 
       {/* Import Section */}
-      <CreditRepairPathway onNavigate={onNavigate} />
+      <div id="credit-importer">
+        <CreditReportImporter />
+      </div>
+
+      <CreditRepairPathway onNavigate={handleNavigate} />
+
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
