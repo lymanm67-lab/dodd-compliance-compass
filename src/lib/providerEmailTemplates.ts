@@ -518,25 +518,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <p style="color:#6b7280;">— {{sender_name}}</p>
 </div>`,
   },
-  {
-    id: "consultant-no-show",
-    name: "No-Show Re-engagement",
-    description: "Re-engage webinar no-shows with key takeaways",
-    subject: "You missed it — here's a summary: {{webinar_name}}",
-    category: "nurture",
-    providerTypes: ["consultant"],
-    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;">
-  <h2>Hi {{name}},</h2>
-  <p>We noticed you weren't able to join <strong>"{{webinar_name}}"</strong> — no worries, here are the highlights:</p>
-  <div style="background:#f0fdf4;padding:15px;border-radius:8px;border-left:4px solid #22c55e;margin:15px 0;">
-    <p>{{key_takeaways}}</p>
-  </div>
-  <div style="text-align:center;margin:30px 0;">
-    <a href="{{replay_url}}" style="background:#22c55e;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Watch the Replay</a>
-  </div>
-  <p style="color:#6b7280;">— {{sender_name}}</p>
-</div>`,
-  },
+
+
 
   // ===== GROUP HOME / ICF / SHARED LIVING (Residential) =====
   {
