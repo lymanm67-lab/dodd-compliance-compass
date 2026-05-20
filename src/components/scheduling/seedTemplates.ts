@@ -36,4 +36,7 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
 
   // ---- Awake overnight ----
   { seed_key: "awake_overnight",      name: "Awake Overnight (8hr)",       role: "DSP",     start_time: "23:00:00", end_time: "23:59:00", location: "Residential — awake required", days_of_week: [0,1,2,3,4,5,6] },
+
+  // ---- Day program ----
+  { seed_key: "ads_day_program",      name: "ADS Day Program (6hr)",       role: "DSP",     start_time: "09:00:00", end_time: "15:00:00", location: "Adult Day Services site", days_of_week: [1,2,3,4,5] },
 ];
