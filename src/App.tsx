@@ -186,6 +186,7 @@ const SuccessionPlanningPage = lazy(() => import("./pages/SuccessionPlanningPage
 const BillableServicesPage = lazy(() => import("./pages/BillableServicesPage"));
 const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
 const MUIReportingPage = lazy(() => import("./pages/MUIReportingPage"));
+const CountyBoardAnnualReportPage = lazy(() => import("./pages/CountyBoardAnnualReportPage"));
 const ReportingCalendarPage = lazy(() => import("./pages/ReportingCalendarPage"));
 const IncidentReportingPage = lazy(() => import("./pages/IncidentReportingPage"));
 const WaiverComparisonPage = lazy(() => import("./pages/WaiverComparisonPage"));
@@ -498,6 +499,8 @@ function AnimatedRoutes() {
                 <Route path="/operations/forms" element={<OperationsFormsHubPage />} />
                 <Route path="/operations/forms/log" element={<OperationsFormsLogPage />} />
                 <Route path="/mui-reporting" element={<MUIReportingPage />} />
+                <Route path="/mui-reporting/annual-report" element={<CountyBoardAnnualReportPage />} />
+                <Route path="/county-board-annual-report" element={<CountyBoardAnnualReportPage />} />
                 <Route path="/reporting-calendar" element={<ReportingCalendarPage />} />
                 <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
                 <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />

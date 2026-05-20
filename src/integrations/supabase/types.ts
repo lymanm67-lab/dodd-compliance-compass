@@ -2239,6 +2239,57 @@ export type Database = {
         }
         Relationships: []
       }
+      county_board_templates: {
+        Row: {
+          accent_color: string | null
+          address: string | null
+          board_name: string
+          county: string
+          created_at: string
+          due_date_text: string | null
+          fax: string | null
+          id: string
+          instructions: string | null
+          is_active: boolean
+          phone: string | null
+          state: string
+          submit_email: string
+          website: string | null
+        }
+        Insert: {
+          accent_color?: string | null
+          address?: string | null
+          board_name: string
+          county: string
+          created_at?: string
+          due_date_text?: string | null
+          fax?: string | null
+          id?: string
+          instructions?: string | null
+          is_active?: boolean
+          phone?: string | null
+          state?: string
+          submit_email: string
+          website?: string | null
+        }
+        Update: {
+          accent_color?: string | null
+          address?: string | null
+          board_name?: string
+          county?: string
+          created_at?: string
+          due_date_text?: string | null
+          fax?: string | null
+          id?: string
+          instructions?: string | null
+          is_active?: boolean
+          phone?: string | null
+          state?: string
+          submit_email?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       credit_accounts: {
         Row: {
           account_name: string
@@ -7045,6 +7096,48 @@ export type Database = {
           requester_id?: string
           status?: Database["public"]["Enums"]["connection_status"]
           updated_at?: string
+        }
+        Relationships: []
+      }
+      mui_incidents: {
+        Row: {
+          action_taken: string | null
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          individual_name: string | null
+          location: string | null
+          occurred_at: string
+          reported_to_board: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          action_taken?: string | null
+          category: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          individual_name?: string | null
+          location?: string | null
+          occurred_at: string
+          reported_to_board?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          action_taken?: string | null
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          individual_name?: string | null
+          location?: string | null
+          occurred_at?: string
+          reported_to_board?: boolean
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
