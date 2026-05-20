@@ -61,7 +61,9 @@ export function useTrialAccess(): TrialAccessState {
           memberCount: data.trial_member_count ?? 0,
           agencyName: data.trial_agency_name ?? null,
           trialId: data.trial_id ?? null,
+          trialTier: data.trial_tier ?? null,
           loading: false,
+
         });
       } catch {
         if (!cancelled) setState((s) => ({ ...s, loading: false }));
