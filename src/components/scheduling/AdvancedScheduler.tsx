@@ -352,7 +352,7 @@ export default function AdvancedScheduler() {
                   <Badge variant="outline">{t.role}</Badge>
                 </CardTitle>
                 <CardDescription>
-                  {t.start_time.slice(0,5)}–{t.end_time.slice(0,5)}{t.location ? ` @ ${t.location}` : ""}
+                  {range12h(t.start_time, t.end_time)}{t.location ? ` @ ${t.location}` : ""}
                 </CardDescription>
               </CardHeader>
               <CardContent>
