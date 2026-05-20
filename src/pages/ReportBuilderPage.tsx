@@ -49,6 +49,9 @@ export default function ReportBuilderPage() {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState("builder");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewRows, setPreviewRows] = useState<Record<string, any>[]>([]);
+  const [previewLoading, setPreviewLoading] = useState(false);
 
   // Builder state
   const [reportName, setReportName] = useState("");
@@ -115,6 +118,24 @@ export default function ReportBuilderPage() {
 
   const toggleColumn = (col: string) => {
     setSelectedColumns(prev => prev.includes(col) ? prev.filter(c => c !== col) : [...prev, col]);
+  };
+
+  const handlePreview = async () => {
+    if (!dataSource || selectedColumns.length === 0) return;
+    setPreviewLoading(true);
+    setPreviewOpen(true);
+    try {
+      let query = supabase.from(dataSource as any).select(selectedColumns.join(","));
+      if (sortBy) query = query.order(sortBy, { ascending: sortDir === "asc" });
+      const { data, error } = await query.limit(25);
+      if (error) throw error;
+      setPreviewRows((data as any[]) || []);
+    } catch (err: any) {
+      toast.error(err?.message || "Preview failed");
+      setPreviewRows([]);
+    } finally {
+      setPreviewLoading(false);
+    }
   };
 
   const handleExportCSV = (report: SavedReport) => {
@@ -242,7 +263,7 @@ export default function ReportBuilderPage() {
               )}
 
               <div className="flex justify-end gap-2">
-                <Button variant="outline" disabled={!dataSource || selectedColumns.length === 0} onClick={() => toast.info("Preview coming soon — save and export to see your data")}>
+                <Button variant="outline" disabled={!dataSource || selectedColumns.length === 0} onClick={handlePreview}>
                   <Play className="h-4 w-4 mr-2" />Preview
                 </Button>
                 <Button disabled={!reportName || !dataSource || selectedColumns.length === 0 || saveMutation.isPending} onClick={() => saveMutation.mutate()}>
