@@ -13,6 +13,7 @@ import { MUIPocketCard } from "@/components/MUIPocketCard";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { demoMUIIncidents } from "@/data/demoComplianceData";
+import { MUIIncidentLog } from "@/components/mui/MUIIncidentLog";
 import { 
   AlertTriangle, 
   Clock, 
