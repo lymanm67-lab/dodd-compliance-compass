@@ -14,11 +14,15 @@ import {
   Send, CheckCircle, XCircle, Eye, DollarSign, Shield,
   Play, Square, Plus, Loader2, Trash2,
   UserPlus, Mail, KeyRound, LogIn, ChevronDown, ChevronUp, Sparkles,
+  ClipboardList, AlertTriangle, Award, ExternalLink, MapPin, FileSignature,
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
+import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
+import { ClockInOverrideDialog } from "@/components/employee-portal/ClockInOverrideDialog";
+
 
 // =========================================================
 // Types
@@ -100,7 +104,8 @@ const DEMO_PROFILE: Profile = {
 // =========================================================
 export default function EmployeePortalPage() {
   const { user, loading: authLoading } = useAuth();
-  const [activeTab, setActiveTab] = useState("paystubs");
+  const [activeTab, setActiveTab] = useState("timeclock");
+  const [override, setOverride] = useState<{ supervisor: string; reason: string } | null>(null);
 
   // Live data
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -228,165 +233,330 @@ export default function EmployeePortalPage() {
         ))}
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="flex w-full overflow-x-auto">
-          <TabsTrigger value="paystubs">Pay Stubs</TabsTrigger>
-          <TabsTrigger value="pto">Time Off</TabsTrigger>
-          <TabsTrigger value="timeclock">Time Clock</TabsTrigger>
-          <TabsTrigger value="benefits">Benefits</TabsTrigger>
-          <TabsTrigger value="profile">Personal Info</TabsTrigger>
-        </TabsList>
+      {/* ============ SEQUENTIAL WIZARD ============ */}
+      {(() => {
+        const isClockedIn = !!dShifts.find((s) => !s.clock_out_at);
+        const visitGateOpen = isClockedIn || !!override;
 
-        {/* ============ PAY STUBS ============ */}
-        <TabsContent value="paystubs" className="space-y-4">
-          {!isDemo && (
-            <div className="flex justify-end">
-              <PayStubDialog onSaved={loadAll} />
-            </div>
-          )}
-          {dPayStubs.length === 0 ? (
-            <EmptyState icon={FileText} title="No pay stubs yet" hint="Add your first pay stub to start tracking earnings." />
-          ) : dPayStubs.map(stub => (
-            <Card key={stub.id}>
-              <CardContent className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div>
-                  <p className="font-medium">{fmtPeriod(stub.period_start, stub.period_end)}</p>
-                  <p className="text-sm text-muted-foreground">Paid: {fmtDate(stub.paid_date)}</p>
-                </div>
-                <div className="flex items-center gap-6 flex-wrap">
-                  <div className="text-right"><p className="text-xs text-muted-foreground">Gross</p><p className="font-medium">{fmt(stub.gross_amount)}</p></div>
-                  <div className="text-right"><p className="text-xs text-muted-foreground">Net</p><p className="font-semibold text-emerald-400">{fmt(stub.net_amount)}</p></div>
-                  <div className="flex gap-2">
-                    {stub.pdf_url ? (
-                      <Button variant="outline" size="sm" className="gap-1" asChild>
-                        <a href={stub.pdf_url} target="_blank" rel="noopener noreferrer"><Eye className="h-3 w-3" /> View</a>
-                      </Button>
-                    ) : (
-                      <Button variant="outline" size="sm" className="gap-1" disabled><Eye className="h-3 w-3" /> View</Button>
-                    )}
-                    {!isDemo && (
-                      <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_pay_stubs", stub.id, loadAll)}>
-                        <Trash2 className="h-3 w-3" />
-                      </Button>
-                    )}
+        const STEPS: WizardStep[] = [
+          { id: "timeclock", label: "Clock In / Out", shortLabel: "Clock", icon: Clock, color: "text-sky-500",
+            description: "Start of every shift. Your hours sync to payroll and EVV." },
+          { id: "schedule", label: "Today's Schedule", shortLabel: "Schedule", icon: CalendarDays, color: "text-violet-500",
+            description: "See who you're serving today, where, and what services are authorized." },
+          { id: "logvisit", label: "Log Visit", shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500",
+            description: "Document the service: EVV check-in/out, HPC notes, NMT mileage.",
+            locked: !visitGateOpen,
+            lockedReason: "You must clock in first, or use the override option." },
+          { id: "incident", label: "Incident Reporting", shortLabel: "Incident", icon: AlertTriangle, color: "text-rose-500",
+            description: "File MUI or UI reports for anything that happened during your shift." },
+          { id: "forms", label: "Forms & Acknowledgments", shortLabel: "Forms", icon: FileSignature, color: "text-amber-500",
+            description: "Sign outstanding forms, policies, and acknowledgments." },
+          { id: "pay", label: "Pay & Documents", shortLabel: "Pay", icon: DollarSign, color: "text-emerald-600",
+            description: "View pay stubs, time-off balances, and benefits." },
+          { id: "profile", label: "Profile & Training", shortLabel: "Profile", icon: Award, color: "text-indigo-500",
+            description: "Personal info, certifications, and training status." },
+        ];
+
+        const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeTab));
+        const goTo = (i: number) => setActiveTab(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
+
+        return (
+          <ESSWizardChrome
+            steps={STEPS}
+            currentIndex={currentIndex}
+            onChange={goTo}
+            onPrev={() => goTo(currentIndex - 1)}
+            onNext={() => goTo(currentIndex + 1)}
+            rightSlot={
+              activeTab === "logvisit" && !visitGateOpen && !isDemo ? (
+                <ClockInOverrideDialog onConfirm={(d) => setOverride(d)} />
+              ) : activeTab === "logvisit" && override ? (
+                <Badge variant="outline" className="border-amber-500/40 text-amber-700 dark:text-amber-400 gap-1">
+                  <AlertTriangle className="h-3 w-3" /> Override active — {override.supervisor}
+                </Badge>
+              ) : null
+            }
+          >
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
+              {/* ============ 1. CLOCK ============ */}
+              <TabsContent value="timeclock" className="space-y-4 mt-0">
+                {isDemo ? (
+                  <DemoTimeClock onGoTab={setActiveTab} />
+                ) : (
+                  <TimeClockTab shifts={dShifts} onChanged={loadAll} userId={user!.id} />
+                )}
+              </TabsContent>
+
+              {/* ============ 2. SCHEDULE ============ */}
+              <TabsContent value="schedule" className="space-y-4 mt-0">
+                <LinkOutStep
+                  title="View Today's Schedule"
+                  description="Your assigned clients, locations, service codes, and authorized hours for the day."
+                  to="/scheduling"
+                  cta="Open Schedule"
+                  icon={CalendarDays}
+                  color="text-violet-500"
+                  bullets={[
+                    "See who you're working with today",
+                    "Confirm location and start time",
+                    "Check authorized service codes & units",
+                  ]}
+                />
+              </TabsContent>
+
+              {/* ============ 3. LOG VISIT ============ */}
+              <TabsContent value="logvisit" className="space-y-4 mt-0">
+                {!visitGateOpen ? (
+                  <div className="rounded-lg border-2 border-dashed border-amber-500/40 bg-amber-500/5 p-6 text-center space-y-3">
+                    <AlertTriangle className="h-10 w-10 mx-auto text-amber-500" />
+                    <h3 className="font-semibold text-lg">Clock in first</h3>
+                    <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                      Logging a visit requires an active clock-in for accurate EVV and payroll records.
+                      Use the <strong>Override</strong> button above only if the time clock is unavailable.
+                    </p>
+                    <Button variant="outline" onClick={() => setActiveTab("timeclock")} className="gap-1">
+                      <ChevronUp className="h-4 w-4 rotate-90" /> Go to Time Clock
+                    </Button>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </TabsContent>
-
-        {/* ============ PTO ============ */}
-        <TabsContent value="pto" className="space-y-4">
-          <div className="flex justify-between items-center gap-2 flex-wrap">
-            <h2 className="text-lg font-semibold">PTO Balances</h2>
-            {!isDemo && <BalanceDialog onSaved={loadAll} />}
-          </div>
-          {dBalances.length === 0 ? (
-            <EmptyState icon={CalendarDays} title="No PTO balances yet" hint="Add a balance for vacation, sick, or personal time." />
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {dBalances.map(b => (
-                <Card key={b.id}>
-                  <CardContent className="p-4 text-center">
-                    <p className="text-sm text-foreground capitalize">{b.pto_type.replace("_", " ")}</p>
-                    <p className="text-2xl font-bold text-sky-400">{b.available_hours} hrs</p>
-                    <p className="text-xs text-muted-foreground">{b.used_hours} used of {b.total_hours}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg">Request Time Off</CardTitle>
-              <PtoRequestDialog onSaved={loadAll} disabled={isDemo} />
-            </CardHeader>
-            <CardContent>
-              {isDemo && <p className="text-sm text-muted-foreground">Sign in to submit a real PTO request.</p>}
-              {!isDemo && dRequests.length === 0 && <p className="text-sm text-muted-foreground">No requests yet — click "New Request" above.</p>}
-              <div className="space-y-3 mt-3">
-                {dRequests.map(req => (
-                  <div key={req.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 gap-2 flex-wrap">
-                    <div>
-                      <p className="font-medium capitalize">{req.pto_type.replace("_", " ")} — {fmtDate(req.start_date)}{req.start_date !== req.end_date ? ` to ${fmtDate(req.end_date)}` : ""}</p>
-                      <p className="text-sm text-muted-foreground">{req.hours} hours{req.reason ? ` · ${req.reason}` : ""}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <StatusBadge status={req.status} />
-                      {!isDemo && (
-                        <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_pto_requests", req.id, loadAll)}>
-                          <Trash2 className="h-3 w-3" />
-                        </Button>
-                      )}
-                    </div>
+                ) : (
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    <LogVisitCard label="EVV Visit" desc="Electronic Visit Verification check-in/out" to="/evv" color="text-emerald-500" />
+                    <LogVisitCard label="HPC / NMT Log" desc="Homemaker, Personal Care, Transportation notes" to="/logs" color="text-sky-500" />
+                    <LogVisitCard label="Service Note" desc="Free-form daily service documentation" to="/operations/forms" color="text-violet-500" />
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
+                )}
+              </TabsContent>
 
-        {/* ============ TIME CLOCK ============ */}
-        <TabsContent value="timeclock" className="space-y-4">
-          {isDemo ? (
-            <DemoTimeClock onGoTab={setActiveTab} />
-          ) : (
-            <TimeClockTab shifts={dShifts} onChanged={loadAll} userId={user!.id} />
-          )}
-        </TabsContent>
+              {/* ============ 4. INCIDENT ============ */}
+              <TabsContent value="incident" className="space-y-4 mt-0">
+                <LinkOutStep
+                  title="Report an Incident (MUI / UI)"
+                  description="Major Unusual Incidents must be reported within 4 hours. Unusual Incidents within 24 hours."
+                  to="/incident-reporting"
+                  cta="Open Incident Reporting"
+                  icon={AlertTriangle}
+                  color="text-rose-500"
+                  bullets={[
+                    "Guided MUI / UI classification",
+                    "Auto-routes to QA Lead and DODD as required",
+                    "Saves draft if you can't finish now",
+                  ]}
+                />
+              </TabsContent>
 
-        {/* ============ BENEFITS ============ */}
-        <TabsContent value="benefits" className="space-y-4">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between gap-2 flex-wrap">
-              <div>
-                <CardTitle className="flex items-center gap-2"><Heart className="h-5 w-5 text-rose-400" /> Current Benefits</CardTitle>
-                <CardDescription>Manage your enrolled plans</CardDescription>
-              </div>
-              {!isDemo && <BenefitDialog onSaved={loadAll} />}
-            </CardHeader>
-            <CardContent>
-              {dBenefits.length === 0 ? (
-                <EmptyState icon={Heart} title="No benefits enrolled" hint="Add a plan you're enrolled in (health, dental, 401k, etc)." />
-              ) : (
-                <div className="space-y-3">
-                  {dBenefits.map(b => (
-                    <div key={b.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 gap-2 flex-wrap">
-                      <div className="flex items-center gap-3">
-                        {b.status === "active" ? <CheckCircle className="h-4 w-4 text-emerald-400" /> : <XCircle className="h-4 w-4 text-muted-foreground" />}
+              {/* ============ 5. FORMS ============ */}
+              <TabsContent value="forms" className="space-y-4 mt-0">
+                <LinkOutStep
+                  title="Forms & Acknowledgments"
+                  description="Review and sign any outstanding forms, policies, or acknowledgments."
+                  to="/operations/forms"
+                  cta="Open Forms Library"
+                  icon={FileSignature}
+                  color="text-amber-500"
+                  bullets={[
+                    "HR and compliance acknowledgments",
+                    "Annual policy attestations",
+                    "Client-specific service plans",
+                  ]}
+                />
+              </TabsContent>
+
+              {/* ============ 6. PAY & DOCUMENTS ============ */}
+              <TabsContent value="pay" className="space-y-6 mt-0">
+                {/* Pay stubs */}
+                <section className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 className="text-base font-semibold flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-emerald-500" /> Pay Stubs
+                    </h3>
+                    {!isDemo && <PayStubDialog onSaved={loadAll} />}
+                  </div>
+                  {dPayStubs.length === 0 ? (
+                    <EmptyState icon={FileText} title="No pay stubs yet" hint="Add your first pay stub to start tracking earnings." />
+                  ) : dPayStubs.map(stub => (
+                    <Card key={stub.id}>
+                      <CardContent className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div>
-                          <p className="font-medium">{b.plan_name}</p>
-                          <p className="text-sm text-muted-foreground capitalize">
-                            {b.plan_type.replace("_", " ")}{b.provider ? ` · ${b.provider}` : ""}{b.coverage_start ? ` · Effective ${fmtDate(b.coverage_start)}` : ""}
-                          </p>
+                          <p className="font-medium">{fmtPeriod(stub.period_start, stub.period_end)}</p>
+                          <p className="text-sm text-muted-foreground">Paid: {fmtDate(stub.paid_date)}</p>
                         </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {Number(b.monthly_cost) > 0 && <p className="font-medium">{fmt(b.monthly_cost)}/mo</p>}
-                        {!isDemo && (
-                          <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_benefits", b.id, loadAll)}>
-                            <Trash2 className="h-3 w-3" />
-                          </Button>
-                        )}
-                      </div>
-                    </div>
+                        <div className="flex items-center gap-6 flex-wrap">
+                          <div className="text-right"><p className="text-xs text-muted-foreground">Gross</p><p className="font-medium">{fmt(stub.gross_amount)}</p></div>
+                          <div className="text-right"><p className="text-xs text-muted-foreground">Net</p><p className="font-semibold text-emerald-500">{fmt(stub.net_amount)}</p></div>
+                          <div className="flex gap-2">
+                            {stub.pdf_url ? (
+                              <Button variant="outline" size="sm" className="gap-1" asChild>
+                                <a href={stub.pdf_url} target="_blank" rel="noopener noreferrer"><Eye className="h-3 w-3" /> View</a>
+                              </Button>
+                            ) : (
+                              <Button variant="outline" size="sm" className="gap-1" disabled><Eye className="h-3 w-3" /> View</Button>
+                            )}
+                            {!isDemo && (
+                              <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_pay_stubs", stub.id, loadAll)}>
+                                <Trash2 className="h-3 w-3" />
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+                </section>
 
-        {/* ============ PERSONAL INFO ============ */}
-        <TabsContent value="profile" className="space-y-4">
-          <ProfileForm profile={dProfile} disabled={isDemo} userId={user?.id} onSaved={loadAll} />
-        </TabsContent>
-      </Tabs>
+                {/* PTO */}
+                <section className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 className="text-base font-semibold flex items-center gap-2">
+                      <CalendarDays className="h-4 w-4 text-sky-500" /> Time Off Balances
+                    </h3>
+                    {!isDemo && <BalanceDialog onSaved={loadAll} />}
+                  </div>
+                  {dBalances.length === 0 ? (
+                    <EmptyState icon={CalendarDays} title="No PTO balances yet" hint="Add a balance for vacation, sick, or personal time." />
+                  ) : (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      {dBalances.map(b => (
+                        <Card key={b.id}>
+                          <CardContent className="p-4 text-center">
+                            <p className="text-sm text-foreground capitalize">{b.pto_type.replace("_", " ")}</p>
+                            <p className="text-2xl font-bold text-sky-500">{b.available_hours} hrs</p>
+                            <p className="text-xs text-muted-foreground">{b.used_hours} used of {b.total_hours}</p>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  )}
+                  <Card>
+                    <CardHeader className="flex flex-row items-center justify-between">
+                      <CardTitle className="text-base">Request Time Off</CardTitle>
+                      <PtoRequestDialog onSaved={loadAll} disabled={isDemo} />
+                    </CardHeader>
+                    <CardContent>
+                      {isDemo && <p className="text-sm text-muted-foreground">Sign in to submit a real PTO request.</p>}
+                      {!isDemo && dRequests.length === 0 && <p className="text-sm text-muted-foreground">No requests yet — click "New Request" above.</p>}
+                      <div className="space-y-3 mt-3">
+                        {dRequests.map(req => (
+                          <div key={req.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 gap-2 flex-wrap">
+                            <div>
+                              <p className="font-medium capitalize">{req.pto_type.replace("_", " ")} — {fmtDate(req.start_date)}{req.start_date !== req.end_date ? ` to ${fmtDate(req.end_date)}` : ""}</p>
+                              <p className="text-sm text-muted-foreground">{req.hours} hours{req.reason ? ` · ${req.reason}` : ""}</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <StatusBadge status={req.status} />
+                              {!isDemo && (
+                                <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_pto_requests", req.id, loadAll)}>
+                                  <Trash2 className="h-3 w-3" />
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </section>
+
+                {/* Benefits */}
+                <section className="space-y-3">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 className="text-base font-semibold flex items-center gap-2">
+                      <Heart className="h-4 w-4 text-rose-500" /> Benefits
+                    </h3>
+                    {!isDemo && <BenefitDialog onSaved={loadAll} />}
+                  </div>
+                  {dBenefits.length === 0 ? (
+                    <EmptyState icon={Heart} title="No benefits enrolled" hint="Add a plan you're enrolled in (health, dental, 401k, etc)." />
+                  ) : (
+                    <div className="space-y-3">
+                      {dBenefits.map(b => (
+                        <div key={b.id} className="flex items-center justify-between p-3 rounded-lg bg-muted/30 gap-2 flex-wrap">
+                          <div className="flex items-center gap-3">
+                            {b.status === "active" ? <CheckCircle className="h-4 w-4 text-emerald-500" /> : <XCircle className="h-4 w-4 text-muted-foreground" />}
+                            <div>
+                              <p className="font-medium">{b.plan_name}</p>
+                              <p className="text-sm text-muted-foreground capitalize">
+                                {b.plan_type.replace("_", " ")}{b.provider ? ` · ${b.provider}` : ""}{b.coverage_start ? ` · Effective ${fmtDate(b.coverage_start)}` : ""}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            {Number(b.monthly_cost) > 0 && <p className="font-medium">{fmt(b.monthly_cost)}/mo</p>}
+                            {!isDemo && (
+                              <Button variant="ghost" size="sm" onClick={() => deleteRow("employee_benefits", b.id, loadAll)}>
+                                <Trash2 className="h-3 w-3" />
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </TabsContent>
+
+              {/* ============ 7. PROFILE & TRAINING ============ */}
+              <TabsContent value="profile" className="space-y-4 mt-0">
+                <ProfileForm profile={dProfile} disabled={isDemo} userId={user?.id} onSaved={loadAll} />
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <LogVisitCard label="Training Matrix" desc="Required and completed training" to="/training-matrix" color="text-indigo-500" />
+                  <LogVisitCard label="Certifications" desc="Track expirations and renewals" to="/certifications" color="text-emerald-500" />
+                </div>
+              </TabsContent>
+            </Tabs>
+          </ESSWizardChrome>
+        );
+      })()}
     </div>
   );
 }
+
+// =========================================================
+// Wizard helper components
+// =========================================================
+function LinkOutStep({ title, description, to, cta, icon: Icon, color, bullets }: {
+  title: string; description: string; to: string; cta: string;
+  icon: React.ElementType; color: string; bullets: string[];
+}) {
+  return (
+    <div className="rounded-lg border bg-muted/30 p-5 space-y-3">
+      <div className="flex items-start gap-3">
+        <Icon className={`h-5 w-5 mt-0.5 ${color}`} />
+        <div>
+          <h3 className="font-semibold">{title}</h3>
+          <p className="text-sm text-muted-foreground">{description}</p>
+        </div>
+      </div>
+      <ul className="text-sm text-foreground space-y-1 pl-1">
+        {bullets.map((b) => (
+          <li key={b} className="flex items-start gap-2">
+            <CheckCircle className="h-3.5 w-3.5 mt-0.5 text-emerald-500 flex-shrink-0" />
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+      <Button asChild className="gap-1">
+        <Link to={to}>{cta} <ExternalLink className="h-3.5 w-3.5" /></Link>
+      </Button>
+    </div>
+  );
+}
+
+function LogVisitCard({ label, desc, to, color }: { label: string; desc: string; to: string; color: string }) {
+  return (
+    <Link to={to} className="block group">
+      <Card className="h-full hover:border-primary transition-colors">
+        <CardContent className="p-4 space-y-2">
+          <div className="flex items-center justify-between">
+            <p className={`font-semibold ${color}`}>{label}</p>
+            <ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary" />
+          </div>
+          <p className="text-xs text-muted-foreground">{desc}</p>
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
 
 // =========================================================
 // Helpers

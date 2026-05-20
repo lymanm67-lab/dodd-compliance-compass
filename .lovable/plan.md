@@ -1,87 +1,72 @@
-# 15-Day Trial Onboarding Email — Pathway-Aligned
+# Employee Self Service — Sequential Wizard Refactor
 
-A single branded onboarding email sent right after a new trial signup. **The email IS the kickoff** (live kickoff calls are paid-plan only). It mirrors the in-app **Start Here: Your Pathway to Success** flow and points users into the real screens they need during the 15 days.
+Restructure `EmployeePortalPage.tsx` (1,197 lines) into a clean step-by-step flow that mirrors a real shift: clock in → see your day → log work → handle exceptions → paperwork → pay → profile.
 
-## Subject
-"Your 15-day FocusOS™ trial — your Pathway to Success, day by day"
+## New flow (7 steps)
 
-## Email Sections
+1. **Clock In/Out** — Time Clock (start of shift gate)
+2. **Today's Schedule** — Assignments, clients, locations for today
+3. **Log Visit** — EVV / HPC / NMT entry (locked until clocked in)
+4. **Incident Reporting** — MUI / UI submission
+5. **Forms & Acknowledgments** — Outstanding forms to sign
+6. **Pay & Documents** — Paystubs, W-2, tax docs
+7. **Profile & Training** — Personal info, certifications, training status
 
-1. **Hero** — agency name + "15 days starts now" + **[Sign in to FocusOS]** magic-link button
-2. **Hero video thumbnail** (clickable → 10s MP4 dashboard tour in Supabase Storage)
-3. **Start Here checklist** (mirrors the in-app Pathway to Success)
-   - Sign in via magic link
-   - Complete HIPAA acknowledgment gate
-   - **Complete the Compliance Snapshot** (the missing step the user flagged) → `/get-started` — sets the baseline for the 15-day plan
-   - Finish Agency Profile setup
-   - Invite your team from the Team page
+## Gating rules
 
-4. **15-Day Pathway-Aligned Game Plan** (each day-block has its own AI illustration + concrete steps with the exact menu/route)
+- Steps 3 (Log Visit) requires user to be clocked in
+- If not clocked in, show a clear locked state with an **"Override (supervisor reason required)"** button → opens a small dialog asking for justification (free-text + supervisor name); reason is saved with the visit log
+- All other steps freely navigable
+- Top progress bar shows current step + completion count
 
-   - **Days 1–2 — Foundation**
-     - Compliance Snapshot (`/get-started`)
-     - HIPAA gate + Agency Profile
-     - Learn → **Cinematic Demos** (`/learn` → Cinematic Demos tab)
+## Layout
 
-   - **Days 3–4 — Learn the Platform**
-     - Learn → **Onboarding** (`/learn` → Onboarding)
-     - Learn → **Role Walkthroughs** (`/learn` → Walkthroughs) — pick Owner/QA/DSP track
-     - Learn → **Knowledge: Waiver Levels Guide** (`/learn` → Knowledge)
-
-   - **Days 5–7 — Team & Hiring**
-     - Invite employees via Team page (owner only, unlimited trial seats)
-     - **HR Hub → Employee Records** — add staff, credentials, training matrix
-     - Org chart + role assignments (owner, qa_lead, dsp, admin)
-     - Open hiring pipeline in HR Hub
-
-   - **Days 8–10 — Compliance & Reporting Cadence**
-     - **Reporting Calendar** — review what's due this month, set reminders
-     - Run a **Mock Audit** + export branded Compliance PDF
-     - Complete a form from the Forms Library
-
-   - **Days 11–13 — Daily Operations & Logs**
-     - **Employee Portal → Time Clock** (Clock In/Out from mobile bottom tab)
-     - **EVV** — capture electronic visit verification at point of service
-     - **HPC log** — Homemaker Personal Care daily notes
-     - **NMT log** — Non-Medical Transportation trip log (mileage, pickup/drop)
-     - **MUI/UI Incident Reporting** — file an incident, route for QA review
-
-   - **Days 14–15 — Billing & Conversion**
-     - 837P Billing + Waiver Billing review
-     - Review denial-prevention alerts
-     - Convert to paid Enterprise via Team page (unlocks kickoff call + admin tools)
-
-5. **Self-serve help** — FLO AI assistant, Help Center, Community Forum. Single line: *"Live onboarding calls are included with paid Enterprise plans."*
-6. **Trial countdown footer** — "X days left · Upgrade anytime" with **[Open your workspace]** magic-link
-
-All CTAs use the recipient's magic link so they land authenticated. **No Calendly link.**
-
-## Assets (auto-generated once, reused for every send)
-
-Uploaded to a public `email-assets` Supabase Storage bucket; URLs baked into the template.
-
-- 1 hero illustration (1200×600) — "FocusOS dashboard overview"
-- 6 day-block illustrations (600×400) — Foundation · Learn · Team & Hiring · Compliance/Reporting · Daily Logs · Billing & Conversion
-- 1 hero video (10s, 1080p, MP4) — animated dashboard tour
-- 1 still poster frame (JPG) as the clickable email thumbnail
-
-## Technical Details
-
-**Files**
 ```text
-NEW  supabase/functions/_shared/transactional-email-templates/trial-onboarding.tsx
-EDIT supabase/functions/_shared/transactional-email-templates/registry.ts
-EDIT supabase/functions/start-enterprise-trial/index.ts   (swap inline Resend → invoke send-transactional-email; remove Calendly line; idempotencyKey: 'trial-onboarding-${trial.id}')
-NEW  scripts/generate-trial-onboarding-assets.ts          (one-time imagegen ×7 + videogen ×1, uploads via storage_upload)
-NEW  migration: create public email-assets bucket + public-read policy if missing
+┌──────────────────────────────────────────────────────┐
+│  PageHeader: "Employee Self Service"                 │
+│  Progress: Step 3 of 7 ████████░░░░░░░░ 43%         │
+├──────────────────────────────────────────────────────┤
+│  [1 Clock] [2 Schedule] [3 Log] [4 Incident] ...     │  ← step pills (clickable)
+├──────────────────────────────────────────────────────┤
+│                                                      │
+│   <Active Step Card>                                 │
+│   Heading + description                              │
+│   Step-specific content                              │
+│                                                      │
+├──────────────────────────────────────────────────────┤
+│  [← Back]                    [Skip] [Next →]         │
+└──────────────────────────────────────────────────────┘
 ```
 
-**Trigger** — `start-enterprise-trial` invokes `send-transactional-email` with templateName `'trial-onboarding'`, templateData `{ full_name, agency_name, magic_link, sign_in_url, trial_end_date }`. Internal CC notification to `lymanm67@gmail.com` + `info@focuseddriven.com` sent as a separate plain notification.
+- Desktop: horizontal step pills + framer-motion slide between steps
+- Mobile: dropdown step selector + bottom-fixed Next/Back
 
-**Prereqs (agent-handled silently)** — verify email domain, run `setup_email_infra` if needed, run `scaffold_transactional_email` if needed, deploy edge functions.
+## Files
+
+- **Edit** `src/pages/EmployeePortalPage.tsx` — replace current tab/section layout with `<ESSWizard>` shell; keep all existing data-loading hooks intact, just relocate sections into step components
+- **Create** `src/components/employee-portal/ESSWizard.tsx` — wizard shell (progress bar, step pills, navigation, framer-motion transitions)
+- **Create** `src/components/employee-portal/steps/Step1Clock.tsx`
+- **Create** `src/components/employee-portal/steps/Step2Schedule.tsx`
+- **Create** `src/components/employee-portal/steps/Step3LogVisit.tsx` (with `ClockInGate` wrapper + override dialog)
+- **Create** `src/components/employee-portal/steps/Step4Incident.tsx`
+- **Create** `src/components/employee-portal/steps/Step5Forms.tsx`
+- **Create** `src/components/employee-portal/steps/Step6Pay.tsx`
+- **Create** `src/components/employee-portal/steps/Step7Profile.tsx`
+- **Create** `src/components/employee-portal/ClockInOverrideDialog.tsx`
+- **Create** `src/hooks/useEssWizard.ts` — local state for current step, clock-in status, override reason; persists to localStorage so refresh keeps user on the same step
+- **No backend changes** — uses existing tables and edge functions; override reason is stored as a column already present on visit logs (or appended to notes if not)
 
 ## Out of scope
-- Multi-email drip (day 1/8/14 reminders already exist in `expire-trials`)
-- Per-recipient personalized images, A/B subject testing
-- In-app onboarding tour changes
-- Any live kickoff call (paid plans only)
+
+- New tables or RLS changes
+- Reworking individual sub-features (EVV form fields, paystub renderer, etc.) — those are lifted in place
+- Mobile bottom tab bar changes
+- Audio/TTS narration
+
+## Technical notes
+
+- Reuse existing data-loading hooks from current `EmployeePortalPage` — move them into the wizard root and pass data down via props
+- Use `<PageHeader />` + `getPhaseTheme('sustain')` + `<Card variant="..." phase="sustain" />` per visual primitives rule
+- `framer-motion` `<AnimatePresence mode="wait">` for step transitions
+- `sonner` for override confirmations and step-complete toasts
+- Clock-in state derived from existing time-clock data (single source of truth, not duplicated in wizard state)
