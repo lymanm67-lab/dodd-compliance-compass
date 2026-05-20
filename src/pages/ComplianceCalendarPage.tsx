@@ -101,6 +101,36 @@ export default function ComplianceCalendarPage() {
     markComplete,
   } = useComplianceEvents();
   const { activeCommitments } = useIWillCommitments();
+  const [seeding, setSeeding] = useState(false);
+
+  const handleAutoSeed = async () => {
+    const { OHIO_COMPLIANCE_DEADLINES, nextOccurrence } = await import("@/data/ohioComplianceDeadlines");
+    const existingTitles = new Set([...upcomingEvents, ...completedEvents].map((e) => e.title));
+    const toAdd = OHIO_COMPLIANCE_DEADLINES.filter((d) => !existingTitles.has(d.title));
+    if (!toAdd.length) {
+      const { toast } = await import("@/hooks/use-toast");
+      toast({ title: "Already seeded", description: "All Ohio deadlines are already on your calendar." });
+      return;
+    }
+    setSeeding(true);
+    let added = 0;
+    for (const d of toAdd) {
+      const result = await createEvent({
+        title: d.title,
+        description: d.description,
+        event_type: d.event_type,
+        event_date: nextOccurrence(d),
+        reminder_days: d.reminder_days,
+        is_recurring: true,
+        recurrence_pattern: d.recurrence_pattern,
+      });
+      if (result) added++;
+    }
+    setSeeding(false);
+    const { toast } = await import("@/hooks/use-toast");
+    toast({ title: "Ohio deadlines added", description: `${added} recurring compliance events seeded.` });
+  };
+
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
