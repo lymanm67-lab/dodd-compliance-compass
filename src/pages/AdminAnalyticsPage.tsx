@@ -404,6 +404,8 @@ export default function AdminAnalyticsPage() {
             </Card>
           </>
         )}
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );
