@@ -98,6 +98,10 @@ const MockAuditPage = lazy(() => import("./pages/MockAuditPage"));
 const POCGeneratorPage = lazy(() => import("./pages/POCGeneratorPage"));
 const POCBuilderPage = lazy(() => import("./pages/POCBuilderPage"));
 const EVVPage = lazy(() => import("./pages/EVVPage"));
+const EnterpriseTrialPage = lazy(() => import("./pages/EnterpriseTrialPage"));
+const TrialTeamPage = lazy(() => import("./pages/TrialTeamPage"));
+import { TrialBanner } from "@/components/trial/TrialBanner";
+import { TrialExpiredScreen } from "@/components/trial/TrialExpiredScreen";
 const BillingPage = lazy(() => import("./pages/BillingPage"));
 const CustomerBillingSummaryPage = lazy(() => import("./pages/CustomerBillingSummaryPage"));
 const EHRPage = lazy(() => import("./pages/EHRPage"));
@@ -371,6 +375,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
      '/thanks/',
      '/resources/',
      '/demo/',
+     '/enterprise-trial',
    ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
@@ -385,6 +390,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   
   return (
     <AppLayout>
+      <TrialBanner />
       <BackToCoachBanner />
       {children}
       <Suspense fallback={null}>
@@ -700,6 +706,10 @@ function AnimatedRoutes() {
                 <Route path="/financial-reports" element={<Navigate to="/expenses" replace />} />
                 <Route path="/staffing-intelligence" element={<Navigate to="/staffing-tools" replace />} />
                 
+                {/* Enterprise trial */}
+                <Route path="/enterprise-trial" element={<EnterpriseTrialPage />} />
+                <Route path="/trial/team" element={<TrialTeamPage />} />
+
                 {/* Catch-all */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
@@ -735,6 +745,7 @@ const App = () => (
                             <HIPAAComplianceGate>
                               <AnimatedRoutes />
                             </HIPAAComplianceGate>
+                            <TrialExpiredScreen />
                             <Suspense fallback={null}>
                               <FloGlobalCoach />
                               <ExitIntentPopup />

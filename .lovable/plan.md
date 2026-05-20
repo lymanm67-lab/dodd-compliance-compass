@@ -1,62 +1,128 @@
-# AI Assist for Annual Forms + County Board Template Scan
+# 15-Day Enterprise Trial Flow
 
-## Recommendation for Calendar Source
+Reuses existing `prepaid_access` table (`tier='enterprise'`, `expires_at`, `status`) and existing `check-subscription` function.
 
-**Hybrid: curated seed (rules) + DODD scan (additions only).**
+## Locked-in decisions
 
-Why this beats both options you listed:
-- Pure curated drifts out of date when DODD adds a new annual obligation.
-- Pure live-scan is noisy — DODD posts hundreds of memos, most aren't recurring annual forms.
-- Hybrid = the 15 known recurring forms are always correct (hand-maintained seed), and the existing `dodd-monitor` edge function flags any *new* memo that matches annual-form keywords ("annual report due", "yearly submission", "calendar year") as a "Suggested addition" for you to one-click approve into the calendar.
+- **Access:** Full Enterprise features. **No admin/owner-only tools** (Command Center, role management, billing config, SEO admin, affiliate admin stay locked).
+- **Seats:** **Unlimited multi-user seats** during trial — primary signer invites unlimited employees; all share the trial workspace.
+- **Day 15:** Hard lock for **every user on the trial workspace** simultaneously. No grace period.
+- **One trial per agency** (deduped by primary email + agency name). Re-signup blocked → "Contact sales".
 
-## What gets built
+---
 
-### 1. County Board template registry (new table + seeder)
-- New table `county_board_form_templates`: county_name, county_slug, form_type (`mui_annual`, `ui_trend`, `provider_oversight`, etc.), schema (jsonb of fields), submission_email, submission_url, source_url, last_verified_at.
-- One-time Firecrawl scan edge function (`county-form-scanner`) that crawls the top 15 county DD board sites (Summit, Cuyahoga, Franklin, Hamilton, Montgomery, Lucas, Stark, Butler, Lorain, Mahoning, Lake, Warren, Clermont, Delaware, Greene) for "annual MUI report" / "provider annual report" PDFs, extracts field schema with Gemini, writes to the registry.
-- Counties without a published form fall back to a **generic Summit-style template**.
+## 1. Schema (1 migration)
 
-### 2. County dropdown on `/county-board-report`
-- Replace hardcoded "Summit DD" with `<Select>` listing all 88 counties (favorites pinned via existing `useFavoriteCountyBoards`).
-- On change → reload form schema from `county_board_form_templates`, update branding (county name/logo on PDF), update submission email.
+**New table: `enterprise_trials`** (workspace-level, since `prepaid_access` is per-email)
+- `id`, `agency_name`, `primary_email`, `primary_user_id`
+- `trial_start`, `trial_end` (now + 15d)
+- `status`: `trialing | expired | converted | revoked`
+- `converted_at`, `converted_subscription_id`
+- `metadata jsonb` (reminders_sent, etc.)
+- Unique index on `lower(primary_email)` and `lower(agency_name)` where `status='trialing'`
 
-### 3. Annual Compliance Calendar upgrade (`/reporting-calendar`)
-- New table `annual_compliance_forms`: form_key, title, description, frequency, due_month/due_day, applies_to (provider types), source_url, ai_assist_enabled, template_ref.
-- Seed ~15 forms: MUI Annual, UI Trend Analysis, Provider Compliance Review, DSP Wage Survey (CY), OISC Annual, OTS Annual, EVV Attestation, Workers Comp True-Up, Liability Renewal, 1099/W-2 distribution, Background Check Renewals, CPR/First Aid recerts (annual cohort), Vehicle Inspection (annual), HIPAA Risk Assessment, Annual Policy Review.
-- Each calendar row gets a **"AI Assist →"** button that opens the form pre-filled.
+**New table: `enterprise_trial_members`**
+- `trial_id` FK → enterprise_trials
+- `user_id` FK → auth.users
+- `role`: `owner | member`
+- `invited_email`, `invited_at`, `joined_at`
+- Unique `(trial_id, user_id)` and `(trial_id, lower(invited_email))`
 
-### 4. AI Assist edge function (`annual-form-ai-assist`)
-- Input: `{ form_key, county_slug?, year }`
-- Pulls relevant agency data: incidents → mui_incidents, employees → for DSP wage, time_clock → for OISC, etc.
-- Calls Lovable AI (`google/gemini-3-flash-preview`) with the form's schema + agency data → returns pre-filled JSON for every textarea field (trends, action plans, narratives, high-frequency individual summaries).
-- Returns confidence per field + "Edit before submit" flag. User always reviews.
+**RLS:** members can read their own trial row; only owner can invite/remove. Security definer `get_user_trial(uuid)` returns active trial for any member.
 
-### 5. DODD auto-discovery (additive)
-- Extend `dodd-monitor` to flag memos matching `/annual.{0,30}(report|submission|due|filing)/i` → writes to `annual_compliance_forms` with `status='suggested'`.
-- Admin UI on `/reporting-calendar` shows "Suggested forms from DODD (2)" banner → click to approve/dismiss.
+## 2. Edge functions
 
-## Files / scope
+**`start-enterprise-trial`** (public, zod, honeypot, 3/hr IP rate limit)
+- Input: `{ email, full_name, agency_name, phone, county }`
+- Creates auth user + `enterprise_trials` row + `enterprise_trial_members` (owner)
+- Sends magic-link welcome email + Calendly kickoff
+- CCs `lymanm67@gmail.com` + `info@focuseddriven.com`
 
-**New:**
-- Migration: `county_board_form_templates`, `annual_compliance_forms` tables + RLS + seed inserts
-- Edge function: `supabase/functions/annual-form-ai-assist/index.ts`
-- Edge function: `supabase/functions/county-form-scanner/index.ts` (one-shot Firecrawl)
-- Component: `src/components/county-board/CountySelector.tsx`
-- Component: `src/components/calendar/AIAssistButton.tsx`
-- Component: `src/components/calendar/SuggestedFormsBanner.tsx`
+**`invite-trial-member`** (JWT, owner only)
+- Input: `{ emails: string[] }` (no cap)
+- For each: create auth user (or link existing) + insert `enterprise_trial_members` + send invite email with magic link
+- Rejects if trial expired
 
-**Edited:**
-- `src/pages/CountyBoardAnnualReportPage.tsx` — add county dropdown + load template from DB
-- `src/pages/ReportingCalendarPage.tsx` — switch from static list to DB-backed, add AI Assist buttons
-- `supabase/functions/dodd-monitor/index.ts` — annual-form keyword detection
+**`expire-trials`** (cron daily 6am ET)
+- `trialing` → `expired` when `trial_end < now()`
+- Reminder emails at day 8 / 14 / 1 / expired → **sent to all members**, idempotent via `metadata.reminders_sent`
 
-## Out of scope (do later)
-- Auto-submitting forms to county boards (still PDF + mailto)
-- AI for non-annual recurring forms (monthly/quarterly) — only annual for v1
-- The other 73 counties — generic template covers them; specific scrape on demand
+**`convert-trial-to-paid`** (JWT, owner only)
+- Wraps Stripe checkout with seat count = current member count, `metadata.trial_id`
+- Webhook flips trial → `converted`, mirrors members into paid subscription
 
-## Effort
-Medium. ~3-4 build cycles. Firecrawl scan runs once (≈15 page-loads).
+**Edit `check-subscription`**
+- After Stripe check, call `get_user_trial(auth.uid())`
+- `trialing` → `{ subscribed: true, tier: 'enterprise', is_trial: true, trial_role, days_remaining, trial_end, member_count }`
+- `expired` → `{ subscribed: false, tier: 'free', trial_expired: true }`
+- Paid sub always wins
 
-## Open question
-Confirm the **15 county list** above, or swap any out for counties you actually work with?
+**Cron:** pg_cron daily → `expire-trials` via `supabase--insert`
+
+## 3. Access gating (Enterprise without admin)
+
+`useTrialAccess()` hook surfacing `isTrialUser`, `isTrialOwner`, `trialExpired`, `daysRemaining`.
+
+Blocked for **all trial users** (admin-only):
+- `/admin/*` (Command Center, SEO, affiliate, user management)
+- Billing config, role/seat assignment outside trial invites, white-label
+- Outbound real email/SMS sends (view templates OK)
+
+Owner-only within trial:
+- Invite/remove members
+- Convert to paid
+
+`<TrialGate blockAdmin>` wrapper hides admin features with "Available after upgrade" card.
+
+## 4. Frontend
+
+**`/enterprise-trial`** — `EnterpriseTrialPage.tsx`
+- Public AIDA landing: hero, what's included (incl. "Invite your whole team — unlimited seats during trial"), FAQ, signup form
+- POSTs `start-enterprise-trial`, success state "Check your email"
+
+**`/trial/team`** — `TrialTeamPage.tsx` (owner only)
+- Invite by email (bulk paste supported), see member list, resend invite, remove member
+- "Unlimited seats during trial" callout
+
+**`TrialBanner`** — mounted in `ConditionalLayout` when `is_trial`
+- Days remaining + member count + escalating color at 7d/3d/1d
+- "Invite team" (owner) + "Convert to Enterprise" CTAs
+
+**`TrialConversionModal`** — auto-opens at 2d remaining (once/session)
+- Shows seat-priced quote (current member count × Enterprise seat price)
+- "Convert" → Stripe checkout in new tab
+- "Talk to Sales" → mailto + Calendly
+
+**`TrialExpiredScreen`** — full-screen overlay when `trial_expired`
+- Shown to every member on the workspace
+- Two CTAs: Subscribe / Talk to Sales + logout
+
+**Edits:**
+- `AuthContext.tsx` — surface trial fields incl. role/member count
+- `App.tsx` — lazy routes `/enterprise-trial`, `/trial/team` + global `TrialExpiredScreen`
+- `ConditionalLayout` — mount `TrialBanner`
+- Admin route files — wrap in `<TrialGate blockAdmin>`
+
+## 5. Emails (5 templates, all branded FocusOS™, CC required addresses)
+
+- `trial-welcome.tsx` (owner) — magic link + kickoff + "invite your team" CTA
+- `trial-member-invite.tsx` — invited member magic link + workspace context
+- `trial-reminder-day8.tsx` — halfway check-in (all members)
+- `trial-reminder-day14.tsx` — 24h warning + convert CTA (all members)
+- `trial-expired.tsx` — locked out (all members)
+
+## 6. Out of scope
+
+- No grace period
+- No card-on-file at signup
+- No auto-charge day 16
+- No per-seat trial usage analytics
+- Member self-removal (owner only manages roster)
+
+## File summary
+
+**New:** 1 migration · 4 edge functions · 5 email templates · 2 pages · 5 components · 1 hook
+**Edited:** `check-subscription/index.ts` · `AuthContext.tsx` · `App.tsx` · `ConditionalLayout.tsx` · admin route wrappers
+**Cron:** 1 pg_cron job
+
+Toggle Plan Mode off and say "go" to build.

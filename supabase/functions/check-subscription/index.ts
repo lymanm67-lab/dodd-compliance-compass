@@ -136,6 +136,54 @@ serve(async (req) => {
       });
     }
 
+    // Check for active enterprise trial (workspace-level)
+    const { data: trialRow } = await supabaseClient
+      .rpc("get_user_trial", { _user_id: user.id })
+      .maybeSingle();
+
+    if (trialRow && trialRow.status === "trialing") {
+      const trialEndMs = new Date(trialRow.trial_end).getTime();
+      if (trialEndMs > Date.now()) {
+        const daysRemaining = Math.ceil((trialEndMs - Date.now()) / 86_400_000);
+        logStep("Active enterprise trial", { trial_id: trialRow.trial_id, daysRemaining });
+        return new Response(JSON.stringify({
+          subscribed: true,
+          tier: "enterprise",
+          subscription_end: trialRow.trial_end,
+          is_consulting_client: false,
+          is_trial: true,
+          trial_end: trialRow.trial_end,
+          is_enterprise_trial: true,
+          trial_id: trialRow.trial_id,
+          trial_role: trialRow.role,
+          trial_days_remaining: daysRemaining,
+          trial_member_count: Number(trialRow.member_count ?? 1),
+          trial_agency_name: trialRow.agency_name,
+        }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 200,
+        });
+      }
+    }
+    if (trialRow && trialRow.status === "expired") {
+      logStep("Expired enterprise trial — lockout");
+      return new Response(JSON.stringify({
+        subscribed: false,
+        tier: "free",
+        subscription_end: null,
+        is_consulting_client: false,
+        is_trial: false,
+        is_enterprise_trial: true,
+        trial_expired: true,
+        trial_id: trialRow.trial_id,
+        trial_role: trialRow.role,
+        trial_agency_name: trialRow.agency_name,
+      }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      });
+    }
+
     // First check if user is a consulting client with active access
     const { data: consultingClient } = await supabaseClient
       .from("consulting_clients")
