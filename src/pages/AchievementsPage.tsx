@@ -3,6 +3,7 @@ import { useTrainingCourses } from "@/hooks/useTrainingCourses";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
 import { useUserPoints } from "@/hooks/useUserPoints";
 import { useUserAchievements, ACHIEVEMENT_DEFINITIONS } from "@/hooks/useUserAchievements";
+import { useJourneyCompletion } from "@/hooks/useJourneyCompletion";
 import { PointsDisplay } from "@/components/training/PointsDisplay";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -63,6 +64,7 @@ export default function AchievementsPage() {
   // Database-backed points and achievements
   const { points: userPoints, isLoading: pointsLoading } = useUserPoints();
   const { achievements, isLoading: achievementsLoading } = useUserAchievements();
+  const { completionStatus: journey } = useJourneyCompletion();
 
   // Use demo data when in demo mode and not cleared
   const showDemoData = isDemoMode && !demoDataCleared;
@@ -511,6 +513,107 @@ export default function AchievementsPage() {
                   )}
                 </motion.div>
               </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Compliance Journey – wired to useJourneyCompletion */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.52 }}
+        >
+          <Card className="mt-6 bg-gradient-to-br from-violet-500/5 to-fuchsia-500/5 border-violet-500/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500">
+                  <Target className="w-5 h-5 text-white" />
+                </div>
+                <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+                  Compliance Journey
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {(() => {
+                const steps = [
+                  { key: "snapshot" as const,        label: "Compliance Snapshot", icon: Camera,        route: "/snapshot",         pts: 100, color: "text-emerald-400", gradient: "from-emerald-500/20 to-green-500/20",   border: "border-emerald-500/30" },
+                  { key: "site-prep" as const,      label: "Site Visit Prep",     icon: Building2,     route: "/site-prep",        pts: 150, color: "text-blue-400",    gradient: "from-blue-500/20 to-cyan-500/20",       border: "border-blue-500/30" },
+                  { key: "game-plan" as const,      label: "90-Day Game Plan",    icon: Zap,           route: "/first-30-days",    pts: 250, color: "text-amber-400",   gradient: "from-amber-500/20 to-orange-500/20",    border: "border-amber-500/30" },
+                  { key: "training" as const,       label: "Training Complete",   icon: GraduationCap, route: "/training-courses", pts: 200, color: "text-purple-400",  gradient: "from-purple-500/20 to-pink-500/20",     border: "border-purple-500/30" },
+                  { key: "certifications" as const, label: "Certifications",      icon: Award,         route: "/credentials",      pts: 200, color: "text-cyan-400",    gradient: "from-cyan-500/20 to-teal-500/20",       border: "border-cyan-500/30" },
+                  { key: "success" as const,        label: "Full Compliance",     icon: Trophy,        route: "/dashboard",        pts: 500, color: "text-rose-400",    gradient: "from-rose-500/20 to-red-500/20",        border: "border-rose-500/30" },
+                ];
+                const completedCount = steps.filter(s => journey[s.key]).length;
+                const journeyPoints = steps.filter(s => journey[s.key]).reduce((sum, s) => sum + s.pts, 0);
+                return (
+                  <>
+                    <div className="flex items-center justify-between mb-4">
+                      <p className="text-sm text-foreground">
+                        <span className="font-semibold text-violet-400">{completedCount}/{steps.length}</span> milestones complete
+                      </p>
+                      {journeyPoints > 0 && (
+                        <Badge className="bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0">
+                          <Star className="w-3 h-3 mr-1" /> {journeyPoints} pts earned
+                        </Badge>
+                      )}
+                    </div>
+                    <Progress value={(completedCount / steps.length) * 100} className="mb-4 h-2" />
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                      {steps.map((step, idx) => {
+                        const done = journey[step.key];
+                        const Icon = step.icon;
+                        return (
+                          <motion.div
+                            key={step.key}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ delay: idx * 0.08, type: "spring" }}
+                            whileHover={{ scale: 1.03 }}
+                            className={`p-4 rounded-xl border text-center transition-all ${
+                              done
+                                ? `bg-gradient-to-br ${step.gradient} ${step.border} shadow-md`
+                                : "bg-muted/20 border-dashed border-muted-foreground/20"
+                            }`}
+                          >
+                            {done ? (
+                              <motion.div
+                                initial={{ scale: 0 }}
+                                animate={{ scale: 1 }}
+                                transition={{ type: "spring", bounce: 0.5 }}
+                                className="w-12 h-12 mx-auto rounded-full bg-gradient-to-br from-emerald-500 to-green-500 flex items-center justify-center mb-2 shadow-lg"
+                              >
+                                <CheckCircle2 className="w-6 h-6 text-white" />
+                              </motion.div>
+                            ) : (
+                              <div className="w-12 h-12 mx-auto rounded-full bg-muted/40 flex items-center justify-center mb-2">
+                                <Icon className="w-6 h-6 text-muted-foreground/60" />
+                              </div>
+                            )}
+                            <h4 className={`font-semibold text-sm ${done ? step.color : "text-muted-foreground"}`}>
+                              {step.label}
+                            </h4>
+                            {done ? (
+                              <Badge className="mt-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white border-0 text-[10px]">
+                                <Star className="w-2.5 h-2.5 mr-0.5" /> {step.pts} pts
+                              </Badge>
+                            ) : (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                className="mt-2 text-xs h-7 border-violet-500/40 text-violet-400 hover:bg-violet-500/10"
+                                onClick={() => navigate(step.route)}
+                              >
+                                Start
+                              </Button>
+                            )}
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  </>
+                );
+              })()}
             </CardContent>
           </Card>
         </motion.div>
