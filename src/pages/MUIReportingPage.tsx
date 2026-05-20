@@ -13,6 +13,7 @@ import { MUIPocketCard } from "@/components/MUIPocketCard";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { demoMUIIncidents } from "@/data/demoComplianceData";
+import { MUIIncidentLog } from "@/components/mui/MUIIncidentLog";
 import { 
   AlertTriangle, 
   Clock, 
@@ -646,8 +647,12 @@ export default function MUIReportingPage() {
           </Card>
         )}
 
-        <Tabs defaultValue="categories" className="space-y-6">
+        <Tabs defaultValue="log" className="space-y-6">
           <TabsList className="h-auto flex flex-wrap sm:inline-flex sm:flex-nowrap w-full sm:w-auto gap-1 p-1">
+            <TabsTrigger value="log" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
+              <span className="sm:hidden">Log</span>
+              <span className="hidden sm:inline">Incident Log</span>
+            </TabsTrigger>
             <TabsTrigger value="categories" className="flex-1 sm:flex-none text-xs sm:text-sm px-2 sm:px-3">
               <span className="sm:hidden">MUI</span>
               <span className="hidden sm:inline">MUI Categories</span>
@@ -668,6 +673,12 @@ export default function MUIReportingPage() {
               Resources
             </TabsTrigger>
           </TabsList>
+
+          {/* Incident Log Tab */}
+          <TabsContent value="log" className="space-y-6">
+            <MUIIncidentLog />
+          </TabsContent>
+
 
           {/* MUI Categories Tab */}
           <TabsContent value="categories" className="space-y-6">
