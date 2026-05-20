@@ -703,6 +703,272 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
 </div>`,
   },
 
+
+  // ===== ADDED TO BALANCE CATEGORIES (target: 6 per non-custom segment) =====
+
+  // --- ENGAGEMENT (+1) ---
+  {
+    id: "client-satisfaction-survey",
+    name: "Client Satisfaction Survey",
+    description: "Invite clients and families to share feedback via a short survey",
+    subject: "Your feedback shapes {{company_name}} — 2 minutes?",
+    category: "engagement",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h1 style="color:#7c3aed;">We'd love your feedback, {{name}}</h1>
+  <p>At <strong>{{company_name}}</strong>, your experience drives every decision we make.</p>
+  <p>Please take 2 minutes to share how we're doing — your input directly informs our next quarter of improvements.</p>
+  <div style="text-align:center;margin:28px 0;">
+    <a href="{{survey_url}}" style="background:#7c3aed;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;">Take the 2-Minute Survey →</a>
+  </div>
+  <p style="color:#6b7280;font-size:14px;">Thank you,<br/>{{sender_name}}</p>
+</div>`,
+  },
+
+  // --- COMPLIANCE (+3) ---
+  {
+    id: "compliance-policy-update",
+    name: "Policy & Procedure Update",
+    description: "Notify staff of a revised policy and require acknowledgment",
+    subject: "Policy Update — Acknowledgment Required by {{due_date}}",
+    category: "compliance",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <div style="background:#0f766e;color:#fff;padding:18px;border-radius:8px 8px 0 0;">
+    <h1 style="margin:0;font-size:20px;">📘 Policy Update</h1>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 8px 8px;">
+    <p>Hi {{name}},</p>
+    <p>We've updated the <strong>{{policy_name}}</strong> policy effective <strong>{{effective_date}}</strong>.</p>
+    <p>{{summary_of_change}}</p>
+    <div style="background:#ecfdf5;padding:14px;border-left:4px solid #10b981;border-radius:6px;margin:16px 0;">
+      <strong>Action required:</strong> Read &amp; acknowledge by <strong>{{due_date}}</strong>.
+    </div>
+    <div style="text-align:center;margin:24px 0;">
+      <a href="{{ack_url}}" style="background:#0f766e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">Acknowledge Policy →</a>
+    </div>
+    <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, Compliance</p>
+  </div>
+</div>`,
+  },
+  {
+    id: "compliance-training-due",
+    name: "Mandatory Training Due",
+    description: "Remind staff that an annual or required training is due",
+    subject: "Training Due: {{training_name}} — Complete by {{due_date}}",
+    category: "compliance",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h2 style="color:#dc2626;">⏰ Training Due Soon</h2>
+  <p>Hi {{name}},</p>
+  <p>Your <strong>{{training_name}}</strong> certification expires on <strong>{{due_date}}</strong>. Please complete the renewal to stay compliant.</p>
+  <ul>
+    <li>Estimated time: {{duration}}</li>
+    <li>Required for: {{role}}</li>
+  </ul>
+  <div style="text-align:center;margin:24px 0;">
+    <a href="{{training_url}}" style="background:#dc2626;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">Start Training →</a>
+  </div>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, HR &amp; Compliance</p>
+</div>`,
+  },
+  {
+    id: "compliance-audit-prep",
+    name: "Audit Prep Checklist",
+    description: "Pre-audit checklist for staff before a state or DODD site visit",
+    subject: "Site Visit Prep — Checklist for {{audit_date}}",
+    category: "compliance",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h1 style="color:#0f172a;">Site Visit Prep — {{audit_date}}</h1>
+  <p>Hi {{name}},</p>
+  <p>A {{audit_type}} review is scheduled for <strong>{{audit_date}}</strong>. Please complete the following before close of business <strong>{{prep_deadline}}</strong>:</p>
+  <ol>
+    <li>Review your client charts &amp; ISP signatures</li>
+    <li>Confirm all MUI/UI incidents are filed and resolved</li>
+    <li>Confirm training matrix is current</li>
+    <li>Print Compliance Snapshot PDF from FocusOS</li>
+    <li>Brief on-duty staff on Q&amp;A protocol</li>
+  </ol>
+  <div style="text-align:center;margin:24px 0;">
+    <a href="{{prep_url}}" style="background:#1e56c1;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">Open Audit Prep →</a>
+  </div>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, QA Lead</p>
+</div>`,
+  },
+
+  // --- RECRUITMENT (+4) ---
+  {
+    id: "recruitment-application-received",
+    name: "Application Received",
+    description: "Confirm application receipt and outline next steps",
+    subject: "We received your application — {{company_name}}",
+    category: "recruitment",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h1 style="color:#0ea5e9;">Thanks for applying, {{name}}!</h1>
+  <p>We've received your application for <strong>{{position}}</strong> at <strong>{{company_name}}</strong>.</p>
+  <p><strong>What happens next:</strong></p>
+  <ol>
+    <li>Our team will review within 3 business days</li>
+    <li>Qualified candidates receive an interview invite</li>
+    <li>Offers are extended within 1 week of interview</li>
+  </ol>
+  <p>Have questions in the meantime? Just reply to this email.</p>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, Hiring Team</p>
+</div>`,
+  },
+  {
+    id: "recruitment-interview-invite",
+    name: "Interview Invitation",
+    description: "Invite candidate to schedule an interview",
+    subject: "Let's talk — interview invite for {{position}}",
+    category: "recruitment",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h2 style="color:#10b981;">You're invited to interview! 🎉</h2>
+  <p>Hi {{name}},</p>
+  <p>We were impressed by your application for <strong>{{position}}</strong> and would love to chat further.</p>
+  <p>Please book a time that works for you:</p>
+  <div style="text-align:center;margin:24px 0;">
+    <a href="{{schedule_url}}" style="background:#10b981;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;">Schedule Interview →</a>
+  </div>
+  <p>Interviews are roughly 30 minutes via video call.</p>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, {{company_name}}</p>
+</div>`,
+  },
+  {
+    id: "recruitment-offer-letter",
+    name: "Offer Letter",
+    description: "Extend a formal offer to a candidate",
+    subject: "Your offer from {{company_name}} 🎉",
+    category: "recruitment",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <div style="background:linear-gradient(135deg,#10b981,#0ea5e9);color:#fff;padding:24px;border-radius:8px 8px 0 0;text-align:center;">
+    <h1 style="margin:0;">Welcome to the team, {{name}}!</h1>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:24px;border-radius:0 0 8px 8px;">
+    <p>We're thrilled to offer you the <strong>{{position}}</strong> role at <strong>{{company_name}}</strong>.</p>
+    <ul>
+      <li><strong>Start date:</strong> {{start_date}}</li>
+      <li><strong>Compensation:</strong> {{pay_rate}}</li>
+      <li><strong>Schedule:</strong> {{schedule}}</li>
+    </ul>
+    <p>Please review the full offer details and sign electronically below.</p>
+    <div style="text-align:center;margin:24px 0;">
+      <a href="{{offer_url}}" style="background:#10b981;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;">Review &amp; Sign Offer →</a>
+    </div>
+    <p style="color:#6b7280;font-size:13px;">Welcome aboard,<br/>{{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
+    id: "recruitment-talent-pool",
+    name: "Talent Pool Nurture",
+    description: "Keep silver-medal candidates warm for future openings",
+    subject: "We haven't forgotten about you, {{name}}",
+    category: "recruitment",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h2 style="color:#7c3aed;">Still on our radar 🎯</h2>
+  <p>Hi {{name}},</p>
+  <p>Thanks again for interviewing with <strong>{{company_name}}</strong>. While we went with another candidate this round, you stood out — and we'd love to keep in touch.</p>
+  <p>We expect new openings in <strong>{{timeframe}}</strong>. Would you like to be the first to hear when {{role_type}} roles open up?</p>
+  <div style="text-align:center;margin:24px 0;">
+    <a href="{{optin_url}}" style="background:#7c3aed;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">Keep Me Posted →</a>
+  </div>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, Hiring Team</p>
+</div>`,
+  },
+
+  // --- OPERATIONS (+4) ---
+  {
+    id: "ops-shift-coverage-needed",
+    name: "Shift Coverage Needed",
+    description: "Alert staff that a shift needs coverage",
+    subject: "Shift coverage needed — {{shift_date}} {{shift_time}}",
+    category: "operations",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h2 style="color:#f59e0b;">🆘 Shift Coverage Needed</h2>
+  <p>Hi {{name}},</p>
+  <p>We need coverage for the following shift:</p>
+  <div style="background:#fffbeb;border-left:4px solid #f59e0b;padding:14px;border-radius:6px;margin:14px 0;">
+    <p style="margin:0;"><strong>Date:</strong> {{shift_date}}</p>
+    <p style="margin:0;"><strong>Time:</strong> {{shift_time}}</p>
+    <p style="margin:0;"><strong>Location:</strong> {{location}}</p>
+    <p style="margin:0;"><strong>Client:</strong> {{client_initials}}</p>
+  </div>
+  <div style="text-align:center;margin:24px 0;">
+    <a href="{{claim_url}}" style="background:#f59e0b;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">Claim This Shift →</a>
+  </div>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, Scheduling</p>
+</div>`,
+  },
+  {
+    id: "ops-payroll-reminder",
+    name: "Payroll Cutoff Reminder",
+    description: "Remind staff to submit timesheets before payroll cutoff",
+    subject: "Timesheet due by {{cutoff_time}} — {{cutoff_date}}",
+    category: "operations",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h2 style="color:#0f766e;">⏱ Timesheet Cutoff</h2>
+  <p>Hi {{name}},</p>
+  <p>Friendly reminder: timesheets are due by <strong>{{cutoff_time}}</strong> on <strong>{{cutoff_date}}</strong> for pay period <strong>{{pay_period}}</strong>.</p>
+  <p>Late submissions will be processed on the next pay cycle.</p>
+  <div style="text-align:center;margin:24px 0;">
+    <a href="{{timesheet_url}}" style="background:#0f766e;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">Submit Timesheet →</a>
+  </div>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, Payroll</p>
+</div>`,
+  },
+  {
+    id: "ops-system-maintenance",
+    name: "System Maintenance Notice",
+    description: "Notify users of scheduled downtime or maintenance",
+    subject: "Scheduled maintenance — {{maintenance_date}}",
+    category: "operations",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h2 style="color:#475569;">🛠 Scheduled Maintenance</h2>
+  <p>Hi {{name}},</p>
+  <p>FocusOS will be briefly offline for scheduled maintenance:</p>
+  <ul>
+    <li><strong>Date:</strong> {{maintenance_date}}</li>
+    <li><strong>Window:</strong> {{start_time}} – {{end_time}} ({{timezone}})</li>
+    <li><strong>Impact:</strong> {{impact_summary}}</li>
+  </ul>
+  <p>Please plan time-clock and EVV entries accordingly. Offline mode will auto-sync once service is restored.</p>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, Operations</p>
+</div>`,
+  },
+  {
+    id: "ops-monthly-ops-report",
+    name: "Monthly Ops Report",
+    description: "Send leadership a recap of operational KPIs for the month",
+    subject: "{{company_name}} — {{month}} Operations Recap",
+    category: "operations",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#0f172a;">
+  <h1 style="color:#1e56c1;">{{month}} Operations Recap</h1>
+  <p>Hi {{name}},</p>
+  <p>Here's how {{company_name}} performed this month:</p>
+  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0;">
+    <p style="margin:0 0 6px;"><strong>Billable hours:</strong> {{billable_hours}}</p>
+    <p style="margin:0 0 6px;"><strong>Active clients:</strong> {{active_clients}}</p>
+    <p style="margin:0 0 6px;"><strong>Open shifts:</strong> {{open_shifts}}</p>
+    <p style="margin:0 0 6px;"><strong>MUI/UI filed:</strong> {{incidents}}</p>
+    <p style="margin:0;"><strong>Audit readiness:</strong> {{audit_score}}%</p>
+  </div>
+  <div style="text-align:center;margin:24px 0;">
+    <a href="{{report_url}}" style="background:#1e56c1;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">View Full Report →</a>
+  </div>
+  <p style="color:#6b7280;font-size:13px;">— {{sender_name}}, Operations</p>
+</div>`,
+  },
+
   // ===== ADULT DAY =====
   {
     id: "ads-activity-highlights",
