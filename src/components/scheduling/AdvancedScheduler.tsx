@@ -123,6 +123,17 @@ export default function AdvancedScheduler() {
     loadAll();
   };
 
+  const loadSampleTemplates = async () => {
+    if (!userId) { toast.error("Sign in first"); return; }
+    const rows = SEED_TEMPLATES.map(t => ({ ...t, user_id: userId }));
+    const { error } = await supabase
+      .from("schedule_shift_templates")
+      .upsert(rows, { onConflict: "user_id,seed_key", ignoreDuplicates: true });
+    if (error) { toast.error(error.message); return; }
+    toast.success(`Loaded ${SEED_TEMPLATES.length} sample templates`);
+    loadAll();
+  };
+
   const runAIMatching = () => {
     setShowAIPanel(true);
     const openShifts = shifts.filter(s => !s.staff_id);
