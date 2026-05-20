@@ -160,6 +160,7 @@ const AdminMultiStatePage = lazy(() => import("./pages/AdminMultiStatePage"));
 const AdminLandingPagesPage = lazy(() => import("./pages/AdminLandingPagesPage"));
 const AdminOnboardingGuidePage = lazy(() => import("./pages/AdminOnboardingGuidePage"));
 const AdminCommandCenter = lazy(() => import("./pages/AdminCommandCenter"));
+const AdminTestTrialEmailPage = lazy(() => import("./pages/AdminTestTrialEmailPage"));
 const ScaleEffectBlueprintPage = lazy(() => import("./pages/ScaleEffectBlueprintPage"));
 const SubscriptionSuccessPage = lazy(() => import("./pages/SubscriptionSuccessPage"));
 const PrepaySuccessPage = lazy(() => import("./pages/PrepaySuccessPage"));
