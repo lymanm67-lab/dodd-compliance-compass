@@ -39,4 +39,7 @@ export const SEED_TEMPLATES: SeedTemplate[] = [
 
   // ---- Day program ----
   { seed_key: "ads_day_program",      name: "ADS Day Program (6hr)",       role: "DSP",     start_time: "09:00:00", end_time: "15:00:00", location: "Adult Day Services site", days_of_week: [1,2,3,4,5] },
+
+  // ---- Community / transportation ----
+  { seed_key: "nmt_driver_pm",        name: "NMT Driver – Afternoon Route", role: "Driver", start_time: "14:00:00", end_time: "18:00:00", location: "Community / Routes", days_of_week: [1,2,3,4,5] },
 ];
