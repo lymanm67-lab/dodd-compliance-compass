@@ -240,22 +240,53 @@ export function NotificationCenter() {
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
   const markAsRead = (id: string) => {
+    const n = notifications.find(x => x.id === id);
     setNotifications(prev =>
-      prev.map(n => n.id === id ? { ...n, isRead: true } : n)
+      prev.map(x => x.id === id ? { ...x, isRead: true } : x)
     );
+    if (n?.remoteId) {
+      supabase.from("agency_notifications")
+        .update({ is_read: true, read_at: new Date().toISOString() })
+        .eq("id", n.remoteId)
+        .then(() => {});
+    }
+  };
+
+  const handleClick = (n: Notification) => {
+    markAsRead(n.id);
+    if (n.linkUrl) {
+      setIsOpen(false);
+      navigate(n.linkUrl);
+    }
   };
 
   const markAllAsRead = () => {
+    const remoteIds = notifications.filter(n => n.remoteId && !n.isRead).map(n => n.remoteId!);
     setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+    if (remoteIds.length) {
+      supabase.from("agency_notifications")
+        .update({ is_read: true, read_at: new Date().toISOString() })
+        .in("id", remoteIds)
+        .then(() => {});
+    }
   };
 
   const deleteNotification = (id: string) => {
-    setNotifications(prev => prev.filter(n => n.id !== id));
+    const n = notifications.find(x => x.id === id);
+    setNotifications(prev => prev.filter(x => x.id !== id));
+    if (n?.remoteId) {
+      supabase.from("agency_notifications").delete().eq("id", n.remoteId).then(() => {});
+    }
   };
 
   const clearAll = () => {
+    const remoteIds = notifications.filter(n => n.remoteId).map(n => n.remoteId!);
     setNotifications([]);
+    if (remoteIds.length) {
+      supabase.from("agency_notifications").delete().in("id", remoteIds).then(() => {});
+    }
   };
+
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
