@@ -25,7 +25,7 @@ import { supabase } from "@/integrations/supabase/client";
 import StaffEditorDialog, { type StaffRow } from "./StaffEditorDialog";
 import ShiftEditorDialog, { type ShiftRow } from "./ShiftEditorDialog";
 import TemplateEditorDialog, { type TemplateRow } from "./TemplateEditorDialog";
-import { InlineLoadingState } from "@/components/loading/InlineLoadingState";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
