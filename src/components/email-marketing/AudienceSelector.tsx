@@ -247,7 +247,7 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
       </CardHeader>
       <CardContent>
         <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="mb-3">
+          <TabsList className="mb-3 flex-wrap h-auto">
             <TabsTrigger value="email-list">
               <Database className="h-3.5 w-3.5 mr-1" />
               Email List
@@ -255,6 +255,10 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
             <TabsTrigger value="crm">CRM Clients</TabsTrigger>
             <TabsTrigger value="webinar">Webinar Registrants</TabsTrigger>
             <TabsTrigger value="manual">Manual Select</TabsTrigger>
+            <TabsTrigger value="add">
+              <UserPlus className="h-3.5 w-3.5 mr-1" />
+              Add Contact
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="email-list">
