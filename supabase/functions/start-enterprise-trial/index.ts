@@ -97,37 +97,28 @@ serve(async (req) => {
     });
     const magicLink = linkData?.properties?.action_link;
 
-    // Email via Resend if configured
-    const resendKey = Deno.env.get("RESEND_API_KEY");
-    if (resendKey && magicLink) {
+    // Send branded onboarding email via Lovable transactional email system
+    if (magicLink) {
       try {
-        await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${resendKey}`,
-            "Content-Type": "application/json",
+        const trialEnd = new Date(Date.now() + 15 * 24 * 60 * 60 * 1000)
+          .toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+        await admin.functions.invoke("send-transactional-email", {
+          body: {
+            templateName: "trial-onboarding",
+            recipientEmail: email,
+            idempotencyKey: `trial-onboarding-${trial.id}`,
+            templateData: {
+              full_name,
+              agency_name,
+              magic_link: magicLink,
+              sign_in_url: `${origin}/auth`,
+              trial_end_date: trialEnd,
+            },
           },
-          body: JSON.stringify({
-            from: "FocusOS Trials <trials@focusosapp.com>",
-            to: [email],
-            cc: ["lymanm67@gmail.com", "info@focuseddriven.com"],
-            subject: `Your 15-day Enterprise trial is live, ${full_name}`,
-            html: `
-              <div style="font-family:system-ui,sans-serif;max-width:560px;margin:auto">
-                <h1 style="color:#0f172a">Welcome to FocusOS™ Enterprise</h1>
-                <p>Hi ${full_name},</p>
-                <p>Your <strong>15-day Enterprise trial</strong> for ${agency_name} is active. You and your entire team can log in immediately — unlimited seats during the trial.</p>
-                <p style="margin:32px 0"><a href="${magicLink}" style="background:#0f766e;color:white;padding:14px 24px;border-radius:8px;text-decoration:none">Sign in to FocusOS</a></p>
-                <p><strong>Invite your team:</strong> after signing in, go to Team → invite unlimited employees so everyone can test alongside you.</p>
-                <p><strong>Optional kickoff call:</strong> book a 30-min onboarding session: <a href="https://calendly.com/focusosapp/onboarding">Reserve a time</a></p>
-                <p>Trial ends in 15 days. We'll send reminders at day 8 and day 14.</p>
-                <p style="color:#64748b;font-size:13px;margin-top:32px">FocusOS™ · info@focuseddriven.com</p>
-              </div>
-            `,
-          }),
         });
       } catch (e) {
-        log("email send failed", e);
+        log("onboarding email send failed", e);
       }
     }
 
