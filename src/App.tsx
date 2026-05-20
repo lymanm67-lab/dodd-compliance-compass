@@ -599,7 +599,8 @@ function AnimatedRoutes() {
                 {/* Admin routes */}
                 <Route path="/admin/auth" element={<AdminAuth />} />
                 <Route path="/admin/reset-password" element={<ResetPassword />} />
-                <Route path="/admin" element={<ProtectedAdminRoute><AdminPage /></ProtectedAdminRoute>} />
+                <Route path="/admin" element={<ProtectedAdminRoute><AdminCommandCenter /></ProtectedAdminRoute>} />
+                <Route path="/admin/dashboard" element={<ProtectedAdminRoute><AdminPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/seo" element={<ProtectedAdminRoute><SeoCommandCenterPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/customer-billing" element={<ProtectedAdminRoute><CustomerBillingSummaryPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/analytics" element={<ProtectedAdminRoute><AdminAnalyticsPage /></ProtectedAdminRoute>} />
@@ -612,7 +613,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/expansion" element={<ProtectedAdminRoute><AdminMultiStatePage /></ProtectedAdminRoute>} />
                 <Route path="/admin/landing-pages" element={<ProtectedAdminRoute><AdminLandingPagesPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/onboarding-guide" element={<ProtectedAdminRoute><AdminOnboardingGuidePage /></ProtectedAdminRoute>} />
-                <Route path="/admin/command-center" element={<ProtectedAdminRoute><AdminCommandCenter /></ProtectedAdminRoute>} />
+                <Route path="/admin/command-center" element={<Navigate to="/admin" replace />} />
                 <Route path="/admin/coaching-email-log" element={<ProtectedAdminRoute><AdminCoachingEmailLogPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/financing" element={<ProtectedAdminRoute><AdminFinancingPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/test-trial-email" element={<ProtectedAdminRoute><AdminTestTrialEmailPage /></ProtectedAdminRoute>} />
