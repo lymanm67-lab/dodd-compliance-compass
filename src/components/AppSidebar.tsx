@@ -92,11 +92,14 @@ export function AppSidebar() {
       return category;
     }
     if (category.items) {
-      const filteredItems = category.items.filter(item => 
-        isPageVisibleInPresentation(item.href) &&
-        isRouteVisibleForProvider(item.href, effectiveProviderType) &&
-        isFeatureEnabled(item.href)
-      );
+      // Admin-only categories bypass provider/feature toggle filtering so admin tools are always visible to admins
+      const filteredItems = category.adminOnly
+        ? category.items
+        : category.items.filter(item =>
+            isPageVisibleInPresentation(item.href) &&
+            isRouteVisibleForProvider(item.href, effectiveProviderType) &&
+            isFeatureEnabled(item.href)
+          );
       return filteredItems.length > 0 
         ? { ...category, items: filteredItems } 
         : null;
