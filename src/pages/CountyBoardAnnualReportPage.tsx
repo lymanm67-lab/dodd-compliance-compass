@@ -75,6 +75,38 @@ export default function CountyBoardAnnualReportPage() {
 
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
+  const [aiLoading, setAiLoading] = useState(false);
+
+  async function runAiAssist() {
+    if (!agencyName.trim()) {
+      toast.error("Enter your agency name first so AI can personalize the narrative.");
+      return;
+    }
+    setAiLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("annual-form-ai-assist", {
+        body: {
+          form_key: "mui_annual",
+          year,
+          agency_name: agencyName,
+          county_name: board?.board_name || "the county DD board",
+        },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      const f = data?.fields || {};
+      if (f.trendsExplanation) setTrendsExplanation(f.trendsExplanation);
+      if (f.agencyTrends) setAgencyTrends(f.agencyTrends);
+      if (f.agencyActionPlans) setAgencyActionPlans(f.agencyActionPlans);
+      if (f.priorYearTrends) setPriorYearTrends(f.priorYearTrends);
+      if (f.priorYearEffectiveness) setPriorYearEffectiveness(f.priorYearEffectiveness);
+      toast.success("AI drafted all 5 narrative sections — review and edit before submitting.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "AI Assist failed");
+    } finally {
+      setAiLoading(false);
+    }
+  }
 
   useEffect(() => {
     async function load() {
