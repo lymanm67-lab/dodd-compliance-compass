@@ -295,7 +295,7 @@ export const navCategories: NavCategory[] = [
       // Email (consolidated — Advanced Analytics is now a tab inside Email Marketing)
       { href: "/email-marketing", label: "Email Campaigns", icon: Mail, iconColor: "text-rose-400", group: "Email" },
       // Sales & Delivery
-      { href: "/consultant-dashboard", label: "Proposal Generator", icon: FileText, iconColor: "text-emerald-400", group: "Sales & Delivery" },
+      { href: "/consultant-dashboard", label: "Consultant Hub", icon: FileText, iconColor: "text-emerald-400", group: "Sales & Delivery" },
       { href: "/coaching-manager", label: "Coaching Manager", icon: GraduationCap, iconColor: "text-amber-400", group: "Sales & Delivery" },
       // Platform & Access
       { href: "/admin/role-config", label: "Role Config", icon: Shield, iconColor: "text-red-400", group: "Platform & Access" },

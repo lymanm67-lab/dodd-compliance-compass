@@ -80,8 +80,8 @@ const PROVIDER_SPECIFIC_ROUTES: Record<string, ProviderTypeId[]> = {
   
   // Starting - specialized
   "/paperwork-playbook": ["group-home", "icf", "shared-living", "agency-nonmed", "home-health", "independent", "youth-housing", "adult-day", "medical-transport", "money-manager", "vocational-hab"],
-  // Consultant-only route
-  "/consultant-dashboard": ["consultant" as any],
+  // Consultant Hub is admin-gated in navigation.ts; visible to all provider types
+
 };
 
 /**
