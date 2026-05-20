@@ -4785,6 +4785,74 @@ export type Database = {
         }
         Relationships: []
       }
+      employee_performance_reviews: {
+        Row: {
+          acknowledged_at: string | null
+          areas_for_improvement: string | null
+          created_at: string
+          employee_comments: string | null
+          employee_profile_id: string | null
+          goals: string | null
+          id: string
+          overall_rating: number | null
+          review_period_end: string
+          review_period_start: string
+          review_type: string
+          reviewed_at: string | null
+          reviewer_name: string | null
+          status: string
+          strengths: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          areas_for_improvement?: string | null
+          created_at?: string
+          employee_comments?: string | null
+          employee_profile_id?: string | null
+          goals?: string | null
+          id?: string
+          overall_rating?: number | null
+          review_period_end: string
+          review_period_start: string
+          review_type?: string
+          reviewed_at?: string | null
+          reviewer_name?: string | null
+          status?: string
+          strengths?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          areas_for_improvement?: string | null
+          created_at?: string
+          employee_comments?: string | null
+          employee_profile_id?: string | null
+          goals?: string | null
+          id?: string
+          overall_rating?: number | null
+          review_period_end?: string
+          review_period_start?: string
+          review_type?: string
+          reviewed_at?: string | null
+          reviewer_name?: string | null
+          status?: string
+          strengths?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_performance_reviews_employee_profile_id_fkey"
+            columns: ["employee_profile_id"]
+            isOneToOne: false
+            referencedRelation: "employee_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       employee_profiles: {
         Row: {
           address: string | null
