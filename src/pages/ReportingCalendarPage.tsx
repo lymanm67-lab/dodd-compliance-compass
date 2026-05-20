@@ -389,7 +389,17 @@ export default function ReportingCalendarPage() {
                                 {cadence}
                               </span>
                             </td>
-                            <td className="py-2 pr-3 font-medium text-foreground align-top">{req.title}</td>
+                            <td className="py-2 pr-3 font-medium text-foreground align-top">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span>{req.title}</span>
+                                {req.aiAssist && (
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300">
+                                    <Sparkles className="h-2.5 w-2.5" />
+                                    AI Assist
+                                  </span>
+                                )}
+                              </div>
+                            </td>
                             <td className="py-2 pr-3 text-muted-foreground align-top">{req.citation}</td>
                             <td className="py-2 pr-3 text-muted-foreground align-top">{req.owner}</td>
                             <td className="py-2 pr-3 align-top" onClick={(e) => e.stopPropagation()}>
