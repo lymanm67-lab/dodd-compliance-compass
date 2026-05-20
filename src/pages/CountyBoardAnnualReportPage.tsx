@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileDown, Mail, AlertTriangle, Building2, Calendar, Loader2, Sparkles } from "lucide-react";
+import { FileDown, Mail, AlertTriangle, Building2, Calendar, Loader2, Sparkles, FlaskConical } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { jsPDF } from "jspdf";
 
