@@ -390,11 +390,37 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
                   !q || c.name?.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || c.company?.toLowerCase().includes(q);
                 const matchesWeb = (w: typeof webinarRegs[number]) =>
                   !q || w.name?.toLowerCase().includes(q) || w.email.toLowerCase().includes(q) || w.webinar?.toLowerCase().includes(q);
+                const matchesContact = (c: typeof emailContacts[number]) => {
+                  if (!q) return true;
+                  const name = [c.first_name, c.last_name].filter(Boolean).join(" ").toLowerCase();
+                  return name.includes(q) || c.email.toLowerCase().includes(q) || (c.company || "").toLowerCase().includes(q);
+                };
                 const filteredCRM = crmClients.filter(matchesCRM);
                 const filteredWeb = webinarRegs.filter(matchesWeb);
+                const filteredContacts = emailContacts.filter(matchesContact);
                 return (
                   <div className="space-y-1">
                     <p className="text-xs font-semibold text-muted-foreground mb-2">
+                      Email List ({filteredContacts.length})
+                    </p>
+                    {filteredContacts.length === 0 && q && (
+                      <p className="text-xs text-muted-foreground italic px-1.5">No matches</p>
+                    )}
+                    {filteredContacts.map(c => {
+                      const name = [c.first_name, c.last_name].filter(Boolean).join(" ") || c.email;
+                      return (
+                        <label key={`ec-${c.email}`} className="flex items-center gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-sm">
+                          <Checkbox
+                            checked={manualList.has(c.email)}
+                            onCheckedChange={() => toggleManual(c.email)}
+                          />
+                          <span>{name}</span>
+                          <span className="text-muted-foreground text-xs">{c.email}</span>
+                          {c.source && <Badge variant="outline" className="text-[10px] ml-auto">{c.source}</Badge>}
+                        </label>
+                      );
+                    })}
+                    <p className="text-xs font-semibold text-muted-foreground mt-4 mb-2">
                       CRM Clients ({filteredCRM.length})
                     </p>
                     {filteredCRM.length === 0 && q && (
