@@ -38,6 +38,7 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
   const [excludeAttended, setExcludeAttended] = useState(true);
   const [emailListFilter, setEmailListFilter] = useState<string>("all");
   const [loading, setLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [manualContacts, setManualContacts] = useState<SelectedRecipient[]>([]);
   const [manualEmail, setManualEmail] = useState("");
   const [manualName, setManualName] = useState("");
