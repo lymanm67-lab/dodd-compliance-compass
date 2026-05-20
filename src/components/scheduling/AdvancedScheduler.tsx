@@ -28,7 +28,7 @@ import TemplateEditorDialog, { type TemplateRow } from "./TemplateEditorDialog";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
 import AISchedulerAssist from "./AISchedulerAssist";
 import { SEED_TEMPLATES } from "./seedTemplates";
-import { Sparkles as SparklesIcon } from "lucide-react";
+
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
