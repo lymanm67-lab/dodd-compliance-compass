@@ -506,6 +506,65 @@ export type Database = {
           },
         ]
       }
+      agency_notifications: {
+        Row: {
+          actor_name: string | null
+          actor_user_id: string | null
+          body: string | null
+          created_at: string
+          event_type: string
+          id: string
+          is_read: boolean
+          link_url: string | null
+          read_at: string | null
+          recipient_user_id: string
+          source_id: string | null
+          source_table: string | null
+          team_id: string | null
+          title: string
+        }
+        Insert: {
+          actor_name?: string | null
+          actor_user_id?: string | null
+          body?: string | null
+          created_at?: string
+          event_type: string
+          id?: string
+          is_read?: boolean
+          link_url?: string | null
+          read_at?: string | null
+          recipient_user_id: string
+          source_id?: string | null
+          source_table?: string | null
+          team_id?: string | null
+          title: string
+        }
+        Update: {
+          actor_name?: string | null
+          actor_user_id?: string | null
+          body?: string | null
+          created_at?: string
+          event_type?: string
+          id?: string
+          is_read?: boolean
+          link_url?: string | null
+          read_at?: string | null
+          recipient_user_id?: string
+          source_id?: string | null
+          source_table?: string | null
+          team_id?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agency_notifications_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agency_profiles: {
         Row: {
           created_at: string | null
