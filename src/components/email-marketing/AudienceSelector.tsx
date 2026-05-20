@@ -38,6 +38,40 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
   const [excludeAttended, setExcludeAttended] = useState(true);
   const [emailListFilter, setEmailListFilter] = useState<string>("all");
   const [loading, setLoading] = useState(false);
+  const [manualContacts, setManualContacts] = useState<SelectedRecipient[]>([]);
+  const [manualEmail, setManualEmail] = useState("");
+  const [manualName, setManualName] = useState("");
+  const [manualCompany, setManualCompany] = useState("");
+
+  const addManualContact = () => {
+    const email = manualEmail.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast.error("Enter a valid email address");
+      return;
+    }
+    if (manualContacts.some(c => c.email.toLowerCase() === email)) {
+      toast.error("Already added");
+      return;
+    }
+    const name = manualName.trim() || email;
+    const next = [...manualContacts, {
+      email,
+      name,
+      merge_data: { name, company: manualCompany.trim() },
+    }];
+    setManualContacts(next);
+    onRecipientsChange(next);
+    setManualEmail("");
+    setManualName("");
+    setManualCompany("");
+    toast.success(`Added ${email}`);
+  };
+
+  const removeManualContact = (email: string) => {
+    const next = manualContacts.filter(c => c.email !== email);
+    setManualContacts(next);
+    onRecipientsChange(next);
+  };
 
   useEffect(() => {
     loadData();
