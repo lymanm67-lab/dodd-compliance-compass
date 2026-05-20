@@ -284,9 +284,8 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-red-400",
     adminOnly: true,
     items: [
-      // Overview
-      { href: "/admin", label: "Dashboard", icon: LayoutDashboard, iconColor: "text-emerald-400", group: "Overview" },
-      { href: "/admin/command-center", label: "Command Center", icon: Gauge, iconColor: "text-sky-400", group: "Overview" },
+      // Overview (Command Center is the unified admin dashboard)
+      { href: "/admin", label: "Command Center", icon: Gauge, iconColor: "text-sky-400", group: "Overview" },
       // Growth & Pipeline
       { href: "/admin/leads", label: "Leads", icon: UserSearch, iconColor: "text-lime-500", group: "Growth & Pipeline" },
       { href: "/admin/funnel", label: "Funnel", icon: FolderOpen, iconColor: "text-cyan-400", group: "Growth & Pipeline" },
