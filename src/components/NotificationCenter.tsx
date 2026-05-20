@@ -53,9 +53,86 @@ export function NotificationCenter() {
   const [staff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
   const [reviewSettings] = useLocalStorage<{ nextReviewDate: string | null }>("reviewSettings", { nextReviewDate: null });
   const [isOpen, setIsOpen] = useState(false);
-  
+  const navigate = useNavigate();
+
   // Get site visit date from local storage
   const siteVisitDateStr = localStorage.getItem("siteVisitDate");
+
+  // Load + subscribe to agency_notifications (team activity feed)
+  useEffect(() => {
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let cancelled = false;
+
+    const init = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || cancelled) return;
+
+      // Initial fetch (last 50)
+      const { data: rows } = await supabase
+        .from("agency_notifications")
+        .select("id, event_type, title, body, link_url, is_read, created_at")
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (rows && !cancelled) {
+        setNotifications(prev => {
+          const remoteIds = new Set(rows.map(r => `remote_${r.id}`));
+          const local = prev.filter(n => !remoteIds.has(n.id));
+          const mapped: Notification[] = rows.map(r => ({
+            id: `remote_${r.id}`,
+            remoteId: r.id,
+            type: (r.event_type === "form_submission" ? "form_submission" : "system") as Notification["type"],
+            title: r.title,
+            message: r.body ?? "",
+            isRead: r.is_read,
+            createdAt: r.created_at,
+            linkUrl: r.link_url ?? undefined,
+          }));
+          return [...mapped, ...local].slice(0, 100);
+        });
+      }
+
+      // Realtime subscription for new rows targeted at this user
+      channel = supabase
+        .channel(`agency_notifications_${user.id}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "agency_notifications",
+            filter: `recipient_user_id=eq.${user.id}`,
+          },
+          (payload) => {
+            const r: any = payload.new;
+            const incoming: Notification = {
+              id: `remote_${r.id}`,
+              remoteId: r.id,
+              type: (r.event_type === "form_submission" ? "form_submission" : "system") as Notification["type"],
+              title: r.title,
+              message: r.body ?? "",
+              isRead: r.is_read,
+              createdAt: r.created_at,
+              linkUrl: r.link_url ?? undefined,
+            };
+            setNotifications(prev => {
+              if (prev.some(n => n.id === incoming.id)) return prev;
+              return [incoming, ...prev].slice(0, 100);
+            });
+          }
+        )
+        .subscribe();
+    };
+
+    init();
+    return () => {
+      cancelled = true;
+      if (channel) supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+
 
   // Generate notifications based on current status
   useEffect(() => {
