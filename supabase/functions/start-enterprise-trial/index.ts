@@ -125,9 +125,11 @@ serve(async (req) => {
               magic_link: magicLink,
               sign_in_url: `${origin}/auth`,
               trial_end_date: trialEnd,
+              tier_label: tierLabel,
             },
           },
         });
+
       } catch (e) {
         log("onboarding email send failed", e);
       }
