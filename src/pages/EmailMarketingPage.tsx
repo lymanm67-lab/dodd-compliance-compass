@@ -9,6 +9,7 @@ import { AutomationBuilder } from "@/components/email-marketing/AutomationBuilde
 import { EmailListsManager } from "@/components/email-marketing/EmailListsManager";
 import { EmailReportsView } from "@/components/email-marketing/EmailReportsView";
 import { TagManager } from "@/components/email-marketing/TagManager";
+import { EmailTemplatesManager } from "@/components/email-marketing/EmailTemplatesManager";
 import { WebinarRegistrationTracker } from "@/components/admin/WebinarRegistrationTracker";
 import { useEmailCampaigns, EmailCampaign } from "@/hooks/useEmailCampaigns";
 import { useEmailContacts } from "@/hooks/useEmailContacts";
