@@ -104,7 +104,8 @@ const DEMO_PROFILE: Profile = {
 // =========================================================
 export default function EmployeePortalPage() {
   const { user, loading: authLoading } = useAuth();
-  const [activeTab, setActiveTab] = useState("paystubs");
+  const [activeTab, setActiveTab] = useState("timeclock");
+  const [override, setOverride] = useState<{ supervisor: string; reason: string } | null>(null);
 
   // Live data
   const [profile, setProfile] = useState<Profile | null>(null);
