@@ -605,6 +605,7 @@ function AnimatedRoutes() {
                 <Route path="/admin/command-center" element={<ProtectedAdminRoute><AdminCommandCenter /></ProtectedAdminRoute>} />
                 <Route path="/admin/coaching-email-log" element={<ProtectedAdminRoute><AdminCoachingEmailLogPage /></ProtectedAdminRoute>} />
                 <Route path="/admin/financing" element={<ProtectedAdminRoute><AdminFinancingPage /></ProtectedAdminRoute>} />
+                <Route path="/admin/test-trial-email" element={<ProtectedAdminRoute><AdminTestTrialEmailPage /></ProtectedAdminRoute>} />
                 
                 {/* Public pages */}
                 {/* /welcome is handled as an authenticated route above */}
