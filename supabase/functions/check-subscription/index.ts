@@ -145,15 +145,17 @@ serve(async (req) => {
       const trialEndMs = new Date(trialRow.trial_end).getTime();
       if (trialEndMs > Date.now()) {
         const daysRemaining = Math.ceil((trialEndMs - Date.now()) / 86_400_000);
-        logStep("Active enterprise trial", { trial_id: trialRow.trial_id, daysRemaining });
+        const trialTier = (trialRow as any).tier || "enterprise";
+        logStep("Active trial", { trial_id: trialRow.trial_id, tier: trialTier, daysRemaining });
         return new Response(JSON.stringify({
           subscribed: true,
-          tier: "enterprise",
+          tier: trialTier,
           subscription_end: trialRow.trial_end,
           is_consulting_client: false,
           is_trial: true,
           trial_end: trialRow.trial_end,
           is_enterprise_trial: true,
+          trial_tier: trialTier,
           trial_id: trialRow.trial_id,
           trial_role: trialRow.role,
           trial_days_remaining: daysRemaining,
@@ -166,7 +168,8 @@ serve(async (req) => {
       }
     }
     if (trialRow && trialRow.status === "expired") {
-      logStep("Expired enterprise trial — lockout");
+      const trialTier = (trialRow as any).tier || "enterprise";
+      logStep("Expired trial — lockout", { tier: trialTier });
       return new Response(JSON.stringify({
         subscribed: false,
         tier: "free",
@@ -175,6 +178,7 @@ serve(async (req) => {
         is_trial: false,
         is_enterprise_trial: true,
         trial_expired: true,
+        trial_tier: trialTier,
         trial_id: trialRow.trial_id,
         trial_role: trialRow.role,
         trial_agency_name: trialRow.agency_name,
@@ -183,6 +187,7 @@ serve(async (req) => {
         status: 200,
       });
     }
+
 
     // First check if user is a consulting client with active access
     const { data: consultingClient } = await supabaseClient
