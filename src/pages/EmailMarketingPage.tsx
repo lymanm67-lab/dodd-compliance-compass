@@ -159,6 +159,11 @@ export default function EmailMarketingPage() {
         {view === "webinar" && (
           <WebinarRegistrationTracker />
         )}
+        {view === "analytics" && (
+          <Suspense fallback={<div className="p-8 text-center text-muted-foreground">Loading advanced analytics…</div>}>
+            <AdvancedEmailAnalytics />
+          </Suspense>
+        )}
       </div>
     </div>
   );
