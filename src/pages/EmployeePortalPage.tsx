@@ -199,12 +199,14 @@ export default function EmployeePortalPage() {
             <User className="h-7 w-7 text-sky-400" /> Employee Self-Service
           </h1>
           <p className="text-muted-foreground mt-1">
-            {isDemo
+            {!user
               ? "Sign in to add and manage your real pay stubs, PTO, benefits, and time clock entries."
-              : "View pay stubs, request time off, manage benefits & personal info"}
+              : isDemo
+                ? "You're viewing sample data. Switch to your data above, or start adding records in any section below."
+                : "View pay stubs, request time off, manage benefits & personal info"}
           </p>
         </div>
-        {isDemo && (
+        {!user && (
           <Button asChild>
             <Link to="/auth">Sign in to add real data</Link>
           </Button>
