@@ -125,12 +125,21 @@ export default function AdvancedScheduler() {
 
   const loadSampleTemplates = async () => {
     if (!userId) { toast.error("Sign in first"); return; }
-    const rows = SEED_TEMPLATES.map(t => ({ ...t, user_id: userId }));
-    const { error } = await supabase
+    // Partial unique index can't be used by supabase upsert, so do check-then-insert
+    const { data: existing, error: fetchErr } = await supabase
       .from("schedule_shift_templates")
-      .upsert(rows, { onConflict: "user_id,seed_key", ignoreDuplicates: true });
+      .select("seed_key")
+      .eq("user_id", userId)
+      .not("seed_key", "is", null);
+    if (fetchErr) { toast.error(fetchErr.message); return; }
+    const have = new Set((existing ?? []).map((r: any) => r.seed_key));
+    const rows = SEED_TEMPLATES
+      .filter(t => !have.has(t.seed_key))
+      .map(t => ({ ...t, user_id: userId }));
+    if (rows.length === 0) { toast.info("Sample templates already loaded"); return; }
+    const { error } = await supabase.from("schedule_shift_templates").insert(rows);
     if (error) { toast.error(error.message); return; }
-    toast.success(`Loaded ${SEED_TEMPLATES.length} sample templates`);
+    toast.success(`Loaded ${rows.length} sample templates`);
     loadAll();
   };
 
