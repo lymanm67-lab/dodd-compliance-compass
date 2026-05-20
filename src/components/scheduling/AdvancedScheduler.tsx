@@ -312,7 +312,7 @@ export default function AdvancedScheduler() {
                       </div>
                       <div className="flex items-center gap-1 mt-0.5 text-muted-foreground">
                         <Clock className="h-2.5 w-2.5" />
-                        {shift.start_time.slice(0,5)}–{shift.end_time.slice(0,5)}
+                        {range12h(shift.start_time, shift.end_time)}
                       </div>
                       {shift.location && (
                         <div className="flex items-center gap-1 text-muted-foreground">
