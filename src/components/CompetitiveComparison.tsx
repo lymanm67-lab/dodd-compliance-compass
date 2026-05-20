@@ -95,7 +95,7 @@ const comparisonData: ComparisonFeature[] = [
   },
   {
     feature: "EVV Integration",
-    focusOS: "Coming Soon",
+    focusOS: true,
     enterprisePlatforms: true,
     regionalSoftware: true,
     traditionalConsultants: false,
@@ -156,7 +156,7 @@ export function CompetitiveComparison() {
       icon: Trophy,
       color: "text-accent",
       bgColor: "bg-accent/10",
-      description: "Ohio DODD-focused compliance platform with AI-assisted tools. EVV on roadmap.",
+      description: "Ohio DODD-focused compliance platform with AI-assisted tools and integrated EVV.",
       features: ["24/7 AI Coach", "Self-Service Mock Audit", "Automated POC"],
     },
     {
