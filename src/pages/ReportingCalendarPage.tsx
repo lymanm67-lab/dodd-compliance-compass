@@ -19,6 +19,8 @@ interface Requirement {
   why: string;
   /** Concrete demo / scenario showing what "doing it" looks like. */
   example: string;
+  /** If true, surface an AI Assist badge that links to the form (pre-fills narratives). */
+  aiAssist?: boolean;
 }
 
 const REQUIREMENTS: Record<Cadence, Requirement[]> = {
