@@ -65,9 +65,12 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
     <p style="font-size:12px;color:#6b7280;margin:4px 0 0;letter-spacing:0.5px;">The Compliance Operating System for HCBS Providers</p>
   </div>
 
+  <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/hero.jpg" width="552" alt="FocusOS dashboard overview" style="border-radius:12px;width:100%;height:auto;margin:16px 0 8px;display:block;" />
+
   <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;" />
 
   <h1 style="font-size:26px;font-weight:700;color:#0f172a;margin:0 0 12px;">Welcome, {{name}} — your trial starts now.</h1>
+
   <p style="font-size:15px;color:#334155;line-height:1.6;margin:0 0 18px;">
     {{company_name}}'s 15-day Enterprise trial is live. You and your whole team have full access — unlimited seats, no credit card.
   </p>
