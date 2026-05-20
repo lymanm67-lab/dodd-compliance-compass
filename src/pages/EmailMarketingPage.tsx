@@ -148,6 +148,9 @@ export default function EmailMarketingPage() {
         {view === "lists" && (
           <EmailListsManager />
         )}
+        {view === "templates" && (
+          <EmailTemplatesManager onUseTemplate={handleUseTemplate} />
+        )}
         {view === "tags" && (
           <TagManager contacts={contacts} onRefresh={fetchContacts} />
         )}
