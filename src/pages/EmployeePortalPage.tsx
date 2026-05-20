@@ -14,11 +14,15 @@ import {
   Send, CheckCircle, XCircle, Eye, DollarSign, Shield,
   Play, Square, Plus, Loader2, Trash2,
   UserPlus, Mail, KeyRound, LogIn, ChevronDown, ChevronUp, Sparkles,
+  ClipboardList, AlertTriangle, Award, ExternalLink, MapPin, FileSignature,
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
+import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
+import { ClockInOverrideDialog } from "@/components/employee-portal/ClockInOverrideDialog";
+
 
 // =========================================================
 // Types
