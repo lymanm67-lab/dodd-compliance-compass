@@ -141,6 +141,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
     <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 11–13</p>
     <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Daily Operations &amp; Logs</h3>
+    <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/logs.jpg" width="552" alt="Daily Operations and Logs" style="border-radius:8px;width:100%;height:auto;margin:0 0 12px;display:block;" />
+
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Time Clock from the Employee Portal</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• EVV — electronic visit verification</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• HPC and NMT daily logs</p>
