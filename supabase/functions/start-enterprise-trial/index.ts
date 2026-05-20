@@ -13,7 +13,7 @@ serve(async (req) => {
 
   try {
     const body = await req.json();
-    const { email, full_name, agency_name, phone, county, website } = body ?? {};
+    const { email, full_name, agency_name, phone, county, website, tier: rawTier } = body ?? {};
 
     // honeypot
     if (website) return new Response(JSON.stringify({ ok: true }), { headers: corsHeaders });
@@ -28,6 +28,15 @@ serve(async (req) => {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    const tier = (typeof rawTier === "string" ? rawTier : "enterprise").toLowerCase();
+    if (!["enterprise", "agency", "professional"].includes(tier)) {
+      return new Response(JSON.stringify({ error: "invalid tier" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
+
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -59,7 +68,7 @@ serve(async (req) => {
       const { data: created, error: cErr } = await admin.auth.admin.createUser({
         email,
         email_confirm: true,
-        user_metadata: { full_name, agency_name, source: "enterprise_trial" },
+        user_metadata: { full_name, agency_name, source: `${tier}_trial` },
       });
       if (cErr || !created.user) throw cErr ?? new Error("user create failed");
       userId = created.user.id;
@@ -74,10 +83,12 @@ serve(async (req) => {
         primary_user_id: userId,
         phone: phone ?? null,
         county: county ?? null,
+        tier,
       })
       .select()
       .single();
     if (tErr) throw tErr;
+
 
     // Add owner member
     await admin.from("enterprise_trial_members").insert({
@@ -114,9 +125,11 @@ serve(async (req) => {
               magic_link: magicLink,
               sign_in_url: `${origin}/auth`,
               trial_end_date: trialEnd,
+              tier_label: tierLabel,
             },
           },
         });
+
       } catch (e) {
         log("onboarding email send failed", e);
       }
