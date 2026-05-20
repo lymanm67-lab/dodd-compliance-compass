@@ -167,8 +167,10 @@ serve(async (req: Request) => {
 
           try {
             await resend.emails.send({
-              from: "FocusOS™ <notifications@focusOSapp.com>",
+              from: defaultFrom,
               to: [recipient.email],
+              cc: ccList && ccList.length > 0 ? ccList : undefined,
+              bcc: bccList && bccList.length > 0 ? bccList : undefined,
               subject,
               html,
             });
