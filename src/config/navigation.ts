@@ -288,9 +288,8 @@ export const navCategories: NavCategory[] = [
       { href: "/admin", label: "Command Center", icon: Gauge, iconColor: "text-sky-400", group: "Overview" },
       // Growth & Pipeline
       { href: "/admin/leads", label: "Leads", icon: UserSearch, iconColor: "text-lime-500", group: "Growth & Pipeline" },
-      { href: "/admin/funnel", label: "Funnel", icon: FolderOpen, iconColor: "text-cyan-400", group: "Growth & Pipeline" },
-      { href: "/admin/ab-testing", label: "A/B Testing", icon: Activity, iconColor: "text-amber-400", group: "Growth & Pipeline" },
-      { href: "/admin/analytics", label: "Analytics", icon: BarChart3, iconColor: "text-violet-400", group: "Growth & Pipeline" },
+      // Analytics hub (Funnel + A/B Tests are tabs inside)
+      { href: "/admin/analytics", label: "Analytics", icon: BarChart3, iconColor: "text-violet-400", group: "Analytics" },
       // Email (consolidated — Advanced Analytics is now a tab inside Email Marketing)
       { href: "/email-marketing", label: "Email Campaigns", icon: Mail, iconColor: "text-rose-400", group: "Email" },
       // Sales & Delivery
