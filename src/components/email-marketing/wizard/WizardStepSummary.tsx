@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +7,8 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { WizardData } from "../CampaignWizard";
 import { replaceMergeTags } from "@/lib/emailTemplates";
-import { Send, Clock, CheckCircle, Users, FileText, Palette } from "lucide-react";
+import { useEmailCampaigns } from "@/hooks/useEmailCampaigns";
+import { Send, Clock, CheckCircle, Users, FileText, Palette, FlaskConical, Loader2 } from "lucide-react";
 
 interface Props {
   data: WizardData;
