@@ -200,7 +200,8 @@ export default function ProfilePage() {
             </TabsContent>
 
             {/* Notifications Tab */}
-            <TabsContent value="notifications">
+            <TabsContent value="notifications" className="space-y-6">
+              <NotificationCcSettingsCard />
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
