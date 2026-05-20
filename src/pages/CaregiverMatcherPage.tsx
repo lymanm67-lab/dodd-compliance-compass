@@ -36,6 +36,9 @@ function todayISOAt(hour: number, minute = 0): string {
 export default function CaregiverMatcherPage() {
 
 
+  const [mode, setMode] = useState<"demo" | "live">("demo");
+  const { caregivers: liveCaregivers, loading: liveLoading, error: liveError } = useLiveCaregivers(mode === "live");
+
   const [clientName, setClientName] = useState("Jamie R.");
   const [address, setAddress] = useState("Columbus, OH");
   const [startISO, setStartISO] = useState(todayISOAt(9));
