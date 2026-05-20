@@ -19,11 +19,13 @@ import { useNavigate } from "react-router-dom";
 
 interface Notification {
   id: string;
-  type: "training_reminder" | "review_reminder" | "document_expiry" | "system" | "site_visit";
+  type: "training_reminder" | "review_reminder" | "document_expiry" | "system" | "site_visit" | "form_submission";
   title: string;
   message: string;
   isRead: boolean;
   createdAt: string;
+  linkUrl?: string;
+  remoteId?: string; // db id when sourced from agency_notifications
 }
 
 const typeIcons = {
@@ -32,6 +34,7 @@ const typeIcons = {
   document_expiry: FileText,
   system: Info,
   site_visit: Building2,
+  form_submission: ClipboardCheck,
 };
 
 const typeColors = {
@@ -40,7 +43,9 @@ const typeColors = {
   document_expiry: "bg-orange-500",
   system: "bg-gray-500",
   site_visit: "bg-primary",
+  form_submission: "bg-indigo-500",
 };
+
 
 export function NotificationCenter() {
   const [notifications, setNotifications] = useLocalStorage<Notification[]>("notifications", []);
