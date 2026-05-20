@@ -314,7 +314,20 @@ export default function ComplianceCalendarPage() {
               focusMode={focusMode}
               onFocusModeChange={setFocusMode}
             />
+            {isAuthenticated && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleAutoSeed}
+                disabled={seeding}
+                className="gap-2"
+              >
+                <Sparkles className="h-4 w-4" />
+                {seeding ? "Seeding…" : "Seed Ohio Deadlines"}
+              </Button>
+            )}
             {isAuthenticated ? (
+
               <Dialog open={dialogOpen} onOpenChange={(open) => { setDialogOpen(open); if (!open) setEditingEventId(null); }}>
                 <DialogTrigger asChild>
                   <Button className="gap-2" data-demo="add-event" onClick={() => { setEditingEventId(null); setFormData({ title: "", description: "", event_type: "deadline", event_date: "", reminder_days: "7" }); }}>
