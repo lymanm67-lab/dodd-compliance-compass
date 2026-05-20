@@ -196,7 +196,7 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
     }));
   };
 
-  const toggleManual = (email: string, name: string, source: "crm" | "webinar", extra: Record<string, string>) => {
+  const toggleManual = (email: string) => {
     const newSet = new Set(manualList);
     if (newSet.has(email)) {
       newSet.delete(email);
@@ -205,13 +205,20 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
     }
     setManualList(newSet);
 
-    const allPeople = [...crmClients.map(c => ({ email: c.email, name: c.name, merge_data: { name: c.name, company: c.company } })),
-      ...webinarRegs.map(w => ({ email: w.email, name: w.name, merge_data: { name: w.name, webinar_name: w.webinar } }))];
+    const allPeople = [
+      ...crmClients.map(c => ({ email: c.email, name: c.name, merge_data: { name: c.name, company: c.company } })),
+      ...webinarRegs.map(w => ({ email: w.email, name: w.name, merge_data: { name: w.name, webinar_name: w.webinar } })),
+      ...emailContacts.map(c => {
+        const name = [c.first_name, c.last_name].filter(Boolean).join(" ") || c.email;
+        return { email: c.email, name, merge_data: { name, first_name: c.first_name || "", last_name: c.last_name || "", company: c.company || "" } };
+      }),
+    ];
 
     const seen = new Set<string>();
     const selected = allPeople.filter(p => {
-      if (!newSet.has(p.email) || seen.has(p.email)) return false;
-      seen.add(p.email);
+      const k = p.email.toLowerCase();
+      if (!newSet.has(p.email) || seen.has(k)) return false;
+      seen.add(k);
       return true;
     });
 
