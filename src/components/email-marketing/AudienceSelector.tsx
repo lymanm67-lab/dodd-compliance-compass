@@ -387,6 +387,76 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
               </div>
             </ScrollArea>
           </TabsContent>
+
+          <TabsContent value="add">
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                <div className="space-y-1">
+                  <Label htmlFor="m-email" className="text-xs">Email *</Label>
+                  <Input
+                    id="m-email"
+                    type="email"
+                    placeholder="name@example.com"
+                    value={manualEmail}
+                    onChange={(e) => setManualEmail(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && addManualContact()}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="m-name" className="text-xs">Name</Label>
+                  <Input
+                    id="m-name"
+                    placeholder="Jane Doe"
+                    value={manualName}
+                    onChange={(e) => setManualName(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && addManualContact()}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="m-company" className="text-xs">Company</Label>
+                  <Input
+                    id="m-company"
+                    placeholder="Acme Co."
+                    value={manualCompany}
+                    onChange={(e) => setManualCompany(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && addManualContact()}
+                  />
+                </div>
+              </div>
+              <Button size="sm" onClick={addManualContact}>
+                <Plus className="h-4 w-4 mr-1" /> Add to Recipients
+              </Button>
+
+              {manualContacts.length > 0 && (
+                <div className="border rounded-lg p-2 space-y-1">
+                  <p className="text-xs font-semibold text-muted-foreground mb-2">
+                    Added Contacts ({manualContacts.length})
+                  </p>
+                  <ScrollArea className="max-h-[240px]">
+                    {manualContacts.map(c => (
+                      <div key={c.email} className="flex items-center gap-2 p-1.5 rounded hover:bg-muted/50 text-sm">
+                        <Mail className="h-3.5 w-3.5 text-muted-foreground" />
+                        <span>{c.name}</span>
+                        <span className="text-muted-foreground text-xs">{c.email}</span>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="ml-auto h-6 w-6 p-0"
+                          onClick={() => removeManualContact(c.email)}
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
+                    ))}
+                  </ScrollArea>
+                </div>
+              )}
+
+              <p className="text-xs text-muted-foreground">
+                Manually entered contacts are added to this campaign's recipients only. They are not saved to your contact list.
+              </p>
+            </div>
+          </TabsContent>
         </Tabs>
       </CardContent>
     </Card>
