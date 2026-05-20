@@ -68,7 +68,7 @@ serve(async (req) => {
       const { data: created, error: cErr } = await admin.auth.admin.createUser({
         email,
         email_confirm: true,
-        user_metadata: { full_name, agency_name, source: "enterprise_trial" },
+        user_metadata: { full_name, agency_name, source: `${tier}_trial` },
       });
       if (cErr || !created.user) throw cErr ?? new Error("user create failed");
       userId = created.user.id;
@@ -83,10 +83,12 @@ serve(async (req) => {
         primary_user_id: userId,
         phone: phone ?? null,
         county: county ?? null,
+        tier,
       })
       .select()
       .single();
     if (tErr) throw tErr;
+
 
     // Add owner member
     await admin.from("enterprise_trial_members").insert({
