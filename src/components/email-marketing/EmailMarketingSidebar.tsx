@@ -12,6 +12,7 @@ import {
   Tag,
   Video,
   LineChart,
+  LayoutTemplate,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -23,6 +24,7 @@ export type EmailMarketingView =
   | "tags"
   | "automations"
   | "lists"
+  | "templates"
   | "webinar"
   | "reports"
   | "analytics";
@@ -40,6 +42,7 @@ const navItems: { id: EmailMarketingView; label: string; icon: React.ElementType
   { id: "campaigns", label: "Campaigns", icon: Send, section: "Main" },
   { id: "contacts", label: "Contacts", icon: Users, section: "Manage" },
   { id: "lists", label: "Lists & Segments", icon: ListFilter, section: "Manage" },
+  { id: "templates", label: "Templates", icon: LayoutTemplate, section: "Manage" },
   { id: "tags", label: "Tags", icon: Tag, section: "Manage" },
   { id: "webinar", label: "Webinar", icon: Video, section: "Manage" },
   { id: "automations", label: "Automations", icon: Workflow, section: "Automate" },
