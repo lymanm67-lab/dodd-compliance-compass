@@ -54,37 +54,115 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   },
   {
     id: "trial-offer-15day",
-    name: "15-Day Free Trial Offer",
-    description: "Invite a prospect to a 15-day free trial of FocusOS™",
-    subject: "{{name}}, your 15-day FocusOS™ trial is ready",
+    name: "15-Day Trial — Pathway to Success",
+    description: "Mirrors the live trial-onboarding email: hero, Start Here checklist, and 15-day game plan",
+    subject: "Your 15-day FocusOS™ trial — {{company_name}}'s Pathway to Success",
     category: "nurture",
     providerTypes: "all",
-    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#111827;">
-  <div style="background:linear-gradient(135deg,#0ea5e9,#2563eb);color:white;padding:28px;border-radius:12px 12px 0 0;">
-    <p style="margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:0.85;">15-Day Free Trial</p>
-    <h1 style="margin:6px 0 0;font-size:24px;">FocusOS™ — Try it free</h1>
-    <p style="margin:6px 0 0;opacity:0.9;">Get audit-ready without spreadsheets.</p>
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:'Inter',Arial,sans-serif;background:#ffffff;padding:32px 24px;color:#0f172a;">
+  <div style="text-align:center;margin-bottom:8px;">
+    <h1 style="font-size:28px;font-weight:800;color:#1e56c1;margin:0;">FocusOS™</h1>
+    <p style="font-size:12px;color:#6b7280;margin:4px 0 0;letter-spacing:0.5px;">The Compliance Operating System for HCBS Providers</p>
   </div>
-  <div style="border:1px solid #e5e7eb;border-top:none;padding:24px;border-radius:0 0 12px 12px;">
-    <p>Hi {{name}},</p>
-    <p>You're invited to a <strong>15-day free trial</strong> of FocusOS™ for {{company_name}} — full access, no credit card required.</p>
-    <h3 style="color:#2563eb;margin-bottom:8px;">What you can do in 15 days</h3>
-    <ul style="padding-left:20px;line-height:1.6;">
-      <li>Run a Mock Audit and see your compliance score</li>
-      <li>Import staff, clients, and active service plans</li>
-      <li>Track Ohio OTS metrics &amp; MUI incidents</li>
-      <li>Test scheduling, billing, and HR workflows</li>
-    </ul>
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:16px;border-radius:8px;margin:18px 0;">
-      <p style="margin:0 0 4px;font-weight:bold;">Trial details</p>
-      <p style="margin:0;font-size:14px;color:#475569;">15 days · cancel anytime · no credit card required</p>
-    </div>
-    <div style="text-align:center;margin:28px 0;">
-      <a href="{{cta_url}}" style="background:#2563eb;color:white;padding:16px 32px;text-decoration:none;border-radius:8px;font-weight:bold;font-size:16px;display:inline-block;">Start My 15-Day Trial →</a>
-    </div>
-    <p style="font-size:13px;color:#6b7280;">Questions? Just reply — our team will help you get set up.</p>
-    <p style="color:#6b7280;font-size:14px;margin-top:24px;">— {{sender_name}}</p>
+
+  <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;" />
+
+  <h1 style="font-size:26px;font-weight:700;color:#0f172a;margin:0 0 12px;">Welcome, {{name}} — your trial starts now.</h1>
+  <p style="font-size:15px;color:#334155;line-height:1.6;margin:0 0 18px;">
+    {{company_name}}'s 15-day Enterprise trial is live. You and your whole team have full access — unlimited seats, no credit card.
+  </p>
+
+  <div style="text-align:center;margin:8px 0 24px;">
+    <a href="{{cta_url}}" style="background:#0f766e;color:#ffffff;padding:14px 32px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;display:inline-block;">Sign in to FocusOS →</a>
   </div>
+
+  <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;" />
+
+  <div style="background:#f0fdfa;border-radius:12px;padding:20px;margin:0 0 24px;border-left:4px solid #0f766e;">
+    <h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 12px;">🚀 Start Here: Your Pathway to Success</h2>
+    <p style="font-size:14px;color:#0f172a;line-height:1.6;margin:0 0 6px;">1. Sign in via the magic link above</p>
+    <p style="font-size:14px;color:#0f172a;line-height:1.6;margin:0 0 6px;">2. Complete the HIPAA acknowledgment gate</p>
+    <p style="font-size:14px;color:#0f172a;line-height:1.6;margin:0 0 6px;">3. <strong>Run the Compliance Snapshot</strong> — sets the baseline for your 15 days</p>
+    <p style="font-size:14px;color:#0f172a;line-height:1.6;margin:0 0 6px;">4. Finish Agency Profile setup</p>
+    <p style="font-size:14px;color:#0f172a;line-height:1.6;margin:0 0 6px;">5. Invite your team from the Team page</p>
+  </div>
+
+  <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:24px 0 8px;">📅 Your 15-Day Game Plan</h2>
+  <p style="font-size:15px;color:#334155;line-height:1.6;margin:0 0 18px;">
+    Each block below points you straight into the screens you need. The plan is your kickoff — no live call required for trial users.
+  </p>
+
+  <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
+    <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 1–2</p>
+    <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Foundation — Start Here: Your Pathway to Success</h3>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Sign in with the magic link</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Complete the HIPAA acknowledgment gate</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Run your Compliance Snapshot at /get-started</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Finish your Agency Profile setup</p>
+  </div>
+
+  <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
+    <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 3–4</p>
+    <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Learn the Platform</h3>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Learn → Cinematic Demos</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Learn → Onboarding walkthrough</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Walkthroughs — pick your role track</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Knowledge → Waiver Levels Guide</p>
+  </div>
+
+  <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
+    <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 5–7</p>
+    <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Team &amp; Hiring</h3>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Invite unlimited employees from the Team page</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• HR Hub → Employee Records, credentials, training matrix</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Run hiring pipeline + e-sign offer</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Assign roles: owner, qa_lead, dsp, admin</p>
+  </div>
+
+  <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
+    <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 8–10</p>
+    <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Compliance &amp; Reporting Cadence</h3>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Reporting Calendar — what's due this month</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Run a Mock Audit + export the branded Compliance PDF</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Complete a form from the Forms Library</p>
+  </div>
+
+  <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
+    <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 11–13</p>
+    <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Daily Operations &amp; Logs</h3>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Time Clock from the Employee Portal</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• EVV — electronic visit verification</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• HPC and NMT daily logs</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• File an MUI/UI incident, route for QA review</p>
+  </div>
+
+  <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
+    <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 14–15</p>
+    <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Billing &amp; Conversion</h3>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• 837P Billing + Waiver Billing review</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Review denial-prevention alerts</p>
+    <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Convert to paid Enterprise from the Team page</p>
+  </div>
+
+  <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;" />
+
+  <h2 style="font-size:18px;font-weight:700;color:#0f172a;margin:0 0 12px;">Need help while you explore?</h2>
+  <p style="font-size:15px;color:#334155;line-height:1.6;margin:0 0 8px;">
+    Ask <strong>FLO</strong>, your in-app AI assistant — open it from any page. Browse the Help Center and Community Forum any time.
+  </p>
+  <p style="font-size:13px;color:#64748b;line-height:1.5;margin:8px 0 16px;font-style:italic;">
+    Live onboarding kickoff calls are included with paid Enterprise plans.
+  </p>
+
+  <div style="text-align:center;margin:8px 0 24px;">
+    <a href="{{cta_url}}" style="background:#0f766e;color:#ffffff;padding:14px 32px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;display:inline-block;">Open your workspace →</a>
+  </div>
+
+  <p style="font-size:13px;color:#64748b;text-align:center;margin:8px 0 16px;">Your trial ends on {{trial_end_date}}. Upgrade anytime from the Team page.</p>
+
+  <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;" />
+  <p style="font-size:12px;color:#9ca3af;margin:0 0 4px;">Questions? Reply to this email or reach us at info@focuseddriven.com</p>
+  <p style="font-size:12px;color:#9ca3af;margin:0 0 4px;">— The FocusOS™ Team · Focused Driven Compliance Advisors, LLC</p>
 </div>`,
   },
   {
