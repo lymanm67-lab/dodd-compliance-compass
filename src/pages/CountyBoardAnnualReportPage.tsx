@@ -393,7 +393,16 @@ export default function CountyBoardAnnualReportPage() {
             Generate the MUI Annual Report required by your county DD board — auto-populated from your incident data.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="default"
+            onClick={runAiAssist}
+            disabled={aiLoading}
+            className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white"
+          >
+            {aiLoading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Sparkles className="h-4 w-4 mr-2" />}
+            AI Assist — Draft Narratives
+          </Button>
           <Button variant="outline" onClick={generatePdf}>
             <FileDown className="h-4 w-4 mr-2" />
             Download PDF
