@@ -286,8 +286,7 @@ export const navCategories: NavCategory[] = [
     items: [
       // Overview (Command Center is the unified admin dashboard)
       { href: "/admin", label: "Command Center", icon: Gauge, iconColor: "text-sky-400", group: "Overview" },
-      // Growth & Pipeline
-      { href: "/admin/leads", label: "Leads", icon: UserSearch, iconColor: "text-lime-500", group: "Growth & Pipeline" },
+      // Leads now live inside Consultant Hub → CRM → Leads tab
       // Analytics hub (Funnel + A/B Tests are tabs inside)
       { href: "/admin/analytics", label: "Analytics", icon: BarChart3, iconColor: "text-violet-400", group: "Analytics" },
       // Email (consolidated — Advanced Analytics is now a tab inside Email Marketing)
