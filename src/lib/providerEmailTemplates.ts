@@ -65,9 +65,12 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
     <p style="font-size:12px;color:#6b7280;margin:4px 0 0;letter-spacing:0.5px;">The Compliance Operating System for HCBS Providers</p>
   </div>
 
+  <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/hero.jpg" width="552" alt="FocusOS dashboard overview" style="border-radius:12px;width:100%;height:auto;margin:16px 0 8px;display:block;" />
+
   <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0;" />
 
   <h1 style="font-size:26px;font-weight:700;color:#0f172a;margin:0 0 12px;">Welcome, {{name}} — your trial starts now.</h1>
+
   <p style="font-size:15px;color:#334155;line-height:1.6;margin:0 0 18px;">
     {{company_name}}'s 15-day Enterprise trial is live. You and your whole team have full access — unlimited seats, no credit card.
   </p>
@@ -95,6 +98,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
     <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 1–2</p>
     <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Foundation — Start Here: Your Pathway to Success</h3>
+    <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/foundation.jpg" width="552" alt="Foundation" style="border-radius:8px;width:100%;height:auto;margin:0 0 12px;display:block;" />
+
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Sign in with the magic link</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Complete the HIPAA acknowledgment gate</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Run your Compliance Snapshot at /get-started</p>
@@ -104,6 +109,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
     <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 3–4</p>
     <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Learn the Platform</h3>
+    <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/learn.jpg" width="552" alt="Learn the Platform" style="border-radius:8px;width:100%;height:auto;margin:0 0 12px;display:block;" />
+
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Learn → Cinematic Demos</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Learn → Onboarding walkthrough</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Walkthroughs — pick your role track</p>
@@ -113,6 +120,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
     <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 5–7</p>
     <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Team &amp; Hiring</h3>
+    <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/team.jpg" width="552" alt="Team and Hiring" style="border-radius:8px;width:100%;height:auto;margin:0 0 12px;display:block;" />
+
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Invite unlimited employees from the Team page</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• HR Hub → Employee Records, credentials, training matrix</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Run hiring pipeline + e-sign offer</p>
@@ -122,6 +131,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
     <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 8–10</p>
     <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Compliance &amp; Reporting Cadence</h3>
+    <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/compliance.jpg" width="552" alt="Compliance and Reporting" style="border-radius:8px;width:100%;height:auto;margin:0 0 12px;display:block;" />
+
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Reporting Calendar — what's due this month</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Run a Mock Audit + export the branded Compliance PDF</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Complete a form from the Forms Library</p>
@@ -130,6 +141,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
     <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 11–13</p>
     <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Daily Operations &amp; Logs</h3>
+    <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/logs.jpg" width="552" alt="Daily Operations and Logs" style="border-radius:8px;width:100%;height:auto;margin:0 0 12px;display:block;" />
+
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Time Clock from the Employee Portal</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• EVV — electronic visit verification</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• HPC and NMT daily logs</p>
@@ -139,6 +152,8 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
   <div style="background:#f8fafc;border-radius:12px;padding:20px;margin:0 0 18px;border:1px solid #e2e8f0;">
     <p style="font-size:12px;font-weight:700;color:#1e56c1;margin:0 0 4px;letter-spacing:0.8px;text-transform:uppercase;">Days 14–15</p>
     <h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:4px 0 10px;">Billing &amp; Conversion</h3>
+    <img src="https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/trial-onboarding/billing.jpg" width="552" alt="Billing and Conversion" style="border-radius:8px;width:100%;height:auto;margin:0 0 12px;display:block;" />
+
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• 837P Billing + Waiver Billing review</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Review denial-prevention alerts</p>
     <p style="font-size:14px;color:#334155;line-height:1.55;margin:0 0 4px;">• Convert to paid Enterprise from the Team page</p>
