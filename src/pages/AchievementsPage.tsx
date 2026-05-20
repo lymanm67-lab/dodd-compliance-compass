@@ -3,6 +3,7 @@ import { useTrainingCourses } from "@/hooks/useTrainingCourses";
 import { useGetStartedCompletion } from "@/hooks/useGetStartedCompletion";
 import { useUserPoints } from "@/hooks/useUserPoints";
 import { useUserAchievements, ACHIEVEMENT_DEFINITIONS } from "@/hooks/useUserAchievements";
+import { useJourneyCompletion } from "@/hooks/useJourneyCompletion";
 import { PointsDisplay } from "@/components/training/PointsDisplay";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
