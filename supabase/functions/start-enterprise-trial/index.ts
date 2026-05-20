@@ -13,7 +13,7 @@ serve(async (req) => {
 
   try {
     const body = await req.json();
-    const { email, full_name, agency_name, phone, county, website } = body ?? {};
+    const { email, full_name, agency_name, phone, county, website, tier: rawTier } = body ?? {};
 
     // honeypot
     if (website) return new Response(JSON.stringify({ ok: true }), { headers: corsHeaders });
@@ -28,6 +28,15 @@ serve(async (req) => {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    const tier = (typeof rawTier === "string" ? rawTier : "enterprise").toLowerCase();
+    if (!["enterprise", "agency", "professional"].includes(tier)) {
+      return new Response(JSON.stringify({ error: "invalid tier" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
+
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
