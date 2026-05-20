@@ -501,6 +501,13 @@ function AnimatedRoutes() {
                 <Route path="/mui-reporting" element={<MUIReportingPage />} />
                 <Route path="/mui-reporting/annual-report" element={<CountyBoardAnnualReportPage />} />
                 <Route path="/county-board-annual-report" element={<CountyBoardAnnualReportPage />} />
+                <Route path="/reporting-calendar" element={<ReportingCalendarPage />} />
+                <Route path="/payroll-integrations" element={<PayrollIntegrationsPage />} />
+                <Route path="/county-board-portal" element={<CountyBoardPortalPage />} />
+                <Route path="/compliance" element={<ComplianceHubPage />} />
+                <Route path="/waiver-levels" element={<WaiverLevelsGuide />} />
+                <Route path="/workspace" element={<WorkspaceHubPage />} />
+                <Route path="/incident-reporting" element={<IncidentReportingPage />} />
                 <Route path="/waiver-comparison" element={<WaiverComparisonPage />} />
                 <Route path="/lifecourse" element={<LifeCoursePage />} />
                 <Route path="/indiana" element={<IndianaRegulatoryPage />} />
