@@ -536,8 +536,16 @@ export default function CountyBoardAnnualReportPage() {
       {/* Narrative sections */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Narrative Sections</CardTitle>
-          <CardDescription>Required free-text fields on the official form.</CardDescription>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <CardTitle className="text-base">Narrative Sections</CardTitle>
+              <CardDescription>Required free-text fields on the official form.</CardDescription>
+            </div>
+            <Button size="sm" variant="outline" onClick={runAiAssist} disabled={aiLoading}>
+              {aiLoading ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 mr-1.5 text-violet-600" />}
+              AI Assist
+            </Button>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
