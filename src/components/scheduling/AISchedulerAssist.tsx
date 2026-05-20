@@ -7,6 +7,7 @@ import { Sparkles, Loader2, Check, X, AlertTriangle } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { range12h } from "./formatTime";
 
 interface Proposal {
   staff_id: string | null;
