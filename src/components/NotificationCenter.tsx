@@ -8,11 +8,14 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { Bell, Check, Trash2, GraduationCap, CalendarClock, FileText, Info, Building2 } from "lucide-react";
+import { Bell, Check, Trash2, GraduationCap, CalendarClock, FileText, Info, Building2, ClipboardCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format, parseISO, differenceInDays } from "date-fns";
 import type { StaffMember, StaffTrainingStatus } from "@/complianceModels";
 import { trainingRequirements, sampleStaff } from "@/complianceModels";
+import { supabase } from "@/integrations/supabase/client";
+import { useNavigate } from "react-router-dom";
+
 
 interface Notification {
   id: string;
