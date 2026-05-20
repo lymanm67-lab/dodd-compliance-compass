@@ -149,6 +149,39 @@ export function WizardStepSummary({ data, onChange, onSend, saving }: Props) {
         </CardContent>
       </Card>
 
+      {/* Test Send */}
+      <Card className="border-amber-300/40 bg-amber-50/30 dark:bg-amber-950/10">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm flex items-center gap-2">
+            <FlaskConical className="h-4 w-4 text-amber-600" /> Send a Test First
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-xs text-muted-foreground">
+            Send a test copy of this email to yourself before the real send. Subject will be prefixed with [TEST].
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Input
+              type="email"
+              placeholder="your@email.com"
+              value={testEmail}
+              onChange={(e) => setTestEmail(e.target.value)}
+              className="flex-1"
+            />
+            <Button onClick={handleTest} disabled={testing || !testEmail.trim() || !data.bodyHtml} variant="outline">
+              {testing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <FlaskConical className="h-4 w-4 mr-2" />}
+              Send Test
+            </Button>
+          </div>
+          {(data.cc || data.bcc) && (
+            <p className="text-[11px] text-muted-foreground">
+              {data.cc && <>CC: <span className="font-mono">{data.cc}</span> </>}
+              {data.bcc && <> · BCC: <span className="font-mono">{data.bcc}</span></>}
+            </p>
+          )}
+        </CardContent>
+      </Card>
+
       {/* Send Button */}
       <div className="flex justify-center pt-4">
         <Button
