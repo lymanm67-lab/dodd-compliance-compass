@@ -214,5 +214,6 @@ export function useEmailCampaigns() {
     addRecipients,
     getRecipients,
     sendCampaign,
+    sendTestEmail,
   };
 }
