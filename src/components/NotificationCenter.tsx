@@ -8,19 +8,24 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
-import { Bell, Check, Trash2, GraduationCap, CalendarClock, FileText, Info, Building2 } from "lucide-react";
+import { Bell, Check, Trash2, GraduationCap, CalendarClock, FileText, Info, Building2, ClipboardCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format, parseISO, differenceInDays } from "date-fns";
 import type { StaffMember, StaffTrainingStatus } from "@/complianceModels";
 import { trainingRequirements, sampleStaff } from "@/complianceModels";
+import { supabase } from "@/integrations/supabase/client";
+import { useNavigate } from "react-router-dom";
+
 
 interface Notification {
   id: string;
-  type: "training_reminder" | "review_reminder" | "document_expiry" | "system" | "site_visit";
+  type: "training_reminder" | "review_reminder" | "document_expiry" | "system" | "site_visit" | "form_submission";
   title: string;
   message: string;
   isRead: boolean;
   createdAt: string;
+  linkUrl?: string;
+  remoteId?: string; // db id when sourced from agency_notifications
 }
 
 const typeIcons = {
@@ -29,6 +34,7 @@ const typeIcons = {
   document_expiry: FileText,
   system: Info,
   site_visit: Building2,
+  form_submission: ClipboardCheck,
 };
 
 const typeColors = {
@@ -37,7 +43,9 @@ const typeColors = {
   document_expiry: "bg-orange-500",
   system: "bg-gray-500",
   site_visit: "bg-primary",
+  form_submission: "bg-indigo-500",
 };
+
 
 export function NotificationCenter() {
   const [notifications, setNotifications] = useLocalStorage<Notification[]>("notifications", []);
@@ -45,9 +53,86 @@ export function NotificationCenter() {
   const [staff] = useLocalStorage<StaffMember[]>("staffMembers", sampleStaff);
   const [reviewSettings] = useLocalStorage<{ nextReviewDate: string | null }>("reviewSettings", { nextReviewDate: null });
   const [isOpen, setIsOpen] = useState(false);
-  
+  const navigate = useNavigate();
+
   // Get site visit date from local storage
   const siteVisitDateStr = localStorage.getItem("siteVisitDate");
+
+  // Load + subscribe to agency_notifications (team activity feed)
+  useEffect(() => {
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let cancelled = false;
+
+    const init = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || cancelled) return;
+
+      // Initial fetch (last 50)
+      const { data: rows } = await supabase
+        .from("agency_notifications")
+        .select("id, event_type, title, body, link_url, is_read, created_at")
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (rows && !cancelled) {
+        setNotifications(prev => {
+          const remoteIds = new Set(rows.map(r => `remote_${r.id}`));
+          const local = prev.filter(n => !remoteIds.has(n.id));
+          const mapped: Notification[] = rows.map(r => ({
+            id: `remote_${r.id}`,
+            remoteId: r.id,
+            type: (r.event_type === "form_submission" ? "form_submission" : "system") as Notification["type"],
+            title: r.title,
+            message: r.body ?? "",
+            isRead: r.is_read,
+            createdAt: r.created_at,
+            linkUrl: r.link_url ?? undefined,
+          }));
+          return [...mapped, ...local].slice(0, 100);
+        });
+      }
+
+      // Realtime subscription for new rows targeted at this user
+      channel = supabase
+        .channel(`agency_notifications_${user.id}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "agency_notifications",
+            filter: `recipient_user_id=eq.${user.id}`,
+          },
+          (payload) => {
+            const r: any = payload.new;
+            const incoming: Notification = {
+              id: `remote_${r.id}`,
+              remoteId: r.id,
+              type: (r.event_type === "form_submission" ? "form_submission" : "system") as Notification["type"],
+              title: r.title,
+              message: r.body ?? "",
+              isRead: r.is_read,
+              createdAt: r.created_at,
+              linkUrl: r.link_url ?? undefined,
+            };
+            setNotifications(prev => {
+              if (prev.some(n => n.id === incoming.id)) return prev;
+              return [incoming, ...prev].slice(0, 100);
+            });
+          }
+        )
+        .subscribe();
+    };
+
+    init();
+    return () => {
+      cancelled = true;
+      if (channel) supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+
 
   // Generate notifications based on current status
   useEffect(() => {
@@ -155,22 +240,53 @@ export function NotificationCenter() {
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
   const markAsRead = (id: string) => {
+    const n = notifications.find(x => x.id === id);
     setNotifications(prev =>
-      prev.map(n => n.id === id ? { ...n, isRead: true } : n)
+      prev.map(x => x.id === id ? { ...x, isRead: true } : x)
     );
+    if (n?.remoteId) {
+      supabase.from("agency_notifications")
+        .update({ is_read: true, read_at: new Date().toISOString() })
+        .eq("id", n.remoteId)
+        .then(() => {});
+    }
+  };
+
+  const handleClick = (n: Notification) => {
+    markAsRead(n.id);
+    if (n.linkUrl) {
+      setIsOpen(false);
+      navigate(n.linkUrl);
+    }
   };
 
   const markAllAsRead = () => {
+    const remoteIds = notifications.filter(n => n.remoteId && !n.isRead).map(n => n.remoteId!);
     setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+    if (remoteIds.length) {
+      supabase.from("agency_notifications")
+        .update({ is_read: true, read_at: new Date().toISOString() })
+        .in("id", remoteIds)
+        .then(() => {});
+    }
   };
 
   const deleteNotification = (id: string) => {
-    setNotifications(prev => prev.filter(n => n.id !== id));
+    const n = notifications.find(x => x.id === id);
+    setNotifications(prev => prev.filter(x => x.id !== id));
+    if (n?.remoteId) {
+      supabase.from("agency_notifications").delete().eq("id", n.remoteId).then(() => {});
+    }
   };
 
   const clearAll = () => {
+    const remoteIds = notifications.filter(n => n.remoteId).map(n => n.remoteId!);
     setNotifications([]);
+    if (remoteIds.length) {
+      supabase.from("agency_notifications").delete().in("id", remoteIds).then(() => {});
+    }
   };
+
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -216,7 +332,7 @@ export function NotificationCenter() {
                       "p-3 hover:bg-muted/50 transition-colors cursor-pointer",
                       !notification.isRead && "bg-muted/30"
                     )}
-                    onClick={() => markAsRead(notification.id)}
+                    onClick={() => handleClick(notification)}
                   >
                     <div className="flex gap-3">
                       <div className={cn(
