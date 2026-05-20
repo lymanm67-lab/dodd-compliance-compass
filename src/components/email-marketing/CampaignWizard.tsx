@@ -30,6 +30,8 @@ export interface WizardData {
   scheduleDate: string;
   scheduleTime: string;
   isScheduled: boolean;
+  cc: string;
+  bcc: string;
 }
 
 interface CampaignWizardProps {
