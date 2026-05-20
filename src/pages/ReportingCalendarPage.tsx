@@ -271,7 +271,7 @@ const CADENCE_COLOR: Record<Cadence, string> = {
 
 export default function ReportingCalendarPage() {
   const [query, setQuery] = useState("");
-  const [tab, setTab] = useState<Cadence | "All">("All");
+  const [tab, setTab] = useState<Cadence | "All">("Daily");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const toggle = (key: string) =>
