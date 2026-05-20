@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PreviewBanner } from "@/components/common/PreviewBanner";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -80,11 +81,14 @@ export default function MarketplacePage() {
         ))}
       </div>
 
+      <PreviewBanner
+        message="Preview – Webhooks and API Keys are not yet available. The public API is on the roadmap."
+        storageKey="marketplace-api"
+      />
+
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="apps">App Marketplace</TabsTrigger>
-          <TabsTrigger value="webhooks">Webhooks</TabsTrigger>
-          <TabsTrigger value="api-keys">API Keys</TabsTrigger>
           <TabsTrigger value="docs">API Reference</TabsTrigger>
         </TabsList>
 

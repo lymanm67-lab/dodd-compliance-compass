@@ -1,70 +1,56 @@
-# Advanced Scheduling: AI Assist + Sample Templates
+# Phase 1 — Critical Fakes Cleanup
 
-Two additions to the existing scheduler at `/scheduling` (AdvancedScheduler.tsx). No schema changes — uses existing `schedule_shift_templates`, `schedule_shifts`, `schedule_staff` tables.
+**Scope:** Only the Critical Fakes from the last audit. Rule: **Hide if zero real data writes**, **Banner ("Preview – data not saved") if partial**, leave alone if real.
 
-## 1. Seed sample shift templates
+## Re-scan results
 
-Migration inserts ~14 starter templates into `schedule_shift_templates` (scoped per workspace on first load via a "Load Sample Templates" button so we don't pollute every account). Templates:
+I checked each Critical feature against (a) its backing table's row count across all users, (b) whether the UI actually writes to it, and (c) whether it's wired to a real edge function vs. mock state.
 
-**By shift block**
-- 1st Shift – Day (DSP, 7:00a–3:00p, Mon–Fri)
-- 2nd Shift – Evening (DSP, 3:00p–11:00p, Mon–Fri)
-- 3rd Shift – Overnight (DSP, 11:00p–7:00a, Sun–Sat)
-- Weekend Day (DSP, 7:00a–7:00p, Sat–Sun)
-- Weekend Overnight (DSP, 7:00p–7:00a, Sat–Sun)
+| # | Feature | Route | Backing table (rows) | Real writes from UI? | Verdict | Action |
+|---|---------|-------|----------------------|----------------------|---------|--------|
+| 1 | Employee Scheduler | `/employee-scheduler` | `schedule_shifts` (0) + `schedule_shift_templates` (real) | Yes (just wired this session) | **Real (new)** | Leave — add small "Beta" pill only |
+| 2 | 837P Billing / Claims | `/billing-suite` claims tab | `billing_claims` (0) | No — UI generates client-side, no insert | **Partial** | **Banner** "Preview – claims not submitted" |
+| 3 | EVV Visits | `/evv` | `evv_visits` (30, real RLS, used elsewhere) | Yes | **Real** | Leave |
+| 4 | Payroll Integration (QuickBooks/Gusto) | `/payroll-integration` | `payroll_connections` (0), no OAuth tokens stored | No — OAuth flow not connected | **Fake** | **Hide** from sidebar |
+| 5 | MCO Manager | `/billing-suite` MCO tab | `billing_mco_contracts` (0), `mco_credentialing` (6) | Credentialing yes, contracts no | **Partial** | **Banner** on Contracts sub-tab only |
+| 6 | OASIS Clinical (Home Health) | `/oasis-clinical` | No table — pure UI form | No persistence | **Fake** | **Hide** from sidebar (keep route for direct link) |
+| 7 | Multi-Location | `/multi-location` | `agency_locations` (0) | Read-only list, no add/edit wired | **Fake** | **Hide** from sidebar |
+| 8 | Public / Developer APIs | `/marketplace` API section | None | No keys issued, no endpoint | **Fake** | **Hide** that section |
+| 9 | SOC 2 / Trust Center | `/trust-center` | `soc2_test_runs` (0) | PDF generation works; no test runs logged | **Partial** | **Banner** "Preview – evidence not yet collected" |
+| 10 | Affiliate Payouts | `/affiliate` payouts tab | `affiliate_commissions` (0), no Stripe Connect payout call | No payout endpoint | **Partial** | **Banner** "Preview – payouts not yet processed" on payouts tab only |
 
-**By length**
-- 4-Hour Split AM (DSP, 7:00a–11:00a)
-- 4-Hour Split PM (DSP, 4:00p–8:00p)
-- 8-Hour Standard (DSP, 8:00a–4:00p, M–F)
-- 10-Hour Compressed (DSP, 6:00a–4:00p, Mon–Thu)
-- 12-Hour Day (RN/LPN, 7:00a–7:00p)
-- 12-Hour Night (RN/LPN, 7:00p–7:00a)
+## What I'll build
 
-**By role**
-- QIDP Office Hours (QIDP, 9:00a–5:00p, M–F)
-- Manager On-Call (Manager, 8:00a–6:00p, M–F)
-- Driver / NMT (Driver, 6:00a–10:00a + 2:00p–6:00p, M–F)
+### 1. Shared `<PreviewBanner />` component
+- `src/components/common/PreviewBanner.tsx`
+- Amber background, `AlertTriangle` icon, semantic tokens only.
+- Props: `message?: string` (default: "Preview – data not saved"), `variant?: "amber" | "blue"`.
+- Sticky-top inside the page container, dismissible per-session via `sessionStorage`.
 
-**Pre-clearance**
-- Remote Training – Pre-Background (role "Trainee", 9:00a–1:00p, M–F, location "Remote / LMS only — no client contact")
+### 2. Banner placements (4 spots)
+- `src/pages/BillingSuitePage.tsx` → above Claims tab content.
+- `src/components/billing/MCOManager.tsx` → above Contracts sub-tab.
+- `src/pages/TrustCenterEditorPage.tsx` → top of page.
+- `src/pages/AffiliateDashboard.tsx` (or equivalent) → above Payouts tab.
 
-The "Load Sample Templates" button appears on the Templates tab when the list is empty (and is also re-runnable from a small menu). Each insert sets `user_id = auth.uid()` so RLS continues to scope to the agency.
+### 3. Sidebar removals (4 items)
+Edit `src/components/AppSidebar.tsx`, `src/components/MobileBottomNav.tsx`, `src/config/navigation.ts`, and `src/config/providerNavMapping.ts` to drop:
+- Payroll Integration
+- OASIS Clinical
+- Multi-Location
+- Public APIs section in Marketplace
 
-## 2. AI Schedule Assistant
+Routes stay registered in `App.tsx` so existing deep links don't 404, but they no longer appear in nav.
 
-New panel on the Scheduler tab: "Ask the AI Scheduler" with a prompt box and 4 quick-action chips:
-- "Fill open shifts for next week"
-- "Suggest coverage for [staff name] callout"
-- "Build a 7-day schedule from my templates"
-- "Flag overtime risk this week"
+### 4. Scheduler "Beta" pill
+Tiny `Badge` next to the title in `AdvancedScheduler.tsx`. No banner needed since writes are real.
 
-Wired to a new edge function `schedule-ai-assist` that:
-- Receives: user prompt + current week's shifts + staff list + templates (server-side fetched, scoped by JWT)
-- Calls Lovable AI Gateway (`google/gemini-3-flash-preview`) with a tool-calling schema returning structured shift proposals: `[{ staff_id, date, start_time, end_time, role, location, rationale }]`
-- Returns proposals to the client for review
+## Out of scope (deferred to Phase 2/3)
+- Actually wiring Payroll OAuth, OASIS persistence, Multi-Location CRUD, Public APIs, SOC 2 evidence collection, affiliate Stripe payouts. Those are real build work, not Phase 1.
+- No DB migrations. No edge function changes.
 
-Client renders proposals in a "Suggested Shifts" review card with per-row Accept / Skip and an "Accept All" button. Accepted rows insert into `schedule_shifts` via existing pattern. Nothing auto-commits.
+## Files touched (estimate)
+- **New:** 1 (`PreviewBanner.tsx`)
+- **Edited:** ~7 (4 banner pages + sidebar + mobile nav + nav config)
 
-Guardrails baked into the system prompt:
-- No double-booking the same staff member
-- Respect max 40 hrs/week unless prompt says otherwise (flag OT)
-- Trainees flagged pre-background = remote only, never assigned to client locations
-- Use only existing staff IDs and template roles passed in context
-
-## Files
-
-- `supabase/migrations/<ts>_seed_schedule_templates.sql` — inserts sample templates keyed off a `seed_key` (added as a nullable column so re-seeding is idempotent per user)
-- `supabase/functions/schedule-ai-assist/index.ts` — new edge function (JWT verified, uses LOVABLE_API_KEY)
-- `supabase/config.toml` — register function (default verify_jwt = true)
-- `src/components/scheduling/AISchedulerAssist.tsx` — new panel
-- `src/components/scheduling/AdvancedScheduler.tsx` — mount AI panel on Scheduler tab; add "Load Sample Templates" button on Templates tab when empty
-
-## Technical notes
-
-- One small schema add: `schedule_shift_templates.seed_key TEXT NULL` + unique `(user_id, seed_key)` partial index so the seeder is idempotent.
-- AI proposals never write directly — always reviewed first (matches the project's "never auto-commit AI output" pattern).
-- Edge function enforces `staff_id` and `user_id` belong to caller before returning suggestions.
-- Errors (429 rate limit / 402 credits) surfaced via sonner toast per project convention.
-
-Estimated: 1 medium build message after approval.
+Medium-sized change, all frontend, no backend risk.

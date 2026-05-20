@@ -173,7 +173,8 @@ export const navCategories: NavCategory[] = [
 
       // 3. Finance
       { href: "/billing", label: "3.1 Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Finance" },
-      { href: "/payroll-processing", label: "3.2 Payroll Processing", icon: Wallet, iconColor: "text-green-400", tier: "professional", group: "Finance" },
+      // Hidden — Payroll Processing not yet wired to real payroll providers (Phase 1 audit)
+      // { href: "/payroll-processing", label: "3.2 Payroll Processing", icon: Wallet, iconColor: "text-green-400", tier: "professional", group: "Finance" },
       { href: "/expenses", label: "3.3 Expense Tracker", icon: Receipt, iconColor: "text-teal-400", tier: "growth", group: "Finance" },
       { href: "/native-integrations", label: "3.4 Integrations", icon: Plug, iconColor: "text-cyan-400", tier: "professional", group: "Finance" },
       { href: "/nursing-billing", label: "3.5 NP / Nursing Billing", icon: Stethoscope, iconColor: "text-sky-500", group: "Finance" },
@@ -192,14 +193,16 @@ export const navCategories: NavCategory[] = [
       // 5. Enterprise — overview first, then scaling tools
       { href: "/executive-dashboard", label: "5.1 Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
       
-      { href: "/multi-location", label: "5.3 Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
+      // Hidden — Multi-Location CRUD not yet wired (Phase 1 audit)
+      // { href: "/multi-location", label: "5.3 Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
       { href: "/report-builder", label: "5.4 Report Builder", icon: FileBarChart, iconColor: "text-sky-400", tier: "professional", group: "Enterprise" },
       { href: "/route-optimization", label: "5.5 Route Optimization", icon: Navigation, iconColor: "text-green-400", tier: "professional", group: "Enterprise" },
       { href: "/offline-management", label: "5.6 Offline Mode", icon: WifiOff, iconColor: "text-slate-400", group: "Enterprise" },
 
       // 6. Expansion — multi-state & advanced
       { href: "/multi-state", label: "6.1 Multi-State Hub", icon: Globe, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
-      { href: "/oasis-clinical", label: "6.2 OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
+      // Hidden — OASIS Clinical has no persistence yet (Phase 1 audit)
+      // { href: "/oasis-clinical", label: "6.2 OASIS Clinical", icon: Activity, iconColor: "text-rose-400", tier: "agency", group: "Expansion" },
       { href: "/security-compliance", label: "6.3 SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
       { href: "/native-mobile", label: "6.4 Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
       { href: "/marketplace", label: "6.5 Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
