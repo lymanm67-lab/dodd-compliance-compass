@@ -271,7 +271,7 @@ const CADENCE_COLOR: Record<Cadence, string> = {
 
 export default function ReportingCalendarPage() {
   const [query, setQuery] = useState("");
-  const [tab, setTab] = useState<Cadence | "All">("All");
+  const [tab, setTab] = useState<Cadence | "All">("Daily");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   const toggle = (key: string) =>
@@ -347,10 +347,10 @@ export default function ReportingCalendarPage() {
         <CardContent>
           <Tabs value={tab} onValueChange={(v) => setTab(v as Cadence | "All")}>
             <TabsList className="flex flex-wrap h-auto">
-              <TabsTrigger value="All">All</TabsTrigger>
               {CADENCES.map((c) => (
                 <TabsTrigger key={c} value={c}>{c}</TabsTrigger>
               ))}
+              <TabsTrigger value="All">All</TabsTrigger>
             </TabsList>
 
             <TabsContent value={tab} className="mt-4">
