@@ -258,8 +258,10 @@ export default function AdvancedScheduler() {
 
       {/* Week View */}
       {activeView === "week" && (
-        <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
-          {weekDays.map(day => {
+        <div className="space-y-3">
+          <AISchedulerAssist weekStart={weekStart} userId={userId} onApplied={loadAll} />
+          <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
+            {weekDays.map(day => {
             const dayShifts = shifts.filter(s => isSameDay(parseISO(s.shift_date), day));
             const isToday = isSameDay(day, new Date());
             return (
