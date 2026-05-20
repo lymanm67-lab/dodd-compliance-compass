@@ -332,7 +332,7 @@ export function NotificationCenter() {
                       "p-3 hover:bg-muted/50 transition-colors cursor-pointer",
                       !notification.isRead && "bg-muted/30"
                     )}
-                    onClick={() => markAsRead(notification.id)}
+                    onClick={() => handleClick(notification)}
                   >
                     <div className="flex gap-3">
                       <div className={cn(
