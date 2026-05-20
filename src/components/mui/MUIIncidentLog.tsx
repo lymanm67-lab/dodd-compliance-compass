@@ -123,7 +123,7 @@ export function MUIIncidentLog() {
     toast.success("CSV exported");
   };
 
-  if (loading) return <AuthLoadingState message="Loading incident log…" />;
+  if (loading) return <AuthLoadingState />;
 
   const sevColor = (s: string) => ({
     critical: "bg-red-500/10 text-red-700 border-red-300",
