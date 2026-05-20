@@ -284,21 +284,25 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-red-400",
     adminOnly: true,
     items: [
-      { href: "/admin", label: "Dashboard", icon: LayoutDashboard, iconColor: "text-emerald-400" },
-      { href: "/admin/command-center", label: "Command Center", icon: Gauge, iconColor: "text-sky-400" },
-      { href: "/admin/leads", label: "Leads", icon: UserSearch, iconColor: "text-lime-500" },
-      { href: "/admin/analytics", label: "Analytics", icon: BarChart3, iconColor: "text-violet-400" },
-      { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400" },
-      { href: "/admin/email-analytics", label: "Email Analytics", icon: Mail, iconColor: "text-blue-400" },
-      { href: "/consultant-dashboard", label: "Proposal Generator", icon: FileText, iconColor: "text-emerald-400" },
-      { href: "/admin/funnel", label: "Funnel", icon: FolderOpen, iconColor: "text-cyan-400" },
-      { href: "/admin/ab-testing", label: "A/B Testing", icon: Activity, iconColor: "text-amber-400" },
-      { href: "/coaching-manager", label: "Coaching Manager", icon: GraduationCap, iconColor: "text-amber-400" },
-      { href: "/admin/role-config", label: "Role Config", icon: Shield, iconColor: "text-red-400" },
-      { href: "/admin/role-audit-log", label: "Role Audit Log", icon: History, iconColor: "text-amber-400" },
-      { href: "/api-docs", label: "API Docs", icon: Code, iconColor: "text-violet-400" },
-      { href: "/app-store-readiness", label: "App Store", icon: AppWindow, iconColor: "text-blue-400" },
-      { href: "/directory", label: "Site Directory", icon: Compass, iconColor: "text-teal-400" },
+      // Overview
+      { href: "/admin", label: "Dashboard", icon: LayoutDashboard, iconColor: "text-emerald-400", group: "Overview" },
+      { href: "/admin/command-center", label: "Command Center", icon: Gauge, iconColor: "text-sky-400", group: "Overview" },
+      // Growth & Pipeline
+      { href: "/admin/leads", label: "Leads", icon: UserSearch, iconColor: "text-lime-500", group: "Growth & Pipeline" },
+      { href: "/admin/funnel", label: "Funnel", icon: FolderOpen, iconColor: "text-cyan-400", group: "Growth & Pipeline" },
+      { href: "/admin/ab-testing", label: "A/B Testing", icon: Activity, iconColor: "text-amber-400", group: "Growth & Pipeline" },
+      { href: "/admin/analytics", label: "Analytics", icon: BarChart3, iconColor: "text-violet-400", group: "Growth & Pipeline" },
+      // Email (consolidated — Advanced Analytics is now a tab inside Email Marketing)
+      { href: "/email-marketing", label: "Email Campaigns", icon: Mail, iconColor: "text-rose-400", group: "Email" },
+      // Sales & Delivery
+      { href: "/consultant-dashboard", label: "Proposal Generator", icon: FileText, iconColor: "text-emerald-400", group: "Sales & Delivery" },
+      { href: "/coaching-manager", label: "Coaching Manager", icon: GraduationCap, iconColor: "text-amber-400", group: "Sales & Delivery" },
+      // Platform & Access
+      { href: "/admin/role-config", label: "Role Config", icon: Shield, iconColor: "text-red-400", group: "Platform & Access" },
+      { href: "/admin/role-audit-log", label: "Role Audit Log", icon: History, iconColor: "text-amber-400", group: "Platform & Access" },
+      { href: "/api-docs", label: "API Docs", icon: Code, iconColor: "text-violet-400", group: "Platform & Access" },
+      { href: "/app-store-readiness", label: "App Store", icon: AppWindow, iconColor: "text-blue-400", group: "Platform & Access" },
+      { href: "/directory", label: "Site Directory", icon: Compass, iconColor: "text-teal-400", group: "Platform & Access" },
     ],
   },
 ];
