@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/table";
 import { ArrowLeft, RefreshCw, Mail, CheckCircle2, AlertTriangle, Clock, Ban } from "lucide-react";
 import { format } from "date-fns";
-import { InlineLoadingState } from "@/components/loading/InlineLoadingState";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 
 interface LogRow {
   id: string;
