@@ -18,6 +18,10 @@ interface Props {
 }
 
 export function WizardStepSummary({ data, onChange, onSend, saving }: Props) {
+  const { sendTestEmail } = useEmailCampaigns();
+  const [testEmail, setTestEmail] = useState("");
+  const [testing, setTesting] = useState(false);
+
   const previewSubject = replaceMergeTags(data.subject, {
     name: "John Smith",
     company_name: "FocusOS™",
@@ -26,6 +30,20 @@ export function WizardStepSummary({ data, onChange, onSend, saving }: Props) {
     topic: "Review",
     month: "February",
   });
+
+  const handleTest = async () => {
+    if (!testEmail.trim()) return;
+    setTesting(true);
+    await sendTestEmail({
+      testEmail: testEmail.trim(),
+      subject: `[TEST] ${data.subject}`,
+      body_html: data.bodyHtml,
+      fromName: data.fromName,
+      cc: data.cc,
+      bcc: data.bcc,
+    });
+    setTesting(false);
+  };
 
   return (
     <div className="space-y-6">
