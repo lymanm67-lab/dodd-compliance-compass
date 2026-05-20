@@ -485,7 +485,13 @@ export default function MUIReportingPage() {
             </div>
             
             {/* Pocket Card & Demo Mode Toggle */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Button asChild variant="default" size="sm">
+                <a href="/county-board-annual-report">
+                  <Building2 className="h-4 w-4 mr-2" />
+                  Annual Report
+                </a>
+              </Button>
               <MUIPocketCard />
               <div className={cn(
                 "p-2 sm:p-3 rounded-lg border flex items-center gap-2",
