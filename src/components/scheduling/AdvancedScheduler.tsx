@@ -23,6 +23,7 @@ import { format, addDays, startOfWeek, isSameDay, parseISO } from "date-fns";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import StaffEditorDialog, { type StaffRow } from "./StaffEditorDialog";
+import { range12h } from "./formatTime";
 import ShiftEditorDialog, { type ShiftRow } from "./ShiftEditorDialog";
 import TemplateEditorDialog, { type TemplateRow } from "./TemplateEditorDialog";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
