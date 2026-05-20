@@ -191,7 +191,7 @@ export const navCategories: NavCategory[] = [
 
       // 5. Enterprise — overview first, then scaling tools
       { href: "/executive-dashboard", label: "5.1 Executive Dashboard", icon: Gauge, iconColor: "text-amber-400", tier: "professional", group: "Enterprise" },
-      { href: "/scheduling", label: "5.2 Scheduling", icon: Calendar, iconColor: "text-cyan-400", group: "Enterprise" },
+      
       { href: "/multi-location", label: "5.3 Multi-Location", icon: MapPin, iconColor: "text-orange-400", tier: "professional", group: "Enterprise" },
       { href: "/report-builder", label: "5.4 Report Builder", icon: FileBarChart, iconColor: "text-sky-400", tier: "professional", group: "Enterprise" },
       { href: "/route-optimization", label: "5.5 Route Optimization", icon: Navigation, iconColor: "text-green-400", tier: "professional", group: "Enterprise" },
