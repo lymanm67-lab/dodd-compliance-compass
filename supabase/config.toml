@@ -113,6 +113,8 @@ project_id = "wsnrbiavnlmjxadarsbd"
     verify_jwt = false
   [functions.site-prep-reminders]
     verify_jwt = false
+  [functions.suggest-campaign-copy]
+    verify_jwt = true
   [functions.site-visit-reminder]
     verify_jwt = false
   [functions.snapshot-completion-email]
