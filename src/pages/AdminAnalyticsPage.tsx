@@ -150,15 +150,39 @@ export default function AdminAnalyticsPage() {
     <div className="min-h-screen flex flex-col bg-background">
       
       <main className="flex-grow container mx-auto px-4 py-8">
-        <div className="mb-8 text-center sm:text-left">
+        <div className="mb-6 text-center sm:text-left">
           <h1 className="text-lg sm:text-2xl md:text-3xl font-display font-bold text-foreground mb-2">
-            Consultation Analytics
+            Analytics
           </h1>
           <p className="text-xs sm:text-sm text-foreground">
-            Insights from consultation requests
+            Consultation insights, funnel performance, and A/B test results
           </p>
         </div>
 
+        <Tabs
+          value={activeTab}
+          onValueChange={(v) => setSearchParams(v === "overview" ? {} : { tab: v })}
+          className="w-full"
+        >
+          <TabsList className="mb-6">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="funnel">Funnel</TabsTrigger>
+            <TabsTrigger value="ab-tests">A/B Tests</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="funnel" className="mt-0">
+            <Suspense fallback={<div className="flex items-center justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>}>
+              <AdminFunnelDashboard />
+            </Suspense>
+          </TabsContent>
+
+          <TabsContent value="ab-tests" className="mt-0">
+            <Suspense fallback={<div className="flex items-center justify-center py-20"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>}>
+              <AdminABTestingPage />
+            </Suspense>
+          </TabsContent>
+
+          <TabsContent value="overview" className="mt-0">
         {isLoading ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
