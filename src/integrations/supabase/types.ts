@@ -9139,7 +9139,6 @@ export type Database = {
         Row: {
           client_name: string | null
           created_at: string
-          employee_profile_id: string | null
           end_time: string
           id: string
           location: string | null
@@ -9147,6 +9146,8 @@ export type Database = {
           notes: string | null
           role: string
           shift_date: string
+          staff_id: string | null
+          staff_name: string
           start_time: string
           status: string
           updated_at: string
@@ -9155,7 +9156,6 @@ export type Database = {
         Insert: {
           client_name?: string | null
           created_at?: string
-          employee_profile_id?: string | null
           end_time: string
           id?: string
           location?: string | null
@@ -9163,6 +9163,8 @@ export type Database = {
           notes?: string | null
           role?: string
           shift_date: string
+          staff_id?: string | null
+          staff_name?: string
           start_time: string
           status?: string
           updated_at?: string
@@ -9171,7 +9173,6 @@ export type Database = {
         Update: {
           client_name?: string | null
           created_at?: string
-          employee_profile_id?: string | null
           end_time?: string
           id?: string
           location?: string | null
@@ -9179,20 +9180,65 @@ export type Database = {
           notes?: string | null
           role?: string
           shift_date?: string
+          staff_id?: string | null
+          staff_name?: string
           start_time?: string
           status?: string
           updated_at?: string
           user_id?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "schedule_shifts_employee_profile_id_fkey"
-            columns: ["employee_profile_id"]
-            isOneToOne: false
-            referencedRelation: "employee_profiles"
-            referencedColumns: ["id"]
-          },
-        ]
+        Relationships: []
+      }
+      schedule_staff: {
+        Row: {
+          active: boolean
+          availability: number[]
+          certifications: string[]
+          created_at: string
+          email: string | null
+          id: string
+          max_hours_per_week: number
+          name: string
+          phone: string | null
+          preferred_locations: string[]
+          rating: number | null
+          role: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          availability?: number[]
+          certifications?: string[]
+          created_at?: string
+          email?: string | null
+          id?: string
+          max_hours_per_week?: number
+          name: string
+          phone?: string | null
+          preferred_locations?: string[]
+          rating?: number | null
+          role?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          availability?: number[]
+          certifications?: string[]
+          created_at?: string
+          email?: string | null
+          id?: string
+          max_hours_per_week?: number
+          name?: string
+          phone?: string | null
+          preferred_locations?: string[]
+          rating?: number | null
+          role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       scheduled_campaigns: {
         Row: {
