@@ -462,6 +462,50 @@ export type Database = {
           },
         ]
       }
+      agency_notification_settings: {
+        Row: {
+          cc_self: boolean
+          created_at: string
+          designee_email: string | null
+          id: string
+          owner_email: string | null
+          scope: string
+          team_id: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          cc_self?: boolean
+          created_at?: string
+          designee_email?: string | null
+          id?: string
+          owner_email?: string | null
+          scope: string
+          team_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          cc_self?: boolean
+          created_at?: string
+          designee_email?: string | null
+          id?: string
+          owner_email?: string | null
+          scope?: string
+          team_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agency_notification_settings_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agency_profiles: {
         Row: {
           created_at: string | null
