@@ -53,6 +53,8 @@ export function CampaignWizard({ editingCampaign, templatePreset, onClose }: Cam
     scheduleDate: "",
     scheduleTime: "",
     isScheduled: false,
+    cc: "",
+    bcc: "",
   });
   const [saving, setSaving] = useState(false);
   const { createCampaign, updateCampaign, addRecipients, sendCampaign } = useEmailCampaigns();
