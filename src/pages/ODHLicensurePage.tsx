@@ -18,7 +18,8 @@ import {
   CheckCircle2,
   Clock,
   Building2,
-  Upload
+  Upload,
+  BellRing
 } from "lucide-react";
 import { useODHLicenses, ODHLicense } from "@/hooks/useODHLicenses";
 import { format, differenceInDays } from "date-fns";
@@ -37,7 +38,7 @@ const LICENSE_STATUSES = [
 ];
 
 export default function ODHLicensurePage() {
-  const { licenses, isLoading, stats, addLicense, updateLicense, licenseTypes } = useODHLicenses();
+  const { licenses, isLoading, stats, addLicense, updateLicense, checkRenewals, licenseTypes } = useODHLicenses();
   const { isDemoMode } = useDemo();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [formData, setFormData] = useState({
@@ -112,7 +113,15 @@ export default function ODHLicensurePage() {
             </p>
           </div>
           
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
+            <Button
+              variant="outline"
+              onClick={() => checkRenewals.mutate()}
+              disabled={checkRenewals.isPending || licenses.length === 0}
+            >
+              <BellRing className="h-4 w-4 mr-2" />
+              {checkRenewals.isPending ? 'Checking…' : 'Check Renewals'}
+            </Button>
             <Button variant="outline" asChild>
               <a href="https://odh.ohio.gov/know-our-programs/health-care-facility-regulation/home-health-hospice" target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="h-4 w-4 mr-2" />

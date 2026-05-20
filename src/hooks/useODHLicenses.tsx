@@ -113,6 +113,65 @@ export function useODHLicenses() {
     },
   });
 
+  const checkRenewals = useMutation({
+    mutationFn: async () => {
+      if (!user?.id) throw new Error('User not authenticated');
+      const today = new Date();
+      const licenses = licensesQuery.data || [];
+
+      const { data: existing } = await supabase
+        .from('agency_notifications')
+        .select('event_type, source_id')
+        .eq('recipient_user_id', user.id)
+        .in('event_type', ['odh_renewal_90', 'odh_renewal_30', 'odh_expired'])
+        .eq('source_table', 'odh_licenses');
+
+      const seen = new Set((existing || []).map(n => `${n.event_type}:${n.source_id}`));
+      const toInsert: any[] = [];
+
+      for (const lic of licenses) {
+        if (!lic.expiration_date) continue;
+        const days = Math.ceil((new Date(lic.expiration_date).getTime() - today.getTime()) / 86400000);
+        let event_type: string | null = null;
+        let title = '';
+        if (days < 0) {
+          event_type = 'odh_expired';
+          title = `ODH license EXPIRED: ${lic.business_name}`;
+        } else if (days <= 30) {
+          event_type = 'odh_renewal_30';
+          title = `ODH license expires in ${days} days: ${lic.business_name}`;
+        } else if (days <= 90) {
+          event_type = 'odh_renewal_90';
+          title = `ODH renewal due in ${days} days: ${lic.business_name}`;
+        }
+        if (!event_type) continue;
+        if (seen.has(`${event_type}:${lic.id}`)) continue;
+        toInsert.push({
+          recipient_user_id: user.id,
+          event_type,
+          title,
+          body: `${lic.license_type}${lic.license_number ? ` • ${lic.license_number}` : ''} • Expires ${lic.expiration_date}`,
+          link_url: '/odh-licensure',
+          source_table: 'odh_licenses',
+          source_id: lic.id,
+        });
+      }
+
+      if (toInsert.length === 0) return { inserted: 0 };
+      const { error } = await supabase.from('agency_notifications').insert(toInsert);
+      if (error) throw error;
+      return { inserted: toInsert.length };
+    },
+    onSuccess: ({ inserted }) => {
+      if (inserted === 0) toast.success('All licenses checked — no new renewal alerts');
+      else toast.success(`${inserted} renewal alert${inserted === 1 ? '' : 's'} added to notifications`);
+      queryClient.invalidateQueries({ queryKey: ['agency-notifications'] });
+    },
+    onError: (error) => {
+      toast.error(`Failed to check renewals: ${error.message}`);
+    },
+  });
+
   // Calculate license stats
   const stats = {
     total: licensesQuery.data?.length || 0,
@@ -133,6 +192,7 @@ export function useODHLicenses() {
     addLicense,
     updateLicense,
     deleteLicense,
+    checkRenewals,
     licenseTypes: LICENSE_TYPES,
   };
 }
