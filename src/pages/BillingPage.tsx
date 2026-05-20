@@ -36,7 +36,7 @@ const quickLinks = [
   { id: "expenses-link", label: "Expense Tracker", desc: "AI receipt scanning & P&L", icon: Receipt, color: "amber", href: "/expenses" },
   { id: "capital", label: "FocusOS Capital", desc: "Credit, funding & cash flow", icon: Landmark, color: "cyan", href: "/capital" },
   { id: "retention", label: "DSP Retention Pay", desc: "DODD quarterly incentive", icon: Users, color: "rose", tab: "retention" },
-  { id: "waiver", label: "Waiver Billing", desc: "Ohio DODD claims & eMBS", icon: BookOpen, color: "blue", tab: "waiver" },
+  { id: "waiver", label: "Waiver Billing Playbook", desc: "Step-by-step DODD claims, eMBS & pitfalls", icon: BookOpen, color: "blue", tab: "waiver" },
 ] as const;
 
 import { colorMap } from "@/lib/colorMap";
