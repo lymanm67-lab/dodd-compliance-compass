@@ -500,6 +500,9 @@ export default function EmployeePortalPage() {
               {/* ============ 7. PROFILE & TRAINING ============ */}
               <TabsContent value="profile" className="space-y-4 mt-0">
                 <ProfileForm profile={dProfile} disabled={!user} userId={user?.id} onSaved={loadAll} />
+                {user && !isDemo && (
+                  <EmployeeCredentialsManager employeeProfileId={dProfile?.id} />
+                )}
                 <div className="grid sm:grid-cols-2 gap-3">
                   <LogVisitCard label="Training Matrix" desc="Required and completed training" to="/training-matrix" color="text-indigo-500" />
                   <LogVisitCard label="Certifications" desc="Track expirations and renewals" to="/certifications" color="text-emerald-500" />
