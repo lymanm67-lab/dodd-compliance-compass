@@ -19,6 +19,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { DEMO_CAREGIVERS } from "@/data/demoCaregivers";
 import { scoreCaregivers, type Certification, type ServiceLine, type OpenShift, type MatchResult } from "@/lib/caregiverMatching";
 import { geocodeAddress } from "@/lib/geo";
+import { useLiveCaregivers } from "@/hooks/useLiveCaregivers";
+import { Switch } from "@/components/ui/switch";
+import { Link } from "react-router-dom";
 
 
 const ALL_CERTS: Certification[] = ["CPR", "First Aid", "MUI", "DSP", "Med Admin", "Driver's License", "BLS"];
