@@ -375,6 +375,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
      '/thanks/',
      '/resources/',
      '/demo/',
+     '/enterprise-trial',
    ];
   
   const isNoSidebarRoute = noSidebarRoutes.some(route => location.pathname.startsWith(route));
