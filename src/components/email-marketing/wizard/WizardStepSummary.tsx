@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +7,8 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { WizardData } from "../CampaignWizard";
 import { replaceMergeTags } from "@/lib/emailTemplates";
-import { Send, Clock, CheckCircle, Users, FileText, Palette } from "lucide-react";
+import { useEmailCampaigns } from "@/hooks/useEmailCampaigns";
+import { Send, Clock, CheckCircle, Users, FileText, Palette, FlaskConical, Loader2 } from "lucide-react";
 
 interface Props {
   data: WizardData;
@@ -16,6 +18,10 @@ interface Props {
 }
 
 export function WizardStepSummary({ data, onChange, onSend, saving }: Props) {
+  const { sendTestEmail } = useEmailCampaigns();
+  const [testEmail, setTestEmail] = useState("");
+  const [testing, setTesting] = useState(false);
+
   const previewSubject = replaceMergeTags(data.subject, {
     name: "John Smith",
     company_name: "FocusOS™",
@@ -24,6 +30,20 @@ export function WizardStepSummary({ data, onChange, onSend, saving }: Props) {
     topic: "Review",
     month: "February",
   });
+
+  const handleTest = async () => {
+    if (!testEmail.trim()) return;
+    setTesting(true);
+    await sendTestEmail({
+      testEmail: testEmail.trim(),
+      subject: `[TEST] ${data.subject}`,
+      body_html: data.bodyHtml,
+      fromName: data.fromName,
+      cc: data.cc,
+      bcc: data.bcc,
+    });
+    setTesting(false);
+  };
 
   return (
     <div className="space-y-6">
@@ -125,6 +145,39 @@ export function WizardStepSummary({ data, onChange, onSend, saving }: Props) {
                 />
               </div>
             </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Test Send */}
+      <Card className="border-amber-300/40 bg-amber-50/30 dark:bg-amber-950/10">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm flex items-center gap-2">
+            <FlaskConical className="h-4 w-4 text-amber-600" /> Send a Test First
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-xs text-muted-foreground">
+            Send a test copy of this email to yourself before the real send. Subject will be prefixed with [TEST].
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Input
+              type="email"
+              placeholder="your@email.com"
+              value={testEmail}
+              onChange={(e) => setTestEmail(e.target.value)}
+              className="flex-1"
+            />
+            <Button onClick={handleTest} disabled={testing || !testEmail.trim() || !data.bodyHtml} variant="outline">
+              {testing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <FlaskConical className="h-4 w-4 mr-2" />}
+              Send Test
+            </Button>
+          </div>
+          {(data.cc || data.bcc) && (
+            <p className="text-[11px] text-muted-foreground">
+              {data.cc && <>CC: <span className="font-mono">{data.cc}</span> </>}
+              {data.bcc && <> · BCC: <span className="font-mono">{data.bcc}</span></>}
+            </p>
           )}
         </CardContent>
       </Card>

@@ -44,7 +44,61 @@ serve(async (req: Request) => {
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const { campaignId } = await req.json();
+    const body = await req.json();
+    const { campaignId, cc, bcc, testEmail, subject: testSubject, body_html: testHtml, fromName: testFromName } = body as {
+      campaignId?: string;
+      cc?: string[];
+      bcc?: string[];
+      testEmail?: string;
+      subject?: string;
+      body_html?: string;
+      fromName?: string;
+    };
+
+    const ccList = Array.isArray(cc) ? cc.filter(Boolean) : undefined;
+    const bccList = Array.isArray(bcc) ? bcc.filter(Boolean) : undefined;
+    const defaultFrom = "FocusOS™ <notifications@focusOSapp.com>";
+    const buildFrom = (name?: string) => name ? `${name} <notifications@focusOSapp.com>` : defaultFrom;
+
+    // === TEST SEND PATH ===
+    if (testEmail) {
+      if (!testSubject || !testHtml) {
+        throw new Error("testEmail requires subject and body_html");
+      }
+      // Render with sample merge data so {{name}} etc. resolve
+      const sample: Record<string, string> = {
+        name: "Test User",
+        first_name: "Test",
+        last_name: "User",
+        company: "Test Company",
+        company_name: "FocusOS™",
+        webinar_name: "Sample Webinar",
+      };
+      let html = testHtml;
+      let subject = testSubject;
+      for (const [k, v] of Object.entries(sample)) {
+        const re = new RegExp(`\\{\\{${k}\\}\\}`, "g");
+        html = html.replace(re, v);
+        subject = subject.replace(re, v);
+      }
+      html = html.replace(/\{\{\w+\}\}/g, "");
+      subject = subject.replace(/\{\{\w+\}\}/g, "");
+
+      const result = await resend.emails.send({
+        from: buildFrom(testFromName),
+        to: [testEmail],
+        cc: ccList && ccList.length > 0 ? ccList : undefined,
+        bcc: bccList && bccList.length > 0 ? bccList : undefined,
+        subject,
+        html,
+      });
+
+      return new Response(
+        JSON.stringify({ success: true, test: true, to: testEmail, id: (result as any)?.data?.id }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     if (!campaignId) throw new Error("campaignId is required");
 
     // Get campaign and verify ownership
@@ -113,8 +167,10 @@ serve(async (req: Request) => {
 
           try {
             await resend.emails.send({
-              from: "FocusOS™ <notifications@focusOSapp.com>",
+              from: defaultFrom,
               to: [recipient.email],
+              cc: ccList && ccList.length > 0 ? ccList : undefined,
+              bcc: bccList && bccList.length > 0 ? bccList : undefined,
               subject,
               html,
             });

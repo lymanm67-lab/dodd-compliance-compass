@@ -163,6 +163,31 @@ export function WizardStepDetails({ data, onChange }: Props) {
               </div>
             )}
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t">
+            <div>
+              <Label htmlFor="cc">CC (you'll get a copy)</Label>
+              <Input
+                id="cc"
+                value={data.cc}
+                onChange={e => onChange({ cc: e.target.value })}
+                placeholder="me@example.com, boss@example.com"
+                className="mt-1"
+              />
+              <p className="text-[11px] text-muted-foreground mt-1">Comma-separated. Visible to recipients.</p>
+            </div>
+            <div>
+              <Label htmlFor="bcc">BCC (hidden)</Label>
+              <Input
+                id="bcc"
+                value={data.bcc}
+                onChange={e => onChange({ bcc: e.target.value })}
+                placeholder="archive@example.com"
+                className="mt-1"
+              />
+              <p className="text-[11px] text-muted-foreground mt-1">Comma-separated. Hidden from recipients.</p>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>

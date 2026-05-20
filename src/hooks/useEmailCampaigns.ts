@@ -150,10 +150,17 @@ export function useEmailCampaigns() {
     return (data as unknown as CampaignRecipient[]) || [];
   };
 
-  const sendCampaign = async (campaignId: string) => {
+  const parseEmails = (s: string): string[] =>
+    s.split(/[,;\s]+/).map(e => e.trim()).filter(Boolean);
+
+  const sendCampaign = async (campaignId: string, opts?: { cc?: string; bcc?: string }) => {
     try {
       const { data, error } = await supabase.functions.invoke("send-campaign", {
-        body: { campaignId },
+        body: {
+          campaignId,
+          cc: opts?.cc ? parseEmails(opts.cc) : undefined,
+          bcc: opts?.bcc ? parseEmails(opts.bcc) : undefined,
+        },
       });
 
       if (error) throw error;
@@ -168,6 +175,35 @@ export function useEmailCampaigns() {
     }
   };
 
+  const sendTestEmail = async (params: {
+    testEmail: string;
+    subject: string;
+    body_html: string;
+    fromName?: string;
+    cc?: string;
+    bcc?: string;
+  }) => {
+    try {
+      const { data, error } = await supabase.functions.invoke("send-campaign", {
+        body: {
+          testEmail: params.testEmail,
+          subject: params.subject,
+          body_html: params.body_html,
+          fromName: params.fromName,
+          cc: params.cc ? parseEmails(params.cc) : undefined,
+          bcc: params.bcc ? parseEmails(params.bcc) : undefined,
+        },
+      });
+      if (error) throw error;
+      toast({ title: "Test email sent", description: `Delivered to ${params.testEmail}` });
+      return true;
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to send test email";
+      toast({ title: "Test send failed", description: message, variant: "destructive" });
+      return false;
+    }
+  };
+
   return {
     campaigns,
     loading,
@@ -178,5 +214,6 @@ export function useEmailCampaigns() {
     addRecipients,
     getRecipients,
     sendCampaign,
+    sendTestEmail,
   };
 }

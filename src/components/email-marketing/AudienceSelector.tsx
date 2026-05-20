@@ -38,6 +38,7 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
   const [excludeAttended, setExcludeAttended] = useState(true);
   const [emailListFilter, setEmailListFilter] = useState<string>("all");
   const [loading, setLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [manualContacts, setManualContacts] = useState<SelectedRecipient[]>([]);
   const [manualEmail, setManualEmail] = useState("");
   const [manualName, setManualName] = useState("");
@@ -246,6 +247,26 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
         </CardTitle>
       </CardHeader>
       <CardContent>
+        <div className="relative mb-3">
+          <Input
+            type="search"
+            placeholder="Search contacts by name, email, or company…"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9"
+          />
+          <Filter className="h-4 w-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
+              aria-label="Clear search"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList className="mb-3 flex-wrap h-auto">
             <TabsTrigger value="email-list">
@@ -356,35 +377,56 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
 
           <TabsContent value="manual">
             <ScrollArea className="h-[300px]">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold text-muted-foreground mb-2">CRM Clients</p>
-                {crmClients.map(c => (
-                  <label key={`crm-${c.email}`} className="flex items-center gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-sm">
-                    <Checkbox
-                      checked={manualList.has(c.email)}
-                      onCheckedChange={() => toggleManual(c.email, c.name, "crm", { company: c.company })}
-                    />
-                    <span>{c.name}</span>
-                    <span className="text-muted-foreground text-xs">{c.email}</span>
-                    <Badge variant="outline" className="text-[10px] ml-auto">{c.stage}</Badge>
-                  </label>
-                ))}
-                <p className="text-xs font-semibold text-muted-foreground mt-4 mb-2">Webinar Registrants</p>
-                {webinarRegs.map((w, i) => (
-                  <label key={`web-${w.email}-${i}`} className="flex items-center gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-sm">
-                    <Checkbox
-                      checked={manualList.has(w.email)}
-                      onCheckedChange={() => toggleManual(w.email, w.name, "webinar", { webinar_name: w.webinar })}
-                    />
-                    <span>{w.name || w.email}</span>
-                    <span className="text-muted-foreground text-xs">{w.email}</span>
-                    <div className="ml-auto flex gap-1">
-                      {w.attended && <Badge className="text-[10px] bg-green-500/10 text-green-500">Attended</Badge>}
-                      {!w.attended && !w.watched_replay && <Badge variant="outline" className="text-[10px] text-orange-500">No-Show</Badge>}
-                    </div>
-                  </label>
-                ))}
-              </div>
+              {(() => {
+                const q = searchQuery.trim().toLowerCase();
+                const matchesCRM = (c: typeof crmClients[number]) =>
+                  !q || c.name?.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || c.company?.toLowerCase().includes(q);
+                const matchesWeb = (w: typeof webinarRegs[number]) =>
+                  !q || w.name?.toLowerCase().includes(q) || w.email.toLowerCase().includes(q) || w.webinar?.toLowerCase().includes(q);
+                const filteredCRM = crmClients.filter(matchesCRM);
+                const filteredWeb = webinarRegs.filter(matchesWeb);
+                return (
+                  <div className="space-y-1">
+                    <p className="text-xs font-semibold text-muted-foreground mb-2">
+                      CRM Clients ({filteredCRM.length})
+                    </p>
+                    {filteredCRM.length === 0 && q && (
+                      <p className="text-xs text-muted-foreground italic px-1.5">No matches</p>
+                    )}
+                    {filteredCRM.map(c => (
+                      <label key={`crm-${c.email}`} className="flex items-center gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-sm">
+                        <Checkbox
+                          checked={manualList.has(c.email)}
+                          onCheckedChange={() => toggleManual(c.email, c.name, "crm", { company: c.company })}
+                        />
+                        <span>{c.name}</span>
+                        <span className="text-muted-foreground text-xs">{c.email}</span>
+                        <Badge variant="outline" className="text-[10px] ml-auto">{c.stage}</Badge>
+                      </label>
+                    ))}
+                    <p className="text-xs font-semibold text-muted-foreground mt-4 mb-2">
+                      Webinar Registrants ({filteredWeb.length})
+                    </p>
+                    {filteredWeb.length === 0 && q && (
+                      <p className="text-xs text-muted-foreground italic px-1.5">No matches</p>
+                    )}
+                    {filteredWeb.map((w, i) => (
+                      <label key={`web-${w.email}-${i}`} className="flex items-center gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-sm">
+                        <Checkbox
+                          checked={manualList.has(w.email)}
+                          onCheckedChange={() => toggleManual(w.email, w.name, "webinar", { webinar_name: w.webinar })}
+                        />
+                        <span>{w.name || w.email}</span>
+                        <span className="text-muted-foreground text-xs">{w.email}</span>
+                        <div className="ml-auto flex gap-1">
+                          {w.attended && <Badge className="text-[10px] bg-green-500/10 text-green-500">Attended</Badge>}
+                          {!w.attended && !w.watched_replay && <Badge variant="outline" className="text-[10px] text-orange-500">No-Show</Badge>}
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                );
+              })()}
             </ScrollArea>
           </TabsContent>
 
