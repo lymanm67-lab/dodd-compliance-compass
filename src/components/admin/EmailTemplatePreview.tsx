@@ -360,17 +360,23 @@ export default function EmailTemplatePreview() {
     <div className="space-y-6">
       <div className="flex items-center gap-4">
         <Tabs value={selectedType} onValueChange={(v) => {
-          setSelectedType(v as "sequence" | "behavioral");
-          setSelectedTemplate(v === "sequence" ? "reminder_snapshot" : "opened_not_clicked");
+          const next = v as "sequence" | "behavioral" | "trial";
+          setSelectedType(next);
+          setSelectedTemplate(
+            next === "sequence" ? "reminder_snapshot" :
+            next === "behavioral" ? "opened_not_clicked" :
+            "trial_15day_starter"
+          );
         }}>
           <TabsList>
             <TabsTrigger value="sequence">Sequence Emails</TabsTrigger>
             <TabsTrigger value="behavioral">Behavioral Emails</TabsTrigger>
+            <TabsTrigger value="trial">Trial Invitations</TabsTrigger>
           </TabsList>
         </Tabs>
 
         <Select value={selectedTemplate} onValueChange={setSelectedTemplate}>
-          <SelectTrigger className="w-[250px]">
+          <SelectTrigger className="w-[280px]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -392,9 +398,11 @@ export default function EmailTemplatePreview() {
               {currentTemplate?.name}
             </CardTitle>
             <CardDescription>
-              {selectedType === "sequence" 
+              {selectedType === "sequence"
                 ? `Sequence: ${(currentTemplate as any).sequence} • Step ${(currentTemplate as any).step}`
-                : `Segment: ${(currentTemplate as any).segment}`
+                : selectedType === "behavioral"
+                  ? `Segment: ${(currentTemplate as any).segment}`
+                  : `Tier: ${(currentTemplate as any).tier} • 15-Day Free Trial`
               }
             </CardDescription>
           </CardHeader>
