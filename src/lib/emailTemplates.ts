@@ -130,6 +130,131 @@ export const EMAIL_TEMPLATES: EmailTemplate[] = [
 </div>`,
   },
   {
+    id: "tier-starter",
+    name: "Tier Pitch — Starter ($109/mo)",
+    description: "Outreach to solo providers / small agencies — Starter tier",
+    subject: "{{name}}, stay survey-ready without the spreadsheets",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#111827;">
+  <div style="background:linear-gradient(135deg,#0ea5e9,#2563eb);color:white;padding:28px;border-radius:12px 12px 0 0;">
+    <h1 style="margin:0;font-size:22px;">FocusOS™ Starter</h1>
+    <p style="margin:6px 0 0;opacity:0.9;">Compliance on autopilot for solo & small DODD providers</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:24px;border-radius:0 0 12px 12px;">
+    <p>Hi {{name}},</p>
+    <p>If you're running a small {{provider_type}} agency and audit prep still lives in spreadsheets, FocusOS Starter was built for you.</p>
+    <h3 style="color:#2563eb;margin-bottom:8px;">What you get</h3>
+    <ul>
+      <li>Mock Audits across 20+ OAC categories</li>
+      <li>DODD regulatory monitoring (22 sources)</li>
+      <li>Ohio OTS tracking & MUI incident reporting</li>
+      <li>HIPAA-gated client records & e-signatures</li>
+    </ul>
+    <div style="background:#eff6ff;padding:16px;border-radius:8px;margin:18px 0;">
+      <p style="margin:0;"><strong>$109/mo</strong> · billed quarterly · cancel anytime</p>
+    </div>
+    <div style="text-align:center;margin:24px 0;">
+      <a href="{{cta_url}}" style="background:#2563eb;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Start Free Trial →</a>
+    </div>
+    <p style="color:#6b7280;font-size:14px;">Questions? Just reply to this email.</p>
+    <p style="color:#6b7280;font-size:14px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
+    id: "tier-growth",
+    name: "Tier Pitch — Growth ($209/mo)",
+    description: "Outreach to growing agencies adding staff & locations — Growth tier",
+    subject: "Scaling {{company_name}}? Here's the toolkit growing DODD agencies use",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#111827;">
+  <div style="background:linear-gradient(135deg,#10b981,#059669);color:white;padding:28px;border-radius:12px 12px 0 0;">
+    <h1 style="margin:0;font-size:22px;">FocusOS™ Growth</h1>
+    <p style="margin:6px 0 0;opacity:0.9;">For agencies hiring DSPs and adding service lines</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:24px;border-radius:0 0 12px 12px;">
+    <p>Hi {{name}},</p>
+    <p>You've outgrown the spreadsheet phase. FocusOS Growth gives {{company_name}} the staff scheduling, billing, and audit prep your team needs to scale without chaos.</p>
+    <h3 style="color:#059669;margin-bottom:8px;">Everything in Starter, plus</h3>
+    <ul>
+      <li>Advanced Staff Scheduling (16 shift templates, AI caregiver matching)</li>
+      <li>Ohio DODD Waiver Billing & DSP Pay</li>
+      <li>Provider Contract Generator with branded PDFs</li>
+      <li>AI Expense Tracker with OCR receipts</li>
+      <li>Team management (up to 5 seats)</li>
+    </ul>
+    <div style="background:#ecfdf5;padding:16px;border-radius:8px;margin:18px 0;">
+      <p style="margin:0;"><strong>$209/mo</strong> · billed quarterly</p>
+    </div>
+    <div style="text-align:center;margin:24px 0;">
+      <a href="{{cta_url}}" style="background:#059669;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">See a Live Demo →</a>
+    </div>
+    <p style="color:#6b7280;font-size:14px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
+    id: "tier-agency",
+    name: "Tier Pitch — Agency ($349/mo)",
+    description: "Outreach to multi-location / multi-service agencies — Agency tier",
+    subject: "{{name}}, run your entire DODD agency from one dashboard",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#111827;">
+  <div style="background:linear-gradient(135deg,#7c3aed,#4f46e5);color:white;padding:28px;border-radius:12px 12px 0 0;">
+    <h1 style="margin:0;font-size:22px;">FocusOS™ Agency</h1>
+    <p style="margin:6px 0 0;opacity:0.9;">Full operations suite for established providers</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:24px;border-radius:0 0 12px 12px;">
+    <p>Hi {{name}},</p>
+    <p>{{company_name}} has the team, the clients, and the contracts. What's missing is one platform that ties EVV, billing, HR, and compliance together. That's FocusOS Agency.</p>
+    <h3 style="color:#7c3aed;margin-bottom:8px;">Built for multi-service agencies</h3>
+    <ul>
+      <li>EVV + 837P Billing + Payroll integration (QuickBooks, Gusto)</li>
+      <li>Full HR Hub: org charts, PTO, performance reviews</li>
+      <li>Revenue & denial-prevention dashboards</li>
+      <li>Vocational Habilitation & Home Health workflows</li>
+      <li>Unlimited seats (within plan) + role-based access</li>
+    </ul>
+    <div style="background:#f5f3ff;padding:16px;border-radius:8px;margin:18px 0;">
+      <p style="margin:0;"><strong>$349/mo</strong> · billed quarterly</p>
+    </div>
+    <div style="text-align:center;margin:24px 0;">
+      <a href="{{cta_url}}" style="background:#7c3aed;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Book a Walkthrough →</a>
+    </div>
+    <p style="color:#6b7280;font-size:14px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
+    id: "tier-enterprise",
+    name: "Tier Pitch — Enterprise ($839/mo)",
+    description: "Outreach to large multi-state providers & county boards — Enterprise tier",
+    subject: "Enterprise-grade compliance for {{company_name}}",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#111827;">
+  <div style="background:linear-gradient(135deg,#0f172a,#1e293b);color:white;padding:28px;border-radius:12px 12px 0 0;">
+    <h1 style="margin:0;font-size:22px;">FocusOS™ Enterprise</h1>
+    <p style="margin:6px 0 0;opacity:0.85;">Multi-state, multi-location, SOC 2-ready</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:24px;border-radius:0 0 12px 12px;">
+    <p>Hi {{name}},</p>
+    <p>When you operate across multiple states and locations, compliance gaps cost real money. FocusOS Enterprise gives {{company_name}} the governance, integrations, and audit trails large providers and county boards expect.</p>
+    <h3 style="color:#0f172a;margin-bottom:8px;">Enterprise capabilities</h3>
+    <ul>
+      <li>Multi-state regulatory hub (6 states + MCO tracking)</li>
+      <li>Multi-location operations & consolidated reporting</li>
+      <li>OASIS-E1 clinical documentation</li>
+      <li>SOC 2 tracking, API access, SAML SSO</li>
+      <li>County Board Portal (B2B partnerships)</li>
+      <li>Dedicated success manager</li>
+    </ul>
+    <div style="background:#f1f5f9;padding:16px;border-radius:8px;margin:18px 0;">
+      <p style="margin:0;"><strong>From $839/mo</strong> · custom contracts available</p>
+    </div>
+    <div style="text-align:center;margin:24px 0;">
+      <a href="{{cta_url}}" style="background:#0f172a;color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;">Request Enterprise Demo →</a>
+    </div>
+    <p style="color:#6b7280;font-size:14px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
     id: "custom",
     name: "Custom",
     description: "Start from a blank canvas",
