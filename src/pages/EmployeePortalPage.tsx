@@ -239,6 +239,8 @@ export default function EmployeePortalPage() {
         const visitGateOpen = isClockedIn || !!override;
 
         const STEPS: WizardStep[] = [
+          { id: "profile", label: "Profile & Training", shortLabel: "Profile", icon: Award, color: "text-indigo-500",
+            description: "Start here: confirm your personal info, certifications, and training status." },
           { id: "timeclock", label: "Clock In / Out", shortLabel: "Clock", icon: Clock, color: "text-sky-500",
             description: "Start of every shift. Your hours sync to payroll and EVV." },
           { id: "schedule", label: "Today's Schedule", shortLabel: "Schedule", icon: CalendarDays, color: "text-violet-500",
@@ -253,8 +255,6 @@ export default function EmployeePortalPage() {
             description: "Sign outstanding forms, policies, and acknowledgments." },
           { id: "pay", label: "Pay & Documents", shortLabel: "Pay", icon: DollarSign, color: "text-emerald-600",
             description: "View pay stubs, time-off balances, and benefits." },
-          { id: "profile", label: "Profile & Training", shortLabel: "Profile", icon: Award, color: "text-indigo-500",
-            description: "Personal info, certifications, and training status." },
         ];
 
         const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeTab));
