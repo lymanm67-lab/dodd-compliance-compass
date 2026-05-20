@@ -4942,6 +4942,7 @@ export type Database = {
           primary_email: string
           primary_user_id: string
           status: string
+          tier: string
           trial_end: string
           trial_start: string
           updated_at: string
@@ -4958,6 +4959,7 @@ export type Database = {
           primary_email: string
           primary_user_id: string
           status?: string
+          tier?: string
           trial_end?: string
           trial_start?: string
           updated_at?: string
@@ -4974,6 +4976,7 @@ export type Database = {
           primary_email?: string
           primary_user_id?: string
           status?: string
+          tier?: string
           trial_end?: string
           trial_start?: string
           updated_at?: string
@@ -11695,6 +11698,7 @@ export type Database = {
           member_count: number
           role: string
           status: string
+          tier: string
           trial_end: string
           trial_id: string
         }[]
