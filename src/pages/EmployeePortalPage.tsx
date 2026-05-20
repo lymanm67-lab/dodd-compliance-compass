@@ -834,7 +834,7 @@ function ProfileForm({ profile, disabled, userId, onSaved }: { profile: Profile 
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Shield className="h-5 w-5 text-sky-400" /> Personal Information</CardTitle>
-        <CardDescription>{disabled ? "Sign in to edit your real profile." : "Update your contact info and emergency contact."}</CardDescription>
+        <CardDescription>{disabled ? "Sign in to edit your real profile." : "Update your contact info and emergency contact. Saving will replace the sample data with your records."}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
