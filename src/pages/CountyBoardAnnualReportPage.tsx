@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileDown, Mail, AlertTriangle, Building2, Calendar, Loader2, Sparkles } from "lucide-react";
+import { FileDown, Mail, AlertTriangle, Building2, Calendar, Loader2, Sparkles, FlaskConical } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { jsPDF } from "jspdf";
 
@@ -76,6 +77,66 @@ export default function CountyBoardAnnualReportPage() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
   const [aiLoading, setAiLoading] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+  const [realIncidents, setRealIncidents] = useState<Incident[]>([]);
+
+  function buildDemoIncidents(yr: number): Incident[] {
+    const mk = (id: string, category: string, month: number, day: number, year: number, name: string | null): Incident => ({
+      id, category, occurred_at: new Date(year, month, day).toISOString(), individual_name: name,
+    });
+    return [
+      // Current year — Jane Doe gets flagged (6 in 6 months)
+      mk("d1", "Medical Emergency", 0, 12, yr, "Jane Doe"),
+      mk("d2", "Significant Injury", 1, 4, yr, "Jane Doe"),
+      mk("d3", "Unanticipated Hospitalization", 2, 18, yr, "Jane Doe"),
+      mk("d4", "Medical Emergency", 3, 22, yr, "Jane Doe"),
+      mk("d5", "Significant Injury", 4, 9, yr, "Jane Doe"),
+      mk("d6", "Neglect", 5, 1, yr, "Jane Doe"),
+      mk("d7", "Peer-to-Peer Acts", 6, 15, yr, "Marcus Allen"),
+      mk("d8", "Verbal Abuse (now Emotional Abuse)", 7, 3, yr, "Marcus Allen"),
+      mk("d9", "Missing Individual", 8, 20, yr, "Tasha Reed"),
+      mk("d10", "Medication Error" as any, 9, 5, yr, "Tasha Reed"),
+      mk("d11", "Law Enforcement Involvement", 10, 11, yr, "Marcus Allen"),
+      mk("d12", "Rights Code Violation", 11, 2, yr, null),
+      // Prior year
+      mk("d13", "Medical Emergency", 2, 8, yr - 1, "Jane Doe"),
+      mk("d14", "Significant Injury", 5, 14, yr - 1, "Tasha Reed"),
+      mk("d15", "Neglect", 8, 22, yr - 1, "Marcus Allen"),
+      mk("d16", "Unanticipated Hospitalization", 10, 30, yr - 1, "Jane Doe"),
+      mk("d17", "Peer-to-Peer Acts", 1, 17, yr - 1, "Marcus Allen"),
+      // Y-2
+      mk("d18", "Medical Emergency", 4, 5, yr - 2, "Jane Doe"),
+      mk("d19", "Significant Injury", 7, 19, yr - 2, "Tasha Reed"),
+    ];
+  }
+
+  function handleDemoToggle(on: boolean) {
+    setDemoMode(on);
+    if (on) {
+      setRealIncidents(incidents);
+      setIncidents(buildDemoIncidents(year));
+      if (!agencyName) setAgencyName("Sunrise Community Supports LLC");
+      if (!completedBy) setCompletedBy("Alex Morgan, Compliance Director");
+      setTrendsExplanation(
+        `Medical Emergencies rose ~30% in ${year} compared to ${year - 1}, primarily concentrated in one residence (Maple House) where two individuals account for the majority of incidents. Significant Injuries declined year-over-year due to a fall-prevention initiative launched in Q2.`,
+      );
+      setAgencyTrends(
+        `Maple House (3-bed waiver home) accounts for 58% of ${year} incidents. Day program incidents are concentrated in the Adult Day Services site on Tuesdays/Thursdays. No measurable patterns by region.`,
+      );
+      setAgencyActionPlans(
+        `1) Added a second DSP to Maple House evening shift. 2) Implemented weekly nurse rounding for two flagged individuals. 3) Refreshed fall-prevention and seizure-protocol training agency-wide. 4) Standing biweekly MUI review with QIDP, Nurse, and Owner.`,
+      );
+      setPriorYearTrends(
+        `In ${year - 1}, Significant Injuries clustered around bathroom transfers; Medical Emergencies were spread evenly across sites.`,
+      );
+      setPriorYearEffectiveness(
+        `Yes — the ${year - 1} transfer-training rollout reduced bathroom-related Significant Injuries by ~40%. Medical Emergency reduction was partial; the new ${year} nurse-rounding plan targets the remaining gap.`,
+      );
+    } else {
+      setIncidents(realIncidents);
+    }
+  }
+
 
   async function runAiAssist() {
     if (!agencyName.trim()) {
@@ -413,6 +474,22 @@ export default function CountyBoardAnnualReportPage() {
           </Button>
         </div>
       </div>
+
+      <div className="p-3 rounded-lg border bg-muted/30 border-border flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <FlaskConical className="h-5 w-5 text-muted-foreground flex-shrink-0" />
+          <span className="text-sm text-foreground truncate">
+            {demoMode
+              ? "Demo mode ON — sample incidents, flagged individuals, and narratives loaded. Toggle off to use your real data."
+              : "Enable demo mode to preview the report with sample MUI incidents and pre-filled narratives."}
+          </span>
+        </div>
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <span className="text-xs text-muted-foreground">Demo</span>
+          <Switch checked={demoMode} onCheckedChange={handleDemoToggle} className="data-[state=checked]:bg-gold" />
+        </div>
+      </div>
+
 
       <Card>
         <CardHeader>
