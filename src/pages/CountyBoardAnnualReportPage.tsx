@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileDown, Mail, AlertTriangle, Building2, Calendar, Loader2 } from "lucide-react";
+import { FileDown, Mail, AlertTriangle, Building2, Calendar, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { jsPDF } from "jspdf";
 
@@ -75,6 +75,38 @@ export default function CountyBoardAnnualReportPage() {
 
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
+  const [aiLoading, setAiLoading] = useState(false);
+
+  async function runAiAssist() {
+    if (!agencyName.trim()) {
+      toast.error("Enter your agency name first so AI can personalize the narrative.");
+      return;
+    }
+    setAiLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("annual-form-ai-assist", {
+        body: {
+          form_key: "mui_annual",
+          year,
+          agency_name: agencyName,
+          county_name: board?.board_name || "the county DD board",
+        },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      const f = data?.fields || {};
+      if (f.trendsExplanation) setTrendsExplanation(f.trendsExplanation);
+      if (f.agencyTrends) setAgencyTrends(f.agencyTrends);
+      if (f.agencyActionPlans) setAgencyActionPlans(f.agencyActionPlans);
+      if (f.priorYearTrends) setPriorYearTrends(f.priorYearTrends);
+      if (f.priorYearEffectiveness) setPriorYearEffectiveness(f.priorYearEffectiveness);
+      toast.success("AI drafted all 5 narrative sections — review and edit before submitting.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "AI Assist failed");
+    } finally {
+      setAiLoading(false);
+    }
+  }
 
   useEffect(() => {
     async function load() {
@@ -361,7 +393,16 @@ export default function CountyBoardAnnualReportPage() {
             Generate the MUI Annual Report required by your county DD board — auto-populated from your incident data.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="default"
+            onClick={runAiAssist}
+            disabled={aiLoading}
+            className="bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white"
+          >
+            {aiLoading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Sparkles className="h-4 w-4 mr-2" />}
+            AI Assist — Draft Narratives
+          </Button>
           <Button variant="outline" onClick={generatePdf}>
             <FileDown className="h-4 w-4 mr-2" />
             Download PDF
@@ -495,8 +536,16 @@ export default function CountyBoardAnnualReportPage() {
       {/* Narrative sections */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Narrative Sections</CardTitle>
-          <CardDescription>Required free-text fields on the official form.</CardDescription>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <CardTitle className="text-base">Narrative Sections</CardTitle>
+              <CardDescription>Required free-text fields on the official form.</CardDescription>
+            </div>
+            <Button size="sm" variant="outline" onClick={runAiAssist} disabled={aiLoading}>
+              {aiLoading ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5 mr-1.5 text-violet-600" />}
+              AI Assist
+            </Button>
+          </div>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>

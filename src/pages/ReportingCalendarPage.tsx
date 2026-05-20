@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarClock, ChevronDown, ChevronRight, ExternalLink, Search } from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronRight, ExternalLink, Search, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +19,8 @@ interface Requirement {
   why: string;
   /** Concrete demo / scenario showing what "doing it" looks like. */
   example: string;
+  /** If true, surface an AI Assist badge that links to the form (pre-fills narratives). */
+  aiAssist?: boolean;
 }
 
 const REQUIREMENTS: Record<Cadence, Requirement[]> = {
@@ -194,9 +196,10 @@ const REQUIREMENTS: Record<Cadence, Requirement[]> = {
       title: "Annual MUI / UI analysis report",
       citation: "OAC 5123-17-02",
       owner: "QA Lead / Owner",
-      link: "/mui-reporting",
+      link: "/county-board-report",
       why: "Required by rule (K). Must include trends, root causes, and policy/training changes made in response. Missing this = automatic finding at site review.",
       example: "QA Lead pulls all CY2025 MUIs/UIs: 18 total, 60% medication-related, 70% on PM shift. Action: new med-pass training + PM shift restructure. Report signed by Owner, filed, ready to show.",
+      aiAssist: true,
     },
     {
       title: "Policy & procedure manual review",
@@ -386,7 +389,17 @@ export default function ReportingCalendarPage() {
                                 {cadence}
                               </span>
                             </td>
-                            <td className="py-2 pr-3 font-medium text-foreground align-top">{req.title}</td>
+                            <td className="py-2 pr-3 font-medium text-foreground align-top">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span>{req.title}</span>
+                                {req.aiAssist && (
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300">
+                                    <Sparkles className="h-2.5 w-2.5" />
+                                    AI Assist
+                                  </span>
+                                )}
+                              </div>
+                            </td>
                             <td className="py-2 pr-3 text-muted-foreground align-top">{req.citation}</td>
                             <td className="py-2 pr-3 text-muted-foreground align-top">{req.owner}</td>
                             <td className="py-2 pr-3 align-top" onClick={(e) => e.stopPropagation()}>

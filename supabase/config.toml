@@ -1,6 +1,8 @@
 project_id = "wsnrbiavnlmjxadarsbd"
 
 [functions]
+  [functions.annual-form-ai-assist]
+    verify_jwt = false
   [functions.auth-email-hook]
     verify_jwt = false
   [functions.behavioral-segmentation]
