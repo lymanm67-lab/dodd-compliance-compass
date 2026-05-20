@@ -9,9 +9,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase, Edit, Eye, Upload } from "lucide-react";
+import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase, Edit, Eye, Upload, Activity } from "lucide-react";
 import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { EmployeeActivityPanel } from "@/components/employees/EmployeeActivityPanel";
 
 interface Employee {
   id: string;
@@ -185,12 +186,19 @@ export default function EmployeeRecordsPage() {
                   <DialogTitle>{selectedEmployee.firstName} {selectedEmployee.lastName}</DialogTitle>
                   <DialogDescription>{selectedEmployee.position} — {selectedEmployee.department}</DialogDescription>
                 </DialogHeader>
-                <Tabs defaultValue="info">
+                <Tabs defaultValue="activity">
                   <TabsList>
+                    <TabsTrigger value="activity"><Activity className="h-3.5 w-3.5 mr-1" />Activity</TabsTrigger>
                     <TabsTrigger value="info">Profile</TabsTrigger>
                     <TabsTrigger value="history">Job History</TabsTrigger>
                     <TabsTrigger value="documents">Documents</TabsTrigger>
                   </TabsList>
+                  <TabsContent value="activity" className="mt-4">
+                    <EmployeeActivityPanel
+                      employeeName={`${selectedEmployee.firstName} ${selectedEmployee.lastName}`}
+                      employeeEmail={selectedEmployee.email}
+                    />
+                  </TabsContent>
                   <TabsContent value="info" className="space-y-3 mt-4">
                     <div className="grid grid-cols-2 gap-4">
                       {[
