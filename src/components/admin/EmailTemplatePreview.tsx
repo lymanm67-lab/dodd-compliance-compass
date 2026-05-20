@@ -269,6 +269,59 @@ const BEHAVIORAL_TEMPLATES = {
   },
 };
 
+// 15-Day Free Trial invitations per tier (matches CampaignComposer trial templates)
+const TIER_META = {
+  starter:    { label: "Starter",    price: "$109/mo", c1: "#0ea5e9", c2: "#2563eb", pitch: "Solo & small DODD providers — get audit-ready without spreadsheets.", feature: "core compliance tools" },
+  growth:     { label: "Growth",     price: "$209/mo", c1: "#10b981", c2: "#059669", pitch: "Scaling your team? Add scheduling, billing, and contracts.",          feature: "staff scheduling & billing" },
+  agency:     { label: "Agency",     price: "$349/mo", c1: "#7c3aed", c2: "#4f46e5", pitch: "Multi-service agencies — EVV, billing, HR, compliance in one.",        feature: "EVV, payroll, and HR Hub" },
+  enterprise: { label: "Enterprise", price: "$839/mo", c1: "#0f172a", c2: "#1e293b", pitch: "Multi-state, multi-location operators — enterprise governance.",        feature: "multi-state and SOC 2 workflows" },
+} as const;
+
+const TRIAL_TEMPLATES = Object.fromEntries(
+  (Object.keys(TIER_META) as (keyof typeof TIER_META)[]).map((tier) => {
+    const m = TIER_META[tier];
+    return [
+      `trial_15day_${tier}`,
+      {
+        name: `15-Day Trial — ${m.label} (${m.price})`,
+        tier: m.label,
+        subjects: [
+          { id: "control",   subject: `[First Name], your 15-day FocusOS™ ${m.label} trial is ready` },
+          { id: "benefit",   subject: `Try FocusOS™ ${m.label} free for 15 days — full access, no card` },
+          { id: "urgency",   subject: `Start your free ${m.label} trial before audit season hits` },
+        ],
+        preview: `
+          <div style="font-family:system-ui,sans-serif;max-width:600px;margin:0 auto;color:#111827;">
+            <div style="background:linear-gradient(135deg,${m.c1},${m.c2});color:white;padding:24px;border-radius:12px 12px 0 0;">
+              <p style="margin:0;font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:0.85;">15-Day Free Trial</p>
+              <h1 style="margin:6px 0 0;font-size:22px;">FocusOS™ ${m.label}</h1>
+              <p style="margin:6px 0 0;opacity:0.9;font-size:14px;">${m.pitch}</p>
+            </div>
+            <div style="border:1px solid #e5e7eb;border-top:none;padding:20px;border-radius:0 0 12px 12px;">
+              <p>Hi [First Name],</p>
+              <p>You're invited to a <strong>15-day free trial</strong> of FocusOS™ ${m.label} — full access, no credit card required.</p>
+              <h3 style="color:${m.c2};margin-bottom:8px;">What you can do in 15 days</h3>
+              <ul style="padding-left:20px;line-height:1.6;">
+                <li>Run a Mock Audit and see your compliance score</li>
+                <li>Import staff, clients, and active service plans</li>
+                <li>Track Ohio OTS metrics &amp; MUI incidents</li>
+                <li>Test ${m.feature}</li>
+              </ul>
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:8px;margin:16px 0;font-size:13px;color:#475569;">
+                15 days · cancel anytime · then ${m.price}, billed quarterly
+              </div>
+              <p style="text-align:center;margin:24px 0;">
+                <a href="#" style="background:${m.c2};color:white;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block;">Start My 15-Day Trial →</a>
+              </p>
+              <p style="color:#6b7280;font-size:13px;">— The FocusOS Team</p>
+            </div>
+          </div>
+        `,
+      },
+    ];
+  })
+) as Record<string, { name: string; tier: string; subjects: { id: string; subject: string }[]; preview: string }>;
+
 type TemplateBase = {
   name: string;
   subjects: { id: string; subject: string }[];
@@ -284,14 +337,24 @@ type BehavioralTemplate = TemplateBase & {
   segment: string;
 };
 
+type TrialTemplate = TemplateBase & {
+  tier: string;
+};
+
 export default function EmailTemplatePreview() {
-  const [selectedType, setSelectedType] = useState<"sequence" | "behavioral">("sequence");
+  const [selectedType, setSelectedType] = useState<"sequence" | "behavioral" | "trial">("sequence");
   const [selectedTemplate, setSelectedTemplate] = useState<string>("reminder_snapshot");
 
-  const templates = selectedType === "sequence" ? EMAIL_TEMPLATES : BEHAVIORAL_TEMPLATES;
-  const currentTemplate = selectedType === "sequence" 
-    ? (EMAIL_TEMPLATES[selectedTemplate as keyof typeof EMAIL_TEMPLATES] as SequenceTemplate | undefined)
-    : (BEHAVIORAL_TEMPLATES[selectedTemplate as keyof typeof BEHAVIORAL_TEMPLATES] as BehavioralTemplate | undefined);
+  const templates =
+    selectedType === "sequence" ? EMAIL_TEMPLATES :
+    selectedType === "behavioral" ? BEHAVIORAL_TEMPLATES :
+    TRIAL_TEMPLATES;
+  const currentTemplate =
+    selectedType === "sequence"
+      ? (EMAIL_TEMPLATES[selectedTemplate as keyof typeof EMAIL_TEMPLATES] as SequenceTemplate | undefined)
+      : selectedType === "behavioral"
+        ? (BEHAVIORAL_TEMPLATES[selectedTemplate as keyof typeof BEHAVIORAL_TEMPLATES] as BehavioralTemplate | undefined)
+        : (TRIAL_TEMPLATES[selectedTemplate] as TrialTemplate | undefined);
 
   return (
     <div className="space-y-6">
