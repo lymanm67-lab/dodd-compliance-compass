@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { EmailMarketingSidebar, EmailMarketingView } from "@/components/email-marketing/EmailMarketingSidebar";
 import { EmailDashboardView } from "@/components/email-marketing/EmailDashboardView";
 import { CampaignsListView } from "@/components/email-marketing/CampaignsListView";
@@ -13,6 +13,9 @@ import { WebinarRegistrationTracker } from "@/components/admin/WebinarRegistrati
 import { useEmailCampaigns, EmailCampaign } from "@/hooks/useEmailCampaigns";
 import { useEmailContacts } from "@/hooks/useEmailContacts";
 import { useEmailAutomations } from "@/hooks/useEmailAutomations";
+import { InlineLoadingState } from "@/components/ui/loading-states";
+
+const AdvancedEmailAnalytics = lazy(() => import("@/pages/AdminEmailAnalyticsPage"));
 
 export default function EmailMarketingPage() {
   const { campaigns, loading, deleteCampaign, sendCampaign, fetchCampaigns } = useEmailCampaigns();
