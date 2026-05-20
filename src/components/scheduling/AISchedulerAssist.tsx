@@ -182,7 +182,7 @@ export default function AISchedulerAssist({ weekStart, userId, onApplied }: Prop
                       <span className="font-medium">{p.staff_name}</span>
                       <Badge variant="outline" className="text-[10px]">{p.role}</Badge>
                       <span className="text-muted-foreground">
-                        {format(new Date(p.shift_date + "T00:00:00"), "EEE MMM d")} · {p.start_time}–{p.end_time}
+                        {format(new Date(p.shift_date + "T00:00:00"), "EEE MMM d")} · {range12h(p.start_time, p.end_time)}
                       </span>
                     </div>
                     {p.location && <p className="text-muted-foreground mt-0.5">{p.location}</p>}
