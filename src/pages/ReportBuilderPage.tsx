@@ -326,6 +326,46 @@ export default function ReportBuilderPage() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
+        <DialogContent className="max-w-5xl max-h-[80vh] overflow-hidden flex flex-col">
+          <DialogHeader>
+            <DialogTitle>Preview — {DATA_SOURCES.find(d => d.value === dataSource)?.label}</DialogTitle>
+          </DialogHeader>
+          <div className="overflow-auto flex-1">
+            {previewLoading ? (
+              <div className="text-center py-12 text-muted-foreground">Loading preview…</div>
+            ) : previewRows.length === 0 ? (
+              <div className="text-center py-12 text-muted-foreground">
+                <p className="font-medium">No data found</p>
+                <p className="text-sm">Add records to this data source to see results.</p>
+              </div>
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    {selectedColumns.map(col => (
+                      <TableHead key={col} className="capitalize">{col.replace(/_/g, " ")}</TableHead>
+                    ))}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {previewRows.map((row, i) => (
+                    <TableRow key={i}>
+                      {selectedColumns.map(col => (
+                        <TableCell key={col} className="text-sm">
+                          {row[col] === null || row[col] === undefined ? "—" : String(row[col])}
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground pt-2 border-t">Showing up to 25 rows. Save & export for full results.</p>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
