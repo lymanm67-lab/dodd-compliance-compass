@@ -4863,8 +4863,11 @@ export type Database = {
           emergency_contact_phone: string | null
           employee_id: string | null
           hire_date: string | null
+          hourly_rate: number | null
           id: string
           job_title: string | null
+          overtime_eligible: boolean
+          pay_frequency: string
           phone: string | null
           updated_at: string
           user_id: string
@@ -4878,8 +4881,11 @@ export type Database = {
           emergency_contact_phone?: string | null
           employee_id?: string | null
           hire_date?: string | null
+          hourly_rate?: number | null
           id?: string
           job_title?: string | null
+          overtime_eligible?: boolean
+          pay_frequency?: string
           phone?: string | null
           updated_at?: string
           user_id: string
@@ -4893,8 +4899,11 @@ export type Database = {
           emergency_contact_phone?: string | null
           employee_id?: string | null
           hire_date?: string | null
+          hourly_rate?: number | null
           id?: string
           job_title?: string | null
+          overtime_eligible?: boolean
+          pay_frequency?: string
           phone?: string | null
           updated_at?: string
           user_id?: string
@@ -5014,6 +5023,68 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      employee_timesheet_entries: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          description: string | null
+          employee_user_id: string
+          entry_type: string
+          evv_visit_id: string | null
+          hourly_rate_snapshot: number | null
+          hours: number
+          id: string
+          rejection_reason: string | null
+          status: string
+          updated_at: string
+          user_id: string
+          work_date: string
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          description?: string | null
+          employee_user_id: string
+          entry_type?: string
+          evv_visit_id?: string | null
+          hourly_rate_snapshot?: number | null
+          hours?: number
+          id?: string
+          rejection_reason?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+          work_date: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          description?: string | null
+          employee_user_id?: string
+          entry_type?: string
+          evv_visit_id?: string | null
+          hourly_rate_snapshot?: number | null
+          hours?: number
+          id?: string
+          rejection_reason?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+          work_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_timesheet_entries_evv_visit_id_fkey"
+            columns: ["evv_visit_id"]
+            isOneToOne: false
+            referencedRelation: "evv_visits"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       enterprise_trial_members: {
         Row: {
@@ -8204,6 +8275,114 @@ export type Database = {
           service_date?: string
           status?: string
           submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      payroll_run_items: {
+        Row: {
+          created_at: string
+          deductions: Json
+          employee_user_id: string
+          gross: number
+          hourly_rate: number
+          id: string
+          net: number
+          overtime_hours: number
+          pay_stub_id: string | null
+          regular_hours: number
+          run_id: string
+          total_hours: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          deductions?: Json
+          employee_user_id: string
+          gross?: number
+          hourly_rate?: number
+          id?: string
+          net?: number
+          overtime_hours?: number
+          pay_stub_id?: string | null
+          regular_hours?: number
+          run_id: string
+          total_hours?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          deductions?: Json
+          employee_user_id?: string
+          gross?: number
+          hourly_rate?: number
+          id?: string
+          net?: number
+          overtime_hours?: number
+          pay_stub_id?: string | null
+          regular_hours?: number
+          run_id?: string
+          total_hours?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payroll_run_items_pay_stub_id_fkey"
+            columns: ["pay_stub_id"]
+            isOneToOne: false
+            referencedRelation: "employee_pay_stubs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_run_items_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "payroll_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payroll_runs: {
+        Row: {
+          created_at: string
+          employee_count: number
+          id: string
+          notes: string | null
+          period_end: string
+          period_start: string
+          processed_at: string | null
+          status: string
+          total_gross: number
+          total_net: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          employee_count?: number
+          id?: string
+          notes?: string | null
+          period_end: string
+          period_start: string
+          processed_at?: string | null
+          status?: string
+          total_gross?: number
+          total_net?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          employee_count?: number
+          id?: string
+          notes?: string | null
+          period_end?: string
+          period_start?: string
+          processed_at?: string | null
+          status?: string
+          total_gross?: number
+          total_net?: number
           updated_at?: string
           user_id?: string
         }
