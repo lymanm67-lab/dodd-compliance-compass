@@ -714,9 +714,12 @@ function AnimatedRoutes() {
                 <Route path="/financial-reports" element={<Navigate to="/expenses" replace />} />
                 <Route path="/staffing-intelligence" element={<Navigate to="/staffing-tools" replace />} />
                 
-                {/* Enterprise trial */}
+                {/* Trial signup pages */}
                 <Route path="/enterprise-trial" element={<EnterpriseTrialPage />} />
+                <Route path="/agency-trial" element={<AgencyTrialPage />} />
+                <Route path="/professional-trial" element={<ProfessionalTrialPage />} />
                 <Route path="/trial/team" element={<TrialTeamPage />} />
+
 
                 {/* Catch-all */}
                 <Route path="*" element={<NotFound />} />
