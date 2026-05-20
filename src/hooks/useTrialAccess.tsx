@@ -29,8 +29,10 @@ export function useTrialAccess(): TrialAccessState {
     memberCount: 0,
     agencyName: null,
     trialId: null,
+    trialTier: null,
     loading: true,
   });
+
 
   useEffect(() => {
     let cancelled = false;
