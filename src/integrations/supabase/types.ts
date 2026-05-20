@@ -7257,39 +7257,60 @@ export type Database = {
         Row: {
           action_taken: string | null
           category: string
+          closed_at: string | null
           created_at: string
           description: string | null
+          dodd_case_number: string | null
           id: string
           individual_name: string | null
+          investigation_due_at: string | null
+          investigator_notes: string | null
           location: string | null
           occurred_at: string
+          reported_at: string | null
           reported_to_board: boolean
+          severity: string
+          status: string
           updated_at: string
           user_id: string
         }
         Insert: {
           action_taken?: string | null
           category: string
+          closed_at?: string | null
           created_at?: string
           description?: string | null
+          dodd_case_number?: string | null
           id?: string
           individual_name?: string | null
+          investigation_due_at?: string | null
+          investigator_notes?: string | null
           location?: string | null
           occurred_at: string
+          reported_at?: string | null
           reported_to_board?: boolean
+          severity?: string
+          status?: string
           updated_at?: string
           user_id: string
         }
         Update: {
           action_taken?: string | null
           category?: string
+          closed_at?: string | null
           created_at?: string
           description?: string | null
+          dodd_case_number?: string | null
           id?: string
           individual_name?: string | null
+          investigation_due_at?: string | null
+          investigator_notes?: string | null
           location?: string | null
           occurred_at?: string
+          reported_at?: string | null
           reported_to_board?: boolean
+          severity?: string
+          status?: string
           updated_at?: string
           user_id?: string
         }
