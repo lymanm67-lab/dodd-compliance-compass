@@ -472,6 +472,7 @@ export default function CountyBoardAnnualReportPage() {
             <Mail className="h-4 w-4 mr-2" />
             Email to Board
           </Button>
+        </div>
       </div>
 
       <div className="p-3 rounded-lg border bg-muted/30 border-border flex flex-wrap items-center justify-between gap-3">
@@ -489,7 +490,6 @@ export default function CountyBoardAnnualReportPage() {
         </div>
       </div>
 
-      </div>
 
       <Card>
         <CardHeader>
