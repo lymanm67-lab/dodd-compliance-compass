@@ -107,7 +107,7 @@ export function CampaignWizard({ editingCampaign, templatePreset, onClose }: Cam
     }
 
     if (!asDraft && campaignId) {
-      await sendCampaign(campaignId);
+      await sendCampaign(campaignId, { cc: data.cc, bcc: data.bcc });
     }
 
     setSaving(false);
