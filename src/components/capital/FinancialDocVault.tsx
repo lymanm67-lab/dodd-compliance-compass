@@ -50,7 +50,7 @@ export function FinancialDocVault() {
 
     setUploading(true);
     try {
-      const path = `financial-vault/${user.id}/${Date.now()}_${file.name}`;
+      const path = `${user.id}/financial-vault/${Date.now()}_${file.name}`;
       const { error: storageError } = await supabase.storage
         .from("documents")
         .upload(path, file);
