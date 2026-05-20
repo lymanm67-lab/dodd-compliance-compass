@@ -233,7 +233,8 @@ export const navCategories: NavCategory[] = [
       { href: "/employee-records", label: "2.2 Employee Records", icon: Users, iconColor: "text-blue-400", tier: "growth", group: "Manage" },
       { href: "/employee-portal", label: "2.3 Employee Portal", icon: UserCheck, iconColor: "text-sky-400", tier: "growth", group: "Manage" },
       { href: "/org-chart", label: "2.4 Org Chart", icon: Users, iconColor: "text-indigo-400", tier: "growth", group: "Manage" },
-      { href: "/match", label: "2.5 AI Caregiver Matcher", icon: Sparkles, iconColor: "text-fuchsia-400", group: "Manage" },
+      { href: "/scheduling", label: "2.5 Scheduling", icon: Calendar, iconColor: "text-cyan-400", group: "Manage" },
+      { href: "/match", label: "2.6 AI Caregiver Matcher", icon: Sparkles, iconColor: "text-fuchsia-400", group: "Manage" },
 
       // 3. Compensate & Develop
       { href: "/pto-management", label: "3.1 PTO & Leave", icon: Calendar, iconColor: "text-sky-400", tier: "growth", group: "Compensate & Develop" },
