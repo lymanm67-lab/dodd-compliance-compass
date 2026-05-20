@@ -57,8 +57,8 @@ serve(async (req: Request) => {
 
     const ccList = Array.isArray(cc) ? cc.filter(Boolean) : undefined;
     const bccList = Array.isArray(bcc) ? bcc.filter(Boolean) : undefined;
-    const defaultFrom = "FocusOS™ <notifications@focuseddriven.com>";
-    const buildFrom = (name?: string) => name ? `${name} <notifications@focuseddriven.com>` : defaultFrom;
+    const defaultFrom = "FocusOS™ <notifications@compliancecompassapp.com>";
+    const buildFrom = (name?: string) => name ? `${name} <notifications@compliancecompassapp.com>` : defaultFrom;
 
     // === TEST SEND PATH ===
     if (testEmail) {
