@@ -271,10 +271,11 @@ const BEHAVIORAL_TEMPLATES = {
 
 // 15-Day Free Trial invitations per tier (matches CampaignComposer trial templates)
 const TIER_META = {
-  starter:    { label: "Starter",    price: "$109/mo", c1: "#0ea5e9", c2: "#2563eb", pitch: "Solo & small DODD providers — get audit-ready without spreadsheets.", feature: "core compliance tools" },
-  growth:     { label: "Growth",     price: "$209/mo", c1: "#10b981", c2: "#059669", pitch: "Scaling your team? Add scheduling, billing, and contracts.",          feature: "staff scheduling & billing" },
-  agency:     { label: "Agency",     price: "$349/mo", c1: "#7c3aed", c2: "#4f46e5", pitch: "Multi-service agencies — EVV, billing, HR, compliance in one.",        feature: "EVV, payroll, and HR Hub" },
-  enterprise: { label: "Enterprise", price: "$839/mo", c1: "#0f172a", c2: "#1e293b", pitch: "Multi-state, multi-location operators — enterprise governance.",        feature: "multi-state and SOC 2 workflows" },
+  starter:      { label: "Starter",      price: "$447/quarter",   c1: "#0ea5e9", c2: "#2563eb", pitch: "Solo providers (<4 clients) — get audit-ready without spreadsheets.",          feature: "core compliance tools" },
+  growth:       { label: "Growth",       price: "$627/quarter",   c1: "#10b981", c2: "#059669", pitch: "Small agencies (5-15 clients) — add EVV, county board tracking, and reminders.", feature: "EVV & compliance cycles" },
+  professional: { label: "Professional", price: "$1,047/quarter", c1: "#0891b2", c2: "#0e7490", pitch: "Mid-size agencies — 837P claims, MCO submission, and full audit scenarios.",   feature: "billing automation & HR Hub" },
+  agency:       { label: "Agency",       price: "$1,468/quarter", c1: "#7c3aed", c2: "#4f46e5", pitch: "Large agencies (15-30 clients) — revenue forecasting, family portal, full HR.", feature: "EVV, payroll, and HR Hub" },
+  enterprise:   { label: "Enterprise",   price: "$2,517/quarter", c1: "#0f172a", c2: "#1e293b", pitch: "Multi-state, multi-location operators — enterprise governance.",                 feature: "multi-state and SOC 2 workflows" },
 } as const;
 
 const TRIAL_TEMPLATES = Object.fromEntries(
