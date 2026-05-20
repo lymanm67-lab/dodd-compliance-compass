@@ -1,56 +1,69 @@
-# Phase 1 — Critical Fakes Cleanup
+# #9 Affiliate → Stripe Connect Express, #10 Payroll, #11 Analytics
 
-**Scope:** Only the Critical Fakes from the last audit. Rule: **Hide if zero real data writes**, **Banner ("Preview – data not saved") if partial**, leave alone if real.
+## What exists (reused, not rebuilt)
+- `affiliate_profiles` — already has `stripe_connect_account_id`, `stripe_onboarding_complete`, `commission_rate`, `min_payout_threshold`
+- `affiliate_commissions`, `referral_tracking`
+- `evv_visits` — has `actual_clock_in/out`, `caregiver_id`, `billing_status`
+- `employee_time_clock` — per-user clock in/out
+- `employee_pay_stubs` — period_start/end, gross, net, deductions JSONB, pdf_url
+- `STRIPE_SECRET_KEY` secret already configured
 
-## Re-scan results
+## What's new
 
-I checked each Critical feature against (a) its backing table's row count across all users, (b) whether the UI actually writes to it, and (c) whether it's wired to a real edge function vs. mock state.
+### Schema (1 migration)
+- `employee_timesheet_entries` — `user_id` (owner), `employee_user_id`, `work_date`, `hours`, `entry_type` (`evv_visit` | `manual` | `pto`), `evv_visit_id` (nullable FK), `description`, `status` (`draft` | `submitted` | `approved` | `rejected`), `approved_by`, `approved_at`, `rejection_reason`, `hourly_rate_snapshot`
+- `payroll_runs` — `user_id`, `period_start`, `period_end`, `status` (`draft` | `processed` | `paid`), `total_gross`, `total_net`, `employee_count`, `processed_at`
+- `payroll_run_items` — `run_id` FK, `employee_user_id`, `total_hours`, `regular_hours`, `overtime_hours`, `gross`, `deductions` JSONB, `net`, `pay_stub_id` FK
+- Add to `employee_profiles`: `hourly_rate`, `overtime_eligible`, `pay_frequency` (`weekly`|`biweekly`|`semimonthly`|`monthly`)
+- RLS: owner of agency manages; employees see only their own rows
+- Length/enum validation triggers per project rules
 
-| # | Feature | Route | Backing table (rows) | Real writes from UI? | Verdict | Action |
-|---|---------|-------|----------------------|----------------------|---------|--------|
-| 1 | Employee Scheduler | `/employee-scheduler` | `schedule_shifts` (0) + `schedule_shift_templates` (real) | Yes (just wired this session) | **Real (new)** | Leave — add small "Beta" pill only |
-| 2 | 837P Billing / Claims | `/billing-suite` claims tab | `billing_claims` (0) | No — UI generates client-side, no insert | **Partial** | **Banner** "Preview – claims not submitted" |
-| 3 | EVV Visits | `/evv` | `evv_visits` (30, real RLS, used elsewhere) | Yes | **Real** | Leave |
-| 4 | Payroll Integration (QuickBooks/Gusto) | `/payroll-integration` | `payroll_connections` (0), no OAuth tokens stored | No — OAuth flow not connected | **Fake** | **Hide** from sidebar |
-| 5 | MCO Manager | `/billing-suite` MCO tab | `billing_mco_contracts` (0), `mco_credentialing` (6) | Credentialing yes, contracts no | **Partial** | **Banner** on Contracts sub-tab only |
-| 6 | OASIS Clinical (Home Health) | `/oasis-clinical` | No table — pure UI form | No persistence | **Fake** | **Hide** from sidebar (keep route for direct link) |
-| 7 | Multi-Location | `/multi-location` | `agency_locations` (0) | Read-only list, no add/edit wired | **Fake** | **Hide** from sidebar |
-| 8 | Public / Developer APIs | `/marketplace` API section | None | No keys issued, no endpoint | **Fake** | **Hide** that section |
-| 9 | SOC 2 / Trust Center | `/trust-center` | `soc2_test_runs` (0) | PDF generation works; no test runs logged | **Partial** | **Banner** "Preview – evidence not yet collected" |
-| 10 | Affiliate Payouts | `/affiliate` payouts tab | `affiliate_commissions` (0), no Stripe Connect payout call | No payout endpoint | **Partial** | **Banner** "Preview – payouts not yet processed" on payouts tab only |
+### Edge functions (2 new)
+- **`affiliate-stripe-connect`** — JWT-validated. Actions:
+  - `create_account_link` → calls `stripe.accounts.create({ type: 'express' })`, stores `stripe_connect_account_id`, returns `accounts.createLink` URL
+  - `refresh_status` → calls `accounts.retrieve`, updates `stripe_onboarding_complete` from `details_submitted && payouts_enabled`
+- **`process-payroll-run`** — JWT-validated. Takes `period_start/end`. Aggregates approved timesheet entries per employee → calculates regular vs OT (>40/wk) → applies `hourly_rate` → simple deductions (default 7.65% FICA, configurable) → inserts `payroll_runs` + `payroll_run_items` + `employee_pay_stubs` rows in one transaction. Returns summary. (No real ACH — Stripe payout is manual via existing rails.)
 
-## What I'll build
+### Hooks
+- `useStripeConnect.ts` — wraps the `affiliate-stripe-connect` invocations + react-query cache
+- `useTimesheetEntries.ts` — list/create/submit/approve/reject mutations; "Pull from EVV" helper that bulk-inserts entries from `evv_visits` where caregiver_user_id matches
+- `usePayrollRuns.ts` — list runs, create draft, finalize run (calls edge function)
+- `useAgencyAnalytics.ts` — server-side aggregations via parallel queries (revenue from `billing_claims`, hours from `evv_visits` + `timesheet_entries`, MUI rate, license expiry health, audit score from existing snapshot tables, employee utilization)
+- `useProgressAnalytics.ts` — per-individual outcome trend lines from `care_plan_goals` / `ehr_progress_notes` over time
 
-### 1. Shared `<PreviewBanner />` component
-- `src/components/common/PreviewBanner.tsx`
-- Amber background, `AlertTriangle` icon, semantic tokens only.
-- Props: `message?: string` (default: "Preview – data not saved"), `variant?: "amber" | "blue"`.
-- Sticky-top inside the page container, dismissible per-session via `sessionStorage`.
+### Pages & UI
+- **AffiliateDashboardPage** — remove existing static "Stripe Connect coming soon" banner, replace with live status card: "Connect Payouts" button when `!stripe_connect_account_id`, "Continue Setup" when account exists but not onboarded, green "Payouts enabled" when complete. Refresh button polls status.
+- **PayrollHubPage** (`/payroll-hub`) — 3 tabs:
+  - **Timesheets**: weekly grid per employee, "Pull EVV hours" button per week, submit/approve buttons, status badges
+  - **Run Payroll**: pick period → preview table (employee × hours × rate × gross × deductions × net) → confirm → generates pay stubs
+  - **History**: list of past runs with drill-in
+- **AgencyAnalyticsPage** (`/analytics`) — 6-card KPI grid (Revenue MTD, Billable Hours, Utilization %, MUI Rate 30d, License Health, Audit-Readiness Score) + recharts line for revenue trend + employee leaderboard
+- **ProgressAnalyticsPage** (`/progress-analytics`) — individual selector → goal completion trend, progress note frequency, milestone achievements over time
 
-### 2. Banner placements (4 spots)
-- `src/pages/BillingSuitePage.tsx` → above Claims tab content.
-- `src/components/billing/MCOManager.tsx` → above Contracts sub-tab.
-- `src/pages/TrustCenterEditorPage.tsx` → top of page.
-- `src/pages/AffiliateDashboard.tsx` (or equivalent) → above Payouts tab.
+### Routing & nav
+- App.tsx: add 3 lazy routes (`/payroll-hub`, `/analytics`, `/progress-analytics`)
+- Sidebar: nest Payroll Hub under **SUSTAIN**; nest both analytics pages under a new **Analytics** group at top level
 
-### 3. Sidebar removals (4 items)
-Edit `src/components/AppSidebar.tsx`, `src/components/MobileBottomNav.tsx`, `src/config/navigation.ts`, and `src/config/providerNavMapping.ts` to drop:
-- Payroll Integration
-- OASIS Clinical
-- Multi-Location
-- Public APIs section in Marketplace
+### Visual conventions (per project rules)
+- All pages use `<PageHeader />`, `getPhaseTheme()`, `<Card variant phase>`, semantic tokens
+- `AuthLoadingState` / `useDataFetch` for all queries
+- `sonner` for toasts; `framer-motion` for KPI card stagger
 
-Routes stay registered in `App.tsx` so existing deep links don't 404, but they no longer appear in nav.
+## Out of scope (explicit)
+- Real ACH/direct deposit (Stripe payout for affiliates is via Stripe-hosted dashboard only; employee pay is stub generation, not money movement)
+- Tax filing / W-2 generation
+- Standard Stripe Connect (Express only per your choice)
+- Background payroll cron (manual "Run Payroll" trigger only)
 
-### 4. Scheduler "Beta" pill
-Tiny `Badge` next to the title in `AdvancedScheduler.tsx`. No banner needed since writes are real.
+## Estimated touch list
+~22 files: 1 migration, 2 edge functions, 5 hooks, 4 pages, 3-4 components (TimesheetGrid, PayrollPreview, KPICard, GoalTrendChart), App.tsx, sidebar config
 
-## Out of scope (deferred to Phase 2/3)
-- Actually wiring Payroll OAuth, OASIS persistence, Multi-Location CRUD, Public APIs, SOC 2 evidence collection, affiliate Stripe payouts. Those are real build work, not Phase 1.
-- No DB migrations. No edge function changes.
+## Order of implementation
+1. Migration (timesheets, payroll_runs, payroll_run_items, employee_profiles columns)
+2. Stripe Connect edge fn + hook + AffiliateDashboard rewire
+3. Timesheet UI (no payroll yet)
+4. Payroll run edge fn + UI
+5. Agency Analytics page
+6. Progress Analytics page
 
-## Files touched (estimate)
-- **New:** 1 (`PreviewBanner.tsx`)
-- **Edited:** ~7 (4 banner pages + sidebar + mobile nav + nav config)
-
-Medium-sized change, all frontend, no backend risk.
+Implement plan to proceed.
