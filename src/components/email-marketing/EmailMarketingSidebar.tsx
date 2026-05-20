@@ -11,6 +11,7 @@ import {
   X,
   Tag,
   Video,
+  LineChart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -23,7 +24,8 @@ export type EmailMarketingView =
   | "automations"
   | "lists"
   | "webinar"
-  | "reports";
+  | "reports"
+  | "analytics";
 
 interface EmailMarketingSidebarProps {
   activeView: EmailMarketingView;
@@ -42,6 +44,7 @@ const navItems: { id: EmailMarketingView; label: string; icon: React.ElementType
   { id: "webinar", label: "Webinar", icon: Video, section: "Manage" },
   { id: "automations", label: "Automations", icon: Workflow, section: "Automate" },
   { id: "reports", label: "Reports", icon: BarChart3, section: "Analyze" },
+  { id: "analytics", label: "Advanced Analytics", icon: LineChart, section: "Analyze" },
 ];
 
 function SidebarNav({
