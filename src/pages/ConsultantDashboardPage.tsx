@@ -547,6 +547,14 @@ export default function ConsultantDashboardPage() {
               onClose={() => setSelectedClient(null)}
               onUpdate={(id, updates) => updateClient.mutate({ id, updates })}
             />
+              </TabsContent>
+
+              <TabsContent value="leads-list" className="mt-0">
+                <Suspense fallback={<div className="py-12 text-center text-sm text-muted-foreground">Loading leads…</div>}>
+                  <AdminLeadsPage />
+                </Suspense>
+              </TabsContent>
+            </Tabs>
           </TabsContent>
 
           {/* Scenarios Tab */}
