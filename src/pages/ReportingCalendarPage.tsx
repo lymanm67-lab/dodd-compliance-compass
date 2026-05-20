@@ -196,7 +196,7 @@ const REQUIREMENTS: Record<Cadence, Requirement[]> = {
       title: "Annual MUI / UI analysis report",
       citation: "OAC 5123-17-02",
       owner: "QA Lead / Owner",
-      link: "/county-board-report",
+      link: "/county-board-annual-report",
       why: "Required by rule (K). Must include trends, root causes, and policy/training changes made in response. Missing this = automatic finding at site review.",
       example: "QA Lead pulls all CY2025 MUIs/UIs: 18 total, 60% medication-related, 70% on PM shift. Action: new med-pass training + PM shift restructure. Report signed by Owner, filed, ready to show.",
       aiAssist: true,
