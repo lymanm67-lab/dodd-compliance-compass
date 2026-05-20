@@ -117,20 +117,72 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
 
       if (insertError) throw insertError;
 
-      // 2. Fire supervisor email (if provided)
-      if (supervisorEmail) {
-        const fieldsSummary = form.fields
-          .filter((f) => values[f.name] !== undefined && values[f.name] !== "" && values[f.name] !== null)
-          .map((f) => ({
-            label: f.label,
-            value:
-              typeof values[f.name] === "boolean"
-                ? values[f.name]
-                  ? "Yes"
-                  : "No"
-                : String(values[f.name]),
-          }));
+      // 2. Resolve auto-CC recipients (personal + team-default settings)
+      const ccSet = new Set<string>();
+      try {
+        // Personal CC for this user
+        const { data: personal } = await supabase
+          .from("agency_notification_settings")
+          .select("owner_email, designee_email, cc_self")
+          .eq("scope", "user")
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (personal) {
+          if (personal.owner_email) ccSet.add(personal.owner_email.toLowerCase());
+          if (personal.designee_email) ccSet.add(personal.designee_email.toLowerCase());
+          if (personal.cc_self && user.email) ccSet.add(user.email.toLowerCase());
+        }
+        // Team CC (any team the user is a member of)
+        const { data: memberRows } = await supabase
+          .from("team_members")
+          .select("team_id")
+          .eq("user_id", user.id);
+        const teamIds = (memberRows ?? []).map((r: any) => r.team_id).filter(Boolean);
+        if (teamIds.length) {
+          const { data: teamSettings } = await supabase
+            .from("agency_notification_settings")
+            .select("owner_email, designee_email, cc_self")
+            .eq("scope", "team")
+            .in("team_id", teamIds);
+          for (const t of teamSettings ?? []) {
+            if (t.owner_email) ccSet.add(t.owner_email.toLowerCase());
+            if (t.designee_email) ccSet.add(t.designee_email.toLowerCase());
+            if (t.cc_self && user.email) ccSet.add(user.email.toLowerCase());
+          }
+        }
+        // Don't duplicate the supervisor email
+        if (supervisorEmail) ccSet.delete(supervisorEmail.toLowerCase());
+      } catch (ccErr) {
+        console.warn("Failed to resolve auto-CC recipients:", ccErr);
+      }
 
+      // 3. Build email template data once
+      const fieldsSummary = form.fields
+        .filter((f) => values[f.name] !== undefined && values[f.name] !== "" && values[f.name] !== null)
+        .map((f) => ({
+          label: f.label,
+          value:
+            typeof values[f.name] === "boolean"
+              ? values[f.name]
+                ? "Yes"
+                : "No"
+              : String(values[f.name]),
+        }));
+
+      const templateData = {
+        supervisorName: supervisorName || undefined,
+        staffName: submittedByName,
+        formTitle: form.title,
+        category: form.category,
+        citation: form.citation,
+        individualServed: values.individual_served || undefined,
+        submittedAt: new Date(submittedAt).toLocaleString(),
+        fieldsSummary,
+      };
+
+      // 4. Fire supervisor email (if provided)
+      let supervisorOk = true;
+      if (supervisorEmail) {
         const { error: emailError } = await supabase.functions.invoke(
           "send-transactional-email",
           {
@@ -138,26 +190,44 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
               templateName: "form-submission-supervisor",
               recipientEmail: supervisorEmail,
               idempotencyKey: `form-sub-${submissionId}`,
-              templateData: {
-                supervisorName: supervisorName || undefined,
-                staffName: submittedByName,
-                formTitle: form.title,
-                category: form.category,
-                citation: form.citation,
-                individualServed: values.individual_served || undefined,
-                submittedAt: new Date(submittedAt).toLocaleString(),
-                fieldsSummary,
-              },
+              templateData,
             },
           }
         );
-
         if (emailError) {
+          supervisorOk = false;
           console.warn("Email send failed (submission still saved):", emailError);
-          toast.success("Form submitted — supervisor email queued with warning");
-        } else {
-          toast.success(`Submitted! Notification sent to ${supervisorEmail}`);
         }
+      }
+
+      // 5. Fan-out auto-CC copies (best effort)
+      const ccList = Array.from(ccSet);
+      if (ccList.length) {
+        await Promise.allSettled(
+          ccList.map((addr, idx) =>
+            supabase.functions.invoke("send-transactional-email", {
+              body: {
+                templateName: "form-submission-supervisor",
+                recipientEmail: addr,
+                idempotencyKey: `form-sub-${submissionId}-cc-${idx}`,
+                templateData: { ...templateData, supervisorName: "Notification Recipient" },
+              },
+            })
+          )
+        );
+      }
+
+      // 6. Toast summary
+      if (supervisorEmail && supervisorOk) {
+        toast.success(
+          ccList.length
+            ? `Submitted! Sent to ${supervisorEmail} + ${ccList.length} CC`
+            : `Submitted! Notification sent to ${supervisorEmail}`
+        );
+      } else if (supervisorEmail && !supervisorOk) {
+        toast.success("Form submitted — supervisor email queued with warning");
+      } else if (ccList.length) {
+        toast.success(`Form submitted — ${ccList.length} auto-CC notification(s) sent`);
       } else {
         toast.success("Form submitted successfully");
       }

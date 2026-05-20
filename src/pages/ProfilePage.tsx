@@ -26,6 +26,7 @@ import {
   Sliders
 } from "lucide-react";
 import { FeatureTogglesTab } from "@/components/profile/FeatureTogglesTab";
+import { NotificationCcSettingsCard } from "@/components/profile/NotificationCcSettingsCard";
 
 interface UserSettings {
   displayName: string;
@@ -199,7 +200,8 @@ export default function ProfilePage() {
             </TabsContent>
 
             {/* Notifications Tab */}
-            <TabsContent value="notifications">
+            <TabsContent value="notifications" className="space-y-6">
+              <NotificationCcSettingsCard />
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
