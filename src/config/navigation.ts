@@ -288,6 +288,7 @@ export const navCategories: NavCategory[] = [
       { href: "/admin/command-center", label: "Command Center", icon: Gauge, iconColor: "text-sky-400" },
       { href: "/admin/leads", label: "Leads", icon: UserSearch, iconColor: "text-lime-500" },
       { href: "/admin/analytics", label: "Analytics", icon: BarChart3, iconColor: "text-violet-400" },
+      { href: "/email-marketing", label: "Email Marketing", icon: Mail, iconColor: "text-rose-400" },
       { href: "/admin/email-analytics", label: "Email Analytics", icon: Mail, iconColor: "text-blue-400" },
       { href: "/admin/funnel", label: "Funnel", icon: FolderOpen, iconColor: "text-cyan-400" },
       { href: "/admin/ab-testing", label: "A/B Testing", icon: Activity, iconColor: "text-amber-400" },
