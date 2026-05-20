@@ -1,0 +1,1 @@
+ALTER TABLE public.email_contacts ADD CONSTRAINT email_contacts_user_email_unique UNIQUE (user_id, email);
