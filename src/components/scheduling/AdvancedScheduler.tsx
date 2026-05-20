@@ -244,9 +244,14 @@ export default function AdvancedScheduler() {
             </Button>
           )}
           {activeView === "templates" && (
-            <Button size="sm" onClick={() => { setEditingTemplate(null); setTemplateDialogOpen(true); }}>
-              <Plus className="h-4 w-4 mr-1" />New Template
-            </Button>
+            <>
+              <Button size="sm" variant="outline" onClick={loadSampleTemplates}>
+                <Sparkles className="h-4 w-4 mr-1" />Load Sample Templates
+              </Button>
+              <Button size="sm" onClick={() => { setEditingTemplate(null); setTemplateDialogOpen(true); }}>
+                <Plus className="h-4 w-4 mr-1" />New Template
+              </Button>
+            </>
           )}
         </div>
       </div>
