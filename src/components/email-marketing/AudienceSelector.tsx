@@ -111,10 +111,32 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
 
   const loadData = async () => {
     setLoading(true);
-    const [clientsRes, webinarRes, contactsRes] = await Promise.all([
+
+    // Paginate email_contacts to bypass Supabase's 1000-row default limit
+    const fetchAllContacts = async () => {
+      const pageSize = 1000;
+      let from = 0;
+      const all: any[] = [];
+      // Hard cap of 50k to avoid runaway loops
+      while (from < 50000) {
+        const { data, error } = await supabase
+          .from("email_contacts")
+          .select("email, first_name, last_name, company, source, tags, subscribed")
+          .eq("subscribed", true)
+          .order("created_at", { ascending: false })
+          .range(from, from + pageSize - 1);
+        if (error || !data || data.length === 0) break;
+        all.push(...data);
+        if (data.length < pageSize) break;
+        from += pageSize;
+      }
+      return all;
+    };
+
+    const [clientsRes, webinarRes, contactsData] = await Promise.all([
       supabase.from("consultant_client_records").select("contact_email, contact_name, pipeline_stage, agency_name"),
       supabase.from("webinar_registrations").select("email, name, webinar_name, attended, watched_replay"),
-      supabase.from("email_contacts").select("email, first_name, last_name, company, source, tags, subscribed").eq("subscribed", true),
+      fetchAllContacts(),
     ]);
 
     if (clientsRes.data) {
@@ -136,8 +158,9 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
       })));
     }
 
-    if (contactsRes.data) {
-      setEmailContacts(contactsRes.data.map(c => ({
+    if (contactsData) {
+      setEmailContacts(contactsData.map((c: any) => ({
+
         email: c.email,
         first_name: c.first_name,
         last_name: c.last_name,
