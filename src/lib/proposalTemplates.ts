@@ -25,6 +25,28 @@ export interface ProposalTemplate {
 
 export const PROPOSAL_TEMPLATES: ProposalTemplate[] = [
   {
+    id: "trial-15day",
+    name: "15-Day Trial Test Drive",
+    description: "Free 15-day FocusOS™ trial — full platform access, no credit card required",
+    icon: "🎟️",
+    color: "from-sky-500 to-indigo-600",
+    data: {
+      projectTitle: "FocusOS™ 15-Day Free Trial Test Drive",
+      engagementType: "trial",
+      duration: "15-days",
+      executiveSummary: "Take FocusOS™ for a full 15-day test drive at no cost and no credit card required. During the trial you'll get complete platform access — run a Mock Audit, import staff and clients, track Ohio OTS metrics and MUI incidents, and explore EVV, billing, HR, and compliance tools. At the end of 15 days, choose the tier that fits (Starter $447/qtr, Growth $627/qtr, Professional $1,047/qtr, Agency $1,468/qtr, or Enterprise $2,517/qtr) or walk away — no obligation.",
+      lineItems: [
+        { id: "t15-1", service: "15-Day Full Platform Access", description: "Unlimited access to every FocusOS™ module during the trial window", price: 0, type: "fixed" },
+        { id: "t15-2", service: "Guided Onboarding Walkthrough", description: "Welcome narrative, role-based setup, and Mock Audit kickoff", price: 0, type: "fixed" },
+        { id: "t15-3", service: "Compliance Quick-Start", description: "Import staff, clients, and active service plans with white-glove support", price: 0, type: "fixed" },
+      ],
+      includeToolkit: true,
+      includeTraining: true,
+      includeMonitoring: false,
+      paymentTerms: "due-on-receipt",
+    },
+  },
+  {
     id: "full-service",
     name: "Full-Service Engagement",
     description: "Comprehensive compliance consulting with ongoing monitoring and support",
