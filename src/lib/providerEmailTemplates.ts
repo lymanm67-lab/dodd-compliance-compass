@@ -53,6 +53,41 @@ export const PROVIDER_EMAIL_TEMPLATES: ProviderEmailTemplate[] = [
 </div>`,
   },
   {
+    id: "trial-offer-15day",
+    name: "15-Day Free Trial Offer",
+    description: "Invite a prospect to a 15-day free trial of FocusOS™",
+    subject: "{{name}}, your 15-day FocusOS™ trial is ready",
+    category: "nurture",
+    providerTypes: "all",
+    body_html: `<div style="max-width:600px;margin:0 auto;font-family:Arial,sans-serif;color:#111827;">
+  <div style="background:linear-gradient(135deg,#0ea5e9,#2563eb);color:white;padding:28px;border-radius:12px 12px 0 0;">
+    <p style="margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:0.85;">15-Day Free Trial</p>
+    <h1 style="margin:6px 0 0;font-size:24px;">FocusOS™ — Try it free</h1>
+    <p style="margin:6px 0 0;opacity:0.9;">Get audit-ready without spreadsheets.</p>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-top:none;padding:24px;border-radius:0 0 12px 12px;">
+    <p>Hi {{name}},</p>
+    <p>You're invited to a <strong>15-day free trial</strong> of FocusOS™ for {{company_name}} — full access, no credit card required.</p>
+    <h3 style="color:#2563eb;margin-bottom:8px;">What you can do in 15 days</h3>
+    <ul style="padding-left:20px;line-height:1.6;">
+      <li>Run a Mock Audit and see your compliance score</li>
+      <li>Import staff, clients, and active service plans</li>
+      <li>Track Ohio OTS metrics &amp; MUI incidents</li>
+      <li>Test scheduling, billing, and HR workflows</li>
+    </ul>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;padding:16px;border-radius:8px;margin:18px 0;">
+      <p style="margin:0 0 4px;font-weight:bold;">Trial details</p>
+      <p style="margin:0;font-size:14px;color:#475569;">15 days · cancel anytime · no credit card required</p>
+    </div>
+    <div style="text-align:center;margin:28px 0;">
+      <a href="{{cta_url}}" style="background:#2563eb;color:white;padding:16px 32px;text-decoration:none;border-radius:8px;font-weight:bold;font-size:16px;display:inline-block;">Start My 15-Day Trial →</a>
+    </div>
+    <p style="font-size:13px;color:#6b7280;">Questions? Just reply — our team will help you get set up.</p>
+    <p style="color:#6b7280;font-size:14px;margin-top:24px;">— {{sender_name}}</p>
+  </div>
+</div>`,
+  },
+  {
     id: "custom",
     name: "Custom",
     description: "Start from a blank canvas",
