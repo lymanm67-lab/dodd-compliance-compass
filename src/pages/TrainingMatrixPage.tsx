@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { TrainingRequirementsMatrix } from "@/components/TrainingRequirementsMatrix";
+import { EmployeeCredentialMatrix } from "@/components/employees/EmployeeCredentialMatrix";
 import { TrainingReportPDF } from "@/components/TrainingReportPDF";
 import { TrainingMatrixTTSInstructions } from "@/components/TrainingMatrixTTSInstructions";
 import { Card, CardContent } from "@/components/ui/card";
@@ -114,6 +115,11 @@ export default function TrainingMatrixPage() {
                 </Button>
               </AlertDescription>
             </Alert>
+          </div>
+
+          {/* Live employee credentials matrix */}
+          <div className="mb-6">
+            <EmployeeCredentialMatrix />
           </div>
 
           {/* Main Matrix Component */}
