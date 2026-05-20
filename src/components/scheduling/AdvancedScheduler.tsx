@@ -1,12 +1,8 @@
-import { useState, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Calendar as CalendarIcon,
   Plus,
@@ -18,69 +14,18 @@ import {
   MapPin,
   AlertTriangle,
   CheckCircle2,
-  ArrowUpDown,
   Wand2,
+  Pencil,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import { format, addDays, startOfWeek, isSameDay } from "date-fns";
+import { format, addDays, startOfWeek, isSameDay, parseISO } from "date-fns";
 import { toast } from "sonner";
-
-interface Shift {
-  id: string;
-  staffName: string;
-  role: string;
-  date: Date;
-  startTime: string;
-  endTime: string;
-  location: string;
-  clientName?: string;
-  status: "scheduled" | "confirmed" | "in-progress" | "completed" | "no-show";
-  matchScore?: number;
-}
-
-interface ShiftTemplate {
-  id: string;
-  name: string;
-  role: string;
-  startTime: string;
-  endTime: string;
-  location: string;
-  daysOfWeek: number[];
-}
-
-interface StaffMember {
-  id: string;
-  name: string;
-  role: string;
-  certifications: string[];
-  preferredLocations: string[];
-  maxHoursPerWeek: number;
-  currentHours: number;
-  availability: number[];
-  rating: number;
-}
-
-const DEMO_STAFF: StaffMember[] = [
-  { id: "s1", name: "Maria Johnson", role: "DSP", certifications: ["CPR", "First Aid", "Med Admin"], preferredLocations: ["Community Home A"], maxHoursPerWeek: 40, currentHours: 32, availability: [1,2,3,4,5], rating: 4.8 },
-  { id: "s2", name: "David Chen", role: "DSP", certifications: ["CPR", "First Aid"], preferredLocations: ["Community Home A", "Community Home B"], maxHoursPerWeek: 40, currentHours: 24, availability: [1,2,3,4,5,6], rating: 4.5 },
-  { id: "s3", name: "Lisa Brown", role: "QIDP", certifications: ["CPR", "First Aid", "QIDP Cert"], preferredLocations: ["Day Program Center"], maxHoursPerWeek: 40, currentHours: 40, availability: [1,2,3,4,5], rating: 4.9 },
-  { id: "s4", name: "Robert Taylor", role: "DSP", certifications: ["CPR"], preferredLocations: ["Community Home B"], maxHoursPerWeek: 32, currentHours: 16, availability: [0,1,2,3,4,5,6], rating: 4.2 },
-  { id: "s5", name: "Angela White", role: "RN", certifications: ["RN License", "CPR", "IV Cert"], preferredLocations: ["Main Office"], maxHoursPerWeek: 40, currentHours: 32, availability: [1,2,3,4,5], rating: 4.7 },
-];
-
-const DEMO_TEMPLATES: ShiftTemplate[] = [
-  { id: "t1", name: "Morning DSP", role: "DSP", startTime: "07:00", endTime: "15:00", location: "Community Home A", daysOfWeek: [1,2,3,4,5] },
-  { id: "t2", name: "Evening DSP", role: "DSP", startTime: "15:00", endTime: "23:00", location: "Community Home A", daysOfWeek: [1,2,3,4,5] },
-  { id: "t3", name: "Night DSP", role: "DSP", startTime: "23:00", endTime: "07:00", location: "Community Home B", daysOfWeek: [0,1,2,3,4,5,6] },
-  { id: "t4", name: "QIDP Day", role: "QIDP", startTime: "09:00", endTime: "17:00", location: "Day Program Center", daysOfWeek: [1,2,3,4,5] },
-];
-
-const INITIAL_SHIFTS: Shift[] = [
-  { id: "sh1", staffName: "Maria Johnson", role: "DSP", date: new Date(), startTime: "07:00", endTime: "15:00", location: "Community Home A", clientName: "James W.", status: "confirmed", matchScore: 95 },
-  { id: "sh2", staffName: "David Chen", role: "DSP", date: new Date(), startTime: "15:00", endTime: "23:00", location: "Community Home A", clientName: "Sarah M.", status: "scheduled", matchScore: 82 },
-  { id: "sh3", staffName: "Lisa Brown", role: "QIDP", date: new Date(), startTime: "09:00", endTime: "17:00", location: "Day Program Center", status: "in-progress", matchScore: 98 },
-  { id: "sh4", staffName: "Open Shift", role: "DSP", date: addDays(new Date(), 1), startTime: "23:00", endTime: "07:00", location: "Community Home B", status: "scheduled" },
-  { id: "sh5", staffName: "Robert Taylor", role: "DSP", date: addDays(new Date(), 1), startTime: "07:00", endTime: "15:00", location: "Community Home B", clientName: "Tom K.", status: "scheduled", matchScore: 70 },
-];
+import { supabase } from "@/integrations/supabase/client";
+import StaffEditorDialog, { type StaffRow } from "./StaffEditorDialog";
+import ShiftEditorDialog, { type ShiftRow } from "./ShiftEditorDialog";
+import TemplateEditorDialog, { type TemplateRow } from "./TemplateEditorDialog";
+import { InlineLoadingState } from "@/components/loading/InlineLoadingState";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -89,104 +34,156 @@ const statusColors: Record<string, string> = {
   confirmed: "border-l-primary bg-primary/5",
   "in-progress": "border-l-green-500 bg-green-500/5",
   completed: "border-l-muted bg-muted/20",
+  cancelled: "border-l-muted bg-muted/20",
   "no-show": "border-l-destructive bg-destructive/5",
 };
 
 export default function AdvancedScheduler() {
-  const [shifts, setShifts] = useState<Shift[]>(INITIAL_SHIFTS);
-  const [templates, setTemplates] = useState<ShiftTemplate[]>(DEMO_TEMPLATES);
-  const [activeView, setActiveView] = useState("week");
-  const [draggedShift, setDraggedShift] = useState<string | null>(null);
-  const [showAIPanel, setShowAIPanel] = useState(false);
-  const [aiSuggestions, setAiSuggestions] = useState<Array<{ shiftId: string; staff: StaffMember; score: number; reasons: string[] }>>([]);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [shifts, setShifts] = useState<ShiftRow[]>([]);
+  const [staff, setStaff] = useState<StaffRow[]>([]);
+  const [templates, setTemplates] = useState<TemplateRow[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const weekStart = startOfWeek(new Date());
+  const [activeView, setActiveView] = useState("week");
+  const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
+  const [draggedShift, setDraggedShift] = useState<string | null>(null);
+
+  const [showAIPanel, setShowAIPanel] = useState(false);
+  const [aiSuggestions, setAiSuggestions] = useState<
+    Array<{ shiftId: string; staff: StaffRow; score: number; reasons: string[] }>
+  >([]);
+
+  const [shiftDialogOpen, setShiftDialogOpen] = useState(false);
+  const [editingShift, setEditingShift] = useState<ShiftRow | null>(null);
+  const [newShiftDate, setNewShiftDate] = useState<Date | undefined>();
+
+  const [staffDialogOpen, setStaffDialogOpen] = useState(false);
+  const [editingStaff, setEditingStaff] = useState<StaffRow | null>(null);
+
+  const [templateDialogOpen, setTemplateDialogOpen] = useState(false);
+  const [editingTemplate, setEditingTemplate] = useState<TemplateRow | null>(null);
+
   const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
 
-  const handleDragStart = (shiftId: string) => setDraggedShift(shiftId);
+  const loadAll = useCallback(async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    setUserId(user?.id ?? null);
+    if (!user) { setLoading(false); return; }
 
-  const handleDrop = (targetDate: Date) => {
+    const weekEnd = addDays(weekStart, 6);
+    const [shiftsRes, staffRes, templatesRes] = await Promise.all([
+      supabase.from("schedule_shifts").select("*")
+        .gte("shift_date", format(weekStart, "yyyy-MM-dd"))
+        .lte("shift_date", format(weekEnd, "yyyy-MM-dd"))
+        .order("start_time"),
+      supabase.from("schedule_staff").select("*").eq("active", true).order("name"),
+      supabase.from("schedule_shift_templates").select("*").order("name"),
+    ]);
+
+    if (shiftsRes.data) setShifts(shiftsRes.data as ShiftRow[]);
+    if (staffRes.data) setStaff(staffRes.data as StaffRow[]);
+    if (templatesRes.data) setTemplates(templatesRes.data as TemplateRow[]);
+    setLoading(false);
+  }, [weekStart]);
+
+  useEffect(() => { loadAll(); }, [loadAll]);
+
+  const handleDragStart = (id: string) => setDraggedShift(id);
+  const handleDrop = async (targetDate: Date) => {
     if (!draggedShift) return;
-    setShifts(prev => prev.map(s =>
-      s.id === draggedShift ? { ...s, date: targetDate } : s
-    ));
+    const newDate = format(targetDate, "yyyy-MM-dd");
+    const { error } = await supabase.from("schedule_shifts")
+      .update({ shift_date: newDate }).eq("id", draggedShift);
     setDraggedShift(null);
+    if (error) { toast.error(error.message); return; }
     toast.success("Shift moved");
+    loadAll();
   };
 
-  const applyTemplate = (template: ShiftTemplate) => {
-    const newShifts: Shift[] = template.daysOfWeek.map(day => {
-      const date = addDays(weekStart, day);
-      return {
-        id: crypto.randomUUID(),
-        staffName: "Open Shift",
-        role: template.role,
-        date,
-        startTime: template.startTime,
-        endTime: template.endTime,
-        location: template.location,
-        status: "scheduled" as const,
-      };
-    });
-    setShifts(prev => [...prev, ...newShifts]);
-    toast.success(`Applied "${template.name}" template — ${newShifts.length} shifts created`);
+  const applyTemplate = async (template: TemplateRow) => {
+    if (!userId) { toast.error("Sign in first"); return; }
+    const rows = template.days_of_week.map(day => ({
+      user_id: userId,
+      staff_id: null,
+      staff_name: "Open Shift",
+      shift_date: format(addDays(weekStart, day), "yyyy-MM-dd"),
+      start_time: template.start_time,
+      end_time: template.end_time,
+      role: template.role,
+      location: template.location,
+      status: "scheduled",
+    }));
+    const { error } = await supabase.from("schedule_shifts").insert(rows);
+    if (error) { toast.error(error.message); return; }
+    toast.success(`Applied "${template.name}" — ${rows.length} shifts created`);
+    loadAll();
   };
 
   const runAIMatching = () => {
     setShowAIPanel(true);
-    const openShifts = shifts.filter(s => s.staffName === "Open Shift");
-    
+    const openShifts = shifts.filter(s => !s.staff_id);
+    if (openShifts.length === 0) { toast.info("No open shifts to fill"); return; }
+    if (staff.length === 0) { toast.error("Add staff to your roster first"); return; }
+
     const suggestions = openShifts.flatMap(shift => {
-      const eligible = DEMO_STAFF.filter(staff => {
-        const dayOfWeek = shift.date.getDay();
-        return staff.role === shift.role && 
-               staff.availability.includes(dayOfWeek) &&
-               staff.currentHours < staff.maxHoursPerWeek;
-      });
-
-      return eligible.map(staff => {
+      const dayOfWeek = parseISO(shift.shift_date).getDay();
+      const eligible = staff.filter(st =>
+        st.role === shift.role && st.availability.includes(dayOfWeek)
+      );
+      return eligible.map(st => {
         let score = 50;
-        if (staff.preferredLocations.includes(shift.location)) score += 20;
-        if (staff.currentHours < staff.maxHoursPerWeek - 8) score += 15;
-        score += (staff.rating - 4.0) * 15;
+        if (shift.location && st.preferred_locations.includes(shift.location)) score += 20;
+        if ((st.rating ?? 4) >= 4.5) score += 15;
+        if (st.certifications.length >= 3) score += 10;
         score = Math.min(99, Math.round(score));
-
         const reasons: string[] = [];
-        if (staff.preferredLocations.includes(shift.location)) reasons.push("Preferred location");
-        if (staff.currentHours < 30) reasons.push("Available hours");
-        if (staff.rating >= 4.5) reasons.push("High performance");
-        if (staff.certifications.length >= 3) reasons.push("Full certs");
-
-        return { shiftId: shift.id, staff, score, reasons };
+        if (shift.location && st.preferred_locations.includes(shift.location)) reasons.push("Preferred location");
+        if ((st.rating ?? 4) >= 4.5) reasons.push("High performance");
+        if (st.certifications.length >= 3) reasons.push("Full certs");
+        return { shiftId: shift.id, staff: st, score, reasons };
       }).sort((a, b) => b.score - a.score).slice(0, 3);
     });
-
     setAiSuggestions(suggestions);
-    toast.success(`AI found ${suggestions.length} matches for open shifts`);
+    toast.success(`AI found ${suggestions.length} matches`);
   };
 
-  const acceptSuggestion = (shiftId: string, staffName: string, score: number) => {
-    setShifts(prev => prev.map(s =>
-      s.id === shiftId ? { ...s, staffName, matchScore: score } : s
-    ));
+  const acceptSuggestion = async (shiftId: string, st: StaffRow, score: number) => {
+    const { error } = await supabase.from("schedule_shifts")
+      .update({ staff_id: st.id, staff_name: st.name, match_score: score })
+      .eq("id", shiftId);
+    if (error) { toast.error(error.message); return; }
     setAiSuggestions(prev => prev.filter(s => s.shiftId !== shiftId));
-    toast.success(`Assigned ${staffName}`);
+    toast.success(`Assigned ${st.name}`);
+    loadAll();
   };
 
-  const openShiftCount = shifts.filter(s => s.staffName === "Open Shift").length;
-  const uniqueStaff = new Set(shifts.filter(s => s.staffName !== "Open Shift").map(s => s.staffName)).size;
+  const openShiftCount = shifts.filter(s => !s.staff_id).length;
+  const uniqueStaff = new Set(shifts.filter(s => s.staff_id).map(s => s.staff_id)).size;
+
+  if (loading) return <InlineLoadingState message="Loading schedule…" />;
+
+  if (!userId) {
+    return (
+      <Card>
+        <CardContent className="py-10 text-center text-muted-foreground">
+          Sign in to manage your real schedule.
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      {/* Stats Bar */}
+      {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <Card><CardContent className="pt-4 pb-3 flex items-center gap-3">
           <Users className="h-6 w-6 text-primary" />
-          <div><p className="text-xl font-bold">{uniqueStaff}</p><p className="text-xs text-muted-foreground">Active Staff</p></div>
+          <div><p className="text-xl font-bold">{staff.length}</p><p className="text-xs text-muted-foreground">Staff in Roster</p></div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 pb-3 flex items-center gap-3">
           <CalendarIcon className="h-6 w-6 text-primary" />
-          <div><p className="text-xl font-bold">{shifts.length}</p><p className="text-xs text-muted-foreground">Total Shifts</p></div>
+          <div><p className="text-xl font-bold">{shifts.length}</p><p className="text-xs text-muted-foreground">Shifts This Week</p></div>
         </CardContent></Card>
         <Card><CardContent className="pt-4 pb-3 flex items-center gap-3">
           <AlertTriangle className="h-6 w-6 text-destructive" />
@@ -194,7 +191,7 @@ export default function AdvancedScheduler() {
         </CardContent></Card>
         <Card><CardContent className="pt-4 pb-3 flex items-center gap-3">
           <Sparkles className="h-6 w-6 text-primary" />
-          <div><p className="text-xl font-bold">{aiSuggestions.length}</p><p className="text-xs text-muted-foreground">AI Suggestions</p></div>
+          <div><p className="text-xl font-bold">{uniqueStaff}</p><p className="text-xs text-muted-foreground">Scheduled Staff</p></div>
         </CardContent></Card>
       </div>
 
@@ -207,18 +204,44 @@ export default function AdvancedScheduler() {
             <TabsTrigger value="staff">Staff</TabsTrigger>
           </TabsList>
         </Tabs>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={runAIMatching} disabled={openShiftCount === 0}>
-            <Wand2 className="h-4 w-4 mr-1" />AI Auto-Fill ({openShiftCount})
-          </Button>
+        <div className="flex gap-2 flex-wrap">
+          {activeView === "week" && (
+            <>
+              <Button variant="outline" size="sm" onClick={() => setWeekStart(prev => addDays(prev, -7))}>
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => setWeekStart(startOfWeek(new Date()))}>
+                {format(weekStart, "MMM d")} – {format(addDays(weekStart, 6), "MMM d")}
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => setWeekStart(prev => addDays(prev, 7))}>
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+              <Button variant="outline" size="sm" onClick={runAIMatching} disabled={openShiftCount === 0}>
+                <Wand2 className="h-4 w-4 mr-1" />AI Auto-Fill ({openShiftCount})
+              </Button>
+              <Button size="sm" onClick={() => { setEditingShift(null); setNewShiftDate(new Date()); setShiftDialogOpen(true); }}>
+                <Plus className="h-4 w-4 mr-1" />New Shift
+              </Button>
+            </>
+          )}
+          {activeView === "staff" && (
+            <Button size="sm" onClick={() => { setEditingStaff(null); setStaffDialogOpen(true); }}>
+              <Plus className="h-4 w-4 mr-1" />Add Staff
+            </Button>
+          )}
+          {activeView === "templates" && (
+            <Button size="sm" onClick={() => { setEditingTemplate(null); setTemplateDialogOpen(true); }}>
+              <Plus className="h-4 w-4 mr-1" />New Template
+            </Button>
+          )}
         </div>
       </div>
 
-      {/* Week View - Drag & Drop Grid */}
+      {/* Week View */}
       {activeView === "week" && (
-        <div className="grid grid-cols-7 gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-7 gap-2">
           {weekDays.map(day => {
-            const dayShifts = shifts.filter(s => isSameDay(s.date, day));
+            const dayShifts = shifts.filter(s => isSameDay(parseISO(s.shift_date), day));
             const isToday = isSameDay(day, new Date());
             return (
               <div
@@ -229,13 +252,19 @@ export default function AdvancedScheduler() {
                 onDragOver={e => e.preventDefault()}
                 onDrop={() => handleDrop(day)}
               >
-                <div className="text-center mb-2">
-                  <p className={`text-xs font-medium ${isToday ? "text-primary" : "text-muted-foreground"}`}>
-                    {DAY_NAMES[day.getDay()]}
-                  </p>
-                  <p className={`text-lg font-bold ${isToday ? "text-primary" : ""}`}>
-                    {format(day, "d")}
-                  </p>
+                <div className="flex items-center justify-between mb-2">
+                  <div>
+                    <p className={`text-xs font-medium ${isToday ? "text-primary" : "text-muted-foreground"}`}>
+                      {DAY_NAMES[day.getDay()]}
+                    </p>
+                    <p className={`text-lg font-bold ${isToday ? "text-primary" : ""}`}>{format(day, "d")}</p>
+                  </div>
+                  <Button
+                    size="sm" variant="ghost" className="h-6 w-6 p-0"
+                    onClick={() => { setEditingShift(null); setNewShiftDate(day); setShiftDialogOpen(true); }}
+                  >
+                    <Plus className="h-3 w-3" />
+                  </Button>
                 </div>
                 <div className="space-y-1">
                   {dayShifts.map(shift => (
@@ -243,27 +272,31 @@ export default function AdvancedScheduler() {
                       key={shift.id}
                       draggable
                       onDragStart={() => handleDragStart(shift.id)}
-                      className={`p-1.5 rounded border-l-2 text-xs cursor-grab active:cursor-grabbing ${statusColors[shift.status]}`}
+                      onClick={() => { setEditingShift(shift); setShiftDialogOpen(true); }}
+                      className={`p-1.5 rounded border-l-2 text-xs cursor-pointer hover:bg-accent/40 ${statusColors[shift.status] ?? statusColors.scheduled}`}
                     >
                       <div className="flex items-center gap-1">
                         <GripVertical className="h-3 w-3 text-muted-foreground shrink-0" />
-                        <span className="font-medium truncate">{shift.staffName}</span>
+                        <span className="font-medium truncate">{shift.staff_name}</span>
                       </div>
                       <div className="flex items-center gap-1 mt-0.5 text-muted-foreground">
                         <Clock className="h-2.5 w-2.5" />
-                        {shift.startTime}–{shift.endTime}
+                        {shift.start_time.slice(0,5)}–{shift.end_time.slice(0,5)}
                       </div>
-                      <div className="flex items-center gap-1 text-muted-foreground">
-                        <MapPin className="h-2.5 w-2.5" />
-                        <span className="truncate">{shift.location}</span>
-                      </div>
-                      {shift.matchScore && (
-                        <Badge variant="outline" className="text-[8px] mt-0.5">
-                          {shift.matchScore}% match
-                        </Badge>
+                      {shift.location && (
+                        <div className="flex items-center gap-1 text-muted-foreground">
+                          <MapPin className="h-2.5 w-2.5" />
+                          <span className="truncate">{shift.location}</span>
+                        </div>
+                      )}
+                      {shift.match_score && (
+                        <Badge variant="outline" className="text-[8px] mt-0.5">{shift.match_score}% match</Badge>
                       )}
                     </div>
                   ))}
+                  {dayShifts.length === 0 && (
+                    <p className="text-[10px] text-muted-foreground text-center py-2">No shifts</p>
+                  )}
                 </div>
               </div>
             );
@@ -271,126 +304,126 @@ export default function AdvancedScheduler() {
         </div>
       )}
 
-      {/* Templates View */}
+      {/* Templates */}
       {activeView === "templates" && (
         <div className="grid md:grid-cols-2 gap-4">
-          {templates.map(template => (
-            <Card key={template.id}>
+          {templates.length === 0 && (
+            <Card className="md:col-span-2"><CardContent className="py-10 text-center text-muted-foreground">
+              No templates yet. Create one to apply recurring shifts in one click.
+            </CardContent></Card>
+          )}
+          {templates.map(t => (
+            <Card key={t.id}>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center justify-between">
-                  {template.name}
-                  <Badge variant="outline">{template.role}</Badge>
+                  <span>{t.name}</span>
+                  <Badge variant="outline">{t.role}</Badge>
                 </CardTitle>
                 <CardDescription>
-                  {template.startTime}–{template.endTime} @ {template.location}
+                  {t.start_time.slice(0,5)}–{t.end_time.slice(0,5)}{t.location ? ` @ ${t.location}` : ""}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center gap-1 mb-3">
                   {DAY_NAMES.map((d, i) => (
-                    <Badge
-                      key={d}
-                      variant={template.daysOfWeek.includes(i) ? "default" : "outline"}
-                      className="text-[10px] px-1.5"
-                    >
-                      {d}
-                    </Badge>
+                    <Badge key={d} variant={t.days_of_week.includes(i) ? "default" : "outline"} className="text-[10px] px-1.5">{d}</Badge>
                   ))}
                 </div>
-                <Button size="sm" variant="outline" className="w-full" onClick={() => applyTemplate(template)}>
-                  <Copy className="h-3 w-3 mr-1" />Apply to This Week
-                </Button>
+                <div className="flex gap-2">
+                  <Button size="sm" variant="outline" className="flex-1" onClick={() => applyTemplate(t)}>
+                    <Copy className="h-3 w-3 mr-1" />Apply
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => { setEditingTemplate(t); setTemplateDialogOpen(true); }}>
+                    <Pencil className="h-3 w-3" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))}
         </div>
       )}
 
-      {/* Staff View */}
+      {/* Staff Roster */}
       {activeView === "staff" && (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {DEMO_STAFF.map(staff => (
-            <Card key={staff.id}>
+          {staff.length === 0 && (
+            <Card className="md:col-span-2 lg:col-span-3"><CardContent className="py-10 text-center text-muted-foreground">
+              No staff yet. Add your first employee to start scheduling.
+            </CardContent></Card>
+          )}
+          {staff.map(s => (
+            <Card key={s.id} className="cursor-pointer hover:border-primary/40" onClick={() => { setEditingStaff(s); setStaffDialogOpen(true); }}>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center justify-between">
-                  {staff.name}
-                  <Badge variant="outline">{staff.role}</Badge>
+                  <span className="truncate">{s.name}</span>
+                  <Badge variant="outline">{s.role}</Badge>
                 </CardTitle>
                 <CardDescription>
-                  {staff.currentHours}/{staff.maxHoursPerWeek}h this week • ⭐ {staff.rating}
+                  {s.max_hours_per_week}h max / week{s.rating ? ` • ⭐ ${s.rating}` : ""}
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  <div>
-                    <p className="text-xs font-medium mb-1">Availability</p>
-                    <div className="flex gap-1">
-                      {DAY_NAMES.map((d, i) => (
-                        <Badge key={d} variant={staff.availability.includes(i) ? "default" : "outline"} className="text-[10px] px-1.5">
-                          {d}
-                        </Badge>
-                      ))}
-                    </div>
+              <CardContent className="space-y-2">
+                <div>
+                  <p className="text-xs font-medium mb-1">Availability</p>
+                  <div className="flex gap-1">
+                    {DAY_NAMES.map((d, i) => (
+                      <Badge key={d} variant={s.availability.includes(i) ? "default" : "outline"} className="text-[10px] px-1.5">{d}</Badge>
+                    ))}
                   </div>
+                </div>
+                {s.certifications.length > 0 && (
                   <div>
                     <p className="text-xs font-medium mb-1">Certifications</p>
                     <div className="flex flex-wrap gap-1">
-                      {staff.certifications.map(cert => (
-                        <Badge key={cert} variant="secondary" className="text-[10px]">{cert}</Badge>
-                      ))}
+                      {s.certifications.map(c => <Badge key={c} variant="secondary" className="text-[10px]">{c}</Badge>)}
                     </div>
                   </div>
+                )}
+                {s.preferred_locations.length > 0 && (
                   <div>
                     <p className="text-xs font-medium mb-1">Preferred Locations</p>
                     <div className="flex flex-wrap gap-1">
-                      {staff.preferredLocations.map(loc => (
-                        <Badge key={loc} variant="outline" className="text-[10px]">{loc}</Badge>
-                      ))}
+                      {s.preferred_locations.map(l => <Badge key={l} variant="outline" className="text-[10px]">{l}</Badge>)}
                     </div>
                   </div>
-                </div>
+                )}
               </CardContent>
             </Card>
           ))}
         </div>
       )}
 
-      {/* AI Suggestions Panel */}
+      {/* AI Panel */}
       {showAIPanel && aiSuggestions.length > 0 && (
         <Card className="border-primary/30 bg-primary/5">
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary" />
-              AI Caregiver Matching
+              <Sparkles className="h-4 w-4 text-primary" />AI Caregiver Matching
             </CardTitle>
-            <CardDescription>Suggested staff assignments based on availability, skills, location, and performance</CardDescription>
+            <CardDescription>Suggested assignments based on availability, certifications, location, and rating</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            {aiSuggestions.map((suggestion, i) => {
-              const shift = shifts.find(s => s.id === suggestion.shiftId);
+            {aiSuggestions.map(sug => {
+              const shift = shifts.find(s => s.id === sug.shiftId);
               if (!shift) return null;
               return (
-                <div key={`${suggestion.shiftId}-${suggestion.staff.id}`} className="flex items-center justify-between p-3 rounded-lg bg-background border">
+                <div key={`${sug.shiftId}-${sug.staff.id}`} className="flex items-center justify-between p-3 rounded-lg bg-background border">
                   <div className="flex items-center gap-3">
                     <div className="text-center">
-                      <p className={`text-lg font-bold ${suggestion.score >= 80 ? "text-green-600" : suggestion.score >= 60 ? "text-amber-600" : "text-muted-foreground"}`}>
-                        {suggestion.score}%
-                      </p>
+                      <p className={`text-lg font-bold ${sug.score >= 80 ? "text-green-600" : sug.score >= 60 ? "text-amber-600" : "text-muted-foreground"}`}>{sug.score}%</p>
                       <p className="text-[10px] text-muted-foreground">match</p>
                     </div>
                     <div>
-                      <p className="font-medium text-sm">{suggestion.staff.name}</p>
+                      <p className="font-medium text-sm">{sug.staff.name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {format(shift.date, "EEE MMM d")} • {shift.startTime}–{shift.endTime} • {shift.location}
+                        {format(parseISO(shift.shift_date), "EEE MMM d")} • {shift.start_time.slice(0,5)}–{shift.end_time.slice(0,5)}{shift.location ? ` • ${shift.location}` : ""}
                       </p>
-                      <div className="flex gap-1 mt-1">
-                        {suggestion.reasons.map(r => (
-                          <Badge key={r} variant="secondary" className="text-[9px]">{r}</Badge>
-                        ))}
+                      <div className="flex gap-1 mt-1 flex-wrap">
+                        {sug.reasons.map(r => <Badge key={r} variant="secondary" className="text-[9px]">{r}</Badge>)}
                       </div>
                     </div>
                   </div>
-                  <Button size="sm" onClick={() => acceptSuggestion(suggestion.shiftId, suggestion.staff.name, suggestion.score)}>
+                  <Button size="sm" onClick={() => acceptSuggestion(sug.shiftId, sug.staff, sug.score)}>
                     <CheckCircle2 className="h-3 w-3 mr-1" />Assign
                   </Button>
                 </div>
@@ -399,6 +432,27 @@ export default function AdvancedScheduler() {
           </CardContent>
         </Card>
       )}
+
+      <ShiftEditorDialog
+        open={shiftDialogOpen}
+        onOpenChange={setShiftDialogOpen}
+        shift={editingShift}
+        defaultDate={newShiftDate}
+        staff={staff}
+        onSaved={loadAll}
+      />
+      <StaffEditorDialog
+        open={staffDialogOpen}
+        onOpenChange={setStaffDialogOpen}
+        staff={editingStaff}
+        onSaved={loadAll}
+      />
+      <TemplateEditorDialog
+        open={templateDialogOpen}
+        onOpenChange={setTemplateDialogOpen}
+        template={editingTemplate}
+        onSaved={loadAll}
+      />
     </div>
   );
 }
