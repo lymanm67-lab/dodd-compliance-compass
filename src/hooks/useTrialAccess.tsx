@@ -12,8 +12,10 @@ export interface TrialAccessState {
   memberCount: number;
   agencyName: string | null;
   trialId: string | null;
+  trialTier: string | null;
   loading: boolean;
 }
+
 
 export function useTrialAccess(): TrialAccessState {
   const { user } = useAuth();
