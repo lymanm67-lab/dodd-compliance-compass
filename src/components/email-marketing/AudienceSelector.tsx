@@ -421,7 +421,7 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
                       <label key={`web-${w.email}-${i}`} className="flex items-center gap-2 p-1.5 rounded hover:bg-muted/50 cursor-pointer text-sm">
                         <Checkbox
                           checked={manualList.has(w.email)}
-                          onCheckedChange={() => toggleManual(w.email, w.name, "webinar", { webinar_name: w.webinar })}
+                          onCheckedChange={() => toggleManual(w.email)}
                         />
                         <span>{w.name || w.email}</span>
                         <span className="text-muted-foreground text-xs">{w.email}</span>
