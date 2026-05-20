@@ -448,7 +448,7 @@ export default function AdvancedScheduler() {
                     <div>
                       <p className="font-medium text-sm">{sug.staff.name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {format(parseISO(shift.shift_date), "EEE MMM d")} • {shift.start_time.slice(0,5)}–{shift.end_time.slice(0,5)}{shift.location ? ` • ${shift.location}` : ""}
+                        {format(parseISO(shift.shift_date), "EEE MMM d")} • {range12h(shift.start_time, shift.end_time)}{shift.location ? ` • ${shift.location}` : ""}
                       </p>
                       <div className="flex gap-1 mt-1 flex-wrap">
                         {sug.reasons.map(r => <Badge key={r} variant="secondary" className="text-[9px]">{r}</Badge>)}
