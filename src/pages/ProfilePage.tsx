@@ -26,6 +26,7 @@ import {
   Sliders
 } from "lucide-react";
 import { FeatureTogglesTab } from "@/components/profile/FeatureTogglesTab";
+import { NotificationCcSettingsCard } from "@/components/profile/NotificationCcSettingsCard";
 
 interface UserSettings {
   displayName: string;
