@@ -104,6 +104,11 @@ export default function SecurityCompliancePage() {
         <ShareWithAuditorButton />
       </div>
 
+      <PreviewBanner
+        message="Preview – SOC 2 evidence collection is in progress. Test runs and continuous monitoring are not yet automated."
+        storageKey="soc2-readiness"
+      />
+
       {/* HIPAA: 100% — the framework that legally matters for PHI */}
       <HIPAAReadinessCard />
 

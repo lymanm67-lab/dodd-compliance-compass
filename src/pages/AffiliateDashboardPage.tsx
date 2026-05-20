@@ -168,6 +168,11 @@ export default function AffiliateDashboardPage() {
     <>
       <SEOHead title="Affiliate Dashboard — FocusOS" description="Track your referrals, commissions, and payouts." />
       <div className="container mx-auto py-8 px-4 max-w-5xl">
+        <PreviewBanner
+          message="Preview – affiliate payouts are not yet processed. Stripe Connect payout automation is in progress."
+          storageKey="affiliate-payouts"
+          className="mb-4"
+        />
         {/* Demo Mode Activation Tip */}
         <DemoModeActivationTip 
           description="sample affiliate referrals, commissions, and payout scenarios"
