@@ -355,8 +355,21 @@ export default function ConsultantDashboardPage() {
             ) : null}
           </TabsContent>
 
-          {/* Clients Tab */}
+          {/* CRM Tab — Clients + Leads */}
           <TabsContent value="clients" className="space-y-4">
+            <Tabs defaultValue="clients-list" className="space-y-4">
+              <TabsList>
+                <TabsTrigger value="clients-list" className="gap-1.5">
+                  <Users className="h-3.5 w-3.5 text-cyan-400" />
+                  Clients
+                </TabsTrigger>
+                <TabsTrigger value="leads-list" className="gap-1.5">
+                  <Target className="h-3.5 w-3.5 text-lime-500" />
+                  Leads
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="clients-list" className="space-y-4 mt-0">
             <Card>
               <CardHeader className="pb-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
