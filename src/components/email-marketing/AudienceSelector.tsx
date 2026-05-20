@@ -247,6 +247,26 @@ export function AudienceSelector({ onRecipientsChange, selectedCount }: Audience
         </CardTitle>
       </CardHeader>
       <CardContent>
+        <div className="relative mb-3">
+          <Input
+            type="search"
+            placeholder="Search contacts by name, email, or company…"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9"
+          />
+          <Filter className="h-4 w-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
+              aria-label="Clear search"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList className="mb-3 flex-wrap h-auto">
             <TabsTrigger value="email-list">
