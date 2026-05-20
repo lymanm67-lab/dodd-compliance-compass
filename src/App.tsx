@@ -528,7 +528,7 @@ function AnimatedRoutes() {
                 <Route path="/lifecourse" element={<LifeCoursePage />} />
                 <Route path="/indiana" element={<IndianaRegulatoryPage />} />
                 <Route path="/bulk-import" element={<BulkImportPage />} />
-                <Route path="/email-marketing" element={<EmailMarketingPage />} />
+                <Route path="/email-marketing" element={<ProtectedAdminRoute><EmailMarketingPage /></ProtectedAdminRoute>} />
                 <Route path="/community" element={<CommunityForumPage />} />
                 <Route path="/compliance-pdf-report" element={<CompliancePDFReportPage />} />
                 <Route path="/referral-program" element={<ReferralProgramPage />} />
