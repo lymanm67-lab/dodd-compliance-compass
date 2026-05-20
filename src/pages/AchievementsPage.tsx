@@ -64,6 +64,7 @@ export default function AchievementsPage() {
   // Database-backed points and achievements
   const { points: userPoints, isLoading: pointsLoading } = useUserPoints();
   const { achievements, isLoading: achievementsLoading } = useUserAchievements();
+  const { completionStatus: journey } = useJourneyCompletion();
 
   // Use demo data when in demo mode and not cleared
   const showDemoData = isDemoMode && !demoDataCleared;
