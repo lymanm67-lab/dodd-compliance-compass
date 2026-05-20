@@ -146,7 +146,7 @@ export function EmailTemplatesManager({ onUseTemplate }: EmailTemplatesManagerPr
           <p className="text-sm">No templates match your search.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 auto-rows-fr">
           {filtered.map((t) => {
             const Icon = CATEGORY_ICON[t.category] || Mail;
             return (
