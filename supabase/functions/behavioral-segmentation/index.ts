@@ -3,12 +3,41 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret",
 };
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+// Restrict to cron / admin invocations: require a shared secret OR an admin JWT.
+async function authorizeRequest(req: Request): Promise<boolean> {
+  const cronSecret = Deno.env.get("CRON_SECRET");
+  const provided = req.headers.get("x-cron-secret");
+  if (cronSecret && provided && provided === cronSecret) return true;
+
+  const authHeader = req.headers.get("Authorization");
+  if (!authHeader || !SUPABASE_URL) return false;
+  try {
+    const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const authClient = createClient(SUPABASE_URL, anonKey, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: { user } } = await authClient.auth.getUser();
+    if (!user) return false;
+    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY!);
+    const { data: roles } = await admin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .eq("role", "admin")
+      .limit(1);
+    return !!(roles && roles.length > 0);
+  } catch (_e) {
+    return false;
+  }
+}
+
 
 // Behavioral segments
 type Segment = 
@@ -447,6 +476,14 @@ async function processSegmentedFollowups(supabase: any) {
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
+  }
+
+  // Restrict to cron secret or admin user — this function reads leads and triggers bulk emails
+  const authorized = await authorizeRequest(req);
+  if (!authorized) {
+    return new Response(JSON.stringify({ error: "Forbidden" }), {
+      status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 
   try {

@@ -65,6 +65,13 @@ serve(async (req: Request) => {
       if (!testSubject || !testHtml) {
         throw new Error("testEmail requires subject and body_html");
       }
+      // Prevent abuse: only allow test sends to the authenticated user's own email
+      if (!user.email || testEmail.trim().toLowerCase() !== user.email.toLowerCase()) {
+        return new Response(
+          JSON.stringify({ error: "Test emails can only be sent to your own account email address." }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
       // Render with sample merge data so {{name}} etc. resolve
       const sample: Record<string, string> = {
         name: "Test User",
