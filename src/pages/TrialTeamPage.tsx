@@ -171,3 +171,63 @@ export default function TrialTeamPage() {
     </>
   );
 }
+
+function ShareInstallCard({ agencyName }: { agencyName: string }) {
+  const installUrl = "https://focusosapp.com";
+  const message =
+    `You've been added to ${agencyName}'s FocusOS workspace.\n\n` +
+    `Install the app on your phone:\n` +
+    `1. Open this link on your phone: ${installUrl}\n` +
+    `2. iPhone: tap Share → "Add to Home Screen"\n` +
+    `   Android: tap the menu → "Install app" or "Add to Home Screen"\n` +
+    `3. Sign in with the email your owner invited.\n\n` +
+    `Questions? info@focuseddriven.com`;
+
+  const copy = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success(`${label} copied`);
+    } catch {
+      toast.error("Copy failed");
+    }
+  };
+
+  const subject = encodeURIComponent(`Install the FocusOS app — ${agencyName}`);
+  const body = encodeURIComponent(message);
+  const sms = encodeURIComponent(message);
+
+  return (
+    <Card className="border-blue-200 bg-blue-50/40">
+      <CardContent className="p-6 space-y-3">
+        <h2 className="font-bold flex items-center gap-2 text-slate-900">
+          <Smartphone className="w-5 h-5 text-blue-600" /> Share install link with employees
+        </h2>
+        <p className="text-sm text-slate-700">
+          Send your team a one-tap link to install FocusOS on their phone (iPhone or Android).
+          They'll add it to their home screen and sign in with their invited email.
+        </p>
+        <div className="flex items-center gap-2 bg-white border rounded p-2 text-sm font-mono text-slate-800 overflow-x-auto">
+          {installUrl}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="outline" onClick={() => copy(installUrl, "Link")}>
+            <Copy className="w-4 h-4 mr-1" /> Copy link
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => copy(message, "Message")}>
+            <Copy className="w-4 h-4 mr-1" /> Copy message
+          </Button>
+          <Button size="sm" variant="outline" asChild>
+            <a href={`mailto:?subject=${subject}&body=${body}`}>
+              <Mail className="w-4 h-4 mr-1" /> Email
+            </a>
+          </Button>
+          <Button size="sm" variant="outline" asChild>
+            <a href={`sms:?&body=${sms}`}>
+              <MessageSquare className="w-4 h-4 mr-1" /> Text
+            </a>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
