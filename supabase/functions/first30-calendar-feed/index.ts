@@ -34,7 +34,27 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Require a valid JWT and ensure caller matches the requested user_id (no IDOR)
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return new Response("Unauthorized", {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "text/plain" },
+      });
+    }
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const authClient = createClient(supabaseUrl, supabaseAnonKey, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data: { user }, error: authErr } = await authClient.auth.getUser();
+    if (authErr || !user || user.id !== userId) {
+      return new Response("Forbidden", {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "text/plain" },
+      });
+    }
+
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
