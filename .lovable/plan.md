@@ -1,69 +1,33 @@
-# #9 Affiliate → Stripe Connect Express, #10 Payroll, #11 Analytics
+## What I'll send
 
-## What exists (reused, not rebuilt)
-- `affiliate_profiles` — already has `stripe_connect_account_id`, `stripe_onboarding_complete`, `commission_rate`, `min_payout_threshold`
-- `affiliate_commissions`, `referral_tracking`
-- `evv_visits` — has `actual_clock_in/out`, `caregiver_id`, `billing_status`
-- `employee_time_clock` — per-user clock in/out
-- `employee_pay_stubs` — period_start/end, gross, net, deductions JSONB, pdf_url
-- `STRIPE_SECRET_KEY` secret already configured
+A single branded email to **Zionscaregiversllc@gmail.com** (DeVaner Hamler) with **info@focuseddriven.com** on CC, covering both:
 
-## What's new
+1. **Sign-in instructions** — fresh magic link to the trial workspace + sign-in URL fallback (`https://focusosapp.com/auth`).
+2. **Mobile install instructions** — open `https://focusosapp.com` on phone, then:
+   - **iPhone:** Share → "Add to Home Screen"
+   - **Android:** Browser menu → "Install app" / "Add to Home Screen"
+   - Then sign in with the same email.
 
-### Schema (1 migration)
-- `employee_timesheet_entries` — `user_id` (owner), `employee_user_id`, `work_date`, `hours`, `entry_type` (`evv_visit` | `manual` | `pto`), `evv_visit_id` (nullable FK), `description`, `status` (`draft` | `submitted` | `approved` | `rejected`), `approved_by`, `approved_at`, `rejection_reason`, `hourly_rate_snapshot`
-- `payroll_runs` — `user_id`, `period_start`, `period_end`, `status` (`draft` | `processed` | `paid`), `total_gross`, `total_net`, `employee_count`, `processed_at`
-- `payroll_run_items` — `run_id` FK, `employee_user_id`, `total_hours`, `regular_hours`, `overtime_hours`, `gross`, `deductions` JSONB, `net`, `pay_stub_id` FK
-- Add to `employee_profiles`: `hourly_rate`, `overtime_eligible`, `pay_frequency` (`weekly`|`biweekly`|`semimonthly`|`monthly`)
-- RLS: owner of agency manages; employees see only their own rows
-- Length/enum validation triggers per project rules
+Includes trial status (15-day Enterprise trial, end date) and a "Talk to us" line pointing to info@focuseddriven.com.
 
-### Edge functions (2 new)
-- **`affiliate-stripe-connect`** — JWT-validated. Actions:
-  - `create_account_link` → calls `stripe.accounts.create({ type: 'express' })`, stores `stripe_connect_account_id`, returns `accounts.createLink` URL
-  - `refresh_status` → calls `accounts.retrieve`, updates `stripe_onboarding_complete` from `details_submitted && payouts_enabled`
-- **`process-payroll-run`** — JWT-validated. Takes `period_start/end`. Aggregates approved timesheet entries per employee → calculates regular vs OT (>40/wk) → applies `hourly_rate` → simple deductions (default 7.65% FICA, configurable) → inserts `payroll_runs` + `payroll_run_items` + `employee_pay_stubs` rows in one transaction. Returns summary. (No real ACH — Stripe payout is manual via existing rails.)
+## How
 
-### Hooks
-- `useStripeConnect.ts` — wraps the `affiliate-stripe-connect` invocations + react-query cache
-- `useTimesheetEntries.ts` — list/create/submit/approve/reject mutations; "Pull from EVV" helper that bulk-inserts entries from `evv_visits` where caregiver_user_id matches
-- `usePayrollRuns.ts` — list runs, create draft, finalize run (calls edge function)
-- `useAgencyAnalytics.ts` — server-side aggregations via parallel queries (revenue from `billing_claims`, hours from `evv_visits` + `timesheet_entries`, MUI rate, license expiry health, audit score from existing snapshot tables, employee utilization)
-- `useProgressAnalytics.ts` — per-individual outcome trend lines from `care_plan_goals` / `ehr_progress_notes` over time
+- Generate a new magic link for `Zionscaregiversllc@gmail.com` via the admin auth API (so the link is fresh).
+- Invoke `send-transactional-email` with the existing `trial-onboarding` template, passing:
+  - `recipientEmail: "Zionscaregiversllc@gmail.com"`
+  - `cc: ["info@focuseddriven.com"]`
+  - `templateData`: full_name, agency_name, magic_link, sign_in_url, trial_end_date, plus a new `mobile_install_url` ("https://focusosapp.com") and short install steps.
+  - Unique `idempotencyKey` (e.g. `trial-resend-zions-<timestamp>`) so it actually sends instead of dedup-blocking.
 
-### Pages & UI
-- **AffiliateDashboardPage** — remove existing static "Stripe Connect coming soon" banner, replace with live status card: "Connect Payouts" button when `!stripe_connect_account_id`, "Continue Setup" when account exists but not onboarded, green "Payouts enabled" when complete. Refresh button polls status.
-- **PayrollHubPage** (`/payroll-hub`) — 3 tabs:
-  - **Timesheets**: weekly grid per employee, "Pull EVV hours" button per week, submit/approve buttons, status badges
-  - **Run Payroll**: pick period → preview table (employee × hours × rate × gross × deductions × net) → confirm → generates pay stubs
-  - **History**: list of past runs with drill-in
-- **AgencyAnalyticsPage** (`/analytics`) — 6-card KPI grid (Revenue MTD, Billable Hours, Utilization %, MUI Rate 30d, License Health, Audit-Readiness Score) + recharts line for revenue trend + employee leaderboard
-- **ProgressAnalyticsPage** (`/progress-analytics`) — individual selector → goal completion trend, progress note frequency, milestone achievements over time
+## Verification
 
-### Routing & nav
-- App.tsx: add 3 lazy routes (`/payroll-hub`, `/analytics`, `/progress-analytics`)
-- Sidebar: nest Payroll Hub under **SUSTAIN**; nest both analytics pages under a new **Analytics** group at top level
+- Check the edge function response is `{ ok: true }`.
+- Confirm the send appears in `email_send_log` as `pending` → `sent`.
+- Report back the send status; ask DeVaner to check Inbox + Promotions/Spam.
 
-### Visual conventions (per project rules)
-- All pages use `<PageHeader />`, `getPhaseTheme()`, `<Card variant phase>`, semantic tokens
-- `AuthLoadingState` / `useDataFetch` for all queries
-- `sonner` for toasts; `framer-motion` for KPI card stagger
+## Notes / risks
 
-## Out of scope (explicit)
-- Real ACH/direct deposit (Stripe payout for affiliates is via Stripe-hosted dashboard only; employee pay is stub generation, not money movement)
-- Tax filing / W-2 generation
-- Standard Stripe Connect (Express only per your choice)
-- Background payroll cron (manual "Run Payroll" trigger only)
+- The `trial-onboarding` template currently doesn't render mobile-install steps. I'll either (a) append the install steps via a new `templateData.mobile_steps` block the template already supports, or (b) if it doesn't, fall back to invoking `send-transactional-email` with a one-off rendered body. I'll confirm by reading the template before sending — no template edits unless required, and if an edit is required I'll redeploy `send-transactional-email`.
+- CC support: I'll verify `send-transactional-email` accepts a `cc` field; if not, I'll send two copies (one to DeVaner, one to info@focuseddriven.com) with the same content and clearly-labeled subject.
 
-## Estimated touch list
-~22 files: 1 migration, 2 edge functions, 5 hooks, 4 pages, 3-4 components (TimesheetGrid, PayrollPreview, KPICard, GoalTrendChart), App.tsx, sidebar config
-
-## Order of implementation
-1. Migration (timesheets, payroll_runs, payroll_run_items, employee_profiles columns)
-2. Stripe Connect edge fn + hook + AffiliateDashboard rewire
-3. Timesheet UI (no payroll yet)
-4. Payroll run edge fn + UI
-5. Agency Analytics page
-6. Progress Analytics page
-
-Implement plan to proceed.
+Approve and I'll send it.
