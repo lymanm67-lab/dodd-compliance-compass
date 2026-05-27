@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Users, Sparkles, Clock, Trash2 } from "lucide-react";
+import { Users, Sparkles, Clock, Trash2, Smartphone, Copy, Mail, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
 import { Navigate } from "react-router-dom";
 
