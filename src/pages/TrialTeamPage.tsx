@@ -125,6 +125,9 @@ export default function TrialTeamPage() {
           </CardContent>
         </Card>
 
+        <ShareInstallCard agencyName={t.agencyName ?? "our team"} />
+
+
         <Card>
           <CardContent className="p-6">
             <h2 className="font-bold mb-3">Members</h2>
