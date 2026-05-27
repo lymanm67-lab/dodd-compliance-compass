@@ -17,6 +17,7 @@ import { template as coachingZoomLink } from './coaching-zoom-link.tsx'
 import { template as formSubmissionSupervisor } from './form-submission-supervisor.tsx'
 import { template as baaSignedConfirmation } from './baa-signed-confirmation.tsx'
 import { template as trialOnboarding } from './trial-onboarding.tsx'
+import { template as trialAccessInstructions } from './trial-access-instructions.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
@@ -27,4 +28,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'form-submission-supervisor': formSubmissionSupervisor,
   'baa-signed-confirmation': baaSignedConfirmation,
   'trial-onboarding': trialOnboarding,
+  'trial-access-instructions': trialAccessInstructions,
 }
