@@ -463,7 +463,7 @@ export function ZionsPayDocumentsForm({
                       className={`flex-1 rounded-md border px-3 py-2 text-sm capitalize ${
                         dd.account_type === t
                           ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium"
-                          : "border-slate-200 bg-white text-slate-700"
+                          : "border-border bg-card text-foreground"
                       }`}
                     >
                       {dd.account_type === t && <CheckCircle2 className="h-3.5 w-3.5 inline mr-1 text-emerald-600" />}
