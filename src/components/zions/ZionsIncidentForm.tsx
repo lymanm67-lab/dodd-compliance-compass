@@ -172,8 +172,10 @@ export function ZionsIncidentForm({
       }
     }
 
-    setForm(blank());
+    if (!demo) saveFormDefaults(user?.id, "incident", result.data, INCIDENT_STICKY as any);
+    setForm(demo ? blank() : applyDefaults(blank(), getFormDefaults(undefined, "incident")));
     setShowForm(false);
+
     toast.success(
       classification === "MUI"
         ? "MUI filed — synced to MUI Reporting (24-hr DODD notification queued)"
