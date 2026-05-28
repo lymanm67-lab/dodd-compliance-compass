@@ -35,7 +35,7 @@ export function ZionsEmployeePicker({ employee, allEmployees, onChange, isDemo }
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-xs text-slate-500 font-medium uppercase tracking-wider">Viewing for</span>
           <Select value={employee?.id ?? ""} onValueChange={onChange}>
-            <SelectTrigger className="h-8 min-w-[200px] max-w-[280px] border-slate-300 bg-white">
+            <SelectTrigger className="h-8 min-w-[200px] max-w-[280px] border-slate-300 bg-white text-slate-900 font-medium">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
