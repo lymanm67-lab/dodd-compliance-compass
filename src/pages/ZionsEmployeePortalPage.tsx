@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ZIONS_START_SHIFT_EVT } from "@/lib/zions/activeShift";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -51,6 +52,13 @@ export default function ZionsEmployeePortalPage() {
   const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
   const goTo = (i: number) => setActiveId(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
   const goToId = (id: string) => { const i = STEPS.findIndex(s => s.id === id); if (i >= 0) goTo(i); };
+
+  // When a shift is "Started" from the scheduler, jump to the Clock step.
+  useEffect(() => {
+    const handler = () => goToId("clock");
+    window.addEventListener(ZIONS_START_SHIFT_EVT, handler);
+    return () => window.removeEventListener(ZIONS_START_SHIFT_EVT, handler);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">

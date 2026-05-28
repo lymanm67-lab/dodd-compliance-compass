@@ -20,6 +20,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { format, addDays, startOfWeek, isSameDay, parseISO } from "date-fns";
+import { setActiveShift, ZIONS_START_SHIFT_EVT } from "@/lib/zions/activeShift";
+import { Play } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import StaffEditorDialog, { type StaffRow } from "./StaffEditorDialog";
@@ -323,6 +325,26 @@ export default function AdvancedScheduler() {
                       {shift.match_score && (
                         <Badge variant="outline" className="text-[8px] mt-0.5">{shift.match_score}% match</Badge>
                       )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveShift({
+                            shiftId: shift.id,
+                            clientName: shift.client_name ?? "",
+                            service: shift.role ?? "",
+                            address: shift.location ?? "",
+                            startTime: shift.start_time,
+                            endTime: shift.end_time,
+                            shiftDate: shift.shift_date,
+                          });
+                          window.dispatchEvent(new CustomEvent(ZIONS_START_SHIFT_EVT));
+                          toast.success("Shift loaded into Clock In");
+                        }}
+                        className="mt-1 w-full inline-flex items-center justify-center gap-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-medium py-1 transition"
+                      >
+                        <Play className="h-2.5 w-2.5" /> Start this shift
+                      </button>
                     </div>
                   ))}
                   {dayShifts.length === 0 && (
