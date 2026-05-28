@@ -60,6 +60,7 @@ const statusColors: Record<string, string> = {
 
 export default function EmployeeRecordsPage() {
   const { liveMode, setLiveMode } = useLiveMode("livedemo:employee-records");
+  const [searchParams] = useSearchParams();
   const [search, setSearch] = useState("");
   const [filterDept, setFilterDept] = useState("all");
   const [showAddDialog, setShowAddDialog] = useState(false);
@@ -72,6 +73,13 @@ export default function EmployeeRecordsPage() {
   });
   const [form, setForm] = useState<FormState>(emptyForm);
   const updateForm = (patch: Partial<FormState>) => setForm(prev => ({ ...prev, ...patch }));
+
+  // Auto-open Add Employee dialog when coming from the portal
+  useEffect(() => {
+    if (searchParams.get("action") === "add") {
+      setShowAddDialog(true);
+    }
+  }, [searchParams]);
 
   const handleW4 = (d: W4ExtractedData) => {
     updateForm({
