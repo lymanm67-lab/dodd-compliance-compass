@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
 import { Save, Car, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { ScanFormButton } from "./ScanFormButton";
@@ -23,6 +24,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
     odometer_start: "48210.5",
     odometer_end: "48224.1",
     driver_initials: "JD",
+    notes: "",
   } : {
     trip_date: new Date().toISOString().slice(0, 10),
     plate: "",
@@ -31,6 +33,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
     odometer_start: "",
     odometer_end: "",
     driver_initials: "",
+    notes: "",
   });
   const [passengers, setPassengers] = useState<Passenger[]>(() => demo ? [
     { key: 1, name: ZIONS_AGENCY.individuals[0].name, medicaid_number: "123456789" },
