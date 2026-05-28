@@ -72,7 +72,12 @@ export default function ZionsEmployeePortalPage() {
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 rounded-lg border bg-white px-3 py-2 shadow-sm">
               <span className={`text-xs font-semibold ${liveMode ? "text-emerald-600" : "text-slate-400"}`}>Live</span>
-              <Switch checked={!liveMode} onCheckedChange={(v) => setLiveMode(!v)} aria-label="Toggle demo mode" />
+              <Switch
+                checked={!liveMode}
+                onCheckedChange={(v) => setLiveMode(!v)}
+                aria-label="Toggle demo mode"
+                className="data-[state=checked]:bg-amber-500 data-[state=unchecked]:bg-emerald-600 [&>span]:bg-white [&>span]:shadow-md [&>span]:ring-1 [&>span]:ring-slate-300"
+              />
               <span className={`text-xs font-semibold ${!liveMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
             </div>
             {!liveMode && <span className="text-xs text-slate-200 hidden sm:inline">Sample data shown</span>}
