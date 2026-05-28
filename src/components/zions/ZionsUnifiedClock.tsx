@@ -36,6 +36,36 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
 
   return (
     <div className="space-y-4">
+      {/* Active scheduled visit banner */}
+      {activeShift && (
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 flex items-start justify-between gap-3">
+          <div className="flex items-start gap-2 min-w-0">
+            <div className="rounded-lg bg-emerald-600 text-white p-1.5 mt-0.5 flex-shrink-0">
+              <CalendarCheck2 className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-emerald-900 uppercase tracking-wide">
+                Active scheduled visit
+              </div>
+              <div className="text-sm font-medium text-slate-900 truncate">
+                {formatShiftLabel(activeShift)}
+              </div>
+              {activeShift.address && (
+                <div className="text-xs text-slate-700 truncate">{activeShift.address}</div>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => clearActiveShift()}
+            className="text-xs text-emerald-800 hover:text-emerald-900 inline-flex items-center gap-1 flex-shrink-0"
+            aria-label="Clear active shift"
+          >
+            <X className="h-3.5 w-3.5" /> Clear
+          </button>
+        </div>
+      )}
+
       {/* Mode toggle */}
       <div className="rounded-xl border bg-white p-1 inline-flex shadow-sm">
         <button
@@ -110,7 +140,11 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
             </div>
             <AddClientDialog onAdded={refreshClients} />
           </div>
-          <EVVClockInOut key={`evv-${clients.length}`} clientsOverride={clients} />
+          <EVVClockInOut
+            key={`evv-${clients.length}-${activeShift?.shiftId ?? "none"}`}
+            clientsOverride={clients}
+            presetShift={activeShift ?? undefined}
+          />
         </div>
       ) : (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-6 text-sm text-emerald-900">
