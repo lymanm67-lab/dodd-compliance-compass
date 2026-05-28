@@ -22,6 +22,31 @@ export function DemoEVVVisit() {
     "Assisted Marcus with morning ADLs (bathing, dressing, grooming). Prepared breakfast. Light housekeeping in kitchen and bathroom. Marcus was in good spirits and engaged in conversation about his weekend."
   );
 
+  // Prior shift note (from the overnight caregiver) the current employee must acknowledge before delivering care
+  const priorNote = {
+    author: "Sarah Mitchell, DSP",
+    shift: "Last night · 8:00 PM – 6:00 AM",
+    body:
+      "Marcus slept well (lights out 10:15 PM, woke 6:05 AM). Took evening meds at 9 PM with water. Mentioned mild knee soreness after PT — applied ice 15 min, no further complaint. Reminder: PCP follow-up scheduled Thursday 2 PM.",
+  };
+
+  // Acknowledgments already on the prior note from other team members
+  const [priorAcks, setPriorAcks] = useState([
+    { name: "Jordan Lee, DSP", initials: "JL", at: "6:42 AM" },
+  ]);
+  const [ackInitials, setAckInitials] = useState("");
+  const [ackChecked, setAckChecked] = useState(false);
+  const [ackedByMe, setAckedByMe] = useState(false);
+
+  const handleAcknowledge = () => {
+    if (!ackInitials.trim() || !ackChecked) return;
+    setPriorAcks((a) => [
+      ...a,
+      { name: "You (Demo DSP)", initials: ackInitials.trim().toUpperCase().slice(0, 4), at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) },
+    ]);
+    setAckedByMe(true);
+  };
+
   const handleClockIn = () => {
     setClockInTime(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
     setStep("clockedIn");
@@ -34,6 +59,10 @@ export function DemoEVVVisit() {
     setStep("select");
     setClockInTime("");
     setClockOutTime("");
+    setAckInitials("");
+    setAckChecked(false);
+    setAckedByMe(false);
+    setPriorAcks([{ name: "Jordan Lee, DSP", initials: "JL", at: "6:42 AM" }]);
   };
 
   return (
