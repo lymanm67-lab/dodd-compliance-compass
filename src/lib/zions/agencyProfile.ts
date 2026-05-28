@@ -6,7 +6,7 @@ export const ZIONS_AGENCY = {
   county: "Summit",
   address: "50 Cotter Ave Apt 211, Akron OH 44305",
   individuals: [
-    { id: "john-garretson-ii", name: "John Garretson II" },
+    { id: "john-garretson-ii", name: "John Garretson II" } as { id: string; name: string },
   ],
   // Sample colors for cards
   brand: {
