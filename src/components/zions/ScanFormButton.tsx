@@ -70,6 +70,7 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
 
   const sendToOcr = async (imageBase64: string) => {
     setBusy(true);
+    setLastImage(imageBase64);
     try {
       const { data, error } = await supabase.functions.invoke("zions-form-ocr", {
         body: { imageBase64, formType },
@@ -77,11 +78,16 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
       if (error) throw error;
       if (!data?.parsed) {
         toast.warning("Could not read that form clearly — try a sharper photo.");
+        // Still offer to save as a fillable template
+        setOpen(false);
+        setConvertOpen(true);
         return;
       }
       onParsed(data.parsed);
       toast.success("Form scanned — review and save.");
       setOpen(false);
+      // Offer to save the original form as a reusable fillable template
+      setConvertOpen(true);
     } catch (e) {
       toast.error("Scan failed: " + (e as Error).message);
     } finally {
