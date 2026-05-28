@@ -400,7 +400,7 @@ export function ZionsPayDocumentsForm({
 
           <div className="space-y-2">
             {pto.length === 0 && (
-              <p className="text-sm text-slate-700 italic">No time-off requests yet.</p>
+              <p className="text-sm text-foreground italic">No time-off requests yet.</p>
             )}
             {pto.map(p => (
               <div key={p.id} className="rounded-lg border border-slate-200 bg-white p-3">
