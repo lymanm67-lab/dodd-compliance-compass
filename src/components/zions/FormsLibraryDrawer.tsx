@@ -24,7 +24,7 @@ export function FormsLibraryDrawer() {
   return (
     <Sheet open={open} onOpenChange={(v) => { setOpen(v); if (!v) setActive(null); }}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button size="sm" className="gap-2 bg-amber-500 hover:bg-amber-600 text-white border border-amber-600 shadow-sm">
           <Library className="h-4 w-4" /> Forms Library
         </Button>
       </SheetTrigger>
