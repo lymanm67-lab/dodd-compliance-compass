@@ -13,9 +13,17 @@ import { useAuth } from "@/hooks/useAuth";
 
 interface Passenger { key: number; name: string; medicaid_number?: string; }
 
-export function ZionsTransportLogForm() {
+export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {}) {
   const { user } = useAuth();
-  const [form, setForm] = useState({
+  const [form, setForm] = useState(() => demo ? {
+    trip_date: new Date().toISOString().slice(0, 10),
+    plate: "HWZ-4821",
+    origin: "123 Main St, Columbus OH",
+    destination: "Franklin Co. Day Program, 450 W Broad St",
+    odometer_start: "48210.5",
+    odometer_end: "48224.1",
+    driver_initials: "JD",
+  } : {
     trip_date: new Date().toISOString().slice(0, 10),
     plate: "",
     origin: "",
@@ -24,7 +32,9 @@ export function ZionsTransportLogForm() {
     odometer_end: "",
     driver_initials: "",
   });
-  const [passengers, setPassengers] = useState<Passenger[]>([
+  const [passengers, setPassengers] = useState<Passenger[]>(() => demo ? [
+    { key: 1, name: ZIONS_AGENCY.individuals[0].name, medicaid_number: "123456789" },
+  ] : [
     { key: 1, name: ZIONS_AGENCY.individuals[0].name, medicaid_number: "" },
   ]);
   const [saving, setSaving] = useState(false);

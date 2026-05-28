@@ -20,9 +20,18 @@ function calcUnits(timeIn: string, timeOut: string) {
   return mins > 0 ? +(mins / 15).toFixed(2) : 0; // HPC = 15-min units
 }
 
-export function ZionsHPCLogForm() {
+export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
   const { user } = useAuth();
-  const [form, setForm] = useState({
+  const [form, setForm] = useState(() => demo ? {
+    individual_name: ZIONS_AGENCY.individuals[0].name,
+    service_date: new Date().toISOString().slice(0, 10),
+    shift_number: 1,
+    time_in: "09:00",
+    time_out: "12:00",
+    ratio: "1:1",
+    supports_notes: "Personal care, meal prep, community outing per ISP. Individual engaged well, no behavioral incidents.",
+    staff_initials: "JD",
+  } : {
     individual_name: ZIONS_AGENCY.individuals[0].name,
     service_date: new Date().toISOString().slice(0, 10),
     shift_number: 1,
