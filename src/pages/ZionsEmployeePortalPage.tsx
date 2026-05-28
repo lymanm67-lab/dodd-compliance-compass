@@ -40,6 +40,7 @@ export default function ZionsEmployeePortalPage() {
   const [liveMode, setLiveMode] = useState(false);
   const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
   const goTo = (i: number) => setActiveId(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
+  const goToId = (id: string) => { const i = STEPS.findIndex(s => s.id === id); if (i >= 0) goTo(i); };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
