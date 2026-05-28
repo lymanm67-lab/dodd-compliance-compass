@@ -17,6 +17,7 @@ import {
   ClipboardList, AlertTriangle, Award, ExternalLink, MapPin, FileSignature,
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
