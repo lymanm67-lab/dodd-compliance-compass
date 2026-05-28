@@ -15,6 +15,7 @@ import { geocodeAddress, haversineMeters } from "@/lib/geo";
 import { ScheduledVisitPicker } from "@/components/forms-engine";
 import type { ScheduledVisit } from "@/lib/zions/schedule";
 import { ShiftNotesSection } from "./ShiftNotesSection";
+import { PriorShiftNotePanel } from "./PriorShiftNotePanel";
 
 const GEOFENCE_RADIUS_M = 150; // meters — flagged but not blocked beyond this
 
