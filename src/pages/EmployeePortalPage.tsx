@@ -25,6 +25,10 @@ import { Link } from "react-router-dom";
 import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
 import { ClockInOverrideDialog } from "@/components/employee-portal/ClockInOverrideDialog";
 import { EmployeeCredentialsManager } from "@/components/employees/EmployeeCredentialsManager";
+import { useIsZionsAgency } from "@/lib/zions/useIsZionsAgency";
+import ZionsEmployeePortalPage from "@/pages/ZionsEmployeePortalPage";
+
+
 
 
 // =========================================================
@@ -106,11 +110,18 @@ const DEMO_PROFILE: Profile = {
 // Page
 // =========================================================
 export default function EmployeePortalPage() {
+  // Tenant gate — Zion's-detected users get the branded Zion's portal
+  // (roster, EVV, HPC/Transport/MAR forms, Forms Library, etc.).
+  // Everyone else continues with the generic ESS portal below.
+  const isZions = useIsZionsAgency();
+  if (isZions) return <ZionsEmployeePortalPage />;
+
   const { user, loading: authLoading } = useAuth();
   const [activeTab, setActiveTab] = useState("profile");
   const [override, setOverride] = useState<{ supervisor: string; reason: string } | null>(null);
 
   // Live data
+
   const [profile, setProfile] = useState<Profile | null>(null);
   const [payStubs, setPayStubs] = useState<PayStub[]>([]);
   const [balances, setBalances] = useState<PtoBalance[]>([]);
