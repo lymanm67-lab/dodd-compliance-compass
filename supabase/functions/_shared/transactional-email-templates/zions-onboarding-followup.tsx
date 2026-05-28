@@ -6,7 +6,7 @@ import {
 import type { TemplateEntry } from './registry.ts'
 
 const SITE_NAME = "FocusOS™"
-const PDF_URL = 'https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/email-assets/zions/zions-caregivers-onboarding-v1.pdf'
+const PDF_URL = 'https://wsnrbiavnlmjxadarsbd.supabase.co/storage/v1/object/public/client-docs/zions-caregivers/onboarding-v2.pdf'
 const PORTAL_URL = 'https://focusosapp.com/agency/zions-caregivers/portal?zions=1'
 
 interface ZionsOnboardingFollowupProps {
