@@ -102,7 +102,7 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
       </div>
 
       {/* Helper line */}
-      <div className="flex items-start gap-2 text-xs text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+      <div className="flex items-start gap-2 text-xs text-slate-900 bg-white border border-slate-200 rounded-lg p-2.5">
         <Info className="h-3.5 w-3.5 mt-0.5 text-slate-500 flex-shrink-0" />
         {mode === "quick" ? (
           <span>
@@ -118,8 +118,8 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
       </div>
 
       {/* How Schedule + Clock work together */}
-      <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-900">
-        <div className="font-semibold text-violet-800 mb-1">How Schedule and Clock work together</div>
+      <div className="rounded-lg border border-violet-200 bg-violet-50 p-3 text-xs text-slate-900">
+        <div className="font-semibold text-violet-900 mb-1">How Schedule and Clock work together</div>
         <ol className="list-decimal list-inside space-y-0.5">
           <li><strong>Schedule</strong> is your <em>plan</em> for the day — which clients, services, times, and addresses.</li>
           <li><strong>Clock → EVV Visit</strong> is the <em>execution</em> — pick a scheduled visit from the dropdown and client, service, and address auto-fill. Then verify with GPS, telephony, or FVV.</li>

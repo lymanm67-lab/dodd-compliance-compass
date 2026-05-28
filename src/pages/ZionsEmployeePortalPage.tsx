@@ -214,17 +214,17 @@ export default function ZionsEmployeePortalPage() {
               </div>
 
               {/* How to use EVV */}
-              <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-4">
+              <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
                 <div className="font-semibold text-sky-900 text-sm mb-2 flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-sky-700" /> How to use EVV
                 </div>
                 <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-900">
-                  <li><span className="font-medium">Pick the client</span> you're visiting from the dropdown and select the authorized service (HPC, Homemaker, NMT, etc.).</li>
-                  <li><span className="font-medium">Allow location access</span> when prompted. GPS is preferred — if it's unavailable, switch to Manual Address, Telephony (call-in code), or FVV (in-home device).</li>
-                  <li>Tap <span className="font-medium">Clock In</span> at the client's home. Your GPS pin, timestamp, and verification method are captured automatically.</li>
-                  <li><span className="font-medium">Review teammates' shift notes</span> for this individual and acknowledge the prior note by entering your initials and checking the "I have read and understood" box. This documents the hand-off before you begin care.</li>
-                  <li>Deliver care, then return to this screen and tap <span className="font-medium">Clock Out</span>. Add a short note describing what was completed.</li>
-                  <li>The visit syncs to <span className="font-medium">payroll, billing, and the state EVV aggregator</span> within minutes — no paper timesheet needed. Your shift note is now visible to the next caregiver, closing the hand-off loop.</li>
+                  <li><span className="font-semibold text-sky-900">Pick the client</span> you're visiting from the dropdown and select the authorized service (HPC, Homemaker, NMT, etc.).</li>
+                  <li><span className="font-semibold text-sky-900">Allow location access</span> when prompted. GPS is preferred — if it's unavailable, switch to Manual Address, Telephony (call-in code), or FVV (in-home device).</li>
+                  <li>Tap <span className="font-semibold text-sky-900">Clock In</span> at the client's home. Your GPS pin, timestamp, and verification method are captured automatically.</li>
+                  <li><span className="font-semibold text-sky-900">Review teammates' shift notes</span> for this individual and acknowledge the prior note by entering your initials and checking the "I have read and understood" box. This documents the hand-off before you begin care.</li>
+                  <li>Deliver care, then return to this screen and tap <span className="font-semibold text-sky-900">Clock Out</span>. Add a short note describing what was completed.</li>
+                  <li>The visit syncs to <span className="font-semibold text-sky-900">payroll, billing, and the state EVV aggregator</span> within minutes — no paper timesheet needed. Your shift note is now visible to the next caregiver, closing the hand-off loop.</li>
                 </ol>
                 <p className="text-[11px] text-slate-700 mt-2">
                   If you're more than 150m from the client's address, the visit is flagged (not blocked) so your QA lead can review. Always clock in <em>at</em> the home, not from your car down the street.
