@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Clock, MapPin, Info } from "lucide-react";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
+import { AddClientDialog } from "@/components/zions/AddClientDialog";
+import { getClients, type PortalClient } from "@/lib/zions/portalRoster";
 
 /**
  * Unified clock with two modes:
@@ -9,11 +11,13 @@ import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
  *  - "evv":   GPS + client + service verification (billable Medicaid visits)
  *
  * In Demo mode, EVV mode is shown as informational (no DB writes).
- * In Live mode, the EVV client list is intentionally empty until real
- * clients are added — so it doesn't show stale demo names.
+ * In Live mode, the EVV client list is sourced from a local roster
+ * (managed via the "Add client" button), so stale demo names never appear.
  */
 export function ZionsUnifiedClock({ live }: { live: boolean }) {
   const [mode, setMode] = useState<"quick" | "evv">("quick");
+  const [clients, setClients] = useState<PortalClient[]>(() => getClients());
+  const refreshClients = () => setClients(getClients());
 
   return (
     <div className="space-y-4">
@@ -71,7 +75,17 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
       {mode === "quick" ? (
         <DemoTimeClock key={live ? "live-clock" : "demo-clock"} demo={!live} />
       ) : live ? (
-        <EVVClockInOut clientsOverride={[]} />
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="text-xs text-slate-600">
+              {clients.length === 0
+                ? "No clients yet — add your first client to enable EVV clock-in."
+                : `${clients.length} client${clients.length === 1 ? "" : "s"} in your roster`}
+            </div>
+            <AddClientDialog onAdded={refreshClients} />
+          </div>
+          <EVVClockInOut key={`evv-${clients.length}`} clientsOverride={clients} />
+        </div>
       ) : (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-6 text-sm text-emerald-900">
           <div className="font-semibold mb-1">EVV Visit (Demo)</div>
