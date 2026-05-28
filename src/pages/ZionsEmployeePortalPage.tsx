@@ -9,8 +9,9 @@ import { Link } from "react-router-dom";
 import {
   Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
   FileSignature, DollarSign, Building2, ArrowLeft, UserPlus,
-  FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles,
+  FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles, Inbox,
 } from "lucide-react";
+import { ZionsRequestsHub } from "@/components/zions/ZionsRequestsHub";
 import AdvancedScheduler from "@/components/scheduling/AdvancedScheduler";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,7 @@ const STEPS: WizardStep[] = [
   { id: "logvisit",  label: "Log Visit",          shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500", description: "HPC daily log, Transportation mileage, MAR/TAR — paperless." },
   { id: "incident",  label: "Incident Reporting", shortLabel: "Incident", icon: AlertTriangle,  color: "text-rose-500",   description: "File MUI or UI reports for anything that happened during your shift." },
   { id: "forms",     label: "Forms & Sign-offs",  shortLabel: "Forms",    icon: FileSignature,  color: "text-amber-500",  description: "Sign outstanding policies and acknowledgments." },
+  { id: "requests",  label: "Requests & Inbox",   shortLabel: "Requests", icon: Inbox,          color: "text-violet-500", description: "Time-off, shift swaps, document uploads, and announcements from admin." },
   { id: "pay",       label: "Pay & Documents",    shortLabel: "Pay",      icon: DollarSign,     color: "text-emerald-600", description: "View pay stubs, time-off balances, and benefits." },
 ];
 
@@ -290,9 +292,19 @@ export default function ZionsEmployeePortalPage() {
             <ZionsSignOffsForm
               key={liveMode ? "live-signoffs" : "demo-signoffs"}
               demo={!liveMode}
+              onContinue={() => goToId("requests")}
+            />
+          )}
+
+          {/* Requests & Inbox — PTO, Shift Swap, Documents, Announcements */}
+          {activeId === "requests" && (
+            <ZionsRequestsHub
+              key={liveMode ? "live-requests" : "demo-requests"}
+              demo={!liveMode}
               onContinue={() => goToId("pay")}
             />
           )}
+
 
 
           {/* Pay */}
