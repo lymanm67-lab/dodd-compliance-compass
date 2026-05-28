@@ -997,31 +997,17 @@ function TimeClockTab({ shifts, onChanged, userId }: { shifts: TimeClock[]; onCh
 // =========================================================
 // Demo Time Clock (localStorage-backed, no DB)
 // =========================================================
-const LS_KEY = "demo_timeclock_v1";
+const LS_KEY = "demo_timeclock_v2";
 type DemoShift = { date: string; clockIn: string; clockOut: string | null; breakMin: number };
 type DemoState = { activeStart: string | null; activeBreakMin: number; shifts: DemoShift[] };
 
 function loadDemoState(): DemoState {
   try {
+    localStorage.removeItem("demo_timeclock_v1");
     const raw = localStorage.getItem(LS_KEY);
     if (raw) return JSON.parse(raw);
   } catch {}
-  // Seed with last 7 days demo
-  const today = new Date();
-  const shifts: DemoShift[] = [];
-  for (let i = 7; i >= 1; i--) {
-    const d = new Date(today); d.setDate(d.getDate() - i);
-    if (d.getDay() === 0 || d.getDay() === 6) continue;
-    const inT = new Date(d); inT.setHours(8, i % 2 === 0 ? 2 : 12, 0, 0);
-    const outT = new Date(d); outT.setHours(17, i % 3 === 0 ? 8 : 0, 0, 0);
-    shifts.push({
-      date: d.toISOString().slice(0, 10),
-      clockIn: inT.toISOString(),
-      clockOut: outT.toISOString(),
-      breakMin: 30,
-    });
-  }
-  return { activeStart: null, activeBreakMin: 0, shifts };
+  return { activeStart: null, activeBreakMin: 0, shifts: [] };
 }
 
 function saveDemoState(s: DemoState) {
