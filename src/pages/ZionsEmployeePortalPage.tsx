@@ -148,11 +148,11 @@ export default function ZionsEmployeePortalPage() {
             <Tabs value={visitTab} onValueChange={setVisitTab}>
               <TabsList className="grid grid-cols-3 w-full h-auto">
                 <TabsTrigger value="hpc" className="flex-col py-3 gap-1"><FileSpreadsheet className="h-5 w-5 text-blue-600" /><span className="text-xs">HPC Log</span></TabsTrigger>
-                <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
+                <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Mileage / Transport</span></TabsTrigger>
                 <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
               </TabsList>
               <TabsContent value="hpc" className="mt-4"><SceneHeader image={sceneHPC} title="HPC Daily Log" caption="Tap tasks, timestamps auto-attach, sign & submit." /><ZionsHPCLogForm key={liveMode ? "live-hpc" : "demo-hpc"} demo={!liveMode} /></TabsContent>
-              <TabsContent value="transport" className="mt-4"><SceneHeader image={sceneTransport} title="Transportation Log" caption="Live mileage capture from pickup to drop-off." /><ZionsTransportLogForm key={liveMode ? "live-trip" : "demo-trip"} demo={!liveMode} /></TabsContent>
+              <TabsContent value="transport" className="mt-4"><SceneHeader image={sceneTransport} title="Mileage & Transportation Log" caption="Odometer in/out auto-calculates miles for billing & reimbursement." /><ZionsTransportLogForm key={liveMode ? "live-trip" : "demo-trip"} demo={!liveMode} /></TabsContent>
               <TabsContent value="mar" className="mt-4"><SceneHeader image={sceneMAR} title="MAR / TAR" caption="Med-pass with signature — no paper required." /><ZionsMARForm key={liveMode ? "live-mar" : "demo-mar"} demo={!liveMode} /></TabsContent>
             </Tabs>
           )}
