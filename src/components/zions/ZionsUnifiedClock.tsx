@@ -140,11 +140,26 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
             </div>
             <AddClientDialog onAdded={refreshClients} />
           </div>
-          <EVVClockInOut
-            key={`evv-${clients.length}-${activeShift?.shiftId ?? "none"}`}
-            clientsOverride={clients}
-            presetShift={activeShift ?? undefined}
-          />
+          {clients.length === 0 ? (
+            <div className="rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 p-6 text-center">
+              <MapPin className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
+              <div className="font-semibold text-emerald-900 mb-1">
+                Add a client to enable EVV Clock In / Clock Out
+              </div>
+              <p className="text-sm text-emerald-800/90 mb-3">
+                EVV visits require a client + service + GPS (or alternative) verification.
+                Tap <strong>Add client</strong> above to get started — then the green
+                Clock In button will appear here.
+              </p>
+              <AddClientDialog onAdded={refreshClients} />
+            </div>
+          ) : (
+            <EVVClockInOut
+              key={`evv-${clients.length}-${activeShift?.shiftId ?? "none"}`}
+              clientsOverride={clients}
+              presetShift={activeShift ?? undefined}
+            />
+          )}
         </div>
       ) : (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-6 text-sm text-emerald-900">
