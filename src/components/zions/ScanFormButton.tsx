@@ -195,6 +195,13 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
           </div>
         </DialogContent>
       </Dialog>
+
+      <ConvertToTemplateDialog
+        open={convertOpen}
+        imageBase64={lastImage}
+        suggestedName={SUGGESTED[formType]}
+        onClose={() => setConvertOpen(false)}
+      />
     </>
   );
 }
