@@ -9,6 +9,10 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import { ShiftNoteDialog } from "@/components/shift-notes/ShiftNoteDialog";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { demoSharedShiftNotes } from "@/data/demoSharedShiftNotes";
+
 
 interface ShiftNote {
   id: string;
