@@ -185,7 +185,7 @@ export default function EmployeeRecordsPage() {
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>Add New Employee</DialogTitle>
-                <DialogDescription>Create a new employee profile. Import a W-4 to auto-fill name, address, and withholding fields.</DialogDescription>
+                <DialogDescription>Use this to add a brand-new caregiver to the agency roster. Import a W-4 to auto-fill name, address, and withholding fields. (For an existing caregiver's shift profile, go back to the Employee Portal wizard.)</DialogDescription>
               </DialogHeader>
 
               <div className="flex items-center justify-between rounded-md border border-border bg-muted/40 px-3 py-2 mt-2">
