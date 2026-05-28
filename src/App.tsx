@@ -98,6 +98,7 @@ const MockAuditPage = lazy(() => import("./pages/MockAuditPage"));
 const POCGeneratorPage = lazy(() => import("./pages/POCGeneratorPage"));
 const POCBuilderPage = lazy(() => import("./pages/POCBuilderPage"));
 const EVVPage = lazy(() => import("./pages/EVVPage"));
+const ShiftNotesPage = lazy(() => import("./pages/ShiftNotesPage"));
 const EnterpriseTrialPage = lazy(() => import("./pages/EnterpriseTrialPage"));
 const AgencyTrialPage = lazy(() => import("./pages/AgencyTrialPage"));
 const ProfessionalTrialPage = lazy(() => import("./pages/ProfessionalTrialPage"));
