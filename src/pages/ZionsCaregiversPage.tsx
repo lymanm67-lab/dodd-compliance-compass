@@ -121,7 +121,13 @@ export default function ZionsCaregiversPage() {
               <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
               <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
             </TabsList>
-            <TabsContent value="clockin" className="mt-6"><ZionsClockInWalkthrough /></TabsContent>
+            <TabsContent value="clockin" className="mt-6 space-y-6">
+              <DemoTimeClock />
+              <div>
+                <h3 className="text-sm font-semibold text-slate-700 mb-2">How it works — 6-step walkthrough</h3>
+                <ZionsClockInWalkthrough />
+              </div>
+            </TabsContent>
             <TabsContent value="hpc" className="mt-6"><ZionsHPCLogForm /></TabsContent>
             <TabsContent value="transport" className="mt-6"><ZionsTransportLogForm /></TabsContent>
             <TabsContent value="mar" className="mt-6"><ZionsMARForm /></TabsContent>
