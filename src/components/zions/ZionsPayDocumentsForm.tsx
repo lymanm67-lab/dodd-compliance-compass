@@ -360,7 +360,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="pto" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-900">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-foreground">
                 <Briefcase className="h-4 w-4 text-emerald-600" /> Request time off
               </CardTitle>
             </CardHeader>
