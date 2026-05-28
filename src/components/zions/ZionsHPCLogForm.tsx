@@ -69,7 +69,7 @@ export function ZionsHPCLogForm() {
         <ScanFormButton formType="hpc" onParsed={onScan} />
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-700">
+        <div className="rounded-lg bg-blue-50 p-3 text-xs text-slate-900 font-medium">
           <b>{ZIONS_AGENCY.name}</b> · Provider #{ZIONS_AGENCY.providerNumber} · {ZIONS_AGENCY.county} County
         </div>
         <div className="grid grid-cols-2 gap-3">
