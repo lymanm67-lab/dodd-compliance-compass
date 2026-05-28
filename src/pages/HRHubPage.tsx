@@ -77,6 +77,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 import { useAuth } from "@/hooks/useAuth";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 
 // Basic topics available at Professional tier
 const BASIC_TOPICS = ["background-checks", "recruiting", "interviewing", "hr-policies"];
