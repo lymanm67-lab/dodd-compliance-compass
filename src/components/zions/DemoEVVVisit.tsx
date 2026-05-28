@@ -228,7 +228,7 @@ export function DemoEVVVisit() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={4}
-              className="w-full text-sm border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
+              className="w-full text-sm border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-50"
             />
             <button
               onClick={handleClockOut}
