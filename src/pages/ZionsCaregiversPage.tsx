@@ -85,8 +85,7 @@ export default function ZionsCaregiversPage() {
                 <p className="text-xs text-slate-600 flex-1">{s.caption}</p>
                 <Button
                   size="sm"
-                  variant="outline"
-                  className="border-blue-300 text-blue-700 hover:bg-blue-50 w-full"
+                  className="bg-blue-600 hover:bg-blue-700 text-white w-full shadow-sm"
                   onClick={() => jumpTo(s.id)}
                 >
                   Try it live <ArrowRight className="h-3.5 w-3.5 ml-1" />
