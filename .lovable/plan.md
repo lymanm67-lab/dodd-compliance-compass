@@ -1,30 +1,22 @@
 ## Goal
-Surface `/agency/zions-caregivers` in both **Learn** and **Operations → Forms** sidebars, but only for users belonging to Zion's Caregivers. All other tenants see no change.
+Add a female voiceover to `public/videos/zions-staff-walkthrough.mp4` that narrates the existing 60-second Zion's Caregivers walkthrough.
 
-## Visibility gate
-Add a single helper `useIsZionsAgency()` that returns true when any of these match (first one that exists wins):
-- `profile.agency_id` / `agency_slug` === `zions-caregivers`
-- `profile.provider_number` === `7720020`
-- email domain matches a whitelist on `agencyProfile.ts` (fallback)
-- Lovable preview/admin override via `localStorage.setItem('zions_demo','1')` for demos
-
-Helper lives in `src/lib/zions/useIsZionsAgency.ts` so both sidebars and the Learn hub can call it.
-
-## Sidebar changes
-1. **LearnSidebar.tsx** — append a 5th item "Zion's Caregivers (Demo)" → `/agency/zions-caregivers`, rendered only if `useIsZionsAgency()` is true.
-2. **OperationsSidebar.tsx** — under the existing Forms group, add "Zion's Forms" → `/agency/zions-caregivers`, same gate.
-
-## Learn hub page
-In `LearnHubPage.tsx`, conditionally show a "Zion's Caregivers Demo" card in the Cinematic Demos / Walkthroughs tab, same gate. No card for non-Zion's users.
+## Approach
+1. Write a short narration script (≈8 beats, ~60s) that matches the existing scenes: login → owner dashboard → staff clock-in → HPC tasks → service notes → mileage → MAR → paperless wrap.
+2. Generate the MP3 via ElevenLabs TTS using **Sarah** (`EXAVITQu4vr4xnSDxMaL`) — warm female voice, `eleven_multilingual_v2`, stability 0.5 / similarity 0.75. `ELEVENLABS_API_KEY` is already configured.
+3. Save the MP3 to `remotion/public/audio/zions-narration.mp3` and reference it from `ZionsWalkthrough.tsx` via `<Audio src={staticFile('audio/zions-narration.mp3')} />`.
+4. Re-render the Remotion composition (keeping `muted: true` to avoid the sandbox's AAC encoder issue), then mux audio + video with ffmpeg:
+   ```
+   ffmpeg -y -i silent.mp4 -i narration.mp3 -c:v copy -c:a aac -shortest public/videos/zions-staff-walkthrough.mp4
+   ```
+5. Verify the final MP4 has an audio stream (`ffprobe`) and file size is reasonable.
 
 ## Out of scope
-- No new tables, no RLS changes, no edits to the existing Zion's page/forms/edge function.
-- No global nav restructure.
+- No new ElevenLabs voice clone, no caption track, no script edits to the visual scenes, no changes to the sidebar/forms.
 
-## Files touched (≤4)
-- `src/lib/zions/useIsZionsAgency.ts` (new, ~25 lines)
-- `src/components/layout/LearnSidebar.tsx`
-- `src/components/layout/OperationsSidebar.tsx`
-- `src/pages/LearnHubPage.tsx`
+## Files touched
+- `remotion/public/audio/zions-narration.mp3` (new, generated)
+- `remotion/src/zions-walkthrough/ZionsWalkthrough.tsx` (add `<Audio>` element)
+- `public/videos/zions-staff-walkthrough.mp4` (overwritten with audio version)
 
-Scope: **Medium**. Ready to implement on approval.
+Scope: **Small**. Ready to implement on approval.
