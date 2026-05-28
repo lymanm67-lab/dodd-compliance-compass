@@ -116,7 +116,7 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
     if (error || !data) { setSaving(false); return toast.error(error?.message || "Save failed"); }
     const entries = meds.filter(m => m.medication.trim()).map(m => ({
       medication: m.medication, time_of_day: m.time_of_day, purpose: m.purpose,
-      side_effects: m.side_effects, daily_initials: m.daily_initials,
+      side_effects: m.side_effects, daily_initials: m.daily_initials as any,
       record_id: data.id, user_id: user.id,
     }));
     if (entries.length) {
