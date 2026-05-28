@@ -1009,13 +1009,14 @@ function TimeClockTab({ shifts, onChanged, userId }: { shifts: TimeClock[]; onCh
 // =========================================================
 // Demo Time Clock (localStorage-backed, no DB)
 // =========================================================
-const LS_KEY = "demo_timeclock_v2";
+const LS_KEY = "demo_timeclock_v3";
 type DemoShift = { date: string; clockIn: string; clockOut: string | null; breakMin: number };
 type DemoState = { activeStart: string | null; activeBreakMin: number; shifts: DemoShift[] };
 
 function loadDemoState(): DemoState {
   try {
     localStorage.removeItem("demo_timeclock_v1");
+    localStorage.removeItem("demo_timeclock_v2");
     const raw = localStorage.getItem(LS_KEY);
     if (raw) return JSON.parse(raw);
   } catch {}
