@@ -192,9 +192,9 @@ function SceneHeader({ image, title, caption }: { image: string; title: string; 
         <div className="aspect-[4/3] md:aspect-auto bg-slate-100 overflow-hidden">
           <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover" />
         </div>
-        <div className="p-4 flex flex-col justify-center">
-          <div className="font-semibold text-slate-900">{title}</div>
-          <p className="text-sm text-slate-600 mt-1">{caption}</p>
+        <div className="p-4 flex flex-col justify-center text-slate-50">
+          <div className="font-semibold text-slate-100">{title}</div>
+          <p className="text-sm mt-1 text-slate-100">{caption}</p>
         </div>
       </div>
     </Card>

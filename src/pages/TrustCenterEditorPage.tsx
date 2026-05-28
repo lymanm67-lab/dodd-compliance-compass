@@ -192,7 +192,7 @@ export default function TrustCenterEditorPage() {
               <Globe className="h-5 w-5 text-white" />
             </div>
             <div>
-              <div className="font-semibold text-slate-900">
+              <div className="font-semibold text-slate-100">
                 {tc.is_published ? "Published" : "Draft"}
               </div>
               {tc.is_published && tc.slug ? (
