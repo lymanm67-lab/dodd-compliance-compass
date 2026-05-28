@@ -301,12 +301,28 @@ export function ZionsSignOffsForm({
                         type="checkbox"
                         checked={checked[p.id]}
                         onChange={() => setChecked(c => ({ ...c, [p.id]: !c[p.id] }))}
-                        className="h-4 w-4 rounded border-slate-300 text-amber-600 mt-1"
+                        className="h-4 w-4 rounded border-slate-300 text-amber-600 mt-1 shrink-0"
                       />
                     )}
                     <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-sm text-slate-900">{p.title}</div>
-                      <p className="text-xs text-slate-700 mt-1">{p.body}</p>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="font-semibold text-sm text-slate-900 min-w-0 break-words">{p.title}</div>
+                        {!done && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() => { setScanForPolicy(p.id); fileRef.current?.click(); }}
+                            className="gap-1 shrink-0 h-7 px-2 text-xs"
+                            title="Scan paper form"
+                          >
+                            <Camera className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">Scan paper</span>
+                            <span className="sm:hidden">Scan</span>
+                          </Button>
+                        )}
+                      </div>
+                      <p className="text-xs text-slate-700 mt-1 break-words">{p.body}</p>
                       {done && (
                         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-700">
                           <Badge variant="secondary" className="font-mono">{done.initials}</Badge>
@@ -333,17 +349,6 @@ export function ZionsSignOffsForm({
                         </div>
                       )}
                     </div>
-                    {!done && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        onClick={() => { setScanForPolicy(p.id); fileRef.current?.click(); }}
-                        className="gap-1 shrink-0"
-                      >
-                        <Camera className="h-3.5 w-3.5" /> Scan paper
-                      </Button>
-                    )}
                   </div>
                 </div>
               );
