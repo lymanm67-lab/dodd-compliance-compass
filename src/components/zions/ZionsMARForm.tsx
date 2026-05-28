@@ -271,7 +271,7 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
           ))}
         </div>
 
-        <p className="text-xs text-slate-200">
+        <p className="text-xs text-slate-600">
           Legend: <b>S</b>=School · <b>H</b>=Home visit · <b>W</b>=Work · <b>P</b>=Program ·
           Put initials in the day box when administered, circle if not given (log in PRN section above).
         </p>

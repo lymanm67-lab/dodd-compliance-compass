@@ -97,7 +97,7 @@ export function ZionsNotificationBell() {
                       {e.title}
                     </div>
                     {e.detail && (
-                      <div className="text-xs text-slate-100 truncate">
+                      <div className="text-xs text-slate-600 truncate">
                         {e.detail}
                       </div>
                     )}

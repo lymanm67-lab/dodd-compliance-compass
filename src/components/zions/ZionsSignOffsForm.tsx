@@ -224,7 +224,7 @@ export function ZionsSignOffsForm({
             </div>
             <div>
               <div className="font-semibold text-sm text-slate-900">Upload a form, log, or policy</div>
-              <p className="text-xs text-slate-100 mt-0.5">
+              <p className="text-xs text-slate-900 mt-0.5">
                 Snap or upload any paper document. We'll ask if you want to convert it into an
                 editable, fillable form and save it to your <strong>Forms Library</strong> for reuse.
               </p>
@@ -322,9 +322,9 @@ export function ZionsSignOffsForm({
                           </Button>
                         )}
                       </div>
-                      <p className="text-xs text-slate-100 mt-1 break-words">{p.body}</p>
+                      <p className="text-xs text-slate-900 mt-1 break-words">{p.body}</p>
                       {done && (
-                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-100">
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-900">
                           <Badge variant="secondary" className="font-mono">{done.initials}</Badge>
                           <span>{done.signer_name}</span>
                           <span className="text-slate-500">· {done.signed_date}</span>
@@ -366,7 +366,7 @@ export function ZionsSignOffsForm({
             )}
           </div>
 
-          <p className="text-[11px] text-slate-300">
+          <p className="text-[11px] text-slate-500">
             Sign-offs are stored locally on this device. To sync to the agency record, an admin must enable the Sign-Off database connector.
           </p>
         </CardContent>

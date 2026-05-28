@@ -120,19 +120,19 @@ export function ZionsScheduleForm({
           <div className="flex items-center gap-2">
             <div className="rounded-lg bg-violet-500/10 p-2 text-violet-600"><CalendarDays className="h-5 w-5" /></div>
             <div>
-              <div className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-200">Today's Schedule</div>
-              <p className="text-xs text-slate-200">Add or edit each authorized visit for the day.</p>
+              <div className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-900">Today's Schedule</div>
+              <p className="text-xs text-slate-600">Add or edit each authorized visit for the day.</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Label htmlFor="sched-date" className="text-xs text-slate-100">Date</Label>
+            <Label htmlFor="sched-date" className="text-xs text-slate-900">Date</Label>
             <Input id="sched-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-9 w-[150px]" />
             <Badge variant="secondary" className="bg-violet-100 text-violet-700">{visits.length} visit{visits.length === 1 ? "" : "s"} · {totalHrs.toFixed(1)} hr</Badge>
           </div>
         </div>
 
         {/* How to use Today's Schedule */}
-        <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-200">
+        <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-900">
           <div className="flex items-center gap-2 font-semibold text-violet-800 mb-1.5">
             <Info className="h-3.5 w-3.5" /> How to use Today's Schedule
           </div>
@@ -210,7 +210,7 @@ export function ZionsScheduleForm({
                     </SelectContent>
                   </Select>
                   {employees.length === 0 && (
-                    <p className="text-[11px] text-slate-300 mt-1">
+                    <p className="text-[11px] text-slate-500 mt-1">
                       No employees yet — use <strong>Add employee</strong> below to build your roster.
                     </p>
                   )}
