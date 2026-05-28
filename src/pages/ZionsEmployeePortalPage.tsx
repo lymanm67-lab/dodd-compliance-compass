@@ -4,8 +4,9 @@ import { Link } from "react-router-dom";
 import {
   Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
   FileSignature, DollarSign, Building2, ArrowLeft,
-  FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck,
+  FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles,
 } from "lucide-react";
+import AdvancedScheduler from "@/components/scheduling/AdvancedScheduler";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -165,13 +166,28 @@ export default function ZionsEmployeePortalPage() {
             </div>
           )}
 
-          {/* Schedule */}
+          {/* Schedule — Advanced Scheduling + AI Caregiver Matcher */}
           {activeId === "schedule" && (
-            <ZionsScheduleForm
-              key={liveMode ? "live-schedule" : "demo-schedule"}
-              demo={!liveMode}
-              onContinue={() => goToId("clock")}
-            />
+            <div className="space-y-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h2 className="text-xl md:text-2xl font-bold tracking-tight text-slate-900">Advanced Scheduling</h2>
+                  <p className="text-slate-600 mt-1 text-sm">
+                    Drag-and-drop shifts, apply templates, and use AI to auto-fill open positions
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button asChild>
+                    <Link to="/match">
+                      <Sparkles className="h-4 w-4" />
+                      Open AI Caregiver Matcher
+                    </Link>
+                  </Button>
+                  <Button variant="outline" onClick={() => goToId("clock")}>Continue</Button>
+                </div>
+              </div>
+              <AdvancedScheduler />
+            </div>
           )}
 
           {/* Log Visit — HPC / Transport / MAR */}
