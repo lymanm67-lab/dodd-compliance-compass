@@ -17,6 +17,7 @@ import {
   ClipboardList, AlertTriangle, Award, ExternalLink, MapPin, FileSignature,
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
@@ -211,6 +212,17 @@ export default function EmployeePortalPage() {
           <Button asChild>
             <Link to="/auth">Sign in to add real data</Link>
           </Button>
+        )}
+        {user && (
+          <div className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2">
+            <span className={`text-xs font-medium ${isDemo ? "text-muted-foreground" : "text-emerald-600 dark:text-emerald-400"}`}>Live</span>
+            <Switch
+              checked={isDemo}
+              onCheckedChange={(v) => setShowDemo(v)}
+              aria-label="Toggle demo mode"
+            />
+            <span className={`text-xs font-medium ${isDemo ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground"}`}>Demo</span>
+          </div>
         )}
       </div>
 
