@@ -322,7 +322,7 @@ export function ZionsPayDocumentsForm({
 
           <div className="space-y-2">
             {stubs.length === 0 && (
-              <p className="text-sm text-slate-700 italic">No pay stubs yet. Add one above — entries are saved on this device.</p>
+              <p className="text-sm text-foreground italic">No pay stubs yet. Add one above — entries are saved on this device.</p>
             )}
             {stubs.map(st => (
               <div key={st.id} className="rounded-lg border border-slate-200 bg-white p-3">
