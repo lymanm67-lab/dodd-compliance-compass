@@ -23,6 +23,7 @@ import { ZionsProfileForm } from "@/components/zions/ZionsProfileForm";
 import { ZionsScheduleForm } from "@/components/zions/ZionsScheduleForm";
 import { ZionsIncidentForm } from "@/components/zions/ZionsIncidentForm";
 import { ZionsSignOffsForm } from "@/components/zions/ZionsSignOffsForm";
+import { ZionsPayDocumentsForm } from "@/components/zions/ZionsPayDocumentsForm";
 import { FormsLibraryDrawer } from "@/components/zions/FormsLibraryDrawer";
 
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
@@ -208,17 +209,10 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Pay */}
           {activeId === "pay" && (
-            <PlaceholderCard live={liveMode}
-              image={sceneTransport}
-              title="Pay & Documents"
-              bullets={[
-                "YTD Earnings: $14,820",
-                "Next Pay Date: Friday — $612 (28.5 hrs)",
-                "PTO Balance: 18 hrs",
-                "W-2 and pay stubs always available",
-              ]}
-              cta="You've completed the walkthrough"
-              onCta={() => goToId("profile")}
+            <ZionsPayDocumentsForm
+              key={liveMode ? "live-pay" : "demo-pay"}
+              demo={!liveMode}
+              onContinue={() => goToId("profile")}
             />
           )}
         </ESSWizardChrome>
