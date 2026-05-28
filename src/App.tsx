@@ -124,6 +124,7 @@ const DemoTrainingPage = lazy(() => import("./pages/DemoTrainingPage"));
 const DayInTheLifeDemoPage = lazy(() => import("./pages/DayInTheLifeDemoPage"));
 const HowToUseFocusOSDemoPage = lazy(() => import("./pages/HowToUseFocusOSDemoPage"));
 const ZionsCaregiversPage = lazy(() => import("./pages/ZionsCaregiversPage"));
+const ZionsEmployeePortalPage = lazy(() => import("./pages/ZionsEmployeePortalPage"));
 const HiringLifecycleDemoPage = lazy(() => import("./pages/HiringLifecycleDemoPage"));
 const NMTDriverDemoPage = lazy(() => import("./pages/NMTDriverDemoPage"));
 const DSPDemoPage = lazy(() => import("./pages/DSPDemoPage"));
@@ -711,6 +712,7 @@ function AnimatedRoutes() {
                 <Route path="/compliance-report" element={<Navigate to="/report" replace />} />
                <Route path="/install" element={<InstallPage />} />
                <Route path="/agency/zions-caregivers" element={<ZionsCaregiversPage />} />
+               <Route path="/agency/zions-caregivers/portal" element={<ZionsEmployeePortalPage />} />
                 <Route path="/scale" element={<Navigate to="/welcome" replace />} />
                 <Route path="/legacy" element={<Navigate to="/" replace />} />
                 <Route path="/assessment" element={<Navigate to="/snapshot" replace />} />
