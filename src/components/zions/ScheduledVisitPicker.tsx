@@ -16,10 +16,14 @@ export function ScheduledVisitPicker({ onPick, hint = "Prefills client, time, an
   const [visits, setVisits] = useState<ScheduledVisit[]>([]);
 
   useEffect(() => {
-    setVisits(getScheduledVisits());
-    const onStorage = () => setVisits(getScheduledVisits());
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    const refresh = () => setVisits(getScheduledVisits());
+    refresh();
+    window.addEventListener("storage", refresh);
+    window.addEventListener("zions-schedule-updated", refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("zions-schedule-updated", refresh);
+    };
   }, []);
 
   if (visits.length === 0) {
