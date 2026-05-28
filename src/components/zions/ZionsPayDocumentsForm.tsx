@@ -511,9 +511,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function Metric({ label, value, icon }: { label: string; value: string; icon: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-emerald-100 bg-white p-3">
-      <div className="flex items-center gap-1.5 text-xs text-slate-600">{icon}{label}</div>
-      <div className="text-base font-bold text-slate-900 mt-0.5">{value}</div>
+    <div className="rounded-lg border border-emerald-100 bg-card p-3">
+      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{icon}{label}</div>
+      <div className="text-base font-bold text-foreground mt-0.5">{value}</div>
     </div>
   );
 }
