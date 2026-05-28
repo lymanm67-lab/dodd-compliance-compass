@@ -139,7 +139,7 @@ export function ZionsSignOffsForm({
 
       <Card className="border-amber-200">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-          <CardTitle className="flex items-center gap-2 text-base text-slate-900">
+          <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-100">
             <FileSignature className="h-5 w-5 text-amber-500" />
             Forms & Sign-offs
             {allDone && <Badge className="bg-emerald-600 hover:bg-emerald-600">All complete</Badge>}
@@ -148,7 +148,7 @@ export function ZionsSignOffsForm({
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <Label className="text-slate-800">Full name</Label>
+              <Label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-200">Full name</Label>
               <Input
                 value={signer.signer_name}
                 onChange={e => setSigner(s => ({ ...s, signer_name: e.target.value }))}
@@ -156,7 +156,7 @@ export function ZionsSignOffsForm({
               />
             </div>
             <div>
-              <Label className="text-slate-800">Initials</Label>
+              <Label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-200">Initials</Label>
               <Input
                 maxLength={5}
                 value={signer.initials}
