@@ -1,0 +1,96 @@
+// Zion's Caregivers — paper form OCR via Lovable AI Gemini vision
+// Accepts {imageBase64, formType} and returns parsed JSON for review.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const PROMPTS: Record<string, string> = {
+  hpc: `Extract shift data from this Homemaker Personal Care (HPC) service delivery form image.
+Return STRICT JSON:
+{"individual_name": string|null, "service_month": string|null, "shifts":[
+  {"date": "YYYY-MM-DD"|null, "shift_number": number, "time_in":"HH:MM", "time_out":"HH:MM", "units": number|null, "ratio": string|null}
+]}`,
+  transport: `Extract trip rows from this Transportation service delivery log image.
+Return STRICT JSON:
+{"trips":[
+  {"date":"YYYY-MM-DD"|null,"plate":string|null,"origin":string,"destination":string,
+   "odometer_start":number|null,"odometer_end":number|null,"miles":number|null,
+   "passenger_keys":[number],"driver_initials":string|null}
+],"passenger_key":[{"key":number,"name":string,"medicaid_number":string|null}]}`,
+  mar: `Extract a Medication/Treatment Administration Record (MAR/TAR) from this image.
+Return STRICT JSON:
+{"individual_name":string|null,"dob":string|null,"gender":string|null,
+ "diagnosis":string|null,"allergies":string|null,"physician_name":string|null,
+ "physician_phone":string|null,"diet":string|null,"month":number|null,"year":number|null,
+ "medications":[{"medication":string,"time_of_day":string|null,"purpose":string|null,"side_effects":string|null}],
+ "vitals":{"temperature":[]|null,"pulse":[]|null,"respiration":[]|null,"blood_pressure":[]|null,"weight":[]|null}}`,
+};
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  try {
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+    }
+    const supabase = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: corsHeaders });
+    }
+
+    const { imageBase64, formType } = await req.json();
+    if (!imageBase64 || !PROMPTS[formType]) {
+      return new Response(JSON.stringify({ error: "Missing imageBase64 or invalid formType" }), { status: 400, headers: corsHeaders });
+    }
+
+    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+    if (!LOVABLE_API_KEY) {
+      return new Response(JSON.stringify({ error: "AI gateway not configured" }), { status: 500, headers: corsHeaders });
+    }
+
+    const aiRes = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${LOVABLE_API_KEY}` },
+      body: JSON.stringify({
+        model: "google/gemini-2.5-flash",
+        messages: [
+          { role: "system", content: "You are an OCR engine. Return ONLY valid JSON. No prose, no markdown fences." },
+          {
+            role: "user",
+            content: [
+              { type: "text", text: PROMPTS[formType] },
+              { type: "image_url", image_url: { url: imageBase64.startsWith("data:") ? imageBase64 : `data:image/jpeg;base64,${imageBase64}` } },
+            ],
+          },
+        ],
+      }),
+    });
+
+    if (!aiRes.ok) {
+      const txt = await aiRes.text();
+      return new Response(JSON.stringify({ error: "AI gateway error", detail: txt.slice(0, 500) }), { status: 502, headers: corsHeaders });
+    }
+    const aiJson = await aiRes.json();
+    const raw = aiJson?.choices?.[0]?.message?.content ?? "";
+    // Strip code fences if present
+    const cleaned = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
+    let parsed: unknown = null;
+    try { parsed = JSON.parse(cleaned); } catch { /* fall through */ }
+
+    return new Response(JSON.stringify({ ok: true, parsed, raw: parsed ? undefined : raw }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  } catch (e) {
+    return new Response(JSON.stringify({ error: (e as Error).message }), { status: 500, headers: corsHeaders });
+  }
+});

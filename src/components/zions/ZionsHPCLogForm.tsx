@@ -1,0 +1,99 @@
+import { useEffect, useMemo, useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Save, FileSpreadsheet } from "lucide-react";
+import { toast } from "sonner";
+import { ScanFormButton } from "./ScanFormButton";
+import { supabase } from "@/integrations/supabase/client";
+import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
+import { useAuth } from "@/hooks/useAuth";
+
+function calcUnits(timeIn: string, timeOut: string) {
+  if (!timeIn || !timeOut) return 0;
+  const [h1, m1] = timeIn.split(":").map(Number);
+  const [h2, m2] = timeOut.split(":").map(Number);
+  const mins = (h2 * 60 + m2) - (h1 * 60 + m1);
+  return mins > 0 ? +(mins / 15).toFixed(2) : 0; // HPC = 15-min units
+}
+
+export function ZionsHPCLogForm() {
+  const { user } = useAuth();
+  const [form, setForm] = useState({
+    individual_name: ZIONS_AGENCY.individuals[0].name,
+    service_date: new Date().toISOString().slice(0, 10),
+    shift_number: 1,
+    time_in: "",
+    time_out: "",
+    ratio: "1:1",
+    supports_notes: "",
+    staff_initials: "",
+  });
+  const [saving, setSaving] = useState(false);
+  const units = useMemo(() => calcUnits(form.time_in, form.time_out), [form.time_in, form.time_out]);
+
+  const onScan = (p: any) => {
+    const s = Array.isArray(p?.shifts) && p.shifts[0];
+    if (!s) return;
+    setForm(f => ({
+      ...f,
+      service_date: s.date || f.service_date,
+      shift_number: s.shift_number || 1,
+      time_in: s.time_in || "",
+      time_out: s.time_out || "",
+      ratio: s.ratio || f.ratio,
+      individual_name: p.individual_name || f.individual_name,
+    }));
+  };
+
+  const save = async () => {
+    if (!user) { toast.error("Sign in first."); return; }
+    if (!form.time_in || !form.time_out) { toast.error("Time in and out required."); return; }
+    setSaving(true);
+    const { error } = await supabase.from("zions_hpc_logs").insert({
+      ...form, units, user_id: user.id,
+    });
+    setSaving(false);
+    if (error) return toast.error(error.message);
+    toast.success("HPC shift saved.");
+    setForm(f => ({ ...f, time_in: "", time_out: "", supports_notes: "" }));
+  };
+
+  return (
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <CardTitle className="flex items-center gap-2"><FileSpreadsheet className="h-5 w-5 text-blue-600" /> HPC Service Delivery</CardTitle>
+        <ScanFormButton formType="hpc" onParsed={onScan} />
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-700">
+          <b>{ZIONS_AGENCY.name}</b> · Provider #{ZIONS_AGENCY.providerNumber} · {ZIONS_AGENCY.county} County
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div><Label>Individual</Label><Input value={form.individual_name} onChange={e => setForm({...form, individual_name: e.target.value})} /></div>
+          <div><Label>Date</Label><Input type="date" value={form.service_date} onChange={e => setForm({...form, service_date: e.target.value})} /></div>
+          <div><Label>Shift #</Label>
+            <Select value={String(form.shift_number)} onValueChange={v => setForm({...form, shift_number: +v})}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>{[1,2,3,4].map(n => <SelectItem key={n} value={String(n)}>Shift {n}</SelectItem>)}</SelectContent>
+            </Select>
+          </div>
+          <div><Label>Ratio</Label><Input value={form.ratio} onChange={e => setForm({...form, ratio: e.target.value})} /></div>
+          <div><Label>Time In</Label><Input type="time" value={form.time_in} onChange={e => setForm({...form, time_in: e.target.value})} /></div>
+          <div><Label>Time Out</Label><Input type="time" value={form.time_out} onChange={e => setForm({...form, time_out: e.target.value})} /></div>
+        </div>
+        <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
+          Auto-calculated: <b>{units} units</b> (15-min increments)
+        </div>
+        <div><Label>Supports in Plan — Duration / Frequency</Label>
+          <Textarea rows={3} value={form.supports_notes} onChange={e => setForm({...form, supports_notes: e.target.value})} />
+        </div>
+        <div><Label>Staff Initials</Label><Input maxLength={5} value={form.staff_initials} onChange={e => setForm({...form, staff_initials: e.target.value.toUpperCase()})} /></div>
+        <Button onClick={save} disabled={saving} className="w-full bg-blue-600 hover:bg-blue-700"><Save className="h-4 w-4 mr-2" />Save Shift</Button>
+      </CardContent>
+    </Card>
+  );
+}
