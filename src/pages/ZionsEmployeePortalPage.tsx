@@ -63,6 +63,39 @@ export default function ZionsEmployeePortalPage() {
     return () => window.removeEventListener(ZIONS_START_SHIFT_EVT, handler);
   }, []);
 
+  // Listen for clock + form events and notify the configured recipients.
+  useEffect(() => {
+    const onClock = (e: Event) => {
+      const d = (e as CustomEvent).detail || {};
+      const kind = d.kind === "clockOut" ? "clockOut" : "clockIn";
+      const title = kind === "clockIn" ? "Staff clocked in" : "Staff clocked out";
+      const parts = [d.source === "evv" ? "EVV visit" : "Quick Clock", d.clientName, d.service]
+        .filter(Boolean);
+      void notifyZionsEvent({
+        kind,
+        title,
+        detail: parts.join(" · "),
+        formTitle: title,
+        individualServed: d.clientName,
+      });
+    };
+    const onForm = (e: Event) => {
+      const d = (e as CustomEvent).detail || {};
+      void notifyZionsEvent({
+        kind: "formSubmit",
+        title: `Form submitted: ${d.formTitle || "Form"}`,
+        detail: d.category,
+        formTitle: d.formTitle,
+      });
+    };
+    window.addEventListener(ZIONS_CLOCK_EVT, onClock);
+    window.addEventListener(ZIONS_FORM_EVT, onForm);
+    return () => {
+      window.removeEventListener(ZIONS_CLOCK_EVT, onClock);
+      window.removeEventListener(ZIONS_FORM_EVT, onForm);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <Helmet>
