@@ -116,6 +116,7 @@ const OutreachPipelinePage = () => {
   const { toast } = useToast();
   const { hasFeatureAccess } = useSubscription();
   const { isDemoMode } = useDemo();
+  const { liveMode } = useLiveMode("livedemo:outreach");
   const [leads, setLeads] = useState<OutreachLead[]>([]);
   const [sequences, setSequences] = useState<OutreachSequence[]>([]);
   const [enrollments, setEnrollments] = useState<OutreachEnrollment[]>([]);
