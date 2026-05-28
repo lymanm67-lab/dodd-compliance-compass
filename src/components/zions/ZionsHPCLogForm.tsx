@@ -11,6 +11,17 @@ import { ScanFormButton } from "./ScanFormButton";
 import { supabase } from "@/integrations/supabase/client";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 import { useAuth } from "@/hooks/useAuth";
+import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+
+const HPC_STICKY = [
+  "individual_name",
+  "individual_medicaid_number",
+  "place_of_service",
+  "isp_span",
+  "ratio",
+  "staff_initials",
+] as const;
+
 
 const DIRECT_CARE_NEEDS = [
   "Hygiene",
