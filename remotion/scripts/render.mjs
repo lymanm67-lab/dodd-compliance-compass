@@ -5,6 +5,16 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Parse args: --id <compositionId> --out <path>
+const args = process.argv.slice(2);
+const get = (flag, fallback) => {
+  const i = args.indexOf(flag);
+  return i >= 0 ? args[i + 1] : fallback;
+};
+const compId = get("--id", "main");
+const out = get("--out", "/mnt/documents/video.mp4");
+
+console.log(`[render] composition=${compId} → ${out}`);
 console.log("Bundling...");
 const bundled = await bundle({
   entryPoint: path.resolve(__dirname, "../src/index.ts"),
@@ -23,20 +33,20 @@ const browser = await openBrowser("chrome", {
 console.log("Selecting composition...");
 const composition = await selectComposition({
   serveUrl: bundled,
-  id: "main",
+  id: compId,
   puppeteerInstance: browser,
 });
 
-console.log("Rendering...");
+console.log(`Rendering ${composition.durationInFrames} frames...`);
 await renderMedia({
   composition,
   serveUrl: bundled,
   codec: "h264",
-  outputLocation: "/mnt/documents/focusos-onboarding-overview.mp4",
+  outputLocation: out,
   puppeteerInstance: browser,
   muted: true,
   concurrency: 1,
 });
 
 await browser.close({ silent: false });
-console.log("Done! Output: /mnt/documents/focusos-onboarding-overview.mp4");
+console.log(`Done! Output: ${out}`);
