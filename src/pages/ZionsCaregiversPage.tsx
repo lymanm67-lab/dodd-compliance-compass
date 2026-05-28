@@ -101,6 +101,7 @@ const SETUP_STEPS: {
 export default function ZionsCaregiversPage() {
   const [tab, setTab] = useState("clockin");
   const tabsRef = useRef<HTMLDivElement>(null);
+  const { isDemoMode, toggleDemoMode } = useDemo();
 
   const jumpTo = (id: string) => {
     setTab(id);
@@ -127,6 +128,14 @@ export default function ZionsCaregiversPage() {
               </p>
             </div>
           </div>
+          <Button
+            onClick={toggleDemoMode}
+            variant={isDemoMode ? "default" : "outline"}
+            size="sm"
+            className={isDemoMode ? "bg-amber-500 hover:bg-amber-600 text-white gap-2" : "gap-2 border-slate-300"}
+          >
+            {isDemoMode ? <><FlaskConical className="h-4 w-4" /> Demo Mode — On (click to go Live)</> : <><Radio className="h-4 w-4 text-emerald-600" /> Live Mode — switch to Demo</>}
+          </Button>
         </header>
 
         {/* Employee Portal CTA — guided 7-step walkthrough */}
