@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Save, Pill, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { ScanFormButton } from "./ScanFormButton";
+import { ScheduledVisitPicker } from "./ScheduledVisitPicker";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
@@ -152,6 +153,13 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
         <ScanFormButton formType="mar" onParsed={onScan} />
       </CardHeader>
       <CardContent className="space-y-4">
+        <ScheduledVisitPicker
+          hint="Prefills the individual from today's Schedule. Med details still need to be entered."
+          onPick={(v) => {
+            setForm(f => ({ ...f, individual_name: v.clientName || f.individual_name }));
+            toast.success(`Prefilled individual · ${v.clientName}`);
+          }}
+        />
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2"><Label>Individual</Label><Input value={form.individual_name} onChange={e => setForm({...form, individual_name: e.target.value})} /></div>
           <div><Label>DOB</Label><Input type="date" value={form.dob} onChange={e => setForm({...form, dob: e.target.value})} /></div>
