@@ -71,6 +71,17 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
         )}
       </div>
 
+      {/* How Schedule + Clock work together */}
+      <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-700">
+        <div className="font-semibold text-violet-800 mb-1">How Schedule and Clock work together</div>
+        <ol className="list-decimal list-inside space-y-0.5">
+          <li><strong>Schedule</strong> is your <em>plan</em> for the day — which clients, services, times, and addresses.</li>
+          <li><strong>Clock → EVV Visit</strong> is the <em>execution</em> — pick a scheduled visit from the dropdown and client, service, and address auto-fill. Then verify with GPS, telephony, or FVV.</li>
+          <li><strong>Quick Clock</strong> is for non-billable time (admin, training, travel) — no client needed.</li>
+        </ol>
+      </div>
+
+
       {/* Active mode */}
       {mode === "quick" ? (
         <DemoTimeClock key={live ? "live-clock" : "demo-clock"} demo={!live} />
