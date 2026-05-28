@@ -20,30 +20,34 @@ interface Passenger { key: number; name: string; medicaid_number?: string; }
 
 export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {}) {
   const { user } = useAuth();
-  const [form, setForm] = useState(() => demo ? {
-    trip_date: new Date().toISOString().slice(0, 10),
-    plate: "HWZ-4821",
-    origin: "123 Main St, Columbus OH",
-    destination: "Franklin Co. Day Program, 450 W Broad St",
-    odometer_start: "48210.5",
-    odometer_end: "48224.1",
-    driver_initials: "JD",
-    notes: "",
-  } : {
-    trip_date: new Date().toISOString().slice(0, 10),
-    plate: "",
-    origin: "",
-    destination: "",
-    odometer_start: "",
-    odometer_end: "",
-    driver_initials: "",
-    notes: "",
+  const [form, setForm] = useState(() => {
+    const base = demo ? {
+      trip_date: new Date().toISOString().slice(0, 10),
+      plate: "HWZ-4821",
+      origin: "123 Main St, Columbus OH",
+      destination: "Franklin Co. Day Program, 450 W Broad St",
+      odometer_start: "48210.5",
+      odometer_end: "48224.1",
+      driver_initials: "JD",
+      notes: "",
+    } : {
+      trip_date: new Date().toISOString().slice(0, 10),
+      plate: "",
+      origin: "",
+      destination: "",
+      odometer_start: "",
+      odometer_end: "",
+      driver_initials: "",
+      notes: "",
+    };
+    return demo ? base : applyDefaults(base, getFormDefaults(undefined, "transport"));
   });
   const [passengers, setPassengers] = useState<Passenger[]>(() => demo ? [
     { key: 1, name: ZIONS_AGENCY.individuals[0].name, medicaid_number: "123456789" },
   ] : [
     { key: 1, name: ZIONS_AGENCY.individuals[0].name, medicaid_number: "" },
   ]);
+
   const [saving, setSaving] = useState(false);
 
   const miles = useMemo(() => {
