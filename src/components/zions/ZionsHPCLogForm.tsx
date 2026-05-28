@@ -48,30 +48,41 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     place_of_service: "Individual's Home",
     isp_span: "01/01/2026 – 12/31/2026",
     service_date: new Date().toISOString().slice(0, 10),
-    shift_number: 1,
-    time_in: "09:00",
-    time_out: "12:00",
     ratio: "1:1",
     supports_notes: "Personal care, meal prep, community outing per ISP. Individual engaged well, no behavioral incidents.",
     staff_initials: "JD",
     direct_care_needs: ["Hygiene", "Medication Administration daily"] as string[],
+    shifts: [
+      { time_in: "09:00", time_out: "12:00" },
+      { time_in: "13:00", time_out: "15:30" },
+    ] as { time_in: string; time_out: string }[],
   } : {
     individual_name: ZIONS_AGENCY.individuals[0].name,
     individual_medicaid_number: "",
     place_of_service: "",
     isp_span: "",
     service_date: new Date().toISOString().slice(0, 10),
-    shift_number: 1,
-    time_in: "",
-    time_out: "",
     ratio: "1:1",
     supports_notes: "",
     staff_initials: "",
     direct_care_needs: [] as string[],
+    shifts: [{ time_in: "", time_out: "" }] as { time_in: string; time_out: string }[],
   });
 
   const [saving, setSaving] = useState(false);
-  const units = useMemo(() => calcUnits(form.time_in, form.time_out), [form.time_in, form.time_out]);
+  const shiftUnits = useMemo(() => form.shifts.map(s => calcUnits(s.time_in, s.time_out)), [form.shifts]);
+  const totalUnits = useMemo(() => +shiftUnits.reduce((a, b) => a + b, 0).toFixed(2), [shiftUnits]);
+
+  const updateShift = (idx: number, patch: Partial<{ time_in: string; time_out: string }>) => {
+    setForm(f => ({ ...f, shifts: f.shifts.map((s, i) => i === idx ? { ...s, ...patch } : s) }));
+  };
+  const addShift = () => setForm(f => ({ ...f, shifts: [...f.shifts, { time_in: "", time_out: "" }] }));
+  const removeShift = (idx: number) => setForm(f => ({
+    ...f,
+    shifts: f.shifts.length === 1 ? f.shifts : f.shifts.filter((_, i) => i !== idx),
+  }));
+
+
 
   const onScan = (p: any) => {
     const s = Array.isArray(p?.shifts) && p.shifts[0];
