@@ -189,6 +189,11 @@ export default function ShiftNotesPage() {
                   {n.caregiver_name && <span>by {n.caregiver_name}</span>}
                 </div>
                 <p className="text-sm text-foreground/80 line-clamp-2">{n.narrative}</p>
+                <ShiftNoteAckPanel
+                  noteId={n.id}
+                  demo={!liveMode}
+                  seedAcks={!liveMode ? demoSharedShiftNoteAcks[n.id] : undefined}
+                />
               </CardContent>
             </Card>
           ))}
