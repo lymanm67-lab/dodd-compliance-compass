@@ -169,6 +169,7 @@ export const navCategories: NavCategory[] = [
       { href: "/evv", label: "1.3 EVV Visit Verification", icon: ClipboardCheck, iconColor: "text-emerald-500", group: "Forms" },
       { href: "/staff-onboarding", label: "1.4 Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
       { href: "/certifications", label: "1.5 Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
+      { href: "/agency/zions-caregivers", label: "1.6 Zion's Forms", icon: FileSignature, iconColor: "text-blue-500", group: "Forms", requiresZions: true },
       
 
       // 2. Compliance — regulatory foundation
