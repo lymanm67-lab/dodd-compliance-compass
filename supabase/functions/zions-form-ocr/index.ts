@@ -9,11 +9,31 @@ const corsHeaders = {
 };
 
 const PROMPTS: Record<string, string> = {
-  hpc: `Extract shift data from this Homemaker Personal Care (HPC) service delivery form image.
-Return STRICT JSON:
-{"individual_name": string|null, "service_month": string|null, "shifts":[
-  {"date": "YYYY-MM-DD"|null, "shift_number": number, "time_in":"HH:MM", "time_out":"HH:MM", "units": number|null, "ratio": string|null}
-]}`,
+  hpc: `Extract every field from this Ohio DODD Homemaker Personal Care (HPC) Service Delivery Documentation form image.
+Return STRICT JSON (no markdown, no prose):
+{
+  "individual_name": string|null,
+  "individual_medicaid_number": string|null,
+  "provider_name": string|null,
+  "provider_number": string|null,
+  "place_of_service": string|null,   // full street address as written on the form
+  "isp_span": string|null,            // e.g. "01/01/2026 – 12/31/2026"
+  "service_month": number|null,       // 1-12
+  "year": number|null,                // 4-digit
+  "supports_notes": string|null,      // "Supports in Plan — Duration/Frequency" row text
+  "staff_initials": string|null,
+  "days": [
+    {
+      "day": number,                  // day of month 1-31, only include days that have at least one time entry
+      "shifts": [
+        { "shift_number": number, "time_in": "HH:MM", "time_out": "HH:MM", "ratio": string|null }
+      ],
+      "units": number|null
+    }
+  ]
+}
+Use 24-hour HH:MM. If a cell is blank, omit that shift. Skip days with no times.`,
+
   transport: `Extract trip rows from this Transportation service delivery log image.
 Return STRICT JSON:
 {"trips":[
