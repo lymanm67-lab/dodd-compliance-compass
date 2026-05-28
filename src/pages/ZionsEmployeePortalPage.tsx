@@ -132,9 +132,9 @@ export default function ZionsEmployeePortalPage() {
                 <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
                 <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
               </TabsList>
-              <TabsContent value="hpc" className="mt-4"><SceneHeader image={sceneHPC} title="HPC Daily Log" caption="Tap tasks, timestamps auto-attach, sign & submit." /><ZionsHPCLogForm /></TabsContent>
-              <TabsContent value="transport" className="mt-4"><SceneHeader image={sceneTransport} title="Transportation Log" caption="Live mileage capture from pickup to drop-off." /><ZionsTransportLogForm /></TabsContent>
-              <TabsContent value="mar" className="mt-4"><SceneHeader image={sceneMAR} title="MAR / TAR" caption="Med-pass with signature — no paper required." /><ZionsMARForm /></TabsContent>
+              <TabsContent value="hpc" className="mt-4"><SceneHeader image={sceneHPC} title="HPC Daily Log" caption="Tap tasks, timestamps auto-attach, sign & submit." /><ZionsHPCLogForm key={liveMode ? "live-hpc" : "demo-hpc"} demo={!liveMode} /></TabsContent>
+              <TabsContent value="transport" className="mt-4"><SceneHeader image={sceneTransport} title="Transportation Log" caption="Live mileage capture from pickup to drop-off." /><ZionsTransportLogForm key={liveMode ? "live-trip" : "demo-trip"} demo={!liveMode} /></TabsContent>
+              <TabsContent value="mar" className="mt-4"><SceneHeader image={sceneMAR} title="MAR / TAR" caption="Med-pass with signature — no paper required." /><ZionsMARForm key={liveMode ? "live-mar" : "demo-mar"} demo={!liveMode} /></TabsContent>
             </Tabs>
           )}
 
