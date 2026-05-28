@@ -148,6 +148,7 @@ export function DemoEVVVisit() {
                 <li>Hours pushed to <strong>payroll</strong> for the next pay cycle</li>
                 <li>Billable units sent to <strong>837P claim builder</strong> (drops on next billing run)</li>
                 <li>Shift note shared with <strong>team members</strong> in this individual's home</li>
+                <li><strong>Teammates can acknowledge</strong> they've read this note with their initials — see the hand-off trail on the Shift Notes page</li>
               </ul>
             </div>
             <button

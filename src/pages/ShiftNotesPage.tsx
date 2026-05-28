@@ -11,7 +11,8 @@ import { ShiftNoteDialog } from "@/components/shift-notes/ShiftNoteDialog";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
 import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
-import { demoSharedShiftNotes } from "@/data/demoSharedShiftNotes";
+import { demoSharedShiftNotes, demoSharedShiftNoteAcks } from "@/data/demoSharedShiftNotes";
+import { ShiftNoteAckPanel } from "@/components/shift-notes/ShiftNoteAckPanel";
 
 
 interface ShiftNote {
@@ -188,6 +189,11 @@ export default function ShiftNotesPage() {
                   {n.caregiver_name && <span>by {n.caregiver_name}</span>}
                 </div>
                 <p className="text-sm text-foreground/80 line-clamp-2">{n.narrative}</p>
+                <ShiftNoteAckPanel
+                  noteId={n.id}
+                  demo={!liveMode}
+                  seedAcks={!liveMode ? demoSharedShiftNoteAcks[n.id] : undefined}
+                />
               </CardContent>
             </Card>
           ))}
