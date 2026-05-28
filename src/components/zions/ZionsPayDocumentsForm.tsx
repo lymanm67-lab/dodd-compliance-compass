@@ -503,7 +503,7 @@ export function ZionsPayDocumentsForm({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <Label className="text-xs font-medium text-slate-700">{label}</Label>
+      <Label className="text-xs font-medium text-foreground">{label}</Label>
       <div className="mt-1">{children}</div>
     </div>
   );
