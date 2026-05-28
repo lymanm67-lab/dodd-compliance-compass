@@ -102,7 +102,7 @@ export default function ZionsCaregiversPage() {
             <video
               className="w-full aspect-video bg-slate-900"
               src="/videos/zions-staff-walkthrough.mp4"
-              poster="/placeholder.svg"
+              poster="/videos/zions-staff-walkthrough-poster.jpg"
               controls
               playsInline
             />
