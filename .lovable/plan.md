@@ -1,86 +1,50 @@
-## Going full — 54 role-demo scene images
+# Zion's Caregivers Employee Portal
 
-Confirmed approach: generate 9 unique scene images per role × 6 roles. Refactor `src/data/roleDemoSteps.ts` to point each step at its own image.
+## Thoughts on your idea
 
-### Cost-discipline tweaks
+Yes — Zion's deserves its own portal. The Employee Portal already has the right pattern (`ESSWizardChrome` + 7 guided steps + demo mode). Today Zion's page only exposes 4 raw tabs and a short clock walkthrough, so caregivers miss the guided flow. Cleanest path: a new `/zions/portal` route that **reuses the existing wizard chrome** but swaps in Zion's branding and Zion's forms (HPC, Transport, MAR) where appropriate.
 
-- **Quality tier:** `standard` (not premium) for all 54 — these are photoreal field/office scenes, not text-dense UI screens like the Zion's mockups. Standard cuts cost meaningfully and tests showed it's plenty for over-the-shoulder app shots.
-- **Size:** 1280 × 800 (Vite-bundled, lazy-loaded in `DemoPlayer`).
-- **No retries:** if any image lands flat, I'll note it and move on — re-running individual ones is cheap later.
+## What gets built
 
-### Image style spec (all 54)
+**1. New route: `/zions/portal` → `ZionsEmployeePortalPage.tsx`**
 
-- Hyper-realistic photo with the FocusOS app screen clearly visible.
-- Light theme, blue accent `#2563eb`, header reads "FocusOS".
-- Photographic context matches the role:
-  - **NMT** → driver, vehicle, road, fuel station, dashboard mount
-  - **DSP** → caregiver in client home, scrubs, med organizer, signature
-  - **QIDP** → laptop at desk, ISP binder, video call thumbnail
-  - **QA** → multi-monitor compliance dashboard, sticky notes, audit checklist
-  - **Scheduler** → ops command center, calendar grid on screen, headset
-  - **Billing** → finance desk, claim spreadsheets, dual monitors, coffee
-- Step 1 (cover) of each role is already on disk — **not regenerated**.
+Same 7-step `ESSWizardChrome` wizard as `EmployeePortalPage`, Zion's-branded header (blue, agency name, provider #), demo-mode always on (no auth needed — it's a public showcase).
 
-### File layout
+Step map (reuses existing pieces, no rebuilds):
 
 ```text
-src/assets/role-demos/
-  nmt-driver-cover.jpg          (already exists)
-  nmt-02-route.jpg              nmt-03-clockin.jpg     nmt-04-pickup.jpg
-  nmt-05-incident.jpg           nmt-06-handoff.jpg     nmt-07-fuel.jpg
-  nmt-08-afternoon.jpg          nmt-09-posttrip.jpg    nmt-10-endshift.jpg
-
-  dsp-cover.jpg                 (already exists)
-  dsp-02-handoff.jpg            dsp-03-meds.jpg        dsp-04-isp.jpg
-  dsp-05-community.jpg          dsp-06-incident.jpg    dsp-07-activity.jpg
-  dsp-08-training.jpg           dsp-09-endnotes.jpg    dsp-10-clockout.jpg
-
-  qidp-cover.jpg                (already exists)
-  qidp-02-ui.jpg                qidp-03-isp.jpg        qidp-04-team.jpg
-  qidp-05-county.jpg            qidp-06-medicaid.jpg   qidp-07-supervision.jpg
-  qidp-08-outcomes.jpg          qidp-09-audit.jpg      qidp-10-endday.jpg
-
-  qa-cover.jpg                  (already exists)
-  qa-02-mui.jpg                 qa-03-training.jpg     qa-04-records.jpg
-  qa-05-evv.jpg                 qa-06-regulatory.jpg   qa-07-cap.jpg
-  qa-08-policy.jpg              qa-09-mock.jpg         qa-10-endday.jpg
-
-  scheduler-cover.jpg           (already exists)
-  sched-02-callout.jpg          sched-03-confirm.jpg   sched-04-evv.jpg
-  sched-05-route.jpg            sched-06-overtime.jpg  sched-07-newclient.jpg
-  sched-08-trades.jpg           sched-09-nextweek.jpg  sched-10-endday.jpg
-
-  billing-cover.jpg             (already exists)
-  bill-02-evvpull.jpg           bill-03-priorauth.jpg  bill-04-denial.jpg
-  bill-05-837p.jpg              bill-06-remit.jpg      bill-07-appeals.jpg
-  bill-08-mco.jpg               bill-09-payroll.jpg    bill-10-endday.jpg
+1. Profile        → DemoProfileTab (existing)
+2. Clock In/Out   → ZionsClockInWalkthrough (existing) + DemoTimeClock fallback
+3. Schedule       → DemoScheduleTab (existing)
+4. Log Visit      → Tabbed: HPC | Transport | MAR  (Zion's forms)
+5. Incident       → DemoIncidentTab (existing)
+6. Forms          → ZIONS_AGENCY forms list (existing component)
+7. Pay            → DemoPayTab (existing)
 ```
 
-### Code refactor
+The clock-in step gets the same scene-image "Try it live" treatment Zion's page already uses, so it visually matches the screenshot you shared.
 
-`src/data/roleDemoSteps.ts`:
+**2. Update existing `/zions-caregivers` page**
 
-- Remove the 10 `shared1…shared10` imports and the `SHARED` constant.
-- Add a typed `IMAGES_BY_ROLE: Record<RoleKey, string[10]>` map with the imports above.
-- Change `withImagesAndAccents(steps, cover)` to `withImagesAndAccents(steps, images)` and pull `image: images[i]`. Each `export const *DemoSteps` call passes its full 10-image array; step 0 stays the cover.
-- Keep narration, presenter notes, policy refs, accents — all untouched.
+Add a prominent "Open Employee Portal" CTA card at the top linking to `/zions/portal`. Keep the existing 4-tab quick-access layout below for power users — no behavior change there.
 
-### Execution order
+**3. Navigation**
 
-1. Generate all 54 images in 6 parallel batches (one per role × 9 images = 9 parallel `generate_image` calls per batch).
-2. Refactor `roleDemoSteps.ts` per above.
-3. Verify a build doesn't break (TS will catch missing imports).
-4. Spot-check `/demo/nmt-driver` and `/demo/billing` in preview.
+Add "Zion's Employee Portal" as a sub-item under the existing "Zion's Caregivers (Demo)" nav entry. No new top-level entry.
 
-### Files touched
+## What does NOT change
 
-- New: 54 `.jpg` files in `src/assets/role-demos/`
-- Edit: `src/data/roleDemoSteps.ts`
-- Not touched: `DemoPlayer.tsx`, narration text, narrative demos, Zion's page (already shipped).
+- `EmployeePortalPage` itself — untouched.
+- `ESSWizardChrome`, demo tabs, `ZionsClockInWalkthrough`, HPC/Transport/MAR forms — reused as-is.
+- No DB, no auth, no edge functions, no new dependencies.
 
-### Out of scope
+## Files touched
 
-- The "clock in/out walkthrough demo" you mentioned in the composer (separate request — flag it as its own message when ready).
-- Re-generating the 6 existing covers.
+- **New:** `src/pages/ZionsEmployeePortalPage.tsx` (~250 lines, mostly composition)
+- **Edit:** `src/App.tsx` — add lazy route `/zions/portal`
+- **Edit:** `src/pages/ZionsCaregiversPage.tsx` — add CTA card linking to the portal
+- **Edit:** `src/config/navigation.ts` — add sub-nav entry
 
-Approve and I'll execute.
+## Scope classification
+
+**Medium** — 1 new page, 3 small edits, no logic risk, all composition of existing components. No new images needed (reuses the 4 scene images already generated).
