@@ -165,9 +165,34 @@ export function ZionsScheduleForm({
                   <Input value={v.authNumber ?? ""} onChange={(e) => update(v.id, { authNumber: e.target.value })} placeholder="OH-XXXXXXX" className="h-9" />
                 </div>
                 <div className="col-span-2 md:col-span-4">
+                  <Label className="text-xs">Assigned employee</Label>
+                  <Select
+                    value={v.employeeId || "__unassigned__"}
+                    onValueChange={(val) => update(v.id, { employeeId: val === "__unassigned__" ? "" : val })}
+                  >
+                    <SelectTrigger className="h-9">
+                      <SelectValue placeholder="Select employee" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="__unassigned__">Unassigned</SelectItem>
+                      {employees.map((e) => (
+                        <SelectItem key={e.id} value={e.id}>
+                          {e.name}{e.role ? ` · ${e.role}` : ""}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {employees.length === 0 && (
+                    <p className="text-[11px] text-slate-500 mt-1">
+                      No employees yet — use <strong>Add employee</strong> below to build your roster.
+                    </p>
+                  )}
+                </div>
+                <div className="col-span-2 md:col-span-4">
                   <Label className="text-xs">Address / Location</Label>
                   <Input value={v.address} onChange={(e) => update(v.id, { address: e.target.value })} placeholder="Street, city" className="h-9" />
                 </div>
+
                 <div className="col-span-2 md:col-span-4">
                   <Label className="text-xs">Notes</Label>
                   <Input value={v.notes ?? ""} onChange={(e) => update(v.id, { notes: e.target.value })} placeholder="Tasks, meds, special instructions" className="h-9" />
@@ -178,13 +203,17 @@ export function ZionsScheduleForm({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2 justify-between">
-          <Button type="button" variant="outline" onClick={add}>
-            <Plus className="h-4 w-4 mr-1" /> Add visit
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" variant="outline" onClick={add}>
+              <Plus className="h-4 w-4 mr-1" /> Add visit
+            </Button>
+            <AddEmployeeDialog onAdded={refreshEmployees} />
+          </div>
           <Button type="button" onClick={save} className="bg-violet-600 hover:bg-violet-700">
             <Save className="h-4 w-4 mr-1" /> Save & continue to Clock In
           </Button>
         </div>
+
       </CardContent>
     </Card>
   );
