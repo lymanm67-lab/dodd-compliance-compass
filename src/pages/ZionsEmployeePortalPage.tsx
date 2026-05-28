@@ -9,6 +9,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
@@ -36,6 +37,7 @@ const STEPS: WizardStep[] = [
 export default function ZionsEmployeePortalPage() {
   const [activeId, setActiveId] = useState("clock");
   const [visitTab, setVisitTab] = useState("hpc");
+  const [liveMode, setLiveMode] = useState(false);
   const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
   const goTo = (i: number) => setActiveId(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
 
@@ -58,8 +60,13 @@ export default function ZionsEmployeePortalPage() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="bg-blue-100 text-blue-800">Demo Mode</Badge>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 rounded-lg border bg-white px-3 py-2 shadow-sm">
+              <span className={`text-xs font-semibold ${liveMode ? "text-emerald-600" : "text-slate-400"}`}>Live</span>
+              <Switch checked={!liveMode} onCheckedChange={(v) => setLiveMode(!v)} aria-label="Toggle demo mode" />
+              <span className={`text-xs font-semibold ${!liveMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
+            </div>
+            {!liveMode && <Badge variant="secondary" className="bg-blue-100 text-blue-800">Demo Mode</Badge>}
             <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
@@ -76,7 +83,7 @@ export default function ZionsEmployeePortalPage() {
         >
           {/* Profile */}
           {activeId === "profile" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneClockIn}
               title="Caregiver Profile & Training"
               bullets={[
@@ -104,7 +111,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Schedule */}
           {activeId === "schedule" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneClockIn}
               title="Today's Schedule"
               bullets={[
@@ -133,7 +140,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Incident */}
           {activeId === "incident" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneMAR}
               title="Incident Reporting (MUI / UI)"
               bullets={[
@@ -148,7 +155,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Forms */}
           {activeId === "forms" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneHPC}
               title="Forms & Sign-offs"
               bullets={[
@@ -164,7 +171,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Pay */}
           {activeId === "pay" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneTransport}
               title="Pay & Documents"
               bullets={[
@@ -202,8 +209,8 @@ function SceneHeader({ image, title, caption }: { image: string; title: string; 
 }
 
 function PlaceholderCard({
-  image, title, bullets, cta, onCta,
-}: { image: string; title: string; bullets: string[]; cta: string; onCta: () => void }) {
+  image, title, bullets, cta, onCta, live = false,
+}: { image: string; title: string; bullets: string[]; cta: string; onCta: () => void; live?: boolean }) {
   return (
     <Card className="overflow-hidden border-blue-200 bg-white">
       <div className="grid grid-cols-1 md:grid-cols-2">
@@ -212,11 +219,17 @@ function PlaceholderCard({
         </div>
         <CardContent className="p-5 flex flex-col justify-center gap-3 bg-white">
           <h3 className="text-lg font-bold text-slate-900">{title}</h3>
-          <ul className="space-y-1.5 text-sm text-slate-800 font-medium">
-            {bullets.map((b, i) => (
-              <li key={i} className="flex gap-2"><span className="text-blue-600">•</span><span>{b}</span></li>
-            ))}
-          </ul>
+          {live ? (
+            <p className="text-sm text-slate-600 italic">
+              No entries yet — your real {title.toLowerCase()} records will appear here once added.
+            </p>
+          ) : (
+            <ul className="space-y-1.5 text-sm text-slate-800 font-medium">
+              {bullets.map((b, i) => (
+                <li key={i} className="flex gap-2"><span className="text-blue-600">•</span><span>{b}</span></li>
+              ))}
+            </ul>
+          )}
           <Button onClick={onCta} className="bg-blue-600 hover:bg-blue-700 text-white self-start mt-1">{cta}</Button>
         </CardContent>
       </div>
