@@ -40,7 +40,7 @@ export default function EnterpriseTrialPage() {
         <link rel="canonical" href="https://focusosapp.com/enterprise-trial" />
       </Helmet>
 
-      <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-blue-50">
+      <div className="force-light-theme min-h-screen bg-gradient-to-br from-teal-50 via-white to-blue-50 text-slate-900">
         <div className="max-w-5xl mx-auto px-4 py-12 md:py-20">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-semibold mb-4">
