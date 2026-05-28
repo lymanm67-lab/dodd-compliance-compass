@@ -154,7 +154,7 @@ function PTOTab({ demo }: { demo: boolean }) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 rounded-xl bg-white p-4 border border-slate-200">
       {/* Balances */}
       <div className="grid grid-cols-3 gap-3">
         <BalanceCard label="Vacation" hours={balance.vacation} color="emerald" />
