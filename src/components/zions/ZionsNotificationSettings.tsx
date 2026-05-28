@@ -41,9 +41,9 @@ export function ZionsNotificationSettings() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-1">
-          <SettingsIcon className="h-4 w-4" />
-          <span className="hidden sm:inline">Notifications</span>
+        <Button variant="ghost" size="sm" className="gap-1 h-7 text-xs">
+          <SettingsIcon className="h-3.5 w-3.5" />
+          <span>Settings</span>
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md overflow-y-auto">
