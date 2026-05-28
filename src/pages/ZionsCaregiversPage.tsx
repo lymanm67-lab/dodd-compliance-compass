@@ -235,7 +235,7 @@ export default function ZionsCaregiversPage() {
               <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
             </TabsList>
             <TabsContent value="employees" className="mt-6">
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {SETUP_STEPS.map(({ icon: Icon, title, steps, cta, href }) => (
                   <Card key={title} className="border-emerald-200 bg-white">
                     <CardContent className="p-5 flex flex-col gap-3 h-full">
