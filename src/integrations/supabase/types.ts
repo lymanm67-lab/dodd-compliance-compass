@@ -11946,8 +11946,12 @@ export type Database = {
       zions_hpc_logs: {
         Row: {
           created_at: string
+          direct_care_needs: string[] | null
           id: string
+          individual_medicaid_number: string | null
           individual_name: string
+          isp_span: string | null
+          place_of_service: string | null
           ratio: string | null
           service_date: string
           shift_number: number
@@ -11963,8 +11967,12 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          direct_care_needs?: string[] | null
           id?: string
+          individual_medicaid_number?: string | null
           individual_name: string
+          isp_span?: string | null
+          place_of_service?: string | null
           ratio?: string | null
           service_date: string
           shift_number?: number
@@ -11980,8 +11988,12 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          direct_care_needs?: string[] | null
           id?: string
+          individual_medicaid_number?: string | null
           individual_name?: string
+          isp_span?: string | null
+          place_of_service?: string | null
           ratio?: string | null
           service_date?: string
           shift_number?: number
