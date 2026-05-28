@@ -9,6 +9,10 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import { ShiftNoteDialog } from "@/components/shift-notes/ShiftNoteDialog";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { demoSharedShiftNotes } from "@/data/demoSharedShiftNotes";
+
 
 interface ShiftNote {
   id: string;
@@ -26,14 +30,16 @@ interface ShiftNote {
   supervisor_review_status: string;
   client?: { first_name: string; last_name: string } | null;
 }
-
 export default function ShiftNotesPage() {
-
-  const [notes, setNotes] = useState<ShiftNote[]>([]);
+  const { liveMode } = useLiveMode("livedemo:shift-notes");
+  const [liveNotes, setLiveNotes] = useState<ShiftNote[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingNote, setEditingNote] = useState<ShiftNote | null>(null);
   const [clientFilter, setClientFilter] = useState<string>("all");
+
+  // When Demo is selected, show the shared-care sample dataset; otherwise show real DB rows.
+  const notes: ShiftNote[] = liveMode ? liveNotes : (demoSharedShiftNotes as unknown as ShiftNote[]);
 
   const load = async () => {
     setLoading(true);
@@ -43,9 +49,10 @@ export default function ShiftNotesPage() {
       .order("service_date", { ascending: false })
       .limit(200);
     if (error) toast.error("Failed to load shift notes");
-    else setNotes((data as any) || []);
+    else setLiveNotes((data as any) || []);
     setLoading(false);
   };
+
 
   useEffect(() => { load(); }, []);
 
@@ -76,7 +83,16 @@ export default function ShiftNotesPage() {
 
   return (
     <div className="container max-w-6xl py-8 px-4">
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? (
+          <DemoDataBadge message="Sample shared shift notes from two demo homes — see how multiple caregivers build one continuous record per individual." />
+        ) : (
+          <div />
+        )}
+        <LiveDemoToggle storageKey="livedemo:shift-notes" />
+      </div>
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
             <ClipboardList className="h-7 w-7 text-primary" />
