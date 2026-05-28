@@ -242,7 +242,7 @@ export function ZionsSignOffsForm({
             )}
           </div>
 
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-slate-300">
             Sign-offs are stored locally on this device. To sync to the agency record, an admin must enable the Sign-Off database connector.
           </p>
         </CardContent>
