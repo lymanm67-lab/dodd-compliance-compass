@@ -114,7 +114,7 @@ export default function ZionsCaregiversPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="force-light-theme min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
       <Helmet>
         <title>Zion's Caregivers — Paperless Field Module | FocusOS</title>
         <meta name="description" content="Branded mobile clock-in, HPC, Transportation, and MAR/TAR forms for Zion's Caregivers LLC. Scan paper forms or document directly from any phone." />
