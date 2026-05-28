@@ -6,10 +6,13 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import {
   FileSignature, Save, Camera, Upload, CheckCircle2, X, Image as ImageIcon, Trash2,
+  FilePlus2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+import { ConvertToTemplateDialog } from "./ConvertToTemplateDialog";
+import { FormsLibraryDrawer } from "./FormsLibraryDrawer";
 
 const LS_KEY = "zions_signoffs_v1";
 const SIGNOFF_STICKY = ["signer_name", "initials"] as const;
@@ -74,6 +77,20 @@ export function ZionsSignOffsForm({
   });
   const [scanForPolicy, setScanForPolicy] = useState<PolicyId | null>(null);
 
+  // Upload-to-library state
+  const uploadRef = useRef<HTMLInputElement>(null);
+  const [uploadImage, setUploadImage] = useState<string | null>(null);
+  const [uploadName, setUploadName] = useState<string>("");
+  const [convertOpen, setConvertOpen] = useState(false);
+
+  const handleLibraryUpload = async (file: File) => {
+    const b64 = await fileToBase64(file);
+    setUploadImage(b64);
+    setUploadName(file.name.replace(/\.[^.]+$/, ""));
+    setConvertOpen(true);
+    if (uploadRef.current) uploadRef.current.value = "";
+  };
+
   useEffect(() => {
     if (demo) return;
     try { localStorage.setItem(LS_KEY, JSON.stringify(records)); } catch { /* ignore */ }
@@ -136,6 +153,57 @@ export function ZionsSignOffsForm({
           if (file && scanForPolicy) handleScanFile(file, scanForPolicy);
         }}
       />
+      <input
+        ref={uploadRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) handleLibraryUpload(file);
+        }}
+      />
+
+      {/* Upload any form / log to the Forms Library */}
+      <Card className="border-violet-200 bg-violet-50/40">
+        <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="rounded-lg bg-violet-500/15 p-2 text-violet-700">
+              <FilePlus2 className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="font-semibold text-sm text-slate-900">Upload a form, log, or policy</div>
+              <p className="text-xs text-slate-700 mt-0.5">
+                Snap or upload any paper document. We'll ask if you want to convert it into an
+                editable, fillable form and save it to your <strong>Forms Library</strong> for reuse.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Button
+              type="button"
+              onClick={() => uploadRef.current?.click()}
+              className="bg-violet-600 hover:bg-violet-700 text-white gap-1"
+              size="sm"
+            >
+              <Upload className="h-4 w-4" /> Upload form
+            </Button>
+            <FormsLibraryDrawer />
+          </div>
+        </CardContent>
+      </Card>
+
+      <ConvertToTemplateDialog
+        open={convertOpen}
+        imageBase64={uploadImage}
+        suggestedName={uploadName}
+        onClose={() => setConvertOpen(false)}
+        onSaved={() => {
+          setUploadImage(null);
+          toast.success("Saved to Forms Library — open it from the button above.");
+        }}
+      />
+
 
       <Card className="border-amber-200">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
