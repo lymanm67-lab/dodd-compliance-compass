@@ -1,9 +1,14 @@
-// Local-only roster for the Zion's Caregivers employee portal.
-// Persists employees + clients in the browser (no DB writes).
+// Zion's portal roster — now a thin adapter over the global Employee Records store.
+// Employees are the SAME data the global /employee-records page reads/writes
+// (localStorage key: "employee_records_v1"). Adding someone in the Zion's portal
+// now shows up in Employee Records with full fields, and vice-versa.
+//
+// Clients remain local to the Zion's portal (no global clients store yet).
 
-const EMP_KEY = "zions_portal_employees_v1";
+const EMPLOYEES_STORAGE_KEY = "employee_records_v1";
 const CLI_KEY = "zions_portal_clients_v1";
 
+/** Lightweight shape consumed by the Zion's portal UI. */
 export type PortalEmployee = {
   id: string;
   name: string;
@@ -20,6 +25,21 @@ export type PortalClient = {
   zip_code?: string;
 };
 
+/** Full Employee Record shape (mirrors EmployeeRecordsPage). */
+type EmployeeRecord = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  department: string;
+  position: string;
+  status: "active" | "inactive" | "onboarding" | "terminated";
+  hireDate: string;
+  location: string;
+  manager: string;
+};
+
 function read<T>(key: string): T[] {
   try {
     const raw = localStorage.getItem(key);
@@ -32,21 +52,52 @@ function write<T>(key: string, list: T[]) {
   try { localStorage.setItem(key, JSON.stringify(list)); } catch {}
 }
 
-/* ---------- Employees ---------- */
-export const getEmployees = (): PortalEmployee[] => read<PortalEmployee>(EMP_KEY);
+function readEmployees(): EmployeeRecord[] {
+  return read<EmployeeRecord>(EMPLOYEES_STORAGE_KEY);
+}
+function writeEmployees(list: EmployeeRecord[]) {
+  write(EMPLOYEES_STORAGE_KEY, list);
+}
+
+function toPortal(e: EmployeeRecord): PortalEmployee {
+  const name = `${e.firstName ?? ""} ${e.lastName ?? ""}`.trim();
+  return { id: e.id, name: name || "(unnamed)", role: e.position || undefined };
+}
+
+function splitName(full: string): { firstName: string; lastName: string } {
+  const parts = full.trim().split(/\s+/);
+  if (parts.length === 0) return { firstName: "", lastName: "" };
+  if (parts.length === 1) return { firstName: parts[0], lastName: "" };
+  return { firstName: parts[0], lastName: parts.slice(1).join(" ") };
+}
+
+/* ---------- Employees (shared with global Employee Records) ---------- */
+export const getEmployees = (): PortalEmployee[] => readEmployees().map(toPortal);
 
 export const addEmployee = (name: string, role?: string): PortalEmployee => {
-  const e: PortalEmployee = { id: crypto.randomUUID(), name: name.trim(), role: role?.trim() || undefined };
-  const list = [...getEmployees(), e];
-  write(EMP_KEY, list);
-  return e;
+  const { firstName, lastName } = splitName(name);
+  const rec: EmployeeRecord = {
+    id: `emp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    firstName,
+    lastName,
+    email: "",
+    phone: "",
+    department: "Direct Care",
+    position: role?.trim() || "DSP",
+    status: "active",
+    hireDate: new Date().toISOString().slice(0, 10),
+    location: "",
+    manager: "",
+  };
+  writeEmployees([...readEmployees(), rec]);
+  return toPortal(rec);
 };
 
 export const removeEmployee = (id: string) => {
-  write(EMP_KEY, getEmployees().filter((e) => e.id !== id));
+  writeEmployees(readEmployees().filter((e) => e.id !== id));
 };
 
-/* ---------- Clients ---------- */
+/* ---------- Clients (Zion's portal local-only) ---------- */
 export const getClients = (): PortalClient[] => read<PortalClient>(CLI_KEY);
 
 export const addClient = (c: Omit<PortalClient, "id">): PortalClient => {
