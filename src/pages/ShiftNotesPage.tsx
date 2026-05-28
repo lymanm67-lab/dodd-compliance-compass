@@ -3,7 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ClipboardList, Plus, AlertTriangle, CheckCircle2, Clock, User } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ClipboardList, Plus, AlertTriangle, CheckCircle2, Clock, User, Users } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { ShiftNoteDialog } from "@/components/shift-notes/ShiftNoteDialog";
@@ -27,10 +28,12 @@ interface ShiftNote {
 }
 
 export default function ShiftNotesPage() {
+
   const [notes, setNotes] = useState<ShiftNote[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingNote, setEditingNote] = useState<ShiftNote | null>(null);
+  const [clientFilter, setClientFilter] = useState<string>("all");
 
   const load = async () => {
     setLoading(true);
@@ -38,7 +41,7 @@ export default function ShiftNotesPage() {
       .from("shift_notes")
       .select("*, client:evv_clients(first_name, last_name)")
       .order("service_date", { ascending: false })
-      .limit(100);
+      .limit(200);
     if (error) toast.error("Failed to load shift notes");
     else setNotes((data as any) || []);
     setLoading(false);
@@ -48,6 +51,22 @@ export default function ShiftNotesPage() {
 
   const handleNew = () => { setEditingNote(null); setDialogOpen(true); };
   const handleEdit = (n: ShiftNote) => { setEditingNote(n); setDialogOpen(true); };
+
+  // Build unique individual list for the filter dropdown
+  const individuals = Array.from(
+    new Map(
+      notes
+        .filter((n) => n.client_id && n.client)
+        .map((n) => [n.client_id!, `${n.client!.first_name} ${n.client!.last_name}`])
+    ).entries()
+  );
+
+  const visibleNotes =
+    clientFilter === "all"
+      ? notes
+      : clientFilter === "unassigned"
+      ? notes.filter((n) => !n.client_id)
+      : notes.filter((n) => n.client_id === clientFilter);
 
   const statusColor = (s: string) =>
     s === "approved" ? "bg-emerald-100 text-emerald-800"
@@ -67,10 +86,33 @@ export default function ShiftNotesPage() {
             Document each shift worked with an individual — EVV-ready, DODD-aligned.
           </p>
         </div>
+
         <Button onClick={handleNew} size="lg">
           <Plus className="h-4 w-4 mr-2" /> New Shift Note
         </Button>
       </div>
+
+      {/* Filter by individual / home served */}
+      {individuals.length > 0 && (
+        <div className="flex items-center gap-2 mb-4">
+          <Users className="h-4 w-4 text-muted-foreground" />
+          <span className="text-sm text-muted-foreground">Filter by individual:</span>
+          <Select value={clientFilter} onValueChange={setClientFilter}>
+            <SelectTrigger className="w-[260px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All individuals ({notes.length})</SelectItem>
+              <SelectItem value="unassigned">Unassigned</SelectItem>
+              {individuals.map(([id, name]) => (
+                <SelectItem key={id} value={id}>{name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
+
+
 
       {loading ? (
         <InlineLoadingState message="Loading shift notes…" />
@@ -89,7 +131,8 @@ export default function ShiftNotesPage() {
         </Card>
       ) : (
         <div className="grid gap-3">
-          {notes.map((n) => (
+          {visibleNotes.map((n) => (
+
             <Card
               key={n.id}
               className="cursor-pointer hover:shadow-md transition-shadow"
