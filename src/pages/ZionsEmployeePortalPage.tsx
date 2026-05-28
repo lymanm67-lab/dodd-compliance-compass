@@ -93,8 +93,8 @@ export default function ZionsEmployeePortalPage() {
                 "TB screening — current",
                 "I-9 + W-4 — on file",
               ]}
-              cta="Looks good — go to Clock In"
-              onCta={() => goTo(1)}
+              cta="Looks good — view Today's Schedule"
+              onCta={() => goToId("schedule")}
             />
           )}
 
