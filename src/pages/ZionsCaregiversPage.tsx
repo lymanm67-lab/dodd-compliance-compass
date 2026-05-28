@@ -199,7 +199,7 @@ export default function ZionsCaregiversPage() {
         </Card>
 
         {/* Notifications for Devaner */}
-        <ZionsNotificationsPanel />
+        <ZionsNotificationsPanel demo={isDemoMode} />
 
         {/* Quick links */}
         <div className="flex flex-wrap gap-3">
