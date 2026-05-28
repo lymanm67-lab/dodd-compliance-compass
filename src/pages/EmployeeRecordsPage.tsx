@@ -15,6 +15,16 @@ import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 import { EmployeeActivityPanel } from "@/components/employees/EmployeeActivityPanel";
 import { UploadRosterButton, type ParsedEmployee } from "@/components/employees/UploadRosterButton";
+import { W4ImportButton, type W4ExtractedData } from "@/components/employees/W4ImportButton";
+
+const emptyForm = {
+  firstName: "", lastName: "", email: "", phone: "",
+  department: "", position: "", hireDate: "", location: "",
+  payRate: "", payType: "Hourly", status: "Active", employmentType: "Full-Time",
+  address: "", city: "", state: "", zip: "",
+  ssnMasked: "", filingStatus: "", dependentsAmount: "", extraWithholding: "",
+};
+type FormState = typeof emptyForm;
 
 const EMPLOYEES_STORAGE_KEY = "employee_records_v1";
 
