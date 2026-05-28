@@ -454,6 +454,11 @@ export function EVVClockInOut({
                 </Select>
               </div>
 
+              {selectedClient && (
+                <PriorShiftNotePanel clientId={selectedClient} />
+              )}
+
+
               {/* Verification Method Selection */}
               <div className="space-y-3">
                 <label className="text-sm font-medium">Verification Method</label>
