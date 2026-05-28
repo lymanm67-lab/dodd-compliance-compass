@@ -284,6 +284,7 @@ export function EVVClockInOut({
       setCurrentVisit(data);
       setIsClockedIn(true);
       toast.success(`Successfully clocked in with ${verificationMethod.replace("_", " ")} verification`);
+      window.dispatchEvent(new CustomEvent("focusos:clockEvent", { detail: { kind: "clockIn", source: "evv", clientName: (() => { const c = clients.find(c => c.id === selectedClient); return c ? `${c.first_name} ${c.last_name}` : undefined; })(), service: serviceType } }));
     } catch (error: any) {
       toast.error(error.message || "Failed to clock in");
     } finally {
@@ -326,6 +327,7 @@ export function EVVClockInOut({
       setManualAddress("");
       setTelephonyCode("");
       toast.success(`Successfully clocked out with ${verificationMethod.replace("_", " ")} verification`);
+      window.dispatchEvent(new CustomEvent("focusos:clockEvent", { detail: { kind: "clockOut", source: "evv" } }));
     } catch (error: any) {
       toast.error(error.message || "Failed to clock out");
     } finally {

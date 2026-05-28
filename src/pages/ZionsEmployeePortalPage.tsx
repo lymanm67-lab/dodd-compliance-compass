@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { ZIONS_START_SHIFT_EVT } from "@/lib/zions/activeShift";
+import { notifyZionsEvent, ZIONS_CLOCK_EVT, ZIONS_FORM_EVT } from "@/lib/zions/notifications";
+import { ZionsNotificationBell } from "@/components/zions/ZionsNotificationBell";
+import { ZionsNotificationSettings } from "@/components/zions/ZionsNotificationSettings";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -60,6 +63,39 @@ export default function ZionsEmployeePortalPage() {
     return () => window.removeEventListener(ZIONS_START_SHIFT_EVT, handler);
   }, []);
 
+  // Listen for clock + form events and notify the configured recipients.
+  useEffect(() => {
+    const onClock = (e: Event) => {
+      const d = (e as CustomEvent).detail || {};
+      const kind = d.kind === "clockOut" ? "clockOut" : "clockIn";
+      const title = kind === "clockIn" ? "Staff clocked in" : "Staff clocked out";
+      const parts = [d.source === "evv" ? "EVV visit" : "Quick Clock", d.clientName, d.service]
+        .filter(Boolean);
+      void notifyZionsEvent({
+        kind,
+        title,
+        detail: parts.join(" · "),
+        formTitle: title,
+        individualServed: d.clientName,
+      });
+    };
+    const onForm = (e: Event) => {
+      const d = (e as CustomEvent).detail || {};
+      void notifyZionsEvent({
+        kind: "formSubmit",
+        title: `Form submitted: ${d.formTitle || "Form"}`,
+        detail: d.category,
+        formTitle: d.formTitle,
+      });
+    };
+    window.addEventListener(ZIONS_CLOCK_EVT, onClock);
+    window.addEventListener(ZIONS_FORM_EVT, onForm);
+    return () => {
+      window.removeEventListener(ZIONS_CLOCK_EVT, onClock);
+      window.removeEventListener(ZIONS_FORM_EVT, onForm);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <Helmet>
@@ -91,6 +127,8 @@ export default function ZionsEmployeePortalPage() {
               <span className={`text-xs font-semibold ${!liveMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
             </div>
             {!liveMode && <span className="text-xs text-slate-200 hidden sm:inline">Sample data shown</span>}
+            <ZionsNotificationBell />
+            <ZionsNotificationSettings />
             <FormsLibraryDrawer />
             <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>

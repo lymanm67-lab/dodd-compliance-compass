@@ -75,9 +75,11 @@ export function DemoTimeClock({ onGoTab, demo = false }: { onGoTab?: (t: string)
       };
       setState({ activeStart: null, activeBreakMin: 0, shifts: [newShift, ...state.shifts] });
       toast.success("Clocked out");
+      window.dispatchEvent(new CustomEvent("focusos:clockEvent", { detail: { kind: "clockOut", source: "quick" } }));
     } else {
       setState({ ...state, activeStart: new Date().toISOString(), activeBreakMin: 0 });
       toast.success("Clocked in");
+      window.dispatchEvent(new CustomEvent("focusos:clockEvent", { detail: { kind: "clockIn", source: "quick" } }));
     }
   };
 
