@@ -48,11 +48,30 @@ const statusColors: Record<string, string> = {
 };
 
 export default function EmployeeRecordsPage() {
+  const [liveMode, setLiveMode] = useState(false);
   const [search, setSearch] = useState("");
   const [filterDept, setFilterDept] = useState("all");
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
-  const [employees, setEmployees] = useState<Employee[]>(sampleEmployees);
+  const [liveEmployees, setLiveEmployees] = useState<Employee[]>(() => {
+    try {
+      const raw = localStorage.getItem(EMPLOYEES_STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as Employee[]) : [];
+    } catch { return []; }
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem(EMPLOYEES_STORAGE_KEY, JSON.stringify(liveEmployees)); } catch {}
+  }, [liveEmployees]);
+
+  const employees = liveMode ? liveEmployees : sampleEmployees;
+  const setEmployees = (updater: Employee[] | ((prev: Employee[]) => Employee[])) => {
+    if (!liveMode) {
+      toast.info("Switch to Live mode to save changes");
+      return;
+    }
+    setLiveEmployees(prev => typeof updater === "function" ? (updater as any)(prev) : updater);
+  };
 
   const filtered = employees.filter(e => {
     const matchesSearch = `${e.firstName} ${e.lastName} ${e.email} ${e.position}`.toLowerCase().includes(search.toLowerCase());
