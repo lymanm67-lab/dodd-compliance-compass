@@ -1,4 +1,4 @@
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring } from "remotion";
 import { COLORS, FONTS } from "../theme";
 
 // 8 scenes × 225 frames @ 30fps = 60s
@@ -289,6 +289,7 @@ const Outro = () => {
 
 export const ZionsWalkthrough = () => (
   <>
+    <Audio src={staticFile("audio/zions-narration.mp3")} />
     <Sequence from={0} durationInFrames={SCENE}><Scene1 /></Sequence>
     <Sequence from={SCENE} durationInFrames={SCENE}><Scene2 /></Sequence>
     <Sequence from={SCENE * 2} durationInFrames={SCENE}><Scene3 /></Sequence>
