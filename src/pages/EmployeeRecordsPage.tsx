@@ -99,9 +99,10 @@ export default function EmployeeRecordsPage() {
   };
 
   return (
-    <AppLayout>
+    <>
       {!liveMode && <DemoDataBadge className="mb-4" />}
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
+
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
@@ -304,6 +305,6 @@ export default function EmployeeRecordsPage() {
           </DialogContent>
         </Dialog>
       </div>
-    </AppLayout>
+    </>
   );
 }
