@@ -38,8 +38,10 @@ import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
 import sceneHPC from "@/assets/zions/scene-hpc.jpg";
 import sceneTransport from "@/assets/zions/scene-transport.jpg";
 import sceneMAR from "@/assets/zions/scene-mar.jpg";
+import sceneAddEmployees from "@/assets/zions/scene-add-employees.jpg";
 
 const SCENES: { id: string; label: string; caption: string; image: string }[] = [
+  { id: "employees", label: "Add Employees", caption: "Invite staff, upload CSV roster, connect payroll.", image: sceneAddEmployees },
   { id: "clockin", label: "Clock In On-Site", caption: "GPS-verified shift start from any client home.", image: sceneClockIn },
   { id: "hpc", label: "HPC Daily Log", caption: "Tap tasks, timestamps auto-attach, sign & submit.", image: sceneHPC },
   { id: "transport", label: "Transport Log", caption: "Live mileage capture from pickup to drop-off.", image: sceneTransport },
