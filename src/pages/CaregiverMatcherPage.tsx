@@ -22,6 +22,8 @@ import { geocodeAddress } from "@/lib/geo";
 import { useLiveCaregivers } from "@/hooks/useLiveCaregivers";
 import { Switch } from "@/components/ui/switch";
 import { Link } from "react-router-dom";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 
 const ALL_CERTS: Certification[] = ["CPR", "First Aid", "MUI", "DSP", "Med Admin", "Driver's License", "BLS"];
@@ -34,6 +36,7 @@ function todayISOAt(hour: number, minute = 0): string {
 }
 
 export default function CaregiverMatcherPage() {
+  const { liveMode } = useLiveMode("livedemo:caregiver-matcher");
 
 
   const [mode, setMode] = useState<"demo" | "live">("demo");
@@ -96,7 +99,10 @@ export default function CaregiverMatcherPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:caregiver-matcher" />
+      </div>
       <PageHeader
         title="AI Caregiver Matcher"
         subtitle="Score open shifts against your available caregivers in real time — proximity, certs, availability, performance, and overtime risk."

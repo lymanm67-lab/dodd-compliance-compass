@@ -43,8 +43,11 @@ import { colorMap } from "@/lib/colorMap";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { usePreviewMode } from "@/hooks/usePreviewMode";
 import { PreviewModeBanner } from "@/components/PreviewModeBanner";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 export default function BillingPage() {
+  const { liveMode } = useLiveMode("livedemo:billing");
   const { user, loading } = useAuth();
   const { isDemoMode, enableDemoMode, disableDemoMode } = useDemo();
   const { isPreviewMode } = usePreviewMode();
@@ -60,7 +63,10 @@ export default function BillingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:billing" />
+      </div>
       <main className="container mx-auto px-4 py-8 space-y-8">
         {isPreviewMode && <PreviewModeBanner />}
 

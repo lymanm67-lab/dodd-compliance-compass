@@ -32,6 +32,8 @@ import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { speakText, stopSpeaking } from "@/lib/speechUtils";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 const DEMO_TTS_SCRIPT = `Welcome to the MCO Credentialing Status tracker. This page helps you manage your provider enrollment with all six Ohio Medicaid Managed Care Organizations.
 
@@ -42,6 +44,7 @@ Notice CareSource shows an Expiring Soon warning - this is critical! Recredentia
 The progress bar at the top gives you a quick overview. Click any MCO card to update status, add provider IDs, and track important dates. The CAQH section reminds you to attest your profile every 120 days - a common compliance gap.`;
 
 export default function MCOCredentialingPage() {
+  const { liveMode } = useLiveMode("livedemo:mco-credentialing");
   const { 
     credentials, 
     isLoading, 
@@ -294,7 +297,10 @@ export default function MCOCredentialingPage() {
             
             return (
               <Card key={mco.id} className="relative overflow-hidden">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:mco-credentialing" />
+      </div>
                 <div className={`absolute top-0 left-0 w-1 h-full ${mco.color}`} />
                 
                 <CardHeader className="pb-2">

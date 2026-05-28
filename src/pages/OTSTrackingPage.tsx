@@ -29,6 +29,8 @@ import { OTS_DEMO_INDIVIDUALS, OTS_DEMO_REPORTS } from "@/data/otsDemoData";
 import { OTSDemoContent } from "@/components/ots/OTSDemoContent";
 import { OTSTTSNavigation } from "@/components/ots/OTSTTSNavigation";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 // PPCE Status options per DODD OTS
 const PPCE_OPTIONS = [
@@ -131,6 +133,7 @@ function getCurrentQuarter(): string {
 }
 
 export default function OTSTrackingPage() {
+  const { liveMode } = useLiveMode("livedemo:ots-tracking");
   const { user } = useAuth();
   const { isDemoMode } = useDemo();
   const { toast } = useToast();
@@ -541,7 +544,10 @@ export default function OTSTrackingPage() {
                       if (count === 0) return null;
                       return (
                         <Badge key={opt.value} className={`${opt.color} text-xs`}>
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:ots-tracking" />
+      </div>
                           {opt.label}: {count}
                         </Badge>
                       );

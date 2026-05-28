@@ -13,6 +13,8 @@ import {
   Plus, Eye, Download, Users, History, Shield
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 const DOCUMENTS = [
   { id: "1", title: "DSP Offer Letter — Angela Martinez", template: "Offer Letter", status: "completed", signedBy: "Angela Martinez", signedAt: "Apr 8, 2026 3:42 PM", sentBy: "Sarah Thompson" },
@@ -41,11 +43,15 @@ const AUDIT_LOG = [
 ];
 
 export default function DocumentESignaturesPage() {
+  const { liveMode } = useLiveMode("livedemo:document-esignatures");
   const [activeTab, setActiveTab] = useState("documents");
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:document-esignatures" />
+      </div>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
