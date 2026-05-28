@@ -42,7 +42,7 @@ export function ScheduledVisitPicker({ onPick, hint = "Prefills client, time, an
           if (v) onPick(v);
         }}
       >
-        <SelectTrigger className="h-9 bg-white">
+        <SelectTrigger className="h-9 bg-white text-slate-900 placeholder:text-slate-600 [&>span]:text-slate-700">
           <SelectValue placeholder={`Pick from ${visits.length} scheduled visit${visits.length === 1 ? "" : "s"}…`} />
         </SelectTrigger>
         <SelectContent>
