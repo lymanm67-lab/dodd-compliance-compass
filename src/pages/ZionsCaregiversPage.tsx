@@ -129,14 +129,19 @@ export default function ZionsCaregiversPage() {
               </p>
             </div>
           </div>
-          <Button
-            onClick={toggleDemoMode}
-            variant={isDemoMode ? "default" : "outline"}
-            size="sm"
-            className={isDemoMode ? "bg-amber-500 hover:bg-amber-600 text-white gap-2" : "gap-2 border-slate-300"}
-          >
-            {isDemoMode ? <><FlaskConical className="h-4 w-4" /> Demo Mode — On (click to go Live)</> : <><Radio className="h-4 w-4 text-emerald-600" /> Live Mode — switch to Demo</>}
-          </Button>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 rounded-lg border bg-white px-3 py-2 shadow-sm">
+              <span className={`text-xs font-semibold ${!isDemoMode ? "text-emerald-600" : "text-slate-400"}`}>Live</span>
+              <Switch
+                checked={isDemoMode}
+                onCheckedChange={toggleDemoMode}
+                aria-label="Toggle demo mode"
+                className="data-[state=checked]:bg-amber-500 data-[state=unchecked]:bg-emerald-600 [&>span]:bg-white [&>span]:shadow-md [&>span]:ring-1 [&>span]:ring-slate-300"
+              />
+              <span className={`text-xs font-semibold ${isDemoMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
+            </div>
+            {isDemoMode && <span className="text-xs text-slate-500 hidden sm:inline">Sample data shown</span>}
+          </div>
         </header>
 
         {/* Employee Portal CTA — guided 7-step walkthrough */}
