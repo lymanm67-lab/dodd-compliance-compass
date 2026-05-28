@@ -12239,6 +12239,14 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      get_page_share_by_code: {
+        Args: { _share_code: string }
+        Returns: {
+          current_path: string
+          id: string
+          is_active: boolean
+        }[]
+      }
       get_user_trial: {
         Args: { _user_id: string }
         Returns: {
