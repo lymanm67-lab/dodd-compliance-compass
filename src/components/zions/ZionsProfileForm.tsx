@@ -103,7 +103,7 @@ export function ZionsProfileForm({
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-200"><UserCog className="h-5 w-5 text-indigo-400" /> Caregiver Profile</CardTitle>
+        <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-900"><UserCog className="h-5 w-5 text-indigo-600" /> Caregiver Profile</CardTitle>
         {saved && <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100"><CheckCircle2 className="h-3 w-3 mr-1" />Saved</Badge>}
       </CardHeader>
       <CardContent className="space-y-4">

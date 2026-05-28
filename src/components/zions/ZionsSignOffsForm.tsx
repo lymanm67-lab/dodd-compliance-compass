@@ -224,7 +224,7 @@ export function ZionsSignOffsForm({
             </div>
             <div>
               <div className="font-semibold text-sm text-slate-900">Upload a form, log, or policy</div>
-              <p className="text-xs text-slate-200 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Snap or upload any paper document. We'll ask if you want to convert it into an
                 editable, fillable form and save it to your <strong>Forms Library</strong> for reuse.
               </p>
@@ -258,7 +258,7 @@ export function ZionsSignOffsForm({
 
       <Card className="border-amber-200">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-          <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-200">
+          <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-900">
             <FileSignature className="h-5 w-5 text-amber-500" />
             Forms & Sign-offs
             {allDone && <Badge className="bg-emerald-600 hover:bg-emerald-600">All complete</Badge>}
@@ -267,7 +267,7 @@ export function ZionsSignOffsForm({
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <Label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-200">Full name</Label>
+              <Label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-900">Full name</Label>
               <Input
                 value={signer.signer_name}
                 onChange={e => setSigner(s => ({ ...s, signer_name: e.target.value }))}
@@ -275,7 +275,7 @@ export function ZionsSignOffsForm({
               />
             </div>
             <div>
-              <Label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-200">Initials</Label>
+              <Label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-900">Initials</Label>
               <Input
                 maxLength={5}
                 value={signer.initials}
@@ -322,9 +322,9 @@ export function ZionsSignOffsForm({
                           </Button>
                         )}
                       </div>
-                      <p className="text-xs text-slate-200 mt-1 break-words">{p.body}</p>
+                      <p className="text-xs text-slate-600 mt-1 break-words">{p.body}</p>
                       {done && (
-                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-200">
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600">
                           <Badge variant="secondary" className="font-mono">{done.initials}</Badge>
                           <span>{done.signer_name}</span>
                           <span className="text-slate-500">· {done.signed_date}</span>
