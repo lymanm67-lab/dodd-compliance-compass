@@ -120,8 +120,8 @@ export default function ZionsEmployeePortalPage() {
                 "1:00p–2:30p — M. Smith · Transport to day program",
                 "3:00p–5:00p — R. Jones · HPC + MAR",
               ]}
-              cta="Start documenting — Log Visit"
-              onCta={() => goTo(3)}
+              cta="Ready to start — Clock In"
+              onCta={() => goToId("clock")}
             />
           )}
 
