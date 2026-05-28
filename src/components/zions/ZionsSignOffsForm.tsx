@@ -19,6 +19,56 @@ const SIGNOFF_STICKY = ["signer_name", "initials"] as const;
 
 const POLICIES = [
   {
+    id: "abuse_mui",
+    title: "Abuse, Neglect & MUI/UI reporting (OAC 5123-17-02)",
+    body: "I understand my duty to recognize and immediately report any suspected abuse, neglect, exploitation, misappropriation, or Major/Unusual Incident (MUI/UI) per OAC 5123-17-02, including notifying the agency, county board, and DODD as required.",
+  },
+  {
+    id: "code_of_ethics",
+    title: "Code of Ethics / DSP Code of Conduct",
+    body: "I will uphold the NADSP Code of Ethics and Zion's Caregivers DSP Code of Conduct — promoting dignity, integrity, person-centered support, professional boundaries, and zero tolerance for discrimination or retaliation.",
+  },
+  {
+    id: "mandated_reporter",
+    title: "Mandated Reporter acknowledgment",
+    body: "I acknowledge that I am a mandated reporter under Ohio law and will report any suspected abuse, neglect, or exploitation of children, adults with developmental disabilities, or older adults to the appropriate authority without delay.",
+  },
+  {
+    id: "confidentiality",
+    title: "Confidentiality agreement (individual & family)",
+    body: "I will keep all information about individuals served and their families strictly confidential, share it only on a need-to-know basis for service delivery, and never discuss it on social media, in public, or with unauthorized persons.",
+  },
+  {
+    id: "drug_free",
+    title: "Drug-Free Workplace policy",
+    body: "I agree to remain free from the influence of alcohol, illegal drugs, marijuana, and misused prescription medications while on duty, and to submit to reasonable-suspicion or post-incident testing as agency policy requires.",
+  },
+  {
+    id: "person_centered",
+    title: "Person-Centered Philosophy & Rights of Individuals Served",
+    body: "I will deliver supports that honor each individual's rights, choices, preferences, communication style, and ISP outcomes, and will protect their freedom from coercion, restraint, seclusion, and unnecessary restriction.",
+  },
+  {
+    id: "incident_response",
+    title: "Incident response & emergency procedures",
+    body: "I have reviewed agency emergency procedures (medical, fire, severe weather, missing person, vehicle accident) and will follow the incident response chain — secure safety first, render aid, notify supervisor, document, and file MUI/UI within required timeframes.",
+  },
+  {
+    id: "social_media",
+    title: "Social Media & electronic communications policy",
+    body: "I will not post photos, videos, names, or any identifying information about individuals served, families, or coworkers on social media or messaging apps, and I will keep agency communications on approved channels only.",
+  },
+  {
+    id: "tb_screening",
+    title: "Tuberculosis (TB) screening attestation",
+    body: "I attest that I have completed the required TB screening (PPD, IGRA blood test, or symptom questionnaire as applicable), results were reviewed, and I will notify the agency if I develop active TB symptoms.",
+  },
+  {
+    id: "bci_consent",
+    title: "Background check / BCI consent & disclosure",
+    body: "I consent to Ohio BCI and FBI criminal records checks, database registry checks (Abuser, OIG, SAM, Nurse Aide), and ongoing rap-back monitoring, and I will disclose any new arrests, charges, or convictions within 14 days per OAC 5123-2-02.",
+  },
+  {
     id: "handbook",
     title: "Employee Handbook acknowledgment",
     body: "I acknowledge that I have received, read, and understand the Zion's Caregivers Employee Handbook including conduct, attendance, and dress code expectations.",
@@ -39,6 +89,7 @@ const POLICIES = [
     body: "I agree to follow safe-driving rules, maintain a valid Ohio license & insurance, log every trip in the Transportation Log, and report incidents within 24 hours.",
   },
 ] as const;
+
 
 type PolicyId = typeof POLICIES[number]["id"];
 
@@ -72,9 +123,9 @@ export function ZionsSignOffsForm({
     { signer_name: demo ? "Jamie Davis, DSP" : "", initials: demo ? "JD" : "" },
     defaults,
   ));
-  const [checked, setChecked] = useState<Record<PolicyId, boolean>>({
-    handbook: false, hipaa: false, bbp: false, vehicle: false,
-  });
+  const emptyChecked = () => POLICIES.reduce((acc, p) => { acc[p.id] = false; return acc; }, {} as Record<PolicyId, boolean>);
+  const [checked, setChecked] = useState<Record<PolicyId, boolean>>(emptyChecked);
+
   const [scanForPolicy, setScanForPolicy] = useState<PolicyId | null>(null);
 
   // Upload-to-library state
@@ -131,7 +182,7 @@ export function ZionsSignOffsForm({
       signed_at: now.toISOString(),
     }));
     setRecords(r => [...newOnes, ...r]);
-    setChecked({ handbook: false, hipaa: false, bbp: false, vehicle: false });
+    setChecked(emptyChecked());
     if (!demo) saveFormDefaults(user?.id, "signoff", signer, SIGNOFF_STICKY as any);
     toast.success(`${newOnes.length} sign-off${newOnes.length > 1 ? "s" : ""} recorded.`);
   };
