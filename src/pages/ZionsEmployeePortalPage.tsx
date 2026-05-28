@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import {
   Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
   FileSignature, DollarSign, Building2, ArrowLeft,
-  FileSpreadsheet, Car, Pill,
+  FileSpreadsheet, Car, Pill, MapPin, Camera,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -98,6 +98,34 @@ export default function ZionsEmployeePortalPage() {
           {activeId === "clock" && (
             <div className="space-y-4">
               <SceneHeader image={sceneClockIn} title="Clock In / Out" caption="GPS-verified shift start from any client home." />
+
+              {/* EVV Verification panel */}
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="rounded-lg bg-emerald-500/15 p-2 text-emerald-700">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-emerald-900 text-sm">EVV — Electronic Visit Verification</div>
+                      <p className="text-xs text-emerald-800/80">21st Century Cures Act compliant · GPS + selfie + timestamp</p>
+                    </div>
+                  </div>
+                  <Badge className="bg-emerald-600 hover:bg-emerald-600">Active on every clock-in</Badge>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                    <MapPin className="h-3.5 w-3.5 text-emerald-600" /> GPS pin captured at start & end
+                  </div>
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                    <Camera className="h-3.5 w-3.5 text-emerald-600" /> Selfie verifies caregiver
+                  </div>
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 text-emerald-600" /> Auto-syncs to payroll & billing
+                  </div>
+                </div>
+              </div>
+
               <DemoTimeClock key={liveMode ? "live-clock" : "demo-clock"} demo={!liveMode} />
               <details className="rounded-lg border border-blue-100 bg-blue-50/40 p-3">
                 <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — 6-step walkthrough</summary>
@@ -120,11 +148,11 @@ export default function ZionsEmployeePortalPage() {
             <Tabs value={visitTab} onValueChange={setVisitTab}>
               <TabsList className="grid grid-cols-3 w-full h-auto">
                 <TabsTrigger value="hpc" className="flex-col py-3 gap-1"><FileSpreadsheet className="h-5 w-5 text-blue-600" /><span className="text-xs">HPC Log</span></TabsTrigger>
-                <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
+                <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Mileage / Transport</span></TabsTrigger>
                 <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
               </TabsList>
               <TabsContent value="hpc" className="mt-4"><SceneHeader image={sceneHPC} title="HPC Daily Log" caption="Tap tasks, timestamps auto-attach, sign & submit." /><ZionsHPCLogForm key={liveMode ? "live-hpc" : "demo-hpc"} demo={!liveMode} /></TabsContent>
-              <TabsContent value="transport" className="mt-4"><SceneHeader image={sceneTransport} title="Transportation Log" caption="Live mileage capture from pickup to drop-off." /><ZionsTransportLogForm key={liveMode ? "live-trip" : "demo-trip"} demo={!liveMode} /></TabsContent>
+              <TabsContent value="transport" className="mt-4"><SceneHeader image={sceneTransport} title="Mileage & Transportation Log" caption="Odometer in/out auto-calculates miles for billing & reimbursement." /><ZionsTransportLogForm key={liveMode ? "live-trip" : "demo-trip"} demo={!liveMode} /></TabsContent>
               <TabsContent value="mar" className="mt-4"><SceneHeader image={sceneMAR} title="MAR / TAR" caption="Med-pass with signature — no paper required." /><ZionsMARForm key={liveMode ? "live-mar" : "demo-mar"} demo={!liveMode} /></TabsContent>
             </Tabs>
           )}
