@@ -38,8 +38,10 @@ import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
 import sceneHPC from "@/assets/zions/scene-hpc.jpg";
 import sceneTransport from "@/assets/zions/scene-transport.jpg";
 import sceneMAR from "@/assets/zions/scene-mar.jpg";
+import sceneAddEmployees from "@/assets/zions/scene-add-employees.jpg";
 
 const SCENES: { id: string; label: string; caption: string; image: string }[] = [
+  { id: "employees", label: "Add Employees", caption: "Invite staff, upload CSV roster, connect payroll.", image: sceneAddEmployees },
   { id: "clockin", label: "Clock In On-Site", caption: "GPS-verified shift start from any client home.", image: sceneClockIn },
   { id: "hpc", label: "HPC Daily Log", caption: "Tap tasks, timestamps auto-attach, sign & submit.", image: sceneHPC },
   { id: "transport", label: "Transport Log", caption: "Live mileage capture from pickup to drop-off.", image: sceneTransport },
@@ -159,7 +161,7 @@ export default function ZionsCaregiversPage() {
         </Card>
 
         {/* Scenes strip — AI-generated mockups + jump to live form */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           {SCENES.map((s) => (
             <Card key={s.id} className="overflow-hidden border-blue-200 bg-white hover:border-blue-400 transition-colors flex flex-col">
               <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
