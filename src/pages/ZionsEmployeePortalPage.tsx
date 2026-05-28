@@ -47,6 +47,7 @@ const STEPS: WizardStep[] = [
   { id: "logvisit",  label: "Log Visit",          shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500", description: "HPC daily log, Transportation mileage, MAR/TAR — paperless." },
   { id: "incident",  label: "Incident Reporting", shortLabel: "Incident", icon: AlertTriangle,  color: "text-rose-500",   description: "File MUI or UI reports for anything that happened during your shift." },
   { id: "forms",     label: "Forms & Sign-offs",  shortLabel: "Forms",    icon: FileSignature,  color: "text-amber-500",  description: "Sign outstanding policies and acknowledgments." },
+  { id: "requests",  label: "Requests & Inbox",   shortLabel: "Requests", icon: Inbox,          color: "text-violet-500", description: "Time-off, shift swaps, document uploads, and announcements from admin." },
   { id: "pay",       label: "Pay & Documents",    shortLabel: "Pay",      icon: DollarSign,     color: "text-emerald-600", description: "View pay stubs, time-off balances, and benefits." },
 ];
 
