@@ -114,13 +114,13 @@ export default function ZionsEmployeePortalPage() {
                   <Badge className="bg-emerald-600 hover:bg-emerald-600">Active on every clock-in</Badge>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
-                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2 text-slate-900">
                     <MapPin className="h-3.5 w-3.5 text-emerald-600" /> GPS pin captured at start & end
                   </div>
-                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2 text-slate-900">
                     <Camera className="h-3.5 w-3.5 text-emerald-600" /> Selfie verifies caregiver
                   </div>
-                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2 text-slate-900">
                     <Clock className="h-3.5 w-3.5 text-emerald-600" /> Auto-syncs to payroll & billing
                   </div>
                 </div>
