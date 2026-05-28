@@ -132,7 +132,7 @@ export function ZionsScheduleForm({
         </div>
 
         {/* How to use Today's Schedule */}
-        <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-700">
+        <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-200">
           <div className="flex items-center gap-2 font-semibold text-violet-800 mb-1.5">
             <Info className="h-3.5 w-3.5" /> How to use Today's Schedule
           </div>

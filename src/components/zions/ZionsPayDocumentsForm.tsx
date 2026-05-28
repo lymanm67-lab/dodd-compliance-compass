@@ -295,7 +295,7 @@ export function ZionsPayDocumentsForm({
                     <div className="font-semibold text-sm text-slate-900">
                       {st.period_start} → {st.period_end}
                     </div>
-                    <p className="text-xs text-slate-700">
+                    <p className="text-xs text-slate-200">
                       Paid {st.pay_date} · {st.hours} hrs @ ${st.rate.toFixed(2)}/hr
                     </p>
                     {st.notes && <p className="text-xs text-slate-600 italic mt-1 break-words">{st.notes}</p>}
@@ -310,7 +310,7 @@ export function ZionsPayDocumentsForm({
                     </button>
                   </div>
                 </div>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-slate-700">
+                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-slate-200">
                   <span>Gross <strong className="text-slate-900">${st.gross.toFixed(2)}</strong></span>
                   <span>Taxes <strong className="text-slate-900">${st.taxes.toFixed(2)}</strong></span>
                   <span>Net <strong className="text-slate-900">${st.net.toFixed(2)}</strong></span>
@@ -373,7 +373,7 @@ export function ZionsPayDocumentsForm({
                     <div className="font-semibold text-sm text-slate-900">
                       {p.start_date} → {p.end_date} · {p.hours} hrs
                     </div>
-                    <p className="text-xs text-slate-700">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
+                    <p className="text-xs text-slate-200">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
                     {p.reason && <p className="text-xs text-slate-600 italic mt-1 break-words">{p.reason}</p>}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
