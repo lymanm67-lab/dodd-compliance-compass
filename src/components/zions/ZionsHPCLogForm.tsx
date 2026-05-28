@@ -54,6 +54,7 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     supports_notes: "Personal care, meal prep, community outing per ISP. Individual engaged well, no behavioral incidents.",
     staff_initials: "JD",
     direct_care_needs: ["Hygiene", "Medication Administration daily"] as string[],
+    direct_care_needs_other: "",
     shifts: [
       { time_in: "09:00", time_out: "12:00" },
       { time_in: "13:00", time_out: "15:30" },
@@ -68,8 +69,10 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     supports_notes: "",
     staff_initials: "",
     direct_care_needs: [] as string[],
+    direct_care_needs_other: "",
     shifts: [{ time_in: "", time_out: "" }] as { time_in: string; time_out: string }[],
   });
+
 
   const [saving, setSaving] = useState(false);
   const shiftUnits = useMemo(() => form.shifts.map(s => calcUnits(s.time_in, s.time_out)), [form.shifts]);
