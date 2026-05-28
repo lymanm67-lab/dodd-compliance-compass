@@ -39,7 +39,7 @@ import sceneTransport from "@/assets/zions/scene-transport.jpg";
 import sceneMAR from "@/assets/zions/scene-mar.jpg";
 
 const STEPS: WizardStep[] = [
-  { id: "profile",   label: "Profile & Training", shortLabel: "Profile",  icon: Award,          color: "text-indigo-500", description: "Confirm personal info, certifications, and training status." },
+  { id: "profile",   label: "Caregiver Profile & Training", shortLabel: "Profile",  icon: Award,          color: "text-indigo-500", description: "Confirm this caregiver's personal info, certifications, and training status. (To onboard a brand-new hire, use + New Hire in the Admin toolbar above.)" },
   { id: "schedule",  label: "Today's Schedule",   shortLabel: "Schedule", icon: CalendarDays,   color: "text-violet-500", description: "Who you're serving today, where, and what's authorized." },
   { id: "clock",     label: "Clock In / Out",     shortLabel: "Clock",    icon: Clock,          color: "text-sky-500",    description: "Start every shift. Hours sync to payroll and EVV." },
   { id: "logvisit",  label: "Log Visit",          shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500", description: "HPC daily log, Transportation mileage, MAR/TAR — paperless." },
@@ -104,7 +104,7 @@ export default function ZionsEmployeePortalPage() {
       </Helmet>
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
-        {/* Header */}
+        {/* Header — Row A: Identity + Mode */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-blue-600 text-white p-3"><Building2 className="h-7 w-7" /></div>
@@ -115,10 +115,7 @@ export default function ZionsEmployeePortalPage() {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 justify-end">
-            <Button asChild variant="default" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">
-              <Link to="/employee-records?action=add"><UserPlus className="h-4 w-4 mr-1" /> Add Employee</Link>
-            </Button>
+          <div className="flex items-center gap-2">
             <div className="flex items-center gap-2 rounded-lg border bg-white px-3 py-2 shadow-sm">
               <span className={`text-xs font-semibold ${liveMode ? "text-emerald-600" : "text-slate-400"}`}>Live</span>
               <Switch
@@ -129,11 +126,30 @@ export default function ZionsEmployeePortalPage() {
               />
               <span className={`text-xs font-semibold ${!liveMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
             </div>
-            {!liveMode && <span className="text-xs text-slate-200 hidden sm:inline">Sample data shown</span>}
+            {!liveMode && <span className="text-xs text-slate-500 hidden md:inline">Sample data shown</span>}
+          </div>
+        </div>
+
+        {/* Header — Row B: Admin Toolbar */}
+        <div className="rounded-xl border border-slate-200 bg-white/70 backdrop-blur px-3 py-2 shadow-sm flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 pr-2 border-r border-slate-200 mr-1">
+            <ShieldCheck className="h-3.5 w-3.5 text-slate-500" />
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Admin</span>
+          </div>
+          <Button asChild variant="default" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+            <Link to="/employee-records?action=add" title="Onboard a brand-new caregiver to the agency roster">
+              <UserPlus className="h-4 w-4 mr-1" /> + New Hire
+            </Link>
+          </Button>
+          <FormsLibraryDrawer />
+          {/* Notifications cluster — bell + settings grouped as one control */}
+          <div className="inline-flex items-center rounded-md border border-slate-200 bg-white overflow-hidden">
+            <span className="px-2 text-[11px] font-medium text-slate-500 border-r border-slate-200">Notifications</span>
             <ZionsNotificationBell />
             <ZionsNotificationSettings />
-            <FormsLibraryDrawer />
-            <Button asChild variant="outline" size="sm">
+          </div>
+          <div className="ml-auto">
+            <Button asChild variant="ghost" size="sm" className="text-slate-600">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
           </div>

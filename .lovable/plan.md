@@ -1,47 +1,59 @@
-## Scope
-Edit only `src/pages/ZionsCaregiversPage.tsx` plus 2 small new components. Frontend-only — no schema or business logic changes. Reuses existing `ZionsNotificationSettings`, `ZionsNotificationBell`, and existing routes.
+## Goal
 
-## 1. "Install on Your Phone" card (above the video)
-New section with a single button that triggers the PWA install prompt (captured via `beforeinstallprompt`) with iOS fallback instructions.
-- Card title: "📱 Get the app on your phone"
-- Button: **Install on this Phone**
-  - Android/Chrome: fires saved `deferredPrompt`
-  - iOS Safari: opens a small dialog with "Share → Add to Home Screen" steps + screenshot-style instruction list
-  - Desktop: shows QR code to the current preview URL so staff can scan
-- New file: `src/components/zions/ZionsInstallCard.tsx`
+Fix two related issues on `/agency/zions-caregivers/portal`:
+1. Header is congested (Add Employee, Notifications bell, Notification settings, Forms Library, Back to Zion's all jammed on one row).
+2. "Add Employee" and "Profile & Training" look like overlapping concepts — users can't tell which is for admins (onboarding a new hire) vs. caregivers (today's shift).
 
-## 2. "Notifications for Devaner" card
-New collapsible card that:
-- Explains in plain English: Devaner (+ optional designee) is alerted by **email and in-app** whenever staff clock in, clock out, or submit forms.
-- Embeds the existing `<ZionsNotificationSettings />` (recipient, designee, per-event toggles, channels) inline so setup happens in one place.
-- Adds a "Recent activity log" panel showing the in-app log grouped by **Daily / Weekly / Monthly / Quarterly** review tabs (filters the existing `getZionsLog()` entries — no new storage). Each tab lists timestamped clock/form events with email-sent indicator.
-- New file: `src/components/zions/ZionsNotificationsPanel.tsx`
+## Approach
 
-## 3. Quick-links strip
-A 2-button row under the notifications card:
-- **Reporting Center** → `/report-builder`
-- **Forms Library** → opens the existing `<FormsLibraryDrawer />` trigger
-Rendered as outline buttons with icons.
+Split the header into **two clear zones** and add inline labels so the purpose of each surface is obvious.
 
-## 4. New "Add Employees" tab — inserted BEFORE Clock In/Out
-Update `TabsList` from `grid-cols-4` to `grid-cols-5` and add a new first tab.
+### 1. Restructure the header into two rows
 
-Tab content explains three setup paths with clear step lists + CTA buttons (no new backend):
-- **Add an employee** — short how-to + button → `/employee-records`
-- **Upload employee roster (CSV)** — instructions + button → `/employee-records` (existing import lives there)
-- **Connect payroll** — instructions + button → `/payroll-integrations`
-- **Set up schedule** — instructions + button → `/scheduling`
+**Row A — Context + mode (left/right):**
+- Left: Zion's title, owner, county
+- Right: Live/Demo toggle only
 
-Each path uses a small numbered checklist (1-2-3 style) so it reads like a guide, not a wall of text.
+**Row B — Action toolbar (single right-aligned cluster):**
+- **Caregiver actions** (grouped, labeled "For caregivers"): no buttons here — the wizard below already is the caregiver surface.
+- **Admin actions** (grouped, labeled "Admin"):
+  - `+ New Hire` (renamed from "Add Employee", primary green) → `/employee-records?action=add`
+  - `Forms Library` (icon + label, outline)
+  - `Notifications` (single button that opens a popover combining the bell feed + settings — collapses 2 buttons into 1)
+  - `Back to Zion's` (ghost variant, smaller, de-emphasized)
 
-## Technical notes
-- All new content is presentational; reuses existing components/routes.
-- PWA install: capture `beforeinstallprompt` once at mount in `ZionsInstallCard`; gracefully degrade when not available.
-- Daily/Weekly/Monthly/Quarterly filters: simple date-range filter over `getZionsLog()` (last 1d / 7d / 30d / 90d).
-- Keep current blue/sky palette; use semantic Tailwind tokens for text where the user previously flagged contrast issues.
-- No DB migrations, no edge functions, no new dependencies.
+Result: 5 header controls → 4, visually grouped, with a clear "Admin" mini-label so nothing competes with the wizard.
 
-## Files touched
-- ✏️ `src/pages/ZionsCaregiversPage.tsx` — add new sections, add 5th tab
-- 🆕 `src/components/zions/ZionsInstallCard.tsx`
-- 🆕 `src/components/zions/ZionsNotificationsPanel.tsx`
+### 2. Clarify the wizard step
+
+Under the "Profile & Training" step heading, add a one-line helper:
+> "Editing the caregiver assigned to this shift. To onboard a new hire, use **+ New Hire** above."
+
+Mirror it: at the top of the Employee Records add dialog, add:
+> "Use this to add a brand-new caregiver to the agency roster."
+
+### 3. Rename for clarity
+
+- Header button: "Add Employee" → **"+ New Hire"**
+- Wizard Step 1: "Profile & Training" → **"Caregiver Profile & Training"** (makes it obvious it's about *an existing* caregiver)
+
+### 4. Mobile / narrow viewport
+
+- Action toolbar collapses into a single **"Actions"** dropdown (`MoreHorizontal` icon) containing New Hire, Forms Library, Notifications, Back to Zion's. Live/Demo toggle stays visible.
+
+## Files to edit (frontend only)
+
+- `src/pages/ZionsEmployeePortalPage.tsx` — restructure header into two rows, group admin cluster, rename button, combine notification bell + settings into one popover trigger, add mobile dropdown, add wizard helper line.
+- `src/pages/EmployeeRecordsPage.tsx` — add the "brand-new caregiver" helper line inside the Add dialog header.
+- (Optional) `src/components/zions/ZionsNotificationBell.tsx` / `ZionsNotificationsPanel.tsx` — expose a combined trigger if not already supported; otherwise wrap both in a single popover in the page.
+
+## Out of scope
+
+- No route changes, no business-logic changes, no schema changes.
+- Wizard step order and step IDs stay the same (just the label changes).
+
+## Acceptance
+
+- Header fits on one visual row at ≥1080px without horizontal scroll, and collapses cleanly on mobile.
+- A first-time admin can tell at a glance that "New Hire" creates a roster entry and the wizard below edits the current shift's caregiver.
+- No two buttons sit adjacent without grouping/labeling.
