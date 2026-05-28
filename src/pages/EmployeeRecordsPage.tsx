@@ -154,6 +154,10 @@ export default function EmployeeRecordsPage() {
     <>
       {!liveMode && <DemoDataBadge className="mb-4" />}
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
+        <Button asChild variant="ghost" size="sm" className="-ml-2 w-fit">
+          <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" />Back to Demo</Link>
+        </Button>
+
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
