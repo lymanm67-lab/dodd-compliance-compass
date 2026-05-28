@@ -182,7 +182,7 @@ export function ZionsSignOffsForm({
       signed_at: now.toISOString(),
     }));
     setRecords(r => [...newOnes, ...r]);
-    setChecked({ handbook: false, hipaa: false, bbp: false, vehicle: false });
+    setChecked(emptyChecked());
     if (!demo) saveFormDefaults(user?.id, "signoff", signer, SIGNOFF_STICKY as any);
     toast.success(`${newOnes.length} sign-off${newOnes.length > 1 ? "s" : ""} recorded.`);
   };
