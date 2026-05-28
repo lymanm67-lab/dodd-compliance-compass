@@ -107,10 +107,21 @@ export function ZionsProfileForm({
         {saved && <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100"><CheckCircle2 className="h-3 w-3 mr-1" />Saved</Badge>}
       </CardHeader>
       <CardContent className="space-y-4">
+        {identityLocked && (
+          <div className="rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-2 flex items-center justify-between gap-2 text-xs text-indigo-900">
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="h-3.5 w-3.5" />
+              Identity fields are synced from <strong>Employee Records</strong>.
+            </span>
+            <Link to="/employee-records" className="inline-flex items-center gap-1 text-indigo-700 hover:text-indigo-900 font-medium">
+              Edit in Employee Records <ExternalLink className="h-3 w-3" />
+            </Link>
+          </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div><Label>Full Name</Label><Input maxLength={80} value={form.full_name} onChange={e => set("full_name", e.target.value)} placeholder="First Last" /></div>
+          <div><Label>Full Name</Label><Input maxLength={80} value={form.full_name} onChange={e => set("full_name", e.target.value)} placeholder="First Last" readOnly={identityLocked} className={identityLocked ? "bg-slate-50" : ""} /></div>
           <div><Label>Title / Role</Label>
-            <Select value={form.title} onValueChange={v => set("title", v)}>
+            <Select value={form.title} onValueChange={v => set("title", v)} disabled={identityLocked}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="Direct Support Professional">Direct Support Professional</SelectItem>
@@ -122,8 +133,8 @@ export function ZionsProfileForm({
               </SelectContent>
             </Select>
           </div>
-          <div><Label>Email</Label><Input type="email" maxLength={120} value={form.email} onChange={e => set("email", e.target.value)} /></div>
-          <div><Label>Phone</Label><Input type="tel" maxLength={20} value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="(614) 555-0000" /></div>
+          <div><Label>Email</Label><Input type="email" maxLength={120} value={form.email} onChange={e => set("email", e.target.value)} readOnly={identityLocked} className={identityLocked ? "bg-slate-50" : ""} /></div>
+          <div><Label>Phone</Label><Input type="tel" maxLength={20} value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="(614) 555-0000" readOnly={identityLocked} className={identityLocked ? "bg-slate-50" : ""} /></div>
           <div><Label>Assigned Shift</Label>
             <Select value={form.shift} onValueChange={v => set("shift", v)}>
               <SelectTrigger><SelectValue /></SelectTrigger>

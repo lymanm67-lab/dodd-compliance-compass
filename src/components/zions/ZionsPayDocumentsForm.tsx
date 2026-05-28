@@ -52,8 +52,9 @@ interface DirectDeposit {
 
 export function ZionsPayDocumentsForm({
   demo = false,
+  employee = null,
   onContinue,
-}: { demo?: boolean; onContinue?: () => void }) {
+}: { demo?: boolean; employee?: import("@/hooks/useAgencyEmployees").AgencyEmployee | null; onContinue?: () => void }) {
   // -------- Pay stubs --------
   const [stubs, setStubs] = useState<PayStub[]>(() => {
     if (demo) return demoStubs();
