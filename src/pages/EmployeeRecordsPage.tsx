@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -14,6 +15,8 @@ import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { EmployeeActivityPanel } from "@/components/employees/EmployeeActivityPanel";
 import { UploadRosterButton, type ParsedEmployee } from "@/components/employees/UploadRosterButton";
+
+const EMPLOYEES_STORAGE_KEY = "employee_records_v1";
 
 interface Employee {
   id: string;
@@ -45,11 +48,30 @@ const statusColors: Record<string, string> = {
 };
 
 export default function EmployeeRecordsPage() {
+  const [liveMode, setLiveMode] = useState(false);
   const [search, setSearch] = useState("");
   const [filterDept, setFilterDept] = useState("all");
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
-  const [employees, setEmployees] = useState<Employee[]>(sampleEmployees);
+  const [liveEmployees, setLiveEmployees] = useState<Employee[]>(() => {
+    try {
+      const raw = localStorage.getItem(EMPLOYEES_STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as Employee[]) : [];
+    } catch { return []; }
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem(EMPLOYEES_STORAGE_KEY, JSON.stringify(liveEmployees)); } catch {}
+  }, [liveEmployees]);
+
+  const employees = liveMode ? liveEmployees : sampleEmployees;
+  const setEmployees = (updater: Employee[] | ((prev: Employee[]) => Employee[])) => {
+    if (!liveMode) {
+      toast.info("Switch to Live mode to save changes");
+      return;
+    }
+    setLiveEmployees(prev => typeof updater === "function" ? (updater as any)(prev) : updater);
+  };
 
   const filtered = employees.filter(e => {
     const matchesSearch = `${e.firstName} ${e.lastName} ${e.email} ${e.position}`.toLowerCase().includes(search.toLowerCase());
@@ -78,7 +100,7 @@ export default function EmployeeRecordsPage() {
 
   return (
     <AppLayout>
-      <DemoDataBadge className="mb-4" />
+      {!liveMode && <DemoDataBadge className="mb-4" />}
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -88,8 +110,17 @@ export default function EmployeeRecordsPage() {
             </h1>
             <p className="text-muted-foreground mt-1">Centralized employee profiles, job history & document management</p>
           </div>
-          <div className="flex gap-2">
-          <UploadRosterButton onImport={handleImport} />
+          <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5">
+              <span className={`text-xs font-medium ${liveMode ? "text-emerald-500" : "text-muted-foreground"}`}>Live</span>
+              <Switch
+                checked={!liveMode}
+                onCheckedChange={(checked) => setLiveMode(!checked)}
+                aria-label="Toggle demo data"
+              />
+              <span className={`text-xs font-medium ${!liveMode ? "text-amber-500" : "text-muted-foreground"}`}>Demo</span>
+            </div>
+            <UploadRosterButton onImport={handleImport} />
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
               <Button><Plus className="h-4 w-4 mr-2" />Add Employee Record</Button>
