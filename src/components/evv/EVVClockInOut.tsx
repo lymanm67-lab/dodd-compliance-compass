@@ -12,6 +12,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { geocodeAddress, haversineMeters } from "@/lib/geo";
+import { ScheduledVisitPicker } from "@/components/zions/ScheduledVisitPicker";
+import type { ScheduledVisit } from "@/lib/zions/schedule";
 
 const GEOFENCE_RADIUS_M = 150; // meters — flagged but not blocked beyond this
 
