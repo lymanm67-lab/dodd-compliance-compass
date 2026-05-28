@@ -77,22 +77,22 @@ export function ZionsRequestsHub({ demo = true, onContinue, onJumpToIncident, on
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto">
-          <TabsTrigger value="pto" className="flex-col py-3 gap-1">
+        <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto bg-white border border-slate-200">
+          <TabsTrigger value="pto" className="flex-col py-3 gap-1 text-slate-700 data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-800">
             <CalendarOff className="h-5 w-5 text-emerald-600" />
-            <span className="text-xs">Time Off</span>
+            <span className="text-xs font-medium">Time Off</span>
           </TabsTrigger>
-          <TabsTrigger value="swap" className="flex-col py-3 gap-1">
+          <TabsTrigger value="swap" className="flex-col py-3 gap-1 text-slate-700 data-[state=active]:bg-indigo-50 data-[state=active]:text-indigo-800">
             <Repeat className="h-5 w-5 text-indigo-600" />
-            <span className="text-xs">Shift Swap</span>
+            <span className="text-xs font-medium">Shift Swap</span>
           </TabsTrigger>
-          <TabsTrigger value="docs" className="flex-col py-3 gap-1">
+          <TabsTrigger value="docs" className="flex-col py-3 gap-1 text-slate-700 data-[state=active]:bg-amber-50 data-[state=active]:text-amber-800">
             <FileUp className="h-5 w-5 text-amber-600" />
-            <span className="text-xs">Documents</span>
+            <span className="text-xs font-medium">Documents</span>
           </TabsTrigger>
-          <TabsTrigger value="inbox" className="flex-col py-3 gap-1">
+          <TabsTrigger value="inbox" className="flex-col py-3 gap-1 text-slate-700 data-[state=active]:bg-violet-50 data-[state=active]:text-violet-800">
             <Megaphone className="h-5 w-5 text-violet-600" />
-            <span className="text-xs">Inbox</span>
+            <span className="text-xs font-medium">Inbox</span>
           </TabsTrigger>
         </TabsList>
 
