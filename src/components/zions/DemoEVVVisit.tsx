@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, CheckCircle2, Clock, User, Stethoscope, Navigation, FileText, Sparkles } from "lucide-react";
+import { MapPin, CheckCircle2, Clock, User, Stethoscope, Navigation, FileText, Sparkles, MessageSquare, ShieldCheck } from "lucide-react";
 
 type Step = "select" | "clockedIn" | "clockedOut";
 
