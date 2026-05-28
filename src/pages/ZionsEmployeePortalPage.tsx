@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { ZIONS_START_SHIFT_EVT } from "@/lib/zions/activeShift";
 import { notifyZionsEvent, ZIONS_CLOCK_EVT, ZIONS_FORM_EVT } from "@/lib/zions/notifications";
 import { ZionsNotificationBell } from "@/components/zions/ZionsNotificationBell";
-import { ZionsNotificationSettings } from "@/components/zions/ZionsNotificationSettings";
+import { ZionsEmployeePicker } from "@/components/zions/ZionsEmployeePicker";
+import { useZionsActiveEmployee } from "@/hooks/useZionsActiveEmployee";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -52,6 +53,7 @@ export default function ZionsEmployeePortalPage() {
   const [activeId, setActiveId] = useState("profile");
   const [visitTab, setVisitTab] = useState("hpc");
   const [liveMode, setLiveMode] = useState(false);
+  const { employee, allEmployees, setEmployeeId, isDemo } = useZionsActiveEmployee({ live: liveMode });
   const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
   const goTo = (i: number) => setActiveId(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
   const goToId = (id: string) => { const i = STEPS.findIndex(s => s.id === id); if (i >= 0) goTo(i); };
@@ -142,18 +144,22 @@ export default function ZionsEmployeePortalPage() {
             </Link>
           </Button>
           <FormsLibraryDrawer />
-          {/* Notifications cluster — bell + settings grouped as one control */}
-          <div className="inline-flex items-center rounded-md border border-slate-200 bg-white overflow-hidden">
-            <span className="px-2 text-[11px] font-medium text-slate-500 border-r border-slate-200">Notifications</span>
-            <ZionsNotificationBell />
-            <ZionsNotificationSettings />
-          </div>
+          <ZionsNotificationBell />
           <div className="ml-auto">
             <Button asChild variant="ghost" size="sm" className="text-slate-600">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
           </div>
         </div>
+
+        {/* Employee Picker — drives auto-populate across wizard steps */}
+        <ZionsEmployeePicker
+          employee={employee}
+          allEmployees={allEmployees}
+          onChange={setEmployeeId}
+          isDemo={isDemo}
+        />
+
 
         {/* Wizard */}
         <ESSWizardChrome
@@ -166,8 +172,9 @@ export default function ZionsEmployeePortalPage() {
           {/* Profile */}
           {activeId === "profile" && (
             <ZionsProfileForm
-              key={liveMode ? "live-profile" : "demo-profile"}
+              key={`${liveMode ? "live" : "demo"}-profile-${employee?.id ?? "none"}`}
               demo={!liveMode}
+              employee={employee}
               onContinue={() => goToId("schedule")}
             />
           )}
@@ -291,8 +298,9 @@ export default function ZionsEmployeePortalPage() {
           {/* Pay */}
           {activeId === "pay" && (
             <ZionsPayDocumentsForm
-              key={liveMode ? "live-pay" : "demo-pay"}
+              key={`${liveMode ? "live" : "demo"}-pay-${employee?.id ?? "none"}`}
               demo={!liveMode}
+              employee={employee}
               onContinue={() => goToId("profile")}
             />
           )}
