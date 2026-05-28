@@ -324,6 +324,40 @@ export function EVVClockInOut({ clientsOverride }: { clientsOverride?: Client[] 
 
   const selectedClientData = clients.find(c => c.id === selectedClient);
 
+  const handlePickScheduled = (v: ScheduledVisit) => {
+    // Match scheduled client (free-text name) to a roster client (case-insensitive)
+    const target = (v.clientName || "").trim().toLowerCase();
+    const match = clients.find((c) => {
+      const full = `${c.first_name} ${c.last_name}`.trim().toLowerCase();
+      return full === target || full.includes(target) || target.includes(full);
+    });
+
+    if (match) {
+      setSelectedClient(match.id);
+      if (match.address) {
+        setManualAddress(`${match.address}, ${match.city || ""}, ${match.state || ""} ${match.zip_code || ""}`.trim());
+      } else if (v.address) {
+        setManualAddress(v.address);
+      }
+    } else if (v.address) {
+      setManualAddress(v.address);
+    }
+
+    // Match service if it's in our list, otherwise leave for the DSP to confirm
+    const svcMatch = serviceTypes.find(
+      (s) => s.toLowerCase() === v.service.toLowerCase() || s.toLowerCase().includes(v.service.toLowerCase())
+    );
+    if (svcMatch) setServiceType(svcMatch);
+
+    if (match && svcMatch) {
+      toast.success(`Loaded ${v.clientName} · ${svcMatch}`);
+    } else if (!match) {
+      toast.warning(`"${v.clientName}" isn't in your EVV client roster yet — add them with "Add client".`);
+    } else {
+      toast.message("Scheduled visit loaded — confirm the service type.");
+    }
+  };
+
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <Card>
