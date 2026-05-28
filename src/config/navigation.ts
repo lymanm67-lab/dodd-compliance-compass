@@ -71,6 +71,8 @@ export interface NavItem {
   iconColor?: string;
   tier?: FeatureTier;
   group?: string;
+  /** When true, only render for Zion's Caregivers LLC users (see useIsZionsAgency). */
+  requiresZions?: boolean;
 }
 
 export interface NavCategory {
@@ -81,6 +83,8 @@ export interface NavCategory {
   items?: NavItem[];
   phase?: string;
   adminOnly?: boolean;
+  /** When true, only render for Zion's Caregivers LLC users. */
+  requiresZions?: boolean;
 }
 
 // Flow: My Pathway → Get Started → Command Center → Focus Mode → Learn & Grow → Operations → Succession → Settings
@@ -144,6 +148,14 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-yellow-400",
     phase: "Learn",
   },
+  {
+    label: "Zion's Caregivers (Demo)",
+    href: "/agency/zions-caregivers",
+    icon: PlayCircle,
+    iconColor: "text-blue-400",
+    phase: "Learn",
+    requiresZions: true,
+  },
   // ── SUSTAIN ────────────────────────────────────────
   {
     label: "Operations",
@@ -157,6 +169,7 @@ export const navCategories: NavCategory[] = [
       { href: "/evv", label: "1.3 EVV Visit Verification", icon: ClipboardCheck, iconColor: "text-emerald-500", group: "Forms" },
       { href: "/staff-onboarding", label: "1.4 Staff Onboarding", icon: UserPlus, iconColor: "text-violet-500", group: "Forms" },
       { href: "/certifications", label: "1.5 Certifications", icon: Award, iconColor: "text-yellow-600", group: "Forms" },
+      { href: "/agency/zions-caregivers", label: "1.6 Zion's Forms", icon: FileSignature, iconColor: "text-blue-500", group: "Forms", requiresZions: true },
       
 
       // 2. Compliance — regulatory foundation

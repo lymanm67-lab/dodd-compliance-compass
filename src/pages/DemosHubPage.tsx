@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Helmet } from "react-helmet-async";
+import { useIsZionsAgency } from "@/lib/zions/useIsZionsAgency";
 
 import dayCover from "@/assets/day-life/sarah-01-morning.jpg";
 import tourCover from "@/assets/focusos-tour/sarah-02-dashboard.jpg";
@@ -121,6 +122,24 @@ const DEMOS = [
 ];
 
 export default function DemosHubPage() {
+  const isZions = useIsZionsAgency();
+  const demos = isZions
+    ? [
+        ...DEMOS,
+        {
+          id: "zions-caregivers",
+          title: "Zion's Caregivers — Branded Module",
+          subtitle: "Agency-specific demo · clock in/out + paper-free forms",
+          description:
+            "Devaner Hamler's branded staff training module: animated clock-in walkthrough, digital HPC log, transportation log, MAR sheet, and camera scan of paper forms.",
+          href: "/agency/zions-caregivers",
+          cover: dayCover,
+          Icon: HeartHandshake,
+          accent: "#1e3a8a",
+          audience: "For Zion's Caregivers LLC",
+        },
+      ]
+    : DEMOS;
   return (
     <>
       <Helmet>
@@ -143,7 +162,7 @@ export default function DemosHubPage() {
           </div>
 
           <div className="grid gap-6 md:gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {DEMOS.map((demo, i) => (
+            {demos.map((demo, i) => (
               <motion.div
                 key={demo.id}
                 initial={{ opacity: 0, y: 30 }}
