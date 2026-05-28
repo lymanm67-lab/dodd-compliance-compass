@@ -199,6 +199,7 @@ const CATEGORY_FORM_MAPPING: Record<string, { category: "hiring" | "performance"
 const PAGE_INTRO_TTS = `Welcome to the HR Hub, your comprehensive resource for human resources best practices in developmental disabilities services. This section covers everything from background checks and recruiting, to workplace investigations and proper documentation. Each topic includes real-world scenarios where you can practice decision-making, plus expert guidance from Dr. Lyman Montgomery's twenty-five years of employee relations experience. Select a category to explore topics, or try an interactive scenario to test your HR knowledge.`;
 
 export default function HRHubPage() {
+  const { liveMode, setLiveMode } = useLiveMode("livedemo:hr-hub");
   const [activeTab, setActiveTab] = useState("hiring");
   const [resourceTab, setResourceTab] = useState("topics");
   const [qrSearch, setQrSearch] = useState("");
@@ -397,8 +398,10 @@ export default function HRHubPage() {
     
     return (
       <div className="space-y-6">
-      <DemoDataBadge className="mb-4" />
-        {/* Category Header Card with Gradient */}
+      <div className="flex justify-end">
+        <LiveDemoToggle storageKey="livedemo:hr-hub" value={liveMode} onChange={setLiveMode} />
+      </div>
+      {!liveMode && <DemoDataBadge className="mb-4" />}
         <Card className={cn(
           "border-l-4 overflow-hidden",
           category.borderColor
