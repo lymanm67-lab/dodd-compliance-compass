@@ -13,10 +13,21 @@ import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
 interface Med { medication: string; time_of_day: string; purpose: string; side_effects: string; }
 
-export function ZionsMARForm() {
+export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
   const { user } = useAuth();
   const today = new Date();
-  const [form, setForm] = useState({
+  const [form, setForm] = useState(() => demo ? {
+    individual_name: ZIONS_AGENCY.individuals[0].name,
+    dob: "1995-06-14",
+    gender: "M",
+    diagnosis: "Autism Spectrum Disorder; Mild Intellectual Disability",
+    allergies: "Penicillin, peanuts",
+    physician_name: "Dr. Sarah Chen, MD",
+    physician_phone: "(614) 555-0182",
+    diet: "Regular, no nuts. Encourage hydration.",
+    month: today.getMonth() + 1,
+    year: today.getFullYear(),
+  } : {
     individual_name: ZIONS_AGENCY.individuals[0].name,
     dob: "",
     gender: "",
@@ -28,7 +39,11 @@ export function ZionsMARForm() {
     month: today.getMonth() + 1,
     year: today.getFullYear(),
   });
-  const [meds, setMeds] = useState<Med[]>([{ medication: "", time_of_day: "", purpose: "", side_effects: "" }]);
+  const [meds, setMeds] = useState<Med[]>(() => demo ? [
+    { medication: "Risperidone 1mg", time_of_day: "8 AM, 8 PM", purpose: "Behavioral regulation", side_effects: "Drowsiness, weight gain" },
+    { medication: "Melatonin 5mg", time_of_day: "9 PM", purpose: "Sleep support", side_effects: "Vivid dreams" },
+    { medication: "Multivitamin", time_of_day: "8 AM", purpose: "Nutritional support", side_effects: "None reported" },
+  ] : [{ medication: "", time_of_day: "", purpose: "", side_effects: "" }]);
   const [saving, setSaving] = useState(false);
 
   const onScan = (p: any) => {
