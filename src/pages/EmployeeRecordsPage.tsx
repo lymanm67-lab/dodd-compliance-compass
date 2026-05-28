@@ -150,6 +150,41 @@ export default function EmployeeRecordsPage() {
                   <div><Label>Hire Date</Label><Input type="date" /></div>
                   <div><Label>Location</Label><Input placeholder="Office location" /></div>
                 </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div><Label>Pay Rate</Label><Input type="number" step="0.01" placeholder="e.g. 18.50" /></div>
+                  <div><Label>Pay Type</Label>
+                    <Select defaultValue="Hourly">
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Hourly">Hourly</SelectItem>
+                        <SelectItem value="Salary">Salary</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div><Label>Status</Label>
+                    <Select defaultValue="Active">
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Active">Active</SelectItem>
+                        <SelectItem value="On Leave">On Leave</SelectItem>
+                        <SelectItem value="Terminated">Terminated</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div><Label>Employment Type</Label>
+                    <Select defaultValue="Full-Time">
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Full-Time">Full-Time</SelectItem>
+                        <SelectItem value="Part-Time">Part-Time</SelectItem>
+                        <SelectItem value="Contractor">Contractor</SelectItem>
+                        <SelectItem value="PRN">PRN</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
                 <Button onClick={() => { setShowAddDialog(false); toast.success("Employee added successfully"); }}>Save Employee</Button>
               </div>
             </DialogContent>
