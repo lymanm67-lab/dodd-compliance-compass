@@ -219,7 +219,7 @@ function PTOTab({ demo }: { demo: boolean }) {
           <Card key={r.id} className="border-slate-200">
             <CardContent className="p-3 flex items-center justify-between gap-2 flex-wrap">
               <div>
-                <div className="font-medium text-sm capitalize text-slate-100">{r.type.replace("_", " ")} · {r.hours}h</div>
+                <div className="font-medium text-sm capitalize text-slate-900">{r.type.replace("_", " ")} · {r.hours}h</div>
                 <div className="text-xs text-slate-600">{r.start} → {r.end}{r.reason ? ` · ${r.reason}` : ""}</div>
               </div>
               <StatusPill status={r.status} />
@@ -412,7 +412,7 @@ function DocsTab({ demo }: { demo: boolean }) {
               <div className="flex items-center gap-3 min-w-0">
                 <div className="rounded-lg bg-amber-100 p-2"><FileText className="h-4 w-4 text-amber-700" /></div>
                 <div className="min-w-0">
-                  <div className="font-medium text-sm capitalize text-slate-100">{d.name}</div>
+                  <div className="font-medium text-sm capitalize text-slate-900">{d.name}</div>
                   <div className="text-xs text-slate-600">Expires {d.expires}</div>
                 </div>
               </div>
