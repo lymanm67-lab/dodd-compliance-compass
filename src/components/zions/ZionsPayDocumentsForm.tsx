@@ -328,13 +328,13 @@ export function ZionsPayDocumentsForm({
               <div key={st.id} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <div className="min-w-0">
-                    <div className="font-semibold text-sm text-slate-900">
+                    <div className="font-semibold text-sm text-foreground">
                       {st.period_start} → {st.period_end}
                     </div>
-                    <p className="text-xs text-slate-700">
+                    <p className="text-xs text-foreground">
                       Paid {st.pay_date} · {st.hours} hrs @ ${st.rate.toFixed(2)}/hr
                     </p>
-                    {st.notes && <p className="text-xs text-slate-600 italic mt-1 break-words">{st.notes}</p>}
+                    {st.notes && <p className="text-xs text-muted-foreground italic mt-1 break-words">{st.notes}</p>}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <Badge className="bg-emerald-600 hover:bg-emerald-600">Net ${st.net.toFixed(2)}</Badge>
