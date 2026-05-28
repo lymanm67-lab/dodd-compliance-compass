@@ -1,8 +1,6 @@
 // Role-specific cinematic demo step packs. Each role gets 10 chapters with
-// narration, route deep-links, and Ohio/federal policy citations. Step images
-// are intentionally shared from the existing /day-life cinematic library to
-// keep this addition tightly-scoped — generate a unique 10-image set per role
-// in a follow-up iteration if needed.
+// narration, route deep-links, Ohio/federal policy citations, and a unique
+// AI-generated scene image per step.
 import nmtCover from "@/assets/role-demos/nmt-driver-cover.jpg";
 import dspCover from "@/assets/role-demos/dsp-cover.jpg";
 import qidpCover from "@/assets/role-demos/qidp-cover.jpg";
@@ -10,30 +8,90 @@ import qaCover from "@/assets/role-demos/qa-cover.jpg";
 import schedulerCover from "@/assets/role-demos/scheduler-cover.jpg";
 import billingCover from "@/assets/role-demos/billing-cover.jpg";
 
-import shared1 from "@/assets/day-life/sarah-01-morning.jpg";
-import shared2 from "@/assets/day-life/sarah-02-staffing.jpg";
-import shared3 from "@/assets/day-life/sarah-03-training.jpg";
-import shared4 from "@/assets/day-life/sarah-04-incident.jpg";
-import shared5 from "@/assets/day-life/sarah-05-careplan.jpg";
-import shared6 from "@/assets/day-life/sarah-06-billing.jpg";
-import shared7 from "@/assets/day-life/sarah-07-hiring.jpg";
-import shared8 from "@/assets/day-life/sarah-08-financials.jpg";
-import shared9 from "@/assets/day-life/sarah-09-audit.jpg";
-import shared10 from "@/assets/day-life/sarah-10-endday.jpg";
+// NMT
+import nmt02 from "@/assets/role-demos/nmt-02-route.jpg";
+import nmt03 from "@/assets/role-demos/nmt-03-clockin.jpg";
+import nmt04 from "@/assets/role-demos/nmt-04-pickup.jpg";
+import nmt05 from "@/assets/role-demos/nmt-05-incident.jpg";
+import nmt06 from "@/assets/role-demos/nmt-06-handoff.jpg";
+import nmt07 from "@/assets/role-demos/nmt-07-fuel.jpg";
+import nmt08 from "@/assets/role-demos/nmt-08-afternoon.jpg";
+import nmt09 from "@/assets/role-demos/nmt-09-posttrip.jpg";
+import nmt10 from "@/assets/role-demos/nmt-10-endshift.jpg";
+
+// DSP
+import dsp02 from "@/assets/role-demos/dsp-02-handoff.jpg";
+import dsp03 from "@/assets/role-demos/dsp-03-meds.jpg";
+import dsp04 from "@/assets/role-demos/dsp-04-isp.jpg";
+import dsp05 from "@/assets/role-demos/dsp-05-community.jpg";
+import dsp06 from "@/assets/role-demos/dsp-06-incident.jpg";
+import dsp07 from "@/assets/role-demos/dsp-07-activity.jpg";
+import dsp08 from "@/assets/role-demos/dsp-08-training.jpg";
+import dsp09 from "@/assets/role-demos/dsp-09-endnotes.jpg";
+import dsp10 from "@/assets/role-demos/dsp-10-clockout.jpg";
+
+// QIDP
+import qidp02 from "@/assets/role-demos/qidp-02-ui.jpg";
+import qidp03 from "@/assets/role-demos/qidp-03-isp.jpg";
+import qidp04 from "@/assets/role-demos/qidp-04-team.jpg";
+import qidp05 from "@/assets/role-demos/qidp-05-county.jpg";
+import qidp06 from "@/assets/role-demos/qidp-06-medicaid.jpg";
+import qidp07 from "@/assets/role-demos/qidp-07-supervision.jpg";
+import qidp08 from "@/assets/role-demos/qidp-08-outcomes.jpg";
+import qidp09 from "@/assets/role-demos/qidp-09-audit.jpg";
+import qidp10 from "@/assets/role-demos/qidp-10-endday.jpg";
+
+// QA
+import qa02 from "@/assets/role-demos/qa-02-mui.jpg";
+import qa03 from "@/assets/role-demos/qa-03-training.jpg";
+import qa04 from "@/assets/role-demos/qa-04-records.jpg";
+import qa05 from "@/assets/role-demos/qa-05-evv.jpg";
+import qa06 from "@/assets/role-demos/qa-06-regulatory.jpg";
+import qa07 from "@/assets/role-demos/qa-07-cap.jpg";
+import qa08 from "@/assets/role-demos/qa-08-policy.jpg";
+import qa09 from "@/assets/role-demos/qa-09-mock.jpg";
+import qa10 from "@/assets/role-demos/qa-10-endday.jpg";
+
+// Scheduler
+import sched02 from "@/assets/role-demos/sched-02-callout.jpg";
+import sched03 from "@/assets/role-demos/sched-03-confirm.jpg";
+import sched04 from "@/assets/role-demos/sched-04-evv.jpg";
+import sched05 from "@/assets/role-demos/sched-05-route.jpg";
+import sched06 from "@/assets/role-demos/sched-06-overtime.jpg";
+import sched07 from "@/assets/role-demos/sched-07-newclient.jpg";
+import sched08 from "@/assets/role-demos/sched-08-trades.jpg";
+import sched09 from "@/assets/role-demos/sched-09-nextweek.jpg";
+import sched10 from "@/assets/role-demos/sched-10-endday.jpg";
+
+// Billing
+import bill02 from "@/assets/role-demos/bill-02-evvpull.jpg";
+import bill03 from "@/assets/role-demos/bill-03-priorauth.jpg";
+import bill04 from "@/assets/role-demos/bill-04-denial.jpg";
+import bill05 from "@/assets/role-demos/bill-05-837p.jpg";
+import bill06 from "@/assets/role-demos/bill-06-remit.jpg";
+import bill07 from "@/assets/role-demos/bill-07-appeals.jpg";
+import bill08 from "@/assets/role-demos/bill-08-mco.jpg";
+import bill09 from "@/assets/role-demos/bill-09-payroll.jpg";
+import bill10 from "@/assets/role-demos/bill-10-endday.jpg";
 
 import type { DemoStep, PolicyRef } from "./dayInTheLifeSteps";
 
-const SHARED = [shared1, shared2, shared3, shared4, shared5, shared6, shared7, shared8, shared9, shared10];
+const NMT_IMAGES = [nmtCover, nmt02, nmt03, nmt04, nmt05, nmt06, nmt07, nmt08, nmt09, nmt10];
+const DSP_IMAGES = [dspCover, dsp02, dsp03, dsp04, dsp05, dsp06, dsp07, dsp08, dsp09, dsp10];
+const QIDP_IMAGES = [qidpCover, qidp02, qidp03, qidp04, qidp05, qidp06, qidp07, qidp08, qidp09, qidp10];
+const QA_IMAGES = [qaCover, qa02, qa03, qa04, qa05, qa06, qa07, qa08, qa09, qa10];
+const SCHED_IMAGES = [schedulerCover, sched02, sched03, sched04, sched05, sched06, sched07, sched08, sched09, sched10];
+const BILL_IMAGES = [billingCover, bill02, bill03, bill04, bill05, bill06, bill07, bill08, bill09, bill10];
 
 const ACCENTS = [
   "#f97316", "#3b82f6", "#10b981", "#ef4444", "#a855f7",
   "#22c55e", "#06b6d4", "#eab308", "#6366f1", "#ec4899",
 ];
 
-function withImagesAndAccents(steps: Omit<DemoStep, "image" | "accent">[], cover: string): DemoStep[] {
+function withImagesAndAccents(steps: Omit<DemoStep, "image" | "accent">[], images: string[]): DemoStep[] {
   return steps.map((s, i) => ({
     ...s,
-    image: i === 0 ? cover : SHARED[i],
+    image: images[i] ?? images[0],
     accent: ACCENTS[i % ACCENTS.length],
   }));
 }
