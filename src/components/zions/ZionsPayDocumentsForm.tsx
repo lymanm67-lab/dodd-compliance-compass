@@ -403,7 +403,7 @@ export function ZionsPayDocumentsForm({
               <p className="text-sm text-foreground italic">No time-off requests yet.</p>
             )}
             {pto.map(p => (
-              <div key={p.id} className="rounded-lg border border-slate-200 bg-white p-3">
+              <div key={p.id} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <div className="min-w-0">
                     <div className="font-semibold text-sm text-slate-900">
