@@ -152,7 +152,7 @@ export default function ZionsCaregiversPage() {
             <div className="rounded-xl bg-white/15 p-3"><Sparkles className="h-6 w-6" /></div>
             <div className="flex-1">
               <div className="font-semibold text-lg">New: Zion's Employee Portal</div>
-              <p className="text-sm text-blue-50">A guided 7-step walkthrough — Profile, Clock In, Schedule, Log Visit, Incidents, Forms, Pay — just like the FocusOS Employee Portal but branded for Zion's.</p>
+              <p className="text-sm text-blue-50">A guided 8-step walkthrough — Profile, Schedule, Clock In, Log Visit, Incidents, Forms, Requests & Inbox, Pay — just like the FocusOS Employee Portal but branded for Zion's.</p>
             </div>
             <Button asChild size="lg" variant="secondary" className="bg-white text-blue-700 hover:bg-blue-50">
               <Link to="/agency/zions-caregivers/portal">Open Portal <ArrowRight className="h-4 w-4 ml-1" /></Link>
