@@ -11,6 +11,10 @@ import { ScanFormButton } from "./ScanFormButton";
 import { supabase } from "@/integrations/supabase/client";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 import { useAuth } from "@/hooks/useAuth";
+import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+
+const TRANSPORT_STICKY = ["plate", "driver_initials", "origin"] as const;
+
 
 interface Passenger { key: number; name: string; medicaid_number?: string; }
 
