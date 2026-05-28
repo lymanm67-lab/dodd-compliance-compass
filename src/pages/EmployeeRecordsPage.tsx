@@ -13,6 +13,7 @@ import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase
 import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { EmployeeActivityPanel } from "@/components/employees/EmployeeActivityPanel";
+import { UploadRosterButton, type ParsedEmployee } from "@/components/employees/UploadRosterButton";
 
 interface Employee {
   id: string;
@@ -48,14 +49,32 @@ export default function EmployeeRecordsPage() {
   const [filterDept, setFilterDept] = useState("all");
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
+  const [employees, setEmployees] = useState<Employee[]>(sampleEmployees);
 
-  const filtered = sampleEmployees.filter(e => {
+  const filtered = employees.filter(e => {
     const matchesSearch = `${e.firstName} ${e.lastName} ${e.email} ${e.position}`.toLowerCase().includes(search.toLowerCase());
     const matchesDept = filterDept === "all" || e.department === filterDept;
     return matchesSearch && matchesDept;
   });
 
-  const departments = [...new Set(sampleEmployees.map(e => e.department))];
+  const departments = [...new Set(employees.map(e => e.department))];
+
+  const handleImport = (rows: ParsedEmployee[]) => {
+    const mapped: Employee[] = rows.map((r, i) => ({
+      id: `imp-${Date.now()}-${i}`,
+      firstName: r.firstName || "",
+      lastName: r.lastName || "",
+      email: r.email || "",
+      phone: r.phone || "",
+      department: r.department || "Direct Care",
+      position: r.position || r.role || "DSP",
+      status: "active",
+      hireDate: r.hireDate || new Date().toISOString().slice(0, 10),
+      location: r.location || "",
+      manager: "",
+    }));
+    setEmployees(prev => [...prev, ...mapped]);
+  };
 
   return (
     <AppLayout>
@@ -69,9 +88,11 @@ export default function EmployeeRecordsPage() {
             </h1>
             <p className="text-muted-foreground mt-1">Centralized employee profiles, job history & document management</p>
           </div>
+          <div className="flex gap-2">
+          <UploadRosterButton onImport={handleImport} />
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
-              <Button><Plus className="h-4 w-4 mr-2" />Add Employee</Button>
+              <Button><Plus className="h-4 w-4 mr-2" />Add Employee Record</Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg">
               <DialogHeader>
@@ -101,14 +122,17 @@ export default function EmployeeRecordsPage() {
               </div>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
+
+
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Total Employees", value: sampleEmployees.length, color: "text-primary" },
-            { label: "Active", value: sampleEmployees.filter(e => e.status === "active").length, color: "text-emerald-400" },
-            { label: "Onboarding", value: sampleEmployees.filter(e => e.status === "onboarding").length, color: "text-amber-400" },
+            { label: "Total Employees", value: employees.length, color: "text-primary" },
+            { label: "Active", value: employees.filter(e => e.status === "active").length, color: "text-emerald-400" },
+            { label: "Onboarding", value: employees.filter(e => e.status === "onboarding").length, color: "text-amber-400" },
             { label: "Departments", value: departments.length, color: "text-violet-400" },
           ].map(s => (
             <Card key={s.label} className="bg-card border-border">
