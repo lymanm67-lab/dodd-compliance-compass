@@ -6,10 +6,13 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import {
   FileSignature, Save, Camera, Upload, CheckCircle2, X, Image as ImageIcon, Trash2,
+  FilePlus2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+import { ConvertToTemplateDialog } from "./ConvertToTemplateDialog";
+import { FormsLibraryDrawer } from "./FormsLibraryDrawer";
 
 const LS_KEY = "zions_signoffs_v1";
 const SIGNOFF_STICKY = ["signer_name", "initials"] as const;
