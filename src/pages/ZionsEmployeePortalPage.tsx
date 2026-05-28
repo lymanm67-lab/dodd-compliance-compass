@@ -224,6 +224,8 @@ export default function ZionsEmployeePortalPage() {
                   <li>Tap <span className="font-medium">Clock In</span> at the client's home. Your GPS pin, timestamp, and verification method are captured automatically.</li>
                   <li>Deliver care, then return to this screen and tap <span className="font-medium">Clock Out</span>. Add a short note describing what was completed.</li>
                   <li>The visit syncs to <span className="font-medium">payroll, billing, and the state EVV aggregator</span> within minutes — no paper timesheet needed.</li>
+                  <li><span className="font-medium">Review teammates' shift notes</span> for the same individual right from the Shift Notes page — every caregiver in the home sees one continuous record of care, so nothing falls through the cracks between shifts.</li>
+                  <li><span className="font-medium">Acknowledge the prior shift note</span> by entering your initials and checking the "I have read and understood" box before starting your shift. This creates a documented hand-off trail QA and DODD surveyors love to see.</li>
                 </ol>
                 <p className="text-[11px] text-slate-700 mt-2">
                   If you're more than 150m from the client's address, the visit is flagged (not blocked) so your QA lead can review. Always clock in <em>at</em> the home, not from your car down the street.
