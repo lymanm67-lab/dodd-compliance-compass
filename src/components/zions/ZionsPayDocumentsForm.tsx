@@ -406,11 +406,11 @@ export function ZionsPayDocumentsForm({
               <div key={p.id} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <div className="min-w-0">
-                    <div className="font-semibold text-sm text-slate-900">
+                    <div className="font-semibold text-sm text-foreground">
                       {p.start_date} → {p.end_date} · {p.hours} hrs
                     </div>
-                    <p className="text-xs text-slate-700">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
-                    {p.reason && <p className="text-xs text-slate-600 italic mt-1 break-words">{p.reason}</p>}
+                    <p className="text-xs text-foreground">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
+                    {p.reason && <p className="text-xs text-muted-foreground italic mt-1 break-words">{p.reason}</p>}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <Badge className={
