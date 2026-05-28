@@ -130,9 +130,9 @@ export default function EmployeeRecordsPage() {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Total Employees", value: sampleEmployees.length, color: "text-primary" },
-            { label: "Active", value: sampleEmployees.filter(e => e.status === "active").length, color: "text-emerald-400" },
-            { label: "Onboarding", value: sampleEmployees.filter(e => e.status === "onboarding").length, color: "text-amber-400" },
+            { label: "Total Employees", value: employees.length, color: "text-primary" },
+            { label: "Active", value: employees.filter(e => e.status === "active").length, color: "text-emerald-400" },
+            { label: "Onboarding", value: employees.filter(e => e.status === "onboarding").length, color: "text-amber-400" },
             { label: "Departments", value: departments.length, color: "text-violet-400" },
           ].map(s => (
             <Card key={s.label} className="bg-card border-border">
