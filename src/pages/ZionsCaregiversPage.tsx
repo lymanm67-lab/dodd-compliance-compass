@@ -72,7 +72,7 @@ export default function ZionsCaregiversPage() {
         {/* Scenes strip — AI-generated mockups + jump to live form */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {SCENES.map((s) => (
-            <Card key={s.id} className="overflow-hidden border-blue-100 hover:border-blue-300 transition-colors flex flex-col">
+            <Card key={s.id} className="overflow-hidden border-blue-200 bg-white hover:border-blue-400 transition-colors flex flex-col">
               <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
                 <img
                   src={s.image}
@@ -81,9 +81,9 @@ export default function ZionsCaregiversPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <CardContent className="p-3 flex flex-col gap-2 flex-1">
-                <div className="text-sm font-semibold text-slate-900">{s.label}</div>
-                <p className="text-xs text-slate-600 flex-1">{s.caption}</p>
+              <CardContent className="p-3 flex flex-col gap-2 flex-1 bg-white">
+                <div className="text-sm font-bold text-slate-900">{s.label}</div>
+                <p className="text-xs text-slate-700 flex-1">{s.caption}</p>
                 <Button
                   size="sm"
                   className="bg-blue-600 hover:bg-blue-700 text-white w-full shadow-sm"
