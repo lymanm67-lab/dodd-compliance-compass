@@ -30,8 +30,8 @@ interface Client {
 export function EVVClockInOut() {
   const { user } = useAuth();
   const [clients, setClients] = useState<Client[]>([]);
-  const [selectedClient, setSelectedClient] = useState<string>("");
-  const [serviceType, setServiceType] = useState<string>("");
+  const [selectedClient, setSelectedClient] = useState<string>();
+  const [serviceType, setServiceType] = useState<string>();
   const [notes, setNotes] = useState("");
   const [isClockedIn, setIsClockedIn] = useState(false);
   const [currentVisit, setCurrentVisit] = useState<any>(null);
@@ -288,8 +288,8 @@ export function EVVClockInOut() {
       setIsClockedIn(false);
       setCurrentVisit(null);
       setNotes("");
-      setSelectedClient("");
-      setServiceType("");
+      setSelectedClient(undefined);
+      setServiceType(undefined);
       setManualAddress("");
       setTelephonyCode("");
       toast.success(`Successfully clocked out with ${verificationMethod.replace("_", " ")} verification`);
