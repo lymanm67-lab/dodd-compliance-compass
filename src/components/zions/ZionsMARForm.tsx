@@ -111,7 +111,7 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
     if (!form.individual_name) { toast.error("Individual name required."); return; }
     setSaving(true);
     const { data, error } = await supabase.from("zions_mar_records").insert({
-      ...form, user_id: user.id, vitals, prn_entries: prn,
+      ...form, user_id: user.id, vitals: vitals as any, prn_entries: prn as any,
     }).select("id").single();
     if (error || !data) { setSaving(false); return toast.error(error?.message || "Save failed"); }
     const entries = meds.filter(m => m.medication.trim()).map(m => ({
