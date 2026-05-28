@@ -98,6 +98,34 @@ export default function ZionsEmployeePortalPage() {
           {activeId === "clock" && (
             <div className="space-y-4">
               <SceneHeader image={sceneClockIn} title="Clock In / Out" caption="GPS-verified shift start from any client home." />
+
+              {/* EVV Verification panel */}
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="rounded-lg bg-emerald-500/15 p-2 text-emerald-700">
+                      <MapPin className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-emerald-900 text-sm">EVV — Electronic Visit Verification</div>
+                      <p className="text-xs text-emerald-800/80">21st Century Cures Act compliant · GPS + selfie + timestamp</p>
+                    </div>
+                  </div>
+                  <Badge className="bg-emerald-600 hover:bg-emerald-600">Active on every clock-in</Badge>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                    <MapPin className="h-3.5 w-3.5 text-emerald-600" /> GPS pin captured at start & end
+                  </div>
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                    <Camera className="h-3.5 w-3.5 text-emerald-600" /> Selfie verifies caregiver
+                  </div>
+                  <div className="rounded-lg border border-emerald-200 bg-white p-2 text-xs flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 text-emerald-600" /> Auto-syncs to payroll & billing
+                  </div>
+                </div>
+              </div>
+
               <DemoTimeClock key={liveMode ? "live-clock" : "demo-clock"} demo={!liveMode} />
               <details className="rounded-lg border border-blue-100 bg-blue-50/40 p-3">
                 <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — 6-step walkthrough</summary>
