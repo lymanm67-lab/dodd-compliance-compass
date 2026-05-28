@@ -242,7 +242,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="stubs" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center gap-2 text-slate-900">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-200">
                 <Plus className="h-4 w-4 text-emerald-600" /> Add a pay stub
               </CardTitle>
             </CardHeader>
@@ -273,7 +273,7 @@ export function ZionsPayDocumentsForm({
                 <Textarea rows={2} value={newStub.notes} onChange={e => setNewStub(s => ({ ...s, notes: e.target.value }))} placeholder="Bonus, mileage reimbursement, etc." />
               </Field>
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs text-slate-700">
+                <p className="text-xs text-slate-200">
                   Gross: <strong>${(newStub.hours * newStub.rate).toFixed(2)}</strong> ·
                   Net: <strong>${Math.max(0, newStub.hours * newStub.rate - newStub.taxes).toFixed(2)}</strong>
                 </p>
@@ -295,7 +295,7 @@ export function ZionsPayDocumentsForm({
                     <div className="font-semibold text-sm text-slate-900">
                       {st.period_start} → {st.period_end}
                     </div>
-                    <p className="text-xs text-slate-700">
+                    <p className="text-xs text-slate-200">
                       Paid {st.pay_date} · {st.hours} hrs @ ${st.rate.toFixed(2)}/hr
                     </p>
                     {st.notes && <p className="text-xs text-slate-600 italic mt-1 break-words">{st.notes}</p>}
@@ -310,7 +310,7 @@ export function ZionsPayDocumentsForm({
                     </button>
                   </div>
                 </div>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-slate-700">
+                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-slate-200">
                   <span>Gross <strong className="text-slate-900">${st.gross.toFixed(2)}</strong></span>
                   <span>Taxes <strong className="text-slate-900">${st.taxes.toFixed(2)}</strong></span>
                   <span>Net <strong className="text-slate-900">${st.net.toFixed(2)}</strong></span>
@@ -324,7 +324,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="pto" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center gap-2 text-slate-900">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-200">
                 <Briefcase className="h-4 w-4 text-emerald-600" /> Request time off
               </CardTitle>
             </CardHeader>
@@ -373,7 +373,7 @@ export function ZionsPayDocumentsForm({
                     <div className="font-semibold text-sm text-slate-900">
                       {p.start_date} → {p.end_date} · {p.hours} hrs
                     </div>
-                    <p className="text-xs text-slate-700">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
+                    <p className="text-xs text-slate-200">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
                     {p.reason && <p className="text-xs text-slate-600 italic mt-1 break-words">{p.reason}</p>}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -396,7 +396,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="deposit" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base flex items-center gap-2 text-slate-900">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-200">
                 <Banknote className="h-4 w-4 text-emerald-600" /> Direct deposit details
               </CardTitle>
             </CardHeader>
@@ -437,7 +437,7 @@ export function ZionsPayDocumentsForm({
                 </div>
               </Field>
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs text-slate-700">
+                <p className="text-xs text-slate-200">
                   On file: <strong>{dd.bank_name || "—"}</strong> · {maskAccount(dd.account)} ({dd.account_type})
                   {dd.updated_at && <> · updated {new Date(dd.updated_at).toLocaleDateString()}</>}
                 </p>
@@ -467,7 +467,7 @@ export function ZionsPayDocumentsForm({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <Label className="text-xs font-medium text-slate-700">{label}</Label>
+      <Label className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs font-medium text-slate-200">{label}</Label>
       <div className="mt-1">{children}</div>
     </div>
   );

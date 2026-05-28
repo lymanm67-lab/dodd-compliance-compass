@@ -72,7 +72,7 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
       </div>
 
       {/* How Schedule + Clock work together */}
-      <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-700">
+      <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-200">
         <div className="font-semibold text-violet-800 mb-1">How Schedule and Clock work together</div>
         <ol className="list-decimal list-inside space-y-0.5">
           <li><strong>Schedule</strong> is your <em>plan</em> for the day — which clients, services, times, and addresses.</li>
