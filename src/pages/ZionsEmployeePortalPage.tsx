@@ -235,7 +235,6 @@ export default function ZionsEmployeePortalPage() {
               <ZionsUnifiedClock live={liveMode} />
 
               <details className="rounded-lg border border-blue-100 bg-blue-50/40 p-3">
-                <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — 6-step walkthrough</summary>
                 <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — step-by-step walkthrough</summary>
               </details>
             </div>
@@ -334,9 +333,9 @@ function SceneHeader({ image, title, caption }: { image: string; title: string; 
         <div className="aspect-[4/3] md:aspect-auto bg-slate-100 overflow-hidden">
           <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover" />
         </div>
-        <div className="p-4 flex flex-col justify-center text-slate-50">
-          <div className="font-semibold text-slate-100">{title}</div>
-          <p className="text-sm mt-1 text-slate-100">{caption}</p>
+        <div className="p-4 flex flex-col justify-center text-slate-900">
+          <div className="font-semibold">{title}</div>
+          <p className="text-sm mt-1 text-slate-600">{caption}</p>
         </div>
       </div>
     </Card>

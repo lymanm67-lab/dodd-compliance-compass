@@ -232,14 +232,14 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
               <div key={idx} className="grid grid-cols-[auto,1fr,1fr,auto,auto] items-end gap-2 rounded-lg border border-slate-200 bg-white p-2">
                 <div className="text-xs font-semibold text-slate-700 pb-2 pl-1">#{idx + 1}</div>
                 <div>
-                  <Label className="text-xs text-slate-100">Time In</Label>
+                  <Label className="text-xs text-slate-900">Time In</Label>
                   <Input type="time" step={900} value={s.time_in} onChange={e => updateShift(idx, { time_in: e.target.value })} />
                 </div>
                 <div>
-                  <Label className="text-xs text-slate-100">Time Out</Label>
+                  <Label className="text-xs text-slate-900">Time Out</Label>
                   <Input type="time" step={900} value={s.time_out} onChange={e => updateShift(idx, { time_out: e.target.value })} />
                 </div>
-                <div className="text-xs text-slate-100 pb-2 whitespace-nowrap">{shiftUnits[idx]} u</div>
+                <div className="text-xs text-slate-900 pb-2 whitespace-nowrap">{shiftUnits[idx]} u</div>
                 <Button
                   type="button"
                   size="icon"
