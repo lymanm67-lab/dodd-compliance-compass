@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
+import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
@@ -89,11 +90,15 @@ export default function ZionsEmployeePortalPage() {
             />
           )}
 
-          {/* Clock In/Out — the real Zion's walkthrough */}
+          {/* Clock In/Out — same UI as Employee Portal */}
           {activeId === "clock" && (
-            <div className="space-y-3">
+            <div className="space-y-4">
               <SceneHeader image={sceneClockIn} title="Clock In / Out" caption="GPS-verified shift start from any client home." />
-              <ZionsClockInWalkthrough />
+              <DemoTimeClock />
+              <details className="rounded-lg border border-blue-100 bg-blue-50/40 p-3">
+                <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — 6-step walkthrough</summary>
+                <div className="mt-3"><ZionsClockInWalkthrough /></div>
+              </details>
             </div>
           )}
 
