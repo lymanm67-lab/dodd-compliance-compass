@@ -31,6 +31,7 @@ import { useAgencySetupCompletion } from "@/hooks/useAgencySetupCompletion";
 import { useAgencyProfiles } from "@/hooks/useAgencyProfiles";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SalesDeckGenerator } from "@/components/sales/SalesDeckGenerator";
+import { useIsZionsAgency } from "@/lib/zions/useIsZionsAgency";
 import {
   Sidebar,
   SidebarContent,
@@ -79,11 +80,14 @@ export function AppSidebar() {
   const isCollapsed = state === "collapsed";
   const providerConfig = providerType ? PROVIDER_TYPE_CONFIG[providerType] : null;
   const { hasNew: hasNewChangelog, markSeen: markChangelogSeen } = useChangelogBadge();
+  const isZionsUser = useIsZionsAgency();
 
   // Filter navigation categories based on presentation mode, provider type, AND admin role
   const filteredCategories = navCategories.map(category => {
     // Hide admin-only categories from non-admins
     if (category.adminOnly && !isAdmin) return null;
+    // Hide Zion's-specific categories from other tenants
+    if (category.requiresZions && !isZionsUser) return null;
 
     if (category.href) {
       if (!isPageVisibleInPresentation(category.href)) return null;
@@ -96,6 +100,7 @@ export function AppSidebar() {
       const filteredItems = category.adminOnly
         ? category.items
         : category.items.filter(item =>
+            (!item.requiresZions || isZionsUser) &&
             isPageVisibleInPresentation(item.href) &&
             isRouteVisibleForProvider(item.href, effectiveProviderType) &&
             isFeatureEnabled(item.href)
