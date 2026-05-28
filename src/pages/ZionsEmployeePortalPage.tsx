@@ -104,7 +104,7 @@ export default function ZionsEmployeePortalPage() {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <Helmet>
         <title>Zion's Caregivers — Employee Portal | FocusOS</title>
-        <meta name="description" content="Branded 7-step caregiver walkthrough for Zion's Caregivers LLC: clock in, document HPC, transport, MAR/TAR, view pay — all from any phone." />
+        <meta name="description" content="Branded 8-step caregiver walkthrough for Zion's Caregivers LLC: clock in, document HPC, transport, MAR/TAR, requests & inbox, view pay — all from any phone." />
       </Helmet>
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
