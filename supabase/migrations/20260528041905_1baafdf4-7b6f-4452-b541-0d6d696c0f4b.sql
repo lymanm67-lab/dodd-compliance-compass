@@ -1,0 +1,1 @@
+ALTER TABLE public.zions_transport_logs ADD COLUMN IF NOT EXISTS notes TEXT;

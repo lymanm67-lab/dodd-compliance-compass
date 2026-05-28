@@ -12114,6 +12114,7 @@ export type Database = {
           driver_initials: string | null
           id: string
           miles: number | null
+          notes: string | null
           odometer_end: number | null
           odometer_start: number | null
           origin: string
@@ -12131,6 +12132,7 @@ export type Database = {
           driver_initials?: string | null
           id?: string
           miles?: number | null
+          notes?: string | null
           odometer_end?: number | null
           odometer_start?: number | null
           origin: string
@@ -12148,6 +12150,7 @@ export type Database = {
           driver_initials?: string | null
           id?: string
           miles?: number | null
+          notes?: string | null
           odometer_end?: number | null
           odometer_start?: number | null
           origin?: string
