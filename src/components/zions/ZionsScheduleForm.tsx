@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Plus, Save, CalendarDays } from "lucide-react";
+import { Trash2, Plus, Save, CalendarDays, Info, Clock, ClipboardList } from "lucide-react";
 import { toast } from "sonner";
 import { AddEmployeeDialog } from "@/components/zions/AddEmployeeDialog";
 import { UploadRosterButton, type ParsedEmployee } from "@/components/employees/UploadRosterButton";
