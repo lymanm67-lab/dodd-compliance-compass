@@ -309,7 +309,7 @@ export function ZionsPayDocumentsForm({
                 <Textarea rows={2} value={newStub.notes} onChange={e => setNewStub(s => ({ ...s, notes: e.target.value }))} placeholder="Bonus, mileage reimbursement, etc." />
               </Field>
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs text-slate-700">
+                <p className="text-xs text-foreground">
                   Gross: <strong>${(newStub.hours * newStub.rate).toFixed(2)}</strong> ·
                   Net: <strong>${Math.max(0, newStub.hours * newStub.rate - newStub.taxes).toFixed(2)}</strong>
                 </p>
