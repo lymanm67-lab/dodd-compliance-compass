@@ -38,8 +38,8 @@ function fmtElapsed(ms: number) {
 
 export function DemoTimeClock({ onGoTab, demo = false }: { onGoTab?: (t: string) => void; demo?: boolean }) {
   const [state, setState] = useState<DemoState>(() => {
-    const loaded = loadDemoState();
-    if (demo && loaded.shifts.length === 0 && !loaded.activeStart) {
+    const loaded = demo ? { activeStart: null, activeBreakMin: 0, shifts: [] } : loadDemoState();
+    if (demo) {
       const now = new Date();
       const mkShift = (daysAgo: number, startH: number, hours: number, breakMin = 30): DemoShift => {
         const d = new Date(now); d.setDate(d.getDate() - daysAgo); d.setHours(startH, 0, 0, 0);
@@ -56,7 +56,7 @@ export function DemoTimeClock({ onGoTab, demo = false }: { onGoTab?: (t: string)
   });
   const [now, setNow] = useState<number>(Date.now());
 
-  useEffect(() => { saveDemoState(state); }, [state]);
+  useEffect(() => { if (!demo) saveDemoState(state); }, [state, demo]);
   useEffect(() => {
     if (!state.activeStart) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
