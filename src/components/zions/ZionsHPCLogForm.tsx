@@ -20,7 +20,9 @@ const DIRECT_CARE_NEEDS = [
   "Transport into community weekly",
   "Transport to doctor appointments weekly",
   "Assist with money management weekly",
+  "Other",
 ];
+
 
 const PLACE_OF_SERVICE_OPTIONS = [
   "Individual's Home",
@@ -52,6 +54,7 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     supports_notes: "Personal care, meal prep, community outing per ISP. Individual engaged well, no behavioral incidents.",
     staff_initials: "JD",
     direct_care_needs: ["Hygiene", "Medication Administration daily"] as string[],
+    direct_care_needs_other: "",
     shifts: [
       { time_in: "09:00", time_out: "12:00" },
       { time_in: "13:00", time_out: "15:30" },
@@ -66,8 +69,10 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     supports_notes: "",
     staff_initials: "",
     direct_care_needs: [] as string[],
+    direct_care_needs_other: "",
     shifts: [{ time_in: "", time_out: "" }] as { time_in: string; time_out: string }[],
   });
+
 
   const [saving, setSaving] = useState(false);
   const shiftUnits = useMemo(() => form.shifts.map(s => calcUnits(s.time_in, s.time_out)), [form.shifts]);
@@ -85,31 +90,68 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
 
 
   const onScan = (p: any) => {
-    const scanned = Array.isArray(p?.shifts) ? p.shifts : [];
-    if (!scanned.length) return;
+    // Accept either a flat shifts array or per-day rows (paper log = 31 daily columns).
+    let scannedShifts: any[] = [];
+    if (Array.isArray(p?.days)) {
+      // Pick first day that has any time entries
+      const firstDay = p.days.find((d: any) => Array.isArray(d?.shifts) && d.shifts.some((s: any) => s?.time_in || s?.time_out));
+      if (firstDay) scannedShifts = firstDay.shifts.filter((s: any) => s?.time_in || s?.time_out);
+    } else if (Array.isArray(p?.shifts)) {
+      scannedShifts = p.shifts.filter((s: any) => s?.time_in || s?.time_out);
+    }
+
+    // Build service_date from {service_month, year, day} if present, otherwise from shift date
+    let service_date = "";
+    const day = p?.days?.find?.((d: any) => Array.isArray(d?.shifts) && d.shifts.some((s: any) => s?.time_in))?.day
+      ?? scannedShifts[0]?.date?.slice(8, 10);
+    if (p?.year && p?.service_month && day) {
+      const m = String(p.service_month).padStart(2, "0");
+      const d = String(day).padStart(2, "0");
+      service_date = `${p.year}-${m}-${d}`;
+    } else if (scannedShifts[0]?.date) {
+      service_date = scannedShifts[0].date;
+    }
+
     setForm(f => ({
       ...f,
-      service_date: scanned[0].date || f.service_date,
-      ratio: scanned[0].ratio || f.ratio,
-      individual_name: p.individual_name || f.individual_name,
-      shifts: scanned.map((s: any) => ({ time_in: s.time_in || "", time_out: s.time_out || "" })),
+      individual_name: p?.individual_name || f.individual_name,
+      individual_medicaid_number: p?.individual_medicaid_number || f.individual_medicaid_number,
+      place_of_service: p?.place_of_service || f.place_of_service,
+      isp_span: p?.isp_span || f.isp_span,
+      service_date: service_date || f.service_date,
+      ratio: scannedShifts[0]?.ratio || p?.ratio || f.ratio,
+      supports_notes: p?.supports_notes || f.supports_notes,
+      staff_initials: p?.staff_initials || f.staff_initials,
+      shifts: scannedShifts.length
+        ? scannedShifts.map((s: any) => ({ time_in: s.time_in || "", time_out: s.time_out || "" }))
+        : f.shifts,
     }));
+    toast.success("Paper log fields imported — review and save.");
   };
+
 
   const save = async () => {
     if (!user) { toast.error("Sign in first."); return; }
     const validShifts = form.shifts.filter(s => s.time_in && s.time_out);
     if (!validShifts.length) { toast.error("Add at least one shift with time in and out."); return; }
     setSaving(true);
-    const { shifts, ...base } = form;
+    const { shifts, direct_care_needs_other, ...base } = form;
+    // Replace "Other" placeholder with the user-supplied description so it persists in direct_care_needs
+    const finalNeeds = base.direct_care_needs.map(n =>
+      n === "Other" && direct_care_needs_other?.trim()
+        ? `Other: ${direct_care_needs_other.trim()}`
+        : n
+    );
     const rows = validShifts.map((s, i) => ({
       ...base,
+      direct_care_needs: finalNeeds,
       time_in: s.time_in,
       time_out: s.time_out,
       shift_number: i + 1,
       units: calcUnits(s.time_in, s.time_out),
       user_id: user.id,
     }));
+
     const { error } = await supabase.from("zions_hpc_logs").insert(rows);
     setSaving(false);
     if (error) return toast.error(error.message);
@@ -130,12 +172,18 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
         <div className="grid grid-cols-2 gap-3">
           <div><Label>Individual</Label><Input value={form.individual_name} onChange={e => setForm({...form, individual_name: e.target.value})} /></div>
           <div><Label>Individual Medicaid #</Label><Input value={form.individual_medicaid_number} onChange={e => setForm({...form, individual_medicaid_number: e.target.value})} placeholder="e.g. 1234567890" /></div>
-          <div><Label>Place of Service</Label>
-            <Select value={form.place_of_service} onValueChange={v => setForm({...form, place_of_service: v})}>
-              <SelectTrigger><SelectValue placeholder="Select location" /></SelectTrigger>
-              <SelectContent>{PLACE_OF_SERVICE_OPTIONS.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
-            </Select>
+          <div className="col-span-2"><Label>Place of Service (Address)</Label>
+            <Input
+              value={form.place_of_service}
+              onChange={e => setForm({...form, place_of_service: e.target.value})}
+              placeholder="e.g. 50 Cotter Ave Apt 211, Akron OH 44305"
+              list="hpc-pos-suggestions"
+            />
+            <datalist id="hpc-pos-suggestions">
+              {PLACE_OF_SERVICE_OPTIONS.map(o => <option key={o} value={o} />)}
+            </datalist>
           </div>
+
           <div><Label>ISP Span</Label><Input value={form.isp_span} onChange={e => setForm({...form, isp_span: e.target.value})} placeholder="MM/DD/YYYY – MM/DD/YYYY" /></div>
           <div><Label>Date</Label><Input type="date" value={form.service_date} onChange={e => setForm({...form, service_date: e.target.value})} /></div>
           <div><Label>Ratio</Label><Input value={form.ratio} onChange={e => setForm({...form, ratio: e.target.value})} /></div>
@@ -204,7 +252,16 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
               );
             })}
           </div>
+          {form.direct_care_needs.includes("Other") && (
+            <Input
+              className="mt-2"
+              value={form.direct_care_needs_other}
+              onChange={e => setForm({...form, direct_care_needs_other: e.target.value})}
+              placeholder="Describe other direct care needs…"
+            />
+          )}
         </div>
+
         <div><Label>Supports in Plan — Duration / Frequency</Label>
           <Textarea rows={3} value={form.supports_notes} onChange={e => setForm({...form, supports_notes: e.target.value})} />
         </div>
