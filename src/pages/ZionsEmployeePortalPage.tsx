@@ -83,7 +83,7 @@ export default function ZionsEmployeePortalPage() {
         >
           {/* Profile */}
           {activeId === "profile" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneClockIn}
               title="Caregiver Profile & Training"
               bullets={[
@@ -111,7 +111,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Schedule */}
           {activeId === "schedule" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneClockIn}
               title="Today's Schedule"
               bullets={[
@@ -140,7 +140,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Incident */}
           {activeId === "incident" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneMAR}
               title="Incident Reporting (MUI / UI)"
               bullets={[
@@ -155,7 +155,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Forms */}
           {activeId === "forms" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneHPC}
               title="Forms & Sign-offs"
               bullets={[
@@ -171,7 +171,7 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Pay */}
           {activeId === "pay" && (
-            <PlaceholderCard
+            <PlaceholderCard live={liveMode}
               image={sceneTransport}
               title="Pay & Documents"
               bullets={[
