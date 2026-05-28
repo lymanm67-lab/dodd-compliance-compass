@@ -123,9 +123,9 @@ export function ZionsSignOffsForm({
     { signer_name: demo ? "Jamie Davis, DSP" : "", initials: demo ? "JD" : "" },
     defaults,
   ));
-  const [checked, setChecked] = useState<Record<PolicyId, boolean>>({
-    handbook: false, hipaa: false, bbp: false, vehicle: false,
-  });
+  const emptyChecked = () => POLICIES.reduce((acc, p) => { acc[p.id] = false; return acc; }, {} as Record<PolicyId, boolean>);
+  const [checked, setChecked] = useState<Record<PolicyId, boolean>>(emptyChecked);
+
   const [scanForPolicy, setScanForPolicy] = useState<PolicyId | null>(null);
 
   // Upload-to-library state
