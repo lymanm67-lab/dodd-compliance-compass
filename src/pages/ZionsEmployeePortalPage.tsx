@@ -7,7 +7,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
-  FileSignature, DollarSign, Building2, ArrowLeft,
+  FileSignature, DollarSign, Building2, ArrowLeft, UserPlus,
   FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles,
 } from "lucide-react";
 import AdvancedScheduler from "@/components/scheduling/AdvancedScheduler";
@@ -130,6 +130,9 @@ export default function ZionsEmployeePortalPage() {
             <ZionsNotificationBell />
             <ZionsNotificationSettings />
             <FormsLibraryDrawer />
+            <Button asChild variant="outline" size="sm">
+              <Link to="/employee-records?action=add"><UserPlus className="h-4 w-4 mr-1" /> Add Employee</Link>
+            </Button>
             <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
