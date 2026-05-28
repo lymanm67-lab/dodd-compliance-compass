@@ -1,79 +1,86 @@
-## Recommendation on storage
+## Going full — 54 role-demo scene images
 
-**Pre-generate to `/src/assets`** — and here's why over on-demand:
+Confirmed approach: generate 9 unique scene images per role × 6 roles. Refactor `src/data/roleDemoSteps.ts` to point each step at its own image.
 
-| | Pre-bake to assets | Generate on-demand |
-|---|---|---|
-| Credit cost | One-time (~60 images) | Every cache miss = more credits |
-| Load speed | Instant (Vite hashed + CDN) | 5–15 s per image, spinner UX |
-| Reliability | Always there | Edge function / gateway can fail |
-| Already the pattern | Yes (day-life, focusos-tour, hiring-lifecycle all use this) | No |
-| Right for "demo" content | Yes — content is static | Only if personalized per user |
+### Cost-discipline tweaks
 
-Demo screenshots don't change per viewer, so paying credits at runtime is pure waste. We'll generate once with the agent-side `generate_image` tool (premium tier for UI text legibility) and commit the JPGs/PNGs.
+- **Quality tier:** `standard` (not premium) for all 54 — these are photoreal field/office scenes, not text-dense UI screens like the Zion's mockups. Standard cuts cost meaningfully and tests showed it's plenty for over-the-shoulder app shots.
+- **Size:** 1280 × 800 (Vite-bundled, lazy-loaded in `DemoPlayer`).
+- **No retries:** if any image lands flat, I'll note it and move on — re-running individual ones is cheap later.
 
-## What gets AI-imaged
+### Image style spec (all 54)
 
-**1. Role demos (biggest win — 54 missing unique images today)**
-`src/data/roleDemoSteps.ts` currently reuses the same 10 `day-life` photos across all 6 role demos (NMT, DSP, QIDP, QA, Scheduler, Billing). Step 1 has a unique cover; steps 2-10 are shared/generic.
+- Hyper-realistic photo with the FocusOS app screen clearly visible.
+- Light theme, blue accent `#2563eb`, header reads "FocusOS".
+- Photographic context matches the role:
+  - **NMT** → driver, vehicle, road, fuel station, dashboard mount
+  - **DSP** → caregiver in client home, scrubs, med organizer, signature
+  - **QIDP** → laptop at desk, ISP binder, video call thumbnail
+  - **QA** → multi-monitor compliance dashboard, sticky notes, audit checklist
+  - **Scheduler** → ops command center, calendar grid on screen, headset
+  - **Billing** → finance desk, claim spreadsheets, dual monitors, coffee
+- Step 1 (cover) of each role is already on disk — **not regenerated**.
 
-→ Generate **9 unique scene images per role × 6 roles = 54 images**, replacing the `shared1…shared10` reuse with role-specific imports (e.g. `nmt-02-pretrip.jpg`, `dsp-04-medpass.jpg`, `billing-07-denial.jpg`). Each image is a realistic mock of the relevant FocusOS screen or field moment for that step.
-
-**2. Zion's Caregivers page (`/agency/zions-caregivers`)**
-Currently shows only the video + 4 live working forms (Clock In, HPC, Transport, MAR). The forms are real, so no screenshot needed there.
-
-→ Add a **"Scenes" strip above the video** with 4 AI-generated phone-in-hand images branded for Zion's:
-- DSP clocking in from a client's home (blue header, "Zion's Caregivers")
-- HPC log being filled on phone
-- Mileage capture mid-route
-- MAR med-pass with signature
-
-Each scene image sits in a card with a "Try it live →" button that jumps to the matching tab below — so it's both an interesting screenshot **and** a link to actually perform the task (the form is right there).
-
-## Plan
+### File layout
 
 ```text
-1. Generate 54 role-demo step images
-   src/assets/role-demos/
-     nmt-02-pretrip.jpg     dsp-02-handoff.jpg     qidp-02-isp.jpg
-     nmt-03-evv.jpg         dsp-03-isp.jpg         …
-     …                      (9 per role × 6 roles)
-   Premium tier, 1280×800, prompt template:
-   "Realistic UI screenshot of FocusOS healthcare app showing
-    [step-specific scene], clean light theme, blue accent #2563eb,
-    phone or laptop frame, photorealistic."
+src/assets/role-demos/
+  nmt-driver-cover.jpg          (already exists)
+  nmt-02-route.jpg              nmt-03-clockin.jpg     nmt-04-pickup.jpg
+  nmt-05-incident.jpg           nmt-06-handoff.jpg     nmt-07-fuel.jpg
+  nmt-08-afternoon.jpg          nmt-09-posttrip.jpg    nmt-10-endshift.jpg
 
-2. Refactor src/data/roleDemoSteps.ts
-   - Drop shared1…shared10 imports
-   - Add per-role image imports
-   - Each *_STEPS array passes its own image[] into withImages helper
-   (keeps DemoPlayer + narration untouched)
+  dsp-cover.jpg                 (already exists)
+  dsp-02-handoff.jpg            dsp-03-meds.jpg        dsp-04-isp.jpg
+  dsp-05-community.jpg          dsp-06-incident.jpg    dsp-07-activity.jpg
+  dsp-08-training.jpg           dsp-09-endnotes.jpg    dsp-10-clockout.jpg
 
-3. Generate 4 Zion's scene images
-   src/assets/zions/
-     scene-clockin.jpg  scene-hpc.jpg  scene-transport.jpg  scene-mar.jpg
-   Premium tier, branded with "Zion's Caregivers" blue header.
+  qidp-cover.jpg                (already exists)
+  qidp-02-ui.jpg                qidp-03-isp.jpg        qidp-04-team.jpg
+  qidp-05-county.jpg            qidp-06-medicaid.jpg   qidp-07-supervision.jpg
+  qidp-08-outcomes.jpg          qidp-09-audit.jpg      qidp-10-endday.jpg
 
-4. Update src/pages/ZionsCaregiversPage.tsx
-   - Add <ScenesStrip /> above the video card: 4 image cards in a grid
-   - Each card: image, label, "Try it live →" button that calls setTab(tabId)
-   - Existing video + tabs untouched
+  qa-cover.jpg                  (already exists)
+  qa-02-mui.jpg                 qa-03-training.jpg     qa-04-records.jpg
+  qa-05-evv.jpg                 qa-06-regulatory.jpg   qa-07-cap.jpg
+  qa-08-policy.jpg              qa-09-mock.jpg         qa-10-endday.jpg
 
-5. Visual QA: load /demo/nmt-driver and /agency/zions-caregivers,
-   confirm images render and tab-jump works.
+  scheduler-cover.jpg           (already exists)
+  sched-02-callout.jpg          sched-03-confirm.jpg   sched-04-evv.jpg
+  sched-05-route.jpg            sched-06-overtime.jpg  sched-07-newclient.jpg
+  sched-08-trades.jpg           sched-09-nextweek.jpg  sched-10-endday.jpg
+
+  billing-cover.jpg             (already exists)
+  bill-02-evvpull.jpg           bill-03-priorauth.jpg  bill-04-denial.jpg
+  bill-05-837p.jpg              bill-06-remit.jpg      bill-07-appeals.jpg
+  bill-08-mco.jpg               bill-09-payroll.jpg    bill-10-endday.jpg
 ```
 
-## Files touched
+### Code refactor
 
-- New: `src/assets/role-demos/*.jpg` (54), `src/assets/zions/*.jpg` (4)
-- Edit: `src/data/roleDemoSteps.ts`, `src/pages/ZionsCaregiversPage.tsx`
+`src/data/roleDemoSteps.ts`:
 
-## Scope guardrails
+- Remove the 10 `shared1…shared10` imports and the `SHARED` constant.
+- Add a typed `IMAGES_BY_ROLE: Record<RoleKey, string[10]>` map with the imports above.
+- Change `withImagesAndAccents(steps, cover)` to `withImagesAndAccents(steps, images)` and pull `image: images[i]`. Each `export const *DemoSteps` call passes its full 10-image array; step 0 stays the cover.
+- Keep narration, presenter notes, policy refs, accents — all untouched.
 
-- Narrative demos (day-life, focusos-tour, hiring-lifecycle) already have unique images — **not touched**.
-- DemoPlayer component, video, narration text, tabs, forms — **not touched**.
-- No new routes, no schema, no auth changes.
+### Execution order
 
-## Credit note
+1. Generate all 54 images in 6 parallel batches (one per role × 9 images = 9 parallel `generate_image` calls per batch).
+2. Refactor `roleDemoSteps.ts` per above.
+3. Verify a build doesn't break (TS will catch missing imports).
+4. Spot-check `/demo/nmt-driver` and `/demo/billing` in preview.
 
-This is image-heavy: 58 premium image generations. If that's a concern, we can do it in two passes — start with the 6 role demos' "hero" steps (steps 2-4, the most viewed) = 18 images, ship, then fill in the rest later. Tell me "phased" if you want that.
+### Files touched
+
+- New: 54 `.jpg` files in `src/assets/role-demos/`
+- Edit: `src/data/roleDemoSteps.ts`
+- Not touched: `DemoPlayer.tsx`, narration text, narrative demos, Zion's page (already shipped).
+
+### Out of scope
+
+- The "clock in/out walkthrough demo" you mentioned in the composer (separate request — flag it as its own message when ready).
+- Re-generating the 6 existing covers.
+
+Approve and I'll execute.
