@@ -99,12 +99,9 @@ export function usePageShareAudience(code: string | null) {
     if (!code) return;
     const normalizedCode = code.trim().toUpperCase();
 
-    // Fetch initial session
+    // Fetch initial session via security-definer RPC (does not expose presenter_user_id)
     supabase
-      .from("page_share_sessions")
-      .select("id, current_path, is_active")
-      .eq("share_code", normalizedCode)
-      .eq("is_active", true)
+      .rpc("get_page_share_by_code", { _share_code: normalizedCode })
       .maybeSingle()
       .then(({ data, error: fetchError }) => {
         if (fetchError || !data) {
