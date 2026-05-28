@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { z } from "zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -6,8 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Save, UserCog, CheckCircle2 } from "lucide-react";
+import { Save, UserCog, CheckCircle2, Lock, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import type { AgencyEmployee } from "@/hooks/useAgencyEmployees";
 
 const LS_KEY = "zions_employee_profile_v1";
 
@@ -47,8 +49,22 @@ const demoProfile: Profile = {
   tb_current: true,
 };
 
-export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean; onContinue?: () => void }) {
+export function ZionsProfileForm({
+  demo = false,
+  employee = null,
+  onContinue,
+}: { demo?: boolean; employee?: AgencyEmployee | null; onContinue?: () => void }) {
+  // Build prefill from active employee whenever available
+  const employeePrefill = (e: AgencyEmployee | null): Partial<Profile> => e ? {
+    full_name: `${e.first_name} ${e.last_name}`.trim(),
+    title: e.position || "Direct Support Professional",
+    email: e.email ?? "",
+    phone: e.phone ?? "",
+    hire_date: e.hire_date ?? "",
+  } : {};
+
   const [form, setForm] = useState<Profile>(() => {
+    if (employee) return { ...blank, ...demoProfile, ...employeePrefill(employee) } as Profile;
     if (demo) return demoProfile;
     try {
       const raw = localStorage.getItem(LS_KEY);
@@ -57,6 +73,13 @@ export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean;
     return blank;
   });
   const [saved, setSaved] = useState(false);
+
+  // Re-apply identity prefill when the selected employee changes
+  useEffect(() => {
+    if (!employee) return;
+    setForm(f => ({ ...f, ...employeePrefill(employee) } as Profile));
+    setSaved(false);
+  }, [employee?.id]);
 
   useEffect(() => { setSaved(false); }, [form]);
 
@@ -75,6 +98,8 @@ export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean;
     toast.success(demo ? "Profile saved (demo mode)" : "Profile saved");
   };
 
+  const identityLocked = !!employee;
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -82,10 +107,21 @@ export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean;
         {saved && <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100"><CheckCircle2 className="h-3 w-3 mr-1" />Saved</Badge>}
       </CardHeader>
       <CardContent className="space-y-4">
+        {identityLocked && (
+          <div className="rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-2 flex items-center justify-between gap-2 text-xs text-indigo-900">
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="h-3.5 w-3.5" />
+              Identity fields are synced from <strong>Employee Records</strong>.
+            </span>
+            <Link to="/employee-records" className="inline-flex items-center gap-1 text-indigo-700 hover:text-indigo-900 font-medium">
+              Edit in Employee Records <ExternalLink className="h-3 w-3" />
+            </Link>
+          </div>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div><Label>Full Name</Label><Input maxLength={80} value={form.full_name} onChange={e => set("full_name", e.target.value)} placeholder="First Last" /></div>
+          <div><Label>Full Name</Label><Input maxLength={80} value={form.full_name} onChange={e => set("full_name", e.target.value)} placeholder="First Last" readOnly={identityLocked} className={identityLocked ? "bg-slate-50" : ""} /></div>
           <div><Label>Title / Role</Label>
-            <Select value={form.title} onValueChange={v => set("title", v)}>
+            <Select value={form.title} onValueChange={v => set("title", v)} disabled={identityLocked}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="Direct Support Professional">Direct Support Professional</SelectItem>
@@ -97,8 +133,8 @@ export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean;
               </SelectContent>
             </Select>
           </div>
-          <div><Label>Email</Label><Input type="email" maxLength={120} value={form.email} onChange={e => set("email", e.target.value)} /></div>
-          <div><Label>Phone</Label><Input type="tel" maxLength={20} value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="(614) 555-0000" /></div>
+          <div><Label>Email</Label><Input type="email" maxLength={120} value={form.email} onChange={e => set("email", e.target.value)} readOnly={identityLocked} className={identityLocked ? "bg-slate-50" : ""} /></div>
+          <div><Label>Phone</Label><Input type="tel" maxLength={20} value={form.phone} onChange={e => set("phone", e.target.value)} placeholder="(614) 555-0000" readOnly={identityLocked} className={identityLocked ? "bg-slate-50" : ""} /></div>
           <div><Label>Assigned Shift</Label>
             <Select value={form.shift} onValueChange={v => set("shift", v)}>
               <SelectTrigger><SelectValue /></SelectTrigger>

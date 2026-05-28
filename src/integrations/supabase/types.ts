@@ -325,6 +325,81 @@ export type Database = {
         }
         Relationships: []
       }
+      agency_employees: {
+        Row: {
+          address: string | null
+          city: string | null
+          created_at: string
+          department: string | null
+          dependents_amount: number | null
+          email: string | null
+          extra_withholding: number | null
+          filing_status: string | null
+          first_name: string
+          hire_date: string | null
+          id: string
+          last_name: string
+          location: string | null
+          manager: string | null
+          owner_user_id: string
+          phone: string | null
+          position: string | null
+          ssn_masked: string | null
+          state: string | null
+          status: string
+          updated_at: string
+          zip: string | null
+        }
+        Insert: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          department?: string | null
+          dependents_amount?: number | null
+          email?: string | null
+          extra_withholding?: number | null
+          filing_status?: string | null
+          first_name: string
+          hire_date?: string | null
+          id?: string
+          last_name: string
+          location?: string | null
+          manager?: string | null
+          owner_user_id: string
+          phone?: string | null
+          position?: string | null
+          ssn_masked?: string | null
+          state?: string | null
+          status?: string
+          updated_at?: string
+          zip?: string | null
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          department?: string | null
+          dependents_amount?: number | null
+          email?: string | null
+          extra_withholding?: number | null
+          filing_status?: string | null
+          first_name?: string
+          hire_date?: string | null
+          id?: string
+          last_name?: string
+          location?: string | null
+          manager?: string | null
+          owner_user_id?: string
+          phone?: string | null
+          position?: string | null
+          ssn_masked?: string | null
+          state?: string | null
+          status?: string
+          updated_at?: string
+          zip?: string | null
+        }
+        Relationships: []
+      }
       agency_financials: {
         Row: {
           avg_reimbursement_days: number | null

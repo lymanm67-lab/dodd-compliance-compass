@@ -27,7 +27,8 @@ const emptyForm = {
 };
 type FormState = typeof emptyForm;
 
-const EMPLOYEES_STORAGE_KEY = "employee_records_v1";
+import { supabase } from "@/integrations/supabase/client";
+import { useAgencyEmployees, type AgencyEmployee } from "@/hooks/useAgencyEmployees";
 
 interface Employee {
   id: string;
@@ -43,13 +44,21 @@ interface Employee {
   manager: string;
 }
 
-const sampleEmployees: Employee[] = [
-  { id: "1", firstName: "Maria", lastName: "Gonzalez", email: "maria@agency.com", phone: "(614) 555-0101", department: "Direct Care", position: "DSP Lead", status: "active", hireDate: "2024-03-15", location: "Columbus HQ", manager: "Sarah Johnson" },
-  { id: "2", firstName: "James", lastName: "Williams", email: "james@agency.com", phone: "(614) 555-0102", department: "Direct Care", position: "DSP", status: "active", hireDate: "2024-06-01", location: "Columbus HQ", manager: "Maria Gonzalez" },
-  { id: "3", firstName: "Aisha", lastName: "Patel", email: "aisha@agency.com", phone: "(614) 555-0103", department: "Administration", position: "QA Lead", status: "active", hireDate: "2023-11-20", location: "Cleveland Office", manager: "Sarah Johnson" },
-  { id: "4", firstName: "David", lastName: "Chen", email: "david@agency.com", phone: "(614) 555-0104", department: "Direct Care", position: "DSP", status: "onboarding", hireDate: "2026-04-01", location: "Columbus HQ", manager: "Maria Gonzalez" },
-  { id: "5", firstName: "Lisa", lastName: "Thompson", email: "lisa@agency.com", phone: "(614) 555-0105", department: "Finance", position: "Billing Specialist", status: "active", hireDate: "2024-01-10", location: "Columbus HQ", manager: "Sarah Johnson" },
-];
+function toEmployee(r: AgencyEmployee): Employee {
+  return {
+    id: r.id,
+    firstName: r.first_name,
+    lastName: r.last_name,
+    email: r.email ?? "",
+    phone: r.phone ?? "",
+    department: r.department ?? "",
+    position: r.position ?? "",
+    status: r.status,
+    hireDate: r.hire_date ?? "",
+    location: r.location ?? "",
+    manager: r.manager ?? "",
+  };
+}
 
 const statusColors: Record<string, string> = {
   active: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
@@ -65,12 +74,7 @@ export default function EmployeeRecordsPage() {
   const [filterDept, setFilterDept] = useState("all");
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
-  const [liveEmployees, setLiveEmployees] = useState<Employee[]>(() => {
-    try {
-      const raw = localStorage.getItem(EMPLOYEES_STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as Employee[]) : [];
-    } catch { return []; }
-  });
+  const { employees: rawEmployees, refetch } = useAgencyEmployees({ live: liveMode });
   const [form, setForm] = useState<FormState>(emptyForm);
   const updateForm = (patch: Partial<FormState>) => setForm(prev => ({ ...prev, ...patch }));
 
@@ -96,42 +100,57 @@ export default function EmployeeRecordsPage() {
     });
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!form.firstName || !form.lastName) {
       toast.error("First and last name are required");
       return;
     }
-    const newEmp: Employee = {
-      id: `emp-${Date.now()}`,
-      firstName: form.firstName,
-      lastName: form.lastName,
-      email: form.email,
-      phone: form.phone,
-      department: form.department || "Direct Care",
-      position: form.position || "DSP",
-      status: (form.status.toLowerCase() === "active" ? "active" : form.status.toLowerCase() === "terminated" ? "terminated" : "onboarding") as Employee["status"],
-      hireDate: form.hireDate || new Date().toISOString().slice(0, 10),
-      location: form.location || [form.city, form.state].filter(Boolean).join(", "),
-      manager: "",
-    };
-    setEmployees(prev => [...prev, newEmp]);
-    setForm(emptyForm);
-    setShowAddDialog(false);
-    toast.success("Employee added successfully");
-  };
-
-  useEffect(() => {
-    try { localStorage.setItem(EMPLOYEES_STORAGE_KEY, JSON.stringify(liveEmployees)); } catch {}
-  }, [liveEmployees]);
-
-  const employees = liveMode ? liveEmployees : sampleEmployees;
-  const setEmployees = (updater: Employee[] | ((prev: Employee[]) => Employee[])) => {
     if (!liveMode) {
       toast.info("Switch to Live mode to save changes");
       return;
     }
-    setLiveEmployees(prev => typeof updater === "function" ? (updater as any)(prev) : updater);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      toast.error("Please sign in to add caregivers");
+      return;
+    }
+    const status = form.status.toLowerCase() === "active"
+      ? "active"
+      : form.status.toLowerCase() === "terminated"
+        ? "terminated"
+        : "onboarding";
+    const { error } = await supabase.from("agency_employees").insert({
+      owner_user_id: user.id,
+      first_name: form.firstName,
+      last_name: form.lastName,
+      email: form.email || null,
+      phone: form.phone || null,
+      department: form.department || "Direct Care",
+      position: form.position || "DSP",
+      status,
+      hire_date: form.hireDate || new Date().toISOString().slice(0, 10),
+      location: form.location || [form.city, form.state].filter(Boolean).join(", ") || null,
+      manager: null,
+      address: form.address || null,
+      city: form.city || null,
+      state: form.state || null,
+      zip: form.zip || null,
+      ssn_masked: form.ssnMasked || null,
+      filing_status: form.filingStatus || null,
+      dependents_amount: form.dependentsAmount ? parseFloat(form.dependentsAmount) : null,
+      extra_withholding: form.extraWithholding ? parseFloat(form.extraWithholding) : null,
+    });
+    if (error) {
+      toast.error(`Failed to add: ${error.message}`);
+      return;
+    }
+    setForm(emptyForm);
+    setShowAddDialog(false);
+    toast.success("Employee added successfully");
+    void refetch();
   };
+
+  const employees = rawEmployees.map(toEmployee);
 
   const filtered = employees.filter(e => {
     const matchesSearch = `${e.firstName} ${e.lastName} ${e.email} ${e.position}`.toLowerCase().includes(search.toLowerCase());
@@ -139,23 +158,37 @@ export default function EmployeeRecordsPage() {
     return matchesSearch && matchesDept;
   });
 
-  const departments = [...new Set(employees.map(e => e.department))];
+  const departments = [...new Set(employees.map(e => e.department).filter(Boolean))];
 
-  const handleImport = (rows: ParsedEmployee[]) => {
-    const mapped: Employee[] = rows.map((r, i) => ({
-      id: `imp-${Date.now()}-${i}`,
-      firstName: r.firstName || "",
-      lastName: r.lastName || "",
-      email: r.email || "",
-      phone: r.phone || "",
+  const handleImport = async (rows: ParsedEmployee[]) => {
+    if (!liveMode) {
+      toast.info("Switch to Live mode to import caregivers");
+      return;
+    }
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      toast.error("Please sign in to import caregivers");
+      return;
+    }
+    const mapped = rows.map(r => ({
+      owner_user_id: user.id,
+      first_name: r.firstName || "Unknown",
+      last_name: r.lastName || "Unknown",
+      email: r.email || null,
+      phone: r.phone || null,
       department: r.department || "Direct Care",
       position: r.position || r.role || "DSP",
-      status: "active",
-      hireDate: r.hireDate || new Date().toISOString().slice(0, 10),
-      location: r.location || "",
-      manager: "",
+      status: "active" as const,
+      hire_date: r.hireDate || new Date().toISOString().slice(0, 10),
+      location: r.location || null,
     }));
-    setEmployees(prev => [...prev, ...mapped]);
+    const { error } = await supabase.from("agency_employees").insert(mapped);
+    if (error) {
+      toast.error(`Import failed: ${error.message}`);
+      return;
+    }
+    toast.success(`Imported ${mapped.length} caregivers`);
+    void refetch();
   };
 
   return (
