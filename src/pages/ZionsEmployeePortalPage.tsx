@@ -150,7 +150,7 @@ export default function ZionsEmployeePortalPage() {
                 "DODD-ready PDF generated for the 24-hour and 7-day reports",
               ]}
               cta="Continue — Sign Forms"
-              onCta={() => goTo(5)}
+              onCta={() => goToId("forms")}
             />
           )}
 
