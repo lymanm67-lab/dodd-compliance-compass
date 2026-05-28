@@ -125,7 +125,7 @@ export function ZionsScheduleForm({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Label htmlFor="sched-date" className="text-xs text-slate-600">Date</Label>
+            <Label htmlFor="sched-date" className="text-xs text-slate-100">Date</Label>
             <Input id="sched-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-9 w-[150px]" />
             <Badge variant="secondary" className="bg-violet-100 text-violet-700">{visits.length} visit{visits.length === 1 ? "" : "s"} · {totalHrs.toFixed(1)} hr</Badge>
           </div>

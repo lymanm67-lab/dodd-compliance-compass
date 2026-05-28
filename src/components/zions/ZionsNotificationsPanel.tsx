@@ -130,7 +130,7 @@ export function ZionsNotificationsPanel({ demo = false }: { demo?: boolean }) {
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="text-sm font-medium text-slate-900 truncate">{e.title}</div>
-                          {e.detail && <div className="text-xs text-slate-600 truncate">{e.detail}</div>}
+                          {e.detail && <div className="text-xs text-slate-100 truncate">{e.detail}</div>}
                           <div className="flex items-center gap-2 mt-0.5">
                             <span className="text-[10px] text-slate-500">{new Date(e.ts).toLocaleString()}</span>
                             {e.emailedTo && e.emailedTo.length > 0 && (
