@@ -29,7 +29,20 @@ interface Client {
   zip_code?: string;
 }
 
-export function EVVClockInOut({ clientsOverride }: { clientsOverride?: Client[] } = {}) {
+export interface PresetShift {
+  shiftId: string;
+  clientName: string;
+  service: string;
+  address: string;
+  startTime: string;
+  endTime: string;
+  shiftDate: string;
+}
+
+export function EVVClockInOut({
+  clientsOverride,
+  presetShift,
+}: { clientsOverride?: Client[]; presetShift?: PresetShift } = {}) {
   const { user } = useAuth();
   const [clients, setClients] = useState<Client[]>(clientsOverride ?? []);
   const [selectedClient, setSelectedClient] = useState<string>();
@@ -59,6 +72,24 @@ export function EVVClockInOut({ clientsOverride }: { clientsOverride?: Client[] 
       checkGPSAvailability();
     }
   }, [user]);
+
+  // Prefill from a scheduled shift selected in the scheduler
+  useEffect(() => {
+    if (!presetShift) return;
+    // Try to match the client by name; otherwise fall back to manual address
+    const match = clients.find(
+      (c) => `${c.first_name} ${c.last_name}`.toLowerCase() === presetShift.clientName.toLowerCase()
+    );
+    if (match) setSelectedClient(match.id);
+    if (presetShift.service) setServiceType(presetShift.service);
+    if (presetShift.address) {
+      setManualAddress(presetShift.address);
+      if (!match) setVerificationMethod("manual_address");
+    }
+    setNotes(
+      `Scheduled visit: ${presetShift.clientName} · ${presetShift.service} · ${presetShift.startTime}–${presetShift.endTime}`
+    );
+  }, [presetShift?.shiftId, clients.length]);
 
   // Live watch position whenever GPS is the chosen method
   useEffect(() => {
