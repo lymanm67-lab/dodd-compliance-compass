@@ -35,7 +35,19 @@ function filterByRange(log: ZionsLogEntry[], days: number) {
   return log.filter((e) => new Date(e.ts).getTime() >= cutoff);
 }
 
-export function ZionsNotificationsPanel() {
+const DEMO_LOG: ZionsLogEntry[] = [
+  { id: "d1", kind: "clockIn", title: "Aaliyah J. clocked in", detail: "GPS verified · 8455 Westwood, Whitehall", ts: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), read: false, emailedTo: ["devanerhamler@zionscaregivers.com"] },
+  { id: "d2", kind: "clockOut", title: "Marcus T. clocked out", detail: "6.25 hr shift · HPC service", ts: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(), read: false, emailedTo: ["devanerhamler@zionscaregivers.com"] },
+  { id: "d3", kind: "formSubmit", title: "HPC Daily Log submitted", detail: "Client: J. Brown · 14 tasks · signed", ts: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(), read: false, emailedTo: ["devanerhamler@zionscaregivers.com"] },
+  { id: "d4", kind: "formSubmit", title: "Transportation Log submitted", detail: "22.4 mi · pickup → day program", ts: new Date(Date.now() - 26 * 60 * 60 * 1000).toISOString(), read: true },
+  { id: "d5", kind: "clockIn", title: "Brianna W. clocked in", detail: "GPS verified · Reynoldsburg", ts: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), read: true },
+  { id: "d6", kind: "formSubmit", title: "MAR / TAR signed", detail: "Morning med-pass · 4 meds", ts: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), read: true },
+  { id: "d7", kind: "clockOut", title: "Diego R. clocked out", detail: "7.5 hr shift · Transportation", ts: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(), read: true },
+  { id: "d8", kind: "formSubmit", title: "HPC Daily Log submitted", detail: "Client: M. Coleman · 11 tasks", ts: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(), read: true },
+  { id: "d9", kind: "clockIn", title: "Sade O. clocked in", detail: "GPS verified · Bexley", ts: new Date(Date.now() - 70 * 24 * 60 * 60 * 1000).toISOString(), read: true },
+];
+
+export function ZionsNotificationsPanel({ demo = false }: { demo?: boolean }) {
   const [log, setLog] = useState<ZionsLogEntry[]>(() => getZionsLog());
   const [range, setRange] = useState<RangeKey>("daily");
   const settings = getZionsNotifSettings();
@@ -46,7 +58,8 @@ export function ZionsNotificationsPanel() {
     return () => window.removeEventListener(ZIONS_NOTIF_LOG_EVT, refresh);
   }, []);
 
-  const filtered = filterByRange(log, RANGES[range]);
+  const sourceLog = demo ? [...DEMO_LOG, ...log] : log;
+  const filtered = filterByRange(sourceLog, RANGES[range]);
   const counts = {
     clockIn: filtered.filter((e) => e.kind === "clockIn").length,
     clockOut: filtered.filter((e) => e.kind === "clockOut").length,
