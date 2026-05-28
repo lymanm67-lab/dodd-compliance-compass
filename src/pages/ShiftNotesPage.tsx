@@ -112,7 +112,7 @@ export default function ShiftNotesPage() {
         </div>
       )}
 
-      </div>
+
 
       {loading ? (
         <InlineLoadingState message="Loading shift notes…" />
