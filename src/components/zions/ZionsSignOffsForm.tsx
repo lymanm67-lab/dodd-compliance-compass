@@ -77,6 +77,20 @@ export function ZionsSignOffsForm({
   });
   const [scanForPolicy, setScanForPolicy] = useState<PolicyId | null>(null);
 
+  // Upload-to-library state
+  const uploadRef = useRef<HTMLInputElement>(null);
+  const [uploadImage, setUploadImage] = useState<string | null>(null);
+  const [uploadName, setUploadName] = useState<string>("");
+  const [convertOpen, setConvertOpen] = useState(false);
+
+  const handleLibraryUpload = async (file: File) => {
+    const b64 = await fileToBase64(file);
+    setUploadImage(b64);
+    setUploadName(file.name.replace(/\.[^.]+$/, ""));
+    setConvertOpen(true);
+    if (uploadRef.current) uploadRef.current.value = "";
+  };
+
   useEffect(() => {
     if (demo) return;
     try { localStorage.setItem(LS_KEY, JSON.stringify(records)); } catch { /* ignore */ }
