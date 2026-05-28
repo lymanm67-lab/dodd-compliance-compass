@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { geocodeAddress, haversineMeters } from "@/lib/geo";
 import { ScheduledVisitPicker } from "@/components/forms-engine";
 import type { ScheduledVisit } from "@/lib/zions/schedule";
+import { ShiftNotesSection } from "./ShiftNotesSection";
 
 const GEOFENCE_RADIUS_M = 150; // meters — flagged but not blocked beyond this
 
@@ -705,15 +706,8 @@ export function EVVClockInOut({
                 </Badge>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Visit Notes</label>
-                <Textarea
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Document activities, observations, and any concerns..."
-                  rows={4}
-                />
-              </div>
+              <ShiftNotesSection notes={notes} onChange={setNotes} />
+
 
               <Button 
                 onClick={handleClockOut} 
