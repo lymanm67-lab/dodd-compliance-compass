@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Save, FileSpreadsheet, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { ScanFormButton } from "./ScanFormButton";
+import { ScheduledVisitPicker } from "./ScheduledVisitPicker";
 import { supabase } from "@/integrations/supabase/client";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 import { useAuth } from "@/hooks/useAuth";
@@ -186,6 +187,19 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
         <div className="rounded-lg bg-blue-50 p-3 text-xs text-slate-900 font-medium">
           <b>{ZIONS_AGENCY.name}</b> · Provider #{ZIONS_AGENCY.providerNumber} · {ZIONS_AGENCY.county} County
         </div>
+        <ScheduledVisitPicker
+          onPick={(v) => {
+            setForm(f => ({
+              ...f,
+              individual_name: v.clientName || f.individual_name,
+              place_of_service: v.address || f.place_of_service,
+              shifts: (v.start || v.end)
+                ? [{ time_in: v.start || "", time_out: v.end || "" }]
+                : f.shifts,
+            }));
+            toast.success(`Prefilled from scheduled visit · ${v.clientName}`);
+          }}
+        />
         <div className="grid grid-cols-2 gap-3">
           <div><Label>Individual</Label><Input value={form.individual_name} onChange={e => setForm({...form, individual_name: e.target.value})} /></div>
           <div><Label>Individual Medicaid #</Label><Input value={form.individual_medicaid_number} onChange={e => setForm({...form, individual_medicaid_number: e.target.value})} placeholder="e.g. 1234567890" /></div>
