@@ -17,7 +17,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 
-type Props = { demo?: boolean; onContinue?: () => void };
+type Props = { demo?: boolean; onContinue?: () => void; onJumpToIncident?: () => void; onJumpToMileage?: () => void };
 
 const PTO_DEMO = [
   { id: "p1", type: "vacation", start: "2026-06-10", end: "2026-06-14", hours: 40, status: "approved" as const, reason: "Family trip" },
