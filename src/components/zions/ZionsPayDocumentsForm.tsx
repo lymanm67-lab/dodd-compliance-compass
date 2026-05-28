@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   DollarSign, FileText, CalendarDays, Banknote, Plus, Trash2, Download,
-  Briefcase, Save, CheckCircle2,
+  Briefcase, Save, CheckCircle2, UserCircle, Eye,
 } from "lucide-react";
 import { toast } from "sonner";
 
