@@ -131,7 +131,8 @@ export default function ShiftNotesPage() {
         </Card>
       ) : (
         <div className="grid gap-3">
-          {notes.map((n) => (
+          {visibleNotes.map((n) => (
+
             <Card
               key={n.id}
               className="cursor-pointer hover:shadow-md transition-shadow"
