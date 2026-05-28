@@ -60,14 +60,31 @@ export function ZionsPayDocumentsForm({
     return [];
   });
 
-  const [newStub, setNewStub] = useState<Omit<PayStub, "id" | "gross" | "net">>({
-    period_start: "",
-    period_end: "",
-    pay_date: "",
-    hours: 0,
-    rate: 18,
-    taxes: 0,
-    notes: "",
+  const [newStub, setNewStub] = useState<Omit<PayStub, "id" | "gross" | "net">>(() => {
+    if (demo) {
+      const today = new Date();
+      const end = new Date(today.getTime() - 1 * 86400000);
+      const start = new Date(end.getTime() - 13 * 86400000);
+      const pay = new Date(end.getTime() + 5 * 86400000);
+      return {
+        period_start: start.toISOString().slice(0, 10),
+        period_end: end.toISOString().slice(0, 10),
+        pay_date: pay.toISOString().slice(0, 10),
+        hours: 30,
+        rate: 18,
+        taxes: 97.20,
+        notes: "Includes $25 mileage reimbursement",
+      };
+    }
+    return {
+      period_start: "",
+      period_end: "",
+      pay_date: "",
+      hours: 0,
+      rate: 18,
+      taxes: 0,
+      notes: "",
+    };
   });
 
   useEffect(() => {
