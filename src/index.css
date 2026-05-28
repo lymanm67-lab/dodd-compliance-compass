@@ -121,6 +121,28 @@ html, body, #root {
     --sidebar-ring: 225 73% 45%;
   }
 
+  /* Scoped light-theme override: re-applies light tokens inside dark mode so
+     pages that hard-code dark text (e.g. text-slate-900) on Cards remain
+     readable. Apply to a top-level wrapper div on light-only pages. */
+  .force-light-theme,
+  .dark .force-light-theme {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 0 0% 8%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    color-scheme: light;
+  }
+
   .dark {
     /* Deep navy background - #0a1628 = hsl(218, 56%, 10%) */
     --background: 218 56% 10%;
