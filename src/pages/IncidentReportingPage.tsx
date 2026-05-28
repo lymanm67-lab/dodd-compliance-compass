@@ -8,15 +8,20 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { IncidentReportingTTSGuide } from "@/components/incident/IncidentReportingTTSGuide";
 import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 
 export default function IncidentReportingPage() {
   const { hasFeatureAccess } = useSubscription();
   const hasAccess = hasFeatureAccess("incident_reporting");
+  const { liveMode, setLiveMode } = useLiveMode("livedemo:incident-reporting");
 
   return (
     <div className="min-h-screen bg-background">
-      <DemoDataBadge className="mb-4" />
+      {!liveMode && <DemoDataBadge className="mb-4" />}
       <main className="container px-4 py-6 max-w-7xl mx-auto">
+        <div className="flex justify-end mb-3">
+          <LiveDemoToggle storageKey="livedemo:incident-reporting" value={liveMode} onChange={setLiveMode} />
+        </div>
         {/* Header */}
         <section className="mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 text-center sm:text-left">
