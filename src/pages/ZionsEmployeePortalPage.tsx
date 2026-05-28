@@ -131,6 +131,9 @@ export default function ZionsEmployeePortalPage() {
             <ZionsNotificationSettings />
             <FormsLibraryDrawer />
             <Button asChild variant="outline" size="sm">
+              <Link to="/employee-records?action=add"><UserPlus className="h-4 w-4 mr-1" /> Add Employee</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
           </div>
