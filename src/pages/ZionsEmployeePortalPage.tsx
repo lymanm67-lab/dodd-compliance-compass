@@ -17,6 +17,7 @@ import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
+import { ZionsProfileForm } from "@/components/zions/ZionsProfileForm";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
 import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
@@ -84,17 +85,10 @@ export default function ZionsEmployeePortalPage() {
         >
           {/* Profile */}
           {activeId === "profile" && (
-            <PlaceholderCard live={liveMode}
-              image={sceneClockIn}
-              title="Caregiver Profile & Training"
-              bullets={[
-                "First Aid / CPR — current through 09/2026",
-                "DODD Initial Training — complete",
-                "TB screening — current",
-                "I-9 + W-4 — on file",
-              ]}
-              cta="Looks good — view Today's Schedule"
-              onCta={() => goToId("schedule")}
+            <ZionsProfileForm
+              key={liveMode ? "live-profile" : "demo-profile"}
+              demo={!liveMode}
+              onContinue={() => goToId("schedule")}
             />
           )}
 
