@@ -1018,9 +1018,9 @@ const BILL_STEPS: Omit<DemoStep, "image" | "accent">[] = [
 // ============================================================
 // EXPORTS
 // ============================================================
-export const nmtDriverDemoSteps: DemoStep[] = withImagesAndAccents(NMT_STEPS, nmtCover);
-export const dspDemoSteps: DemoStep[] = withImagesAndAccents(DSP_STEPS, dspCover);
-export const qidpDemoSteps: DemoStep[] = withImagesAndAccents(QIDP_STEPS, qidpCover);
-export const qaDemoSteps: DemoStep[] = withImagesAndAccents(QA_STEPS, qaCover);
-export const schedulerDemoSteps: DemoStep[] = withImagesAndAccents(SCHED_STEPS, schedulerCover);
-export const billingDemoSteps: DemoStep[] = withImagesAndAccents(BILL_STEPS, billingCover);
+export const nmtDriverDemoSteps: DemoStep[] = withImagesAndAccents(NMT_STEPS, NMT_IMAGES);
+export const dspDemoSteps: DemoStep[] = withImagesAndAccents(DSP_STEPS, DSP_IMAGES);
+export const qidpDemoSteps: DemoStep[] = withImagesAndAccents(QIDP_STEPS, QIDP_IMAGES);
+export const qaDemoSteps: DemoStep[] = withImagesAndAccents(QA_STEPS, QA_IMAGES);
+export const schedulerDemoSteps: DemoStep[] = withImagesAndAccents(SCHED_STEPS, SCHED_IMAGES);
+export const billingDemoSteps: DemoStep[] = withImagesAndAccents(BILL_STEPS, BILL_IMAGES);
