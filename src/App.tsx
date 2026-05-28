@@ -457,6 +457,7 @@ function AnimatedRoutes() {
                 <Route path="/poc-builder" element={<POCBuilderPage />} />
                 <Route path="/mock-audit" element={<MockAuditPage />} />
                 <Route path="/evv" element={<EVVPage />} />
+                <Route path="/shift-notes" element={<ShiftNotesPage />} />
                 <Route path="/billing" element={<BillingPage />} />
                 <Route path="/ehr" element={<EHRPage />} />
                 <Route path="/staff-onboarding" element={<StaffOnboardingPage />} />
