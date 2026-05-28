@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { z } from "zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -6,8 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Save, UserCog, CheckCircle2 } from "lucide-react";
+import { Save, UserCog, CheckCircle2, Lock, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import type { AgencyEmployee } from "@/hooks/useAgencyEmployees";
 
 const LS_KEY = "zions_employee_profile_v1";
 
@@ -47,8 +49,22 @@ const demoProfile: Profile = {
   tb_current: true,
 };
 
-export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean; onContinue?: () => void }) {
+export function ZionsProfileForm({
+  demo = false,
+  employee = null,
+  onContinue,
+}: { demo?: boolean; employee?: AgencyEmployee | null; onContinue?: () => void }) {
+  // Build prefill from active employee whenever available
+  const employeePrefill = (e: AgencyEmployee | null): Partial<Profile> => e ? {
+    full_name: `${e.first_name} ${e.last_name}`.trim(),
+    title: e.position || "Direct Support Professional",
+    email: e.email ?? "",
+    phone: e.phone ?? "",
+    hire_date: e.hire_date ?? "",
+  } : {};
+
   const [form, setForm] = useState<Profile>(() => {
+    if (employee) return { ...blank, ...demoProfile, ...employeePrefill(employee) } as Profile;
     if (demo) return demoProfile;
     try {
       const raw = localStorage.getItem(LS_KEY);
@@ -57,6 +73,13 @@ export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean;
     return blank;
   });
   const [saved, setSaved] = useState(false);
+
+  // Re-apply identity prefill when the selected employee changes
+  useEffect(() => {
+    if (!employee) return;
+    setForm(f => ({ ...f, ...employeePrefill(employee) } as Profile));
+    setSaved(false);
+  }, [employee?.id]);
 
   useEffect(() => { setSaved(false); }, [form]);
 
@@ -74,6 +97,8 @@ export function ZionsProfileForm({ demo = false, onContinue }: { demo?: boolean;
     setSaved(true);
     toast.success(demo ? "Profile saved (demo mode)" : "Profile saved");
   };
+
+  const identityLocked = !!employee;
 
   return (
     <Card>
