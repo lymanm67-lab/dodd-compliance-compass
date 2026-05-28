@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase, Edit, Eye, Upload, Activity, ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
