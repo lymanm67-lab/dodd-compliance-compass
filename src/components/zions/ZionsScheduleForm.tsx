@@ -122,6 +122,22 @@ export function ZionsScheduleForm({
           </div>
         </div>
 
+        {/* How to use Today's Schedule */}
+        <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs text-slate-700">
+          <div className="flex items-center gap-2 font-semibold text-violet-800 mb-1.5">
+            <Info className="h-3.5 w-3.5" /> How to use Today's Schedule
+          </div>
+          <ol className="list-decimal list-inside space-y-1">
+            <li><strong>Plan your day</strong> — add every authorized visit with start/end times, client, service type, and address.</li>
+            <li><strong>Save once</strong> — this becomes the single source of truth for Clock In and Log Visit.</li>
+            <li><span className="inline-flex items-center gap-1"><Clock className="h-3 w-3 inline text-sky-600" /> <strong>Clock In</strong></span> — pick a scheduled visit from the dropdown to auto-fill client, service, and address. Then verify with GPS or telephony.</li>
+            <li><span className="inline-flex items-center gap-1"><ClipboardList className="h-3 w-3 inline text-emerald-600" /> <strong>Log Visit</strong></span> — pick a scheduled visit to pre-fill client, time, and address. Just add your notes, MAR, or mileage.</li>
+          </ol>
+          <p className="text-[11px] text-slate-600 mt-1.5">
+            Schedule is the plan. Clock In and Log Visit are the execution. You never re-enter the same client twice.
+          </p>
+        </div>
+
         <div className="space-y-3">
           {visits.map((v, idx) => (
             <div key={v.id} className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-3">
