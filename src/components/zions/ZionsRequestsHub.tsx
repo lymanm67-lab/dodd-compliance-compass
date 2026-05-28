@@ -266,13 +266,13 @@ function SwapTab({ demo }: { demo: boolean }) {
   const [posted, setPosted] = useState<string[]>([]);
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4">
+    <div className="space-y-4 rounded-xl bg-white p-4 border border-slate-200">
+      <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
         <div className="font-semibold text-indigo-900 text-sm flex items-center gap-2">
           <Repeat className="h-4 w-4" /> How shift swaps work
         </div>
-        <p className="text-xs text-slate-700 mt-1">
-          Pick up an <strong>open shift</strong> below, or <strong>post one of yours</strong> for another caregiver to claim. All swaps need admin approval before they're locked into the schedule.
+        <p className="text-xs text-slate-800 mt-1">
+          Pick up an <strong className="text-slate-900">open shift</strong> below, or <strong className="text-slate-900">post one of yours</strong> for another caregiver to claim. All swaps need admin approval before they're locked into the schedule.
         </p>
       </div>
 
@@ -283,16 +283,16 @@ function SwapTab({ demo }: { demo: boolean }) {
           {OPEN_SHIFTS.map((s) => {
             const isClaimed = claimed.includes(s.id);
             return (
-              <Card key={s.id} className={`border ${isClaimed ? "border-emerald-300 bg-emerald-50/40" : "border-slate-200"}`}>
+              <Card key={s.id} className={`border ${isClaimed ? "border-emerald-300 bg-emerald-50" : "border-slate-200 bg-white"}`}>
                 <CardContent className="p-3 flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <div className="font-medium text-slate-900 text-sm">{s.client} · {s.service}</div>
-                    <div className="text-xs text-slate-600">{s.date} · {s.time} · {s.miles}{s.premium ? ` · ${s.premium}` : ""}</div>
+                    <div className="text-xs text-slate-700">{s.date} · {s.time} · {s.miles}{s.premium ? ` · ${s.premium}` : ""}</div>
                   </div>
                   {isClaimed ? (
-                    <Badge className="bg-emerald-600 hover:bg-emerald-600 gap-1"><Check className="h-3 w-3" /> Claimed — pending admin</Badge>
+                    <Badge className="bg-emerald-600 hover:bg-emerald-600 text-white gap-1"><Check className="h-3 w-3" /> Claimed — pending admin</Badge>
                   ) : (
-                    <Button size="sm" variant="outline" className="border-indigo-300 text-indigo-700 hover:bg-indigo-50"
+                    <Button size="sm" variant="outline" className="border-indigo-300 text-indigo-700 hover:bg-indigo-50 bg-white"
                       onClick={() => { setClaimed([...claimed, s.id]); toast.success(`Claim submitted for ${s.client} — admin will confirm.`); }}>
                       Claim Shift
                     </Button>
@@ -311,11 +311,11 @@ function SwapTab({ demo }: { demo: boolean }) {
           {MY_SHIFTS.map((s) => {
             const isPosted = posted.includes(s.id);
             return (
-              <Card key={s.id} className={`border ${isPosted ? "border-amber-300 bg-amber-50/40" : "border-slate-200"}`}>
+              <Card key={s.id} className={`border ${isPosted ? "border-amber-300 bg-amber-50" : "border-slate-200 bg-white"}`}>
                 <CardContent className="p-3 flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <div className="font-medium text-slate-900 text-sm">{s.client}</div>
-                    <div className="text-xs text-slate-600">{s.date} · {s.time}</div>
+                    <div className="text-xs text-slate-700">{s.date} · {s.time}</div>
                   </div>
                   {isPosted ? (
                     <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-200 gap-1">
