@@ -107,7 +107,7 @@ export function ZionsIncidentForm({
     } catch {}
     return [];
   });
-  const [form, setForm] = useState(blank());
+  const [form, setForm] = useState(() => demo ? blank() : applyDefaults(blank(), getFormDefaults(undefined, "incident")));
   const [showForm, setShowForm] = useState(reports.length === 0);
   const [submitting, setSubmitting] = useState(false);
 
