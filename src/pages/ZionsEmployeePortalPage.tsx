@@ -26,8 +26,8 @@ import sceneMAR from "@/assets/zions/scene-mar.jpg";
 
 const STEPS: WizardStep[] = [
   { id: "profile",   label: "Profile & Training", shortLabel: "Profile",  icon: Award,          color: "text-indigo-500", description: "Confirm personal info, certifications, and training status." },
-  { id: "clock",     label: "Clock In / Out",     shortLabel: "Clock",    icon: Clock,          color: "text-sky-500",    description: "Start every shift. Hours sync to payroll and EVV." },
   { id: "schedule",  label: "Today's Schedule",   shortLabel: "Schedule", icon: CalendarDays,   color: "text-violet-500", description: "Who you're serving today, where, and what's authorized." },
+  { id: "clock",     label: "Clock In / Out",     shortLabel: "Clock",    icon: Clock,          color: "text-sky-500",    description: "Start every shift. Hours sync to payroll and EVV." },
   { id: "logvisit",  label: "Log Visit",          shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500", description: "HPC daily log, Transportation mileage, MAR/TAR — paperless." },
   { id: "incident",  label: "Incident Reporting", shortLabel: "Incident", icon: AlertTriangle,  color: "text-rose-500",   description: "File MUI or UI reports for anything that happened during your shift." },
   { id: "forms",     label: "Forms & Sign-offs",  shortLabel: "Forms",    icon: FileSignature,  color: "text-amber-500",  description: "Sign outstanding policies and acknowledgments." },
@@ -35,11 +35,12 @@ const STEPS: WizardStep[] = [
 ];
 
 export default function ZionsEmployeePortalPage() {
-  const [activeId, setActiveId] = useState("clock");
+  const [activeId, setActiveId] = useState("profile");
   const [visitTab, setVisitTab] = useState("hpc");
   const [liveMode, setLiveMode] = useState(false);
   const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
   const goTo = (i: number) => setActiveId(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
+  const goToId = (id: string) => { const i = STEPS.findIndex(s => s.id === id); if (i >= 0) goTo(i); };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
@@ -92,8 +93,8 @@ export default function ZionsEmployeePortalPage() {
                 "TB screening — current",
                 "I-9 + W-4 — on file",
               ]}
-              cta="Looks good — go to Clock In"
-              onCta={() => goTo(1)}
+              cta="Looks good — view Today's Schedule"
+              onCta={() => goToId("schedule")}
             />
           )}
 
@@ -119,8 +120,8 @@ export default function ZionsEmployeePortalPage() {
                 "1:00p–2:30p — M. Smith · Transport to day program",
                 "3:00p–5:00p — R. Jones · HPC + MAR",
               ]}
-              cta="Start documenting — Log Visit"
-              onCta={() => goTo(3)}
+              cta="Ready to start — Clock In"
+              onCta={() => goToId("clock")}
             />
           )}
 
@@ -149,7 +150,7 @@ export default function ZionsEmployeePortalPage() {
                 "DODD-ready PDF generated for the 24-hour and 7-day reports",
               ]}
               cta="Continue — Sign Forms"
-              onCta={() => goTo(5)}
+              onCta={() => goToId("forms")}
             />
           )}
 
@@ -165,7 +166,7 @@ export default function ZionsEmployeePortalPage() {
                 "Vehicle Use Agreement (NMT staff)",
               ]}
               cta="Continue — Pay & Documents"
-              onCta={() => goTo(6)}
+              onCta={() => goToId("pay")}
             />
           )}
 
@@ -181,7 +182,7 @@ export default function ZionsEmployeePortalPage() {
                 "W-2 and pay stubs always available",
               ]}
               cta="You've completed the walkthrough"
-              onCta={() => goTo(0)}
+              onCta={() => goToId("profile")}
             />
           )}
         </ESSWizardChrome>
