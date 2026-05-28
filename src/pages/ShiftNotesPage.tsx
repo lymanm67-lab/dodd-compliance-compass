@@ -11,7 +11,8 @@ import { ShiftNoteDialog } from "@/components/shift-notes/ShiftNoteDialog";
 import { InlineLoadingState } from "@/components/AuthLoadingState";
 import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
-import { demoSharedShiftNotes } from "@/data/demoSharedShiftNotes";
+import { demoSharedShiftNotes, demoSharedShiftNoteAcks } from "@/data/demoSharedShiftNotes";
+import { ShiftNoteAckPanel } from "@/components/shift-notes/ShiftNoteAckPanel";
 
 
 interface ShiftNote {
