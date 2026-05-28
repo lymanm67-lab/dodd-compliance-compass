@@ -20,7 +20,9 @@ const DIRECT_CARE_NEEDS = [
   "Transport into community weekly",
   "Transport to doctor appointments weekly",
   "Assist with money management weekly",
+  "Other",
 ];
+
 
 const PLACE_OF_SERVICE_OPTIONS = [
   "Individual's Home",
