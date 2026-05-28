@@ -4,6 +4,7 @@ import { Camera, Loader2, X, Upload, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ConvertToTemplateDialog } from "./ConvertToTemplateDialog";
 
 type FormType = "hpc" | "transport" | "mar";
 
@@ -12,6 +13,12 @@ interface Props {
   onParsed: (parsed: any) => void;
   label?: string;
 }
+
+const SUGGESTED: Record<FormType, string> = {
+  hpc: "HPC Service Delivery Log",
+  transport: "Transportation Trip Log",
+  mar: "Medication Administration Record",
+};
 
 const fileToBase64 = (f: File) =>
   new Promise<string>((resolve, reject) => {
@@ -29,6 +36,8 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
   const [open, setOpen] = useState(false);
   const [facingMode, setFacingMode] = useState<"environment" | "user">("environment");
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [convertOpen, setConvertOpen] = useState(false);
+  const [lastImage, setLastImage] = useState<string | null>(null);
 
   const stopStream = () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -61,6 +70,7 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
 
   const sendToOcr = async (imageBase64: string) => {
     setBusy(true);
+    setLastImage(imageBase64);
     try {
       const { data, error } = await supabase.functions.invoke("zions-form-ocr", {
         body: { imageBase64, formType },
@@ -68,11 +78,16 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
       if (error) throw error;
       if (!data?.parsed) {
         toast.warning("Could not read that form clearly — try a sharper photo.");
+        // Still offer to save as a fillable template
+        setOpen(false);
+        setConvertOpen(true);
         return;
       }
       onParsed(data.parsed);
       toast.success("Form scanned — review and save.");
       setOpen(false);
+      // Offer to save the original form as a reusable fillable template
+      setConvertOpen(true);
     } catch (e) {
       toast.error("Scan failed: " + (e as Error).message);
     } finally {
@@ -180,6 +195,13 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
           </div>
         </DialogContent>
       </Dialog>
+
+      <ConvertToTemplateDialog
+        open={convertOpen}
+        imageBase64={lastImage}
+        suggestedName={SUGGESTED[formType]}
+        onClose={() => setConvertOpen(false)}
+      />
     </>
   );
 }

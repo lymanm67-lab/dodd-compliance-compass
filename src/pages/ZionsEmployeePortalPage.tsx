@@ -22,6 +22,7 @@ import { ZionsProfileForm } from "@/components/zions/ZionsProfileForm";
 import { ZionsScheduleForm } from "@/components/zions/ZionsScheduleForm";
 import { ZionsIncidentForm } from "@/components/zions/ZionsIncidentForm";
 import { ZionsSignOffsForm } from "@/components/zions/ZionsSignOffsForm";
+import { FormsLibraryDrawer } from "@/components/zions/FormsLibraryDrawer";
 
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
@@ -74,6 +75,7 @@ export default function ZionsEmployeePortalPage() {
               <span className={`text-xs font-semibold ${!liveMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
             </div>
             {!liveMode && <span className="text-xs text-slate-200 hidden sm:inline">Sample data shown</span>}
+            <FormsLibraryDrawer />
             <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
