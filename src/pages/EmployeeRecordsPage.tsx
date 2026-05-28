@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -14,6 +15,8 @@ import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { EmployeeActivityPanel } from "@/components/employees/EmployeeActivityPanel";
 import { UploadRosterButton, type ParsedEmployee } from "@/components/employees/UploadRosterButton";
+
+const EMPLOYEES_STORAGE_KEY = "employee_records_v1";
 
 interface Employee {
   id: string;
