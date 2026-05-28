@@ -15,6 +15,7 @@ import {
   Ban, Eye, Printer, Send
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 
 interface PayrollRun {
   id: string;
@@ -79,10 +80,13 @@ const statusConfig: Record<string, { label: string; color: string; icon: typeof 
 };
 
 export default function PayrollProcessingPage() {
+  const { liveMode, setLiveMode } = useLiveMode("livedemo:payroll-processing");
   const [activeTab, setActiveTab] = useState("runs");
   const [selectedRun, setSelectedRun] = useState<PayrollRun | null>(null);
   const [frequency, setFrequency] = useState("biweekly");
   const [autoCalcTax, setAutoCalcTax] = useState(true);
+  const runs = liveMode ? [] : MOCK_RUNS;
+  const stubs = liveMode ? [] : MOCK_STUBS;
 
   const handleRunPayroll = () => {
     toast.success("Payroll run initiated — calculating gross-to-net for 24 employees...");
@@ -97,7 +101,7 @@ export default function PayrollProcessingPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
-      <DemoDataBadge className="mb-4" />
+      {!liveMode && <DemoDataBadge className="mb-4" />}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
@@ -105,9 +109,12 @@ export default function PayrollProcessingPage() {
           </h1>
           <p className="text-muted-foreground mt-1">Run payroll, calculate taxes, approve & process payments</p>
         </div>
-        <Button onClick={handleRunPayroll} className="gap-2">
-          <Play className="h-4 w-4" /> Run New Payroll
-        </Button>
+        <div className="flex items-center gap-3">
+          <LiveDemoToggle storageKey="livedemo:payroll-processing" value={liveMode} onChange={setLiveMode} />
+          <Button onClick={handleRunPayroll} className="gap-2">
+            <Play className="h-4 w-4" /> Run New Payroll
+          </Button>
+        </div>
       </div>
 
       {/* Summary Cards */}
