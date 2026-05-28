@@ -84,7 +84,9 @@ export default function ShiftNotesPage() {
           </h1>
           <p className="text-muted-foreground mt-1">
             Document each shift worked with an individual — EVV-ready, DODD-aligned.
+          </p>
         </div>
+
         <Button onClick={handleNew} size="lg">
           <Plus className="h-4 w-4 mr-2" /> New Shift Note
         </Button>
