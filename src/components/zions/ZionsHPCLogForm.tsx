@@ -12,6 +12,26 @@ import { supabase } from "@/integrations/supabase/client";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 import { useAuth } from "@/hooks/useAuth";
 
+const DIRECT_CARE_NEEDS = [
+  "Hygiene",
+  "Medication Administration daily",
+  "Cook and Clean daily",
+  "Grocery Shopping monthly",
+  "Transport into community weekly",
+  "Transport to doctor appointments weekly",
+  "Assist with money management weekly",
+];
+
+const PLACE_OF_SERVICE_OPTIONS = [
+  "Individual's Home",
+  "Family Home",
+  "Community",
+  "Day Program Site",
+  "Medical Appointment",
+  "Other",
+];
+
+
 function calcUnits(timeIn: string, timeOut: string) {
   if (!timeIn || !timeOut) return 0;
   const [h1, m1] = timeIn.split(":").map(Number);
