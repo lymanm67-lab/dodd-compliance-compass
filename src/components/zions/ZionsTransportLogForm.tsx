@@ -81,7 +81,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success("Trip logged.");
-    setForm(f => ({ ...f, origin: "", destination: "", odometer_start: "", odometer_end: "" }));
+    setForm(f => ({ ...f, origin: "", destination: "", odometer_start: "", odometer_end: "", notes: "" }));
   };
 
   return (
@@ -116,6 +116,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
           ))}
         </div>
         <div><Label>Driver Initials</Label><Input maxLength={5} value={form.driver_initials} onChange={e => setForm({...form, driver_initials: e.target.value.toUpperCase()})} /></div>
+        <div><Label>Trip Notes</Label><Textarea placeholder="Record any observations: traffic delays, passenger incidents, vehicle issues, route changes…" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} rows={3} /></div>
         <Button onClick={save} disabled={saving} className="w-full bg-sky-600 hover:bg-sky-700"><Save className="h-4 w-4 mr-2" />Save Trip</Button>
       </CardContent>
     </Card>
