@@ -325,7 +325,7 @@ export default function AdminABTestingPage() {
                 <BarChart3 className="h-6 w-6 sm:h-8 sm:w-8 text-primary shrink-0" />
                 A/B Testing
               </h1>
-              <p className="text-xs sm:text-sm mt-1 text-gray-400">
+              <p className="text-xs sm:text-sm mt-1 text-muted-foreground">
                 Monitor experiment performance
               </p>
             </div>

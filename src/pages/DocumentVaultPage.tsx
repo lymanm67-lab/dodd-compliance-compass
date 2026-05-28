@@ -270,7 +270,7 @@ const getExpirationStatus = (date?: string) => {
                 <FolderOpen className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
                 Document Vault
               </h1>
-              <p className="text-xs sm:text-sm mt-1 text-gray-400">
+              <p className="text-xs sm:text-sm mt-1 text-muted-foreground">
                 Manage compliance documents
               </p>
             </div>
