@@ -7,7 +7,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
-  FileSignature, DollarSign, Building2, ArrowLeft,
+  FileSignature, DollarSign, Building2, ArrowLeft, UserPlus,
   FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles,
 } from "lucide-react";
 import AdvancedScheduler from "@/components/scheduling/AdvancedScheduler";
