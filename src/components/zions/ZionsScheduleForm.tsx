@@ -210,7 +210,7 @@ export function ZionsScheduleForm({
                     </SelectContent>
                   </Select>
                   {employees.length === 0 && (
-                    <p className="text-[11px] text-slate-500 mt-1">
+                    <p className="text-[11px] text-slate-300 mt-1">
                       No employees yet — use <strong>Add employee</strong> below to build your roster.
                     </p>
                   )}
