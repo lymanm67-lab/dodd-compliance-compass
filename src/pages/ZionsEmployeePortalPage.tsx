@@ -70,7 +70,7 @@ export default function ZionsEmployeePortalPage() {
               <Switch checked={!liveMode} onCheckedChange={(v) => setLiveMode(!v)} aria-label="Toggle demo mode" />
               <span className={`text-xs font-semibold ${!liveMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
             </div>
-            {!liveMode && <span className="text-xs text-slate-500 hidden sm:inline">Sample data shown</span>}
+            {!liveMode && <span className="text-xs text-slate-200 hidden sm:inline">Sample data shown</span>}
             <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>

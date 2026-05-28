@@ -175,9 +175,9 @@ export function ZionsIncidentForm({
                         {r.classification}
                       </Badge>
                       <span className="text-sm font-medium">{typeLabel}</span>
-                      <span className="text-xs text-slate-500">· {r.individual_name}</span>
+                      <span className="text-xs text-slate-200">· {r.individual_name}</span>
                     </div>
-                    <p className="text-xs text-slate-600 mt-1">
+                    <p className="text-xs mt-1 text-slate-200">
                       {r.incident_date} {r.incident_time} · {r.location}
                     </p>
                     <p className="text-sm text-slate-700 mt-1.5 line-clamp-2">{r.description}</p>
