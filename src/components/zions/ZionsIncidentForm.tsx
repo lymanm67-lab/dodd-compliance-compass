@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, Save, Trash2, Plus, CheckCircle2, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { useMUIIncidents } from "@/hooks/useMUIIncidents";
+import { useAuth } from "@/hooks/useAuth";
 
 const LS_KEY = "zions_incident_reports_v1";
 
@@ -91,6 +93,8 @@ export function ZionsIncidentForm({
   demo = false,
   onContinue,
 }: { demo?: boolean; onContinue?: () => void }) {
+  const { user } = useAuth();
+  const { create: createMUI } = useMUIIncidents();
   const [reports, setReports] = useState<Incident[]>(() => {
     if (demo) return demoReports();
     try {
@@ -101,6 +105,7 @@ export function ZionsIncidentForm({
   });
   const [form, setForm] = useState(blank());
   const [showForm, setShowForm] = useState(reports.length === 0);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (demo) return;
@@ -113,25 +118,62 @@ export function ZionsIncidentForm({
   const classificationOf = (type: string): "MUI" | "UI" =>
     (INCIDENT_TYPES.find(t => t.value === type)?.classification as "MUI" | "UI") ?? "UI";
 
-  const submit = () => {
+  const submit = async () => {
     const result = schema.safeParse(form);
     if (!result.success) {
       toast.error(result.error.issues[0]?.message ?? "Please complete the form");
       return;
     }
+    const classification = classificationOf(result.data.incident_type);
+    const typeLabel = INCIDENT_TYPES.find(t => t.value === result.data.incident_type)?.label ?? result.data.incident_type;
     const newReport: Incident = {
       ...result.data,
       id: crypto.randomUUID(),
       submitted_at: new Date().toISOString(),
-      classification: classificationOf(result.data.incident_type),
+      classification,
     };
+
+    // Always update local list (instant UI)
     setReports(r => [newReport, ...r]);
+
+    // Sync to database + MUI Reporting page (skip in demo)
+    if (!demo) {
+      if (!user) {
+        toast.warning("Saved locally — sign in to sync to MUI Reporting");
+      } else {
+        setSubmitting(true);
+        const occurred_at = new Date(`${result.data.incident_date}T${result.data.incident_time}:00`).toISOString();
+        const severity =
+          classification === "MUI" && /death|abuse_sexual|abuse_physical/.test(result.data.incident_type) ? "critical" :
+          classification === "MUI" ? "high" :
+          /med_error|behavior/.test(result.data.incident_type) ? "medium" : "low";
+        const notifications = [
+          result.data.notified_qidp && "QIDP notified",
+          result.data.notified_guardian && "Guardian/family notified",
+          result.data.notified_911 && "911/law enforcement called",
+        ].filter(Boolean).join(" · ");
+        await createMUI({
+          category: typeLabel,
+          severity,
+          status: "reported",
+          occurred_at,
+          reported_at: new Date().toISOString(),
+          individual_name: result.data.individual_name,
+          location: result.data.location,
+          description: result.data.description,
+          action_taken: [result.data.immediate_action, notifications && `Notifications: ${notifications}`, result.data.witnesses && `Witnesses: ${result.data.witnesses}`, result.data.injuries && `Injuries: ${result.data.injuries}`, `Reporter: ${result.data.reporter_name}`].filter(Boolean).join("\n\n"),
+          reported_to_board: classification === "MUI",
+        });
+        setSubmitting(false);
+      }
+    }
+
     setForm(blank());
     setShowForm(false);
     toast.success(
-      newReport.classification === "MUI"
-        ? "MUI filed — QIDP & Owner notified (24-hr DODD report queued)"
-        : "UI logged — added to weekly summary"
+      classification === "MUI"
+        ? "MUI filed — synced to MUI Reporting (24-hr DODD notification queued)"
+        : "UI logged — synced to MUI Reporting (weekly summary)"
     );
   };
 
@@ -279,8 +321,8 @@ export function ZionsIncidentForm({
             </div>
 
             <div className="flex gap-2">
-              <Button onClick={submit} className="bg-rose-600 hover:bg-rose-700 text-white">
-                <Save className="h-4 w-4 mr-2" /> Submit Report
+              <Button onClick={submit} disabled={submitting} className="bg-rose-600 hover:bg-rose-700 text-white">
+                <Save className="h-4 w-4 mr-2" /> {submitting ? "Submitting…" : "Submit Report"}
               </Button>
               <Button variant="outline" onClick={() => { setForm(blank()); setShowForm(false); }}>Cancel</Button>
             </div>
