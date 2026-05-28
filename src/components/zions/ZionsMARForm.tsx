@@ -135,7 +135,9 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
       if (e2) { setSaving(false); return toast.error(e2.message); }
     }
     setSaving(false);
+    saveFormDefaults(user.id, "mar", form, MAR_STICKY as any);
     toast.success("MAR saved.");
+
   };
 
   const setMedDay = (i: number, day: number, val: string) =>
