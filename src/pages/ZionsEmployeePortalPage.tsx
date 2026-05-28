@@ -18,6 +18,7 @@ import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
 import { ZionsProfileForm } from "@/components/zions/ZionsProfileForm";
+import { ZionsScheduleForm } from "@/components/zions/ZionsScheduleForm";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
 import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
@@ -106,16 +107,10 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Schedule */}
           {activeId === "schedule" && (
-            <PlaceholderCard live={liveMode}
-              image={sceneClockIn}
-              title="Today's Schedule"
-              bullets={[
-                "9:00a–12:00p — J. Doe · HPC at 123 Main St (Franklin Co.)",
-                "1:00p–2:30p — M. Smith · Transport to day program",
-                "3:00p–5:00p — R. Jones · HPC + MAR",
-              ]}
-              cta="Ready to start — Clock In"
-              onCta={() => goToId("clock")}
+            <ZionsScheduleForm
+              key={liveMode ? "live-schedule" : "demo-schedule"}
+              demo={!liveMode}
+              onContinue={() => goToId("clock")}
             />
           )}
 
