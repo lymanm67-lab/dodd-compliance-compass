@@ -60,14 +60,31 @@ export function ZionsPayDocumentsForm({
     return [];
   });
 
-  const [newStub, setNewStub] = useState<Omit<PayStub, "id" | "gross" | "net">>({
-    period_start: "",
-    period_end: "",
-    pay_date: "",
-    hours: 0,
-    rate: 18,
-    taxes: 0,
-    notes: "",
+  const [newStub, setNewStub] = useState<Omit<PayStub, "id" | "gross" | "net">>(() => {
+    if (demo) {
+      const today = new Date();
+      const end = new Date(today.getTime() - 1 * 86400000);
+      const start = new Date(end.getTime() - 13 * 86400000);
+      const pay = new Date(end.getTime() + 5 * 86400000);
+      return {
+        period_start: start.toISOString().slice(0, 10),
+        period_end: end.toISOString().slice(0, 10),
+        pay_date: pay.toISOString().slice(0, 10),
+        hours: 30,
+        rate: 18,
+        taxes: 97.20,
+        notes: "Includes $25 mileage reimbursement",
+      };
+    }
+    return {
+      period_start: "",
+      period_end: "",
+      pay_date: "",
+      hours: 0,
+      rate: 18,
+      taxes: 0,
+      notes: "",
+    };
   });
 
   useEffect(() => {
@@ -131,12 +148,25 @@ export function ZionsPayDocumentsForm({
     try { const r = localStorage.getItem(LS_PTO); if (r) return JSON.parse(r); } catch { /* ignore */ }
     return [];
   });
-  const [ptoForm, setPtoForm] = useState<Omit<PTORequest, "id" | "status" | "submitted_at">>({
-    start_date: "",
-    end_date: "",
-    hours: 8,
-    type: "PTO",
-    reason: "",
+  const [ptoForm, setPtoForm] = useState<Omit<PTORequest, "id" | "status" | "submitted_at">>(() => {
+    if (demo) {
+      const start = new Date(Date.now() + 21 * 86400000);
+      const end = new Date(Date.now() + 22 * 86400000);
+      return {
+        start_date: start.toISOString().slice(0, 10),
+        end_date: end.toISOString().slice(0, 10),
+        hours: 16,
+        type: "PTO",
+        reason: "Family wedding out of state",
+      };
+    }
+    return {
+      start_date: "",
+      end_date: "",
+      hours: 8,
+      type: "PTO",
+      reason: "",
+    };
   });
 
   useEffect(() => {
