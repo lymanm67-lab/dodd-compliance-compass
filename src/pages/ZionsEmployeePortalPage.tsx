@@ -131,16 +131,10 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Incident */}
           {activeId === "incident" && (
-            <PlaceholderCard live={liveMode}
-              image={sceneMAR}
-              title="Incident Reporting (MUI / UI)"
-              bullets={[
-                "Auto-classifies MUI vs UI based on incident type",
-                "Notifies QIDP and Owner instantly",
-                "DODD-ready PDF generated for the 24-hour and 7-day reports",
-              ]}
-              cta="Continue — Sign Forms"
-              onCta={() => goToId("forms")}
+            <ZionsIncidentForm
+              key={liveMode ? "live-incident" : "demo-incident"}
+              demo={!liveMode}
+              onContinue={() => goToId("forms")}
             />
           )}
 
