@@ -60,8 +60,13 @@ export default function ZionsEmployeePortalPage() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="bg-blue-100 text-blue-800">Demo Mode</Badge>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 rounded-lg border bg-white px-3 py-2 shadow-sm">
+              <span className={`text-xs font-semibold ${liveMode ? "text-emerald-600" : "text-slate-400"}`}>Live</span>
+              <Switch checked={!liveMode} onCheckedChange={(v) => setLiveMode(!v)} aria-label="Toggle demo mode" />
+              <span className={`text-xs font-semibold ${!liveMode ? "text-amber-600" : "text-slate-400"}`}>Demo</span>
+            </div>
+            {!liveMode && <Badge variant="secondary" className="bg-blue-100 text-blue-800">Demo Mode</Badge>}
             <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
