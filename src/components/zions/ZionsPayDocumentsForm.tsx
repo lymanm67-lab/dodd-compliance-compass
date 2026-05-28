@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   DollarSign, FileText, CalendarDays, Banknote, Plus, Trash2, Download,
-  Briefcase, Save, CheckCircle2,
+  Briefcase, Save, CheckCircle2, UserCircle, Eye,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -210,10 +211,19 @@ export function ZionsPayDocumentsForm({
 
   const maskAccount = (a: string) => a ? `••••${a.slice(-4)}` : "—";
 
+  const latestStub = stubs[0];
+
   return (
     <div className="space-y-4">
+      {/* Employee Record link */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <Button asChild variant="outline" size="sm" className="gap-1">
+          <Link to="/employee-records"><UserCircle className="h-4 w-4" /> Employee Record</Link>
+        </Button>
+      </div>
+
       {/* YTD summary */}
-      <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-white">
+      <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-background">
         <CardContent className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Metric label="YTD Gross" value={`$${ytdGross.toFixed(2)}`} icon={<DollarSign className="h-4 w-4 text-emerald-600" />} />
           <Metric label="YTD Net" value={`$${ytdNet.toFixed(2)}`} icon={<Banknote className="h-4 w-4 text-emerald-600" />} />
@@ -221,6 +231,32 @@ export function ZionsPayDocumentsForm({
           <Metric label="PTO Balance" value={`${ptoBalance} hrs`} icon={<Briefcase className="h-4 w-4 text-emerald-600" />} />
         </CardContent>
       </Card>
+
+      {/* Latest pay stub preview */}
+      {latestStub && (
+        <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50/60 to-background">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <div className="flex items-center gap-2">
+                <FileText className="h-5 w-5 text-emerald-600" />
+                <span className="font-semibold text-foreground">Latest Pay Stub</span>
+              </div>
+              <Badge className="bg-emerald-600 hover:bg-emerald-600">Net ${latestStub.net.toFixed(2)}</Badge>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+              <div><p className="text-muted-foreground text-xs">Period</p><p className="font-medium text-foreground">{latestStub.period_start} → {latestStub.period_end}</p></div>
+              <div><p className="text-muted-foreground text-xs">Pay Date</p><p className="font-medium text-foreground">{latestStub.pay_date}</p></div>
+              <div><p className="text-muted-foreground text-xs">Hours / Rate</p><p className="font-medium text-foreground">{latestStub.hours} hrs @ ${latestStub.rate.toFixed(2)}/hr</p></div>
+              <div><p className="text-muted-foreground text-xs">Gross / Taxes</p><p className="font-medium text-foreground">${latestStub.gross.toFixed(2)} / ${latestStub.taxes.toFixed(2)}</p></div>
+            </div>
+            <div className="flex gap-2 mt-3">
+              <Button size="sm" variant="outline" onClick={() => downloadStub(latestStub)} className="gap-1">
+                <Download className="h-3.5 w-3.5" /> Download
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Tabs defaultValue="stubs">
         <TabsList className="grid grid-cols-3 w-full h-auto">
@@ -242,7 +278,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="stubs" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-900">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-foreground">
                 <Plus className="h-4 w-4 text-emerald-600" /> Add a pay stub
               </CardTitle>
             </CardHeader>
@@ -273,7 +309,7 @@ export function ZionsPayDocumentsForm({
                 <Textarea rows={2} value={newStub.notes} onChange={e => setNewStub(s => ({ ...s, notes: e.target.value }))} placeholder="Bonus, mileage reimbursement, etc." />
               </Field>
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs text-slate-700">
+                <p className="text-xs text-foreground">
                   Gross: <strong>${(newStub.hours * newStub.rate).toFixed(2)}</strong> ·
                   Net: <strong>${Math.max(0, newStub.hours * newStub.rate - newStub.taxes).toFixed(2)}</strong>
                 </p>
@@ -286,34 +322,34 @@ export function ZionsPayDocumentsForm({
 
           <div className="space-y-2">
             {stubs.length === 0 && (
-              <p className="text-sm text-slate-700 italic">No pay stubs yet. Add one above — entries are saved on this device.</p>
+              <p className="text-sm text-foreground italic">No pay stubs yet. Add one above — entries are saved on this device.</p>
             )}
             {stubs.map(st => (
-              <div key={st.id} className="rounded-lg border border-slate-200 bg-white p-3">
+              <div key={st.id} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <div className="min-w-0">
-                    <div className="font-semibold text-sm text-slate-900">
+                    <div className="font-semibold text-sm text-foreground">
                       {st.period_start} → {st.period_end}
                     </div>
-                    <p className="text-xs text-slate-700">
+                    <p className="text-xs text-foreground">
                       Paid {st.pay_date} · {st.hours} hrs @ ${st.rate.toFixed(2)}/hr
                     </p>
-                    {st.notes && <p className="text-xs text-slate-600 italic mt-1 break-words">{st.notes}</p>}
+                    {st.notes && <p className="text-xs text-muted-foreground italic mt-1 break-words">{st.notes}</p>}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <Badge className="bg-emerald-600 hover:bg-emerald-600">Net ${st.net.toFixed(2)}</Badge>
                     <Button size="sm" variant="outline" onClick={() => downloadStub(st)} className="gap-1 h-8 px-2">
                       <Download className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Download</span>
                     </Button>
-                    <button onClick={() => removeStub(st.id)} className="text-slate-400 hover:text-red-600" aria-label="Remove">
+                    <button onClick={() => removeStub(st.id)} className="text-muted-foreground hover:text-red-600" aria-label="Remove">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-slate-700">
-                  <span>Gross <strong className="text-slate-900">${st.gross.toFixed(2)}</strong></span>
-                  <span>Taxes <strong className="text-slate-900">${st.taxes.toFixed(2)}</strong></span>
-                  <span>Net <strong className="text-slate-900">${st.net.toFixed(2)}</strong></span>
+                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-foreground">
+                  <span>Gross <strong className="text-foreground">${st.gross.toFixed(2)}</strong></span>
+                  <span>Taxes <strong className="text-foreground">${st.taxes.toFixed(2)}</strong></span>
+                  <span>Net <strong className="text-foreground">${st.net.toFixed(2)}</strong></span>
                 </div>
               </div>
             ))}
@@ -324,7 +360,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="pto" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-900">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-foreground">
                 <Briefcase className="h-4 w-4 text-emerald-600" /> Request time off
               </CardTitle>
             </CardHeader>
@@ -364,17 +400,17 @@ export function ZionsPayDocumentsForm({
 
           <div className="space-y-2">
             {pto.length === 0 && (
-              <p className="text-sm text-slate-700 italic">No time-off requests yet.</p>
+              <p className="text-sm text-foreground italic">No time-off requests yet.</p>
             )}
             {pto.map(p => (
-              <div key={p.id} className="rounded-lg border border-slate-200 bg-white p-3">
+              <div key={p.id} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <div className="min-w-0">
-                    <div className="font-semibold text-sm text-slate-900">
+                    <div className="font-semibold text-sm text-foreground">
                       {p.start_date} → {p.end_date} · {p.hours} hrs
                     </div>
-                    <p className="text-xs text-slate-700">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
-                    {p.reason && <p className="text-xs text-slate-600 italic mt-1 break-words">{p.reason}</p>}
+                    <p className="text-xs text-foreground">{p.type} · submitted {new Date(p.submitted_at).toLocaleDateString()}</p>
+                    {p.reason && <p className="text-xs text-muted-foreground italic mt-1 break-words">{p.reason}</p>}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <Badge className={
@@ -382,7 +418,7 @@ export function ZionsPayDocumentsForm({
                       : p.status === "Denied" ? "bg-red-600 hover:bg-red-600"
                       : "bg-amber-500 hover:bg-amber-500"
                     }>{p.status}</Badge>
-                    <button onClick={() => removePto(p.id)} className="text-slate-400 hover:text-red-600" aria-label="Remove">
+                    <button onClick={() => removePto(p.id)} className="text-muted-foreground hover:text-red-600" aria-label="Remove">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -396,7 +432,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="deposit" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-900">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-foreground">
                 <Banknote className="h-4 w-4 text-emerald-600" /> Direct deposit details
               </CardTitle>
             </CardHeader>
@@ -427,7 +463,7 @@ export function ZionsPayDocumentsForm({
                       className={`flex-1 rounded-md border px-3 py-2 text-sm capitalize ${
                         dd.account_type === t
                           ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium"
-                          : "border-slate-200 bg-white text-slate-700"
+                          : "border-border bg-card text-foreground"
                       }`}
                     >
                       {dd.account_type === t && <CheckCircle2 className="h-3.5 w-3.5 inline mr-1 text-emerald-600" />}
@@ -437,7 +473,7 @@ export function ZionsPayDocumentsForm({
                 </div>
               </Field>
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs text-slate-700">
+                <p className="text-xs text-foreground">
                   On file: <strong>{dd.bank_name || "—"}</strong> · {maskAccount(dd.account)} ({dd.account_type})
                   {dd.updated_at && <> · updated {new Date(dd.updated_at).toLocaleDateString()}</>}
                 </p>
@@ -445,7 +481,7 @@ export function ZionsPayDocumentsForm({
                   <Save className="h-4 w-4 mr-1" /> Save
                 </Button>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-muted-foreground">
                 Saved locally on this device. To sync to payroll, an admin must connect the Direct Deposit database connector.
               </p>
             </CardContent>
@@ -467,7 +503,7 @@ export function ZionsPayDocumentsForm({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <Label className="text-xs font-medium text-slate-700">{label}</Label>
+      <Label className="text-xs font-medium text-foreground">{label}</Label>
       <div className="mt-1">{children}</div>
     </div>
   );
@@ -475,9 +511,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function Metric({ label, value, icon }: { label: string; value: string; icon: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-emerald-100 bg-white p-3">
-      <div className="flex items-center gap-1.5 text-xs text-slate-600">{icon}{label}</div>
-      <div className="text-base font-bold text-slate-900 mt-0.5">{value}</div>
+    <div className="rounded-lg border border-emerald-100 bg-card p-3">
+      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{icon}{label}</div>
+      <div className="text-base font-bold text-foreground mt-0.5">{value}</div>
     </div>
   );
 }
