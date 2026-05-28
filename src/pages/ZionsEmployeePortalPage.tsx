@@ -101,7 +101,7 @@ export default function ZionsEmployeePortalPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="force-light-theme min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
       <Helmet>
         <title>Zion's Caregivers — Employee Portal | FocusOS</title>
         <meta name="description" content="Branded 8-step caregiver walkthrough for Zion's Caregivers LLC: clock in, document HPC, transport, MAR/TAR, requests & inbox, view pay — all from any phone." />
