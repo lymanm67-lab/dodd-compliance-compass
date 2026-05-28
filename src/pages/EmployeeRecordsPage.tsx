@@ -9,7 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase, Edit, Eye, Upload, Activity } from "lucide-react";
+import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase, Edit, Eye, Upload, Activity, ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
@@ -153,6 +154,10 @@ export default function EmployeeRecordsPage() {
     <>
       {!liveMode && <DemoDataBadge className="mb-4" />}
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
+        <Button asChild variant="ghost" size="sm" className="-ml-2 w-fit">
+          <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" />Back to Demo</Link>
+        </Button>
+
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
