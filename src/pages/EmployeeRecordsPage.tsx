@@ -305,6 +305,6 @@ export default function EmployeeRecordsPage() {
           </DialogContent>
         </Dialog>
       </div>
-    </AppLayout>
+    </>
   );
 }
