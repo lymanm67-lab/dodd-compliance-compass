@@ -85,30 +85,36 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
 
 
   const onScan = (p: any) => {
-    const s = Array.isArray(p?.shifts) && p.shifts[0];
-    if (!s) return;
+    const scanned = Array.isArray(p?.shifts) ? p.shifts : [];
+    if (!scanned.length) return;
     setForm(f => ({
       ...f,
-      service_date: s.date || f.service_date,
-      shift_number: s.shift_number || 1,
-      time_in: s.time_in || "",
-      time_out: s.time_out || "",
-      ratio: s.ratio || f.ratio,
+      service_date: scanned[0].date || f.service_date,
+      ratio: scanned[0].ratio || f.ratio,
       individual_name: p.individual_name || f.individual_name,
+      shifts: scanned.map((s: any) => ({ time_in: s.time_in || "", time_out: s.time_out || "" })),
     }));
   };
 
   const save = async () => {
     if (!user) { toast.error("Sign in first."); return; }
-    if (!form.time_in || !form.time_out) { toast.error("Time in and out required."); return; }
+    const validShifts = form.shifts.filter(s => s.time_in && s.time_out);
+    if (!validShifts.length) { toast.error("Add at least one shift with time in and out."); return; }
     setSaving(true);
-    const { error } = await supabase.from("zions_hpc_logs").insert({
-      ...form, units, user_id: user.id,
-    });
+    const { shifts, ...base } = form;
+    const rows = validShifts.map((s, i) => ({
+      ...base,
+      time_in: s.time_in,
+      time_out: s.time_out,
+      shift_number: i + 1,
+      units: calcUnits(s.time_in, s.time_out),
+      user_id: user.id,
+    }));
+    const { error } = await supabase.from("zions_hpc_logs").insert(rows);
     setSaving(false);
     if (error) return toast.error(error.message);
-    toast.success("HPC shift saved.");
-    setForm(f => ({ ...f, time_in: "", time_out: "", supports_notes: "" }));
+    toast.success(`${rows.length} shift${rows.length > 1 ? "s" : ""} saved.`);
+    setForm(f => ({ ...f, shifts: [{ time_in: "", time_out: "" }], supports_notes: "" }));
   };
 
   return (
@@ -132,19 +138,48 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
           </div>
           <div><Label>ISP Span</Label><Input value={form.isp_span} onChange={e => setForm({...form, isp_span: e.target.value})} placeholder="MM/DD/YYYY – MM/DD/YYYY" /></div>
           <div><Label>Date</Label><Input type="date" value={form.service_date} onChange={e => setForm({...form, service_date: e.target.value})} /></div>
-          <div><Label>Shift #</Label>
-            <Select value={String(form.shift_number)} onValueChange={v => setForm({...form, shift_number: +v})}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>{[1,2,3,4].map(n => <SelectItem key={n} value={String(n)}>Shift {n}</SelectItem>)}</SelectContent>
-            </Select>
-          </div>
           <div><Label>Ratio</Label><Input value={form.ratio} onChange={e => setForm({...form, ratio: e.target.value})} /></div>
-          <div><Label>Time In</Label><Input type="time" value={form.time_in} onChange={e => setForm({...form, time_in: e.target.value})} /></div>
-          <div><Label>Time Out</Label><Input type="time" value={form.time_out} onChange={e => setForm({...form, time_out: e.target.value})} /></div>
         </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label>Shifts (15-min increments)</Label>
+            <Button type="button" size="sm" variant="outline" onClick={addShift} className="h-8">
+              <Plus className="h-4 w-4 mr-1" /> Add shift
+            </Button>
+          </div>
+          <div className="space-y-2">
+            {form.shifts.map((s, idx) => (
+              <div key={idx} className="grid grid-cols-[auto,1fr,1fr,auto,auto] items-end gap-2 rounded-lg border border-slate-200 bg-white p-2">
+                <div className="text-xs font-semibold text-slate-700 pb-2 pl-1">#{idx + 1}</div>
+                <div>
+                  <Label className="text-xs text-slate-600">Time In</Label>
+                  <Input type="time" step={900} value={s.time_in} onChange={e => updateShift(idx, { time_in: e.target.value })} />
+                </div>
+                <div>
+                  <Label className="text-xs text-slate-600">Time Out</Label>
+                  <Input type="time" step={900} value={s.time_out} onChange={e => updateShift(idx, { time_out: e.target.value })} />
+                </div>
+                <div className="text-xs text-slate-600 pb-2 whitespace-nowrap">{shiftUnits[idx]} u</div>
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  className="h-9 w-9 text-slate-500 hover:text-red-600"
+                  disabled={form.shifts.length === 1}
+                  onClick={() => removeShift(idx)}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
-          Auto-calculated: <b>{units} units</b> (15-min increments)
+          Auto-calculated total: <b>{totalUnits} units</b> across {form.shifts.length} shift{form.shifts.length > 1 ? "s" : ""} (15-min increments)
         </div>
+
         <div>
 
           <Label>Direct Care Needs</Label>
