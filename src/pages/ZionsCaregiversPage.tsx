@@ -1,16 +1,38 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
-import { Building2, Clock, FileSpreadsheet, Car, Pill, Video } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Building2, Clock, FileSpreadsheet, Car, Pill, Video, ArrowRight } from "lucide-react";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
+import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
+import sceneHPC from "@/assets/zions/scene-hpc.jpg";
+import sceneTransport from "@/assets/zions/scene-transport.jpg";
+import sceneMAR from "@/assets/zions/scene-mar.jpg";
+
+const SCENES: { id: string; label: string; caption: string; image: string }[] = [
+  { id: "clockin", label: "Clock In On-Site", caption: "GPS-verified shift start from any client home.", image: sceneClockIn },
+  { id: "hpc", label: "HPC Daily Log", caption: "Tap tasks, timestamps auto-attach, sign & submit.", image: sceneHPC },
+  { id: "transport", label: "Transport Log", caption: "Live mileage capture from pickup to drop-off.", image: sceneTransport },
+  { id: "mar", label: "MAR / TAR", caption: "Med-pass with signature — no paper required.", image: sceneMAR },
+];
+
 export default function ZionsCaregiversPage() {
   const [tab, setTab] = useState("clockin");
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  const jumpTo = (id: string) => {
+    setTab(id);
+    requestAnimationFrame(() => {
+      tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <Helmet>
@@ -31,6 +53,34 @@ export default function ZionsCaregiversPage() {
           </div>
         </header>
 
+        {/* Scenes strip — AI-generated mockups + jump to live form */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {SCENES.map((s) => (
+            <Card key={s.id} className="overflow-hidden border-blue-100 hover:border-blue-300 transition-colors flex flex-col">
+              <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                <img
+                  src={s.image}
+                  alt={`Zion's Caregivers — ${s.label}`}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <CardContent className="p-3 flex flex-col gap-2 flex-1">
+                <div className="text-sm font-semibold text-slate-900">{s.label}</div>
+                <p className="text-xs text-slate-600 flex-1">{s.caption}</p>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="border-blue-300 text-blue-700 hover:bg-blue-50 w-full"
+                  onClick={() => jumpTo(s.id)}
+                >
+                  Try it live <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
         {/* Demo video */}
         <Card className="overflow-hidden border-blue-200">
           <CardContent className="p-0">
@@ -48,18 +98,20 @@ export default function ZionsCaregiversPage() {
         </Card>
 
         {/* Tabs */}
-        <Tabs value={tab} onValueChange={setTab} className="w-full">
-          <TabsList className="grid grid-cols-4 w-full h-auto">
-            <TabsTrigger value="clockin" className="flex-col py-3 gap-1"><Clock className="h-5 w-5 text-blue-600" /><span className="text-xs">Clock In/Out</span></TabsTrigger>
-            <TabsTrigger value="hpc" className="flex-col py-3 gap-1"><FileSpreadsheet className="h-5 w-5 text-blue-600" /><span className="text-xs">HPC Log</span></TabsTrigger>
-            <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
-            <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
-          </TabsList>
-          <TabsContent value="clockin" className="mt-6"><ZionsClockInWalkthrough /></TabsContent>
-          <TabsContent value="hpc" className="mt-6"><ZionsHPCLogForm /></TabsContent>
-          <TabsContent value="transport" className="mt-6"><ZionsTransportLogForm /></TabsContent>
-          <TabsContent value="mar" className="mt-6"><ZionsMARForm /></TabsContent>
-        </Tabs>
+        <div ref={tabsRef}>
+          <Tabs value={tab} onValueChange={setTab} className="w-full">
+            <TabsList className="grid grid-cols-4 w-full h-auto">
+              <TabsTrigger value="clockin" className="flex-col py-3 gap-1"><Clock className="h-5 w-5 text-blue-600" /><span className="text-xs">Clock In/Out</span></TabsTrigger>
+              <TabsTrigger value="hpc" className="flex-col py-3 gap-1"><FileSpreadsheet className="h-5 w-5 text-blue-600" /><span className="text-xs">HPC Log</span></TabsTrigger>
+              <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
+              <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
+            </TabsList>
+            <TabsContent value="clockin" className="mt-6"><ZionsClockInWalkthrough /></TabsContent>
+            <TabsContent value="hpc" className="mt-6"><ZionsHPCLogForm /></TabsContent>
+            <TabsContent value="transport" className="mt-6"><ZionsTransportLogForm /></TabsContent>
+            <TabsContent value="mar" className="mt-6"><ZionsMARForm /></TabsContent>
+          </Tabs>
+        </div>
       </div>
     </div>
   );
