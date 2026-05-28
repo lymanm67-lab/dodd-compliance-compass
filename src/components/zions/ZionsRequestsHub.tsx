@@ -353,7 +353,7 @@ function DocsTab({ demo }: { demo: boolean }) {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 rounded-xl bg-white p-4 border border-slate-200">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-slate-900">My Credentials</h3>
         <Button size="sm" onClick={() => setOpen(!open)} className="bg-amber-600 hover:bg-amber-700 text-white">
