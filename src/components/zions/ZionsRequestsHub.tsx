@@ -448,7 +448,7 @@ function InboxTab({ demo }: { demo: boolean }) {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-3">
+    <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-3 rounded-xl bg-white p-4 border border-slate-200">
       <div className="space-y-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
           <Inbox className="h-4 w-4 text-violet-600" /> Announcements
