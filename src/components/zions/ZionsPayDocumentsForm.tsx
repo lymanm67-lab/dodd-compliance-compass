@@ -216,12 +216,20 @@ export function ZionsPayDocumentsForm({
 
   return (
     <div className="space-y-4">
-      {/* Employee Record link */}
+      {/* Active caregiver context + Employee Record link */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="text-sm text-slate-700">
+          {employee ? (
+            <span>Pay & documents for <strong>{employee.first_name} {employee.last_name}</strong>{employee.position ? ` · ${employee.position}` : ""}</span>
+          ) : (
+            <span className="text-slate-500">Select a caregiver above to view their pay records.</span>
+          )}
+        </div>
         <Button asChild variant="outline" size="sm" className="gap-1">
           <Link to="/employee-records"><UserCircle className="h-4 w-4" /> Employee Record</Link>
         </Button>
       </div>
+
 
       {/* YTD summary */}
       <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-background">
