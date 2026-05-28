@@ -292,9 +292,19 @@ export default function ZionsEmployeePortalPage() {
             <ZionsSignOffsForm
               key={liveMode ? "live-signoffs" : "demo-signoffs"}
               demo={!liveMode}
+              onContinue={() => goToId("requests")}
+            />
+          )}
+
+          {/* Requests & Inbox — PTO, Shift Swap, Documents, Announcements */}
+          {activeId === "requests" && (
+            <ZionsRequestsHub
+              key={liveMode ? "live-requests" : "demo-requests"}
+              demo={!liveMode}
               onContinue={() => goToId("pay")}
             />
           )}
+
 
 
           {/* Pay */}
