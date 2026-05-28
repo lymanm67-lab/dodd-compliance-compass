@@ -115,8 +115,8 @@ export function ZionsRequestsHub({ demo = true, onContinue, onJumpToIncident, on
 
 /* ---------------- Quick tile ---------------- */
 function QuickTile({
-  icon: Icon, color, title, caption, to, onClick,
-}: { icon: any; color: "rose" | "sky"; title: string; caption: string; to: string; onClick?: () => void }) {
+  icon: Icon, color, title, caption, onClick,
+}: { icon: any; color: "rose" | "sky"; title: string; caption: string; onClick?: () => void }) {
   const palette = color === "rose"
     ? "from-rose-50 to-rose-100/50 border-rose-200 text-rose-700"
     : "from-sky-50 to-sky-100/50 border-sky-200 text-sky-700";
