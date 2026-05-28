@@ -169,34 +169,54 @@ export default function EmployeeRecordsPage() {
             <DialogTrigger asChild>
               <Button size="sm"><Plus className="h-4 w-4 mr-1" />Add Employee</Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg">
+            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>Add New Employee</DialogTitle>
-                <DialogDescription>Create a new employee profile</DialogDescription>
+                <DialogDescription>Create a new employee profile. Import a W-4 to auto-fill name, address, and withholding fields.</DialogDescription>
               </DialogHeader>
+
+              <div className="flex items-center justify-between rounded-md border border-border bg-muted/40 px-3 py-2 mt-2">
+                <div className="text-xs text-muted-foreground">
+                  Upload an IRS Form W-4 (PDF or image) to auto-populate fields below.
+                </div>
+                <W4ImportButton onExtracted={handleW4} />
+              </div>
+
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-2 gap-4">
-                  <div><Label>First Name</Label><Input placeholder="First name" /></div>
-                  <div><Label>Last Name</Label><Input placeholder="Last name" /></div>
+                  <div><Label>First Name</Label><Input placeholder="First name" value={form.firstName} onChange={e => updateForm({ firstName: e.target.value })} /></div>
+                  <div><Label>Last Name</Label><Input placeholder="Last name" value={form.lastName} onChange={e => updateForm({ lastName: e.target.value })} /></div>
                 </div>
-                <div><Label>Email</Label><Input type="email" placeholder="employee@agency.com" /></div>
-                <div><Label>Phone</Label><Input placeholder="(614) 555-0000" /></div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div><Label>Email</Label><Input type="email" placeholder="employee@agency.com" value={form.email} onChange={e => updateForm({ email: e.target.value })} /></div>
+                  <div><Label>Phone</Label><Input placeholder="(614) 555-0000" value={form.phone} onChange={e => updateForm({ phone: e.target.value })} /></div>
+                </div>
+
+                {/* W-4 derived address */}
+                <div><Label>Street Address</Label><Input placeholder="123 Main St" value={form.address} onChange={e => updateForm({ address: e.target.value })} /></div>
+                <div className="grid grid-cols-3 gap-4">
+                  <div><Label>City</Label><Input value={form.city} onChange={e => updateForm({ city: e.target.value })} /></div>
+                  <div><Label>State</Label><Input value={form.state} onChange={e => updateForm({ state: e.target.value })} /></div>
+                  <div><Label>ZIP</Label><Input value={form.zip} onChange={e => updateForm({ zip: e.target.value })} /></div>
+                </div>
+
                 <div className="grid grid-cols-2 gap-4">
                   <div><Label>Department</Label>
-                    <Select><SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
+                    <Select value={form.department} onValueChange={v => updateForm({ department: v })}>
+                      <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
                       <SelectContent>{departments.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}</SelectContent>
                     </Select>
                   </div>
-                  <div><Label>Position</Label><Input placeholder="Job title" /></div>
+                  <div><Label>Position</Label><Input placeholder="Job title" value={form.position} onChange={e => updateForm({ position: e.target.value })} /></div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div><Label>Hire Date</Label><Input type="date" /></div>
-                  <div><Label>Location</Label><Input placeholder="Office location" /></div>
+                  <div><Label>Hire Date</Label><Input type="date" value={form.hireDate} onChange={e => updateForm({ hireDate: e.target.value })} /></div>
+                  <div><Label>Location</Label><Input placeholder="Office location" value={form.location} onChange={e => updateForm({ location: e.target.value })} /></div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div><Label>Pay Rate</Label><Input type="number" step="0.01" placeholder="e.g. 18.50" /></div>
+                  <div><Label>Pay Rate</Label><Input type="number" step="0.01" placeholder="e.g. 18.50" value={form.payRate} onChange={e => updateForm({ payRate: e.target.value })} /></div>
                   <div><Label>Pay Type</Label>
-                    <Select defaultValue="Hourly">
+                    <Select value={form.payType} onValueChange={v => updateForm({ payType: v })}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="Hourly">Hourly</SelectItem>
@@ -207,7 +227,7 @@ export default function EmployeeRecordsPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div><Label>Status</Label>
-                    <Select defaultValue="Active">
+                    <Select value={form.status} onValueChange={v => updateForm({ status: v })}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="Active">Active</SelectItem>
@@ -217,7 +237,7 @@ export default function EmployeeRecordsPage() {
                     </Select>
                   </div>
                   <div><Label>Employment Type</Label>
-                    <Select defaultValue="Full-Time">
+                    <Select value={form.employmentType} onValueChange={v => updateForm({ employmentType: v })}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="Full-Time">Full-Time</SelectItem>
@@ -228,7 +248,30 @@ export default function EmployeeRecordsPage() {
                     </Select>
                   </div>
                 </div>
-                <Button onClick={() => { setShowAddDialog(false); toast.success("Employee added successfully"); }}>Save Employee</Button>
+
+                {/* W-4 tax withholding fields */}
+                <div className="rounded-md border border-border p-3 space-y-3">
+                  <p className="text-sm font-medium text-foreground">W-4 Tax Withholding</p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div><Label>SSN (masked)</Label><Input placeholder="XXX-XX-1234" value={form.ssnMasked} onChange={e => updateForm({ ssnMasked: e.target.value })} /></div>
+                    <div><Label>Filing Status</Label>
+                      <Select value={form.filingStatus} onValueChange={v => updateForm({ filingStatus: v })}>
+                        <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Single">Single</SelectItem>
+                          <SelectItem value="Married filing jointly">Married filing jointly</SelectItem>
+                          <SelectItem value="Head of household">Head of household</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div><Label>Dependents Amount ($)</Label><Input type="number" step="0.01" value={form.dependentsAmount} onChange={e => updateForm({ dependentsAmount: e.target.value })} /></div>
+                    <div><Label>Extra Withholding ($)</Label><Input type="number" step="0.01" value={form.extraWithholding} onChange={e => updateForm({ extraWithholding: e.target.value })} /></div>
+                  </div>
+                </div>
+
+                <Button onClick={handleSave}>Save Employee</Button>
               </div>
             </DialogContent>
           </Dialog>
