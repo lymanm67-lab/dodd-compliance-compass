@@ -83,6 +83,8 @@ export interface NavCategory {
   items?: NavItem[];
   phase?: string;
   adminOnly?: boolean;
+  /** When true, only render for Zion's Caregivers LLC users. */
+  requiresZions?: boolean;
 }
 
 // Flow: My Pathway → Get Started → Command Center → Focus Mode → Learn & Grow → Operations → Succession → Settings
@@ -152,9 +154,8 @@ export const navCategories: NavCategory[] = [
     icon: PlayCircle,
     iconColor: "text-blue-400",
     phase: "Learn",
-    // Visibility gated client-side in AppSidebar via useIsZionsAgency()
-    items: undefined,
-  } as NavCategory & { requiresZions?: boolean },
+    requiresZions: true,
+  },
   // ── SUSTAIN ────────────────────────────────────────
   {
     label: "Operations",
