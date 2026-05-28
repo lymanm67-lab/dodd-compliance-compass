@@ -4,6 +4,7 @@ import { Camera, Loader2, X, Upload, RefreshCw } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ConvertToTemplateDialog } from "./ConvertToTemplateDialog";
 
 type FormType = "hpc" | "transport" | "mar";
 
@@ -12,6 +13,12 @@ interface Props {
   onParsed: (parsed: any) => void;
   label?: string;
 }
+
+const SUGGESTED: Record<FormType, string> = {
+  hpc: "HPC Service Delivery Log",
+  transport: "Transportation Trip Log",
+  mar: "Medication Administration Record",
+};
 
 const fileToBase64 = (f: File) =>
   new Promise<string>((resolve, reject) => {
