@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Building2, Clock, FileSpreadsheet, Car, Pill, Video, ArrowRight } from "lucide-react";
+import { Building2, Clock, FileSpreadsheet, Car, Pill, Video, ArrowRight, Sparkles } from "lucide-react";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
@@ -52,6 +53,20 @@ export default function ZionsCaregiversPage() {
             </div>
           </div>
         </header>
+
+        {/* Employee Portal CTA — guided 7-step walkthrough */}
+        <Card className="overflow-hidden border-blue-300 bg-gradient-to-r from-blue-600 to-sky-600 text-white">
+          <CardContent className="p-5 flex flex-col md:flex-row md:items-center gap-4">
+            <div className="rounded-xl bg-white/15 p-3"><Sparkles className="h-6 w-6" /></div>
+            <div className="flex-1">
+              <div className="font-semibold text-lg">New: Zion's Employee Portal</div>
+              <p className="text-sm text-blue-50">A guided 7-step walkthrough — Profile, Clock In, Schedule, Log Visit, Incidents, Forms, Pay — just like the FocusOS Employee Portal but branded for Zion's.</p>
+            </div>
+            <Button asChild size="lg" variant="secondary" className="bg-white text-blue-700 hover:bg-blue-50">
+              <Link to="/agency/zions-caregivers/portal">Open Portal <ArrowRight className="h-4 w-4 ml-1" /></Link>
+            </Button>
+          </CardContent>
+        </Card>
 
         {/* Scenes strip — AI-generated mockups + jump to live form */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
