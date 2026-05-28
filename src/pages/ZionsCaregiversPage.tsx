@@ -4,12 +4,30 @@ import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Building2, Clock, FileSpreadsheet, Car, Pill, Video, ArrowRight, Sparkles } from "lucide-react";
+import {
+  Building2,
+  Clock,
+  FileSpreadsheet,
+  Car,
+  Pill,
+  Video,
+  ArrowRight,
+  Sparkles,
+  UserPlus,
+  Upload,
+  Wallet,
+  CalendarDays,
+  BarChart3,
+  Library,
+} from "lucide-react";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
+import { ZionsInstallCard } from "@/components/zions/ZionsInstallCard";
+import { ZionsNotificationsPanel } from "@/components/zions/ZionsNotificationsPanel";
+import { FormsLibraryDrawer } from "@/components/zions/FormsLibraryDrawer";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
 import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
@@ -22,6 +40,59 @@ const SCENES: { id: string; label: string; caption: string; image: string }[] = 
   { id: "hpc", label: "HPC Daily Log", caption: "Tap tasks, timestamps auto-attach, sign & submit.", image: sceneHPC },
   { id: "transport", label: "Transport Log", caption: "Live mileage capture from pickup to drop-off.", image: sceneTransport },
   { id: "mar", label: "MAR / TAR", caption: "Med-pass with signature — no paper required.", image: sceneMAR },
+];
+
+const SETUP_STEPS: {
+  icon: typeof UserPlus;
+  title: string;
+  steps: string[];
+  cta: string;
+  href: string;
+}[] = [
+  {
+    icon: UserPlus,
+    title: "Add an employee",
+    steps: [
+      "Open Employee Records.",
+      "Click 'Add Employee' and enter name, role, email, and hire date.",
+      "Send the portal invite — they'll set their password and clock in from any phone.",
+    ],
+    cta: "Open Employee Records",
+    href: "/employee-records",
+  },
+  {
+    icon: Upload,
+    title: "Upload employee roster (CSV)",
+    steps: [
+      "Open Employee Records → click 'Import CSV'.",
+      "Download the template, fill in your staff, save as .csv.",
+      "Drop the file to bulk-create accounts and assign roles.",
+    ],
+    cta: "Bulk import staff",
+    href: "/employee-records",
+  },
+  {
+    icon: Wallet,
+    title: "Connect payroll",
+    steps: [
+      "Open Payroll Integrations.",
+      "Connect QuickBooks, Gusto, or your provider with one click.",
+      "Approved timesheets sync automatically — no double-entry.",
+    ],
+    cta: "Set up payroll",
+    href: "/payroll-integrations",
+  },
+  {
+    icon: CalendarDays,
+    title: "Set up the schedule",
+    steps: [
+      "Open Scheduling.",
+      "Drag staff onto the 7-day grid for each individual served.",
+      "Staff see their shifts in the portal and get reminders before clock-in.",
+    ],
+    cta: "Build the schedule",
+    href: "/scheduling",
+  },
 ];
 
 export default function ZionsCaregiversPage() {
@@ -96,6 +167,9 @@ export default function ZionsCaregiversPage() {
           ))}
         </div>
 
+        {/* Install on phone */}
+        <ZionsInstallCard />
+
         {/* Demo video */}
         <Card className="overflow-hidden border-blue-200">
           <CardContent className="p-0">
@@ -112,15 +186,59 @@ export default function ZionsCaregiversPage() {
           </CardContent>
         </Card>
 
+        {/* Notifications for Devaner */}
+        <ZionsNotificationsPanel />
+
+        {/* Quick links */}
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline" className="gap-2">
+            <Link to="/report-builder">
+              <BarChart3 className="h-4 w-4 text-blue-600" /> Reporting Center
+            </Link>
+          </Button>
+          <FormsLibraryDrawer />
+          <Button asChild variant="outline" className="gap-2">
+            <Link to="/employee-records">
+              <Library className="h-4 w-4 text-slate-600" /> Employee Records
+            </Link>
+          </Button>
+        </div>
+
         {/* Tabs */}
         <div ref={tabsRef}>
           <Tabs value={tab} onValueChange={setTab} className="w-full">
-            <TabsList className="grid grid-cols-4 w-full h-auto">
+            <TabsList className="grid grid-cols-5 w-full h-auto">
+              <TabsTrigger value="employees" className="flex-col py-3 gap-1"><UserPlus className="h-5 w-5 text-emerald-600" /><span className="text-xs">Add Employees</span></TabsTrigger>
               <TabsTrigger value="clockin" className="flex-col py-3 gap-1"><Clock className="h-5 w-5 text-blue-600" /><span className="text-xs">Clock In/Out</span></TabsTrigger>
               <TabsTrigger value="hpc" className="flex-col py-3 gap-1"><FileSpreadsheet className="h-5 w-5 text-blue-600" /><span className="text-xs">HPC Log</span></TabsTrigger>
               <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
               <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
             </TabsList>
+            <TabsContent value="employees" className="mt-6">
+              <div className="grid sm:grid-cols-2 gap-4">
+                {SETUP_STEPS.map(({ icon: Icon, title, steps, cta, href }) => (
+                  <Card key={title} className="border-emerald-200 bg-white">
+                    <CardContent className="p-5 flex flex-col gap-3 h-full">
+                      <div className="flex items-center gap-2">
+                        <div className="rounded-lg bg-emerald-100 p-2"><Icon className="h-5 w-5 text-emerald-700" /></div>
+                        <div className="font-semibold text-slate-900">{title}</div>
+                      </div>
+                      <ol className="space-y-2 flex-1">
+                        {steps.map((s, i) => (
+                          <li key={i} className="flex gap-2 text-sm text-slate-700">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">{i + 1}</span>
+                            <span>{s}</span>
+                          </li>
+                        ))}
+                      </ol>
+                      <Button asChild size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white w-full mt-2">
+                        <Link to={href}>{cta} <ArrowRight className="h-3.5 w-3.5 ml-1" /></Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
             <TabsContent value="clockin" className="mt-6 space-y-6">
               <DemoTimeClock />
               <div>
