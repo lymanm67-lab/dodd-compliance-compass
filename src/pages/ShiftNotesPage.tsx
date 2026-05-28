@@ -28,7 +28,7 @@ interface ShiftNote {
 }
 
 export default function ShiftNotesPage() {
-export default function ShiftNotesPage() {
+
   const [notes, setNotes] = useState<ShiftNote[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
