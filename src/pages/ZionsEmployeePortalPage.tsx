@@ -39,7 +39,7 @@ import sceneTransport from "@/assets/zions/scene-transport.jpg";
 import sceneMAR from "@/assets/zions/scene-mar.jpg";
 
 const STEPS: WizardStep[] = [
-  { id: "profile",   label: "Profile & Training", shortLabel: "Profile",  icon: Award,          color: "text-indigo-500", description: "Confirm personal info, certifications, and training status." },
+  { id: "profile",   label: "Caregiver Profile & Training", shortLabel: "Profile",  icon: Award,          color: "text-indigo-500", description: "Confirm this caregiver's personal info, certifications, and training status. (To onboard a brand-new hire, use + New Hire in the Admin toolbar above.)" },
   { id: "schedule",  label: "Today's Schedule",   shortLabel: "Schedule", icon: CalendarDays,   color: "text-violet-500", description: "Who you're serving today, where, and what's authorized." },
   { id: "clock",     label: "Clock In / Out",     shortLabel: "Clock",    icon: Clock,          color: "text-sky-500",    description: "Start every shift. Hours sync to payroll and EVV." },
   { id: "logvisit",  label: "Log Visit",          shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500", description: "HPC daily log, Transportation mileage, MAR/TAR — paperless." },
