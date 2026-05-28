@@ -146,7 +146,7 @@ export default function PayrollProcessingPage() {
 
         {/* PAYROLL RUNS */}
         <TabsContent value="runs" className="space-y-4">
-          {MOCK_RUNS.map(run => {
+          {runs.map(run => {
             const cfg = statusConfig[run.status];
             const Icon = cfg.icon;
             return (
@@ -209,7 +209,7 @@ export default function PayrollProcessingPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {MOCK_STUBS.map(emp => (
+                    {stubs.map(emp => (
                       <tr key={emp.id} className="border-b border-border/40">
                         <td className="py-2.5 pr-4 font-medium">{emp.name}</td>
                         <td className="py-2.5 pr-4 text-right">{emp.hoursRegular}</td>
