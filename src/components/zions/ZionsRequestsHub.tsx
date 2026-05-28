@@ -216,7 +216,7 @@ function PTOTab({ demo }: { demo: boolean }) {
 
       <div className="space-y-2">
         {requests.map((r) => (
-          <Card key={r.id} className="border-slate-200">
+          <Card key={r.id} className="border-slate-200 bg-white">
             <CardContent className="p-3 flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <div className="font-medium text-sm capitalize text-slate-900">{r.type.replace("_", " ")} · {r.hours}h</div>
