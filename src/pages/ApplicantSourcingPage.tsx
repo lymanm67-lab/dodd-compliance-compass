@@ -439,7 +439,7 @@ Write as a hiring manager at an Ohio DODD-certified HCBS agency. Mention competi
                     </div>
                     <h3 className="font-semibold text-sm line-clamp-2">{lead.headline || "Untitled posting"}</h3>
                     {lead.location && (
-                      <p className="text-xs text-slate-600 mt-1 flex items-center gap-1">
+                      <p className="text-xs text-slate-100 mt-1 flex items-center gap-1">
                         <MapPin className="h-3 w-3" />{lead.location}
                         {lead.years_experience != null && <span className="ml-2">· {lead.years_experience} yrs exp</span>}
                       </p>

@@ -101,7 +101,7 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
       </div>
 
       {/* Helper line */}
-      <div className="flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+      <div className="flex items-start gap-2 text-xs text-slate-100 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
         <Info className="h-3.5 w-3.5 mt-0.5 text-slate-500 flex-shrink-0" />
         {mode === "quick" ? (
           <span>
@@ -133,7 +133,7 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
       ) : live ? (
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="text-xs text-slate-600">
+            <div className="text-xs text-slate-100">
               {clients.length === 0
                 ? "No clients yet — add your first client to enable EVV clock-in."
                 : `${clients.length} client${clients.length === 1 ? "" : "s"} in your roster`}

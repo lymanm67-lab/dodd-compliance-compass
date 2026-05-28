@@ -126,7 +126,7 @@ export function HiringCoachDrawer({ open, onOpenChange, applicant }: HiringCoach
                   className="w-full text-left p-3 rounded-lg border border-violet-200 bg-white hover:bg-violet-50 transition text-sm disabled:opacity-50"
                 >
                   <div className="font-medium text-violet-900">{q.label}</div>
-                  <div className="text-xs text-slate-600 mt-0.5">{q.prompt}</div>
+                  <div className="text-xs text-slate-100 mt-0.5">{q.prompt}</div>
                 </button>
               ))}
             </div>

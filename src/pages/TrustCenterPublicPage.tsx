@@ -209,7 +209,7 @@ export default function TrustCenterPublicPage() {
                       </div>
                       <div>
                         <div className="font-semibold text-slate-100">{cert.label}</div>
-                        <div className="text-xs text-slate-600 flex items-center gap-1 mt-1">
+                        <div className="text-xs text-slate-100 flex items-center gap-1 mt-1">
                           <CheckCircle2 className="h-3 w-3 text-emerald-600" /> Active
                         </div>
                       </div>
