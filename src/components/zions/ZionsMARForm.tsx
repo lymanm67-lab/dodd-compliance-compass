@@ -10,6 +10,13 @@ import { ScanFormButton } from "./ScanFormButton";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
+import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+
+const MAR_STICKY = [
+  "individual_name", "dob", "gender", "diagnosis", "allergies",
+  "physician_name", "physician_phone", "diet", "dietary_instructions",
+] as const;
+
 
 interface Med {
   medication: string;
