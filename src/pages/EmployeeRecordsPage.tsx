@@ -111,7 +111,7 @@ export default function EmployeeRecordsPage() {
             </h1>
             <p className="text-muted-foreground mt-1">Centralized employee profiles, job history & document management</p>
           </div>
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5">
               <span className={`text-xs font-medium ${liveMode ? "text-emerald-500" : "text-muted-foreground"}`}>Live</span>
               <Switch
@@ -124,7 +124,7 @@ export default function EmployeeRecordsPage() {
             <UploadRosterButton onImport={handleImport} />
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
-              <Button><Plus className="h-4 w-4 mr-2" />Add Employee Record</Button>
+              <Button size="sm"><Plus className="h-4 w-4 mr-1" />Add Employee</Button>
             </DialogTrigger>
             <DialogContent className="max-w-lg">
               <DialogHeader>
