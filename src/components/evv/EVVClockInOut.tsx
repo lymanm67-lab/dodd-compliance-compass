@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { geocodeAddress, haversineMeters } from "@/lib/geo";
 import { ScheduledVisitPicker } from "@/components/forms-engine";
 import type { ScheduledVisit } from "@/lib/zions/schedule";
+import { ShiftNotesSection } from "./ShiftNotesSection";
 
 const GEOFENCE_RADIUS_M = 150; // meters — flagged but not blocked beyond this
 
