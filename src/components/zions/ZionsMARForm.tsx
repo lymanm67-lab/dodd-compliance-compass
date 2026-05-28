@@ -11,7 +11,29 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
-interface Med { medication: string; time_of_day: string; purpose: string; side_effects: string; }
+interface Med {
+  medication: string;
+  time_of_day: string;
+  purpose: string;
+  side_effects: string;
+  daily_initials: Record<string, string>; // { "1": "JD", "2": "JD", ... }
+}
+interface PRN {
+  date: string; hour: string; initials: string; medication: string; reason: string; result: string;
+}
+type VitalKey = "temperature" | "pulse" | "respiration" | "blood_pressure" | "weight";
+type Vitals = Record<VitalKey, Record<string, string>>;
+
+const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
+const VITAL_ROWS: { key: VitalKey; label: string }[] = [
+  { key: "temperature", label: "Temperature" },
+  { key: "pulse", label: "Pulse" },
+  { key: "respiration", label: "Respiration" },
+  { key: "blood_pressure", label: "Blood Pressure" },
+  { key: "weight", label: "Weight" },
+];
+const emptyVitals = (): Vitals => ({ temperature: {}, pulse: {}, respiration: {}, blood_pressure: {}, weight: {} });
+const newMed = (): Med => ({ medication: "", time_of_day: "", purpose: "", side_effects: "", daily_initials: {} });
 
 export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
   const { user } = useAuth();
@@ -25,25 +47,22 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
     physician_name: "Dr. Sarah Chen, MD",
     physician_phone: "(614) 555-0182",
     diet: "Regular, no nuts. Encourage hydration.",
+    dietary_instructions: "Cut into bite-size pieces; upright positioning during meals.",
     month: today.getMonth() + 1,
     year: today.getFullYear(),
   } : {
     individual_name: ZIONS_AGENCY.individuals[0].name,
-    dob: "",
-    gender: "",
-    diagnosis: "",
-    allergies: "",
-    physician_name: "",
-    physician_phone: "",
-    diet: "",
-    month: today.getMonth() + 1,
-    year: today.getFullYear(),
+    dob: "", gender: "", diagnosis: "", allergies: "",
+    physician_name: "", physician_phone: "", diet: "", dietary_instructions: "",
+    month: today.getMonth() + 1, year: today.getFullYear(),
   });
   const [meds, setMeds] = useState<Med[]>(() => demo ? [
-    { medication: "Risperidone 1mg", time_of_day: "8 AM, 8 PM", purpose: "Behavioral regulation", side_effects: "Drowsiness, weight gain" },
-    { medication: "Melatonin 5mg", time_of_day: "9 PM", purpose: "Sleep support", side_effects: "Vivid dreams" },
-    { medication: "Multivitamin", time_of_day: "8 AM", purpose: "Nutritional support", side_effects: "None reported" },
-  ] : [{ medication: "", time_of_day: "", purpose: "", side_effects: "" }]);
+    { medication: "Risperidone 1mg", time_of_day: "8 AM, 8 PM", purpose: "Behavioral regulation", side_effects: "Drowsiness, weight gain", daily_initials: { "1": "JD", "2": "JD", "3": "JD" } },
+    { medication: "Melatonin 5mg", time_of_day: "9 PM", purpose: "Sleep support", side_effects: "Vivid dreams", daily_initials: { "1": "JD", "2": "JD" } },
+    { medication: "Multivitamin", time_of_day: "8 AM", purpose: "Nutritional support", side_effects: "None reported", daily_initials: {} },
+  ] : [newMed()]);
+  const [vitals, setVitals] = useState<Vitals>(emptyVitals);
+  const [prn, setPrn] = useState<PRN[]>([]);
   const [saving, setSaving] = useState(false);
 
   const onScan = (p: any) => {
@@ -57,6 +76,7 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
       physician_name: p.physician_name || f.physician_name,
       physician_phone: p.physician_phone || f.physician_phone,
       diet: p.diet || f.diet,
+      dietary_instructions: p.dietary_instructions || f.dietary_instructions,
       month: p.month || f.month,
       year: p.year || f.year,
     }));
@@ -66,6 +86,22 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
         time_of_day: m.time_of_day || "",
         purpose: m.purpose || "",
         side_effects: m.side_effects || "",
+        daily_initials: (m.daily_initials && typeof m.daily_initials === "object") ? m.daily_initials : {},
+      })));
+    }
+    if (p.vitals && typeof p.vitals === "object") {
+      const v = emptyVitals();
+      for (const k of Object.keys(v) as VitalKey[]) {
+        const src = p.vitals[k];
+        if (src && typeof src === "object" && !Array.isArray(src)) v[k] = src;
+        else if (Array.isArray(src)) src.forEach((val, i) => { if (val != null && val !== "") v[k][String(i + 1)] = String(val); });
+      }
+      setVitals(v);
+    }
+    if (Array.isArray(p.prn_entries)) {
+      setPrn(p.prn_entries.map((e: any) => ({
+        date: e.date || "", hour: e.hour || "", initials: e.initials || "",
+        medication: e.medication || "", reason: e.reason || "", result: e.result || "",
       })));
     }
   };
@@ -75,10 +111,14 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
     if (!form.individual_name) { toast.error("Individual name required."); return; }
     setSaving(true);
     const { data, error } = await supabase.from("zions_mar_records").insert({
-      ...form, user_id: user.id,
+      ...form, user_id: user.id, vitals: vitals as any, prn_entries: prn as any,
     }).select("id").single();
     if (error || !data) { setSaving(false); return toast.error(error?.message || "Save failed"); }
-    const entries = meds.filter(m => m.medication.trim()).map(m => ({ ...m, record_id: data.id, user_id: user.id }));
+    const entries = meds.filter(m => m.medication.trim()).map(m => ({
+      medication: m.medication, time_of_day: m.time_of_day, purpose: m.purpose,
+      side_effects: m.side_effects, daily_initials: m.daily_initials as any,
+      record_id: data.id, user_id: user.id,
+    }));
     if (entries.length) {
       const { error: e2 } = await supabase.from("zions_mar_entries").insert(entries);
       if (e2) { setSaving(false); return toast.error(e2.message); }
@@ -86,6 +126,11 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
     setSaving(false);
     toast.success("MAR saved.");
   };
+
+  const setMedDay = (i: number, day: number, val: string) =>
+    setMeds(ms => ms.map((m, idx) => idx === i ? { ...m, daily_initials: { ...m.daily_initials, [day]: val } } : m));
+  const setVital = (k: VitalKey, day: number, val: string) =>
+    setVitals(v => ({ ...v, [k]: { ...v[k], [day]: val } }));
 
   return (
     <Card>
@@ -104,13 +149,16 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
           <div className="col-span-2"><Label>Allergies</Label><Input value={form.allergies} onChange={e => setForm({...form, allergies: e.target.value})} /></div>
           <div><Label>Physician</Label><Input value={form.physician_name} onChange={e => setForm({...form, physician_name: e.target.value})} /></div>
           <div><Label>Phone</Label><Input value={form.physician_phone} onChange={e => setForm({...form, physician_phone: e.target.value})} /></div>
-          <div className="col-span-2"><Label>Diet / Dietary instructions</Label><Input value={form.diet} onChange={e => setForm({...form, diet: e.target.value})} /></div>
+          <div className="col-span-2"><Label>Diet</Label><Input value={form.diet} onChange={e => setForm({...form, diet: e.target.value})} /></div>
+          <div className="col-span-2"><Label>Special dietary instructions (texture, bite size, positioning, etc.)</Label>
+            <Textarea rows={2} value={form.dietary_instructions} onChange={e => setForm({...form, dietary_instructions: e.target.value})} />
+          </div>
         </div>
 
         <div className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
-            <Label className="text-base">Medications</Label>
-            <Button type="button" size="sm" variant="ghost" onClick={() => setMeds(m => [...m, { medication: "", time_of_day: "", purpose: "", side_effects: "" }])}>
+            <Label className="text-base">Medications — daily initials grid (days 1–31)</Label>
+            <Button type="button" size="sm" variant="ghost" onClick={() => setMeds(m => [...m, newMed()])}>
               <Plus className="h-3 w-3 mr-1" />Add med
             </Button>
           </div>
@@ -128,13 +176,83 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
                 <Input className="col-span-2" placeholder="Purpose" value={m.purpose} onChange={e => setMeds(ms => ms.map((x, idx) => idx === i ? {...x, purpose: e.target.value} : x))} />
                 <Input className="col-span-2" placeholder="Common side effects" value={m.side_effects} onChange={e => setMeds(ms => ms.map((x, idx) => idx === i ? {...x, side_effects: e.target.value} : x))} />
               </div>
+              <div className="overflow-x-auto">
+                <div className="flex gap-1 min-w-max pt-1">
+                  {DAYS.map(d => (
+                    <div key={d} className="flex flex-col items-center">
+                      <span className="text-[10px] text-muted-foreground">{d}</span>
+                      <Input className="h-7 w-9 px-1 text-center text-xs"
+                        value={m.daily_initials[d] || ""}
+                        maxLength={3}
+                        onChange={e => setMedDay(i, d, e.target.value)} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-2 pt-2">
+          <Label className="text-base">Vital Signs (days 1–31)</Label>
+          <div className="overflow-x-auto rounded-lg border p-2">
+            <table className="text-xs min-w-max">
+              <thead>
+                <tr>
+                  <th className="text-left pr-2 font-medium">Day</th>
+                  {DAYS.map(d => <th key={d} className="px-0.5 font-normal text-muted-foreground">{d}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {VITAL_ROWS.map(({ key, label }) => (
+                  <tr key={key}>
+                    <td className="pr-2 font-medium whitespace-nowrap">{label}</td>
+                    {DAYS.map(d => (
+                      <td key={d} className="p-0.5">
+                        <Input className="h-7 w-12 px-1 text-center text-xs"
+                          value={vitals[key][d] || ""}
+                          onChange={e => setVital(key, d, e.target.value)} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="space-y-2 pt-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-base">PRN / Not-Administered Log</Label>
+            <Button type="button" size="sm" variant="ghost"
+              onClick={() => setPrn(p => [...p, { date: "", hour: "", initials: "", medication: "", reason: "", result: "" }])}>
+              <Plus className="h-3 w-3 mr-1" />Add row
+            </Button>
+          </div>
+          {prn.length === 0 && <p className="text-xs text-muted-foreground">No PRN entries yet.</p>}
+          {prn.map((row, i) => (
+            <div key={i} className="grid grid-cols-12 gap-1 items-start">
+              <Input className="col-span-2 h-8 text-xs" type="date" value={row.date}
+                onChange={e => setPrn(p => p.map((r, idx) => idx === i ? { ...r, date: e.target.value } : r))} />
+              <Input className="col-span-1 h-8 text-xs" placeholder="Hr" value={row.hour}
+                onChange={e => setPrn(p => p.map((r, idx) => idx === i ? { ...r, hour: e.target.value } : r))} />
+              <Input className="col-span-1 h-8 text-xs" placeholder="Init" value={row.initials}
+                onChange={e => setPrn(p => p.map((r, idx) => idx === i ? { ...r, initials: e.target.value } : r))} />
+              <Input className="col-span-2 h-8 text-xs" placeholder="Medication" value={row.medication}
+                onChange={e => setPrn(p => p.map((r, idx) => idx === i ? { ...r, medication: e.target.value } : r))} />
+              <Input className="col-span-3 h-8 text-xs" placeholder="Reason" value={row.reason}
+                onChange={e => setPrn(p => p.map((r, idx) => idx === i ? { ...r, reason: e.target.value } : r))} />
+              <Input className="col-span-2 h-8 text-xs" placeholder="Result" value={row.result}
+                onChange={e => setPrn(p => p.map((r, idx) => idx === i ? { ...r, result: e.target.value } : r))} />
+              <Button type="button" size="icon" variant="ghost" className="col-span-1 h-8 w-8"
+                onClick={() => setPrn(p => p.filter((_, idx) => idx !== i))}><X className="h-3 w-3" /></Button>
             </div>
           ))}
         </div>
 
         <p className="text-xs text-slate-200">
           Legend: <b>S</b>=School · <b>H</b>=Home visit · <b>W</b>=Work · <b>P</b>=Program ·
-          Put initials in the day box when administered, circle if not given (logged in PRN).
+          Put initials in the day box when administered, circle if not given (log in PRN section above).
         </p>
         <Button onClick={save} disabled={saving} className="w-full bg-rose-600 hover:bg-rose-700"><Save className="h-4 w-4 mr-2" />Save MAR</Button>
       </CardContent>

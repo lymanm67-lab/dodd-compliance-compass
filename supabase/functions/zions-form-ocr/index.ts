@@ -42,12 +42,42 @@ Return STRICT JSON:
    "passenger_keys":[number],"driver_initials":string|null}
 ],"passenger_key":[{"key":number,"name":string,"medicaid_number":string|null}]}`,
   mar: `Extract a Medication/Treatment Administration Record (MAR/TAR) from this image.
-Return STRICT JSON:
-{"individual_name":string|null,"dob":string|null,"gender":string|null,
- "diagnosis":string|null,"allergies":string|null,"physician_name":string|null,
- "physician_phone":string|null,"diet":string|null,"month":number|null,"year":number|null,
- "medications":[{"medication":string,"time_of_day":string|null,"purpose":string|null,"side_effects":string|null}],
- "vitals":{"temperature":[]|null,"pulse":[]|null,"respiration":[]|null,"blood_pressure":[]|null,"weight":[]|null}}`,
+Return STRICT JSON (no markdown, no prose):
+{
+  "individual_name": string|null,
+  "dob": string|null,                // YYYY-MM-DD
+  "gender": string|null,
+  "diagnosis": string|null,
+  "allergies": string|null,
+  "physician_name": string|null,
+  "physician_phone": string|null,
+  "diet": string|null,
+  "dietary_instructions": string|null, // "Special dietary instructions (texture, bite size, positioning, etc.)"
+  "month": number|null,              // 1-12
+  "year": number|null,               // 4-digit
+  "medications": [
+    {
+      "medication": string,
+      "time_of_day": string|null,
+      "purpose": string|null,
+      "side_effects": string|null,
+      "daily_initials": { "1": string, "2": string, ... }  // only days that have initials written; key is day-of-month as string
+    }
+  ],
+  "vitals": {
+    "temperature":    { "1": string, ... }|null,
+    "pulse":          { "1": string, ... }|null,
+    "respiration":    { "1": string, ... }|null,
+    "blood_pressure": { "1": string, ... }|null,
+    "weight":         { "1": string, ... }|null
+  },
+  "prn_entries": [
+    { "date": "YYYY-MM-DD"|null, "hour": string|null, "initials": string|null,
+      "medication": string|null, "reason": string|null, "result": string|null }
+  ]
+}
+Only include daily_initials/vitals keys for days that actually have a value written. Omit empty rows. If a cell shows a circled initial (not given), still record it but append "(circle)".`,
+
 };
 
 Deno.serve(async (req) => {
