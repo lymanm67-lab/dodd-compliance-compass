@@ -216,7 +216,7 @@ function PTOTab({ demo }: { demo: boolean }) {
 
       <div className="space-y-2">
         {requests.map((r) => (
-          <Card key={r.id} className="border-slate-200">
+          <Card key={r.id} className="border-slate-200 bg-white">
             <CardContent className="p-3 flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <div className="font-medium text-sm capitalize text-slate-900">{r.type.replace("_", " ")} · {r.hours}h</div>
@@ -407,7 +407,7 @@ function DocsTab({ demo }: { demo: boolean }) {
 
       <div className="space-y-2">
         {docs.map((d) => (
-          <Card key={d.id} className="border-slate-200">
+          <Card key={d.id} className="border-slate-200 bg-white">
             <CardContent className="p-3 flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="rounded-lg bg-amber-100 p-2"><FileText className="h-4 w-4 text-amber-700" /></div>
