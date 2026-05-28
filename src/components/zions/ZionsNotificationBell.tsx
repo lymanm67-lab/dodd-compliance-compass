@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Bell, Clock, ClipboardList, LogOut, CheckCheck, Trash2 } from "lucide-react";
+import { Bell, Clock, ClipboardList, LogOut, CheckCheck, Trash2, Settings as SettingsIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { ZionsNotificationSettings } from "@/components/zions/ZionsNotificationSettings";
 import {
   getZionsLog,
   unreadZionsCount,
@@ -115,6 +116,9 @@ export function ZionsNotificationBell() {
               );
             })
           )}
+        </div>
+        <div className="border-t p-2 flex justify-end">
+          <ZionsNotificationSettings />
         </div>
       </PopoverContent>
     </Popover>
