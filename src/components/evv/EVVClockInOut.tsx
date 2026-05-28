@@ -705,15 +705,8 @@ export function EVVClockInOut({
                 </Badge>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Visit Notes</label>
-                <Textarea
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Document activities, observations, and any concerns..."
-                  rows={4}
-                />
-              </div>
+              <ShiftNotesSection notes={notes} onChange={setNotes} />
+
 
               <Button 
                 onClick={handleClockOut} 
