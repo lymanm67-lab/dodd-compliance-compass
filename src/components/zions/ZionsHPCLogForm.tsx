@@ -180,7 +180,7 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-100"><FileSpreadsheet className="h-5 w-5 text-blue-400" /> HPC Service Delivery</CardTitle>
+        <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-200"><FileSpreadsheet className="h-5 w-5 text-blue-400" /> HPC Service Delivery</CardTitle>
         <ScanFormButton formType="hpc" onParsed={onScan} />
       </CardHeader>
       <CardContent className="space-y-4">

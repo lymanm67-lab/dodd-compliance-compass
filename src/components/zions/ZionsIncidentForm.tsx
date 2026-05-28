@@ -191,7 +191,7 @@ export function ZionsIncidentForm({
     <div className="space-y-4">
       <Card className="border-rose-200">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-          <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-100">
+          <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-200">
             <AlertTriangle className="h-5 w-5 text-rose-500" />
             Incident Reports {reports.length > 0 && <Badge variant="secondary">{reports.length}</Badge>}
           </CardTitle>

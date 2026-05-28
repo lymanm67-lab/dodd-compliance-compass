@@ -120,7 +120,7 @@ export function ZionsScheduleForm({
           <div className="flex items-center gap-2">
             <div className="rounded-lg bg-violet-500/10 p-2 text-violet-600"><CalendarDays className="h-5 w-5" /></div>
             <div>
-              <div className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-100">Today's Schedule</div>
+              <div className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-200">Today's Schedule</div>
               <p className="text-xs text-slate-200">Add or edit each authorized visit for the day.</p>
             </div>
           </div>

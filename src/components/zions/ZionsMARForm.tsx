@@ -149,7 +149,7 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-100"><Pill className="h-5 w-5 text-rose-400" /> Medication / Treatment (MAR-TAR)</CardTitle>
+        <CardTitle className="font-semibold tracking-tight flex items-center gap-2 text-base text-slate-200"><Pill className="h-5 w-5 text-rose-400" /> Medication / Treatment (MAR-TAR)</CardTitle>
         <ScanFormButton formType="mar" onParsed={onScan} />
       </CardHeader>
       <CardContent className="space-y-4">
