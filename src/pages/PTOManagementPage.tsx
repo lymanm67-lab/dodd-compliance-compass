@@ -108,6 +108,7 @@ export default function PTOManagementPage() {
               </div>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
 
         {/* Stats */}
@@ -152,7 +153,7 @@ export default function PTOManagementPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {sampleRequests.map(req => (
+                    {requests.map(req => (
                       <TableRow key={req.id}>
                         <TableCell className="font-medium text-foreground">{req.employee}</TableCell>
                         <TableCell><Badge variant="outline" className={typeColors[req.type]}>{req.type}</Badge></TableCell>
@@ -189,7 +190,7 @@ export default function PTOManagementPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {sampleBalances.map(bal => (
+                    {balances.map(bal => (
                       <TableRow key={bal.employee}>
                         <TableCell className="font-medium text-foreground">{bal.employee}</TableCell>
                         <TableCell>
