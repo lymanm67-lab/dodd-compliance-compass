@@ -52,6 +52,7 @@ export function ZionsScheduleForm({
   onContinue,
 }: { demo?: boolean; onContinue?: () => void }) {
   const [date, setDate] = useState<string>(today());
+  const [employees, setEmployees] = useState<PortalEmployee[]>(() => getEmployees());
   const [visits, setVisits] = useState<Visit[]>(() => {
     if (demo) return demoVisits();
     try {
@@ -71,10 +72,13 @@ export function ZionsScheduleForm({
     } catch {}
   }, [date, visits, demo]);
 
+  const refreshEmployees = () => setEmployees(getEmployees());
+
   const update = (id: string, patch: Partial<Visit>) =>
     setVisits((vs) => vs.map((v) => (v.id === id ? { ...v, ...patch } : v)));
   const remove = (id: string) => setVisits((vs) => vs.filter((v) => v.id !== id));
   const add = () => setVisits((vs) => [...vs, blank()]);
+
 
   const save = () => {
     if (demo) {
