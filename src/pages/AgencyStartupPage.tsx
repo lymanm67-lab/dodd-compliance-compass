@@ -1155,7 +1155,7 @@ export default function AgencyStartupPage() {
                                   <div className="flex items-start gap-3">
                                     <Sparkles className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" />
                                     <div className="flex-1 space-y-2">
-                                      <div className="text-sm font-semibold text-slate-900">
+                                      <div className="text-sm font-semibold text-slate-100">
                                         Do this in FocusOS
                                       </div>
                                       {step.cta.description && (
@@ -1181,7 +1181,7 @@ export default function AgencyStartupPage() {
                                         <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-slate-900">
+                                            <div className="text-sm font-semibold text-slate-100">
                                               {selectedProviderInfo.shortLabel} Foundation Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1227,7 +1227,7 @@ export default function AgencyStartupPage() {
                                         <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-slate-900">
+                                            <div className="text-sm font-semibold text-slate-100">
                                               {selectedProviderInfo.shortLabel} Legal Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1273,7 +1273,7 @@ export default function AgencyStartupPage() {
                                         <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-slate-900">
+                                            <div className="text-sm font-semibold text-slate-100">
                                               {selectedProviderInfo.shortLabel} Certification Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1319,7 +1319,7 @@ export default function AgencyStartupPage() {
                                         <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-slate-900">
+                                            <div className="text-sm font-semibold text-slate-100">
                                               {selectedProviderInfo.shortLabel} Billing Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1365,7 +1365,7 @@ export default function AgencyStartupPage() {
                                         <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-slate-900">
+                                            <div className="text-sm font-semibold text-slate-100">
                                               {selectedProviderInfo.shortLabel} Operations Note
                                             </div>
                                             <div className="flex items-center gap-1">
@@ -1411,7 +1411,7 @@ export default function AgencyStartupPage() {
                                         <selectedProviderInfo.icon className="h-5 w-5 text-slate-900 shrink-0 mt-0.5" />
                                         <div className="flex-1">
                                           <div className="flex items-center justify-between mb-1">
-                                            <div className="text-sm font-semibold text-slate-900">
+                                            <div className="text-sm font-semibold text-slate-100">
                                               {selectedProviderInfo.shortLabel} Staffing Note
                                             </div>
                                             <div className="flex items-center gap-1">

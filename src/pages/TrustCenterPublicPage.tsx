@@ -193,7 +193,7 @@ export default function TrustCenterPublicPage() {
         {/* Certifications */}
         {tc.show_certifications && activeCerts.length > 0 && (
           <section>
-            <h2 className="text-2xl font-semibold text-slate-900 mb-4">Certifications & Compliance</h2>
+            <h2 className="text-2xl font-semibold text-slate-100 mb-4">Certifications & Compliance</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {activeCerts.map((cert, i) => (
                 <motion.div
@@ -224,7 +224,7 @@ export default function TrustCenterPublicPage() {
         {/* Custom Sections */}
         {sections.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold text-slate-900">Security & Operations</h2>
+            <h2 className="text-2xl font-semibold text-slate-100">Security & Operations</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {sections.map(s => (
                 <Card key={s.id}>
