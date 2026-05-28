@@ -115,7 +115,10 @@ export default function ZionsEmployeePortalPage() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 justify-end">
+            <Button asChild variant="default" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Link to="/employee-records?action=add"><UserPlus className="h-4 w-4 mr-1" /> Add Employee</Link>
+            </Button>
             <div className="flex items-center gap-2 rounded-lg border bg-white px-3 py-2 shadow-sm">
               <span className={`text-xs font-semibold ${liveMode ? "text-emerald-600" : "text-slate-400"}`}>Live</span>
               <Switch
@@ -130,9 +133,6 @@ export default function ZionsEmployeePortalPage() {
             <ZionsNotificationBell />
             <ZionsNotificationSettings />
             <FormsLibraryDrawer />
-            <Button asChild variant="outline" size="sm">
-              <Link to="/employee-records?action=add"><UserPlus className="h-4 w-4 mr-1" /> Add Employee</Link>
-            </Button>
             <Button asChild variant="outline" size="sm">
               <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
             </Button>
