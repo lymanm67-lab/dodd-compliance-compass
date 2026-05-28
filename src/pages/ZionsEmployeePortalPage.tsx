@@ -9,6 +9,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
