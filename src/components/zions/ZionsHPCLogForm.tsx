@@ -11,6 +11,17 @@ import { ScanFormButton } from "./ScanFormButton";
 import { supabase } from "@/integrations/supabase/client";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 import { useAuth } from "@/hooks/useAuth";
+import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+
+const HPC_STICKY = [
+  "individual_name",
+  "individual_medicaid_number",
+  "place_of_service",
+  "isp_span",
+  "ratio",
+  "staff_initials",
+] as const;
+
 
 const DIRECT_CARE_NEEDS = [
   "Hygiene",
@@ -44,34 +55,38 @@ function calcUnits(timeIn: string, timeOut: string) {
 
 export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
   const { user } = useAuth();
-  const [form, setForm] = useState(() => demo ? {
-    individual_name: ZIONS_AGENCY.individuals[0].name,
-    individual_medicaid_number: "1234567890",
-    place_of_service: "Individual's Home",
-    isp_span: "01/01/2026 – 12/31/2026",
-    service_date: new Date().toISOString().slice(0, 10),
-    ratio: "1:1",
-    supports_notes: "Personal care, meal prep, community outing per ISP. Individual engaged well, no behavioral incidents.",
-    staff_initials: "JD",
-    direct_care_needs: ["Hygiene", "Medication Administration daily"] as string[],
-    direct_care_needs_other: "",
-    shifts: [
-      { time_in: "09:00", time_out: "12:00" },
-      { time_in: "13:00", time_out: "15:30" },
-    ] as { time_in: string; time_out: string }[],
-  } : {
-    individual_name: ZIONS_AGENCY.individuals[0].name,
-    individual_medicaid_number: "",
-    place_of_service: "",
-    isp_span: "",
-    service_date: new Date().toISOString().slice(0, 10),
-    ratio: "1:1",
-    supports_notes: "",
-    staff_initials: "",
-    direct_care_needs: [] as string[],
-    direct_care_needs_other: "",
-    shifts: [{ time_in: "", time_out: "" }] as { time_in: string; time_out: string }[],
+  const [form, setForm] = useState(() => {
+    const base = demo ? {
+      individual_name: ZIONS_AGENCY.individuals[0].name,
+      individual_medicaid_number: "1234567890",
+      place_of_service: "Individual's Home",
+      isp_span: "01/01/2026 – 12/31/2026",
+      service_date: new Date().toISOString().slice(0, 10),
+      ratio: "1:1",
+      supports_notes: "Personal care, meal prep, community outing per ISP. Individual engaged well, no behavioral incidents.",
+      staff_initials: "JD",
+      direct_care_needs: ["Hygiene", "Medication Administration daily"] as string[],
+      direct_care_needs_other: "",
+      shifts: [
+        { time_in: "09:00", time_out: "12:00" },
+        { time_in: "13:00", time_out: "15:30" },
+      ] as { time_in: string; time_out: string }[],
+    } : {
+      individual_name: ZIONS_AGENCY.individuals[0].name,
+      individual_medicaid_number: "",
+      place_of_service: "",
+      isp_span: "",
+      service_date: new Date().toISOString().slice(0, 10),
+      ratio: "1:1",
+      supports_notes: "",
+      staff_initials: "",
+      direct_care_needs: [] as string[],
+      direct_care_needs_other: "",
+      shifts: [{ time_in: "", time_out: "" }] as { time_in: string; time_out: string }[],
+    };
+    return demo ? base : applyDefaults(base, getFormDefaults(undefined, "hpc"));
   });
+
 
 
   const [saving, setSaving] = useState(false);
@@ -156,7 +171,9 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success(`${rows.length} shift${rows.length > 1 ? "s" : ""} saved.`);
+    saveFormDefaults(user.id, "hpc", form, HPC_STICKY as any);
     setForm(f => ({ ...f, shifts: [{ time_in: "", time_out: "" }], supports_notes: "" }));
+
   };
 
   return (

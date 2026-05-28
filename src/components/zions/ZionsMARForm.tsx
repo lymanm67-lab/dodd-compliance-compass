@@ -10,6 +10,13 @@ import { ScanFormButton } from "./ScanFormButton";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
+import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+
+const MAR_STICKY = [
+  "individual_name", "dob", "gender", "diagnosis", "allergies",
+  "physician_name", "physician_phone", "diet", "dietary_instructions",
+] as const;
+
 
 interface Med {
   medication: string;
@@ -38,24 +45,28 @@ const newMed = (): Med => ({ medication: "", time_of_day: "", purpose: "", side_
 export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
   const { user } = useAuth();
   const today = new Date();
-  const [form, setForm] = useState(() => demo ? {
-    individual_name: ZIONS_AGENCY.individuals[0].name,
-    dob: "1995-06-14",
-    gender: "M",
-    diagnosis: "Autism Spectrum Disorder; Mild Intellectual Disability",
-    allergies: "Penicillin, peanuts",
-    physician_name: "Dr. Sarah Chen, MD",
-    physician_phone: "(614) 555-0182",
-    diet: "Regular, no nuts. Encourage hydration.",
-    dietary_instructions: "Cut into bite-size pieces; upright positioning during meals.",
-    month: today.getMonth() + 1,
-    year: today.getFullYear(),
-  } : {
-    individual_name: ZIONS_AGENCY.individuals[0].name,
-    dob: "", gender: "", diagnosis: "", allergies: "",
-    physician_name: "", physician_phone: "", diet: "", dietary_instructions: "",
-    month: today.getMonth() + 1, year: today.getFullYear(),
+  const [form, setForm] = useState(() => {
+    const base = demo ? {
+      individual_name: ZIONS_AGENCY.individuals[0].name,
+      dob: "1995-06-14",
+      gender: "M",
+      diagnosis: "Autism Spectrum Disorder; Mild Intellectual Disability",
+      allergies: "Penicillin, peanuts",
+      physician_name: "Dr. Sarah Chen, MD",
+      physician_phone: "(614) 555-0182",
+      diet: "Regular, no nuts. Encourage hydration.",
+      dietary_instructions: "Cut into bite-size pieces; upright positioning during meals.",
+      month: today.getMonth() + 1,
+      year: today.getFullYear(),
+    } : {
+      individual_name: ZIONS_AGENCY.individuals[0].name,
+      dob: "", gender: "", diagnosis: "", allergies: "",
+      physician_name: "", physician_phone: "", diet: "", dietary_instructions: "",
+      month: today.getMonth() + 1, year: today.getFullYear(),
+    };
+    return demo ? base : applyDefaults(base, getFormDefaults(undefined, "mar"));
   });
+
   const [meds, setMeds] = useState<Med[]>(() => demo ? [
     { medication: "Risperidone 1mg", time_of_day: "8 AM, 8 PM", purpose: "Behavioral regulation", side_effects: "Drowsiness, weight gain", daily_initials: { "1": "JD", "2": "JD", "3": "JD" } },
     { medication: "Melatonin 5mg", time_of_day: "9 PM", purpose: "Sleep support", side_effects: "Vivid dreams", daily_initials: { "1": "JD", "2": "JD" } },
@@ -124,7 +135,9 @@ export function ZionsMARForm({ demo = false }: { demo?: boolean } = {}) {
       if (e2) { setSaving(false); return toast.error(e2.message); }
     }
     setSaving(false);
+    saveFormDefaults(user.id, "mar", form, MAR_STICKY as any);
     toast.success("MAR saved.");
+
   };
 
   const setMedDay = (i: number, day: number, val: string) =>

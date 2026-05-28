@@ -12,6 +12,10 @@ import { AlertTriangle, Save, Trash2, Plus, CheckCircle2, ExternalLink } from "l
 import { toast } from "sonner";
 import { useMUIIncidents } from "@/hooks/useMUIIncidents";
 import { useAuth } from "@/hooks/useAuth";
+import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+
+const INCIDENT_STICKY = ["reporter_name", "individual_name", "location"] as const;
+
 
 const LS_KEY = "zions_incident_reports_v1";
 
@@ -103,7 +107,7 @@ export function ZionsIncidentForm({
     } catch {}
     return [];
   });
-  const [form, setForm] = useState(blank());
+  const [form, setForm] = useState(() => demo ? blank() : applyDefaults(blank(), getFormDefaults(undefined, "incident")));
   const [showForm, setShowForm] = useState(reports.length === 0);
   const [submitting, setSubmitting] = useState(false);
 
@@ -168,8 +172,10 @@ export function ZionsIncidentForm({
       }
     }
 
-    setForm(blank());
+    if (!demo) saveFormDefaults(user?.id, "incident", result.data, INCIDENT_STICKY as any);
+    setForm(demo ? blank() : applyDefaults(blank(), getFormDefaults(undefined, "incident")));
     setShowForm(false);
+
     toast.success(
       classification === "MUI"
         ? "MUI filed — synced to MUI Reporting (24-hr DODD notification queued)"
