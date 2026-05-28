@@ -84,11 +84,32 @@ export default function ShiftNotesPage() {
           </h1>
           <p className="text-muted-foreground mt-1">
             Document each shift worked with an individual — EVV-ready, DODD-aligned.
-          </p>
         </div>
         <Button onClick={handleNew} size="lg">
           <Plus className="h-4 w-4 mr-2" /> New Shift Note
         </Button>
+      </div>
+
+      {/* Filter by individual / home served */}
+      {individuals.length > 0 && (
+        <div className="flex items-center gap-2 mb-4">
+          <Users className="h-4 w-4 text-muted-foreground" />
+          <span className="text-sm text-muted-foreground">Filter by individual:</span>
+          <Select value={clientFilter} onValueChange={setClientFilter}>
+            <SelectTrigger className="w-[260px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All individuals ({notes.length})</SelectItem>
+              <SelectItem value="unassigned">Unassigned</SelectItem>
+              {individuals.map(([id, name]) => (
+                <SelectItem key={id} value={id}>{name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      )}
+
       </div>
 
       {loading ? (
