@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Trash2, Plus, Save, CalendarDays } from "lucide-react";
 import { toast } from "sonner";
+import { AddEmployeeDialog } from "@/components/zions/AddEmployeeDialog";
+import { getEmployees, type PortalEmployee } from "@/lib/zions/portalRoster";
 
 const LS_KEY = "zions_employee_schedule_v1";
 
@@ -20,6 +22,7 @@ type Visit = {
   county: string;
   authNumber?: string;
   notes?: string;
+  employeeId?: string;
 };
 
 const blank = (): Visit => ({
@@ -32,6 +35,7 @@ const blank = (): Visit => ({
   county: "Franklin",
   authNumber: "",
   notes: "",
+  employeeId: "",
 });
 
 const demoVisits = (): Visit[] => [
@@ -39,6 +43,7 @@ const demoVisits = (): Visit[] => [
   { id: crypto.randomUUID(), start: "13:00", end: "14:30", clientName: "M. Smith", service: "Transport",  address: "Pickup home → Day Program", county: "Franklin", authNumber: "OH-2048571", notes: "Round trip NMT" },
   { id: crypto.randomUUID(), start: "15:00", end: "17:00", clientName: "R. Jones", service: "HPC + MAR",  address: "456 Oak Ave, Columbus", county: "Franklin", authNumber: "OH-3072910", notes: "PM meds at 16:00" },
 ];
+
 
 const today = () => new Date().toISOString().slice(0, 10);
 
