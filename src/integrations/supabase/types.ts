@@ -9904,6 +9904,93 @@ export type Database = {
         }
         Relationships: []
       }
+      shift_notes: {
+        Row: {
+          adls_completed: string[] | null
+          caregiver_name: string | null
+          caregiver_signature: string | null
+          client_id: string | null
+          created_at: string
+          evv_visit_id: string | null
+          goals_worked: string[] | null
+          id: string
+          incident_details: string | null
+          incident_flag: boolean
+          location: string | null
+          mood: string | null
+          narrative: string
+          service_date: string
+          service_type: string
+          shift_end: string | null
+          shift_start: string | null
+          signed_at: string | null
+          supervisor_review_status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          adls_completed?: string[] | null
+          caregiver_name?: string | null
+          caregiver_signature?: string | null
+          client_id?: string | null
+          created_at?: string
+          evv_visit_id?: string | null
+          goals_worked?: string[] | null
+          id?: string
+          incident_details?: string | null
+          incident_flag?: boolean
+          location?: string | null
+          mood?: string | null
+          narrative: string
+          service_date?: string
+          service_type?: string
+          shift_end?: string | null
+          shift_start?: string | null
+          signed_at?: string | null
+          supervisor_review_status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          adls_completed?: string[] | null
+          caregiver_name?: string | null
+          caregiver_signature?: string | null
+          client_id?: string | null
+          created_at?: string
+          evv_visit_id?: string | null
+          goals_worked?: string[] | null
+          id?: string
+          incident_details?: string | null
+          incident_flag?: boolean
+          location?: string | null
+          mood?: string | null
+          narrative?: string
+          service_date?: string
+          service_type?: string
+          shift_end?: string | null
+          shift_start?: string | null
+          signed_at?: string | null
+          supervisor_review_status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shift_notes_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "evv_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shift_notes_evv_visit_id_fkey"
+            columns: ["evv_visit_id"]
+            isOneToOne: false
+            referencedRelation: "evv_visits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shift_templates: {
         Row: {
           created_at: string

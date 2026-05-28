@@ -98,6 +98,7 @@ const MockAuditPage = lazy(() => import("./pages/MockAuditPage"));
 const POCGeneratorPage = lazy(() => import("./pages/POCGeneratorPage"));
 const POCBuilderPage = lazy(() => import("./pages/POCBuilderPage"));
 const EVVPage = lazy(() => import("./pages/EVVPage"));
+const ShiftNotesPage = lazy(() => import("./pages/ShiftNotesPage"));
 const EnterpriseTrialPage = lazy(() => import("./pages/EnterpriseTrialPage"));
 const AgencyTrialPage = lazy(() => import("./pages/AgencyTrialPage"));
 const ProfessionalTrialPage = lazy(() => import("./pages/ProfessionalTrialPage"));
@@ -456,6 +457,7 @@ function AnimatedRoutes() {
                 <Route path="/poc-builder" element={<POCBuilderPage />} />
                 <Route path="/mock-audit" element={<MockAuditPage />} />
                 <Route path="/evv" element={<EVVPage />} />
+                <Route path="/shift-notes" element={<ShiftNotesPage />} />
                 <Route path="/billing" element={<BillingPage />} />
                 <Route path="/ehr" element={<EHRPage />} />
                 <Route path="/staff-onboarding" element={<StaffOnboardingPage />} />
