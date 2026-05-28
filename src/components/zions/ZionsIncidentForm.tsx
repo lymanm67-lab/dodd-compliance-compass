@@ -12,6 +12,10 @@ import { AlertTriangle, Save, Trash2, Plus, CheckCircle2, ExternalLink } from "l
 import { toast } from "sonner";
 import { useMUIIncidents } from "@/hooks/useMUIIncidents";
 import { useAuth } from "@/hooks/useAuth";
+import { applyDefaults, getFormDefaults, saveFormDefaults } from "@/lib/zions/formDefaults";
+
+const INCIDENT_STICKY = ["reporter_name", "individual_name", "location"] as const;
+
 
 const LS_KEY = "zions_incident_reports_v1";
 
