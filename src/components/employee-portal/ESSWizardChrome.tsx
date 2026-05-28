@@ -43,12 +43,12 @@ export function ESSWizardChrome({
     <div className="space-y-4">
       {/* Progress */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-sm">
+        <div className="flex items-center justify-between text-sm text-slate-900">
           <span className="font-medium">
             Step {currentIndex + 1} of {steps.length}
-            <span className="text-muted-foreground"> · {step.label}</span>
+            <span className="text-slate-500"> · {step.label}</span>
           </span>
-          <span className="text-muted-foreground">{Math.round(pct)}% complete</span>
+          <span className="text-slate-500">{Math.round(pct)}% complete</span>
         </div>
         <Progress value={pct} className="h-2" />
       </div>
