@@ -69,6 +69,47 @@ export default function EmployeeRecordsPage() {
       return raw ? (JSON.parse(raw) as Employee[]) : [];
     } catch { return []; }
   });
+  const [form, setForm] = useState<FormState>(emptyForm);
+  const updateForm = (patch: Partial<FormState>) => setForm(prev => ({ ...prev, ...patch }));
+
+  const handleW4 = (d: W4ExtractedData) => {
+    updateForm({
+      firstName: d.firstName ?? form.firstName,
+      lastName: d.lastName ?? form.lastName,
+      address: d.address ?? form.address,
+      city: d.city ?? form.city,
+      state: d.state ?? form.state,
+      zip: d.zip ?? form.zip,
+      ssnMasked: d.ssnMasked ?? form.ssnMasked,
+      filingStatus: d.filingStatus ?? form.filingStatus,
+      dependentsAmount: d.dependentsAmount != null ? String(d.dependentsAmount) : form.dependentsAmount,
+      extraWithholding: d.extraWithholding != null ? String(d.extraWithholding) : form.extraWithholding,
+    });
+  };
+
+  const handleSave = () => {
+    if (!form.firstName || !form.lastName) {
+      toast.error("First and last name are required");
+      return;
+    }
+    const newEmp: Employee = {
+      id: `emp-${Date.now()}`,
+      firstName: form.firstName,
+      lastName: form.lastName,
+      email: form.email,
+      phone: form.phone,
+      department: form.department || "Direct Care",
+      position: form.position || "DSP",
+      status: (form.status.toLowerCase() === "active" ? "active" : form.status.toLowerCase() === "terminated" ? "terminated" : "onboarding") as Employee["status"],
+      hireDate: form.hireDate || new Date().toISOString().slice(0, 10),
+      location: form.location || [form.city, form.state].filter(Boolean).join(", "),
+      manager: "",
+    };
+    setEmployees(prev => [...prev, newEmp]);
+    setForm(emptyForm);
+    setShowAddDialog(false);
+    toast.success("Employee added successfully");
+  };
 
   useEffect(() => {
     try { localStorage.setItem(EMPLOYEES_STORAGE_KEY, JSON.stringify(liveEmployees)); } catch {}
