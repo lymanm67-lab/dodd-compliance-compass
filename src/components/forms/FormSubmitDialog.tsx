@@ -232,7 +232,7 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
         toast.success("Form submitted successfully");
       }
 
-      window.dispatchEvent(new CustomEvent("focusos:formSubmitted", { detail: { formTitle: form?.title || form?.name || "Form", category: form?.category, individualServed: (typeof window !== "undefined" ? undefined : undefined) } }));
+      window.dispatchEvent(new CustomEvent("focusos:formSubmitted", { detail: { formTitle: form?.title || "Form", category: form?.category } }));
       reset();
       onOpenChange(false);
       onSubmitted?.();
