@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
+import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
