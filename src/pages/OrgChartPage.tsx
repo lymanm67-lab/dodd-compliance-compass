@@ -135,7 +135,11 @@ export default function OrgChartPage() {
           <TabsContent value="chart" className="mt-4">
             <Card className="bg-card border-border">
               <CardContent className="p-4">
-                <OrgTreeNode node={orgData} />
+                {liveMode ? (
+                  <p className="text-sm text-muted-foreground p-6 text-center">No org chart yet. Add employees in Employee Records to build your hierarchy.</p>
+                ) : (
+                  <OrgTreeNode node={orgData} />
+                )}
               </CardContent>
             </Card>
           </TabsContent>
