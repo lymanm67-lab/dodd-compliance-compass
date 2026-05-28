@@ -211,10 +211,19 @@ export function ZionsPayDocumentsForm({
 
   const maskAccount = (a: string) => a ? `••••${a.slice(-4)}` : "—";
 
+  const latestStub = stubs[0];
+
   return (
     <div className="space-y-4">
+      {/* Employee Record link */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <Button asChild variant="outline" size="sm" className="gap-1">
+          <Link to="/employee-records"><UserCircle className="h-4 w-4" /> Employee Record</Link>
+        </Button>
+      </div>
+
       {/* YTD summary */}
-      <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-white">
+      <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50 to-background">
         <CardContent className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Metric label="YTD Gross" value={`$${ytdGross.toFixed(2)}`} icon={<DollarSign className="h-4 w-4 text-emerald-600" />} />
           <Metric label="YTD Net" value={`$${ytdNet.toFixed(2)}`} icon={<Banknote className="h-4 w-4 text-emerald-600" />} />
@@ -222,6 +231,32 @@ export function ZionsPayDocumentsForm({
           <Metric label="PTO Balance" value={`${ptoBalance} hrs`} icon={<Briefcase className="h-4 w-4 text-emerald-600" />} />
         </CardContent>
       </Card>
+
+      {/* Latest pay stub preview */}
+      {latestStub && (
+        <Card className="border-emerald-200 bg-gradient-to-br from-emerald-50/60 to-background">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <div className="flex items-center gap-2">
+                <FileText className="h-5 w-5 text-emerald-600" />
+                <span className="font-semibold text-foreground">Latest Pay Stub</span>
+              </div>
+              <Badge className="bg-emerald-600 hover:bg-emerald-600">Net ${latestStub.net.toFixed(2)}</Badge>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+              <div><p className="text-muted-foreground text-xs">Period</p><p className="font-medium text-foreground">{latestStub.period_start} → {latestStub.period_end}</p></div>
+              <div><p className="text-muted-foreground text-xs">Pay Date</p><p className="font-medium text-foreground">{latestStub.pay_date}</p></div>
+              <div><p className="text-muted-foreground text-xs">Hours / Rate</p><p className="font-medium text-foreground">{latestStub.hours} hrs @ ${latestStub.rate.toFixed(2)}/hr</p></div>
+              <div><p className="text-muted-foreground text-xs">Gross / Taxes</p><p className="font-medium text-foreground">${latestStub.gross.toFixed(2)} / ${latestStub.taxes.toFixed(2)}</p></div>
+            </div>
+            <div className="flex gap-2 mt-3">
+              <Button size="sm" variant="outline" onClick={() => downloadStub(latestStub)} className="gap-1">
+                <Download className="h-3.5 w-3.5" /> Download
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Tabs defaultValue="stubs">
         <TabsList className="grid grid-cols-3 w-full h-auto">
