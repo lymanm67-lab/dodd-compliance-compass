@@ -165,3 +165,30 @@ export const demoSharedShiftNotes: DemoShiftNote[] = [
     supervisor_review_status: "pending",
   },
 ];
+
+/**
+ * Demo acknowledgments — illustrate teammates reading & initialing each other's
+ * shift notes. Keyed by shift note id.
+ */
+export type DemoAck = {
+  id: string;
+  user_name: string;
+  initials: string;
+  acknowledged_at: string;
+};
+
+export const demoSharedShiftNoteAcks: Record<string, DemoAck[]> = {
+  "demo-sn-1": [
+    { id: "ack-1a", user_name: "Sarah Mitchell, DSP", initials: "SM", acknowledged_at: ts(2, 14, 5) },
+    { id: "ack-1b", user_name: "Jordan Lee, DSP", initials: "JL", acknowledged_at: ts(1, 8, 30) },
+  ],
+  "demo-sn-2": [
+    { id: "ack-2a", user_name: "Aisha Thompson, DSP", initials: "AT", acknowledged_at: ts(1, 9, 10) },
+  ],
+  "demo-sn-3": [
+    { id: "ack-3a", user_name: "Marcus Reed, DSP", initials: "MR", acknowledged_at: ts(0, 7, 45) },
+  ],
+  "demo-sn-6": [
+    { id: "ack-6a", user_name: "Aisha Thompson, DSP", initials: "AT", acknowledged_at: ts(0, 15, 0) },
+  ],
+};
