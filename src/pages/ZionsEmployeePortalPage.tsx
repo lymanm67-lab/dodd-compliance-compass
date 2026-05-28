@@ -182,7 +182,7 @@ export default function ZionsEmployeePortalPage() {
                 "W-2 and pay stubs always available",
               ]}
               cta="You've completed the walkthrough"
-              onCta={() => goTo(0)}
+              onCta={() => goToId("profile")}
             />
           )}
         </ESSWizardChrome>
