@@ -164,12 +164,18 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
         <div className="grid grid-cols-2 gap-3">
           <div><Label>Individual</Label><Input value={form.individual_name} onChange={e => setForm({...form, individual_name: e.target.value})} /></div>
           <div><Label>Individual Medicaid #</Label><Input value={form.individual_medicaid_number} onChange={e => setForm({...form, individual_medicaid_number: e.target.value})} placeholder="e.g. 1234567890" /></div>
-          <div><Label>Place of Service</Label>
-            <Select value={form.place_of_service} onValueChange={v => setForm({...form, place_of_service: v})}>
-              <SelectTrigger><SelectValue placeholder="Select location" /></SelectTrigger>
-              <SelectContent>{PLACE_OF_SERVICE_OPTIONS.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
-            </Select>
+          <div className="col-span-2"><Label>Place of Service (Address)</Label>
+            <Input
+              value={form.place_of_service}
+              onChange={e => setForm({...form, place_of_service: e.target.value})}
+              placeholder="e.g. 50 Cotter Ave Apt 211, Akron OH 44305"
+              list="hpc-pos-suggestions"
+            />
+            <datalist id="hpc-pos-suggestions">
+              {PLACE_OF_SERVICE_OPTIONS.map(o => <option key={o} value={o} />)}
+            </datalist>
           </div>
+
           <div><Label>ISP Span</Label><Input value={form.isp_span} onChange={e => setForm({...form, isp_span: e.target.value})} placeholder="MM/DD/YYYY – MM/DD/YYYY" /></div>
           <div><Label>Date</Label><Input type="date" value={form.service_date} onChange={e => setForm({...form, service_date: e.target.value})} /></div>
           <div><Label>Ratio</Label><Input value={form.ratio} onChange={e => setForm({...form, ratio: e.target.value})} /></div>
