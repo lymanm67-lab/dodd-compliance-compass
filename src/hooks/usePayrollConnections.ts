@@ -24,7 +24,7 @@ export function usePayrollConnections() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("payroll_connections")
-        .select("*")
+        .select("id, user_id, provider, company_id, company_name, connected_at, last_sync_at, sync_enabled, settings")
         .order("connected_at", { ascending: false });
 
       if (error) throw error;
