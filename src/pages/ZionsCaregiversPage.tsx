@@ -161,7 +161,7 @@ export default function ZionsCaregiversPage() {
         </Card>
 
         {/* Scenes strip — AI-generated mockups + jump to live form */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           {SCENES.map((s) => (
             <Card key={s.id} className="overflow-hidden border-blue-200 bg-white hover:border-blue-400 transition-colors flex flex-col">
               <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
