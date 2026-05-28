@@ -41,8 +41,6 @@ export default function ShiftNotesPage() {
   // When Demo is selected, show the shared-care sample dataset; otherwise show real DB rows.
   const notes: ShiftNote[] = liveMode ? liveNotes : (demoSharedShiftNotes as unknown as ShiftNote[]);
 
-  const [clientFilter, setClientFilter] = useState<string>("all");
-
   const load = async () => {
     setLoading(true);
     const { data, error } = await supabase
@@ -51,8 +49,10 @@ export default function ShiftNotesPage() {
       .order("service_date", { ascending: false })
       .limit(200);
     if (error) toast.error("Failed to load shift notes");
-    else setNotes((data as any) || []);
+    else setLiveNotes((data as any) || []);
     setLoading(false);
+  };
+
   };
 
   useEffect(() => { load(); }, []);
