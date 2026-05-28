@@ -473,7 +473,7 @@ export function ZionsPayDocumentsForm({
                 </div>
               </Field>
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs text-slate-700">
+                <p className="text-xs text-foreground">
                   On file: <strong>{dd.bank_name || "—"}</strong> · {maskAccount(dd.account)} ({dd.account_type})
                   {dd.updated_at && <> · updated {new Date(dd.updated_at).toLocaleDateString()}</>}
                 </p>
