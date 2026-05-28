@@ -481,7 +481,7 @@ export function ZionsPayDocumentsForm({
                   <Save className="h-4 w-4 mr-1" /> Save
                 </Button>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-muted-foreground">
                 Saved locally on this device. To sync to payroll, an admin must connect the Direct Deposit database connector.
               </p>
             </CardContent>
