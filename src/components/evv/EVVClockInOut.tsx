@@ -327,6 +327,7 @@ export function EVVClockInOut({
       setManualAddress("");
       setTelephonyCode("");
       toast.success(`Successfully clocked out with ${verificationMethod.replace("_", " ")} verification`);
+      window.dispatchEvent(new CustomEvent("focusos:clockEvent", { detail: { kind: "clockOut", source: "evv" } }));
     } catch (error: any) {
       toast.error(error.message || "Failed to clock out");
     } finally {
