@@ -9,7 +9,7 @@ import { toast } from "sonner";
 // Demo Time Clock (localStorage-backed, no DB)
 // Shared between Employee Portal and Zion's Caregivers pages.
 // =========================================================
-const LS_KEY = "demo_timeclock_v2";
+const LS_KEY = "demo_timeclock_v3";
 type DemoShift = { date: string; clockIn: string; clockOut: string | null; breakMin: number };
 type DemoState = { activeStart: string | null; activeBreakMin: number; shifts: DemoShift[] };
 
@@ -17,6 +17,7 @@ function loadDemoState(): DemoState {
   try {
     // Clear legacy seeded state from older versions
     localStorage.removeItem("demo_timeclock_v1");
+    localStorage.removeItem("demo_timeclock_v2");
     const raw = localStorage.getItem(LS_KEY);
     if (raw) return JSON.parse(raw);
   } catch {}
