@@ -89,7 +89,9 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success("Trip logged.");
+    saveFormDefaults(user.id, "transport", form, TRANSPORT_STICKY as any);
     setForm(f => ({ ...f, origin: "", destination: "", odometer_start: "", odometer_end: "", notes: "" }));
+
   };
 
   return (
