@@ -418,7 +418,7 @@ export function ZionsPayDocumentsForm({
                       : p.status === "Denied" ? "bg-red-600 hover:bg-red-600"
                       : "bg-amber-500 hover:bg-amber-500"
                     }>{p.status}</Badge>
-                    <button onClick={() => removePto(p.id)} className="text-slate-400 hover:text-red-600" aria-label="Remove">
+                    <button onClick={() => removePto(p.id)} className="text-muted-foreground hover:text-red-600" aria-label="Remove">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
