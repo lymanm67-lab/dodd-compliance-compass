@@ -13,6 +13,8 @@ import { addEmployee } from "@/lib/zions/portalRoster";
 import { getEmployees, type PortalEmployee } from "@/lib/zions/portalRoster";
 
 const LS_KEY = "zions_employee_schedule_v1";
+const LS_KEY_DEMO = "zions_employee_schedule_demo_v1";
+const DEMO_FLAG = "zions_schedule_demo_mode";
 
 type Visit = {
   id: string;
@@ -68,9 +70,16 @@ export function ZionsScheduleForm({
   });
 
   useEffect(() => {
-    if (demo) return;
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({ date, visits }));
+      if (demo) {
+        localStorage.setItem(DEMO_FLAG, "1");
+        localStorage.setItem(LS_KEY_DEMO, JSON.stringify({ date, visits }));
+      } else {
+        localStorage.removeItem(DEMO_FLAG);
+        localStorage.setItem(LS_KEY, JSON.stringify({ date, visits }));
+      }
+      // notify same-tab listeners (storage event doesn't fire in same tab)
+      window.dispatchEvent(new Event("zions-schedule-updated"));
     } catch {}
   }, [date, visits, demo]);
 
