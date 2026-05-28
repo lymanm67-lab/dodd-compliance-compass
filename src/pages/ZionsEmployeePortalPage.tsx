@@ -205,19 +205,19 @@ function PlaceholderCard({
   image, title, bullets, cta, onCta,
 }: { image: string; title: string; bullets: string[]; cta: string; onCta: () => void }) {
   return (
-    <Card className="overflow-hidden border-blue-100">
+    <Card className="overflow-hidden border-blue-200 bg-white">
       <div className="grid grid-cols-1 md:grid-cols-2">
         <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
           <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover" />
         </div>
-        <CardContent className="p-5 flex flex-col justify-center gap-3">
-          <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-          <ul className="space-y-1.5 text-sm text-slate-700">
+        <CardContent className="p-5 flex flex-col justify-center gap-3 bg-white">
+          <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+          <ul className="space-y-1.5 text-sm text-slate-800 font-medium">
             {bullets.map((b, i) => (
               <li key={i} className="flex gap-2"><span className="text-blue-600">•</span><span>{b}</span></li>
             ))}
           </ul>
-          <Button onClick={onCta} className="bg-blue-600 hover:bg-blue-700 self-start mt-1">{cta}</Button>
+          <Button onClick={onCta} className="bg-blue-600 hover:bg-blue-700 text-white self-start mt-1">{cta}</Button>
         </CardContent>
       </div>
     </Card>
