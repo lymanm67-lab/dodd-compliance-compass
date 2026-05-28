@@ -148,12 +148,25 @@ export function ZionsPayDocumentsForm({
     try { const r = localStorage.getItem(LS_PTO); if (r) return JSON.parse(r); } catch { /* ignore */ }
     return [];
   });
-  const [ptoForm, setPtoForm] = useState<Omit<PTORequest, "id" | "status" | "submitted_at">>({
-    start_date: "",
-    end_date: "",
-    hours: 8,
-    type: "PTO",
-    reason: "",
+  const [ptoForm, setPtoForm] = useState<Omit<PTORequest, "id" | "status" | "submitted_at">>(() => {
+    if (demo) {
+      const start = new Date(Date.now() + 21 * 86400000);
+      const end = new Date(Date.now() + 22 * 86400000);
+      return {
+        start_date: start.toISOString().slice(0, 10),
+        end_date: end.toISOString().slice(0, 10),
+        hours: 16,
+        type: "PTO",
+        reason: "Family wedding out of state",
+      };
+    }
+    return {
+      start_date: "",
+      end_date: "",
+      hours: 8,
+      type: "PTO",
+      reason: "",
+    };
   });
 
   useEffect(() => {
