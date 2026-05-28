@@ -112,6 +112,14 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div><Label>Individual</Label><Input value={form.individual_name} onChange={e => setForm({...form, individual_name: e.target.value})} /></div>
+          <div><Label>Individual Medicaid #</Label><Input value={form.individual_medicaid_number} onChange={e => setForm({...form, individual_medicaid_number: e.target.value})} placeholder="e.g. 1234567890" /></div>
+          <div><Label>Place of Service</Label>
+            <Select value={form.place_of_service} onValueChange={v => setForm({...form, place_of_service: v})}>
+              <SelectTrigger><SelectValue placeholder="Select location" /></SelectTrigger>
+              <SelectContent>{PLACE_OF_SERVICE_OPTIONS.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}</SelectContent>
+            </Select>
+          </div>
+          <div><Label>ISP Span</Label><Input value={form.isp_span} onChange={e => setForm({...form, isp_span: e.target.value})} placeholder="MM/DD/YYYY – MM/DD/YYYY" /></div>
           <div><Label>Date</Label><Input type="date" value={form.service_date} onChange={e => setForm({...form, service_date: e.target.value})} /></div>
           <div><Label>Shift #</Label>
             <Select value={String(form.shift_number)} onValueChange={v => setForm({...form, shift_number: +v})}>
@@ -123,13 +131,35 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
           <div><Label>Time In</Label><Input type="time" value={form.time_in} onChange={e => setForm({...form, time_in: e.target.value})} /></div>
           <div><Label>Time Out</Label><Input type="time" value={form.time_out} onChange={e => setForm({...form, time_out: e.target.value})} /></div>
         </div>
-        <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
-          Auto-calculated: <b>{units} units</b> (15-min increments)
+        <div>
+          <Label>Direct Care Needs</Label>
+          <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg border border-slate-200 bg-white p-3">
+            {DIRECT_CARE_NEEDS.map(need => {
+              const checked = form.direct_care_needs.includes(need);
+              return (
+                <label key={need} className="flex items-center gap-2 text-sm text-slate-900 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => setForm(f => ({
+                      ...f,
+                      direct_care_needs: checked
+                        ? f.direct_care_needs.filter(n => n !== need)
+                        : [...f.direct_care_needs, need],
+                    }))}
+                    className="h-4 w-4 rounded border-slate-300 text-blue-600"
+                  />
+                  {need}
+                </label>
+              );
+            })}
+          </div>
         </div>
         <div><Label>Supports in Plan — Duration / Frequency</Label>
           <Textarea rows={3} value={form.supports_notes} onChange={e => setForm({...form, supports_notes: e.target.value})} />
         </div>
         <div><Label>Staff Initials</Label><Input maxLength={5} value={form.staff_initials} onChange={e => setForm({...form, staff_initials: e.target.value.toUpperCase()})} /></div>
+
         <Button onClick={save} disabled={saving} className="w-full bg-blue-600 hover:bg-blue-700"><Save className="h-4 w-4 mr-2" />Save Shift</Button>
       </CardContent>
     </Card>
