@@ -91,7 +91,7 @@ export function ZionsSignOffsForm({
       signed_date: new Date().toISOString().slice(0, 10),
       signed_at: new Date().toISOString(),
       evidence_image: b64,
-    }, ...r];
+    }, ...r]);
     toast.success(`${POLICIES.find(p => p.id === policyId)?.title.split(" —")[0]} — paper scan attached.`);
     setScanForPolicy(null);
     if (fileRef.current) fileRef.current.value = "";
