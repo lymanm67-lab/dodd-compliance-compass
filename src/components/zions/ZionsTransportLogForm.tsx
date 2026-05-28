@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
 import { Save, Car, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { ScanFormButton } from "./ScanFormButton";
@@ -23,6 +24,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
     odometer_start: "48210.5",
     odometer_end: "48224.1",
     driver_initials: "JD",
+    notes: "",
   } : {
     trip_date: new Date().toISOString().slice(0, 10),
     plate: "",
@@ -31,6 +33,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
     odometer_start: "",
     odometer_end: "",
     driver_initials: "",
+    notes: "",
   });
   const [passengers, setPassengers] = useState<Passenger[]>(() => demo ? [
     { key: 1, name: ZIONS_AGENCY.individuals[0].name, medicaid_number: "123456789" },
@@ -78,7 +81,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success("Trip logged.");
-    setForm(f => ({ ...f, origin: "", destination: "", odometer_start: "", odometer_end: "" }));
+    setForm(f => ({ ...f, origin: "", destination: "", odometer_start: "", odometer_end: "", notes: "" }));
   };
 
   return (
@@ -113,6 +116,7 @@ export function ZionsTransportLogForm({ demo = false }: { demo?: boolean } = {})
           ))}
         </div>
         <div><Label>Driver Initials</Label><Input maxLength={5} value={form.driver_initials} onChange={e => setForm({...form, driver_initials: e.target.value.toUpperCase()})} /></div>
+        <div><Label>Trip Notes</Label><Textarea placeholder="Record any observations: traffic delays, passenger incidents, vehicle issues, route changes…" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} rows={3} /></div>
         <Button onClick={save} disabled={saving} className="w-full bg-sky-600 hover:bg-sky-700"><Save className="h-4 w-4 mr-2" />Save Trip</Button>
       </CardContent>
     </Card>
