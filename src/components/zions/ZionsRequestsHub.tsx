@@ -17,7 +17,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 
-type Props = { demo?: boolean; onContinue?: () => void };
+type Props = { demo?: boolean; onContinue?: () => void; onJumpToIncident?: () => void; onJumpToMileage?: () => void };
 
 const PTO_DEMO = [
   { id: "p1", type: "vacation", start: "2026-06-10", end: "2026-06-14", hours: 40, status: "approved" as const, reason: "Family trip" },
@@ -47,7 +47,7 @@ const DOCS_DEMO = [
   { id: "d3", name: "TB Test", expires: "2026-06-10", status: "expiring" as const },
 ];
 
-export function ZionsRequestsHub({ demo = true, onContinue }: Props) {
+export function ZionsRequestsHub({ demo = true, onContinue, onJumpToIncident, onJumpToMileage }: Props) {
   const [tab, setTab] = useState("pto");
 
   return (
@@ -58,17 +58,21 @@ export function ZionsRequestsHub({ demo = true, onContinue }: Props) {
           icon={AlertTriangle}
           color="rose"
           title="Incident / MUI Quick-Report"
-          caption="Already available — jump to the Incident step in this wizard."
-          to="#incident"
-          onClick={() => { document.getElementById("incident-step")?.scrollIntoView({ behavior: "smooth" }); toast.info("Use the Incident step in the wizard above."); }}
+          caption="Jump to the Incident Reporting step in this wizard."
+          onClick={() => {
+            if (onJumpToIncident) { onJumpToIncident(); toast.success("Opened Incident Reporting"); }
+            else toast.info("Use the Incident step in the wizard above.");
+          }}
         />
         <QuickTile
           icon={Car}
           color="sky"
           title="Mileage / Trip Log"
-          caption="Already available — Log Visit › Mileage tab feeds the AI Expense Tracker."
-          to="/agency/zions-caregivers/portal"
-          onClick={() => toast.info("Open Log Visit › Mileage tab to record trips.")}
+          caption="Jump to Log Visit › Mileage — feeds the AI Expense Tracker."
+          onClick={() => {
+            if (onJumpToMileage) { onJumpToMileage(); toast.success("Opened Log Visit › Mileage"); }
+            else toast.info("Open Log Visit › Mileage tab to record trips.");
+          }}
         />
       </div>
 
@@ -111,8 +115,8 @@ export function ZionsRequestsHub({ demo = true, onContinue }: Props) {
 
 /* ---------------- Quick tile ---------------- */
 function QuickTile({
-  icon: Icon, color, title, caption, to, onClick,
-}: { icon: any; color: "rose" | "sky"; title: string; caption: string; to: string; onClick?: () => void }) {
+  icon: Icon, color, title, caption, onClick,
+}: { icon: any; color: "rose" | "sky"; title: string; caption: string; onClick?: () => void }) {
   const palette = color === "rose"
     ? "from-rose-50 to-rose-100/50 border-rose-200 text-rose-700"
     : "from-sky-50 to-sky-100/50 border-sky-200 text-sky-700";

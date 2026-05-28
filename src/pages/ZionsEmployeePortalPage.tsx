@@ -302,6 +302,8 @@ export default function ZionsEmployeePortalPage() {
               key={liveMode ? "live-requests" : "demo-requests"}
               demo={!liveMode}
               onContinue={() => goToId("pay")}
+              onJumpToIncident={() => goToId("incident")}
+              onJumpToMileage={() => { goToId("logvisit"); setVisitTab("transport"); }}
             />
           )}
 
