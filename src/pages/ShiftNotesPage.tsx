@@ -84,7 +84,16 @@ export default function ShiftNotesPage() {
 
   return (
     <div className="container max-w-6xl py-8 px-4">
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? (
+          <DemoDataBadge message="Sample shared shift notes from two demo homes — see how multiple caregivers build one continuous record per individual." />
+        ) : (
+          <div />
+        )}
+        <LiveDemoToggle storageKey="livedemo:shift-notes" />
+      </div>
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
             <ClipboardList className="h-7 w-7 text-primary" />
