@@ -127,7 +127,28 @@ export default function ZionsEmployeePortalPage() {
                 </div>
               </div>
 
-              <DemoTimeClock key={liveMode ? "live-clock" : "demo-clock"} demo={!liveMode} />
+              {/* How to use EVV */}
+              <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-4">
+                <div className="font-semibold text-sky-900 text-sm mb-2 flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-sky-700" /> How to use EVV
+                </div>
+                <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-900">
+                  <li><span className="font-medium">Pick the client</span> you're visiting from the dropdown and select the authorized service (HPC, Homemaker, NMT, etc.).</li>
+                  <li><span className="font-medium">Allow location access</span> when prompted. GPS is preferred — if it's unavailable, switch to Manual Address, Telephony (call-in code), or FVV (in-home device).</li>
+                  <li>Tap <span className="font-medium">Clock In</span> at the client's home. Your GPS pin, timestamp, and verification method are captured automatically.</li>
+                  <li>Deliver care, then return to this screen and tap <span className="font-medium">Clock Out</span>. Add a short note describing what was completed.</li>
+                  <li>The visit syncs to <span className="font-medium">payroll, billing, and the state EVV aggregator</span> within minutes — no paper timesheet needed.</li>
+                </ol>
+                <p className="text-[11px] text-slate-700 mt-2">
+                  If you're more than 150m from the client's address, the visit is flagged (not blocked) so your QA lead can review. Always clock in <em>at</em> the home, not from your car down the street.
+                </p>
+              </div>
+
+              {liveMode ? (
+                <EVVClockInOut />
+              ) : (
+                <DemoTimeClock key="demo-clock" demo />
+              )}
               <details className="rounded-lg border border-blue-100 bg-blue-50/40 p-3">
                 <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — 6-step walkthrough</summary>
                 <div className="mt-3"><ZionsClockInWalkthrough /></div>
