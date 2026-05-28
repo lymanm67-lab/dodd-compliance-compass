@@ -1,0 +1,86 @@
+import { useState } from "react";
+import { Clock, MapPin, Info } from "lucide-react";
+import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
+import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
+
+/**
+ * Unified clock with two modes:
+ *  - "quick": simple in/out timestamp (non-billable / admin time)
+ *  - "evv":   GPS + client + service verification (billable Medicaid visits)
+ *
+ * In Demo mode, EVV mode is shown as informational (no DB writes).
+ * In Live mode, the EVV client list is intentionally empty until real
+ * clients are added — so it doesn't show stale demo names.
+ */
+export function ZionsUnifiedClock({ live }: { live: boolean }) {
+  const [mode, setMode] = useState<"quick" | "evv">("quick");
+
+  return (
+    <div className="space-y-4">
+      {/* Mode toggle */}
+      <div className="rounded-xl border bg-white p-1 inline-flex shadow-sm">
+        <button
+          type="button"
+          onClick={() => setMode("quick")}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
+            mode === "quick"
+              ? "bg-sky-600 text-white shadow"
+              : "text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          <Clock className="h-4 w-4" />
+          Quick Clock
+          <span className={`hidden sm:inline text-[11px] font-normal ${mode === "quick" ? "text-sky-100" : "text-slate-400"}`}>
+            · non-billable
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode("evv")}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
+            mode === "evv"
+              ? "bg-emerald-600 text-white shadow"
+              : "text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          <MapPin className="h-4 w-4" />
+          EVV Visit
+          <span className={`hidden sm:inline text-[11px] font-normal ${mode === "evv" ? "text-emerald-100" : "text-slate-400"}`}>
+            · billable
+          </span>
+        </button>
+      </div>
+
+      {/* Helper line */}
+      <div className="flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+        <Info className="h-3.5 w-3.5 mt-0.5 text-slate-500 flex-shrink-0" />
+        {mode === "quick" ? (
+          <span>
+            <strong>Quick Clock</strong> records a simple timestamp for admin time, training,
+            or non-billable work. No client or GPS required.
+          </span>
+        ) : (
+          <span>
+            <strong>EVV Visit</strong> captures GPS + client + service type as required by the
+            21st Century Cures Act for Medicaid-billable services.
+          </span>
+        )}
+      </div>
+
+      {/* Active mode */}
+      {mode === "quick" ? (
+        <DemoTimeClock key={live ? "live-clock" : "demo-clock"} demo={!live} />
+      ) : live ? (
+        <EVVClockInOut clientsOverride={[]} />
+      ) : (
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-6 text-sm text-emerald-900">
+          <div className="font-semibold mb-1">EVV Visit (Demo)</div>
+          <p className="text-emerald-800/90">
+            Switch to <strong>Live</strong> mode (toggle in the header) to start a real
+            GPS-verified visit. In Demo, use Quick Clock to simulate a shift.
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}

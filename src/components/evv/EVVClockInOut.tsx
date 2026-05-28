@@ -27,9 +27,9 @@ interface Client {
   zip_code?: string;
 }
 
-export function EVVClockInOut() {
+export function EVVClockInOut({ clientsOverride }: { clientsOverride?: Client[] } = {}) {
   const { user } = useAuth();
-  const [clients, setClients] = useState<Client[]>([]);
+  const [clients, setClients] = useState<Client[]>(clientsOverride ?? []);
   const [selectedClient, setSelectedClient] = useState<string>();
   const [serviceType, setServiceType] = useState<string>();
   const [notes, setNotes] = useState("");
@@ -52,7 +52,7 @@ export function EVVClockInOut() {
 
   useEffect(() => {
     if (user) {
-      fetchClients();
+      if (clientsOverride === undefined) fetchClients();
       checkActiveVisit();
       checkGPSAvailability();
     }

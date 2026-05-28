@@ -15,6 +15,7 @@ import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/E
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
+import { ZionsUnifiedClock } from "@/components/zions/ZionsUnifiedClock";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
@@ -148,11 +149,9 @@ export default function ZionsEmployeePortalPage() {
                 </p>
               </div>
 
-              {/* Simple Clock In/Out — always available */}
-              <DemoTimeClock key={liveMode ? "live-clock" : "demo-clock"} demo={!liveMode} />
+              {/* Unified Clock — Quick vs EVV in one place */}
+              <ZionsUnifiedClock live={liveMode} />
 
-              {/* EVV verified clock-in (Live only) — adds GPS/selfie verification */}
-              {liveMode && <EVVClockInOut />}
               <details className="rounded-lg border border-blue-100 bg-blue-50/40 p-3">
                 <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — 6-step walkthrough</summary>
                 <div className="mt-3"><ZionsClockInWalkthrough /></div>
