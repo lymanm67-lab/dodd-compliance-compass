@@ -72,7 +72,7 @@ export function ZionsNotificationsPanel({ demo = false }: { demo?: boolean }) {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2 text-slate-900">
-              <Bell className="h-5 w-5 text-blue-600" /> Notifications for Devaner
+              <Bell className="h-5 w-5 text-blue-600" /> Admin Notifications
             </CardTitle>
             <p className="text-sm text-slate-600 mt-1">
               {settings.primaryName || "Devaner Hamler"}
@@ -82,6 +82,11 @@ export function ZionsNotificationsPanel({ demo = false }: { demo?: boolean }) {
               and{" "}
               <span className="inline-flex items-center gap-1"><MonitorSmartphone className="h-3.5 w-3.5" /> in-app</span>{" "}
               whenever staff clock in, clock out, or submit forms.
+            </p>
+            <p className="text-xs text-slate-500 mt-2">
+              Live activity feed below updates instantly. Full history lives in the{" "}
+              <a href="/activity-log" className="text-blue-600 hover:underline font-medium">Activity Log</a>{" "}
+              page, and the in-app bell (top-right) shows new events in real time.
             </p>
           </div>
           <ZionsNotificationSettings />
