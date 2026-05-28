@@ -131,7 +131,11 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
           <div><Label>Time In</Label><Input type="time" value={form.time_in} onChange={e => setForm({...form, time_in: e.target.value})} /></div>
           <div><Label>Time Out</Label><Input type="time" value={form.time_out} onChange={e => setForm({...form, time_out: e.target.value})} /></div>
         </div>
+        <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
+          Auto-calculated: <b>{units} units</b> (15-min increments)
+        </div>
         <div>
+
           <Label>Direct Care Needs</Label>
           <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg border border-slate-200 bg-white p-3">
             {DIRECT_CARE_NEEDS.map(need => {
