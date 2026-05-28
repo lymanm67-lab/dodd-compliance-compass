@@ -364,7 +364,7 @@ ${poc.verificationMethod}
               <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-foreground">
                 POC Helper
               </h1>
-              <p className="text-xs sm:text-sm mt-1 text-gray-400">
+              <p className="text-xs sm:text-sm mt-1 text-muted-foreground">
                 Create and manage Plans of Correction
               </p>
             </div>

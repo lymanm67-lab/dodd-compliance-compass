@@ -470,7 +470,7 @@ export default function CertificationTrackerPage() {
                 <Shield className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 text-accent flex-shrink-0" />
                 <span className="whitespace-nowrap">Certification Tracker</span>
               </h1>
-              <p className="text-xs sm:text-sm mt-1 text-gray-400">
+              <p className="text-xs sm:text-sm mt-1 text-muted-foreground">
                 Track staff certifications
               </p>
             </div>
