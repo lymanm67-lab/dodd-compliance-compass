@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Clock, MapPin, Info, CalendarCheck2, X } from "lucide-react";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
+import { DemoEVVVisit } from "@/components/zions/DemoEVVVisit";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
 import { AddClientDialog } from "@/components/zions/AddClientDialog";
 import { getClients, type PortalClient } from "@/lib/zions/portalRoster";
@@ -162,13 +163,7 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
           )}
         </div>
       ) : (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-6 text-sm text-emerald-900">
-          <div className="font-semibold mb-1">EVV Visit (Demo)</div>
-          <p className="text-emerald-800/90">
-            Switch to <strong>Live</strong> mode (toggle in the header) to start a real
-            GPS-verified visit. In Demo, use Quick Clock to simulate a shift.
-          </p>
-        </div>
+        <DemoEVVVisit />
       )}
     </div>
   );
