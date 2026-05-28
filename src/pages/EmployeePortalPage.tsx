@@ -17,6 +17,7 @@ import {
   ClipboardList, AlertTriangle, Award, ExternalLink, MapPin, FileSignature,
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -213,16 +214,11 @@ export default function EmployeePortalPage() {
             <Link to="/auth">Sign in to add real data</Link>
           </Button>
         )}
-        <div className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2 shadow-sm">
-          <span className={`text-xs font-medium ${isDemo ? "text-muted-foreground" : "text-emerald-600 dark:text-emerald-400"}`}>Live</span>
-          <Switch
-            checked={isDemo}
-            onCheckedChange={(v) => user ? setShowDemo(v) : undefined}
-            disabled={!user}
-            aria-label="Toggle demo mode"
-          />
-          <span className={`text-xs font-medium ${isDemo ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground"}`}>Demo</span>
-        </div>
+        <LiveDemoToggle
+          storageKey="livedemo:employee-portal"
+          value={!isDemo}
+          onChange={(live) => user && setShowDemo(!live)}
+        />
       </div>
 
       {/* How to grant employees access — walkthrough */}

@@ -42,6 +42,7 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useHRLifecycleProgress } from "@/hooks/useHRLifecycleProgress";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 
 type StepLink = {
   label: string;
@@ -306,6 +307,7 @@ const STEPS: LifecycleStep[] = [
 type Section = "overview" | "scenarios" | "pitfalls";
 
 export default function HRLifecyclePage() {
+  const { liveMode, setLiveMode } = useLiveMode("livedemo:hr-lifecycle");
   const { progress, upsertStep, getStep, completedCount } = useHRLifecycleProgress();
   const [activeStep, setActiveStep] = useState(STEPS[0].id);
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
@@ -405,7 +407,10 @@ export default function HRLifecyclePage() {
 
   return (
     <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex justify-end">
+        <LiveDemoToggle storageKey="livedemo:hr-lifecycle" value={liveMode} onChange={setLiveMode} />
+      </div>
+      {!liveMode && <DemoDataBadge className="mb-4" />}
       <div className="space-y-3">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">HR Lifecycle</h1>
         <p className="text-muted-foreground">

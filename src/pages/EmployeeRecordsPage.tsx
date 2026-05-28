@@ -4,7 +4,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -13,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Users, Plus, Search, FileText, Phone, Mail, MapPin, Calendar, Briefcase, Edit, Eye, Upload, Activity } from "lucide-react";
 import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 import { EmployeeActivityPanel } from "@/components/employees/EmployeeActivityPanel";
 import { UploadRosterButton, type ParsedEmployee } from "@/components/employees/UploadRosterButton";
 
@@ -48,7 +48,7 @@ const statusColors: Record<string, string> = {
 };
 
 export default function EmployeeRecordsPage() {
-  const [liveMode, setLiveMode] = useState(false);
+  const { liveMode, setLiveMode } = useLiveMode("livedemo:employee-records");
   const [search, setSearch] = useState("");
   const [filterDept, setFilterDept] = useState("all");
   const [showAddDialog, setShowAddDialog] = useState(false);
@@ -112,15 +112,7 @@ export default function EmployeeRecordsPage() {
             <p className="text-muted-foreground mt-1">Centralized employee profiles, job history & document management</p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5">
-              <span className={`text-xs font-medium ${liveMode ? "text-emerald-500" : "text-muted-foreground"}`}>Live</span>
-              <Switch
-                checked={!liveMode}
-                onCheckedChange={(checked) => setLiveMode(!checked)}
-                aria-label="Toggle demo data"
-              />
-              <span className={`text-xs font-medium ${!liveMode ? "text-amber-500" : "text-muted-foreground"}`}>Demo</span>
-            </div>
+            <LiveDemoToggle storageKey="livedemo:employee-records" value={liveMode} onChange={setLiveMode} />
             <UploadRosterButton onImport={handleImport} />
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>

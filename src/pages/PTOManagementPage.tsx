@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CalendarDays, Clock, CheckCircle, XCircle, Plus, TrendingUp, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 
 interface PTORequest {
   id: string;
@@ -58,12 +59,15 @@ const typeColors: Record<string, string> = {
 };
 
 export default function PTOManagementPage() {
+  const { liveMode, setLiveMode } = useLiveMode("livedemo:pto-management");
   const [showRequestDialog, setShowRequestDialog] = useState(false);
-  const pendingCount = sampleRequests.filter(r => r.status === "pending").length;
+  const requests = liveMode ? [] : sampleRequests;
+  const balances = liveMode ? [] : sampleBalances;
+  const pendingCount = requests.filter(r => r.status === "pending").length;
 
   return (
     <AppLayout>
-      <DemoDataBadge className="mb-4" />
+      {!liveMode && <DemoDataBadge className="mb-4" />}
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -73,6 +77,8 @@ export default function PTOManagementPage() {
             </h1>
             <p className="text-muted-foreground mt-1">Accrual policies, approval workflows & balance tracking</p>
           </div>
+          <div className="flex items-center gap-3">
+            <LiveDemoToggle storageKey="livedemo:pto-management" value={liveMode} onChange={setLiveMode} />
           <Dialog open={showRequestDialog} onOpenChange={setShowRequestDialog}>
             <DialogTrigger asChild>
               <Button><Plus className="h-4 w-4 mr-2" />Request Time Off</Button>
@@ -102,6 +108,7 @@ export default function PTOManagementPage() {
               </div>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
 
         {/* Stats */}
@@ -146,7 +153,7 @@ export default function PTOManagementPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {sampleRequests.map(req => (
+                    {requests.map(req => (
                       <TableRow key={req.id}>
                         <TableCell className="font-medium text-foreground">{req.employee}</TableCell>
                         <TableCell><Badge variant="outline" className={typeColors[req.type]}>{req.type}</Badge></TableCell>
@@ -183,7 +190,7 @@ export default function PTOManagementPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {sampleBalances.map(bal => (
+                    {balances.map(bal => (
                       <TableRow key={bal.employee}>
                         <TableCell className="font-medium text-foreground">{bal.employee}</TableCell>
                         <TableCell>

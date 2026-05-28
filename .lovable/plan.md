@@ -1,50 +1,61 @@
-# Zion's Caregivers Employee Portal
+# Live/Demo Toggle Rollout Plan
 
-## Thoughts on your idea
+## Audit results
+- **65 pages** currently show a demo badge.
+- **~50** static (always-on demo badge, no toggle).
+- **~12** already conditionally render based on `isDemoMode` from `src/contexts/DemoContext.tsx`.
+- **~3** use a pill-style `DemoDataIndicator`.
+- A global `useDemo()` context already exists with `isDemoMode` + `enableDemoMode`.
 
-Yes — Zion's deserves its own portal. The Employee Portal already has the right pattern (`ESSWizardChrome` + 7 guided steps + demo mode). Today Zion's page only exposes 4 raw tabs and a short clock walkthrough, so caregivers miss the guided flow. Cleanest path: a new `/zions/portal` route that **reuses the existing wizard chrome** but swaps in Zion's branding and Zion's forms (HPC, Transport, MAR) where appropriate.
+## The reusable piece (Step 1 — build once)
 
-## What gets built
+Create `src/components/LiveDemoToggle.tsx`:
+- Pill-style segmented toggle: `[ Live | Demo ]`, matching the Employee Records style.
+- Props: `storageKey: string`, `value`, `onChange`.
+- Internally uses `localStorage` keyed by `storageKey` so each page remembers its own mode (per-page persistence, like Employee Records).
+- Default = Demo (to preserve current UX — no surprises).
 
-**1. New route: `/zions/portal` → `ZionsEmployeePortalPage.tsx`**
+Also create a tiny hook `useLiveMode(storageKey)` returning `{ liveMode, setLiveMode }`.
 
-Same 7-step `ESSWizardChrome` wizard as `EmployeePortalPage`, Zion's-branded header (blue, agency name, provider #), demo-mode always on (no auth needed — it's a public showcase).
+## The per-page change (Step 2 — applied to each page)
 
-Step map (reuses existing pieces, no rebuilds):
+For every page with a demo badge:
+1. Replace the static `<DemoDataBadge />` with `{!liveMode && <DemoDataBadge />}`.
+2. Add `<LiveDemoToggle />` to the page header (next to existing action buttons).
+3. Swap the data array: `const data = liveMode ? [] : DEMO_DATA;` (Live shows empty state with a "no records yet" message; Demo shows existing sample data).
 
-```text
-1. Profile        → DemoProfileTab (existing)
-2. Clock In/Out   → ZionsClockInWalkthrough (existing) + DemoTimeClock fallback
-3. Schedule       → DemoScheduleTab (existing)
-4. Log Visit      → Tabbed: HPC | Transport | MAR  (Zion's forms)
-5. Incident       → DemoIncidentTab (existing)
-6. Forms          → ZIONS_AGENCY forms list (existing component)
-7. Pay            → DemoPayTab (existing)
-```
+Pages with add/edit forms (Employee Records pattern) additionally persist new entries to localStorage in Live mode. That's only ~5–8 pages; the rest are read-only dashboards where Live = empty state.
 
-The clock-in step gets the same scene-image "Try it live" treatment Zion's page already uses, so it visually matches the screenshot you shared.
+## Recommended rollout (this is the important decision)
 
-**2. Update existing `/zions-caregivers` page**
+Doing all 65 pages in one shot would be expensive and most of them are read-only dashboards where "Live" just means a blank table — low value for many. I recommend **batching by priority** so you only spend credits where it matters:
 
-Add a prominent "Open Employee Portal" CTA card at the top linking to `/zions/portal`. Keep the existing 4-tab quick-access layout below for power users — no behavior change there.
+**Batch A — High value (pages with real input/data flow) — ~8 pages**
+- Employee Records (done)
+- Employee Portal
+- PTO Management
+- Payroll Processing
+- Incident Reporting
+- MUI Reporting
+- Org Chart
+- HR Hub / HR Lifecycle
 
-**3. Navigation**
+**Batch B — Operations dashboards — ~15 pages**
+- EVV, Billing, Scheduling, Route Optimization, OASIS Clinical, MCO Credentialing, OTS Tracking, Outreach Pipeline, Marketplace, Referral Management, Report Builder, Document E-Signatures, Caregiver Matcher, Group Coaching, ODH Licensure.
 
-Add "Zion's Employee Portal" as a sub-item under the existing "Zion's Caregivers (Demo)" nav entry. No new top-level entry.
+**Batch C — Analytics / "view-only" pages — ~25 pages**
+- Executive Dashboard, Progress Analytics, Achievements, Compliance Calendar, Command Dashboard, Certification Tracker, Snapshot, Site Prep, Document Vault, Affiliate Dashboard, etc.
 
-## What does NOT change
+**Batch D — Already-gated pages (just add the toggle, no logic change) — ~12 pages**
+- Waiver Comparison, Training Matrix, Staff Onboarding, Sustaining Agency, Succession Planning, Card Swap, Game Plan, Idea Evaluator, etc.
 
-- `EmployeePortalPage` itself — untouched.
-- `ESSWizardChrome`, demo tabs, `ZionsClockInWalkthrough`, HPC/Transport/MAR forms — reused as-is.
-- No DB, no auth, no edge functions, no new dependencies.
+## What I need from you
 
-## Files touched
+1. Confirm rollout order — recommend **Batch A first** (highest value, ~8 pages, one message).
+2. Confirm the "Live mode = empty state with prompt to add data" behavior for read-only pages, or skip Batches B/C entirely if you'd rather keep them as demo-only.
+3. Default mode: **Demo** (recommended, no UX change for existing users) or **Live**?
 
-- **New:** `src/pages/ZionsEmployeePortalPage.tsx` (~250 lines, mostly composition)
-- **Edit:** `src/App.tsx` — add lazy route `/zions/portal`
-- **Edit:** `src/pages/ZionsCaregiversPage.tsx` — add CTA card linking to the portal
-- **Edit:** `src/config/navigation.ts` — add sub-nav entry
-
-## Scope classification
-
-**Medium** — 1 new page, 3 small edits, no logic risk, all composition of existing components. No new images needed (reuses the 4 scene images already generated).
+## Technical notes
+- Reuses existing `useDemo` context indirectly — but per-page `localStorage` overrides keep each page independent (matches your "per-page like Employee Records" choice).
+- No DB / migration changes.
+- One new file (`LiveDemoToggle.tsx`); rest are surgical edits to page headers.

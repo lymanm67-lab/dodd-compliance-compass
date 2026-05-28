@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Network, Search, Users, Mail, Phone, MapPin, ChevronDown, ChevronRight } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
 
 interface OrgNode {
   id: string;
@@ -84,8 +85,9 @@ function OrgTreeNode({ node, depth = 0 }: { node: OrgNode; depth?: number }) {
 }
 
 export default function OrgChartPage() {
+  const { liveMode, setLiveMode } = useLiveMode("livedemo:org-chart");
   const [search, setSearch] = useState("");
-  const allEmployees = flattenOrg(orgData);
+  const allEmployees = liveMode ? [] : flattenOrg(orgData);
   const filtered = allEmployees.filter(e =>
     `${e.name} ${e.title} ${e.department} ${e.email}`.toLowerCase().includes(search.toLowerCase())
   );
@@ -95,13 +97,16 @@ export default function OrgChartPage() {
   return (
     <AppLayout>
       <div className="container mx-auto p-4 md:p-6 space-y-6 max-w-7xl">
-        <DemoDataBadge className="mb-2" />
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
-            <Network className="h-7 w-7 text-indigo-400" />
-            Org Chart & Directory
-          </h1>
-          <p className="text-muted-foreground mt-1">Visual reporting hierarchy & searchable staff directory</p>
+        {!liveMode && <DemoDataBadge className="mb-2" />}
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
+              <Network className="h-7 w-7 text-indigo-400" />
+              Org Chart & Directory
+            </h1>
+            <p className="text-muted-foreground mt-1">Visual reporting hierarchy & searchable staff directory</p>
+          </div>
+          <LiveDemoToggle storageKey="livedemo:org-chart" value={liveMode} onChange={setLiveMode} />
         </div>
 
         {/* Stats */}
@@ -130,7 +135,11 @@ export default function OrgChartPage() {
           <TabsContent value="chart" className="mt-4">
             <Card className="bg-card border-border">
               <CardContent className="p-4">
-                <OrgTreeNode node={orgData} />
+                {liveMode ? (
+                  <p className="text-sm text-muted-foreground p-6 text-center">No org chart yet. Add employees in Employee Records to build your hierarchy.</p>
+                ) : (
+                  <OrgTreeNode node={orgData} />
+                )}
               </CardContent>
             </Card>
           </TabsContent>
