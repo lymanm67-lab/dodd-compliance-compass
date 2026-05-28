@@ -30,13 +30,17 @@ interface ShiftNote {
   supervisor_review_status: string;
   client?: { first_name: string; last_name: string } | null;
 }
-
 export default function ShiftNotesPage() {
-
-  const [notes, setNotes] = useState<ShiftNote[]>([]);
+  const { liveMode } = useLiveMode("livedemo:shift-notes");
+  const [liveNotes, setLiveNotes] = useState<ShiftNote[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingNote, setEditingNote] = useState<ShiftNote | null>(null);
+  const [clientFilter, setClientFilter] = useState<string>("all");
+
+  // When Demo is selected, show the shared-care sample dataset; otherwise show real DB rows.
+  const notes: ShiftNote[] = liveMode ? liveNotes : (demoSharedShiftNotes as unknown as ShiftNote[]);
+
   const [clientFilter, setClientFilter] = useState<string>("all");
 
   const load = async () => {
