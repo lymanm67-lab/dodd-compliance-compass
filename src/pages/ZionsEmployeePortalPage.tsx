@@ -148,11 +148,11 @@ export default function ZionsEmployeePortalPage() {
                 </p>
               </div>
 
-              {liveMode ? (
-                <EVVClockInOut />
-              ) : (
-                <DemoTimeClock key="demo-clock" demo />
-              )}
+              {/* Simple Clock In/Out — always available */}
+              <DemoTimeClock key={liveMode ? "live-clock" : "demo-clock"} demo={!liveMode} />
+
+              {/* EVV verified clock-in (Live only) — adds GPS/selfie verification */}
+              {liveMode && <EVVClockInOut />}
               <details className="rounded-lg border border-blue-100 bg-blue-50/40 p-3">
                 <summary className="text-sm font-medium text-blue-900 cursor-pointer">How it works — 6-step walkthrough</summary>
                 <div className="mt-3"><ZionsClockInWalkthrough /></div>
