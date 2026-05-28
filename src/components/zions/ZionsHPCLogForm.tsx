@@ -244,7 +244,16 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
               );
             })}
           </div>
+          {form.direct_care_needs.includes("Other") && (
+            <Input
+              className="mt-2"
+              value={form.direct_care_needs_other}
+              onChange={e => setForm({...form, direct_care_needs_other: e.target.value})}
+              placeholder="Describe other direct care needs…"
+            />
+          )}
         </div>
+
         <div><Label>Supports in Plan — Duration / Frequency</Label>
           <Textarea rows={3} value={form.supports_notes} onChange={e => setForm({...form, supports_notes: e.target.value})} />
         </div>
