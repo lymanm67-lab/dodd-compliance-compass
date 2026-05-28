@@ -162,11 +162,9 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
             />
           )}
         </div>
+      ) : (
         <DemoEVVVisit />
       )}
-    </div>
-  );
-}
     </div>
   );
 }
