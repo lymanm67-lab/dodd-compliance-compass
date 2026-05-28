@@ -341,15 +341,15 @@ export function ZionsPayDocumentsForm({
                     <Button size="sm" variant="outline" onClick={() => downloadStub(st)} className="gap-1 h-8 px-2">
                       <Download className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Download</span>
                     </Button>
-                    <button onClick={() => removeStub(st.id)} className="text-slate-400 hover:text-red-600" aria-label="Remove">
+                    <button onClick={() => removeStub(st.id)} className="text-muted-foreground hover:text-red-600" aria-label="Remove">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-slate-700">
-                  <span>Gross <strong className="text-slate-900">${st.gross.toFixed(2)}</strong></span>
-                  <span>Taxes <strong className="text-slate-900">${st.taxes.toFixed(2)}</strong></span>
-                  <span>Net <strong className="text-slate-900">${st.net.toFixed(2)}</strong></span>
+                <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-foreground">
+                  <span>Gross <strong className="text-foreground">${st.gross.toFixed(2)}</strong></span>
+                  <span>Taxes <strong className="text-foreground">${st.taxes.toFixed(2)}</strong></span>
+                  <span>Net <strong className="text-foreground">${st.net.toFixed(2)}</strong></span>
                 </div>
               </div>
             ))}
