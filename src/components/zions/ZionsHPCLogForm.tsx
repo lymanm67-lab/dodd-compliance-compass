@@ -135,15 +135,23 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     const validShifts = form.shifts.filter(s => s.time_in && s.time_out);
     if (!validShifts.length) { toast.error("Add at least one shift with time in and out."); return; }
     setSaving(true);
-    const { shifts, ...base } = form;
+    const { shifts, direct_care_needs_other, ...base } = form;
+    // Replace "Other" placeholder with the user-supplied description so it persists in direct_care_needs
+    const finalNeeds = base.direct_care_needs.map(n =>
+      n === "Other" && direct_care_needs_other?.trim()
+        ? `Other: ${direct_care_needs_other.trim()}`
+        : n
+    );
     const rows = validShifts.map((s, i) => ({
       ...base,
+      direct_care_needs: finalNeeds,
       time_in: s.time_in,
       time_out: s.time_out,
       shift_number: i + 1,
       units: calcUnits(s.time_in, s.time_out),
       user_id: user.id,
     }));
+
     const { error } = await supabase.from("zions_hpc_logs").insert(rows);
     setSaving(false);
     if (error) return toast.error(error.message);
