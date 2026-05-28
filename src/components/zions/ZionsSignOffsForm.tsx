@@ -224,7 +224,7 @@ export function ZionsSignOffsForm({
             </div>
             <div>
               <div className="font-semibold text-sm text-slate-900">Upload a form, log, or policy</div>
-              <p className="text-xs text-slate-200 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Snap or upload any paper document. We'll ask if you want to convert it into an
                 editable, fillable form and save it to your <strong>Forms Library</strong> for reuse.
               </p>
