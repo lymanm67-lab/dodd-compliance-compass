@@ -166,7 +166,7 @@ export default function ZionsEmployeePortalPage() {
                 "Vehicle Use Agreement (NMT staff)",
               ]}
               cta="Continue — Pay & Documents"
-              onCta={() => goTo(6)}
+              onCta={() => goToId("pay")}
             />
           )}
 
