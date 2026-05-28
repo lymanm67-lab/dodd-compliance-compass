@@ -1,33 +1,65 @@
-## What I'll send
 
-A single branded email to **Zionscaregiversllc@gmail.com** (DeVaner Hamler) with **info@focuseddriven.com** on CC, covering both:
+## Zion's Caregivers Module + 60s Remotion Demo MP4
 
-1. **Sign-in instructions** — fresh magic link to the trial workspace + sign-in URL fallback (`https://focusosapp.com/auth`).
-2. **Mobile install instructions** — open `https://focusosapp.com` on phone, then:
-   - **iPhone:** Share → "Add to Home Screen"
-   - **Android:** Browser menu → "Install app" / "Add to Home Screen"
-   - Then sign in with the same email.
+Combines both deliverables on a single branded page at `/agency/zions-caregivers`.
 
-Includes trial status (15-day Enterprise trial, end date) and a "Talk to us" line pointing to info@focuseddriven.com.
+### Part 1 — 60s Remotion MP4 (split-screen, 16:9)
 
-## How
+7 scenes × ~8s + 4s outro, owner desktop (left) ↔ staff phone (right), all branded to **Zion's Caregivers LLC / Devaner Hamler**, individual John Garretson II, Provider #7720020.
 
-- Generate a new magic link for `Zionscaregiversllc@gmail.com` via the admin auth API (so the link is fresh).
-- Invoke `send-transactional-email` with the existing `trial-onboarding` template, passing:
-  - `recipientEmail: "Zionscaregiversllc@gmail.com"`
-  - `cc: ["info@focuseddriven.com"]`
-  - `templateData`: full_name, agency_name, magic_link, sign_in_url, trial_end_date, plus a new `mobile_install_url` ("https://focusosapp.com") and short install steps.
-  - Unique `idempotencyKey` (e.g. `trial-resend-zions-<timestamp>`) so it actually sends instead of dedup-blocking.
+| # | Scene | Showing |
+|---|---|---|
+| 1 | Invite + install | Owner emails invite + mobile install link → staff Adds to Home Screen → magic-link sign in |
+| 2 | Clock In | Staff opens app → picks John → taps Clock In → geo-pin + selfie EVV |
+| 3 | Daily Tasks | ISP tasks checked off on phone, live on owner dashboard |
+| 4 | Shift Notes | Voice-to-text shift note appears in owner feed |
+| 5 | Mileage | All staff roles (DSP / QIDP / NMT) log trips with auto-distance |
+| 6 | MAR | Scheduled dose + witness + refusal on phone → MAR dashboard on desktop |
+| 7 | **Form uploads — HPC log, Transportation log, MAR sheet** | Three colored pulses (green/blue/red) flow phone → laptop as staff snaps each doc |
 
-## Verification
+Outro: "Zion's Caregivers · Paperless in one afternoon".
 
-- Check the edge function response is `{ ok: true }`.
-- Confirm the send appears in `email_send_log` as `pending` → `sent`.
-- Report back the send status; ask DeVaner to check Inbox + Promotions/Spam.
+Rendered to `public/videos/zions-staff-walkthrough.mp4`, embedded at the top of the new page.
 
-## Notes / risks
+### Part 2 — Zion's Caregivers branded module
 
-- The `trial-onboarding` template currently doesn't render mobile-install steps. I'll either (a) append the install steps via a new `templateData.mobile_steps` block the template already supports, or (b) if it doesn't, fall back to invoking `send-transactional-email` with a one-off rendered body. I'll confirm by reading the template before sending — no template edits unless required, and if an edit is required I'll redeploy `send-transactional-email`.
-- CC support: I'll verify `send-transactional-email` accepts a `cc` field; if not, I'll send two copies (one to DeVaner, one to info@focuseddriven.com) with the same content and clearly-labeled subject.
+New page `/agency/zions-caregivers` with provider pre-filled. Below the MP4, 4 large mobile tiles:
 
-Approve and I'll send it.
+1. **Clock In/Out walkthrough** — animated framer-motion 5-step phone mock with "Try it" deep-link to `/scheduling` EVV
+2. **HPC Service Delivery digital form** — single-shift entry; auto-units; signature; monthly grid + PDF export matching paper layout
+3. **Transportation Log digital form** — trip entry; auto-mileage; passenger key with Medicaid #; driver signature
+4. **MAR/TAR digital form** — meds list, per-day initials grid, vitals row, PRN log, S/H/W/P legend
+
+Each form has a **"Scan paper form" button** → camera/file upload → `zions-form-ocr` edge function (Lovable AI Gemini-2.5-flash vision) → returns JSON → pre-fills the digital form for review/save.
+
+### Files (~17 new + 2 modified)
+
+**Remotion (~10 files):**
+- `remotion/src/zions-walkthrough/Root.tsx`, `MainVideo.tsx`
+- `remotion/src/zions-walkthrough/components/{LaptopFrame,PhoneFrame,SplitStage,DocUploadCard}.tsx`
+- 7 scene files + `SceneOutro.tsx`
+- Update `remotion/src/Root.tsx` to register `zionsWalkthrough`
+- Update `remotion/scripts/render.mjs` to accept `--id` arg
+
+**App (~9 files):**
+- `src/pages/ZionsCaregiversPage.tsx`
+- `src/components/zions/{ZionsClockInWalkthrough,ZionsHPCLogForm,ZionsTransportLogForm,ZionsMARForm,ZionsMARGridView,ScanFormButton}.tsx`
+- `src/lib/zions/{agencyProfile,pdfExport}.ts`
+- `src/App.tsx` — add route
+- `public/videos/zions-staff-walkthrough.mp4` (rendered output)
+
+**Backend:**
+- `supabase/functions/zions-form-ocr/index.ts` — Gemini vision OCR with form-specific prompts
+- 3 migrations: `zions_hpc_logs`, `zions_transport_logs`, `zions_mar_records` + `zions_mar_entries`, all with RLS scoped to `auth.uid() = user_id` and proper GRANTs
+
+### Render workflow
+
+`cd remotion && bun install` → patch musl compositor + symlink ffmpeg/ffprobe → `node scripts/render.mjs --id zionsWalkthrough --out ../public/videos/zions-staff-walkthrough.mp4`. Fallback to 720p if it nears 600s.
+
+### Credit & risk
+
+Large build. Heaviest single cost is the Remotion render (~3–6 min `code--exec`). If render fails twice I stop and surface the error. OCR parses are always editable before save so a bad scan can't corrupt records.
+
+### Out of scope
+
+Multi-tenant agency framework, billing/837P generation, native Capacitor camera plugin (browser `<input capture>` is enough on PWA).

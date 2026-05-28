@@ -11943,6 +11943,224 @@ export type Database = {
         }
         Relationships: []
       }
+      zions_hpc_logs: {
+        Row: {
+          created_at: string
+          id: string
+          individual_name: string
+          ratio: string | null
+          service_date: string
+          shift_number: number
+          signature_data: string | null
+          source: string
+          staff_initials: string | null
+          supports_notes: string | null
+          time_in: string
+          time_out: string
+          units: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          individual_name: string
+          ratio?: string | null
+          service_date: string
+          shift_number?: number
+          signature_data?: string | null
+          source?: string
+          staff_initials?: string | null
+          supports_notes?: string | null
+          time_in: string
+          time_out: string
+          units?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          individual_name?: string
+          ratio?: string | null
+          service_date?: string
+          shift_number?: number
+          signature_data?: string | null
+          source?: string
+          staff_initials?: string | null
+          supports_notes?: string | null
+          time_in?: string
+          time_out?: string
+          units?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zions_mar_entries: {
+        Row: {
+          created_at: string
+          daily_initials: Json
+          id: string
+          medication: string
+          purpose: string | null
+          record_id: string
+          side_effects: string | null
+          time_of_day: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          daily_initials?: Json
+          id?: string
+          medication: string
+          purpose?: string | null
+          record_id: string
+          side_effects?: string | null
+          time_of_day?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          daily_initials?: Json
+          id?: string
+          medication?: string
+          purpose?: string | null
+          record_id?: string
+          side_effects?: string | null
+          time_of_day?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zions_mar_entries_record_id_fkey"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "zions_mar_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      zions_mar_records: {
+        Row: {
+          allergies: string | null
+          created_at: string
+          diagnosis: string | null
+          diet: string | null
+          dietary_instructions: string | null
+          dob: string | null
+          gender: string | null
+          id: string
+          individual_name: string
+          month: number
+          physician_name: string | null
+          physician_phone: string | null
+          prn_entries: Json
+          source: string
+          updated_at: string
+          user_id: string
+          vitals: Json
+          year: number
+        }
+        Insert: {
+          allergies?: string | null
+          created_at?: string
+          diagnosis?: string | null
+          diet?: string | null
+          dietary_instructions?: string | null
+          dob?: string | null
+          gender?: string | null
+          id?: string
+          individual_name: string
+          month: number
+          physician_name?: string | null
+          physician_phone?: string | null
+          prn_entries?: Json
+          source?: string
+          updated_at?: string
+          user_id: string
+          vitals?: Json
+          year: number
+        }
+        Update: {
+          allergies?: string | null
+          created_at?: string
+          diagnosis?: string | null
+          diet?: string | null
+          dietary_instructions?: string | null
+          dob?: string | null
+          gender?: string | null
+          id?: string
+          individual_name?: string
+          month?: number
+          physician_name?: string | null
+          physician_phone?: string | null
+          prn_entries?: Json
+          source?: string
+          updated_at?: string
+          user_id?: string
+          vitals?: Json
+          year?: number
+        }
+        Relationships: []
+      }
+      zions_transport_logs: {
+        Row: {
+          created_at: string
+          destination: string
+          driver_initials: string | null
+          id: string
+          miles: number | null
+          odometer_end: number | null
+          odometer_start: number | null
+          origin: string
+          passengers: Json
+          plate: string | null
+          signature_data: string | null
+          source: string
+          trip_date: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          destination: string
+          driver_initials?: string | null
+          id?: string
+          miles?: number | null
+          odometer_end?: number | null
+          odometer_start?: number | null
+          origin: string
+          passengers?: Json
+          plate?: string | null
+          signature_data?: string | null
+          source?: string
+          trip_date: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          destination?: string
+          driver_initials?: string | null
+          id?: string
+          miles?: number | null
+          odometer_end?: number | null
+          odometer_start?: number | null
+          origin?: string
+          passengers?: Json
+          plate?: string | null
+          signature_data?: string | null
+          source?: string
+          trip_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       group_coaching_sessions_public: {
