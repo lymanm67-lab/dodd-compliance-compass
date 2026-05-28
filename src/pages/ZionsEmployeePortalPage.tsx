@@ -9,8 +9,9 @@ import { Link } from "react-router-dom";
 import {
   Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
   FileSignature, DollarSign, Building2, ArrowLeft, UserPlus,
-  FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles,
+  FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles, Inbox,
 } from "lucide-react";
+import { ZionsRequestsHub } from "@/components/zions/ZionsRequestsHub";
 import AdvancedScheduler from "@/components/scheduling/AdvancedScheduler";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
