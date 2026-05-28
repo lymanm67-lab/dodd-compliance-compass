@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Building2, Clock, FileSpreadsheet, Car, Pill, Video, ArrowRight, Sparkles } from "lucide-react";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
+import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
 import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
 import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
