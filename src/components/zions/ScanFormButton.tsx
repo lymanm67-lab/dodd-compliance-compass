@@ -132,9 +132,11 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
         onClick={() => setOpen(true)}
         disabled={busy}
         className="gap-2"
+        title={label}
       >
-        <Camera className="h-4 w-4" />
-        {label}
+        <Camera className="h-4 w-4 shrink-0" />
+        <span className="hidden sm:inline">{label}</span>
+        <span className="sm:hidden">Scan</span>
       </Button>
 
       <Dialog open={open} onOpenChange={(v) => { if (!busy) setOpen(v); }}>
