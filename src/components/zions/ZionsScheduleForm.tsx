@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Trash2, Plus, Save, CalendarDays } from "lucide-react";
 import { toast } from "sonner";
 import { AddEmployeeDialog } from "@/components/zions/AddEmployeeDialog";
+import { UploadRosterButton, type ParsedEmployee } from "@/components/employees/UploadRosterButton";
+import { addEmployee } from "@/lib/zions/portalRoster";
 import { getEmployees, type PortalEmployee } from "@/lib/zions/portalRoster";
 
 const LS_KEY = "zions_employee_schedule_v1";
@@ -208,7 +210,17 @@ export function ZionsScheduleForm({
               <Plus className="h-4 w-4 mr-1" /> Add visit
             </Button>
             <AddEmployeeDialog onAdded={refreshEmployees} />
-          </div>
+            <UploadRosterButton
+              size="sm"
+              label="Upload roster"
+              onImport={(rows: ParsedEmployee[]) => {
+                rows.forEach((r) => {
+                  const fullName = `${r.firstName} ${r.lastName}`.trim();
+                  if (fullName) addEmployee(fullName, r.position || r.role);
+                });
+                refreshEmployees();
+              }}
+            />
           <Button type="button" onClick={save} className="bg-violet-600 hover:bg-violet-700">
             <Save className="h-4 w-4 mr-1" /> Save & continue to Clock In
           </Button>
