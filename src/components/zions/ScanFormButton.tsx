@@ -36,6 +36,8 @@ export function ScanFormButton({ formType, onParsed, label = "Scan paper form" }
   const [open, setOpen] = useState(false);
   const [facingMode, setFacingMode] = useState<"environment" | "user">("environment");
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [convertOpen, setConvertOpen] = useState(false);
+  const [lastImage, setLastImage] = useState<string | null>(null);
 
   const stopStream = () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
