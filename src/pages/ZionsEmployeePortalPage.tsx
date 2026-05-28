@@ -1,0 +1,220 @@
+import { useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import {
+  Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
+  FileSignature, DollarSign, Building2, ArrowLeft,
+  FileSpreadsheet, Car, Pill,
+} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { ESSWizardChrome, type WizardStep } from "@/components/employee-portal/ESSWizardChrome";
+import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
+import { ZionsHPCLogForm } from "@/components/zions/ZionsHPCLogForm";
+import { ZionsTransportLogForm } from "@/components/zions/ZionsTransportLogForm";
+import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
+import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
+
+import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
+import sceneHPC from "@/assets/zions/scene-hpc.jpg";
+import sceneTransport from "@/assets/zions/scene-transport.jpg";
+import sceneMAR from "@/assets/zions/scene-mar.jpg";
+
+const STEPS: WizardStep[] = [
+  { id: "profile",   label: "Profile & Training", shortLabel: "Profile",  icon: Award,          color: "text-indigo-500", description: "Confirm personal info, certifications, and training status." },
+  { id: "clock",     label: "Clock In / Out",     shortLabel: "Clock",    icon: Clock,          color: "text-sky-500",    description: "Start every shift. Hours sync to payroll and EVV." },
+  { id: "schedule",  label: "Today's Schedule",   shortLabel: "Schedule", icon: CalendarDays,   color: "text-violet-500", description: "Who you're serving today, where, and what's authorized." },
+  { id: "logvisit",  label: "Log Visit",          shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500", description: "HPC daily log, Transportation mileage, MAR/TAR — paperless." },
+  { id: "incident",  label: "Incident Reporting", shortLabel: "Incident", icon: AlertTriangle,  color: "text-rose-500",   description: "File MUI or UI reports for anything that happened during your shift." },
+  { id: "forms",     label: "Forms & Sign-offs",  shortLabel: "Forms",    icon: FileSignature,  color: "text-amber-500",  description: "Sign outstanding policies and acknowledgments." },
+  { id: "pay",       label: "Pay & Documents",    shortLabel: "Pay",      icon: DollarSign,     color: "text-emerald-600", description: "View pay stubs, time-off balances, and benefits." },
+];
+
+export default function ZionsEmployeePortalPage() {
+  const [activeId, setActiveId] = useState("clock");
+  const [visitTab, setVisitTab] = useState("hpc");
+  const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
+  const goTo = (i: number) => setActiveId(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <Helmet>
+        <title>Zion's Caregivers — Employee Portal | FocusOS</title>
+        <meta name="description" content="Branded 7-step caregiver walkthrough for Zion's Caregivers LLC: clock in, document HPC, transport, MAR/TAR, view pay — all from any phone." />
+      </Helmet>
+
+      <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="rounded-xl bg-blue-600 text-white p-3"><Building2 className="h-7 w-7" /></div>
+            <div>
+              <h1 className="text-2xl md:text-3xl font-bold text-slate-900">{ZIONS_AGENCY.name} — Employee Portal</h1>
+              <p className="text-slate-600 text-sm">
+                Owner: {ZIONS_AGENCY.ownerName} · Provider #{ZIONS_AGENCY.providerNumber} · {ZIONS_AGENCY.county} County
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary" className="bg-blue-100 text-blue-800">Demo Mode</Badge>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/agency/zions-caregivers"><ArrowLeft className="h-4 w-4 mr-1" /> Back to Zion's</Link>
+            </Button>
+          </div>
+        </div>
+
+        {/* Wizard */}
+        <ESSWizardChrome
+          steps={STEPS}
+          currentIndex={currentIndex}
+          onChange={goTo}
+          onPrev={() => goTo(currentIndex - 1)}
+          onNext={() => goTo(currentIndex + 1)}
+        >
+          {/* Profile */}
+          {activeId === "profile" && (
+            <PlaceholderCard
+              image={sceneClockIn}
+              title="Caregiver Profile & Training"
+              bullets={[
+                "First Aid / CPR — current through 09/2026",
+                "DODD Initial Training — complete",
+                "TB screening — current",
+                "I-9 + W-4 — on file",
+              ]}
+              cta="Looks good — go to Clock In"
+              onCta={() => goTo(1)}
+            />
+          )}
+
+          {/* Clock In/Out — the real Zion's walkthrough */}
+          {activeId === "clock" && (
+            <div className="space-y-3">
+              <SceneHeader image={sceneClockIn} title="Clock In / Out" caption="GPS-verified shift start from any client home." />
+              <ZionsClockInWalkthrough />
+            </div>
+          )}
+
+          {/* Schedule */}
+          {activeId === "schedule" && (
+            <PlaceholderCard
+              image={sceneClockIn}
+              title="Today's Schedule"
+              bullets={[
+                "9:00a–12:00p — J. Doe · HPC at 123 Main St (Franklin Co.)",
+                "1:00p–2:30p — M. Smith · Transport to day program",
+                "3:00p–5:00p — R. Jones · HPC + MAR",
+              ]}
+              cta="Start documenting — Log Visit"
+              onCta={() => goTo(3)}
+            />
+          )}
+
+          {/* Log Visit — HPC / Transport / MAR */}
+          {activeId === "logvisit" && (
+            <Tabs value={visitTab} onValueChange={setVisitTab}>
+              <TabsList className="grid grid-cols-3 w-full h-auto">
+                <TabsTrigger value="hpc" className="flex-col py-3 gap-1"><FileSpreadsheet className="h-5 w-5 text-blue-600" /><span className="text-xs">HPC Log</span></TabsTrigger>
+                <TabsTrigger value="transport" className="flex-col py-3 gap-1"><Car className="h-5 w-5 text-sky-600" /><span className="text-xs">Transport</span></TabsTrigger>
+                <TabsTrigger value="mar" className="flex-col py-3 gap-1"><Pill className="h-5 w-5 text-rose-600" /><span className="text-xs">MAR / TAR</span></TabsTrigger>
+              </TabsList>
+              <TabsContent value="hpc" className="mt-4"><SceneHeader image={sceneHPC} title="HPC Daily Log" caption="Tap tasks, timestamps auto-attach, sign & submit." /><ZionsHPCLogForm /></TabsContent>
+              <TabsContent value="transport" className="mt-4"><SceneHeader image={sceneTransport} title="Transportation Log" caption="Live mileage capture from pickup to drop-off." /><ZionsTransportLogForm /></TabsContent>
+              <TabsContent value="mar" className="mt-4"><SceneHeader image={sceneMAR} title="MAR / TAR" caption="Med-pass with signature — no paper required." /><ZionsMARForm /></TabsContent>
+            </Tabs>
+          )}
+
+          {/* Incident */}
+          {activeId === "incident" && (
+            <PlaceholderCard
+              image={sceneMAR}
+              title="Incident Reporting (MUI / UI)"
+              bullets={[
+                "Auto-classifies MUI vs UI based on incident type",
+                "Notifies QIDP and Owner instantly",
+                "DODD-ready PDF generated for the 24-hour and 7-day reports",
+              ]}
+              cta="Continue — Sign Forms"
+              onCta={() => goTo(5)}
+            />
+          )}
+
+          {/* Forms */}
+          {activeId === "forms" && (
+            <PlaceholderCard
+              image={sceneHPC}
+              title="Forms & Sign-offs"
+              bullets={[
+                "Employee Handbook acknowledgment",
+                "HIPAA Privacy attestation",
+                "Bloodborne Pathogens annual refresher",
+                "Vehicle Use Agreement (NMT staff)",
+              ]}
+              cta="Continue — Pay & Documents"
+              onCta={() => goTo(6)}
+            />
+          )}
+
+          {/* Pay */}
+          {activeId === "pay" && (
+            <PlaceholderCard
+              image={sceneTransport}
+              title="Pay & Documents"
+              bullets={[
+                "YTD Earnings: $14,820",
+                "Next Pay Date: Friday — $612 (28.5 hrs)",
+                "PTO Balance: 18 hrs",
+                "W-2 and pay stubs always available",
+              ]}
+              cta="You've completed the walkthrough"
+              onCta={() => goTo(0)}
+            />
+          )}
+        </ESSWizardChrome>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- helpers ---------- */
+
+function SceneHeader({ image, title, caption }: { image: string; title: string; caption: string }) {
+  return (
+    <Card className="overflow-hidden border-blue-100">
+      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr]">
+        <div className="aspect-[4/3] md:aspect-auto bg-slate-100 overflow-hidden">
+          <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div className="p-4 flex flex-col justify-center">
+          <div className="font-semibold text-slate-900">{title}</div>
+          <p className="text-sm text-slate-600 mt-1">{caption}</p>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function PlaceholderCard({
+  image, title, bullets, cta, onCta,
+}: { image: string; title: string; bullets: string[]; cta: string; onCta: () => void }) {
+  return (
+    <Card className="overflow-hidden border-blue-100">
+      <div className="grid grid-cols-1 md:grid-cols-2">
+        <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+          <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <CardContent className="p-5 flex flex-col justify-center gap-3">
+          <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+          <ul className="space-y-1.5 text-sm text-slate-700">
+            {bullets.map((b, i) => (
+              <li key={i} className="flex gap-2"><span className="text-blue-600">•</span><span>{b}</span></li>
+            ))}
+          </ul>
+          <Button onClick={onCta} className="bg-blue-600 hover:bg-blue-700 self-start mt-1">{cta}</Button>
+        </CardContent>
+      </div>
+    </Card>
+  );
+}
