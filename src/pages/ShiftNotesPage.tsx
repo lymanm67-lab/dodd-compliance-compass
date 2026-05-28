@@ -7,7 +7,7 @@ import { ClipboardList, Plus, AlertTriangle, CheckCircle2, Clock, User } from "l
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { ShiftNoteDialog } from "@/components/shift-notes/ShiftNoteDialog";
-import { InlineLoadingState } from "@/components/ui/loading-state";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 
 interface ShiftNote {
   id: string;
