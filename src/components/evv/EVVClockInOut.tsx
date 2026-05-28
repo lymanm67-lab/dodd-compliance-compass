@@ -376,6 +376,11 @@ export function EVVClockInOut({ clientsOverride }: { clientsOverride?: Client[] 
         <CardContent className="space-y-4">
           {!isClockedIn ? (
             <>
+              <ScheduledVisitPicker
+                onPick={handlePickScheduled}
+                hint="Pulls client, service, and address from today's Schedule so you don't re-enter them."
+              />
+
               <div className="space-y-2">
                 <label className="text-sm font-medium">Client</label>
                 <Select value={selectedClient} onValueChange={(value) => {
