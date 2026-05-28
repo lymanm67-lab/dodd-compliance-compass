@@ -28,10 +28,12 @@ interface ShiftNote {
 }
 
 export default function ShiftNotesPage() {
+export default function ShiftNotesPage() {
   const [notes, setNotes] = useState<ShiftNote[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingNote, setEditingNote] = useState<ShiftNote | null>(null);
+  const [clientFilter, setClientFilter] = useState<string>("all");
 
   const load = async () => {
     setLoading(true);
@@ -39,7 +41,7 @@ export default function ShiftNotesPage() {
       .from("shift_notes")
       .select("*, client:evv_clients(first_name, last_name)")
       .order("service_date", { ascending: false })
-      .limit(100);
+      .limit(200);
     if (error) toast.error("Failed to load shift notes");
     else setNotes((data as any) || []);
     setLoading(false);
@@ -49,6 +51,22 @@ export default function ShiftNotesPage() {
 
   const handleNew = () => { setEditingNote(null); setDialogOpen(true); };
   const handleEdit = (n: ShiftNote) => { setEditingNote(n); setDialogOpen(true); };
+
+  // Build unique individual list for the filter dropdown
+  const individuals = Array.from(
+    new Map(
+      notes
+        .filter((n) => n.client_id && n.client)
+        .map((n) => [n.client_id!, `${n.client!.first_name} ${n.client!.last_name}`])
+    ).entries()
+  );
+
+  const visibleNotes =
+    clientFilter === "all"
+      ? notes
+      : clientFilter === "unassigned"
+      ? notes.filter((n) => !n.client_id)
+      : notes.filter((n) => n.client_id === clientFilter);
 
   const statusColor = (s: string) =>
     s === "approved" ? "bg-emerald-100 text-emerald-800"
