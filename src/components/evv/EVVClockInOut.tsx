@@ -284,6 +284,7 @@ export function EVVClockInOut({
       setCurrentVisit(data);
       setIsClockedIn(true);
       toast.success(`Successfully clocked in with ${verificationMethod.replace("_", " ")} verification`);
+      window.dispatchEvent(new CustomEvent("focusos:clockEvent", { detail: { kind: "clockIn", source: "evv", clientName: clients.find(c => c.id === selectedClient)?.name, service: serviceType } }));
     } catch (error: any) {
       toast.error(error.message || "Failed to clock in");
     } finally {
