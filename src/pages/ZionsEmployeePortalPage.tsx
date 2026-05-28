@@ -37,6 +37,7 @@ const STEPS: WizardStep[] = [
 export default function ZionsEmployeePortalPage() {
   const [activeId, setActiveId] = useState("clock");
   const [visitTab, setVisitTab] = useState("hpc");
+  const [liveMode, setLiveMode] = useState(false);
   const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
   const goTo = (i: number) => setActiveId(STEPS[Math.min(STEPS.length - 1, Math.max(0, i))].id);
 
