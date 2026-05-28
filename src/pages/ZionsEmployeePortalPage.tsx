@@ -26,8 +26,8 @@ import sceneMAR from "@/assets/zions/scene-mar.jpg";
 
 const STEPS: WizardStep[] = [
   { id: "profile",   label: "Profile & Training", shortLabel: "Profile",  icon: Award,          color: "text-indigo-500", description: "Confirm personal info, certifications, and training status." },
-  { id: "clock",     label: "Clock In / Out",     shortLabel: "Clock",    icon: Clock,          color: "text-sky-500",    description: "Start every shift. Hours sync to payroll and EVV." },
   { id: "schedule",  label: "Today's Schedule",   shortLabel: "Schedule", icon: CalendarDays,   color: "text-violet-500", description: "Who you're serving today, where, and what's authorized." },
+  { id: "clock",     label: "Clock In / Out",     shortLabel: "Clock",    icon: Clock,          color: "text-sky-500",    description: "Start every shift. Hours sync to payroll and EVV." },
   { id: "logvisit",  label: "Log Visit",          shortLabel: "Log Visit", icon: ClipboardList, color: "text-emerald-500", description: "HPC daily log, Transportation mileage, MAR/TAR — paperless." },
   { id: "incident",  label: "Incident Reporting", shortLabel: "Incident", icon: AlertTriangle,  color: "text-rose-500",   description: "File MUI or UI reports for anything that happened during your shift." },
   { id: "forms",     label: "Forms & Sign-offs",  shortLabel: "Forms",    icon: FileSignature,  color: "text-amber-500",  description: "Sign outstanding policies and acknowledgments." },
@@ -35,7 +35,7 @@ const STEPS: WizardStep[] = [
 ];
 
 export default function ZionsEmployeePortalPage() {
-  const [activeId, setActiveId] = useState("clock");
+  const [activeId, setActiveId] = useState("profile");
   const [visitTab, setVisitTab] = useState("hpc");
   const [liveMode, setLiveMode] = useState(false);
   const currentIndex = Math.max(0, STEPS.findIndex((s) => s.id === activeId));
