@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { z } from "zod";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle, Save, Trash2, Plus, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, Save, Trash2, Plus, CheckCircle2, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 
 const LS_KEY = "zions_incident_reports_v1";
