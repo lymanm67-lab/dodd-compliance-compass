@@ -458,7 +458,7 @@ function InboxTab({ demo }: { demo: boolean }) {
           <button key={it.id}
             onClick={() => { setActive(it.id); markRead(it.id); }}
             className={`w-full text-left rounded-lg border p-3 transition-colors ${
-              active === it.id ? "border-violet-300 bg-violet-50" : "border-slate-200 bg-white hover:bg-slate-50"
+              active === it.id ? "border-violet-300 bg-white shadow-sm" : "border-slate-200 bg-white hover:bg-slate-50"
             }`}>
             <div className="flex items-start justify-between gap-2">
               <div className={`text-sm ${it.unread ? "font-bold text-slate-900" : "font-medium text-slate-700"}`}>
@@ -466,23 +466,23 @@ function InboxTab({ demo }: { demo: boolean }) {
               </div>
               {it.priority === "urgent" && <Badge className="bg-rose-600 hover:bg-rose-600 text-[10px]">URGENT</Badge>}
             </div>
-            <div className="text-[11px] text-slate-500 mt-1">{it.from} · {it.date}</div>
+            <div className="text-[11px] text-slate-700 mt-1">{it.from} · {it.date}</div>
           </button>
         ))}
       </div>
 
-      <Card className="border-slate-200 min-h-[260px]">
+      <Card className="border-slate-200 bg-white min-h-[260px]">
         <CardContent className="p-4">
           {current ? (
             <>
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div>
                   <h3 className="text-lg font-bold text-slate-900">{current.title}</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">{current.from} · {current.date}</p>
+                  <p className="text-xs text-slate-700 mt-0.5">{current.from} · {current.date}</p>
                 </div>
                 {current.priority === "urgent" && <Badge className="bg-rose-600 hover:bg-rose-600">Urgent</Badge>}
               </div>
-              <p className="text-sm text-slate-700 mt-3 leading-relaxed">{current.body}</p>
+              <p className="text-sm text-slate-900 mt-3 leading-relaxed">{current.body}</p>
               <div className="mt-4 flex gap-2">
                 <Button size="sm" variant="outline" onClick={() => toast.success("Acknowledged — admin notified.")}>
                   <Check className="h-4 w-4 mr-1" /> Acknowledge
