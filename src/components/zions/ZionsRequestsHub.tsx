@@ -220,7 +220,7 @@ function PTOTab({ demo }: { demo: boolean }) {
             <CardContent className="p-3 flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <div className="font-medium text-sm capitalize text-slate-900">{r.type.replace("_", " ")} · {r.hours}h</div>
-                <div className="text-xs text-slate-100">{r.start} → {r.end}{r.reason ? ` · ${r.reason}` : ""}</div>
+                <div className="text-xs text-slate-900">{r.start} → {r.end}{r.reason ? ` · ${r.reason}` : ""}</div>
               </div>
               <StatusPill status={r.status} />
             </CardContent>

@@ -28,7 +28,7 @@ export function ScheduledVisitPicker({ onPick, hint = "Prefills client, time, an
 
   if (visits.length === 0) {
     return (
-      <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3 text-xs text-slate-100 flex items-center gap-2">
+      <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3 text-xs text-slate-600 flex items-center gap-2">
         <CalendarClock className="h-4 w-4 text-violet-500" />
         No scheduled visits yet — add one on the <b>Schedule</b> step to auto-fill this form.
       </div>
