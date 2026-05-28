@@ -325,7 +325,7 @@ export function ZionsPayDocumentsForm({
               <p className="text-sm text-foreground italic">No pay stubs yet. Add one above — entries are saved on this device.</p>
             )}
             {stubs.map(st => (
-              <div key={st.id} className="rounded-lg border border-slate-200 bg-white p-3">
+              <div key={st.id} className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <div className="min-w-0">
                     <div className="font-semibold text-sm text-slate-900">
