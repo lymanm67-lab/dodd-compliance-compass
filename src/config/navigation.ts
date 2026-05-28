@@ -71,6 +71,8 @@ export interface NavItem {
   iconColor?: string;
   tier?: FeatureTier;
   group?: string;
+  /** When true, only render for Zion's Caregivers LLC users (see useIsZionsAgency). */
+  requiresZions?: boolean;
 }
 
 export interface NavCategory {
@@ -144,6 +146,15 @@ export const navCategories: NavCategory[] = [
     iconColor: "text-yellow-400",
     phase: "Learn",
   },
+  {
+    label: "Zion's Caregivers (Demo)",
+    href: "/agency/zions-caregivers",
+    icon: PlayCircle,
+    iconColor: "text-blue-400",
+    phase: "Learn",
+    // Visibility gated client-side in AppSidebar via useIsZionsAgency()
+    items: undefined,
+  } as NavCategory & { requiresZions?: boolean },
   // ── SUSTAIN ────────────────────────────────────────
   {
     label: "Operations",
