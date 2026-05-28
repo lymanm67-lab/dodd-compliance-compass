@@ -19,6 +19,8 @@ import {
   CalendarDays,
   BarChart3,
   Library,
+  FlaskConical,
+  Radio,
 } from "lucide-react";
 import { ZionsClockInWalkthrough } from "@/components/zions/ZionsClockInWalkthrough";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
@@ -29,6 +31,7 @@ import { ZionsInstallCard } from "@/components/zions/ZionsInstallCard";
 import { ZionsNotificationsPanel } from "@/components/zions/ZionsNotificationsPanel";
 import { FormsLibraryDrawer } from "@/components/zions/FormsLibraryDrawer";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
+import { useDemo } from "@/contexts/DemoContext";
 
 import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
 import sceneHPC from "@/assets/zions/scene-hpc.jpg";
