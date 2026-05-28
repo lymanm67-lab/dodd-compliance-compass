@@ -9904,6 +9904,41 @@ export type Database = {
         }
         Relationships: []
       }
+      shift_note_acknowledgments: {
+        Row: {
+          acknowledged_at: string
+          created_at: string
+          id: string
+          initials: string
+          shift_note_id: string
+          user_id: string
+        }
+        Insert: {
+          acknowledged_at?: string
+          created_at?: string
+          id?: string
+          initials: string
+          shift_note_id: string
+          user_id: string
+        }
+        Update: {
+          acknowledged_at?: string
+          created_at?: string
+          id?: string
+          initials?: string
+          shift_note_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shift_note_acknowledgments_shift_note_id_fkey"
+            columns: ["shift_note_id"]
+            isOneToOne: false
+            referencedRelation: "shift_notes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shift_notes: {
         Row: {
           adls_completed: string[] | null
@@ -12399,6 +12434,10 @@ export type Database = {
       }
     }
     Functions: {
+      can_view_shift_note: {
+        Args: { _shift_note_id: string; _user_id: string }
+        Returns: boolean
+      }
       check_insert_rate_limit: {
         Args: {
           _ip_identifier: string
