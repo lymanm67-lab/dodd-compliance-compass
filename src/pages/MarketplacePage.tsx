@@ -13,6 +13,8 @@ import {
   Plus, Copy, Eye, EyeOff, RefreshCw, Shield, Puzzle, Zap
 } from "lucide-react";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 const MARKETPLACE_APPS = [
   { id: "1", name: "QuickBooks Online", category: "Payroll", status: "connected", description: "Sync timesheets and payroll data", logo: "📊" },
@@ -48,12 +50,16 @@ const WEBHOOK_EVENTS = [
 ];
 
 export default function MarketplacePage() {
+  const { liveMode } = useLiveMode("livedemo:marketplace");
   const [activeTab, setActiveTab] = useState("apps");
   const [showKeys, setShowKeys] = useState<Record<string, boolean>>({});
 
   return (
     <div className="container mx-auto py-6 px-4 space-y-6 max-w-7xl">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:marketplace" />
+      </div>
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">

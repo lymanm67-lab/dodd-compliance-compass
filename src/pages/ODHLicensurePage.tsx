@@ -28,6 +28,8 @@ import { DEMO_ODH_LICENSES } from "@/data/odhOdjfsDemoData";
 import { useDemo } from "@/contexts/DemoContext";
 import { DemoModeActivationTip } from "@/components/DemoModeActivationTip";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 const LICENSE_STATUSES = [
   { id: 'pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400' },
@@ -38,6 +40,7 @@ const LICENSE_STATUSES = [
 ];
 
 export default function ODHLicensurePage() {
+  const { liveMode } = useLiveMode("livedemo:odh-licensure");
   const { licenses, isLoading, stats, addLicense, updateLicense, checkRenewals, licenseTypes } = useODHLicenses();
   const { isDemoMode } = useDemo();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -266,7 +269,10 @@ export default function ODHLicensurePage() {
           
           return (
             <div className="grid gap-4 sm:grid-cols-4">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:odh-licensure" />
+      </div>
               <Card>
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4">

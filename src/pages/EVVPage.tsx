@@ -23,8 +23,11 @@ import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { usePreviewMode } from "@/hooks/usePreviewMode";
 import { PreviewModeBanner } from "@/components/PreviewModeBanner";
 import { EVVDemoWalkthrough } from "@/components/evv/EVVDemoWalkthrough";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 export default function EVVPage() {
+  const { liveMode } = useLiveMode("livedemo:evv");
   const { user, loading } = useAuth();
   const { isDemoMode } = useDemo();
   const { isPreviewMode } = usePreviewMode();
@@ -46,7 +49,10 @@ export default function EVVPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:evv" />
+      </div>
       <main className="container mx-auto px-4 py-8">
         {isPreviewMode && <PreviewModeBanner />}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">

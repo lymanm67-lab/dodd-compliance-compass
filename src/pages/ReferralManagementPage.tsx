@@ -17,6 +17,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 const PIPELINE_STATUSES = [
   { value: "new", label: "New", color: "bg-blue-500/10 text-blue-700" },
@@ -37,6 +39,7 @@ const SOURCE_TYPES = [
 ];
 
 export default function ReferralManagementPage() {
+  const { liveMode } = useLiveMode("livedemo:referral-management");
   const navigate = useNavigate();
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -135,7 +138,10 @@ export default function ReferralManagementPage() {
 
   return (
     <div className="container mx-auto py-6 space-y-6">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:referral-management" />
+      </div>
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
           <ArrowLeft className="h-5 w-5" />

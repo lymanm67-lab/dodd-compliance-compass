@@ -8,6 +8,8 @@ import { ArrowLeft, MapPin, Clock, TrendingDown, Navigation, Fuel, Plus, Trash2 
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 interface Visit {
   id: string;
@@ -41,6 +43,7 @@ const priorityColors: Record<string, string> = {
 };
 
 export default function RouteOptimizationPage() {
+  const { liveMode } = useLiveMode("livedemo:route-optimization");
   const navigate = useNavigate();
   const [visits, setVisits] = useState<Visit[]>(DEMO_VISITS);
   const [optimized, setOptimized] = useState<OptimizedRoute | null>(null);
@@ -97,7 +100,10 @@ export default function RouteOptimizationPage() {
 
   return (
     <div className="container mx-auto py-6 space-y-6">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:route-optimization" />
+      </div>
       <div className="flex items-center gap-4">
         <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
           <ArrowLeft className="h-5 w-5" />

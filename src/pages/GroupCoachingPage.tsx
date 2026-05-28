@@ -13,6 +13,8 @@ import { Separator } from "@/components/ui/separator";
 import { speakText, stopSpeaking, isSpeaking } from "@/lib/speechUtils";
 import { format, addDays, nextTuesday } from "date-fns";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 const GROUP_COACHING_TTS_SCRIPT = `Welcome to the Focus OS FAST Start Orientation. This is a 3-day Lunch and Learn led by Dr. Lyman Montgomery, designed to fast-track Ohio H-C-B-S agency owners through compliance, operations, and growth. Sessions run Tuesday, Thursday, and a bonus following Tuesday from 11 A-M to 12:30 P-M via live Zoom. You'll get hands-on walkthroughs, live Q and A, and accountability from Day 1.`;
 
@@ -58,6 +60,7 @@ const DEMO_BENEFITS = [
 ];
 
 export default function GroupCoachingPage() {
+  const { liveMode } = useLiveMode("livedemo:group-coaching");
   const { isAdmin } = useAuth();
   const { isDemoMode } = useDemo();
   const [isTTSSpeaking, setIsTTSSpeaking] = useState(false);
@@ -82,7 +85,10 @@ export default function GroupCoachingPage() {
 
   return (
     <div className="container max-w-4xl mx-auto px-4 py-8">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:group-coaching" />
+      </div>
       <PageSEOConfig page="groupCoaching" />
 
       <motion.div

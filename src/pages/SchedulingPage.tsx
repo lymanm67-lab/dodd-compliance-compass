@@ -3,11 +3,17 @@ import { Sparkles } from "lucide-react";
 import AdvancedScheduler from "@/components/scheduling/AdvancedScheduler";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { Button } from "@/components/ui/button";
+import { LiveDemoToggle, useLiveMode } from "@/components/LiveDemoToggle";
+
 
 export default function SchedulingPage() {
+  const { liveMode } = useLiveMode("livedemo:scheduling");
   return (
     <div className="container mx-auto py-6 px-4 space-y-6">
-      <DemoDataBadge className="mb-4" />
+      <div className="flex items-center justify-between gap-2 flex-wrap mb-4">
+        {!liveMode ? <DemoDataBadge /> : <div />}
+        <LiveDemoToggle storageKey="livedemo:scheduling" />
+      </div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Advanced Scheduling</h1>
