@@ -90,16 +90,45 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
 
 
   const onScan = (p: any) => {
-    const scanned = Array.isArray(p?.shifts) ? p.shifts : [];
-    if (!scanned.length) return;
+    // Accept either a flat shifts array or per-day rows (paper log = 31 daily columns).
+    let scannedShifts: any[] = [];
+    if (Array.isArray(p?.days)) {
+      // Pick first day that has any time entries
+      const firstDay = p.days.find((d: any) => Array.isArray(d?.shifts) && d.shifts.some((s: any) => s?.time_in || s?.time_out));
+      if (firstDay) scannedShifts = firstDay.shifts.filter((s: any) => s?.time_in || s?.time_out);
+    } else if (Array.isArray(p?.shifts)) {
+      scannedShifts = p.shifts.filter((s: any) => s?.time_in || s?.time_out);
+    }
+
+    // Build service_date from {service_month, year, day} if present, otherwise from shift date
+    let service_date = "";
+    const day = p?.days?.find?.((d: any) => Array.isArray(d?.shifts) && d.shifts.some((s: any) => s?.time_in))?.day
+      ?? scannedShifts[0]?.date?.slice(8, 10);
+    if (p?.year && p?.service_month && day) {
+      const m = String(p.service_month).padStart(2, "0");
+      const d = String(day).padStart(2, "0");
+      service_date = `${p.year}-${m}-${d}`;
+    } else if (scannedShifts[0]?.date) {
+      service_date = scannedShifts[0].date;
+    }
+
     setForm(f => ({
       ...f,
-      service_date: scanned[0].date || f.service_date,
-      ratio: scanned[0].ratio || f.ratio,
-      individual_name: p.individual_name || f.individual_name,
-      shifts: scanned.map((s: any) => ({ time_in: s.time_in || "", time_out: s.time_out || "" })),
+      individual_name: p?.individual_name || f.individual_name,
+      individual_medicaid_number: p?.individual_medicaid_number || f.individual_medicaid_number,
+      place_of_service: p?.place_of_service || f.place_of_service,
+      isp_span: p?.isp_span || f.isp_span,
+      service_date: service_date || f.service_date,
+      ratio: scannedShifts[0]?.ratio || p?.ratio || f.ratio,
+      supports_notes: p?.supports_notes || f.supports_notes,
+      staff_initials: p?.staff_initials || f.staff_initials,
+      shifts: scannedShifts.length
+        ? scannedShifts.map((s: any) => ({ time_in: s.time_in || "", time_out: s.time_out || "" }))
+        : f.shifts,
     }));
+    toast.success("Paper log fields imported — review and save.");
   };
+
 
   const save = async () => {
     if (!user) { toast.error("Sign in first."); return; }
