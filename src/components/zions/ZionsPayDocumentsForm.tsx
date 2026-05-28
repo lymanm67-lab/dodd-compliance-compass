@@ -278,7 +278,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="stubs" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-foreground">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-100">
                 <Plus className="h-4 w-4 text-emerald-600" /> Add a pay stub
               </CardTitle>
             </CardHeader>
@@ -360,7 +360,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="pto" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-foreground">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-100">
                 <Briefcase className="h-4 w-4 text-emerald-600" /> Request time off
               </CardTitle>
             </CardHeader>
@@ -432,7 +432,7 @@ export function ZionsPayDocumentsForm({
         <TabsContent value="deposit" className="mt-4 space-y-4">
           <Card className="border-emerald-200">
             <CardHeader className="pb-3">
-              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-foreground">
+              <CardTitle className="font-semibold tracking-tight text-base flex items-center gap-2 text-slate-100">
                 <Banknote className="h-4 w-4 text-emerald-600" /> Direct deposit details
               </CardTitle>
             </CardHeader>
