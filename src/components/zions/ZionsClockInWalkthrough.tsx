@@ -6,12 +6,18 @@ import { Smartphone, MapPin, Camera, CheckCircle2, Clock, ArrowRight } from "luc
 import { Link } from "react-router-dom";
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
+import walkOpen from "@/assets/zions/walk-1-open.jpg";
+import walkPick from "@/assets/zions/walk-2-pick.jpg";
+import walkLocation from "@/assets/zions/walk-3-location.jpg";
+import walkSelfie from "@/assets/zions/walk-4-selfie.jpg";
+import walkClockout from "@/assets/zions/walk-5-clockout.jpg";
+
 const STEPS = [
-  { icon: Smartphone, title: "Open FocusOS on your phone", body: "Tap the home-screen icon. Sign in once — magic link keeps you logged in for 30 days." },
-  { icon: Clock,      title: `Pick ${ZIONS_AGENCY.individuals[0].name}`, body: "Your scheduled clients appear first. Tap the green CLOCK IN button on the active shift." },
-  { icon: MapPin,     title: "Verify location (EVV)", body: "Phone confirms you're at the service address. One tap to approve." },
-  { icon: Camera,     title: "Selfie verify", body: "Quick selfie — proves it's you, not someone clocking in for you. Saved with the visit." },
-  { icon: CheckCircle2, title: "Clock OUT at end of shift", body: "Add a 1-line note (or voice-to-text). Units calculate automatically. Done." },
+  { icon: Smartphone, image: walkOpen,     title: "Open FocusOS on your phone", body: "Tap the home-screen icon. Sign in once — magic link keeps you logged in for 30 days." },
+  { icon: Clock,      image: walkPick,     title: `Pick ${ZIONS_AGENCY.individuals[0].name}`, body: "Your scheduled clients appear first. Tap the green CLOCK IN button on the active shift." },
+  { icon: MapPin,     image: walkLocation, title: "Verify location (EVV)", body: "Phone confirms you're at the service address. One tap to approve." },
+  { icon: Camera,     image: walkSelfie,   title: "Selfie verify", body: "Quick selfie — proves it's you, not someone clocking in for you. Saved with the visit." },
+  { icon: CheckCircle2, image: walkClockout, title: "Clock OUT at end of shift", body: "Add a 1-line note (or voice-to-text). Units calculate automatically. Done." },
 ];
 
 export function ZionsClockInWalkthrough() {
@@ -49,27 +55,27 @@ export function ZionsClockInWalkthrough() {
             )}
           </div>
         </div>
-        {/* Phone mock */}
-        <div className="mx-auto w-[240px] h-[460px] rounded-[36px] bg-slate-900 p-3 shadow-2xl">
-          <div className="h-full rounded-[28px] bg-white overflow-hidden flex flex-col">
-            <div className="bg-blue-600 text-white text-center text-xs py-2 font-semibold">Zion's Caregivers</div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={step}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
-                className="flex-1 flex flex-col items-center justify-center p-4 gap-3 text-center"
-              >
-                <S.icon className="h-12 w-12 text-blue-600" />
-                <div className="text-sm font-semibold text-slate-900">{S.title}</div>
-                {step === 1 && <div className="rounded-lg bg-blue-50 text-blue-900 px-3 py-2 text-xs">{ZIONS_AGENCY.individuals[0].name}<br/>HPC · 9:00 AM</div>}
-                {step === 2 && <div className="text-xs text-slate-500">📍 50 Cotter Ave · matched</div>}
-                {step === 4 && <div className="rounded bg-emerald-100 text-emerald-800 text-xs px-2 py-1">✓ 8 units logged</div>}
-              </motion.div>
-            </AnimatePresence>
-          </div>
+        {/* Phone photo */}
+        <div className="mx-auto w-full max-w-[280px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3 }}
+              className="rounded-2xl overflow-hidden shadow-2xl bg-slate-100"
+            >
+              <img
+                src={S.image}
+                alt={S.title}
+                loading="lazy"
+                width={768}
+                height={1024}
+                className="w-full h-auto object-cover"
+              />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </CardContent>
     </Card>
