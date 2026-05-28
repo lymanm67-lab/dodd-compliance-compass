@@ -21,6 +21,8 @@ import { ZionsMARForm } from "@/components/zions/ZionsMARForm";
 import { ZionsProfileForm } from "@/components/zions/ZionsProfileForm";
 import { ZionsScheduleForm } from "@/components/zions/ZionsScheduleForm";
 import { ZionsIncidentForm } from "@/components/zions/ZionsIncidentForm";
+import { ZionsSignOffsForm } from "@/components/zions/ZionsSignOffsForm";
+
 import { ZIONS_AGENCY } from "@/lib/zions/agencyProfile";
 
 import sceneClockIn from "@/assets/zions/scene-clockin.jpg";
@@ -190,19 +192,13 @@ export default function ZionsEmployeePortalPage() {
 
           {/* Forms */}
           {activeId === "forms" && (
-            <PlaceholderCard live={liveMode}
-              image={sceneHPC}
-              title="Forms & Sign-offs"
-              bullets={[
-                "Employee Handbook acknowledgment",
-                "HIPAA Privacy attestation",
-                "Bloodborne Pathogens annual refresher",
-                "Vehicle Use Agreement (NMT staff)",
-              ]}
-              cta="Continue — Pay & Documents"
-              onCta={() => goToId("pay")}
+            <ZionsSignOffsForm
+              key={liveMode ? "live-signoffs" : "demo-signoffs"}
+              demo={!liveMode}
+              onContinue={() => goToId("pay")}
             />
           )}
+
 
           {/* Pay */}
           {activeId === "pay" && (
