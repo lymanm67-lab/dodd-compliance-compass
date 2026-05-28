@@ -147,11 +147,18 @@ export function ZionsIncidentForm({
             <AlertTriangle className="h-5 w-5 text-rose-500" />
             Incident Reports {reports.length > 0 && <Badge variant="secondary">{reports.length}</Badge>}
           </CardTitle>
-          {!showForm && (
-            <Button size="sm" onClick={() => setShowForm(true)} className="bg-rose-600 hover:bg-rose-700">
-              <Plus className="h-4 w-4 mr-1" /> New Report
+          <div className="flex items-center gap-2">
+            <Button size="sm" variant="outline" asChild>
+              <Link to="/mui-reporting" target="_blank">
+                <ExternalLink className="h-4 w-4 mr-1" /> MUI Reporting
+              </Link>
             </Button>
-          )}
+            {!showForm && (
+              <Button size="sm" onClick={() => setShowForm(true)} className="bg-rose-600 hover:bg-rose-700">
+                <Plus className="h-4 w-4 mr-1" /> New Report
+              </Button>
+            )}
+          </div>
         </CardHeader>
         <CardContent className="space-y-3">
           {reports.length === 0 && !showForm && (
