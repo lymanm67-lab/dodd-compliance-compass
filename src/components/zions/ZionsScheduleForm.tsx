@@ -221,6 +221,7 @@ export function ZionsScheduleForm({
                 refreshEmployees();
               }}
             />
+          </div>
           <Button type="button" onClick={save} className="bg-violet-600 hover:bg-violet-700">
             <Save className="h-4 w-4 mr-1" /> Save & continue to Clock In
           </Button>
