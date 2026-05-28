@@ -40,7 +40,6 @@ import {
 
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DemoDataBadge } from "@/components/DemoDataBadge";
 import { LiveDemoToggle } from "@/components/LiveDemoToggle";
 
 // MUI Categories per OAC 5123-17-02
