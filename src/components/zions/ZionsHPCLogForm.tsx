@@ -171,7 +171,9 @@ export function ZionsHPCLogForm({ demo = false }: { demo?: boolean } = {}) {
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success(`${rows.length} shift${rows.length > 1 ? "s" : ""} saved.`);
+    saveFormDefaults(user.id, "hpc", form, HPC_STICKY as any);
     setForm(f => ({ ...f, shifts: [{ time_in: "", time_out: "" }], supports_notes: "" }));
+
   };
 
   return (
