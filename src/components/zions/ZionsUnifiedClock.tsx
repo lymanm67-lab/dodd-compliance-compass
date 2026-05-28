@@ -1,9 +1,16 @@
-import { useState } from "react";
-import { Clock, MapPin, Info } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Clock, MapPin, Info, CalendarCheck2, X } from "lucide-react";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
 import { AddClientDialog } from "@/components/zions/AddClientDialog";
 import { getClients, type PortalClient } from "@/lib/zions/portalRoster";
+import {
+  getActiveShift,
+  clearActiveShift,
+  onActiveShiftChange,
+  formatShiftLabel,
+  type ActiveShift,
+} from "@/lib/zions/activeShift";
 
 /**
  * Unified clock with two modes:
@@ -17,7 +24,15 @@ import { getClients, type PortalClient } from "@/lib/zions/portalRoster";
 export function ZionsUnifiedClock({ live }: { live: boolean }) {
   const [mode, setMode] = useState<"quick" | "evv">("quick");
   const [clients, setClients] = useState<PortalClient[]>(() => getClients());
+  const [activeShift, setLocalActiveShift] = useState<ActiveShift | null>(() => getActiveShift());
   const refreshClients = () => setClients(getClients());
+
+  useEffect(() => onActiveShiftChange(() => setLocalActiveShift(getActiveShift())), []);
+
+  // When a scheduled shift is loaded, default to EVV mode (it's billable).
+  useEffect(() => {
+    if (activeShift) setMode("evv");
+  }, [activeShift?.shiftId]);
 
   return (
     <div className="space-y-4">
