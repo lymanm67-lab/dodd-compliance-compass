@@ -41,6 +41,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DemoDataBadge } from "@/components/DemoDataBadge";
+import { LiveDemoToggle } from "@/components/LiveDemoToggle";
 
 // MUI Categories per OAC 5123-17-02
 const MUI_CATEGORIES = [
@@ -494,18 +495,11 @@ export default function MUIReportingPage() {
                 </a>
               </Button>
               <MUIPocketCard />
-              <div className={cn(
-                "p-2 sm:p-3 rounded-lg border flex items-center gap-2",
-                isDemoMode ? 'bg-gold/10 border-gold/30' : 'bg-muted/30 border-border'
-              )}>
-                <FlaskConical className={cn("h-4 w-4 flex-shrink-0", isDemoMode ? 'text-gold' : 'text-muted-foreground')} />
-                <span className="text-xs text-muted-foreground hidden sm:inline">Demo</span>
-                <Switch 
-                  checked={isDemoMode} 
-                  onCheckedChange={(enabled) => enabled ? enableDemoMode() : disableDemoMode()}
-                  className="data-[state=checked]:bg-gold"
-                />
-              </div>
+              <LiveDemoToggle
+                storageKey="livedemo:mui-reporting"
+                value={!isDemoMode}
+                onChange={(live) => live ? disableDemoMode() : enableDemoMode()}
+              />
             </div>
           </div>
 
@@ -584,7 +578,7 @@ export default function MUIReportingPage() {
                       key={incident.id}
                       className="p-4 border rounded-lg hover:bg-muted/50 transition-colors"
                     >
-      <DemoDataBadge className="mb-4" />
+      
                       <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                         <div className={cn(
                           "p-2 rounded-lg flex-shrink-0",
