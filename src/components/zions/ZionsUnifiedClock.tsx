@@ -121,14 +121,19 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
       </div>
 
       {/* How Schedule + Clock work together */}
-      <div className="rounded-lg border border-violet-200 bg-violet-50 p-3 text-xs text-slate-900">
-        <div className="font-semibold text-violet-900 mb-1">How Schedule and Clock work together</div>
-        <ol className="list-decimal list-inside space-y-0.5">
+      <details className="group rounded-lg border border-violet-200 bg-violet-50 p-3 text-xs text-slate-900">
+        <summary className="cursor-pointer font-semibold text-violet-900 flex items-center justify-between gap-1.5 list-none [&::-webkit-details-marker]:hidden">
+          <span>How Schedule and Clock work together</span>
+          <ChevronDown className="h-4 w-4 transition-transform group-open:hidden" />
+          <ChevronUp className="h-4 w-4 transition-transform hidden group-open:block" />
+        </summary>
+        <ol className="list-decimal list-inside space-y-0.5 mt-2">
           <li><strong>Schedule</strong> is your <em>plan</em> for the day — which clients, services, times, and addresses.</li>
           <li><strong>Clock → EVV Visit</strong> is the <em>execution</em> — pick a scheduled visit from the dropdown and client, service, and address auto-fill. Then verify with GPS, telephony, or FVV.</li>
           <li><strong>Quick Clock</strong> is for non-billable time (admin, training, travel) — no client needed.</li>
         </ol>
-      </div>
+      </details>
+
 
 
       {/* Active mode */}
