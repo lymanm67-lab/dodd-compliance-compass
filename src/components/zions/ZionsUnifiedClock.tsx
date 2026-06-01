@@ -148,6 +148,7 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
                 : `${clients.length} client${clients.length === 1 ? "" : "s"} in your roster`}
             </div>
             <div className="flex items-center gap-2">
+              <AddClientDialog onAdded={refreshClients} />
               <Button
                 type="button"
                 variant="outline"
@@ -195,8 +196,8 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
               >
                 <FileDown className="h-4 w-4 mr-1" /> Export Visits
               </Button>
-              <AddClientDialog onAdded={refreshClients} />
             </div>
+
           </div>
 
           {/* How Export to Sandata works */}
