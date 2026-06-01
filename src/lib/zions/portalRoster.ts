@@ -23,6 +23,15 @@ export type PortalClient = {
   city?: string;
   state?: string;
   zip_code?: string;
+  // DODD / Medicaid required identifiers
+  medicaid_number?: string; // 12-digit MCD ID
+  dodd_uci?: string; // DODD Unique Client Identifier
+  date_of_birth?: string; // YYYY-MM-DD
+  waiver_type?: "IO" | "Level One" | "SELF" | "None";
+  county_board?: string; // Ohio County Board of DD
+  ssa_name?: string; // Service & Support Administrator
+  ssa_phone?: string;
+  primary_diagnosis?: string;
 };
 
 /** Full Employee Record shape (mirrors EmployeeRecordsPage). */
