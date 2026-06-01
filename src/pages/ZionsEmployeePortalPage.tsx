@@ -10,6 +10,7 @@ import {
   Award, Clock, CalendarDays, ClipboardList, AlertTriangle,
   FileSignature, DollarSign, Building2, ArrowLeft, UserPlus,
   FileSpreadsheet, Car, Pill, MapPin, Camera, ShieldCheck, Sparkles, Inbox,
+  ChevronDown, ChevronUp,
 } from "lucide-react";
 import { ZionsRequestsHub } from "@/components/zions/ZionsRequestsHub";
 import AdvancedScheduler from "@/components/scheduling/AdvancedScheduler";
@@ -214,11 +215,15 @@ export default function ZionsEmployeePortalPage() {
               </div>
 
               {/* How to use EVV */}
-              <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
-                <div className="font-semibold text-sky-900 text-sm mb-2 flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-sky-700" /> How to use EVV
-                </div>
-                <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-900">
+              <details className="group rounded-xl border border-sky-200 bg-sky-50 p-4">
+                <summary className="cursor-pointer font-semibold text-sky-900 text-sm flex items-center justify-between gap-2 list-none [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-sky-700" /> How to use EVV
+                  </span>
+                  <ChevronDown className="h-4 w-4 transition-transform group-open:hidden" />
+                  <ChevronUp className="h-4 w-4 transition-transform hidden group-open:block" />
+                </summary>
+                <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-900 mt-2">
                   <li><span className="font-semibold text-sky-900">Pick the client</span> you're visiting from the dropdown and select the authorized service (HPC, Homemaker, NMT, etc.).</li>
                   <li><span className="font-semibold text-sky-900">Allow location access</span> when prompted. GPS is preferred — if it's unavailable, switch to Manual Address, Telephony (call-in code), or FVV (in-home device).</li>
                   <li>Tap <span className="font-semibold text-sky-900">Clock In</span> at the client's home. Your GPS pin, timestamp, and verification method are captured automatically.</li>
@@ -229,7 +234,8 @@ export default function ZionsEmployeePortalPage() {
                 <p className="text-[11px] text-slate-700 mt-2">
                   If you're more than 150m from the client's address, the visit is flagged (not blocked) so your QA lead can review. Always clock in <em>at</em> the home, not from your car down the street.
                 </p>
-              </div>
+              </details>
+
 
               {/* Unified Clock — Quick vs EVV in one place */}
               <ZionsUnifiedClock live={liveMode} />
