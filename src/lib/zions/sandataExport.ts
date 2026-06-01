@@ -139,7 +139,7 @@ function isoToSandataTime(iso?: string | null): string {
 
 interface VisitRow {
   client?: {
-    medicaid_number?: string | null;
+    medicaid_id?: string | null;
     first_name?: string | null;
     last_name?: string | null;
   } | null;
@@ -166,7 +166,7 @@ interface VisitRow {
 function visitToRow(v: VisitRow): string {
   const visitDate = v.actual_clock_in ?? v.scheduled_start ?? "";
   const cells = [
-    v.client?.medicaid_number ?? "",
+    v.client?.medicaid_id ?? "",
     v.client?.first_name ?? "",
     v.client?.last_name ?? "",
     v.caregiver?.employee_id ?? "",
