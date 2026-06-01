@@ -143,27 +143,30 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
                 : `${clients.length} client${clients.length === 1 ? "" : "s"} in your roster`}
             </div>
             <div className="flex items-center gap-2">
-              {clients.length > 0 && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    const { count, missing } = downloadSandataCsv(clients);
-                    if (count === 0) {
-                      toast.error("No clients with a Medicaid # to export");
-                      return;
-                    }
-                    toast.success(
-                      `Exported ${count} client${count === 1 ? "" : "s"} to Sandata CSV` +
-                        (missing > 0 ? ` (${missing} skipped — missing Medicaid #)` : "")
-                    );
-                  }}
-                  title="Download Sandata-formatted client roster CSV for upload to the EVV portal"
-                >
-                  <FileDown className="h-4 w-4 mr-1" /> Export to Sandata
-                </Button>
-              )}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={clients.length === 0}
+                onClick={() => {
+                  const { count, missing } = downloadSandataCsv(clients);
+                  if (count === 0) {
+                    toast.error("No clients with a Medicaid # to export");
+                    return;
+                  }
+                  toast.success(
+                    `Exported ${count} client${count === 1 ? "" : "s"} to Sandata CSV` +
+                      (missing > 0 ? ` (${missing} skipped — missing Medicaid #)` : "")
+                  );
+                }}
+                title={
+                  clients.length === 0
+                    ? "Add a client first, then export to Sandata"
+                    : "Download Sandata-formatted client roster CSV for upload to the EVV portal"
+                }
+              >
+                <FileDown className="h-4 w-4 mr-1" /> Export to Sandata
+              </Button>
               <AddClientDialog onAdded={refreshClients} />
             </div>
           </div>
