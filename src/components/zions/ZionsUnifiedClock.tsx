@@ -207,12 +207,27 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
               <ChevronUp className="h-4 w-4 transition-transform hidden group-open:block" />
             </summary>
             <div className="mt-2 space-y-3 pl-5">
-              <p>
-                Download Sandata-formatted CSVs and upload them in the Sandata EVV portal under
-                <em> Clients &gt; Import</em> and <em>Visits &gt; Import</em>. Run client export
-                when your roster changes; run visit export weekly before claims hit MCOs.
-                EVV-unverified visits get denied.
-              </p>
+              <div>
+                <div className="font-semibold text-sky-900">Export Clients</div>
+                <p className="mt-0.5">
+                  Downloads your client roster as a Sandata-formatted CSV (name, Medicaid #,
+                  address, payer). Upload it in the Sandata EVV portal under{" "}
+                  <em>Clients &gt; Import</em>. Run it whenever you add a new client or update
+                  Medicaid info — Sandata won't accept visits for clients it doesn't know about.
+                  Clients missing a Medicaid # are skipped.
+                </p>
+              </div>
+              <div>
+                <div className="font-semibold text-sky-900">Export Visits</div>
+                <p className="mt-0.5">
+                  Downloads your last 1,000 completed clock-in/out visits as a Sandata-formatted
+                  EVV CSV (client, caregiver, service code, GPS, timestamps). Upload under{" "}
+                  <em>Visits &gt; Import</em>. Run weekly <strong>before</strong> claims hit the
+                  MCO — any visit not in Sandata gets denied. Visits without a client Medicaid #
+                  are skipped.
+                </p>
+              </div>
+
               <div className="flex items-center gap-2 flex-wrap">
                 <Button
                   type="button"
