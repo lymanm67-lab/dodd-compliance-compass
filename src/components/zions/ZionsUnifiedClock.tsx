@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock, MapPin, Info, CalendarCheck2, X, FileDown } from "lucide-react";
+import { Clock, MapPin, Info, CalendarCheck2, X, FileDown, ChevronDown, ChevronUp } from "lucide-react";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { DemoEVVVisit } from "@/components/zions/DemoEVVVisit";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
@@ -195,9 +195,13 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
           </div>
 
           {/* How Export to Sandata works */}
-          <details className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-slate-900">
-            <summary className="cursor-pointer font-semibold text-sky-900 flex items-center gap-1.5">
-              <Info className="h-3.5 w-3.5" /> How "Export to Sandata" works
+          <details className="group rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-slate-900">
+            <summary className="cursor-pointer font-semibold text-sky-900 flex items-center justify-between gap-1.5 list-none [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-1.5">
+                <Info className="h-3.5 w-3.5" /> How "Export to Sandata" works
+              </span>
+              <ChevronDown className="h-4 w-4 transition-transform group-open:hidden" />
+              <ChevronUp className="h-4 w-4 transition-transform hidden group-open:block" />
             </summary>
             <div className="mt-2 space-y-2 pl-5">
               <p>
