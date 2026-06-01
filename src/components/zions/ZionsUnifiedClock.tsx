@@ -193,6 +193,46 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
               <AddClientDialog onAdded={refreshClients} />
             </div>
           </div>
+
+          {/* How Export to Sandata works */}
+          <details className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-slate-900">
+            <summary className="cursor-pointer font-semibold text-sky-900 flex items-center gap-1.5">
+              <Info className="h-3.5 w-3.5" /> How "Export to Sandata" works
+            </summary>
+            <div className="mt-2 space-y-2 pl-5">
+              <p>
+                Ohio DODD's EVV aggregator is <strong>Sandata</strong>. FocusOS doesn't
+                push to Sandata's API directly (that requires Alt-EVV certification).
+                Instead, we generate the same CSV files Sandata's portal accepts under
+                <em> Clients &gt; Import</em> and <em>Visits &gt; Import</em>.
+              </p>
+              <ol className="list-decimal list-inside space-y-1">
+                <li>
+                  <strong>Export Clients</strong> → downloads <code>sandata-client-roster-YYYY-MM-DD.csv</code>
+                  with Medicaid ID, DOB, address, UCI, waiver type, and SSA contact for every
+                  client in your roster. Clients without a Medicaid # are skipped.
+                </li>
+                <li>
+                  <strong>Export Visits</strong> → downloads <code>sandata-visits-YYYY-MM-DD.csv</code>
+                  with each completed EVV clock-in/clock-out (GPS coords, verification method,
+                  caregiver, service code, scheduled vs. actual times). Pulls your last 1,000
+                  completed visits.
+                </li>
+                <li>
+                  Log in to the <strong>Sandata EVV portal</strong> (credentials came in your
+                  DODD Provider Welcome Kit) and upload the CSVs. Sandata validates and shows
+                  any rejected rows you need to fix.
+                </li>
+              </ol>
+              <p className="text-slate-700">
+                Run client export whenever you add or change a client. Run visit export on
+                your billing cadence (typically weekly) so Sandata stays in sync before claims
+                hit MCOs.
+              </p>
+            </div>
+          </details>
+
+
           {clients.length === 0 ? (
             <div className="rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 p-6 text-center">
               <MapPin className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
