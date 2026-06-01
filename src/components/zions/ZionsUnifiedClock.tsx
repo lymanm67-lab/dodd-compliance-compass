@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
-import { Clock, MapPin, Info, CalendarCheck2, X } from "lucide-react";
+import { Clock, MapPin, Info, CalendarCheck2, X, FileDown } from "lucide-react";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { DemoEVVVisit } from "@/components/zions/DemoEVVVisit";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
 import { AddClientDialog } from "@/components/zions/AddClientDialog";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import { getClients, type PortalClient } from "@/lib/zions/portalRoster";
+import { downloadSandataCsv } from "@/lib/zions/sandataExport";
 import {
   getActiveShift,
   clearActiveShift,
@@ -139,7 +142,30 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
                 ? "No clients yet — add your first client to enable EVV clock-in."
                 : `${clients.length} client${clients.length === 1 ? "" : "s"} in your roster`}
             </div>
-            <AddClientDialog onAdded={refreshClients} />
+            <div className="flex items-center gap-2">
+              {clients.length > 0 && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const { count, missing } = downloadSandataCsv(clients);
+                    if (count === 0) {
+                      toast.error("No clients with a Medicaid # to export");
+                      return;
+                    }
+                    toast.success(
+                      `Exported ${count} client${count === 1 ? "" : "s"} to Sandata CSV` +
+                        (missing > 0 ? ` (${missing} skipped — missing Medicaid #)` : "")
+                    );
+                  }}
+                  title="Download Sandata-formatted client roster CSV for upload to the EVV portal"
+                >
+                  <FileDown className="h-4 w-4 mr-1" /> Export to Sandata
+                </Button>
+              )}
+              <AddClientDialog onAdded={refreshClients} />
+            </div>
           </div>
           {clients.length === 0 ? (
             <div className="rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 p-6 text-center">
