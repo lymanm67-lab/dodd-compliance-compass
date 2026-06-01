@@ -236,6 +236,54 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
             </div>
           </details>
 
+          {/* How Export Visits works */}
+          <details className="group rounded-lg border border-violet-200 bg-violet-50 p-3 text-xs text-slate-900">
+            <summary className="cursor-pointer font-semibold text-violet-900 flex items-center justify-between gap-1.5 list-none [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-1.5">
+                <Info className="h-3.5 w-3.5" /> How "Export Visits" works
+              </span>
+              <ChevronDown className="h-4 w-4 transition-transform group-open:hidden" />
+              <ChevronUp className="h-4 w-4 transition-transform hidden group-open:block" />
+            </summary>
+            <div className="mt-2 space-y-2 pl-5">
+              <p>
+                Every time a caregiver taps <strong>Clock In</strong> and <strong>Clock Out</strong>,
+                FocusOS records an EVV visit in your database with GPS coordinates,
+                timestamps, the client, the service code, and the verification method.
+              </p>
+              <ol className="list-decimal list-inside space-y-1">
+                <li>
+                  Click <strong>Export Visits</strong> — we pull your last <strong>1,000
+                  completed visits</strong> (status = completed, with a clock-out time).
+                </li>
+                <li>
+                  Each visit is formatted into a Sandata-compliant row:
+                  <code>VisitID</code>, <code>MedicaidID</code>, <code>ServiceCode</code>,
+                  <code>SchedStart/End</code>, <code>ActualStart/End</code>,
+                  <code>GPS lat/long</code>, <code>VerificationMethod</code>
+                  (GPS / FVV / phone), and <code>CaregiverID</code>.
+                </li>
+                <li>
+                  A CSV file <code>sandata-visits-YYYY-MM-DD.csv</code> downloads to your
+                  device. Visits missing a client Medicaid ID or clock-out time are
+                  skipped and reported in the success toast.
+                </li>
+                <li>
+                  Upload that CSV in the <strong>Sandata EVV portal</strong> under
+                  <em> Visits &gt; Import</em>. Sandata validates each row and flags
+                  any rejections (bad GPS, missing auth, etc.) for you to fix.
+                </li>
+              </ol>
+              <p className="text-slate-700">
+                Run this on your billing cadence (usually weekly) so all clock-in/out
+                events reach Sandata before MCO claims are submitted — EVV-unverified
+                visits get denied.
+              </p>
+            </div>
+          </details>
+
+
+
 
           {clients.length === 0 ? (
             <div className="rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 p-6 text-center">
