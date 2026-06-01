@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock, MapPin, Info, CalendarCheck2, X, FileDown } from "lucide-react";
+import { Clock, MapPin, Info, CalendarCheck2, X, FileDown, ChevronDown, ChevronUp } from "lucide-react";
 import { DemoTimeClock } from "@/components/employee-portal/DemoTimeClock";
 import { DemoEVVVisit } from "@/components/zions/DemoEVVVisit";
 import { EVVClockInOut } from "@/components/evv/EVVClockInOut";
