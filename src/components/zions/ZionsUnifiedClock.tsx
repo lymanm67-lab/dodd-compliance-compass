@@ -7,7 +7,7 @@ import { AddClientDialog } from "@/components/zions/AddClientDialog";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { getClients, type PortalClient } from "@/lib/zions/portalRoster";
-import { downloadSandataCsv } from "@/lib/zions/sandataExport";
+import { downloadSandataCsv, downloadSandataVisitCsv } from "@/lib/zions/sandataExport";
 import {
   getActiveShift,
   clearActiveShift,
