@@ -165,7 +165,30 @@ export function ZionsUnifiedClock({ live }: { live: boolean }) {
                     : "Download Sandata-formatted client roster CSV for upload to the EVV portal"
                 }
               >
-                <FileDown className="h-4 w-4 mr-1" /> Export to Sandata
+                <FileDown className="h-4 w-4 mr-1" /> Export Clients
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={async () => {
+                  const { count, skipped, error } = await downloadSandataVisitCsv();
+                  if (error) {
+                    toast.error(`Visit export failed: ${error}`);
+                    return;
+                  }
+                  if (count === 0) {
+                    toast.error("No completed visits to export (need clock-in + client Medicaid #)");
+                    return;
+                  }
+                  toast.success(
+                    `Exported ${count} visit${count === 1 ? "" : "s"} to Sandata CSV` +
+                      (skipped > 0 ? ` (${skipped} skipped — missing Medicaid #)` : "")
+                  );
+                }}
+                title="Download Sandata-formatted EVV visit CSV (clock-in/out events) for upload to the EVV portal"
+              >
+                <FileDown className="h-4 w-4 mr-1" /> Export Visits
               </Button>
               <AddClientDialog onAdded={refreshClients} />
             </div>
