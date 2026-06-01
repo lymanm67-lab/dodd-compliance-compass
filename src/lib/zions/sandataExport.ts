@@ -139,7 +139,7 @@ function isoToSandataTime(iso?: string | null): string {
 
 interface VisitRow {
   client?: {
-    medicaid_number?: string | null;
+    medicaid_id?: string | null;
     first_name?: string | null;
     last_name?: string | null;
   } | null;
@@ -166,7 +166,7 @@ interface VisitRow {
 function visitToRow(v: VisitRow): string {
   const visitDate = v.actual_clock_in ?? v.scheduled_start ?? "";
   const cells = [
-    v.client?.medicaid_number ?? "",
+    v.client?.medicaid_id ?? "",
     v.client?.first_name ?? "",
     v.client?.last_name ?? "",
     v.caregiver?.employee_id ?? "",
@@ -206,7 +206,7 @@ export async function downloadSandataVisitCsv(): Promise<{
       `service_type, scheduled_start, scheduled_end, actual_clock_in, actual_clock_out,
        clock_in_method, clock_out_method, clock_in_latitude, clock_in_longitude,
        clock_out_latitude, clock_out_longitude, status, visit_notes,
-       client:evv_clients ( medicaid_number, first_name, last_name ),
+       client:evv_clients ( medicaid_id, first_name, last_name ),
        caregiver:evv_caregivers ( employee_id, first_name, last_name )`
     )
     .not("actual_clock_in", "is", null)
@@ -216,7 +216,7 @@ export async function downloadSandataVisitCsv(): Promise<{
   if (error) return { count: 0, skipped: 0, error: error.message };
 
   const rows = (data ?? []) as unknown as VisitRow[];
-  const valid = rows.filter((v) => v.client?.medicaid_number && v.actual_clock_in);
+  const valid = rows.filter((v) => v.client?.medicaid_id && v.actual_clock_in);
   const skipped = rows.length - valid.length;
 
   const csv = buildSandataVisitCsv(valid);
