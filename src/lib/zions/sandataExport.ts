@@ -8,6 +8,7 @@
 // confirm against their current Sandata Provider Welcome Kit before upload.
 
 import type { PortalClient } from "./portalRoster";
+import { supabase } from "@/integrations/supabase/client";
 
 const HEADERS = [
   "ClientMedicaidID",
