@@ -25,7 +25,7 @@ export default function DoddPausePrepPage() {
   const { config } = usePausePrepConfig();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50/40 via-background to-background">
+    <div className="min-h-screen bg-gradient-to-b from-amber-50 via-white to-white text-slate-900 [&_h1]:text-slate-900 [&_h2]:text-slate-900 [&_h3]:text-slate-900 [&_p]:text-slate-700 [&_li]:text-slate-800">
       <Helmet>
         <title>DODD Pause Prep — Get Application-Ready in 6 Months | FocusOS™</title>
         <meta
