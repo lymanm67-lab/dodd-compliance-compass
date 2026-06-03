@@ -8,6 +8,7 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { AspiringLeadForm } from "@/components/pausePrep/AspiringLeadForm";
 import { PauseCountdown } from "@/components/pausePrep/PauseCountdown";
+import { MoratoriumFAQ } from "@/components/pausePrep/MoratoriumFAQ";
 import { usePausePrepConfig } from "@/hooks/usePausePrepConfig";
 import { PAUSE_PREP_PHASES } from "@/config/pausePrep";
 
