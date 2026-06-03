@@ -387,8 +387,9 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
      '/resources/',
      '/demo/',
       '/enterprise-trial',
-      '/agency-trial',
-      '/professional-trial',
+       '/agency-trial',
+       '/professional-trial',
+       '/dodd-pause-prep',
     ];
 
   
