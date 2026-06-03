@@ -502,6 +502,8 @@ function AnimatedRoutes() {
                 <Route path="/demo/scheduler" element={<SchedulerDemoPage />} />
                 <Route path="/demo/billing" element={<BillingDemoPage />} />
                 <Route path="/dodd-changes" element={<DODDChangesPage />} />
+                <Route path="/dodd-pause-prep" element={<DoddPausePrepPage />} />
+                <Route path="/pause-prep" element={<PausePrepHubPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
                 <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
