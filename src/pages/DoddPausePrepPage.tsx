@@ -97,13 +97,8 @@ export default function DoddPausePrepPage() {
             {PAUSE_PREP_PHASES.map((phase, idx) => {
               const Icon = PHASE_ICONS[phase.key];
               return (
-                <motion.div
-                  key={phase.key}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ delay: idx * 0.1 }}
-                >
+                <div key={phase.key}>
+
 
                   <Card className="h-full border-amber-100 bg-white">
                     <CardContent className="p-6">
