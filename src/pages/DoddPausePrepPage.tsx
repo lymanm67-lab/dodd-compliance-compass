@@ -104,7 +104,7 @@ export default function DoddPausePrepPage() {
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
                 >
-                  <Card className="h-full border-amber-100">
+                  <Card className="h-full border-amber-100 bg-white">
                     <CardContent className="p-6">
                       <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4">
                         <Icon className="h-6 w-6 text-white" />
