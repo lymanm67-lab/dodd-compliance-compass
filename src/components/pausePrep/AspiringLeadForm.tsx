@@ -68,7 +68,8 @@ export function AspiringLeadForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4 [&_label]:text-slate-900 [&_input]:!bg-white [&_input]:!text-slate-900 [&_input]:!border-slate-300 [&_button[role=combobox]]:!bg-white [&_button[role=combobox]]:!text-slate-900 [&_button[role=combobox]]:!border-slate-300">
+
       {/* Honeypot */}
       <input
         type="text"
