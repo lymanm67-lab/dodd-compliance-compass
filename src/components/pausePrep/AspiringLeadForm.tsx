@@ -121,9 +121,10 @@ export function AspiringLeadForm({
         {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
         {ctaLabel}
       </Button>
-      <p className="text-xs text-muted-foreground text-center">
+      <p className="text-xs text-slate-500 text-center">
         Free during the DODD pause. No credit card. Unsubscribe any time.
       </p>
+
     </form>
   );
 }
