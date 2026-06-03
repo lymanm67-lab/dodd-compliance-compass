@@ -876,6 +876,96 @@ export type Database = {
         }
         Relationships: []
       }
+      aspiring_provider_progress: {
+        Row: {
+          completed: boolean
+          completed_at: string | null
+          created_at: string
+          id: string
+          notes: string | null
+          phase: string
+          task_key: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          phase: string
+          task_key: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          notes?: string | null
+          phase?: string
+          task_key?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      aspiring_providers: {
+        Row: {
+          converted_to_user_id: string | null
+          county: string | null
+          created_at: string
+          drip_step: number
+          email: string
+          full_name: string
+          id: string
+          last_drip_sent_at: string | null
+          referrer_user_id: string | null
+          service_line: string | null
+          signup_source: string | null
+          unsubscribed: boolean
+          updated_at: string
+          utm_campaign: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          converted_to_user_id?: string | null
+          county?: string | null
+          created_at?: string
+          drip_step?: number
+          email: string
+          full_name: string
+          id?: string
+          last_drip_sent_at?: string | null
+          referrer_user_id?: string | null
+          service_line?: string | null
+          signup_source?: string | null
+          unsubscribed?: boolean
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          converted_to_user_id?: string | null
+          county?: string | null
+          created_at?: string
+          drip_step?: number
+          email?: string
+          full_name?: string
+          id?: string
+          last_drip_sent_at?: string | null
+          referrer_user_id?: string | null
+          service_line?: string | null
+          signup_source?: string | null
+          unsubscribed?: boolean
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
       assessment_results: {
         Row: {
           answers: Json
@@ -8238,6 +8328,30 @@ export type Database = {
         }
         Relationships: []
       }
+      pause_prep_config: {
+        Row: {
+          banner_enabled: boolean
+          banner_message: string | null
+          id: number
+          pause_lift_date: string
+          updated_at: string
+        }
+        Insert: {
+          banner_enabled?: boolean
+          banner_message?: string | null
+          id?: number
+          pause_lift_date?: string
+          updated_at?: string
+        }
+        Update: {
+          banner_enabled?: boolean
+          banner_message?: string | null
+          id?: number
+          pause_lift_date?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payroll_connections: {
         Row: {
           access_token: string | null
@@ -12522,7 +12636,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "aspiring_provider"
       connection_status: "pending" | "accepted" | "declined"
       content_card_status: "draft" | "approved" | "archived"
       content_card_type:
@@ -12705,7 +12819,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "aspiring_provider"],
       connection_status: ["pending", "accepted", "declined"],
       content_card_status: ["draft", "approved", "archived"],
       content_card_type: [

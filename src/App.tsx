@@ -17,6 +17,7 @@ import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
 import { BackToCoachBanner } from "@/components/coaching/BackToCoachBanner";
+import { PausePrepBanner } from "@/components/pausePrep/PausePrepBanner";
 import CommandCenterRedirect from "@/components/CommandCenterRedirect";
 const FloGlobalCoach = lazy(() => import("@/components/FloGlobalCoach").then(m => ({ default: m.FloGlobalCoach })));
 const FloatingRefocusButton = lazy(() => import("@/components/FloatingRefocusButton").then(m => ({ default: m.FloatingRefocusButton })));
@@ -182,6 +183,8 @@ const PollJoinPage = lazy(() => import("./pages/PollJoinPage"));
 const PollVotePage = lazy(() => import("./pages/PollVotePage"));
 const JoinPageSharePage = lazy(() => import("./pages/JoinPageSharePage"));
 const DODDChangesPage = lazy(() => import("./pages/DODDChangesPage"));
+const DoddPausePrepPage = lazy(() => import("./pages/DoddPausePrepPage"));
+const PausePrepHubPage = lazy(() => import("./pages/PausePrepHubPage"));
 const AgencyStartupPage = lazy(() => import("./pages/AgencyStartupPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const SustainingAgencyPage = lazy(() => import("./pages/SustainingAgencyPage"));
@@ -385,8 +388,9 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
      '/resources/',
      '/demo/',
       '/enterprise-trial',
-      '/agency-trial',
-      '/professional-trial',
+       '/agency-trial',
+       '/professional-trial',
+       '/dodd-pause-prep',
     ];
 
   
@@ -402,6 +406,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   
   return (
     <AppLayout>
+      <PausePrepBanner />
       <TrialBanner />
       <BackToCoachBanner />
       {children}
@@ -500,6 +505,8 @@ function AnimatedRoutes() {
                 <Route path="/demo/scheduler" element={<SchedulerDemoPage />} />
                 <Route path="/demo/billing" element={<BillingDemoPage />} />
                 <Route path="/dodd-changes" element={<DODDChangesPage />} />
+                <Route path="/dodd-pause-prep" element={<DoddPausePrepPage />} />
+                <Route path="/pause-prep" element={<PausePrepHubPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
                 <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
