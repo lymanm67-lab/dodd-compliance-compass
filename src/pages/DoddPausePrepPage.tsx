@@ -64,7 +64,7 @@ export default function DoddPausePrepPage() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-            <Card className="shadow-xl border-amber-200/60">
+            <Card className="shadow-xl border-amber-200/60 bg-white">
               <CardContent className="p-6 md:p-8">
                 {config && (
                   <div className="mb-6">
