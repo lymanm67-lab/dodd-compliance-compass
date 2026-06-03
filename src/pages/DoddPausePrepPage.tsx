@@ -118,7 +118,8 @@ export default function DoddPausePrepPage() {
                       </ul>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
+
               );
             })}
           </div>
