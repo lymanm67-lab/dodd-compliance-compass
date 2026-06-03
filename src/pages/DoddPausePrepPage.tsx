@@ -101,9 +101,10 @@ export default function DoddPausePrepPage() {
                   key={phase.key}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ delay: idx * 0.1 }}
                 >
+
                   <Card className="h-full border-amber-100 bg-white">
                     <CardContent className="p-6">
                       <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center mb-4">
