@@ -182,6 +182,8 @@ const PollJoinPage = lazy(() => import("./pages/PollJoinPage"));
 const PollVotePage = lazy(() => import("./pages/PollVotePage"));
 const JoinPageSharePage = lazy(() => import("./pages/JoinPageSharePage"));
 const DODDChangesPage = lazy(() => import("./pages/DODDChangesPage"));
+const DoddPausePrepPage = lazy(() => import("./pages/DoddPausePrepPage"));
+const PausePrepHubPage = lazy(() => import("./pages/PausePrepHubPage"));
 const AgencyStartupPage = lazy(() => import("./pages/AgencyStartupPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const SustainingAgencyPage = lazy(() => import("./pages/SustainingAgencyPage"));
