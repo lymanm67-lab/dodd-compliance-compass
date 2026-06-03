@@ -406,6 +406,7 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
   
   return (
     <AppLayout>
+      <PausePrepBanner />
       <TrialBanner />
       <BackToCoachBanner />
       {children}
