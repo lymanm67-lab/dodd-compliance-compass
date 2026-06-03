@@ -17,6 +17,7 @@ import { UpgradePromptProvider } from "@/components/UpgradePromptDialog";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 import { AppLayout } from "@/components/AppLayout";
 import { BackToCoachBanner } from "@/components/coaching/BackToCoachBanner";
+import { PausePrepBanner } from "@/components/pausePrep/PausePrepBanner";
 import CommandCenterRedirect from "@/components/CommandCenterRedirect";
 const FloGlobalCoach = lazy(() => import("@/components/FloGlobalCoach").then(m => ({ default: m.FloGlobalCoach })));
 const FloatingRefocusButton = lazy(() => import("@/components/FloatingRefocusButton").then(m => ({ default: m.FloatingRefocusButton })));
