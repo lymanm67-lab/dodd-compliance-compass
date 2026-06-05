@@ -644,7 +644,53 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* FAQ — top 5, redesigned */}
+      <section className="py-16 bg-gradient-to-b from-slate-950 via-slate-900/80 to-slate-950 border-y border-teal-500/20">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <HelpCircle className="h-3.5 w-3.5" /> Top 5 questions
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Before You Register</h2>
+            <p className="mt-3 text-slate-300">The five things providers ask us most.</p>
+          </div>
+
+          <div className="space-y-3">
+            {ALL_FAQS.slice(0, 5).map((f, i) => (
+              <Accordion key={i} type="single" collapsible>
+                <AccordionItem
+                  value={`faq-${i}`}
+                  className="rounded-xl border border-teal-500/20 bg-slate-900/70 px-5 hover:border-teal-400/50 transition-colors data-[state=open]:border-teal-400/60 data-[state=open]:bg-slate-900"
+                >
+                  <AccordionTrigger className="text-left text-slate-100 hover:no-underline hover:text-teal-200 py-4 [&[data-state=open]]:text-teal-200">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-semibold">{f.q}</span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-slate-300 leading-relaxed pl-10 pb-5">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-sm text-slate-400 mb-3">Still have a question?</p>
+            <Button asChild variant="outline" className="border-teal-400 text-teal-200 hover:bg-slate-800 hover:text-teal-100">
+              <Link to={WEBINAR_SERIES.bookCallUrl}>
+                <Phone className="h-4 w-4 mr-2" /> Book a Readiness Call
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* FINAL CTA */}
+
       <section className="py-16">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <BookOpen className="h-10 w-10 text-teal-400 mx-auto mb-4" />
