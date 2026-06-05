@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { WebinarRegistrationForm } from "@/components/pauseWebinar/WebinarRegistrationForm";
 import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
 import { PromoVideoPlayer } from "@/components/pauseWebinar/PromoVideoPlayer";
+import lymanPhoto from "@/assets/lyman-montgomery.png.asset.json";
 import {
   WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES, MASTERCLASS_OFFER,
 } from "@/config/pauseWebinar";
@@ -124,8 +125,13 @@ export default function WebinarPauseReadinessPage() {
                   Your Presenter
                 </div>
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="h-16 w-16 rounded-full bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center text-2xl font-black text-slate-950 shrink-0">
-                    LM
+                  <div className="h-20 w-20 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0">
+                    <img
+                      src={lymanPhoto.url}
+                      alt="Dr. Lyman Montgomery"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-slate-100">{WEBINAR_SERIES.presenter.name}</h3>
