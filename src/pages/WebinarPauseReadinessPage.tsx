@@ -97,38 +97,40 @@ export default function WebinarPauseReadinessPage() {
             </p>
           </motion.div>
 
-          {/* Inline register card */}
+          {/* Hero right: promo video + register card */}
           <motion.div
-            id="register"
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
+            className="space-y-6"
           >
-            <Card className="bg-slate-900/80 shadow-xl border-teal-500/20 backdrop-blur">
-              <CardContent className="p-6">
-                <h2 className="text-2xl font-bold text-slate-100 mb-1">Save your seat</h2>
-                <p className="text-sm text-slate-400 mb-4">Free 90-minute webinar. Replay included. 3-Day Masterclass offer for attendees.</p>
-                <WebinarRegistrationForm />
-              </CardContent>
-            </Card>
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+                <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
+              </div>
+              <PromoVideoPlayer />
+              <p className="mt-2 text-xs text-slate-500">
+                Narration plays via your browser. Click the speaker icon to mute.
+              </p>
+            </div>
+
+            <div id="register">
+              <Card className="bg-slate-900/80 shadow-xl border-teal-500/20 backdrop-blur">
+                <CardContent className="p-6">
+                  <h2 className="text-2xl font-bold text-slate-100 mb-1">Save your seat</h2>
+                  <p className="text-sm text-slate-400 mb-4">Free 90-minute webinar. Replay included. 3-Day Masterclass offer for attendees.</p>
+                  <WebinarRegistrationForm />
+                </CardContent>
+              </Card>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* PROMO VIDEO + PRESENTER */}
+      {/* PRESENTER */}
       <section className="py-12 md:py-16 bg-slate-950/60 border-y border-slate-800">
-        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-5 gap-8 items-center">
-          <div className="lg:col-span-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
-              <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100 mb-5">
-              See what the webinar covers
-            </h2>
-            <PromoVideoPlayer />
-            <p className="mt-3 text-xs text-slate-500">
-              Narration plays via your browser. Click the speaker icon to mute.
-            </p>
-          </div>
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="lg:col-span-2">
+
 
           {/* Presenter */}
           <div className="lg:col-span-2">
