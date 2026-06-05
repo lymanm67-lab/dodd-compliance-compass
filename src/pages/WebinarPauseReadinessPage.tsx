@@ -160,80 +160,6 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
-      {/* OUTCOMES */}
-      <section className="py-12 md:py-14">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
-              <Target className="h-3.5 w-3.5" /> What you walk away with
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">By the End of 90 Minutes You Will…</h2>
-          </div>
-          <Card className="bg-slate-900/70 border-teal-500/20">
-            <CardContent className="p-6 md:p-8">
-              <ul className="grid sm:grid-cols-2 gap-3">
-                {OUTCOMES.map((o, i) => (
-                  <li key={i} className="flex gap-2 text-sm text-slate-200">
-                    <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
-                    <span>{o}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* PROBLEM */}
-      <section className="bg-slate-950/60 py-14 border-y border-slate-800">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">The Provider Pause Has Created Confusion</h2>
-            <p className="mt-3 text-slate-300 max-w-2xl mx-auto">
-              Many providers are unsure what the pause means, whether they can still operate, how to prepare, and what steps they should take now.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {PAIN_POINTS.map((p, i) => (
-              <Card key={i} className="bg-slate-900/60 border-slate-800">
-                <CardContent className="p-5 flex gap-3">
-                  <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
-                  <p className="text-sm text-slate-200">{p}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* OPPORTUNITY */}
-      <section className="py-14">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">This Is Not Just a Pause. It Is a Preparation Window.</h2>
-            <p className="mt-3 text-slate-300 max-w-3xl mx-auto">
-              The providers who use this time wisely can come out stronger, more organized, and better prepared. FocusOS will help you turn confusion into a clear action plan.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            {OPPORTUNITY_PILLARS.map((p, i) => {
-              const Icon = [Building2, ShieldCheck, TrendingUp][i];
-              return (
-                <Card key={p.title} className="bg-slate-900/60 border-slate-800">
-                  <CardContent className="p-6">
-                    <div className="h-10 w-10 rounded-lg bg-teal-500/15 text-teal-300 flex items-center justify-center mb-3">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-100 mb-1">{p.title}</h3>
-                    <p className="text-sm text-slate-300">{p.body}</p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* LEGISLATION ALERT */}
       <section className="py-14 bg-gradient-to-br from-amber-950/30 via-slate-950/60 to-slate-900 border-y border-amber-500/30">
         <div className="max-w-5xl mx-auto px-4">
@@ -295,15 +221,92 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
-      {/* WHAT WE WILL COVER */}
-      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
-        <div className="max-w-4xl mx-auto px-4">
+      {/* PROBLEM */}
+      <section className="bg-slate-950/60 py-14 border-y border-slate-800">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">The Provider Pause Has Created Confusion</h2>
+            <p className="mt-3 text-slate-300 max-w-2xl mx-auto">
+              Many providers are unsure what the pause means, whether they can still operate, how to prepare, and what steps they should take now.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {PAIN_POINTS.map((p, i) => (
+              <Card key={i} className="bg-slate-900/60 border-slate-800">
+                <CardContent className="p-5 flex gap-3">
+                  <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+                  <p className="text-sm text-slate-200">{p}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OPPORTUNITY */}
+      <section className="py-14">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">This Is Not Just a Pause. It Is a Preparation Window.</h2>
+            <p className="mt-3 text-slate-300 max-w-3xl mx-auto">
+              The providers who use this time wisely can come out stronger, more organized, and better prepared. FocusOS will help you turn confusion into a clear action plan.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            {OPPORTUNITY_PILLARS.map((p, i) => {
+              const Icon = [Building2, ShieldCheck, TrendingUp][i];
+              return (
+                <Card key={p.title} className="bg-slate-900/60 border-slate-800">
+                  <CardContent className="p-6">
+                    <div className="h-10 w-10 rounded-lg bg-teal-500/15 text-teal-300 flex items-center justify-center mb-3">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-100 mb-1">{p.title}</h3>
+                    <p className="text-sm text-slate-300">{p.body}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* OUTCOMES */}
+      <section className="py-12 md:py-14 bg-slate-950/60 border-y border-slate-800">
+        <div className="max-w-5xl mx-auto px-4">
           <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">What We Will Cover in the Webinar</h2>
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Target className="h-3.5 w-3.5" /> What you walk away with
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">By the End of 90 Minutes You Will…</h2>
           </div>
           <Card className="bg-slate-900/70 border-teal-500/20">
             <CardContent className="p-6 md:p-8">
               <ul className="grid sm:grid-cols-2 gap-3">
+                {OUTCOMES.map((o, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-slate-200">
+                    <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+                    <span>{o}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* MODULES (agenda + topics merged) */}
+      <section className="py-14">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">What You Will Learn in 90 Minutes</h2>
+            <p className="mt-3 text-slate-300">Five focused segments designed to move you from confusion to clarity.</p>
+          </div>
+
+          <Card className="bg-slate-900/70 border-teal-500/20 mb-6">
+            <CardContent className="p-6 md:p-7">
+              <div className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-3">Topics covered</div>
+              <ul className="grid sm:grid-cols-2 gap-2.5">
                 {WEBINAR_COVERAGE.map((item) => (
                   <li key={item} className="flex gap-2 text-sm text-slate-200">
                     <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
@@ -313,48 +316,7 @@ export default function WebinarPauseReadinessPage() {
               </ul>
             </CardContent>
           </Card>
-        </div>
-      </section>
 
-      {/* BONUS SESSION */}
-      <section className="py-14">
-        <div className="max-w-4xl mx-auto px-4">
-          <Card className="bg-gradient-to-br from-teal-900/40 via-slate-900 to-amber-900/30 border-amber-400/40">
-            <CardContent className="p-6 md:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">
-                <Sparkles className="h-3.5 w-3.5" /> Bonus session included
-              </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-slate-100">{BONUS_SESSION.title}</h3>
-              <p className="mt-3 text-slate-200 leading-relaxed">{BONUS_SESSION.description}</p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* URGENCY BLOCK */}
-      <section className="py-12 bg-teal-500/5 border-y border-teal-500/20">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-slate-100">{URGENCY_BLOCK.headline}</h2>
-          <p className="mt-3 text-slate-200 leading-relaxed">{URGENCY_BLOCK.body}</p>
-          <div className="mt-6 flex flex-wrap gap-3 justify-center">
-            <Button size="lg" asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
-              <a href="#register">Register Now — Free</a>
-            </Button>
-            <Button size="lg" variant="outline" asChild className="border-teal-400 text-teal-200 hover:bg-slate-800 hover:text-teal-100">
-              <Link to={WEBINAR_SERIES.bookCallUrl}><Phone className="h-4 w-4 mr-2" /> Book a Provider Pause Readiness Call</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-
-      {/* MODULES */}
-      <section className="py-14">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">What You Will Learn in 90 Minutes</h2>
-            <p className="mt-3 text-slate-300">Five focused segments packed into one live webinar — designed to move you from confusion to clarity.</p>
-          </div>
           <div className="space-y-4">
             {WEBINAR_MODULES.map((m) => (
               <Card key={m.n} className="bg-slate-900/60 border-slate-800">
@@ -373,8 +335,23 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* BONUS SESSION */}
+      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
+        <div className="max-w-4xl mx-auto px-4">
+          <Card className="bg-gradient-to-br from-teal-900/40 via-slate-900 to-amber-900/30 border-amber-400/40">
+            <CardContent className="p-6 md:p-8">
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">
+                <Sparkles className="h-3.5 w-3.5" /> Bonus session included
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-slate-100">{BONUS_SESSION.title}</h3>
+              <p className="mt-3 text-slate-200 leading-relaxed">{BONUS_SESSION.description}</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* PRESENTER */}
-      <section className="py-12 md:py-16 bg-slate-950/60 border-y border-slate-800">
+      <section className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4">
           <Card className="bg-slate-900/80 border-teal-500/20">
             <CardContent className="p-6 md:p-8">
@@ -438,37 +415,8 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
-      {/* TOOLS */}
-      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
-              <Zap className="h-3.5 w-3.5" /> Included with your 15-day free trial
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Built-In Readiness Tools</h2>
-            <p className="mt-3 text-slate-300 max-w-2xl mx-auto">Every registrant gets access to FocusOS readiness tools to put what you learn into action.</p>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-5">
-            {TOOL_CARDS.map((t) => (
-              <Card key={t.title} className="bg-slate-900/60 border-slate-800 hover:border-teal-500/40 transition-colors">
-                <CardContent className="p-6">
-                  <div className="h-12 w-12 rounded-lg bg-teal-500/15 text-teal-300 flex items-center justify-center mb-3">
-                    <t.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-100">{t.title}</h3>
-                  <p className="text-sm text-slate-300 mt-2">{t.body}</p>
-                  <Button asChild variant="link" className="px-0 mt-2 text-teal-300 hover:text-teal-200">
-                    <Link to={t.to}>Open tool <ArrowRight className="h-4 w-4 ml-1" /></Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* TESTIMONIALS */}
-      <section className="py-14">
+      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
@@ -502,6 +450,35 @@ export default function WebinarPauseReadinessPage() {
         <div className="max-w-4xl mx-auto px-4 text-center">
           <Sparkles className="h-6 w-6 text-teal-400 mx-auto mb-3" />
           <p className="text-xl md:text-2xl font-medium">"{COPY_BLOCKS[0]}"</p>
+        </div>
+      </section>
+
+      {/* TOOLS */}
+      <section className="py-14">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Zap className="h-3.5 w-3.5" /> Included with your 15-day free trial
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Built-In Readiness Tools</h2>
+            <p className="mt-3 text-slate-300 max-w-2xl mx-auto">Every registrant gets access to FocusOS readiness tools to put what you learn into action.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {TOOL_CARDS.map((t) => (
+              <Card key={t.title} className="bg-slate-900/60 border-slate-800 hover:border-teal-500/40 transition-colors">
+                <CardContent className="p-6">
+                  <div className="h-12 w-12 rounded-lg bg-teal-500/15 text-teal-300 flex items-center justify-center mb-3">
+                    <t.icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-100">{t.title}</h3>
+                  <p className="text-sm text-slate-300 mt-2">{t.body}</p>
+                  <Button asChild variant="link" className="px-0 mt-2 text-teal-300 hover:text-teal-200">
+                    <Link to={t.to}>Open tool <ArrowRight className="h-4 w-4 ml-1" /></Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -545,6 +522,22 @@ export default function WebinarPauseReadinessPage() {
                 </ul>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* URGENCY BLOCK */}
+      <section className="py-12 bg-teal-500/5 border-y border-teal-500/20">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-100">{URGENCY_BLOCK.headline}</h2>
+          <p className="mt-3 text-slate-200 leading-relaxed">{URGENCY_BLOCK.body}</p>
+          <div className="mt-6 flex flex-wrap gap-3 justify-center">
+            <Button size="lg" asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
+              <a href="#register">Register Now — Free</a>
+            </Button>
+            <Button size="lg" variant="outline" asChild className="border-teal-400 text-teal-200 hover:bg-slate-800 hover:text-teal-100">
+              <Link to={WEBINAR_SERIES.bookCallUrl}><Phone className="h-4 w-4 mr-2" /> Book a Provider Pause Readiness Call</Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -625,26 +618,6 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
-        <div className="max-w-3xl mx-auto px-4">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
-              <HelpCircle className="h-3.5 w-3.5" /> Common questions
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Frequently Asked Questions</h2>
-          </div>
-          <Accordion type="single" collapsible className="w-full">
-            {ALL_FAQS.map((f, i) => (
-              <AccordionItem key={i} value={`faq-${i}`} className="border-slate-800">
-                <AccordionTrigger className="text-left text-slate-100 hover:text-teal-200">{f.q}</AccordionTrigger>
-                <AccordionContent className="text-slate-300 leading-relaxed">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
-
       {/* REGISTRATION FORM */}
       <section id="register" className="py-16 bg-slate-950 border-y border-teal-500/20 scroll-mt-20">
         <div className="max-w-3xl mx-auto px-4">
@@ -671,7 +644,53 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* FAQ — top 5, redesigned */}
+      <section className="py-16 bg-gradient-to-b from-slate-950 via-slate-900/80 to-slate-950 border-y border-teal-500/20">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <HelpCircle className="h-3.5 w-3.5" /> Top 5 questions
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Before You Register</h2>
+            <p className="mt-3 text-slate-300">The five things providers ask us most.</p>
+          </div>
+
+          <div className="space-y-3">
+            {ALL_FAQS.slice(0, 5).map((f, i) => (
+              <Accordion key={i} type="single" collapsible>
+                <AccordionItem
+                  value={`faq-${i}`}
+                  className="rounded-xl border border-teal-500/20 bg-slate-900/70 px-5 hover:border-teal-400/50 transition-colors data-[state=open]:border-teal-400/60 data-[state=open]:bg-slate-900"
+                >
+                  <AccordionTrigger className="text-left text-slate-100 hover:no-underline hover:text-teal-200 py-4 [&[data-state=open]]:text-teal-200">
+                    <div className="flex items-start gap-3 min-w-0">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-500/20 text-teal-300 text-xs font-bold">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-semibold">{f.q}</span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-slate-300 leading-relaxed pl-10 pb-5">
+                    {f.a}
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <p className="text-sm text-slate-400 mb-3">Still have a question?</p>
+            <Button asChild variant="outline" className="border-teal-400 text-teal-200 hover:bg-slate-800 hover:text-teal-100">
+              <Link to={WEBINAR_SERIES.bookCallUrl}>
+                <Phone className="h-4 w-4 mr-2" /> Book a Readiness Call
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* FINAL CTA */}
+
       <section className="py-16">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <BookOpen className="h-10 w-10 text-teal-400 mx-auto mb-4" />
