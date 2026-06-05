@@ -4,16 +4,21 @@ import { Link } from "react-router-dom";
 import {
   Calendar, ShieldCheck, ClipboardList, BarChart3, Sparkles,
   ArrowRight, CheckCircle2, AlertTriangle, Building2, BookOpen,
-  TrendingUp, FolderLock, Target, Phone, Clock, User,
+  TrendingUp, FolderLock, Target, Phone, Clock, User, Users,
+  Award, Linkedin, XCircle, Gift, Star, HelpCircle, Zap,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { WebinarRegistrationForm } from "@/components/pauseWebinar/WebinarRegistrationForm";
 import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
 import { PromoVideoPlayer } from "@/components/pauseWebinar/PromoVideoPlayer";
+import { CountdownTimer } from "@/components/pauseWebinar/CountdownTimer";
+import { StickyRegisterBar } from "@/components/pauseWebinar/StickyRegisterBar";
 import lymanPhoto from "@/assets/lyman-montgomery.png.asset.json";
 import {
   WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES, MASTERCLASS_OFFER,
+  FREE_TRIAL_OFFER, TRUST_STATS, OUTCOMES, WHO_FOR, TESTIMONIALS, FAQS, MASTERCLASS_BONUSES,
 } from "@/config/pauseWebinar";
 
 const TOOL_CARDS = [
@@ -33,22 +38,25 @@ const COPY_BLOCKS = [
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: WEBINAR_MODULES.map((m) => ({
+  mainEntity: FAQS.map((f) => ({
     "@type": "Question",
-    name: `Session ${m.n}: ${m.title}`,
-    acceptedAnswer: { "@type": "Answer", text: m.description },
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 };
 
+const seatsClaimed = WEBINAR_SERIES.seatsClaimedBase;
+const seatsLeft = Math.max(0, WEBINAR_SERIES.seatCap - seatsClaimed);
+
 export default function WebinarPauseReadinessPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-slate-100">
+    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-slate-100 pb-20">
       <Helmet>
         <title>DODD Provider Pause Readiness Webinar (90 Min) | FocusOS</title>
-        <meta name="description" content="Prepare for the DODD Provider Pause with compliance readiness tools, documentation checklists, provider education, and business preparation support from FocusOS." />
+        <meta name="description" content="Free 90-min DODD Provider Pause webinar June 23. Get a 15-day FocusOS Compliance App trial, readiness checklist, and 90-day action plan." />
         <link rel="canonical" href="https://focusosapp.com/webinars/dodd-pause-readiness" />
         <meta property="og:title" content="DODD Provider Pause Readiness 90-Minute Webinar" />
-        <meta property="og:description" content="Use the pause to prepare, protect, and position your provider business." />
+        <meta property="og:description" content="Use the pause to prepare, protect, and position your provider business. Includes 15-day FocusOS trial." />
         <meta property="og:url" content="https://focusosapp.com/webinars/dodd-pause-readiness" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
@@ -70,6 +78,20 @@ export default function WebinarPauseReadinessPage() {
             <p className="mt-3 text-lg md:text-xl text-teal-200">
               {WEBINAR_SERIES.subtitle}
             </p>
+
+            {/* Outcomes block */}
+            <div className="mt-5 rounded-xl bg-slate-900/70 border border-teal-500/20 p-4">
+              <div className="text-xs uppercase tracking-widest text-teal-300 font-bold mb-2">By the end of 90 minutes you will</div>
+              <ul className="space-y-1.5">
+                {OUTCOMES.map((o, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-slate-200">
+                    <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+                    <span>{o}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
               <span className="inline-flex items-center gap-2 rounded-lg bg-slate-800/80 border border-teal-500/30 px-3 py-1.5 text-teal-100 font-semibold">
                 <Calendar className="h-4 w-4 text-teal-300" /> {WEBINAR_SERIES.date}
@@ -77,21 +99,30 @@ export default function WebinarPauseReadinessPage() {
               <span className="inline-flex items-center gap-2 rounded-lg bg-slate-800/80 border border-teal-500/30 px-3 py-1.5 text-teal-100 font-semibold">
                 <Clock className="h-4 w-4 text-teal-300" /> {WEBINAR_SERIES.time}
               </span>
-              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-800/80 border border-teal-500/30 px-3 py-1.5 text-teal-100 font-semibold">
-                <User className="h-4 w-4 text-teal-300" /> {WEBINAR_SERIES.presenter.name}
+              <span className="inline-flex items-center gap-2 rounded-lg bg-amber-500/15 border border-amber-400/40 px-3 py-1.5 text-amber-200 font-semibold">
+                <Users className="h-4 w-4" /> Only {seatsLeft} of {WEBINAR_SERIES.seatCap} seats left
               </span>
             </div>
-            <p className="mt-4 text-base text-slate-300">
-              The pause may delay applications, but it should not delay preparation. Learn how to protect your provider business, organize your compliance files, and prepare for what comes next.
-            </p>
+
             <div className="mt-6 flex flex-wrap gap-3">
               <Button size="lg" asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
-                <a href="#register"><Calendar className="h-4 w-4 mr-2" /> Register Now</a>
+                <a href="#register"><Calendar className="h-4 w-4 mr-2" /> Register Now — Free</a>
               </Button>
               <Button size="lg" variant="outline" asChild className="border-teal-400 text-teal-200 hover:bg-slate-800 hover:text-teal-100">
                 <Link to={WEBINAR_SERIES.bookCallUrl}><Phone className="h-4 w-4 mr-2" /> Book a Readiness Call</Link>
               </Button>
             </div>
+
+            {/* Trust strip */}
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {TRUST_STATS.map((s) => (
+                <div key={s.label} className="rounded-lg bg-slate-900/60 border border-slate-800 p-2 text-center">
+                  <div className="text-lg font-extrabold text-teal-300">{s.value}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-slate-400 leading-tight">{s.label}</div>
+                </div>
+              ))}
+            </div>
+
             <p className="mt-5 text-sm text-slate-400 inline-flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-teal-400" />
               Hosted by Focused Driven Compliance, LLC
@@ -104,62 +135,106 @@ export default function WebinarPauseReadinessPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-col h-full min-h-[420px]"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3 self-start">
-              <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
+            <div className="flex items-center justify-between mb-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300">
+                <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
+              </div>
             </div>
             <div className="flex-1 min-h-0">
               <PromoVideoPlayer fill />
             </div>
-            <p className="mt-2 text-xs text-slate-500">
-              Narration plays via your browser. Click the speaker icon to mute.
-            </p>
+
+            {/* Countdown */}
+            <div className="mt-4 rounded-xl bg-slate-900/70 border border-teal-500/20 p-3">
+              <div className="text-xs uppercase tracking-widest text-teal-300 font-bold mb-2 text-center">Webinar starts in</div>
+              <CountdownTimer targetIso={WEBINAR_SERIES.startsAtIso} className="justify-center" />
+            </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* FREE TRIAL BANNER */}
+      <section className="bg-gradient-to-r from-teal-500/15 via-teal-500/10 to-teal-500/15 border-y border-teal-500/30 py-6">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-4 md:gap-6">
+          <div className="h-12 w-12 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">
+            <Gift className="h-6 w-6" />
+          </div>
+          <div className="flex-1 text-center md:text-left">
+            <h3 className="text-lg md:text-xl font-bold text-slate-100">
+              Every attendee gets a {FREE_TRIAL_OFFER.days}-day free trial of the {FREE_TRIAL_OFFER.product}
+            </h3>
+            <p className="text-sm text-slate-300 mt-1">
+              No credit card required. Full access to readiness tools, file vault, mock audits, and compliance monitoring.
+            </p>
+          </div>
+          <Button asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold whitespace-nowrap">
+            <a href="#register">Claim Free Trial</a>
+          </Button>
         </div>
       </section>
 
       {/* PRESENTER */}
       <section className="py-12 md:py-16 bg-slate-950/60 border-y border-slate-800">
-        <div className="max-w-3xl mx-auto px-4">
-          <div>
+        <div className="max-w-4xl mx-auto px-4">
+          <Card className="bg-slate-900/80 border-teal-500/20">
+            <CardContent className="p-6 md:p-8">
+              <div className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-4">
+                Your Presenter
+              </div>
+              <div className="flex flex-col sm:flex-row items-start gap-6 mb-4">
+                <div className="h-32 w-32 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0 mx-auto sm:mx-0">
+                  <img
+                    src={lymanPhoto.url}
+                    alt="Dr. Lyman Montgomery"
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-bold text-slate-100">{WEBINAR_SERIES.presenter.name}</h3>
+                  <p className="text-sm text-teal-200 mt-1">{WEBINAR_SERIES.presenter.title}</p>
+                  <p className="text-base text-slate-200 mt-3 font-medium italic">
+                    "{WEBINAR_SERIES.presenter.headline}"
+                  </p>
+                  <a
+                    href={WEBINAR_SERIES.presenter.linkedInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm text-teal-300 hover:text-teal-200"
+                  >
+                    <Linkedin className="h-4 w-4" /> Connect on LinkedIn
+                  </a>
+                </div>
+              </div>
 
-            <Card className="bg-slate-900/80 border-teal-500/20">
-              <CardContent className="p-6">
-                <div className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-3">
-                  Your Presenter
+              {/* Credentials grid */}
+              <div className="grid sm:grid-cols-2 gap-2 mb-5">
+                {WEBINAR_SERIES.presenter.credentials.map((c) => (
+                  <div key={c} className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2">
+                    <Award className="h-4 w-4 text-teal-400 shrink-0" />
+                    <span className="text-sm text-slate-200">{c}</span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-sm text-slate-300 leading-relaxed">
+                {WEBINAR_SERIES.presenter.bio}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm">
+                <div className="flex items-center gap-2 text-slate-200">
+                  <Calendar className="h-4 w-4 text-teal-400" />
+                  <span className="font-semibold">{WEBINAR_SERIES.date}</span>
                 </div>
-                <div className="flex items-center gap-5 mb-4">
-                  <div className="h-28 w-28 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0">
-                    <img
-                      src={lymanPhoto.url}
-                      alt="Dr. Lyman Montgomery"
-                      className="h-full w-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-slate-100">{WEBINAR_SERIES.presenter.name}</h3>
-                    <p className="text-sm text-teal-200">{WEBINAR_SERIES.presenter.title}</p>
-                  </div>
+                <div className="flex items-center gap-2 text-slate-200">
+                  <Clock className="h-4 w-4 text-teal-400" />
+                  <span className="font-semibold">{WEBINAR_SERIES.time}</span>
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  {WEBINAR_SERIES.presenter.bio}
-                </p>
-                <div className="mt-5 space-y-2 text-sm">
-                  <div className="flex items-center gap-2 text-slate-200">
-                    <Calendar className="h-4 w-4 text-teal-400" />
-                    <span className="font-semibold">{WEBINAR_SERIES.date}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-slate-200">
-                    <Clock className="h-4 w-4 text-teal-400" />
-                    <span className="font-semibold">{WEBINAR_SERIES.time}</span>
-                  </div>
-                </div>
-                <Button asChild className="w-full mt-5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
-                  <a href="#register">Save My Seat</a>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+              </div>
+              <Button asChild className="w-full sm:w-auto mt-5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
+                <a href="#register">Save My Seat</a>
+              </Button>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
@@ -213,6 +288,80 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* WHO IT'S FOR */}
+      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Is This Webinar Right for You?</h2>
+            <p className="mt-3 text-slate-300">Be honest — we built this for a specific kind of provider.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-5">
+            <Card className="bg-slate-900/70 border-teal-500/30">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <CheckCircle2 className="h-6 w-6 text-teal-400" />
+                  <h3 className="text-xl font-bold text-slate-100">This is for you if…</h3>
+                </div>
+                <ul className="space-y-2.5">
+                  {WHO_FOR.forYou.map((x) => (
+                    <li key={x} className="flex gap-2 text-sm text-slate-200">
+                      <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+            <Card className="bg-slate-900/70 border-slate-700">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <XCircle className="h-6 w-6 text-rose-400" />
+                  <h3 className="text-xl font-bold text-slate-100">This is not for you if…</h3>
+                </div>
+                <ul className="space-y-2.5">
+                  {WHO_FOR.notForYou.map((x) => (
+                    <li key={x} className="flex gap-2 text-sm text-slate-300">
+                      <XCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="py-14">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Star className="h-3.5 w-3.5" /> What providers are saying
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Trusted by Ohio DODD Providers</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            {TESTIMONIALS.map((t, i) => (
+              <Card key={i} className="bg-slate-900/70 border-slate-800">
+                <CardContent className="p-6">
+                  <div className="flex gap-0.5 mb-3">
+                    {[...Array(5)].map((_, j) => (
+                      <Star key={j} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-slate-200 leading-relaxed">"{t.quote}"</p>
+                  <div className="mt-4 pt-4 border-t border-slate-800">
+                    <div className="font-bold text-slate-100 text-sm">{t.name}</div>
+                    <div className="text-xs text-teal-300">{t.role}</div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PULL QUOTE */}
       <section className="bg-slate-950 text-slate-100 py-10 border-y border-slate-800">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -250,6 +399,9 @@ export default function WebinarPauseReadinessPage() {
       <section className="py-14 bg-slate-950/60 border-y border-slate-800">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Zap className="h-3.5 w-3.5" /> Included with your 15-day free trial
+            </div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Built-In Readiness Tools</h2>
             <p className="mt-3 text-slate-300 max-w-2xl mx-auto">Every registrant gets access to FocusOS readiness tools to put what you learn into action.</p>
           </div>
@@ -295,7 +447,7 @@ export default function WebinarPauseReadinessPage() {
             <p className="mt-2 text-teal-200 font-semibold">{MASTERCLASS_OFFER.length}</p>
             <p className="mt-4 text-slate-300 max-w-2xl mx-auto">{MASTERCLASS_OFFER.promise}</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-3 gap-5 mb-8">
             {MASTERCLASS_OFFER.days.map((d) => (
               <Card key={d.n} className="bg-slate-900/70 border-teal-500/30">
                 <CardContent className="p-6">
@@ -306,9 +458,53 @@ export default function WebinarPauseReadinessPage() {
               </Card>
             ))}
           </div>
+
+          {/* Bonus stack */}
+          <Card className="bg-slate-900/80 border-teal-500/40">
+            <CardContent className="p-6">
+              <div className="text-center mb-5">
+                <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 mb-2">
+                  <Gift className="h-3.5 w-3.5" /> Masterclass bonus stack
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-slate-100">Enroll live and get $738 in bonuses</h3>
+              </div>
+              <ul className="space-y-2.5">
+                {MASTERCLASS_BONUSES.map((b) => (
+                  <li key={b.title} className="flex items-start justify-between gap-3 rounded-lg bg-slate-800/60 border border-slate-700 px-4 py-3">
+                    <div className="flex gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+                      <span className="text-sm text-slate-200">{b.title}</span>
+                    </div>
+                    <span className="text-xs font-bold text-amber-300 whitespace-nowrap">{b.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
           <p className="text-center text-sm text-slate-400 mt-6">
             Masterclass details and enrollment shared live during the webinar.
           </p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
+        <div className="max-w-3xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <HelpCircle className="h-3.5 w-3.5" /> Common questions
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Frequently Asked Questions</h2>
+          </div>
+          <Accordion type="single" collapsible className="w-full">
+            {FAQS.map((f, i) => (
+              <AccordionItem key={i} value={`faq-${i}`} className="border-slate-800">
+                <AccordionTrigger className="text-left text-slate-100 hover:text-teal-200">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-slate-300 leading-relaxed">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
 
@@ -323,6 +519,12 @@ export default function WebinarPauseReadinessPage() {
             <p className="mt-3 text-slate-300">
               Free 90-minute webinar on Zoom · {WEBINAR_SERIES.date} · {WEBINAR_SERIES.time}. Replay included. After you register, the Zoom room opens automatically.
             </p>
+            <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-teal-500/15 border border-teal-500/40 px-4 py-2 text-sm font-semibold text-teal-200">
+              <Gift className="h-4 w-4" /> Includes a 15-day free trial of the FocusOS Compliance App
+            </div>
+            <div className="mt-3 text-xs text-amber-300 font-semibold">
+              Only {seatsLeft} of {WEBINAR_SERIES.seatCap} Zoom seats remaining
+            </div>
           </div>
           <Card className="bg-slate-900/80 shadow-xl border-teal-500/20 backdrop-blur">
             <CardContent className="p-6 md:p-8">
@@ -331,7 +533,6 @@ export default function WebinarPauseReadinessPage() {
           </Card>
         </div>
       </section>
-
 
       {/* FINAL CTA */}
       <section className="py-16">
@@ -357,6 +558,8 @@ export default function WebinarPauseReadinessPage() {
           <ComplianceDisclaimer />
         </div>
       </section>
+
+      <StickyRegisterBar />
     </div>
   );
 }

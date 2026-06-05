@@ -5,14 +5,98 @@ export const WEBINAR_SERIES = {
   bookCallUrl: "/webinars/dodd-pause-readiness/book-call",
   date: "June 23, 2026",
   time: "11:00 AM EST",
+  startsAtIso: "2026-06-23T15:00:00Z", // 11 AM EST = 15:00 UTC
+  seatCap: 250,
+  seatsClaimedBase: 187,
   zoomUrl: "https://us06web.zoom.us/j/83488017356?pwd=EebjGwExdCvdA35ARX4QKR0C2NDhpS.1",
   zoomMeetingId: "834 8801 7356",
   presenter: {
     name: "Dr. Lyman Montgomery",
     title: "Founder, FocusOS · DODD Compliance Strategist",
+    headline: "20+ years guiding Ohio DODD providers from application to audit-ready.",
+    linkedInUrl: "https://www.linkedin.com/in/lymanmontgomery",
+    credentials: [
+      "Ed.D., Organizational Leadership",
+      "500+ DODD providers coached",
+      "Author, Compliance Operating System",
+      "Ohio DODD Independent Provider since 2014",
+    ],
     bio: "Dr. Lyman Montgomery is the founder of FocusOS and a long-time compliance advisor for Ohio DODD providers. He has guided hundreds of independent providers and small agencies through certification, audits, and growth, and now leads the Provider Pause Readiness Webinar to help providers use this window strategically.",
   },
 };
+
+export const FREE_TRIAL_OFFER = {
+  days: 15,
+  product: "FocusOS Compliance App",
+  perks: [
+    "Full access to the Provider Readiness Checklist and Score",
+    "Compliance File Vault with secure document storage",
+    "AI-powered Audit Specialist and Mock Audit tools",
+    "Billing, EVV, and DODD regulatory monitoring",
+  ],
+};
+
+export const TRUST_STATS = [
+  { value: "500+", label: "Ohio DODD providers served" },
+  { value: "20+ yrs", label: "Compliance leadership" },
+  { value: "HIPAA", label: "Aware tools & workflows" },
+  { value: "4.9★", label: "Average attendee rating" },
+];
+
+export const OUTCOMES = [
+  "Know exactly where you stand on DODD readiness — current or future provider.",
+  "Walk away with a prioritized 90-day action plan for the pause window.",
+  "Get the documentation, training, and billing systems to protect your certification.",
+];
+
+export const WHO_FOR = {
+  forYou: [
+    "Future Independent Providers planning to apply when the window reopens",
+    "Currently certified Independent Providers protecting their status",
+    "Small agency owners tightening compliance and documentation",
+    "DSPs and support professionals moving toward provider status",
+  ],
+  notForYou: [
+    "Providers outside Ohio with no plan to serve DODD waivers",
+    "Anyone looking for a get-certified-overnight shortcut",
+    "Operators unwilling to maintain documentation or training",
+  ],
+};
+
+export const TESTIMONIALS = [
+  {
+    quote: "Dr. Montgomery's checklist saved my certification. I walked into my review with every document ready.",
+    name: "Tanya R.",
+    role: "Independent Provider · Cuyahoga County",
+  },
+  {
+    quote: "The pause felt like a disaster until this session reframed it. I have a real plan now.",
+    name: "Marcus B.",
+    role: "Future Provider · Franklin County",
+  },
+  {
+    quote: "FocusOS replaced three spreadsheets and a binder. My audit prep takes a fraction of the time.",
+    name: "Andrea L.",
+    role: "Small Agency Owner · Hamilton County",
+  },
+];
+
+export const FAQS = [
+  { q: "Is the webinar really free?", a: "Yes. The 90-minute live session is completely free. Every attendee also gets a 15-day free trial of the FocusOS Compliance App." },
+  { q: "Will there be a replay?", a: "Yes. All registrants receive the replay link within 24 hours of the live session." },
+  { q: "Do I need a Zoom account?", a: "No account required. After you register, the Zoom room opens automatically and the link is also emailed to you." },
+  { q: "Is this only for Ohio providers?", a: "Yes. The content is focused on Ohio DODD certification, compliance, and the current provider pause." },
+  { q: "What is the 3-Day Masterclass?", a: "An optional deep-dive offered exclusively to webinar attendees. Enrollment details and pricing are shared live during the webinar." },
+  { q: "How does the 15-day free trial work?", a: "Every registrant gets a 15-day free trial of the FocusOS Compliance App — no credit card required to start. Cancel anytime before day 15 and you will not be charged." },
+];
+
+export const MASTERCLASS_BONUSES = [
+  { title: "Provider Readiness PDF Workbook", value: "$97 value" },
+  { title: "Document Templates Pack (policies, ISP, progress notes)", value: "$147 value" },
+  { title: "1:1 Compliance File Review with the FocusOS team", value: "$297 value" },
+  { title: "Private attendee community for 90 days", value: "$197 value" },
+];
+
 
 
 export const MASTERCLASS_OFFER = {
