@@ -127,12 +127,12 @@ export default function WebinarPauseReadinessPage() {
                 <div className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-3">
                   Your Presenter
                 </div>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-20 w-20 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0">
+                <div className="flex items-center gap-5 mb-4">
+                  <div className="h-28 w-28 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0">
                     <img
                       src={lymanPhoto.url}
                       alt="Dr. Lyman Montgomery"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                       loading="lazy"
                     />
                   </div>
