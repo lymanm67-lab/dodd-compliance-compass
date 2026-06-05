@@ -554,69 +554,8 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
-      {/* MASTERCLASS OFFER */}
-      <section className="py-16 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950/40 border-y border-teal-500/30">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
-              <Sparkles className="h-3.5 w-3.5" /> Exclusive offer for webinar attendees
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">{MASTERCLASS_OFFER.title}</h2>
-            <p className="mt-2 text-teal-200 font-semibold">{MASTERCLASS_OFFER.length}</p>
-            <p className="mt-4 text-slate-300 max-w-2xl mx-auto">{MASTERCLASS_OFFER.promise}</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-5 mb-8">
-            {MASTERCLASS_OFFER.days.map((d) => (
-              <Card key={d.n} className="bg-slate-900/70 border-teal-500/30">
-                <CardContent className="p-6">
-                  <div className="text-xs uppercase tracking-widest text-teal-300 font-bold mb-2">Day {d.n}</div>
-                  <h3 className="text-xl font-bold text-slate-100">{d.title}</h3>
-                  <p className="text-sm text-slate-300 mt-2">{d.body}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+      {/* MASTERCLASS OFFER — hidden pre-registration; presented as a $97 bump on the confirmation page */}
 
-          {/* Bonus stack */}
-          <Card className="bg-slate-900/80 border-teal-500/40">
-            <CardContent className="p-6">
-              <div className="text-center mb-5">
-                <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 mb-2">
-                  <Gift className="h-3.5 w-3.5" /> Masterclass bonus stack
-                </div>
-                <h3 className="text-xl md:text-2xl font-bold text-slate-100">Enroll live and get $738 in bonuses</h3>
-              </div>
-              <ul className="space-y-2.5">
-                {MASTERCLASS_BONUSES.map((b) => (
-                  <li key={b.title} className="flex items-start justify-between gap-3 rounded-lg bg-slate-800/60 border border-slate-700 px-4 py-3">
-                    <div className="flex gap-2 min-w-0">
-                      <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
-                      <div className="min-w-0">
-                        <div className="text-sm text-slate-200">{b.title}</div>
-                        {b.href && b.cta && (
-                          <a
-                            href={b.href}
-                            {...(b.download ? { download: "" } : {})}
-                            {...(b.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                            className="inline-flex items-center gap-1 mt-1 text-xs font-semibold text-teal-300 hover:text-teal-200 underline underline-offset-2"
-                          >
-                            {b.cta} →
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                    <span className="text-xs font-bold text-amber-300 whitespace-nowrap">{b.value}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-
-          <p className="text-center text-sm text-slate-400 mt-6">
-            Masterclass details and enrollment shared live during the webinar.
-          </p>
-        </div>
-      </section>
 
       {/* REGISTRATION FORM */}
       <section id="register" className="py-16 bg-slate-950 border-y border-teal-500/20 scroll-mt-20">
