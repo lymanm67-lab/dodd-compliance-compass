@@ -46,7 +46,7 @@ export default function WebinarPauseReadinessPage() {
         <title>DODD Provider Pause Readiness Webinar (90 Min) | FocusOS</title>
         <meta name="description" content="Prepare for the DODD Provider Pause with compliance readiness tools, documentation checklists, provider education, and business preparation support from FocusOS." />
         <link rel="canonical" href="https://focusosapp.com/webinars/dodd-pause-readiness" />
-        <meta property="og:title" content="DODD Provider Pause Readiness Webinar Series" />
+        <meta property="og:title" content="DODD Provider Pause Readiness 90-Minute Webinar" />
         <meta property="og:description" content="Use the pause to prepare, protect, and position your provider business." />
         <meta property="og:url" content="https://focusosapp.com/webinars/dodd-pause-readiness" />
         <meta property="og:type" content="website" />
