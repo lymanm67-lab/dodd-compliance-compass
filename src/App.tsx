@@ -517,6 +517,7 @@ function AnimatedRoutes() {
                 <Route path="/dodd-pause-prep" element={<DoddPausePrepPage />} />
                 <Route path="/pause-prep" element={<PausePrepHubPage />} />
                 <Route path="/webinars/dodd-pause-readiness" element={<WebinarPauseReadinessPage />} />
+                <Route path="/webinars/dodd-pause-readinaess" element={<Navigate to="/webinars/dodd-pause-readiness" replace />} />
                 <Route path="/webinars/dodd-pause-readiness/confirmation" element={<WebinarPauseConfirmationPage />} />
                 <Route path="/webinars/dodd-pause-readiness/book-call" element={<WebinarPauseBookCallPage />} />
                 <Route path="/webinars/dodd-pause-readiness/call-booked" element={<WebinarPauseCallBookedPage />} />
