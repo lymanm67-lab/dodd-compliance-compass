@@ -69,6 +69,17 @@ export default function WebinarPauseReadinessPage() {
             <p className="mt-3 text-lg md:text-xl text-teal-200">
               {WEBINAR_SERIES.subtitle}
             </p>
+            <div className="mt-5 flex flex-wrap gap-3 text-sm">
+              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-800/80 border border-teal-500/30 px-3 py-1.5 text-teal-100 font-semibold">
+                <Calendar className="h-4 w-4 text-teal-300" /> {WEBINAR_SERIES.date}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-800/80 border border-teal-500/30 px-3 py-1.5 text-teal-100 font-semibold">
+                <Clock className="h-4 w-4 text-teal-300" /> {WEBINAR_SERIES.time}
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-800/80 border border-teal-500/30 px-3 py-1.5 text-teal-100 font-semibold">
+                <User className="h-4 w-4 text-teal-300" /> {WEBINAR_SERIES.presenter.name}
+              </span>
+            </div>
             <p className="mt-4 text-base text-slate-300">
               The pause may delay applications, but it should not delay preparation. Learn how to protect your provider business, organize your compliance files, and prepare for what comes next.
             </p>
