@@ -1,0 +1,253 @@
+import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import {
+  Calendar, ShieldCheck, FileCheck2, ClipboardList, BarChart3, Sparkles,
+  ArrowRight, CheckCircle2, AlertTriangle, Building2, BookOpen,
+  TrendingUp, FolderLock, Target,
+} from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { WebinarRegistrationForm } from "@/components/pauseWebinar/WebinarRegistrationForm";
+import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
+import {
+  WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES,
+} from "@/config/pauseWebinar";
+
+const TOOL_CARDS = [
+  { icon: ClipboardList, title: "Provider Pause Readiness Checklist", body: "Track preparation steps across 9 categories, from training to billing to business foundation.", to: "/pause-readiness/checklist", color: "text-emerald-600", bg: "bg-emerald-50" },
+  { icon: FolderLock, title: "Compliance File Organizer", body: "Securely upload and categorize training, background check, policy, and certification documents.", to: "/pause-readiness/vault", color: "text-sky-600", bg: "bg-sky-50" },
+  { icon: BarChart3, title: "Provider Readiness Score", body: "Get a 0-100 readiness percentage with category-level breakdown and a confidence level.", to: "/pause-readiness/checklist", color: "text-violet-600", bg: "bg-violet-50" },
+  { icon: Target, title: "Action Plan Generator", body: "Auto-generate your top 3 priorities, documents to gather, and trainings to complete.", to: "/pause-readiness/checklist", color: "text-amber-600", bg: "bg-amber-50" },
+];
+
+const COPY_BLOCKS = [
+  "The pause is temporary. Your preparation should start now.",
+  "Do not wait until applications reopen to get organized. Use this time to build your provider readiness file.",
+  "Current providers have something valuable to protect. Future providers have time to prepare. Both need a plan.",
+  "A stronger provider business starts with better documentation, clearer systems, and consistent compliance habits.",
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: WEBINAR_MODULES.map((m) => ({
+    "@type": "Question",
+    name: `Session ${m.n}: ${m.title}`,
+    acceptedAnswer: { "@type": "Answer", text: m.description },
+  })),
+};
+
+export default function WebinarPauseReadinessPage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-white text-slate-900">
+      <Helmet>
+        <title>DODD Provider Pause Readiness Webinar Series | FocusOS</title>
+        <meta name="description" content="Prepare for the DODD Provider Pause with compliance readiness tools, documentation checklists, provider education, and business preparation support from FocusOS." />
+        <link rel="canonical" href="https://focusosapp.com/webinars/dodd-pause-readiness" />
+        <meta property="og:title" content="DODD Provider Pause Readiness Webinar Series" />
+        <meta property="og:description" content="Use the pause to prepare, protect, and position your provider business." />
+        <meta property="og:url" content="https://focusosapp.com/webinars/dodd-pause-readiness" />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+      </Helmet>
+
+      {/* HERO */}
+      <section className="max-w-7xl mx-auto px-4 pt-12 pb-12 md:pt-20 md:pb-16">
+        <div className="grid lg:grid-cols-2 gap-10 items-start">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800 mb-4">
+              <AlertTriangle className="h-3.5 w-3.5" /> Live webinar series
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+              {WEBINAR_SERIES.title}
+            </h1>
+            <p className="mt-3 text-lg md:text-xl text-slate-700">
+              {WEBINAR_SERIES.subtitle}
+            </p>
+            <p className="mt-4 text-base text-slate-700">
+              The pause may delay applications, but it should not delay preparation. Learn how to protect your provider business, organize your compliance files, and prepare for what comes next.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button size="lg" asChild>
+                <a href="#register"><Calendar className="h-4 w-4 mr-2" /> Register Now</a>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <Link to={WEBINAR_SERIES.bookCallUrl}>Book a Readiness Call</Link>
+              </Button>
+            </div>
+            <p className="mt-5 text-sm text-slate-600 inline-flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              Hosted by Focused Driven Compliance Advisors.
+            </p>
+          </motion.div>
+
+          {/* Inline register card */}
+          <motion.div
+            id="register"
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            <Card className="bg-white shadow-xl border-slate-200">
+              <CardContent className="p-6">
+                <h2 className="text-2xl font-bold text-slate-900 mb-1">Save your seat</h2>
+                <p className="text-sm text-slate-600 mb-4">Free. 5 sessions. Replays included.</p>
+                <WebinarRegistrationForm />
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* PROBLEM */}
+      <section className="bg-white py-14 border-y border-slate-200">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">The Provider Pause Has Created Confusion</h2>
+            <p className="mt-3 text-slate-700 max-w-2xl mx-auto">
+              Many providers are unsure what the pause means, whether they can still operate, how to prepare, and what steps they should take now.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {PAIN_POINTS.map((p, i) => (
+              <Card key={i} className="bg-rose-50/40 border-rose-200">
+                <CardContent className="p-5 flex gap-3">
+                  <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                  <p className="text-sm text-slate-800">{p}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OPPORTUNITY */}
+      <section className="py-14">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">This Is Not Just a Pause. It Is a Preparation Window.</h2>
+            <p className="mt-3 text-slate-700 max-w-3xl mx-auto">
+              The providers who use this time wisely can come out stronger, more organized, and better prepared. FocusOS will help you turn confusion into a clear action plan.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            {OPPORTUNITY_PILLARS.map((p, i) => {
+              const Icon = [Building2, ShieldCheck, TrendingUp][i];
+              const tint = ["text-emerald-600 bg-emerald-50", "text-sky-600 bg-sky-50", "text-violet-600 bg-violet-50"][i];
+              return (
+                <Card key={p.title} className="bg-white border-slate-200">
+                  <CardContent className="p-6">
+                    <div className={`h-10 w-10 rounded-lg ${tint} flex items-center justify-center mb-3`}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-900 mb-1">{p.title}</h3>
+                    <p className="text-sm text-slate-700">{p.body}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* PULL QUOTE */}
+      <section className="bg-slate-900 text-white py-10">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <Sparkles className="h-6 w-6 text-amber-400 mx-auto mb-3" />
+          <p className="text-xl md:text-2xl font-medium">"{COPY_BLOCKS[0]}"</p>
+        </div>
+      </section>
+
+      {/* MODULES */}
+      <section className="py-14 bg-white">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">What You Will Learn</h2>
+            <p className="mt-3 text-slate-700">Five focused sessions designed to move you from confusion to clarity.</p>
+          </div>
+          <div className="space-y-4">
+            {WEBINAR_MODULES.map((m) => (
+              <Card key={m.n} className="bg-white border-slate-200">
+                <CardContent className="p-5 flex gap-4">
+                  <div className="h-12 w-12 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg shrink-0">
+                    {m.n}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900">{m.title}</h3>
+                    <p className="text-sm text-slate-700 mt-1">{m.description}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TOOLS */}
+      <section className="py-14">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Built-In Readiness Tools</h2>
+            <p className="mt-3 text-slate-700 max-w-2xl mx-auto">Every registrant gets access to FocusOS readiness tools to put what you learn into action.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {TOOL_CARDS.map((t) => (
+              <Card key={t.title} className="bg-white border-slate-200 hover:shadow-md transition-shadow">
+                <CardContent className="p-6">
+                  <div className={`h-12 w-12 rounded-lg ${t.bg} ${t.color} flex items-center justify-center mb-3`}>
+                    <t.icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900">{t.title}</h3>
+                  <p className="text-sm text-slate-700 mt-2">{t.body}</p>
+                  <Button asChild variant="link" className="px-0 mt-2 text-indigo-600">
+                    <Link to={t.to}>Open tool <ArrowRight className="h-4 w-4 ml-1" /></Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MID COPY BLOCK */}
+      <section className="bg-indigo-50 py-12">
+        <div className="max-w-4xl mx-auto px-4 grid sm:grid-cols-2 gap-6">
+          {COPY_BLOCKS.slice(1).map((c, i) => (
+            <p key={i} className="text-base text-slate-800 leading-relaxed">
+              <CheckCircle2 className="h-5 w-5 text-indigo-600 inline mr-2" />
+              {c}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <BookOpen className="h-10 w-10 text-indigo-600 mx-auto mb-4" />
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Use the Pause Wisely</h2>
+          <p className="mt-4 text-slate-700 text-lg">
+            Whether you are already certified or preparing for the next opportunity to apply, this series will help you move with clarity, confidence, and compliance awareness.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 justify-center">
+            <Button size="lg" asChild>
+              <a href="#register">Register for the Webinar Series</a>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link to={WEBINAR_SERIES.bookCallUrl}>Book a Provider Pause Readiness Call</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-14">
+        <div className="max-w-4xl mx-auto px-4">
+          <ComplianceDisclaimer />
+        </div>
+      </section>
+    </div>
+  );
+}
