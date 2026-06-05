@@ -2,6 +2,13 @@ export const WEBINAR_SERIES = {
   title: "DODD Provider Pause Readiness Series",
   subtitle: "Use the Pause to Prepare, Protect, and Position Your Provider Business",
   bookCallUrl: "/webinars/dodd-pause-readiness/book-call",
+  date: "June 23, 2026",
+  time: "11:00 AM EST",
+  presenter: {
+    name: "Dr. Lyman Montgomery",
+    title: "Founder, FocusOS · DODD Compliance Strategist",
+    bio: "Dr. Lyman Montgomery is the founder of FocusOS and a long-time compliance advisor for Ohio DODD providers. He has guided hundreds of independent providers and small agencies through certification, audits, and growth, and now leads the Provider Pause Readiness Series to help providers use this window strategically.",
+  },
 };
 
 export const PROVIDER_TYPES = [
