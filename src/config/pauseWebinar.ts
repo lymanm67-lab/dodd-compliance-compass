@@ -1,7 +1,7 @@
 export const WEBINAR_SERIES = {
   title: "DODD Provider Pause Readiness Series",
   subtitle: "Use the Pause to Prepare, Protect, and Position Your Provider Business",
-  bookCallUrl: "/coach",
+  bookCallUrl: "/webinars/dodd-pause-readiness/book-call",
 };
 
 export const PROVIDER_TYPES = [
