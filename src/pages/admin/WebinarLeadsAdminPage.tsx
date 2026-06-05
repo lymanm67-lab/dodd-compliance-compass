@@ -295,7 +295,7 @@ function AdminInner() {
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={8} className="p-8 text-center text-muted-foreground">No leads match these filters.</td></tr>
+                <tr><td colSpan={9} className="p-8 text-center text-muted-foreground">No leads match these filters.</td></tr>
               )}
             </tbody>
           </table>
