@@ -22,8 +22,9 @@ export function usePayrollConnections() {
   const { data: connections, isLoading, error } = useQuery({
     queryKey: ["payroll-connections"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("payroll_connections")
+      // Read from safe view that excludes access_token / refresh_token.
+      const { data, error } = await (supabase as any)
+        .from("payroll_connections_safe")
         .select("id, user_id, provider, company_id, company_name, connected_at, last_sync_at, sync_enabled, settings")
         .order("connected_at", { ascending: false });
 
