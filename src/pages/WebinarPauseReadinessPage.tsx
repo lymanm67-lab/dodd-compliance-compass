@@ -36,10 +36,12 @@ const COPY_BLOCKS = [
   "A stronger provider business starts with better documentation, clearer systems, and consistent compliance habits.",
 ];
 
+const ALL_FAQS = [...LEGISLATION_FAQS, ...FAQS];
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQS.map((f) => ({
+  mainEntity: ALL_FAQS.map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
