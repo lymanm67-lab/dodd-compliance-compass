@@ -146,7 +146,9 @@ export function WebinarRegistrationForm() {
               {BIGGEST_CONCERNS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
             </SelectContent>
           </Select>
+        </div>
       </div>
+
 
       <div>
         <Label className="text-white">What is your biggest reason for attending?</Label>
