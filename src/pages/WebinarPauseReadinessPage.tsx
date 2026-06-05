@@ -15,7 +15,10 @@ import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDiscla
 import { PromoVideoPlayer } from "@/components/pauseWebinar/PromoVideoPlayer";
 import { CountdownTimer } from "@/components/pauseWebinar/CountdownTimer";
 import { StickyRegisterBar } from "@/components/pauseWebinar/StickyRegisterBar";
+import { LazyImage } from "@/components/LazyImage";
 import lymanPhoto from "@/assets/lyman-montgomery.png.asset.json";
+import caregiverHero from "@/assets/webinar-caregiver-hero.jpg";
+import familySupport from "@/assets/webinar-family-support.jpg";
 import {
   WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES, MASTERCLASS_OFFER,
   FREE_TRIAL_OFFER, TRUST_STATS, OUTCOMES, WHO_FOR, TESTIMONIALS, FAQS, MASTERCLASS_BONUSES,
@@ -157,6 +160,26 @@ export default function WebinarPauseReadinessPage() {
           <Button asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold whitespace-nowrap">
             <a href="#register">Claim Free Trial</a>
           </Button>
+        </div>
+      </section>
+
+      {/* HUMAN MOMENT — caregiver imagery */}
+      <section className="max-w-6xl mx-auto px-4 pt-10">
+        <div className="relative overflow-hidden rounded-2xl border border-teal-500/20 shadow-xl">
+          <LazyImage
+            src={caregiverHero}
+            alt="A Black direct support professional sharing a tablet and a warm laugh with a young adult with Down syndrome at a sunlit kitchen table"
+            className="w-full h-64 md:h-80 object-cover"
+            width={1280}
+            height={960}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+            <p className="text-sm md:text-base text-teal-100 font-medium max-w-2xl">
+              Behind every audit, every billing claim, every policy — is a real person being served.
+              This pause is your chance to build something worthy of them.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -485,9 +508,20 @@ export default function WebinarPauseReadinessPage() {
       {/* WHO IT'S FOR */}
       <section className="py-14 bg-slate-950/60 border-y border-slate-800">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Is This Webinar Right for You?</h2>
-            <p className="mt-3 text-slate-300">Be honest — we built this for a specific kind of provider.</p>
+          <div className="grid md:grid-cols-2 gap-8 items-center mb-10">
+            <div className="overflow-hidden rounded-2xl border border-teal-500/20 shadow-lg">
+              <LazyImage
+                src={familySupport}
+                alt="A multi-ethnic family — a Latina mother, an older Asian grandfather, and a teenage boy who uses a wheelchair — laughing together over a board game in their living room"
+                className="w-full h-64 md:h-80 object-cover"
+                width={1280}
+                height={800}
+              />
+            </div>
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Is This Webinar Right for You?</h2>
+              <p className="mt-3 text-slate-300">Be honest — we built this for a specific kind of provider. The families counting on you deserve a clear answer.</p>
+            </div>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
             <Card className="bg-slate-900/70 border-teal-500/30">

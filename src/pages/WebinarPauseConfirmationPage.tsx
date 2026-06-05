@@ -4,7 +4,9 @@ import { CheckCircle2, ArrowRight, Calendar, ClipboardList, FolderLock, Phone, V
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
+import { LazyImage } from "@/components/LazyImage";
 import { WEBINAR_SERIES, MASTERCLASS_OFFER, MASTERCLASS_BONUSES } from "@/config/pauseWebinar";
+import confirmationCelebration from "@/assets/webinar-confirmation-celebration.jpg";
 
 const NEXT_STEPS = [
   { icon: Calendar, text: "Add the webinar to your calendar — June 23, 2026 at 11:00 AM EST." },
@@ -22,7 +24,26 @@ export default function WebinarPauseConfirmationPage() {
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <section className="max-w-3xl mx-auto px-4 pt-20 pb-8 text-center">
+      {/* CELEBRATION HEADER BAND */}
+      <section className="max-w-5xl mx-auto px-4 pt-10">
+        <div className="relative overflow-hidden rounded-2xl border border-teal-400/40 shadow-2xl">
+          <LazyImage
+            src={confirmationCelebration}
+            alt="A diverse group of HCBS caregivers in blue scrubs celebrating with a young woman in a wheelchair, sharing a high-five in a sunlit community room"
+            className="w-full h-56 md:h-72 object-cover"
+            width={1600}
+            height={700}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+          <div className="absolute bottom-4 left-0 right-0 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-teal-500/90 px-4 py-1.5 text-sm font-bold text-slate-950 shadow-lg">
+              <Sparkles className="h-4 w-4" /> Welcome to the community
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-3xl mx-auto px-4 pt-8 pb-8 text-center">
         <div className="h-16 w-16 rounded-full bg-teal-500/20 text-teal-300 mx-auto flex items-center justify-center mb-4">
           <CheckCircle2 className="h-9 w-9" />
         </div>
