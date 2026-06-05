@@ -144,6 +144,74 @@ export const BIGGEST_CONCERNS = [
   "Other",
 ] as const;
 
+// Lead capture: motivation for attending (drives admin Webinar Insights metrics)
+export const ATTENDANCE_REASONS = [
+  "I am concerned independent providers may be eliminated",
+  "I am a family caregiver and may be affected",
+  "I want to understand the DODD provider pause",
+  "I am currently certified and want to protect my provider status",
+  "I planned to apply and need to know what to do next",
+  "I need help with documentation and compliance",
+  "I want to understand proposed Ohio legislation",
+  "I want to prepare before rules change",
+  "Other",
+] as const;
+
+export const LEGISLATION_ALERT = {
+  sectionTitle: "Are Independent Provider Services at Risk?",
+  subtitle: "There is a lot of confusion right now. Providers need facts, not rumors.",
+  body: "Many current and future DODD providers have heard rumors that independent provider services may be eliminated. While there is no confirmed elimination of all independent provider services, there is proposed legislation in Ohio that could significantly affect family-provided personal care services, EVV requirements, oversight, payment rules, and provider compliance expectations.",
+  importance: "This is one of the most important reasons to attend the DODD Provider Pause Readiness Webinar Series.",
+  promise: "The webinar will help providers understand what is confirmed, what is proposed, what is still unknown, and what they should do now to prepare.",
+  alertTitle: "Important Provider Alert",
+  alertBody: "Proposed Ohio legislation may impact Medicaid payment for some family-provided personal care services under HCBS waivers. It may also increase oversight, EVV verification, prior authorization, payment integrity reviews, and compliance requirements for in-home care providers.",
+  cta: "Register to Understand What This Means",
+};
+
+export const LEGISLATION_WHY_NOW = [
+  { title: "Do Not Build Your Business on Rumors", body: "Providers need clear information about what is confirmed, what is proposed, and what may change. The webinar will separate facts from fear." },
+  { title: "Family Caregivers May Be Impacted", body: "Some proposed language could affect payment for family members providing personal care services to waiver participants. Providers and families need to understand the possible impact." },
+  { title: "Compliance Pressure Is Increasing", body: "Even if independent provider services are not eliminated, oversight, EVV tracking, documentation expectations, and payment reviews may become stricter." },
+  { title: "Preparation Creates Protection", body: "Current providers should review their documentation, training records, billing practices, service notes, and compliance files before changes take effect." },
+];
+
+export const WEBINAR_COVERAGE = [
+  "What the DODD provider pause means",
+  "Whether independent providers are being eliminated",
+  "What proposed Ohio legislation may change",
+  "How family caregivers could be affected",
+  "What current providers should do now",
+  "What future providers should prepare during the pause",
+  "How to strengthen documentation and compliance files",
+  "How to reduce business risk during uncertain times",
+  "How to prepare for increased EVV and oversight requirements",
+  "When to seek professional compliance support",
+];
+
+export const BONUS_SESSION = {
+  title: "Are DODD Independent Providers Being Eliminated?",
+  description: "This bonus session will address the rumors, proposed legislation, provider pause, and compliance changes affecting current and future DODD providers. Participants will learn how to separate confirmed facts from speculation and how to prepare their provider business for what may come next.",
+};
+
+export const URGENCY_BLOCK = {
+  headline: "This Is the Time to Get Clear",
+  body: "The rules may be changing. The provider landscape may be tightening. The worst move is to wait, guess, or rely on social media rumors. This webinar series gives providers a clear place to understand the pause, the proposed legislation, and the compliance steps they should take now.",
+};
+
+export const LEGISLATION_FAQS = [
+  { q: "Are DODD independent providers being eliminated?", a: "There is no confirmed elimination of all independent provider services. However, proposed legislation may impact family-provided personal care services, EVV requirements, oversight, payment rules, and compliance expectations. The webinar will explain the difference between confirmed changes, proposed changes, and provider rumors." },
+  { q: "Should current independent providers be worried?", a: "Current providers should not panic, but they should prepare. This is the time to review documentation, training, billing practices, EVV habits, service notes, and compliance files." },
+  { q: "Should future providers still prepare during the pause?", a: "Yes. The pause may delay applications, but it does not stop preparation. Future providers can use this time to gather documents, complete training, understand compliance requirements, and build a stronger readiness file." },
+  { q: "Will this webinar provide legal advice?", a: "No. This webinar is for educational and informational purposes only. It is designed to help providers understand the current provider environment, prepare their files, and identify next steps." },
+];
+
+export const HOMEPAGE_WEBINAR_BANNER = {
+  headline: "DODD Providers, Do Not Rely on Rumors",
+  body: "The provider pause and proposed Ohio legislation have created serious questions for independent providers, family caregivers, and small agencies. Join the FocusOS DODD Provider Pause Readiness Webinar Series to understand what is changing, what is proposed, and what you should do now.",
+  cta: "Register for the Webinar",
+  href: "/webinars/dodd-pause-readiness#register",
+};
+
 export const PAIN_POINTS = [
   "I was planning to apply, but now I do not know what to do.",
   "I am already certified, but I want to protect my provider status.",

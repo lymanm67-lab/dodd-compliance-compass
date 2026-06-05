@@ -8401,6 +8401,7 @@ export type Database = {
           appointment_notes: string | null
           appointment_status: string | null
           appointment_topic: string | null
+          attendance_reason: string | null
           attended: boolean | null
           biggest_concern: string | null
           county: string | null
@@ -8426,6 +8427,7 @@ export type Database = {
           appointment_notes?: string | null
           appointment_status?: string | null
           appointment_topic?: string | null
+          attendance_reason?: string | null
           attended?: boolean | null
           biggest_concern?: string | null
           county?: string | null
@@ -8451,6 +8453,7 @@ export type Database = {
           appointment_notes?: string | null
           appointment_status?: string | null
           appointment_topic?: string | null
+          attendance_reason?: string | null
           attended?: boolean | null
           biggest_concern?: string | null
           county?: string | null

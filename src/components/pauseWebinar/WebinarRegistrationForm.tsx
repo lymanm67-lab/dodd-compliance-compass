@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  PROVIDER_TYPES, CURRENT_STATUS_OPTIONS, BIGGEST_CONCERNS,
+  PROVIDER_TYPES, CURRENT_STATUS_OPTIONS, BIGGEST_CONCERNS, ATTENDANCE_REASONS,
 } from "@/config/pauseWebinar";
 import { Loader2 } from "lucide-react";
 
@@ -24,6 +24,7 @@ const schema = z.object({
   current_status: z.string().min(1, "Select your status"),
   county: z.string().trim().max(100).optional().or(z.literal("")),
   biggest_concern: z.string().optional().or(z.literal("")),
+  attendance_reason: z.string().optional().or(z.literal("")),
 });
 
 export function WebinarRegistrationForm() {
@@ -33,6 +34,7 @@ export function WebinarRegistrationForm() {
     first_name: "", last_name: "", email: "", phone: "",
     provider_type: "", current_status: "", county: "",
     biggest_concern: "",
+    attendance_reason: "",
     currently_certified: false,
     planned_to_apply: false,
     wants_readiness_call: false,
@@ -146,6 +148,22 @@ export function WebinarRegistrationForm() {
           </Select>
         </div>
       </div>
+
+
+      <div>
+        <Label className="text-white">What is your biggest reason for attending?</Label>
+        <Select value={form.attendance_reason} onValueChange={(v) => set("attendance_reason", v)}>
+          <SelectTrigger className={inp}><SelectValue placeholder="Select…" /></SelectTrigger>
+          <SelectContent>
+            {ATTENDANCE_REASONS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-slate-300 mt-1">
+          Helps us tailor the live session to what providers most need clarity on.
+        </p>
+      </div>
+
+
 
       <div className="space-y-2 pt-1">
         <label className="flex items-center gap-2 text-sm text-white">

@@ -192,6 +192,7 @@ const WebinarPauseCallBookedPage = lazy(() => import("./pages/WebinarPauseCallBo
 const PauseReadinessChecklistPage = lazy(() => import("./pages/PauseReadinessChecklistPage"));
 const PauseReadinessVaultPage = lazy(() => import("./pages/PauseReadinessVaultPage"));
 const WebinarLeadsAdminPage = lazy(() => import("./pages/admin/WebinarLeadsAdminPage"));
+const WebinarInsightsPage = lazy(() => import("./pages/admin/WebinarInsightsPage"));
 const AgencyStartupPage = lazy(() => import("./pages/AgencyStartupPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const SustainingAgencyPage = lazy(() => import("./pages/SustainingAgencyPage"));

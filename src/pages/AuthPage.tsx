@@ -20,6 +20,7 @@ import { MultiStateExpansion } from "@/components/MultiStateExpansion";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
 import { WelcomeModal } from "@/components/WelcomeModal";
+import { WebinarLegislationBanner } from "@/components/marketing/WebinarLegislationBanner";
 import { SnapshotLeadCaptureCTA } from "@/components/SnapshotLeadCaptureCTA";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
@@ -400,6 +401,8 @@ export default function AuthPage() {
       {/* Welcome Modal for new users */}
       <WelcomeModal />
       
+      <WebinarLegislationBanner />
+
       <main className="flex-1 min-w-0">
         {/* Hero Section - Matching Landing Page */}
         <section className="relative overflow-hidden bg-background py-10 md:py-24 lg:py-32">
