@@ -185,6 +185,11 @@ const JoinPageSharePage = lazy(() => import("./pages/JoinPageSharePage"));
 const DODDChangesPage = lazy(() => import("./pages/DODDChangesPage"));
 const DoddPausePrepPage = lazy(() => import("./pages/DoddPausePrepPage"));
 const PausePrepHubPage = lazy(() => import("./pages/PausePrepHubPage"));
+const WebinarPauseReadinessPage = lazy(() => import("./pages/WebinarPauseReadinessPage"));
+const WebinarPauseConfirmationPage = lazy(() => import("./pages/WebinarPauseConfirmationPage"));
+const PauseReadinessChecklistPage = lazy(() => import("./pages/PauseReadinessChecklistPage"));
+const PauseReadinessVaultPage = lazy(() => import("./pages/PauseReadinessVaultPage"));
+const WebinarLeadsAdminPage = lazy(() => import("./pages/admin/WebinarLeadsAdminPage"));
 const AgencyStartupPage = lazy(() => import("./pages/AgencyStartupPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const SustainingAgencyPage = lazy(() => import("./pages/SustainingAgencyPage"));
@@ -390,7 +395,8 @@ function ConditionalLayout({ children }: { children: React.ReactNode }) {
       '/enterprise-trial',
        '/agency-trial',
        '/professional-trial',
-       '/dodd-pause-prep',
+        '/dodd-pause-prep',
+        '/webinars/',
     ];
 
   
@@ -507,6 +513,11 @@ function AnimatedRoutes() {
                 <Route path="/dodd-changes" element={<DODDChangesPage />} />
                 <Route path="/dodd-pause-prep" element={<DoddPausePrepPage />} />
                 <Route path="/pause-prep" element={<PausePrepHubPage />} />
+                <Route path="/webinars/dodd-pause-readiness" element={<WebinarPauseReadinessPage />} />
+                <Route path="/webinars/dodd-pause-readiness/confirmation" element={<WebinarPauseConfirmationPage />} />
+                <Route path="/pause-readiness/checklist" element={<PauseReadinessChecklistPage />} />
+                <Route path="/pause-readiness/vault" element={<PauseReadinessVaultPage />} />
+                <Route path="/admin/webinar-leads" element={<WebinarLeadsAdminPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
                 <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
