@@ -501,7 +501,7 @@ export default function WebinarPauseReadinessPage() {
             <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Frequently Asked Questions</h2>
           </div>
           <Accordion type="single" collapsible className="w-full">
-            {FAQS.map((f, i) => (
+            {ALL_FAQS.map((f, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-slate-800">
                 <AccordionTrigger className="text-left text-slate-100 hover:text-teal-200">{f.q}</AccordionTrigger>
                 <AccordionContent className="text-slate-300 leading-relaxed">{f.a}</AccordionContent>
