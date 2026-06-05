@@ -392,11 +392,8 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
             alt="DODD Provider Pause Readiness Webinar cover"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-slate-950/30" />
-          <div className="absolute inset-0 flex flex-col items-end justify-end text-right px-6 md:px-8 pb-8 z-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-500/15 backdrop-blur px-3 py-1 text-xs font-semibold text-teal-100 mb-4">
-              Watch the promo
-            </div>
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-3 md:bottom-4 flex justify-end px-6 md:px-8 z-10">
             <Button
               size="lg"
               onClick={handlePlay}
