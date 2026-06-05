@@ -90,8 +90,22 @@ export const FAQS = [
   { q: "How does the 15-day free trial work?", a: "Every registrant gets a 15-day free trial of the FocusOS Compliance App — no credit card required to start. Cancel anytime before day 15 and you will not be charged." },
 ];
 
-export const MASTERCLASS_BONUSES = [
-  { title: "Provider Readiness PDF Workbook", value: "$97 value" },
+export const MASTERCLASS_BONUSES: {
+  title: string;
+  value: string;
+  href?: string;
+  cta?: string;
+  download?: boolean;
+  external?: boolean;
+}[] = [
+  {
+    title: "Provider Readiness PDF Workbook",
+    value: "$97 value",
+    href: "/pause-readiness-workbook.pdf",
+    cta: "Download workbook",
+    download: true,
+    external: true,
+  },
   { title: "Document Templates Pack (policies, ISP, progress notes)", value: "$147 value" },
   { title: "1:1 Compliance File Review with the FocusOS team", value: "$297 value" },
   { title: "Private attendee community for 90 days", value: "$197 value" },
