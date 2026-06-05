@@ -75,7 +75,7 @@ export default function WebinarPauseReadinessPage() {
 
       {/* HERO */}
       <section className="max-w-7xl mx-auto px-4 pt-10 pb-10 md:pt-16 md:pb-14">
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
