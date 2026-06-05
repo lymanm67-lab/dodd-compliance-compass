@@ -1,99 +1,76 @@
-# DODD Provider Pause Readiness Webinar Series
+# Webinar Bonus Resources Build Plan
 
-**Scope: Large** — ~15 new files, 1 new DB table set, 1 storage bucket, 1 edge function, admin dashboard, email templates. Reusing existing PausePrep infrastructure where possible.
+Four deliverables tied to the Pause Readiness webinar bonuses. Each is gated to registered attendees (checked via `webinar_registrations` row for the user's email).
 
-## Routes
-- `/webinars/dodd-pause-readiness` — public landing + registration (lead-gen, no auth required)
-- `/webinars/dodd-pause-readiness/confirmation` — post-register thank-you
-- `/pause-readiness/checklist` — auth-gated readiness checklist + score + action plan
-- `/pause-readiness/vault` — auth-gated compliance file organizer (uploads)
-- `/admin/webinar-leads` — admin-only dashboard (AdminOnly gate)
+---
 
-## New Components
-```
-src/pages/
-  WebinarPauseReadinessPage.tsx         (landing: hero, problem, opportunity, 5 modules, tools preview, registration form, final CTA, disclaimer, JSON-LD)
-  WebinarPauseConfirmationPage.tsx
-  PauseReadinessChecklistPage.tsx       (checklist + auto-score + action plan generator)
-  PauseReadinessVaultPage.tsx           (upload + categorize documents)
-  admin/WebinarLeadsAdminPage.tsx       (table, filters, stage workflow, CSV export, notes)
+## 1. Provider Readiness PDF Workbook ($97)
 
-src/components/pauseReadiness/
-  WebinarHero.tsx
-  ProblemCards.tsx
-  OpportunityCards.tsx
-  WebinarModulesList.tsx                (5 sessions accordion)
-  ReadinessToolsPreview.tsx             (4 tool cards w/ CTAs to /pause-readiness/*)
-  WebinarRegistrationForm.tsx           (zod-validated, posts to edge fn)
-  ReadinessChecklist.tsx                (9 categories, persists to DB)
-  ReadinessScoreCard.tsx                (6 categories → % + level label)
-  ActionPlanGenerator.tsx               (top 3 priorities from checklist gaps)
-  ComplianceFileOrganizer.tsx           (10 doc categories, Supabase storage)
-  ComplianceDisclaimer.tsx              (reused on landing + confirmation)
-  LeadStageBadge.tsx                    (admin)
+**Recommendation: hybrid** — ship a real branded ~15-page PDF generated once via reportlab (fast, consistent, no per-user infra), stored in a public bucket, downloadable from the webinar page and a post-registration thank-you panel.
 
-supabase/functions/webinar-lead-capture/index.ts   (public, rate-limited, honeypot)
-```
+- Generate `pause-readiness-workbook.pdf` with reportlab (FocusOS brand, phase-themed sections matching the webinar agenda: Self-Assessment, Documentation Gaps, ISP Alignment, MUI Readiness, 90-Day Plan, Worksheets).
+- Upload to new public `webinar-resources` bucket.
+- Add "Download Workbook" button in `MASTERCLASS_BONUSES` card #1 + in the registration success state.
+- No DB changes.
 
-## Database (one migration)
-```
-public.webinar_registrations
-  id, created_at, updated_at, user_id (nullable), first_name, last_name, email,
-  phone, provider_type, current_status, county, currently_certified (bool),
-  planned_to_apply (bool), biggest_concern, wants_readiness_call (bool),
-  lead_stage (enum: registered|attended|checklist_done|call_requested|consult_booked|proposal_sent|converted|not_ready),
-  attended (bool), admin_notes, follow_up_status
+## 2. Template Library ($147) — in-app, edit + export
 
-public.readiness_checklist_items
-  id, user_id, category, item_key, completed (bool), completed_at, notes
-  UNIQUE(user_id, item_key)
+- New route `/pause-readiness/templates` (gated to registrants).
+- Tables:
+  - `pause_readiness_templates` (seed: id, slug, title, category, body_markdown, description) — public read.
+  - `pause_readiness_template_drafts` (user_id, template_id, body_markdown, updated_at) — RLS owner-only.
+- Seed ~8 templates: Policies & Procedures, ISP template, Progress Note, Incident/MUI report, Staff training log, Self-Audit checklist, BSP template, Service Documentation.
+- UI: list grid → editor page using existing rich-text component (TipTap if already in project, else `react-simple-wysiwyg`).
+- Export: DOCX via `docx` npm package, PDF via existing pdf util or `jspdf`.
+- Link from bonuses card #2 + LEARN sidebar under Pause Readiness.
 
-public.readiness_scores
-  id, user_id, documentation_pct, training_pct, compliance_pct, billing_pct,
-  business_pct, growth_pct, overall_pct, level, computed_at
-  UNIQUE(user_id)
+## 3. 1:1 File Review Booking ($297) — Calendly-style scheduler
 
-public.compliance_vault_files
-  id, user_id, category, file_name, file_path, mime_type, size_bytes,
-  uploaded_at, notes
-```
-RLS: user-scoped on all three readiness tables. `webinar_registrations` inserts via edge function (service role); SELECT for `admin` role only; users can SELECT/UPDATE their own row if `user_id` matches.
+- New route `/pause-readiness/file-review` (gated to registrants).
+- Tables:
+  - `file_review_bookings` (user_id, slot_start, slot_end, status, notes, files jsonb, created_at) — RLS owner read/insert; admin read all.
+  - `file_review_availability` (weekday, start_time, end_time, slot_minutes) — admin-managed; default M–F 9a–4p ET, 30-min slots.
+- UI: 2-week grid, pick day → available slots → form (notes + file upload to private `file-review-uploads` bucket, RLS owner-only).
+- Edge function `file-review-booking-email`: sends confirmation to attendee, CCs lymanm67@gmail.com and info@focuseddriven.com with booking + file links (signed URLs).
+- Prevent double-booking via unique partial index on `(slot_start) WHERE status='confirmed'`.
 
-GRANT pattern per project rules. All tables get update_updated_at trigger and length-validation trigger.
+## 4. Private 90-Day Community — in-app
 
-## Storage
-- Private bucket `compliance-vault` — RLS: users can CRUD files under `${auth.uid()}/...` path prefix only.
+- New route `/pause-readiness/community` (gated to active membership).
+- Tables:
+  - `pause_readiness_community_members` (user_id pk, joined_at, expires_at = joined_at + 90d) — RLS owner read; auto-insert on webinar registration via trigger.
+  - `pause_readiness_community_posts` (user_id, title, body, created_at) — RLS: select if active member, insert if active member, update/delete owner-only.
+  - `pause_readiness_community_comments` (post_id, user_id, body, created_at) — same RLS pattern.
+- UI: feed (newest first), post composer, comment thread, member badge with days remaining; sonner toasts; empty state with seeded welcome post.
+- Helper `is_active_community_member(uid)` SECURITY DEFINER for policies.
+- Expiry: enforced in policies (`expires_at > now()`); no cron needed.
 
-## Email Drip (uses existing email_automations infrastructure)
-Three transactional templates in `supabase/functions/_shared/transactional-email-templates/`:
-- `webinar-registration-confirmation.tsx`
-- `webinar-reminder.tsx`
-- `webinar-followup.tsx`
+---
 
-Wired via `send-transactional-email` from the edge function on registration; reminder/followup scheduled via existing email_automations row (drip_step pattern already used in pausePrep).
+## Shared / Gating
 
-## Admin Dashboard
-- Tabs: Overview (counts by provider_type, county, status, concern, avg score, call requests) / Leads table (filterable + stage dropdown + notes) / CSV export.
-- Reuses existing `RoleGate`/`AdminOnly` pattern.
+- Helper `is_pause_webinar_registrant(uid)` (SECURITY DEFINER) checks `webinar_registrations` by joining auth.users email — reused by routes #2, #3, #4.
+- Route guards: `<RegistrantGate>` wrapper redirects non-registrants to `/webinars/dodd-pause-readiness#register`.
+- Bonuses card on webinar page: each of the 4 items gets a real CTA (Download / Open Library / Book Review / Enter Community) instead of decorative text.
 
-## SEO
-- `<Helmet>` per route with title/description as specified
-- FAQ JSON-LD on landing page
-- Add routes to `sitemap-content.xml`
+## Technical details
 
-## App.tsx
-Add 5 new routes under existing `ConditionalLayout` wrapper. No layout changes.
+- Migrations: 4 (templates+drafts, bookings+availability, community 3 tables, helper functions+triggers). Each includes GRANTs + RLS + policies in the same migration.
+- Buckets: `webinar-resources` (public), `file-review-uploads` (private, RLS owner-only).
+- Edge function: `file-review-booking-email` (uses existing Resend setup, CCs required addresses per memory).
+- Files: ~18 new components/pages, 4 migrations, 1 edge function, 1 generated PDF asset, route registrations in `App.tsx`, sidebar entries in LEARN hub.
+- Reuse: existing `useDataFetch`, `AuthLoadingState`, `PageHeader`, `Card variant`/`phaseTheme`, sonner, ResponsiveTable patterns per project memory.
 
-## Design
-Reuses existing FocusOS tokens (navy primary, `phaseTheme`, `Card variant="phase"`, `PageHeader`). Color-coded module icons. Mobile-first. White backgrounds, slate text per contrast rule. Sonner toasts.
+## Out of scope
 
-## Out of scope (explicit)
-- No live video/Zoom integration (assumes external webinar link stored in config)
-- No payment/checkout
-- No new auth roles (uses existing `admin`)
-- No automated lead scoring beyond the readiness % calc
+- Admin UI for templates/availability management (seed via SQL; can ship later).
+- Notifications/digest emails for community.
+- Reminder emails / reschedule flow for bookings (manual via team for v1).
 
-## File count
-~16 new files, 2 edits (App.tsx, sitemap), 1 migration, 1 edge function, 1 bucket, 3 email templates.
+## Build order (suggested, each separately verifiable)
 
-Ready to build on approval.
+1. PDF Workbook (smallest, no DB).
+2. Gating helper + RegistrantGate.
+3. Template Library.
+4. File Review Booking + email.
+5. Community.
