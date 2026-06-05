@@ -3,17 +3,24 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, Volume2, VolumeX, Calendar, ShieldCheck, ClipboardList, TrendingUp, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import promoDocs from "@/assets/promo-docs.jpg";
+import providerFuture from "@/assets/provider-future.jpg";
+import providerCurrent from "@/assets/provider-current.jpg";
+import providerAgency from "@/assets/provider-agency.jpg";
+import providersTeam from "@/assets/providers-team.jpg";
+import webinarCover from "@/assets/webinar-cover.png.asset.json";
 
 /**
  * Self-contained promotional "video" player.
  * - Animated scenes driven by framer-motion
  * - Free narration via browser SpeechSynthesis (female voice when available)
+ * - Scene duration is driven by actual narration playback (utterance.onend),
+ *   with `minMs` as a fallback when muted or speech is unavailable.
  * - No external video file, no API cost
  */
 
 type Scene = {
   id: number;
-  durationMs: number;
+  minMs: number; // fallback duration when muted / TTS unavailable
   narration: string;
   render: () => JSX.Element;
 };
@@ -21,7 +28,7 @@ type Scene = {
 const SCENES: Scene[] = [
   {
     id: 1,
-    durationMs: 5500,
+    minMs: 6500,
     narration:
       "The Ohio Department of Developmental Disabilities has paused new independent provider applications. But your preparation does not have to pause.",
     render: () => (
@@ -55,36 +62,58 @@ const SCENES: Scene[] = [
   },
   {
     id: 2,
-    durationMs: 6000,
+    minMs: 8000,
     narration:
       "Future providers, current Department of Developmental Disabilities providers, and small agency owners all face the same question: what do I do right now?",
-    render: () => (
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-8 gap-3">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          className="text-teal-300 text-sm uppercase tracking-widest font-semibold"
-        >
-          Who this is for
-        </motion.p>
-        {["Future Independent Providers", "Current DODD Providers", "Small Agency Owners"].map((t, i) => (
-          <motion.div
-            key={t}
-            initial={{ x: -60, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ delay: 0.4 + i * 0.6, duration: 0.5 }}
-            className="text-2xl md:text-4xl font-bold text-white"
+    render: () => {
+      const people: { label: string; img: string }[] = [
+        { label: "Future Independent Providers", img: providerFuture },
+        { label: "Current DODD Providers", img: providerCurrent },
+        { label: "Small Agency Owners", img: providerAgency },
+      ];
+      return (
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 md:px-10 gap-5">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            className="text-teal-300 text-xs md:text-sm uppercase tracking-widest font-semibold"
           >
-            {t}
-          </motion.div>
-        ))}
-      </div>
-    ),
+            Who this is for
+          </motion.p>
+          <div className="grid grid-cols-3 gap-3 md:gap-5 w-full max-w-4xl">
+            {people.map((p, i) => (
+              <motion.div
+                key={p.label}
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3 + i * 0.35, duration: 0.5 }}
+                className="flex flex-col items-center text-center"
+              >
+                <div className="relative w-full aspect-square overflow-hidden rounded-2xl ring-2 ring-teal-400/40 shadow-xl">
+                  <img
+                    src={p.img}
+                    alt={p.label}
+                    loading="lazy"
+                    width={400}
+                    height={400}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/80 to-transparent" />
+                </div>
+                <div className="mt-2 md:mt-3 text-xs md:text-base font-bold text-white leading-tight">
+                  {p.label}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      );
+    },
   },
   {
     id: 3,
-    durationMs: 6500,
+    minMs: 8500,
     narration:
       "Join Doctor Lyman Montgomery for a free 90-minute webinar. Prepare, Protect, and Position your provider business — plus an exclusive 3-Day Masterclass offer for attendees.",
     render: () => (
@@ -118,41 +147,52 @@ const SCENES: Scene[] = [
   },
   {
     id: 4,
-    durationMs: 6000,
+    minMs: 7000,
     narration:
       "Five focused sessions. Real readiness tools. A clear action plan. All free for registered providers.",
     render: () => (
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-        <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="text-7xl md:text-9xl font-black bg-gradient-to-r from-teal-300 to-cyan-200 bg-clip-text text-transparent"
-        >
-          5
-        </motion.div>
-        <motion.p
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-          className="text-2xl md:text-3xl font-bold text-white mt-2"
-        >
-          Sessions. Tools. Templates.
-        </motion.p>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
-          className="text-base md:text-lg text-teal-200 mt-4 max-w-lg"
-        >
-          Readiness Checklist · Compliance Vault · Action Plan Generator · Provider Readiness Score
-        </motion.p>
+      <div className="absolute inset-0">
+        <img
+          src={providersTeam}
+          alt=""
+          loading="lazy"
+          width={1280}
+          height={720}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/40" />
+        <div className="relative h-full flex flex-col justify-center px-8 md:px-12">
+          <motion.div
+            initial={{ scale: 0.5, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="text-6xl md:text-8xl font-black bg-gradient-to-r from-teal-300 to-cyan-200 bg-clip-text text-transparent leading-none"
+          >
+            5
+          </motion.div>
+          <motion.p
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+            className="text-xl md:text-3xl font-bold text-white mt-2 max-w-md"
+          >
+            Sessions. Tools. Templates.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2, duration: 0.5 }}
+            className="text-sm md:text-base text-teal-200 mt-3 max-w-md"
+          >
+            Readiness Checklist · Compliance Vault · Action Plan Generator · Provider Readiness Score
+          </motion.p>
+        </div>
       </div>
     ),
   },
   {
     id: 5,
-    durationMs: 6500,
+    minMs: 7000,
     narration:
       "Join us live on June 23rd, 2026 at 11 AM Eastern. Save your seat below and use the pause as your advantage.",
     render: () => (
@@ -194,13 +234,12 @@ const SCENES: Scene[] = [
   },
 ];
 
-const TOTAL_MS = SCENES.reduce((s, x) => s + x.durationMs, 0);
+const TOTAL_MIN_MS = SCENES.reduce((s, x) => s + x.minMs, 0);
 
 function pickFemaleVoice(): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !window.speechSynthesis) return null;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
-  // Prefer English female voices by common naming
   const preferred = ["Samantha", "Victoria", "Karen", "Moira", "Tessa", "Google US English", "Microsoft Aria", "Microsoft Jenny", "Microsoft Zira", "Female"];
   for (const name of preferred) {
     const v = voices.find((vv) => vv.name.includes(name));
@@ -214,38 +253,36 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
   const [muted, setMuted] = useState(false);
   const [sceneIdx, setSceneIdx] = useState(0);
   const [elapsed, setElapsed] = useState(0);
+  const [totalMs, setTotalMs] = useState(TOTAL_MIN_MS);
   const timerRef = useRef<number | null>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
   const startedAtRef = useRef<number>(0);
   const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
+  const mutedRef = useRef(false);
+  const sceneStartElapsedRef = useRef(0);
+
+  useEffect(() => { mutedRef.current = muted; }, [muted]);
 
   useEffect(() => {
-    // Voices load asynchronously
     const load = () => { voiceRef.current = pickFemaleVoice(); };
     load();
     window.speechSynthesis?.addEventListener("voiceschanged", load);
     return () => window.speechSynthesis?.removeEventListener("voiceschanged", load);
   }, []);
 
-  const stopAll = () => {
-    if (timerRef.current) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-    window.speechSynthesis?.cancel();
+  const clearTimers = () => {
+    if (timerRef.current) { window.clearTimeout(timerRef.current); timerRef.current = null; }
+    if (fallbackTimerRef.current) { window.clearTimeout(fallbackTimerRef.current); fallbackTimerRef.current = null; }
   };
 
-  const speak = (text: string) => {
-    if (muted || !window.speechSynthesis) return;
-    const u = new SpeechSynthesisUtterance(text);
-    if (voiceRef.current) u.voice = voiceRef.current;
-    u.rate = 1;
-    u.pitch = 1.05;
-    u.volume = 1;
-    window.speechSynthesis.speak(u);
+  const stopAll = () => {
+    clearTimers();
+    window.speechSynthesis?.cancel();
   };
 
   const advance = (idx: number) => {
     if (idx >= SCENES.length) {
+      stopAll();
       setPlaying(false);
       setSceneIdx(0);
       setElapsed(0);
@@ -253,8 +290,29 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
     }
     setSceneIdx(idx);
     const scene = SCENES[idx];
-    speak(scene.narration);
-    timerRef.current = window.setTimeout(() => advance(idx + 1), scene.durationMs);
+    sceneStartElapsedRef.current = Date.now() - startedAtRef.current;
+
+    const goNext = () => {
+      clearTimers();
+      advance(idx + 1);
+    };
+
+    const synth = window.speechSynthesis;
+    if (!mutedRef.current && synth) {
+      const u = new SpeechSynthesisUtterance(scene.narration);
+      if (voiceRef.current) u.voice = voiceRef.current;
+      u.rate = 1;
+      u.pitch = 1.05;
+      u.volume = 1;
+      u.onend = goNext;
+      u.onerror = goNext;
+      synth.speak(u);
+      // Safety net: some browsers occasionally drop onend. Cap at minMs * 3.
+      fallbackTimerRef.current = window.setTimeout(goNext, Math.max(scene.minMs * 3, 20000));
+    } else {
+      // Muted or no TTS — fall back to minMs visual timing
+      timerRef.current = window.setTimeout(goNext, scene.minMs);
+    }
   };
 
   const handlePlay = () => {
@@ -264,17 +322,23 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
       return;
     }
     setPlaying(true);
+    setElapsed(0);
     startedAtRef.current = Date.now();
     advance(0);
   };
 
-  // Progress ticker
+  // Progress ticker — tracks wall time since start; estimates total from playback so far.
   useEffect(() => {
     if (!playing) return;
     const id = window.setInterval(() => {
-      const passed = SCENES.slice(0, sceneIdx).reduce((s, x) => s + x.durationMs, 0);
-      const inScene = Math.min(Date.now() - startedAtRef.current - passed, SCENES[sceneIdx].durationMs);
-      setElapsed(passed + Math.max(0, inScene));
+      const now = Date.now() - startedAtRef.current;
+      setElapsed(now);
+      // Estimate total as: completed scenes' actual time + average remaining
+      const scenesLeft = SCENES.length - 1 - sceneIdx;
+      const inScene = now - sceneStartElapsedRef.current;
+      const projectedScene = Math.max(inScene, SCENES[sceneIdx].minMs);
+      const remainingMin = SCENES.slice(sceneIdx + 1).reduce((s, x) => s + x.minMs, 0);
+      setTotalMs(sceneStartElapsedRef.current + projectedScene + remainingMin + scenesLeft * 200);
     }, 100);
     return () => window.clearInterval(id);
   }, [playing, sceneIdx]);
@@ -289,7 +353,7 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
     });
   };
 
-  const progress = Math.min(100, (elapsed / TOTAL_MS) * 100);
+  const progress = Math.min(100, (elapsed / Math.max(totalMs, 1)) * 100);
 
   return (
     <div className={`relative w-full ${fill ? "h-full min-h-[280px]" : "aspect-video"} rounded-2xl overflow-hidden border border-teal-500/30 shadow-2xl shadow-teal-500/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950`}>
@@ -320,26 +384,28 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
         )}
       </AnimatePresence>
 
-      {/* Poster / Play overlay */}
+      {/* Poster / Play overlay — uses uploaded webinar cover image */}
       {!playing && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8 z-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-200 mb-4">
-            Watch the promo · {Math.round(TOTAL_MS / 1000)}s
+        <>
+          <img
+            src={webinarCover.url}
+            alt="DODD Provider Pause Readiness Webinar cover"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-slate-950/30" />
+          <div className="absolute inset-0 flex flex-col items-end justify-end text-right px-6 md:px-8 pb-8 z-10">
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-500/15 backdrop-blur px-3 py-1 text-xs font-semibold text-teal-100 mb-4">
+              Watch the promo
+            </div>
+            <Button
+              size="lg"
+              onClick={handlePlay}
+              className="bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold rounded-full h-14 px-8 text-base shadow-xl shadow-teal-500/30"
+            >
+              <Play className="h-5 w-5 mr-2 fill-current" /> Play Promo
+            </Button>
           </div>
-          <h3 className="text-2xl md:text-4xl font-extrabold text-white max-w-2xl">
-            DODD Provider Pause Readiness Webinar
-          </h3>
-          <p className="mt-3 text-teal-200 text-sm md:text-base">
-            With Dr. Lyman Montgomery · June 23, 2026 · 11 AM EST
-          </p>
-          <Button
-            size="lg"
-            onClick={handlePlay}
-            className="mt-6 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-full h-14 px-8 text-base"
-          >
-            <Play className="h-5 w-5 mr-2 fill-current" /> Play Promo
-          </Button>
-        </div>
+        </>
       )}
 
       {/* Controls */}
