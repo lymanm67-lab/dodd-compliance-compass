@@ -209,7 +209,7 @@ function pickFemaleVoice(): SpeechSynthesisVoice | null {
   return voices.find((v) => v.lang.startsWith("en")) || voices[0];
 }
 
-export function PromoVideoPlayer() {
+export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [sceneIdx, setSceneIdx] = useState(0);
@@ -292,7 +292,7 @@ export function PromoVideoPlayer() {
   const progress = Math.min(100, (elapsed / TOTAL_MS) * 100);
 
   return (
-    <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-teal-500/30 shadow-2xl shadow-teal-500/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+    <div className={`relative w-full ${fill ? "h-full min-h-[280px]" : "aspect-video"} rounded-2xl overflow-hidden border border-teal-500/30 shadow-2xl shadow-teal-500/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950`}>
       {/* Animated background gradient */}
       <motion.div
         className="absolute inset-0 opacity-50"
