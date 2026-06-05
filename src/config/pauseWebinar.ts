@@ -47,6 +47,7 @@ export const OUTCOMES = [
   "Know exactly where you stand on DODD readiness — current or future provider.",
   "Walk away with a prioritized 90-day action plan for the pause window.",
   "Get the documentation, training, and billing systems to protect your certification.",
+  "Leave with a personalized next-step checklist and direct access to the FocusOS team for follow-up questions.",
 ];
 
 export const WHO_FOR = {
