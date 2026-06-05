@@ -16,10 +16,10 @@ export const WEBINAR_SERIES = {
     headline: "20+ years guiding Ohio DODD providers from application to audit-ready.",
     linkedInUrl: "https://www.linkedin.com/in/lymanmontgomery",
     credentials: [
-      "Ed.D., Organizational Leadership",
+      "PhD — Human Resource Management",
+      "Former DODD Agency Co-owner, 20+ years",
       "500+ DODD providers coached",
       "Author, Compliance Operating System",
-      "Ohio DODD Independent Provider since 2014",
     ],
     bio: "Dr. Lyman Montgomery is the founder of FocusOS and a long-time compliance advisor for Ohio DODD providers. He has guided hundreds of independent providers and small agencies through certification, audits, and growth, and now leads the Provider Pause Readiness Webinar to help providers use this window strategically.",
   },
