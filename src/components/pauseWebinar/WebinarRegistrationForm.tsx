@@ -146,8 +146,22 @@ export function WebinarRegistrationForm() {
               {BIGGEST_CONCERNS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
             </SelectContent>
           </Select>
-        </div>
       </div>
+
+      <div>
+        <Label className="text-white">What is your biggest reason for attending?</Label>
+        <Select value={form.attendance_reason} onValueChange={(v) => set("attendance_reason", v)}>
+          <SelectTrigger className={inp}><SelectValue placeholder="Select…" /></SelectTrigger>
+          <SelectContent>
+            {ATTENDANCE_REASONS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-slate-300 mt-1">
+          Helps us tailor the live session to what providers most need clarity on.
+        </p>
+      </div>
+
+
 
       <div className="space-y-2 pt-1">
         <label className="flex items-center gap-2 text-sm text-white">
