@@ -398,6 +398,120 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* LEGISLATION ALERT */}
+      <section className="py-14 bg-gradient-to-br from-amber-950/30 via-slate-950/60 to-slate-900 border-y border-amber-500/30">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300 mb-3">
+              <AlertTriangle className="h-3.5 w-3.5" /> Provider awareness
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">{LEGISLATION_ALERT.sectionTitle}</h2>
+            <p className="mt-3 text-amber-200 font-semibold">{LEGISLATION_ALERT.subtitle}</p>
+          </div>
+          <div className="space-y-4 text-slate-200 max-w-3xl mx-auto">
+            <p className="leading-relaxed">{LEGISLATION_ALERT.body}</p>
+            <p className="leading-relaxed font-semibold text-teal-200">{LEGISLATION_ALERT.importance}</p>
+            <p className="leading-relaxed">{LEGISLATION_ALERT.promise}</p>
+          </div>
+
+          <Card className="mt-8 bg-amber-500/10 border-amber-400/50">
+            <CardContent className="p-5 md:p-6 flex gap-4">
+              <AlertTriangle className="h-6 w-6 text-amber-300 shrink-0 mt-1" />
+              <div>
+                <div className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-1">
+                  {LEGISLATION_ALERT.alertTitle}
+                </div>
+                <p className="text-sm text-slate-100 leading-relaxed">{LEGISLATION_ALERT.alertBody}</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="mt-6 text-center">
+            <Button size="lg" asChild className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
+              <a href="#register">{LEGISLATION_ALERT.cta}</a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY THIS MATTERS NOW */}
+      <section className="py-14">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Why This Matters Now</h2>
+            <p className="mt-3 text-slate-300 max-w-2xl mx-auto">
+              Do not panic. Get informed. Get compliant. Get ready.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-5">
+            {LEGISLATION_WHY_NOW.map((c) => (
+              <Card key={c.title} className="bg-slate-900/70 border-slate-800">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-2 mb-2">
+                    <ShieldCheck className="h-5 w-5 text-teal-400" />
+                    <h3 className="text-lg font-bold text-slate-100">{c.title}</h3>
+                  </div>
+                  <p className="text-sm text-slate-300 leading-relaxed">{c.body}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT WE WILL COVER */}
+      <section className="py-14 bg-slate-950/60 border-y border-slate-800">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">What We Will Cover in the Webinar</h2>
+          </div>
+          <Card className="bg-slate-900/70 border-teal-500/20">
+            <CardContent className="p-6 md:p-8">
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {WEBINAR_COVERAGE.map((item) => (
+                  <li key={item} className="flex gap-2 text-sm text-slate-200">
+                    <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* BONUS SESSION */}
+      <section className="py-14">
+        <div className="max-w-4xl mx-auto px-4">
+          <Card className="bg-gradient-to-br from-teal-900/40 via-slate-900 to-amber-900/30 border-amber-400/40">
+            <CardContent className="p-6 md:p-8">
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">
+                <Sparkles className="h-3.5 w-3.5" /> Bonus session included
+              </div>
+              <h3 className="text-2xl md:text-3xl font-bold text-slate-100">{BONUS_SESSION.title}</h3>
+              <p className="mt-3 text-slate-200 leading-relaxed">{BONUS_SESSION.description}</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* URGENCY BLOCK */}
+      <section className="py-12 bg-teal-500/5 border-y border-teal-500/20">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-slate-100">{URGENCY_BLOCK.headline}</h2>
+          <p className="mt-3 text-slate-200 leading-relaxed">{URGENCY_BLOCK.body}</p>
+          <div className="mt-6 flex flex-wrap gap-3 justify-center">
+            <Button size="lg" asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
+              <a href="#register">Register Now — Free</a>
+            </Button>
+            <Button size="lg" variant="outline" asChild className="border-teal-400 text-teal-200 hover:bg-slate-800 hover:text-teal-100">
+              <Link to={WEBINAR_SERIES.bookCallUrl}><Phone className="h-4 w-4 mr-2" /> Book a Provider Pause Readiness Call</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+
       {/* TOOLS */}
       <section className="py-14 bg-slate-950/60 border-y border-slate-800">
         <div className="max-w-6xl mx-auto px-4">
