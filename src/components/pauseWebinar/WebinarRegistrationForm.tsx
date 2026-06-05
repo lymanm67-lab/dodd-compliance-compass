@@ -82,29 +82,29 @@ export function WebinarRegistrationForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <Label className="text-slate-700">First name *</Label>
+          <Label className="text-white">First name *</Label>
           <Input className={inp} value={form.first_name} onChange={(e) => set("first_name", e.target.value)} required />
         </div>
         <div>
-          <Label className="text-slate-700">Last name *</Label>
+          <Label className="text-white">Last name *</Label>
           <Input className={inp} value={form.last_name} onChange={(e) => set("last_name", e.target.value)} required />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <Label className="text-slate-700">Email *</Label>
+          <Label className="text-white">Email *</Label>
           <Input type="email" className={inp} value={form.email} onChange={(e) => set("email", e.target.value)} required />
         </div>
         <div>
-          <Label className="text-slate-700">Phone</Label>
+          <Label className="text-white">Phone</Label>
           <Input type="tel" className={inp} value={form.phone} onChange={(e) => set("phone", e.target.value)} />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <Label className="text-slate-700">Provider type *</Label>
+          <Label className="text-white">Provider type *</Label>
           <Select value={form.provider_type} onValueChange={(v) => set("provider_type", v)}>
             <SelectTrigger className={inp}><SelectValue placeholder="Select…" /></SelectTrigger>
             <SelectContent>
@@ -113,7 +113,7 @@ export function WebinarRegistrationForm() {
           </Select>
         </div>
         <div>
-          <Label className="text-slate-700">Current status *</Label>
+          <Label className="text-white">Current status *</Label>
           <Select value={form.current_status} onValueChange={(v) => set("current_status", v)}>
             <SelectTrigger className={inp}><SelectValue placeholder="Select…" /></SelectTrigger>
             <SelectContent>
@@ -125,11 +125,11 @@ export function WebinarRegistrationForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <Label className="text-slate-700">County</Label>
+          <Label className="text-white">County</Label>
           <Input className={inp} value={form.county} onChange={(e) => set("county", e.target.value)} placeholder="e.g., Franklin" />
         </div>
         <div>
-          <Label className="text-slate-700">Biggest concern</Label>
+          <Label className="text-white">Biggest concern</Label>
           <Select value={form.biggest_concern} onValueChange={(v) => set("biggest_concern", v)}>
             <SelectTrigger className={inp}><SelectValue placeholder="Select…" /></SelectTrigger>
             <SelectContent>
@@ -140,15 +140,15 @@ export function WebinarRegistrationForm() {
       </div>
 
       <div className="space-y-2 pt-1">
-        <label className="flex items-center gap-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 text-sm text-white">
           <Checkbox checked={form.currently_certified} onCheckedChange={(v) => set("currently_certified", !!v)} />
           I am currently a certified DODD provider
         </label>
-        <label className="flex items-center gap-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 text-sm text-white">
           <Checkbox checked={form.planned_to_apply} onCheckedChange={(v) => set("planned_to_apply", !!v)} />
           I was planning to apply as a DODD provider
         </label>
-        <label className="flex items-center gap-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 text-sm text-white">
           <Checkbox checked={form.wants_readiness_call} onCheckedChange={(v) => set("wants_readiness_call", !!v)} />
           Yes, I'd like a Provider Pause Readiness Call
         </label>
@@ -157,7 +157,7 @@ export function WebinarRegistrationForm() {
       <Button type="submit" size="lg" disabled={submitting} className="w-full">
         {submitting ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Registering…</> : "Register for the Webinar Series"}
       </Button>
-      <p className="text-xs text-slate-500 text-center">
+      <p className="text-xs text-slate-300 text-center">
         Free to attend. We respect your inbox.
       </p>
     </form>
