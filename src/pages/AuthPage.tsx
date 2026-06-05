@@ -401,6 +401,8 @@ export default function AuthPage() {
       {/* Welcome Modal for new users */}
       <WelcomeModal />
       
+      <WebinarLegislationBanner />
+
       <main className="flex-1 min-w-0">
         {/* Hero Section - Matching Landing Page */}
         <section className="relative overflow-hidden bg-background py-10 md:py-24 lg:py-32">
