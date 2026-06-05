@@ -178,14 +178,14 @@ export default function WebinarPauseReadinessPage() {
         <div className="max-w-4xl mx-auto px-4">
           <Card className="bg-slate-900/80 border-teal-500/20">
             <CardContent className="p-6 md:p-8">
-              <div className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-4">
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-4">
                 Your Presenter
-              </div>
+              </h2>
               <div className="flex flex-col sm:flex-row items-start gap-6 mb-4">
                 <div className="h-32 w-32 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0 mx-auto sm:mx-0">
                   <img
                     src={lymanPhoto.url}
-                    alt="Dr. Lyman Montgomery"
+                    alt={`Portrait of ${WEBINAR_SERIES.presenter.name}, ${WEBINAR_SERIES.presenter.title}`}
                     className="h-full w-full object-cover object-top"
                     loading="lazy"
                   />
