@@ -87,6 +87,7 @@ serve(async (req) => {
       currently_certified: !!data.currently_certified,
       planned_to_apply: !!data.planned_to_apply,
       biggest_concern: s(data.biggest_concern, 200),
+      attendance_reason: s(data.attendance_reason, 200),
       wants_readiness_call: !!data.wants_readiness_call,
       lead_stage: "registered",
     };
