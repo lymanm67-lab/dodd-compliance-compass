@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { WebinarRegistrationForm } from "@/components/pauseWebinar/WebinarRegistrationForm";
 import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
 import { PromoVideoPlayer } from "@/components/pauseWebinar/PromoVideoPlayer";
+import lymanPhoto from "@/assets/lyman-montgomery.png.asset.json";
 import {
   WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES, MASTERCLASS_OFFER,
 } from "@/config/pauseWebinar";
@@ -55,7 +56,7 @@ export default function WebinarPauseReadinessPage() {
 
       {/* HERO */}
       <section className="max-w-7xl mx-auto px-4 pt-12 pb-12 md:pt-20 md:pb-16">
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -97,15 +98,18 @@ export default function WebinarPauseReadinessPage() {
             </p>
           </motion.div>
 
-          {/* Hero right: promo video */}
+          {/* Hero right: promo video — matches left column height */}
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-col h-full min-h-[420px]"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3 self-start">
               <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
             </div>
-            <PromoVideoPlayer />
+            <div className="flex-1 min-h-0">
+              <PromoVideoPlayer fill />
+            </div>
             <p className="mt-2 text-xs text-slate-500">
               Narration plays via your browser. Click the speaker icon to mute.
             </p>
@@ -124,8 +128,13 @@ export default function WebinarPauseReadinessPage() {
                   Your Presenter
                 </div>
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="h-16 w-16 rounded-full bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center text-2xl font-black text-slate-950 shrink-0">
-                    LM
+                  <div className="h-20 w-20 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0">
+                    <img
+                      src={lymanPhoto.url}
+                      alt="Dr. Lyman Montgomery"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-slate-100">{WEBINAR_SERIES.presenter.name}</h3>
