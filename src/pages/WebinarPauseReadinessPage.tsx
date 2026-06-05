@@ -12,7 +12,7 @@ import { WebinarRegistrationForm } from "@/components/pauseWebinar/WebinarRegist
 import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
 import { PromoVideoPlayer } from "@/components/pauseWebinar/PromoVideoPlayer";
 import {
-  WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES,
+  WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES, MASTERCLASS_OFFER,
 } from "@/config/pauseWebinar";
 
 const TOOL_CARDS = [
@@ -43,7 +43,7 @@ export default function WebinarPauseReadinessPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-slate-100">
       <Helmet>
-        <title>DODD Provider Pause Readiness Webinar Series | FocusOS</title>
+        <title>DODD Provider Pause Readiness Webinar (90 Min) | FocusOS</title>
         <meta name="description" content="Prepare for the DODD Provider Pause with compliance readiness tools, documentation checklists, provider education, and business preparation support from FocusOS." />
         <link rel="canonical" href="https://focusosapp.com/webinars/dodd-pause-readiness" />
         <meta property="og:title" content="DODD Provider Pause Readiness Webinar Series" />
@@ -61,7 +61,7 @@ export default function WebinarPauseReadinessPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-4">
-              <AlertTriangle className="h-3.5 w-3.5" /> Live webinar series
+              <AlertTriangle className="h-3.5 w-3.5" /> Live 90-minute webinar
             </div>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-100">
               {WEBINAR_SERIES.title}
@@ -106,7 +106,7 @@ export default function WebinarPauseReadinessPage() {
             <Card className="bg-slate-900/80 shadow-xl border-teal-500/20 backdrop-blur">
               <CardContent className="p-6">
                 <h2 className="text-2xl font-bold text-slate-100 mb-1">Save your seat</h2>
-                <p className="text-sm text-slate-400 mb-4">Free. 5 sessions. Replays included.</p>
+                <p className="text-sm text-slate-400 mb-4">Free 90-minute webinar. Replay included. 3-Day Masterclass offer for attendees.</p>
                 <WebinarRegistrationForm />
               </CardContent>
             </Card>
@@ -122,7 +122,7 @@ export default function WebinarPauseReadinessPage() {
               <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-100 mb-5">
-              See what the series covers
+              See what the webinar covers
             </h2>
             <PromoVideoPlayer />
             <p className="mt-3 text-xs text-slate-500">
@@ -230,8 +230,8 @@ export default function WebinarPauseReadinessPage() {
       <section className="py-14">
         <div className="max-w-5xl mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">What You Will Learn</h2>
-            <p className="mt-3 text-slate-300">Five focused sessions designed to move you from confusion to clarity.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">What You Will Learn in 90 Minutes</h2>
+            <p className="mt-3 text-slate-300">Five focused segments packed into one live webinar — designed to move you from confusion to clarity.</p>
           </div>
           <div className="space-y-4">
             {WEBINAR_MODULES.map((m) => (
@@ -289,17 +289,45 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* MASTERCLASS OFFER */}
+      <section className="py-16 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950/40 border-y border-teal-500/30">
+        <div className="max-w-5xl mx-auto px-4">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Sparkles className="h-3.5 w-3.5" /> Exclusive offer for webinar attendees
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">{MASTERCLASS_OFFER.title}</h2>
+            <p className="mt-2 text-teal-200 font-semibold">{MASTERCLASS_OFFER.length}</p>
+            <p className="mt-4 text-slate-300 max-w-2xl mx-auto">{MASTERCLASS_OFFER.promise}</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5">
+            {MASTERCLASS_OFFER.days.map((d) => (
+              <Card key={d.n} className="bg-slate-900/70 border-teal-500/30">
+                <CardContent className="p-6">
+                  <div className="text-xs uppercase tracking-widest text-teal-300 font-bold mb-2">Day {d.n}</div>
+                  <h3 className="text-xl font-bold text-slate-100">{d.title}</h3>
+                  <p className="text-sm text-slate-300 mt-2">{d.body}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <p className="text-center text-sm text-slate-400 mt-6">
+            Masterclass details and enrollment shared live during the webinar.
+          </p>
+        </div>
+      </section>
+
       {/* FINAL CTA */}
       <section className="py-16">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <BookOpen className="h-10 w-10 text-teal-400 mx-auto mb-4" />
           <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Use the Pause Wisely</h2>
           <p className="mt-4 text-slate-300 text-lg">
-            Whether you are already certified or preparing for the next opportunity to apply, this series will help you move with clarity, confidence, and compliance awareness.
+            Whether you are already certified or preparing for the next opportunity to apply, this 90-minute webinar will help you move with clarity, confidence, and compliance awareness.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 justify-center">
             <Button size="lg" asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
-              <a href="#register">Register for the Webinar Series</a>
+              <a href="#register">Register for the Webinar</a>
             </Button>
             <Button size="lg" variant="outline" asChild className="border-teal-400 text-teal-200 hover:bg-slate-800 hover:text-teal-100">
               <Link to={WEBINAR_SERIES.bookCallUrl}><Phone className="h-4 w-4 mr-2" /> Book a Provider Pause Readiness Call</Link>

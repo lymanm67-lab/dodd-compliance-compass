@@ -1,14 +1,29 @@
 export const WEBINAR_SERIES = {
-  title: "DODD Provider Pause Readiness Series",
-  subtitle: "Use the Pause to Prepare, Protect, and Position Your Provider Business",
+  title: "DODD Provider Pause Readiness Webinar",
+  subtitle: "A 90-Minute Live Webinar to Help You Prepare, Protect, and Position Your Provider Business",
+  duration: "90 minutes",
   bookCallUrl: "/webinars/dodd-pause-readiness/book-call",
   date: "June 23, 2026",
   time: "11:00 AM EST",
   presenter: {
     name: "Dr. Lyman Montgomery",
     title: "Founder, FocusOS · DODD Compliance Strategist",
-    bio: "Dr. Lyman Montgomery is the founder of FocusOS and a long-time compliance advisor for Ohio DODD providers. He has guided hundreds of independent providers and small agencies through certification, audits, and growth, and now leads the Provider Pause Readiness Series to help providers use this window strategically.",
+    bio: "Dr. Lyman Montgomery is the founder of FocusOS and a long-time compliance advisor for Ohio DODD providers. He has guided hundreds of independent providers and small agencies through certification, audits, and growth, and now leads the Provider Pause Readiness Webinar to help providers use this window strategically.",
   },
+};
+
+export const MASTERCLASS_OFFER = {
+  title: "Provider Pause Readiness 3-Day Masterclass",
+  tagline: "The deep-dive offered to every webinar attendee.",
+  length: "3 days · 90 minutes per day",
+  promise:
+    "Go beyond the webinar with a hands-on 3-day implementation experience. Build your readiness checklist, organize your compliance files, and walk away with a ready-to-execute action plan.",
+  days: [
+    { n: 1, title: "Prepare", body: "Map your provider status, gather required documents, and build your personalized readiness checklist." },
+    { n: 2, title: "Protect", body: "Audit your compliance files, training, and service documentation so nothing puts your certification at risk." },
+    { n: 3, title: "Position", body: "Strengthen referral readiness, county board relationships, and your 90-day action plan for when the pause lifts." },
+  ],
+  cta: "Reserve your Masterclass seat",
 };
 
 export const PROVIDER_TYPES = [
@@ -203,4 +218,4 @@ export const LEAD_STAGES = [
 ] as const;
 
 export const DISCLAIMER_TEXT =
-  "This webinar series is for educational and informational purposes only. It does not guarantee provider approval, certification, enrollment, payment, or compliance outcomes. Providers are responsible for reviewing current guidance from Ohio Medicaid, DODD, and applicable county boards, and for following all laws, rules, and requirements.";
+  "This webinar and the optional 3-Day Masterclass are for educational and informational purposes only. They do not guarantee provider approval, certification, enrollment, payment, or compliance outcomes. Providers are responsible for reviewing current guidance from Ohio Medicaid, DODD, and applicable county boards, and for following all laws, rules, and requirements.";
