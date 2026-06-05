@@ -56,7 +56,7 @@ export default function WebinarPauseReadinessPage() {
 
       {/* HERO */}
       <section className="max-w-7xl mx-auto px-4 pt-12 pb-12 md:pt-20 md:pb-16">
-        <div className="grid lg:grid-cols-2 gap-10 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -98,15 +98,18 @@ export default function WebinarPauseReadinessPage() {
             </p>
           </motion.div>
 
-          {/* Hero right: promo video */}
+          {/* Hero right: promo video — matches left column height */}
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-col h-full min-h-[420px]"
           >
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3 self-start">
               <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
             </div>
-            <PromoVideoPlayer />
+            <div className="flex-1 min-h-0">
+              <PromoVideoPlayer fill />
+            </div>
             <p className="mt-2 text-xs text-slate-500">
               Narration plays via your browser. Click the speaker icon to mute.
             </p>
