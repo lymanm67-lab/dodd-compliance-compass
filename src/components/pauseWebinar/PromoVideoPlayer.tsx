@@ -23,7 +23,7 @@ const SCENES: Scene[] = [
     id: 1,
     durationMs: 5500,
     narration:
-      "The Ohio DODD has paused new independent provider applications. But your preparation does not have to pause.",
+      "The Ohio Department of Developmental Disabilities has paused new independent provider applications. But your preparation does not have to pause.",
     render: () => (
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
         <motion.div
@@ -57,7 +57,7 @@ const SCENES: Scene[] = [
     id: 2,
     durationMs: 6000,
     narration:
-      "Future providers, current providers, and small agency owners all face the same question: what do I do right now?",
+      "Future providers, current Department of Developmental Disabilities providers, and small agency owners all face the same question: what do I do right now?",
     render: () => (
       <div className="absolute inset-0 flex flex-col items-center justify-center px-8 gap-3">
         <motion.p

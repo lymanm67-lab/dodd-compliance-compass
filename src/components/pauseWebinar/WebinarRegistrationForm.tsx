@@ -55,7 +55,15 @@ export function WebinarRegistrationForm() {
         body: form,
       });
       if (error) throw error;
-      toast.success("Registered! Check your email for details.");
+      toast.success("Registered! Opening the Zoom webinar room…");
+      // Open Zoom in a new tab so attendees can join immediately
+      try {
+        window.open(
+          "https://us06web.zoom.us/j/83488017356?pwd=EebjGwExdCvdA35ARX4QKR0C2NDhpS.1",
+          "_blank",
+          "noopener,noreferrer"
+        );
+      } catch {}
       nav("/webinars/dodd-pause-readiness/confirmation");
     } catch (err) {
       console.error(err);

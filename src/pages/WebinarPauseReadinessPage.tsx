@@ -97,31 +97,18 @@ export default function WebinarPauseReadinessPage() {
             </p>
           </motion.div>
 
-          {/* Hero right: promo video + register card */}
+          {/* Hero right: promo video */}
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="space-y-6"
           >
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
-                <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
-              </div>
-              <PromoVideoPlayer />
-              <p className="mt-2 text-xs text-slate-500">
-                Narration plays via your browser. Click the speaker icon to mute.
-              </p>
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
             </div>
-
-            <div id="register">
-              <Card className="bg-slate-900/80 shadow-xl border-teal-500/20 backdrop-blur">
-                <CardContent className="p-6">
-                  <h2 className="text-2xl font-bold text-slate-100 mb-1">Save your seat</h2>
-                  <p className="text-sm text-slate-400 mb-4">Free 90-minute webinar. Replay included. 3-Day Masterclass offer for attendees.</p>
-                  <WebinarRegistrationForm />
-                </CardContent>
-              </Card>
-            </div>
+            <PromoVideoPlayer />
+            <p className="mt-2 text-xs text-slate-500">
+              Narration plays via your browser. Click the speaker icon to mute.
+            </p>
           </motion.div>
         </div>
       </section>
@@ -315,6 +302,27 @@ export default function WebinarPauseReadinessPage() {
           </p>
         </div>
       </section>
+
+      {/* REGISTRATION FORM */}
+      <section id="register" className="py-16 bg-slate-950 border-y border-teal-500/20 scroll-mt-20">
+        <div className="max-w-3xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Calendar className="h-3.5 w-3.5" /> Register for the live webinar
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100">Save Your Seat</h2>
+            <p className="mt-3 text-slate-300">
+              Free 90-minute webinar on Zoom · {WEBINAR_SERIES.date} · {WEBINAR_SERIES.time}. Replay included. After you register, the Zoom room opens automatically.
+            </p>
+          </div>
+          <Card className="bg-slate-900/80 shadow-xl border-teal-500/20 backdrop-blur">
+            <CardContent className="p-6 md:p-8">
+              <WebinarRegistrationForm />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
 
       {/* FINAL CTA */}
       <section className="py-16">
