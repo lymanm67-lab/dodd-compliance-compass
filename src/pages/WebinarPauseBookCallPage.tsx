@@ -102,7 +102,7 @@ export default function WebinarPauseBookCallPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-slate-100">
+    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-white">
       <Helmet>
         <title>Book a Provider Pause Readiness Call | FocusOS</title>
         <meta name="description" content="Schedule a free Provider Pause Readiness Call with the FocusOS team. Get personal guidance on compliance, documentation, and provider preparation." />
@@ -117,7 +117,7 @@ export default function WebinarPauseBookCallPage() {
           <Phone className="h-3.5 w-3.5" /> Free 30-minute consultation
         </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Book a Provider Pause Readiness Call</h1>
-        <p className="mt-3 text-lg text-slate-100 max-w-2xl">
+        <p className="mt-3 text-lg text-white max-w-2xl">
           Pick a date and time that works for you. We'll review your provider situation and map out a personal preparation plan during the pause.
         </p>
         <p className="mt-4 text-sm text-teal-300 inline-flex items-center gap-2">
@@ -138,34 +138,34 @@ export default function WebinarPauseBookCallPage() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="fn" className="text-slate-200">First name *</Label>
-                  <Input id="fn" value={firstName} onChange={(e) => setFirstName(e.target.value)} required className="bg-slate-800/60 border-slate-700 text-slate-100 mt-1" />
+                  <Label htmlFor="fn" className="text-white">First name *</Label>
+                  <Input id="fn" value={firstName} onChange={(e) => setFirstName(e.target.value)} required className="bg-slate-800/60 border-slate-700 text-white mt-1" />
                 </div>
                 <div>
-                  <Label htmlFor="ln" className="text-slate-200">Last name *</Label>
-                  <Input id="ln" value={lastName} onChange={(e) => setLastName(e.target.value)} required className="bg-slate-800/60 border-slate-700 text-slate-100 mt-1" />
+                  <Label htmlFor="ln" className="text-white">Last name *</Label>
+                  <Input id="ln" value={lastName} onChange={(e) => setLastName(e.target.value)} required className="bg-slate-800/60 border-slate-700 text-white mt-1" />
                 </div>
                 <div>
-                  <Label htmlFor="email" className="text-slate-200">Email *</Label>
-                  <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="bg-slate-800/60 border-slate-700 text-slate-100 mt-1" />
+                  <Label htmlFor="email" className="text-white">Email *</Label>
+                  <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="bg-slate-800/60 border-slate-700 text-white mt-1" />
                 </div>
                 <div>
-                  <Label htmlFor="phone" className="text-slate-200">Phone</Label>
-                  <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="bg-slate-800/60 border-slate-700 text-slate-100 mt-1" />
+                  <Label htmlFor="phone" className="text-white">Phone</Label>
+                  <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="bg-slate-800/60 border-slate-700 text-white mt-1" />
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <Label className="text-slate-200">Preferred date *</Label>
+                  <Label className="text-white">Preferred date *</Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
                         type="button"
                         variant="outline"
                         className={cn(
-                          "w-full justify-start text-left font-normal mt-1 bg-slate-800/60 border-slate-700 hover:bg-slate-800 text-slate-100",
-                          !date && "text-slate-200"
+                          "w-full justify-start text-left font-normal mt-1 bg-slate-800/60 border-slate-700 hover:bg-slate-800 text-white",
+                          !date && "text-white"
                         )}
                       >
                         <CalendarIcon className="h-4 w-4 mr-2 text-teal-300" />
@@ -183,10 +183,10 @@ export default function WebinarPauseBookCallPage() {
                       />
                     </PopoverContent>
                   </Popover>
-                  <p className="text-xs text-slate-200 mt-1">Weekdays only. Up to 45 days out.</p>
+                  <p className="text-xs text-white mt-1">Weekdays only. Up to 45 days out.</p>
                 </div>
                 <div>
-                  <Label className="text-slate-200">Preferred time *</Label>
+                  <Label className="text-white">Preferred time *</Label>
                   <div className="mt-1 grid grid-cols-3 gap-2">
                     {TIME_SLOTS.map((t) => (
                       <button
@@ -197,7 +197,7 @@ export default function WebinarPauseBookCallPage() {
                           "h-9 rounded-md text-xs font-medium border transition-colors inline-flex items-center justify-center gap-1",
                           time === t
                             ? "bg-teal-500 border-teal-400 text-slate-950"
-                            : "bg-slate-800/60 border-slate-700 text-slate-200 hover:border-teal-400 hover:text-teal-200",
+                            : "bg-slate-800/60 border-slate-700 text-white hover:border-teal-400 hover:text-teal-200",
                         )}
                       >
                         <Clock className="h-3 w-3" /> {formatTime12h(t)}
@@ -208,26 +208,26 @@ export default function WebinarPauseBookCallPage() {
               </div>
 
               <div>
-                <Label htmlFor="topic" className="text-slate-200">What would you like to focus on?</Label>
+                <Label htmlFor="topic" className="text-white">What would you like to focus on?</Label>
                 <select
                   id="topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="mt-1 w-full h-10 rounded-md bg-slate-800/60 border border-slate-700 text-slate-100 px-3"
+                  className="mt-1 w-full h-10 rounded-md bg-slate-800/60 border border-slate-700 text-white px-3"
                 >
                   {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>
               </div>
 
               <div>
-                <Label htmlFor="notes" className="text-slate-200">Anything we should know? (optional)</Label>
+                <Label htmlFor="notes" className="text-white">Anything we should know? (optional)</Label>
                 <Textarea
                   id="notes"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={4}
                   placeholder="Briefly share your current situation, county, or specific questions…"
-                  className="bg-slate-800/60 border-slate-700 text-slate-100 mt-1"
+                  className="bg-slate-800/60 border-slate-700 text-white mt-1"
                 />
               </div>
 
@@ -239,7 +239,7 @@ export default function WebinarPauseBookCallPage() {
               >
                 {submitting ? "Booking…" : "Request My Readiness Call"}
               </Button>
-              <p className="text-xs text-slate-200 text-center">
+              <p className="text-xs text-white text-center">
                 We'll email you to confirm the final time within 1 business day.
               </p>
             </form>
