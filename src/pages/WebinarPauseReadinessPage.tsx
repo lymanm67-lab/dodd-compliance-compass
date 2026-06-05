@@ -19,6 +19,8 @@ import { LazyImage } from "@/components/LazyImage";
 import lymanPhoto from "@/assets/lyman-montgomery.png.asset.json";
 import caregiverHero from "@/assets/webinar-caregiver-hero.jpg";
 import familySupport from "@/assets/webinar-family-support.jpg";
+import preparedProvider from "@/assets/webinar-prepared-provider.jpg";
+import hopefulWalk from "@/assets/webinar-hopeful-walk.jpg";
 import {
   WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES, MASTERCLASS_OFFER,
   FREE_TRIAL_OFFER, TRUST_STATS, OUTCOMES, WHO_FOR, TESTIMONIALS, FAQS, MASTERCLASS_BONUSES,
@@ -318,6 +320,25 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* IMAGERY: Prepared provider */}
+      <section className="max-w-6xl mx-auto px-4 pt-10">
+        <div className="grid md:grid-cols-5 gap-6 items-center">
+          <div className="md:col-span-2 rounded-2xl overflow-hidden border border-teal-500/20 shadow-lg">
+            <LazyImage
+              src={preparedProvider}
+              alt="Independent HCBS provider reviewing compliance documents at a home office, calm and prepared"
+              className="w-full h-full object-cover aspect-square"
+            />
+          </div>
+          <div className="md:col-span-3">
+            <p className="text-sm uppercase tracking-widest text-teal-300 font-semibold mb-2">From overwhelmed to organized</p>
+            <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
+              You don't need a bigger team or a fancier system. You need clear next steps — and a quiet hour to put them in place. The pause gives you that hour. We'll show you exactly how to use it.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* MODULES (agenda + topics merged) */}
       <section className="py-14">
         <div className="max-w-5xl mx-auto px-4">
@@ -590,6 +611,28 @@ export default function WebinarPauseReadinessPage() {
 
       {/* MASTERCLASS OFFER — hidden pre-registration; presented as a $97 bump on the confirmation page */}
 
+
+      {/* IMAGERY: Hopeful walk — pre-register band */}
+      <section className="relative">
+        <div className="max-w-6xl mx-auto px-4 pt-10 pb-4">
+          <div className="relative rounded-2xl overflow-hidden border border-teal-500/20 shadow-xl">
+            <LazyImage
+              src={hopefulWalk}
+              alt="Family caregiver walking hand-in-hand with her mother who has a developmental disability, in a sunny park"
+              className="w-full h-[280px] md:h-[360px] object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/40 to-transparent" />
+            <div className="absolute inset-0 flex items-center">
+              <div className="max-w-md px-6 md:px-10">
+                <p className="text-xs uppercase tracking-widest text-teal-300 font-semibold mb-2">Why we do this</p>
+                <p className="text-xl md:text-2xl font-semibold text-slate-100 leading-snug">
+                  Behind every compliance form is a real person counting on you to show up tomorrow.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* REGISTRATION FORM */}
       <section id="register" className="py-16 bg-slate-950 border-y border-teal-500/20 scroll-mt-20">
