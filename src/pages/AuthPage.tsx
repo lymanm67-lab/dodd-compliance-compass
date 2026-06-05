@@ -20,6 +20,7 @@ import { MultiStateExpansion } from "@/components/MultiStateExpansion";
 import { PageSEOConfig, FAQSchema } from "@/components/seo/PageSEO";
 import { ProductSchema } from "@/components/seo/StructuredData";
 import { WelcomeModal } from "@/components/WelcomeModal";
+import { WebinarLegislationBanner } from "@/components/marketing/WebinarLegislationBanner";
 import { SnapshotLeadCaptureCTA } from "@/components/SnapshotLeadCaptureCTA";
 import { isDisposableEmail } from "@/lib/disposableEmailValidator";
 import { checkPasswordBreach, formatBreachCount } from "@/lib/passwordBreachChecker";
