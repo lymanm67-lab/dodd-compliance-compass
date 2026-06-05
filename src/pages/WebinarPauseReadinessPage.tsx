@@ -263,7 +263,7 @@ export default function WebinarPauseReadinessPage() {
           </Card>
 
           <div className="mt-6 text-center">
-            <Button size="lg" asChild className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">
+            <Button size="lg" asChild className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
               <a href="#register">{LEGISLATION_ALERT.cta}</a>
             </Button>
           </div>
