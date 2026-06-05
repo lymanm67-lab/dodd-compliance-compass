@@ -93,7 +93,7 @@ export default function WebinarPauseReadinessPage() {
             </div>
             <p className="mt-5 text-sm text-slate-400 inline-flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-teal-400" />
-              Hosted by Focused Driven Compliance Advisors.
+              Hosted by Focused Driven Compliance, LLC
             </p>
           </motion.div>
 
