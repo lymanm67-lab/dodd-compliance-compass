@@ -1,10 +1,10 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { CheckCircle2, ArrowRight, Calendar, ClipboardList, FolderLock, Phone, Video } from "lucide-react";
+import { CheckCircle2, ArrowRight, Calendar, ClipboardList, FolderLock, Phone, Video, Sparkles, Gift } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
-import { WEBINAR_SERIES } from "@/config/pauseWebinar";
+import { WEBINAR_SERIES, MASTERCLASS_OFFER, MASTERCLASS_BONUSES } from "@/config/pauseWebinar";
 
 const NEXT_STEPS = [
   { icon: Calendar, text: "Add the webinar to your calendar — June 23, 2026 at 11:00 AM EST." },
@@ -69,6 +69,69 @@ export default function WebinarPauseConfirmationPage() {
           </CardContent>
         </Card>
       </section>
+
+      {/* ORDER BUMP — $97 3-Day Masterclass add-on */}
+      <section className="max-w-3xl mx-auto px-4 pb-10">
+        <Card className="bg-gradient-to-br from-amber-500/10 via-slate-900/80 to-teal-500/10 border-2 border-amber-400/50 shadow-2xl">
+          <CardContent className="p-6 md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
+                <Sparkles className="h-3.5 w-3.5" /> One-Time Attendee Bump
+              </div>
+              <div className="text-right">
+                <div className="text-xs text-slate-400 line-through">Reg. $497</div>
+                <div className="text-3xl font-extrabold text-amber-300">$97</div>
+              </div>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-100">
+              Add the {MASTERCLASS_OFFER.title}
+            </h2>
+            <p className="mt-1 text-teal-200 font-semibold text-sm">{MASTERCLASS_OFFER.length}</p>
+            <p className="mt-3 text-slate-300">{MASTERCLASS_OFFER.promise}</p>
+
+            <div className="grid md:grid-cols-3 gap-3 mt-5">
+              {MASTERCLASS_OFFER.days.map((d) => (
+                <div key={d.n} className="rounded-lg bg-slate-900/70 border border-teal-500/30 p-4">
+                  <div className="text-[10px] uppercase tracking-widest text-teal-300 font-bold mb-1">Day {d.n}</div>
+                  <div className="text-sm font-bold text-slate-100">{d.title}</div>
+                  <p className="text-xs text-slate-300 mt-1">{d.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 rounded-lg bg-slate-900/70 border border-amber-400/30 p-4">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 mb-2">
+                <Gift className="h-3.5 w-3.5" /> Plus $738 in bonuses
+              </div>
+              <ul className="space-y-1.5">
+                {MASTERCLASS_BONUSES.map((b) => (
+                  <li key={b.title} className="flex items-start gap-2 text-sm text-slate-200">
+                    <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
+                    <span className="flex-1">{b.title}</span>
+                    <span className="text-xs font-bold text-amber-300 whitespace-nowrap">{b.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <Button
+              size="lg"
+              asChild
+              className="mt-6 w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold h-12"
+            >
+              <Link to="/pause-readiness/checklist">
+                Add the Masterclass for $97 <ArrowRight className="h-4 w-4 ml-2" />
+              </Link>
+            </Button>
+            <p className="mt-2 text-center text-xs text-slate-400">
+              One-time offer for registered attendees only. Available until the webinar starts.
+            </p>
+          </CardContent>
+        </Card>
+      </section>
+
+
 
       <section className="max-w-3xl mx-auto px-4 pb-12">
         <Card className="bg-slate-900/80 border-teal-500/20">
