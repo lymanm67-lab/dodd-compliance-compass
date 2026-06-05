@@ -2064,6 +2064,48 @@ export type Database = {
         }
         Relationships: []
       }
+      compliance_vault_files: {
+        Row: {
+          category: string
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          mime_type: string | null
+          notes: string | null
+          size_bytes: number | null
+          updated_at: string
+          uploaded_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          mime_type?: string | null
+          notes?: string | null
+          size_bytes?: number | null
+          updated_at?: string
+          uploaded_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          mime_type?: string | null
+          notes?: string | null
+          size_bytes?: number | null
+          updated_at?: string
+          uploaded_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       consultant_activities: {
         Row: {
           activity_date: string
@@ -8352,6 +8394,72 @@ export type Database = {
         }
         Relationships: []
       }
+      pause_webinar_registrations: {
+        Row: {
+          admin_notes: string | null
+          attended: boolean | null
+          biggest_concern: string | null
+          county: string | null
+          created_at: string
+          current_status: string
+          currently_certified: boolean | null
+          email: string
+          first_name: string
+          follow_up_status: string | null
+          id: string
+          last_name: string
+          lead_stage: string
+          phone: string | null
+          planned_to_apply: boolean | null
+          provider_type: string
+          updated_at: string
+          user_id: string | null
+          wants_readiness_call: boolean | null
+        }
+        Insert: {
+          admin_notes?: string | null
+          attended?: boolean | null
+          biggest_concern?: string | null
+          county?: string | null
+          created_at?: string
+          current_status: string
+          currently_certified?: boolean | null
+          email: string
+          first_name: string
+          follow_up_status?: string | null
+          id?: string
+          last_name: string
+          lead_stage?: string
+          phone?: string | null
+          planned_to_apply?: boolean | null
+          provider_type: string
+          updated_at?: string
+          user_id?: string | null
+          wants_readiness_call?: boolean | null
+        }
+        Update: {
+          admin_notes?: string | null
+          attended?: boolean | null
+          biggest_concern?: string | null
+          county?: string | null
+          created_at?: string
+          current_status?: string
+          currently_certified?: boolean | null
+          email?: string
+          first_name?: string
+          follow_up_status?: string | null
+          id?: string
+          last_name?: string
+          lead_stage?: string
+          phone?: string | null
+          planned_to_apply?: boolean | null
+          provider_type?: string
+          updated_at?: string
+          user_id?: string | null
+          wants_readiness_call?: boolean | null
+        }
+        Relationships: []
+      }
       payroll_connections: {
         Row: {
           access_token: string | null
@@ -9005,6 +9113,90 @@ export type Database = {
           identifier?: string
           request_count?: number | null
           window_start?: string | null
+        }
+        Relationships: []
+      }
+      readiness_checklist_items: {
+        Row: {
+          category: string
+          completed: boolean
+          completed_at: string | null
+          created_at: string
+          id: string
+          item_key: string
+          notes: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          item_key: string
+          notes?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          completed?: boolean
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          item_key?: string
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      readiness_scores: {
+        Row: {
+          billing_pct: number | null
+          business_pct: number | null
+          compliance_pct: number | null
+          computed_at: string
+          created_at: string
+          documentation_pct: number | null
+          growth_pct: number | null
+          id: string
+          level: string | null
+          overall_pct: number | null
+          training_pct: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          billing_pct?: number | null
+          business_pct?: number | null
+          compliance_pct?: number | null
+          computed_at?: string
+          created_at?: string
+          documentation_pct?: number | null
+          growth_pct?: number | null
+          id?: string
+          level?: string | null
+          overall_pct?: number | null
+          training_pct?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          billing_pct?: number | null
+          business_pct?: number | null
+          compliance_pct?: number | null
+          computed_at?: string
+          created_at?: string
+          documentation_pct?: number | null
+          growth_pct?: number | null
+          id?: string
+          level?: string | null
+          overall_pct?: number | null
+          training_pct?: number | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
