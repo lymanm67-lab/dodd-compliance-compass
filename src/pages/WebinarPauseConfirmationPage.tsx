@@ -16,7 +16,7 @@ export default function WebinarPauseConfirmationPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-slate-100">
       <Helmet>
-        <title>You're Registered — DODD Provider Pause Readiness Series | FocusOS</title>
+        <title>You're Registered — DODD Provider Pause Readiness Webinar | FocusOS</title>
         <meta name="robots" content="noindex" />
       </Helmet>
 
@@ -26,7 +26,7 @@ export default function WebinarPauseConfirmationPage() {
         </div>
         <h1 className="text-4xl md:text-5xl font-bold text-slate-100">You Are Registered</h1>
         <p className="mt-4 text-lg text-slate-300">
-          You are now registered for the DODD Provider Pause Readiness Series. Use this time to prepare, organize, and strengthen your provider foundation.
+          You are now registered for the 90-minute DODD Provider Pause Readiness Webinar. Attend live to unlock the exclusive 3-Day Masterclass offer for attendees.
         </p>
       </section>
 

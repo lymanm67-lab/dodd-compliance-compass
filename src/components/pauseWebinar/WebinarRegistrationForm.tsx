@@ -155,7 +155,7 @@ export function WebinarRegistrationForm() {
       </div>
 
       <Button type="submit" size="lg" disabled={submitting} className="w-full">
-        {submitting ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Registering…</> : "Register for the Webinar Series"}
+        {submitting ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Registering…</> : "Register for the Webinar"}
       </Button>
       <p className="text-xs text-slate-300 text-center">
         Free to attend. We respect your inbox.
