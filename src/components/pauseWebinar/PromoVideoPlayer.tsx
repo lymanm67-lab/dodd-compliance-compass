@@ -356,7 +356,7 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
   const progress = Math.min(100, (elapsed / Math.max(totalMs, 1)) * 100);
 
   return (
-    <div className={`relative w-full ${fill ? "h-full min-h-[280px]" : "aspect-video"} rounded-2xl overflow-hidden border border-teal-500/30 shadow-2xl shadow-teal-500/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950`}>
+    <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-teal-500/30 shadow-2xl shadow-teal-500/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
       {/* Animated background gradient */}
       <motion.div
         className="absolute inset-0 opacity-50"
@@ -387,19 +387,12 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
       {/* Poster / Play overlay — uses uploaded webinar cover image */}
       {!playing && (
         <>
-          <div className="absolute inset-0 overflow-hidden">
-            <img
-              src={webinarCover.url}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full scale-105 object-cover object-center opacity-45 blur-md"
-            />
-            <img
-              src={webinarCover.url}
-              alt="DODD Provider Pause Readiness Webinar cover"
-              className="absolute inset-0 w-full h-full object-contain object-center"
-            />
-          </div>
+          <img
+            src={webinarCover.url}
+            alt="DODD Provider Pause Readiness Webinar cover"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/70 to-transparent" />
           <div className="absolute inset-x-0 bottom-3 md:bottom-4 flex justify-end px-6 md:px-8 z-10">
             <Button
