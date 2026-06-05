@@ -233,6 +233,7 @@ function AdminInner() {
                 <th className="p-2">Provider</th>
                 <th className="p-2">Status</th>
                 <th className="p-2">County</th>
+                <th className="p-2">Appointment</th>
                 <th className="p-2">Concern</th>
                 <th className="p-2">Stage</th>
                 <th className="p-2">Notes</th>
@@ -248,11 +249,29 @@ function AdminInner() {
                   <td className="p-2">
                     <div>{l.email}</div>
                     <div className="text-xs text-muted-foreground">{l.phone}</div>
-                    {l.wants_readiness_call && <span className="inline-block mt-1 text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Wants call</span>}
+                    {l.wants_readiness_call && <span className="inline-block mt-1 text-xs bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">Wants call</span>}
                   </td>
                   <td className="p-2">{l.provider_type}</td>
                   <td className="p-2 text-xs">{l.current_status}{l.currently_certified ? " ✓" : ""}</td>
                   <td className="p-2 text-xs">{l.county ?? "—"}</td>
+                  <td className="p-2 text-xs">
+                    {l.appointment_at ? (
+                      <div className="space-y-1">
+                        <div className="font-semibold text-slate-900">
+                          {new Date(l.appointment_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}
+                        </div>
+                        {l.appointment_topic && <div className="text-muted-foreground">{l.appointment_topic}</div>}
+                        {l.appointment_status && l.appointment_status !== "none" && (
+                          <span className="inline-block text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded uppercase tracking-wide">
+                            {l.appointment_status}
+                          </span>
+                        )}
+                        {l.appointment_notes && (
+                          <div className="text-[11px] text-muted-foreground italic line-clamp-2">{l.appointment_notes}</div>
+                        )}
+                      </div>
+                    ) : "—"}
+                  </td>
                   <td className="p-2 text-xs">{l.biggest_concern ?? "—"}</td>
                   <td className="p-2">
                     <Select value={l.lead_stage} onValueChange={(v) => updateLead(l.id, { lead_stage: v })}>
