@@ -34,6 +34,7 @@ export function WebinarRegistrationForm() {
     first_name: "", last_name: "", email: "", phone: "",
     provider_type: "", current_status: "", county: "",
     biggest_concern: "",
+    attendance_reason: "",
     currently_certified: false,
     planned_to_apply: false,
     wants_readiness_call: false,
