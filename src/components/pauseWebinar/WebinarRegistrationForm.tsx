@@ -24,6 +24,7 @@ const schema = z.object({
   current_status: z.string().min(1, "Select your status"),
   county: z.string().trim().max(100).optional().or(z.literal("")),
   biggest_concern: z.string().optional().or(z.literal("")),
+  attendance_reason: z.string().optional().or(z.literal("")),
 });
 
 export function WebinarRegistrationForm() {
