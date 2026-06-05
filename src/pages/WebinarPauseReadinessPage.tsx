@@ -4,12 +4,13 @@ import { Link } from "react-router-dom";
 import {
   Calendar, ShieldCheck, ClipboardList, BarChart3, Sparkles,
   ArrowRight, CheckCircle2, AlertTriangle, Building2, BookOpen,
-  TrendingUp, FolderLock, Target, Phone,
+  TrendingUp, FolderLock, Target, Phone, Clock, User,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { WebinarRegistrationForm } from "@/components/pauseWebinar/WebinarRegistrationForm";
 import { ComplianceDisclaimer } from "@/components/pauseWebinar/ComplianceDisclaimer";
+import { PromoVideoPlayer } from "@/components/pauseWebinar/PromoVideoPlayer";
 import {
   WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES,
 } from "@/config/pauseWebinar";
