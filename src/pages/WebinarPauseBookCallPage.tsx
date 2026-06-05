@@ -117,7 +117,7 @@ export default function WebinarPauseBookCallPage() {
           <Phone className="h-3.5 w-3.5" /> Free 30-minute consultation
         </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Book a Provider Pause Readiness Call</h1>
-        <p className="mt-3 text-lg text-slate-300 max-w-2xl">
+        <p className="mt-3 text-lg text-slate-100 max-w-2xl">
           Pick a date and time that works for you. We'll review your provider situation and map out a personal preparation plan during the pause.
         </p>
         <p className="mt-4 text-sm text-teal-300 inline-flex items-center gap-2">
@@ -165,7 +165,7 @@ export default function WebinarPauseBookCallPage() {
                         variant="outline"
                         className={cn(
                           "w-full justify-start text-left font-normal mt-1 bg-slate-800/60 border-slate-700 hover:bg-slate-800 text-slate-100",
-                          !date && "text-slate-400"
+                          !date && "text-slate-200"
                         )}
                       >
                         <CalendarIcon className="h-4 w-4 mr-2 text-teal-300" />
@@ -183,7 +183,7 @@ export default function WebinarPauseBookCallPage() {
                       />
                     </PopoverContent>
                   </Popover>
-                  <p className="text-xs text-slate-400 mt-1">Weekdays only. Up to 45 days out.</p>
+                  <p className="text-xs text-slate-200 mt-1">Weekdays only. Up to 45 days out.</p>
                 </div>
                 <div>
                   <Label className="text-slate-200">Preferred time *</Label>
@@ -239,7 +239,7 @@ export default function WebinarPauseBookCallPage() {
               >
                 {submitting ? "Booking…" : "Request My Readiness Call"}
               </Button>
-              <p className="text-xs text-slate-400 text-center">
+              <p className="text-xs text-slate-200 text-center">
                 We'll email you to confirm the final time within 1 business day.
               </p>
             </form>
