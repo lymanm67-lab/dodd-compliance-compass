@@ -387,19 +387,12 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
       {/* Poster / Play overlay — uses uploaded webinar cover image */}
       {!playing && (
         <>
-          <div className="absolute inset-0 overflow-hidden">
-            <img
-              src={webinarCover.url}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full scale-105 object-cover object-center opacity-45 blur-md"
-            />
-            <img
-              src={webinarCover.url}
-              alt="DODD Provider Pause Readiness Webinar cover"
-              className="absolute inset-0 w-full h-full object-contain object-center"
-            />
-          </div>
+          <img
+            src={webinarCover.url}
+            alt="DODD Provider Pause Readiness Webinar cover"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/70 to-transparent" />
           <div className="absolute inset-x-0 bottom-3 md:bottom-4 flex justify-end px-6 md:px-8 z-10">
             <Button
