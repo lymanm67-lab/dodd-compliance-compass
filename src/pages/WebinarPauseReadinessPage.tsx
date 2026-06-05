@@ -595,9 +595,21 @@ export default function WebinarPauseReadinessPage() {
               <ul className="space-y-2.5">
                 {MASTERCLASS_BONUSES.map((b) => (
                   <li key={b.title} className="flex items-start justify-between gap-3 rounded-lg bg-slate-800/60 border border-slate-700 px-4 py-3">
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 min-w-0">
                       <CheckCircle2 className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
-                      <span className="text-sm text-slate-200">{b.title}</span>
+                      <div className="min-w-0">
+                        <div className="text-sm text-slate-200">{b.title}</div>
+                        {b.href && b.cta && (
+                          <a
+                            href={b.href}
+                            {...(b.download ? { download: "" } : {})}
+                            {...(b.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                            className="inline-flex items-center gap-1 mt-1 text-xs font-semibold text-teal-300 hover:text-teal-200 underline underline-offset-2"
+                          >
+                            {b.cta} →
+                          </a>
+                        )}
+                      </div>
                     </div>
                     <span className="text-xs font-bold text-amber-300 whitespace-nowrap">{b.value}</span>
                   </li>
