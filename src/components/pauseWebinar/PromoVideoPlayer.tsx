@@ -86,7 +86,7 @@ const SCENES: Scene[] = [
     id: 3,
     durationMs: 6500,
     narration:
-      "Join Doctor Lyman Montgomery for a free five-session series. Prepare, Protect, and Position your provider business.",
+      "Join Doctor Lyman Montgomery for a free 90-minute webinar. Prepare, Protect, and Position your provider business — plus an exclusive 3-Day Masterclass offer for attendees.",
     render: () => (
       <div className="absolute inset-0">
         <img src={promoDocs} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
@@ -327,7 +327,7 @@ export function PromoVideoPlayer() {
             Watch the promo · {Math.round(TOTAL_MS / 1000)}s
           </div>
           <h3 className="text-2xl md:text-4xl font-extrabold text-white max-w-2xl">
-            DODD Provider Pause Readiness Series
+            DODD Provider Pause Readiness Webinar
           </h3>
           <p className="mt-3 text-teal-200 text-sm md:text-base">
             With Dr. Lyman Montgomery · June 23, 2026 · 11 AM EST
