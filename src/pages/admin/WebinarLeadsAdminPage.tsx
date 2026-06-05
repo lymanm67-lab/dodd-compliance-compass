@@ -33,13 +33,18 @@ interface Lead {
   attended: boolean;
   admin_notes: string | null;
   follow_up_status: string | null;
+  appointment_at: string | null;
+  appointment_topic: string | null;
+  appointment_notes: string | null;
+  appointment_status: string | null;
 }
 
 function exportCSV(rows: Lead[]) {
   const headers = [
     "Created", "First", "Last", "Email", "Phone", "Provider Type",
     "Current Status", "County", "Certified", "Planned", "Concern",
-    "Wants Call", "Stage", "Attended", "Follow-up", "Notes",
+    "Wants Call", "Appointment At", "Appointment Topic", "Appointment Status",
+    "Appointment Notes", "Stage", "Attended", "Follow-up", "Notes",
   ];
   const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const csv = [
@@ -48,7 +53,9 @@ function exportCSV(rows: Lead[]) {
       r.created_at, r.first_name, r.last_name, r.email, r.phone,
       r.provider_type, r.current_status, r.county,
       r.currently_certified, r.planned_to_apply, r.biggest_concern,
-      r.wants_readiness_call, r.lead_stage, r.attended,
+      r.wants_readiness_call, r.appointment_at, r.appointment_topic,
+      r.appointment_status, r.appointment_notes,
+      r.lead_stage, r.attended,
       r.follow_up_status, r.admin_notes,
     ].map(escape).join(",")),
   ].join("\n");
