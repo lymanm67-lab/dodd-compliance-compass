@@ -21,6 +21,7 @@ import caregiverHero from "@/assets/webinar-caregiver-hero.jpg";
 import familySupport from "@/assets/webinar-family-support.jpg";
 import preparedProvider from "@/assets/webinar-prepared-provider.jpg";
 import hopefulWalk from "@/assets/webinar-hopeful-walk.jpg";
+import doctorVisit from "@/assets/webinar-doctor-visit.jpg";
 import {
   WEBINAR_SERIES, PAIN_POINTS, OPPORTUNITY_PILLARS, WEBINAR_MODULES, MASTERCLASS_OFFER,
   FREE_TRIAL_OFFER, TRUST_STATS, OUTCOMES, WHO_FOR, TESTIMONIALS, FAQS, MASTERCLASS_BONUSES,
@@ -264,6 +265,25 @@ export default function WebinarPauseReadinessPage() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* IMAGERY: Doctor visit — the human cost of the pause */}
+      <section className="max-w-6xl mx-auto px-4 pt-10">
+        <div className="grid md:grid-cols-5 gap-6 items-center">
+          <div className="md:col-span-3 order-2 md:order-1">
+            <p className="text-sm uppercase tracking-widest text-amber-300 font-semibold mb-2">What's actually at stake</p>
+            <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
+              While the pause plays out in policy memos, your individuals still have doctor visits, medication refills, and rides that have to happen. The families counting on you can't wait for clarity — they need a provider who is ready when it lifts.
+            </p>
+          </div>
+          <div className="md:col-span-2 order-1 md:order-2 rounded-2xl overflow-hidden border border-amber-500/20 shadow-lg">
+            <LazyImage
+              src={doctorVisit}
+              alt="Older Black son gently supporting his elderly mother using a walker at a doctor's office waiting room"
+              className="w-full h-full object-cover aspect-square"
+            />
           </div>
         </div>
       </section>
