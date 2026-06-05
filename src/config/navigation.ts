@@ -149,6 +149,13 @@ export const navCategories: NavCategory[] = [
     phase: "Learn",
   },
   {
+    label: "Webinar Series",
+    href: "/webinars/dodd-pause-readiness",
+    icon: PlayCircle,
+    iconColor: "text-rose-400",
+    phase: "Learn",
+  },
+  {
     label: "Zion's Caregivers (Demo)",
     icon: PlayCircle,
     iconColor: "text-blue-400",
