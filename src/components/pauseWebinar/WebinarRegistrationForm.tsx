@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-  PROVIDER_TYPES, CURRENT_STATUS_OPTIONS, BIGGEST_CONCERNS,
+  PROVIDER_TYPES, CURRENT_STATUS_OPTIONS, BIGGEST_CONCERNS, ATTENDANCE_REASONS,
 } from "@/config/pauseWebinar";
 import { Loader2 } from "lucide-react";
 
