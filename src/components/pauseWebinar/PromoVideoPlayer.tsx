@@ -356,7 +356,7 @@ export function PromoVideoPlayer({ fill = false }: { fill?: boolean } = {}) {
   const progress = Math.min(100, (elapsed / Math.max(totalMs, 1)) * 100);
 
   return (
-    <div className={`relative w-full ${fill ? "h-full min-h-[280px]" : "aspect-video"} rounded-2xl overflow-hidden border border-teal-500/30 shadow-2xl shadow-teal-500/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950`}>
+    <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-teal-500/30 shadow-2xl shadow-teal-500/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
       {/* Animated background gradient */}
       <motion.div
         className="absolute inset-0 opacity-50"
