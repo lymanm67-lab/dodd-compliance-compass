@@ -8397,6 +8397,10 @@ export type Database = {
       pause_webinar_registrations: {
         Row: {
           admin_notes: string | null
+          appointment_at: string | null
+          appointment_notes: string | null
+          appointment_status: string | null
+          appointment_topic: string | null
           attended: boolean | null
           biggest_concern: string | null
           county: string | null
@@ -8418,6 +8422,10 @@ export type Database = {
         }
         Insert: {
           admin_notes?: string | null
+          appointment_at?: string | null
+          appointment_notes?: string | null
+          appointment_status?: string | null
+          appointment_topic?: string | null
           attended?: boolean | null
           biggest_concern?: string | null
           county?: string | null
@@ -8439,6 +8447,10 @@ export type Database = {
         }
         Update: {
           admin_notes?: string | null
+          appointment_at?: string | null
+          appointment_notes?: string | null
+          appointment_status?: string | null
+          appointment_topic?: string | null
           attended?: boolean | null
           biggest_concern?: string | null
           county?: string | null
