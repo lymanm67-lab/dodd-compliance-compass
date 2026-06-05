@@ -114,6 +114,60 @@ export default function WebinarPauseReadinessPage() {
         </div>
       </section>
 
+      {/* PROMO VIDEO + PRESENTER */}
+      <section className="py-12 md:py-16 bg-slate-950/60 border-y border-slate-800">
+        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-5 gap-8 items-center">
+          <div className="lg:col-span-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1 text-xs font-semibold text-teal-300 mb-3">
+              <Sparkles className="h-3.5 w-3.5" /> Watch the 30-second promo
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-100 mb-5">
+              See what the series covers
+            </h2>
+            <PromoVideoPlayer />
+            <p className="mt-3 text-xs text-slate-500">
+              Narration plays via your browser. Click the speaker icon to mute.
+            </p>
+          </div>
+
+          {/* Presenter */}
+          <div className="lg:col-span-2">
+            <Card className="bg-slate-900/80 border-teal-500/20">
+              <CardContent className="p-6">
+                <div className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-3">
+                  Your Presenter
+                </div>
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="h-16 w-16 rounded-full bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center text-2xl font-black text-slate-950 shrink-0">
+                    LM
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-100">{WEBINAR_SERIES.presenter.name}</h3>
+                    <p className="text-sm text-teal-200">{WEBINAR_SERIES.presenter.title}</p>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  {WEBINAR_SERIES.presenter.bio}
+                </p>
+                <div className="mt-5 space-y-2 text-sm">
+                  <div className="flex items-center gap-2 text-slate-200">
+                    <Calendar className="h-4 w-4 text-teal-400" />
+                    <span className="font-semibold">{WEBINAR_SERIES.date}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-slate-200">
+                    <Clock className="h-4 w-4 text-teal-400" />
+                    <span className="font-semibold">{WEBINAR_SERIES.time}</span>
+                  </div>
+                </div>
+                <Button asChild className="w-full mt-5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold">
+                  <a href="#register">Save My Seat</a>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* PROBLEM */}
       <section className="bg-slate-950/60 py-14 border-y border-slate-800">
         <div className="max-w-6xl mx-auto px-4">
