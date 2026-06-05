@@ -12753,6 +12753,54 @@ export type Database = {
         }
         Relationships: []
       }
+      payroll_connections_safe: {
+        Row: {
+          company_id: string | null
+          company_name: string | null
+          connected_at: string | null
+          created_at: string | null
+          has_access_token: boolean | null
+          id: string | null
+          last_sync_at: string | null
+          provider: string | null
+          settings: Json | null
+          sync_enabled: boolean | null
+          token_valid: boolean | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          company_id?: string | null
+          company_name?: string | null
+          connected_at?: string | null
+          created_at?: string | null
+          has_access_token?: never
+          id?: string | null
+          last_sync_at?: string | null
+          provider?: string | null
+          settings?: Json | null
+          sync_enabled?: boolean | null
+          token_valid?: never
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          company_id?: string | null
+          company_name?: string | null
+          connected_at?: string | null
+          created_at?: string | null
+          has_access_token?: never
+          id?: string | null
+          last_sync_at?: string | null
+          provider?: string | null
+          settings?: Json | null
+          sync_enabled?: boolean | null
+          token_valid?: never
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       can_view_shift_note: {
