@@ -1,0 +1,199 @@
+export const WEBINAR_SERIES = {
+  title: "DODD Provider Pause Readiness Series",
+  subtitle: "Use the Pause to Prepare, Protect, and Position Your Provider Business",
+  bookCallUrl: "/coach",
+};
+
+export const PROVIDER_TYPES = [
+  "Future Independent Provider",
+  "Current Independent Provider",
+  "Small Agency Provider",
+  "Agency Owner",
+  "DSP",
+  "Consultant or Support Professional",
+  "Other",
+] as const;
+
+export const CURRENT_STATUS_OPTIONS = [
+  "Not certified yet",
+  "Application was planned",
+  "Application was submitted before the pause",
+  "Currently certified",
+  "Agency provider",
+  "Not sure",
+] as const;
+
+export const BIGGEST_CONCERNS = [
+  "Understanding the pause",
+  "Getting certified",
+  "Compliance documentation",
+  "Training requirements",
+  "Billing and EVV",
+  "Audit readiness",
+  "Business setup",
+  "Finding clients or referrals",
+  "Other",
+] as const;
+
+export const PAIN_POINTS = [
+  "I was planning to apply, but now I do not know what to do.",
+  "I am already certified, but I want to protect my provider status.",
+  "I need help organizing my documentation and training records.",
+  "I do not fully understand billing, EVV, or compliance expectations.",
+  "I want to be ready when the application window opens again.",
+  "I do not want to make a mistake that creates compliance risk.",
+];
+
+export const OPPORTUNITY_PILLARS = [
+  { title: "Prepare", body: "Gather documents, training records, policies, and readiness materials before the pause is lifted." },
+  { title: "Protect", body: "Review service documentation, compliance files, billing habits, and provider responsibilities." },
+  { title: "Position", body: "Strengthen your business foundation so you are ready for referrals, reviews, and future growth." },
+];
+
+export const WEBINAR_MODULES = [
+  { n: 1, title: "Understanding the DODD Provider Pause", description: "Learn what the pause means, who may be affected, what current providers can still do, and what future providers should prepare during the waiting period." },
+  { n: 2, title: "Independent Provider Readiness Checklist", description: "Walk through the key documents, training records, business setup items, and compliance habits future providers should begin organizing now." },
+  { n: 3, title: "Protecting Your Certification as a Current Provider", description: "Review the core compliance areas current providers should monitor, including documentation, training, incident reporting, billing support, and service delivery records." },
+  { n: 4, title: "Compliance Files, Documentation, and Audit Readiness", description: "Learn how to organize provider files, track missing items, prepare for reviews, and avoid common documentation mistakes." },
+  { n: 5, title: "Turning the Pause Into a Business Advantage", description: "Learn how providers can improve operations, strengthen referral readiness, build county relationships, and prepare for sustainable growth." },
+];
+
+export type ChecklistCategory = {
+  key: string;
+  label: string;
+  scoreCategory: "documentation" | "training" | "compliance" | "billing" | "business" | "growth";
+  items: { key: string; label: string }[];
+};
+
+export const CHECKLIST_CATEGORIES: ChecklistCategory[] = [
+  {
+    key: "personal_business",
+    label: "Personal and business information",
+    scoreCategory: "business",
+    items: [
+      { key: "pb_legal_name", label: "Legal name and SSN/EIN on file" },
+      { key: "pb_address", label: "Current address and contact info documented" },
+      { key: "pb_resume", label: "Provider resume / bio current" },
+    ],
+  },
+  {
+    key: "required_training",
+    label: "Required training",
+    scoreCategory: "training",
+    items: [
+      { key: "tr_initial_dodd", label: "Initial DODD provider training complete" },
+      { key: "tr_cpr_first_aid", label: "CPR and First Aid current" },
+      { key: "tr_mui", label: "MUI / UI training current" },
+      { key: "tr_hipaa", label: "HIPAA training complete" },
+      { key: "tr_annual_8hr", label: "Annual 8-hour training tracked" },
+    ],
+  },
+  {
+    key: "compliance_docs",
+    label: "Compliance documents",
+    scoreCategory: "compliance",
+    items: [
+      { key: "cd_bci_fbi", label: "BCI and FBI background checks on file" },
+      { key: "cd_abuser_registry", label: "Abuser Registry check current" },
+      { key: "cd_driver_license", label: "Driver license / auto insurance on file" },
+      { key: "cd_tb_test", label: "TB test on file" },
+    ],
+  },
+  {
+    key: "service_doc",
+    label: "Service documentation readiness",
+    scoreCategory: "documentation",
+    items: [
+      { key: "sd_isp_review", label: "ISP review process documented" },
+      { key: "sd_progress_notes", label: "Progress note template ready" },
+      { key: "sd_outcome_tracking", label: "Outcome tracking method in place" },
+    ],
+  },
+  {
+    key: "billing_evv",
+    label: "Billing and EVV readiness",
+    scoreCategory: "billing",
+    items: [
+      { key: "be_evv_account", label: "EVV (Sandata) account active" },
+      { key: "be_billing_codes", label: "HCPCS / billing codes understood" },
+      { key: "be_claims_workflow", label: "Claims submission workflow defined" },
+    ],
+  },
+  {
+    key: "policies",
+    label: "Policies and procedures",
+    scoreCategory: "compliance",
+    items: [
+      { key: "pp_incident_reporting", label: "Incident reporting policy written" },
+      { key: "pp_hipaa_policy", label: "HIPAA / privacy policy written" },
+      { key: "pp_emergency_plan", label: "Emergency / backup staffing plan" },
+    ],
+  },
+  {
+    key: "county_board",
+    label: "County board relationship preparation",
+    scoreCategory: "growth",
+    items: [
+      { key: "cb_intro_sent", label: "Introduction sent to local SSAs" },
+      { key: "cb_referral_packet", label: "One-page referral packet ready" },
+    ],
+  },
+  {
+    key: "business_foundation",
+    label: "Business foundation",
+    scoreCategory: "business",
+    items: [
+      { key: "bf_llc_formed", label: "LLC formed and EIN issued" },
+      { key: "bf_business_bank", label: "Business bank account open" },
+      { key: "bf_liability_insurance", label: "Professional liability insurance active" },
+      { key: "bf_accounting", label: "Accounting / bookkeeping system set up" },
+    ],
+  },
+  {
+    key: "next_steps",
+    label: "Next-step action plan",
+    scoreCategory: "growth",
+    items: [
+      { key: "ns_priorities_set", label: "Top 3 priorities documented" },
+      { key: "ns_call_scheduled", label: "Provider Pause Readiness Call scheduled" },
+    ],
+  },
+];
+
+export const VAULT_CATEGORIES = [
+  "Training certificates",
+  "CPR and First Aid",
+  "Background check documents",
+  "Provider certification documents",
+  "Policies and procedures",
+  "Service documentation samples",
+  "Incident reporting materials",
+  "Billing support documents",
+  "Business formation documents",
+  "Insurance documents",
+] as const;
+
+export const SCORE_LEVELS = [
+  { min: 90, label: "Strong Readiness Position", color: "text-emerald-600", bg: "bg-emerald-50" },
+  { min: 70, label: "Nearly Ready", color: "text-sky-600", bg: "bg-sky-50" },
+  { min: 40, label: "Needs Work", color: "text-amber-600", bg: "bg-amber-50" },
+  { min: 0, label: "Not Ready Yet", color: "text-rose-600", bg: "bg-rose-50" },
+];
+
+export function getReadinessLevel(pct: number) {
+  return SCORE_LEVELS.find((l) => pct >= l.min) ?? SCORE_LEVELS[SCORE_LEVELS.length - 1];
+}
+
+export const LEAD_STAGES = [
+  { value: "registered", label: "Registered" },
+  { value: "attended", label: "Attended Webinar" },
+  { value: "checklist_done", label: "Completed Checklist" },
+  { value: "call_requested", label: "Requested Readiness Call" },
+  { value: "consult_booked", label: "Consultation Booked" },
+  { value: "proposal_sent", label: "Proposal Sent" },
+  { value: "converted", label: "Client Converted" },
+  { value: "not_ready", label: "Not Ready Yet" },
+] as const;
+
+export const DISCLAIMER_TEXT =
+  "This webinar series is for educational and informational purposes only. It does not guarantee provider approval, certification, enrollment, payment, or compliance outcomes. Providers are responsible for reviewing current guidance from Ohio Medicaid, DODD, and applicable county boards, and for following all laws, rules, and requirements.";
