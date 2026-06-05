@@ -128,12 +128,9 @@ export default function WebinarPauseReadinessPage() {
 
       {/* PRESENTER */}
       <section className="py-12 md:py-16 bg-slate-950/60 border-y border-slate-800">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="lg:col-span-2">
+        <div className="max-w-3xl mx-auto px-4">
+          <div>
 
-
-          {/* Presenter */}
-          <div className="lg:col-span-2">
             <Card className="bg-slate-900/80 border-teal-500/20">
               <CardContent className="p-6">
                 <div className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-3">
