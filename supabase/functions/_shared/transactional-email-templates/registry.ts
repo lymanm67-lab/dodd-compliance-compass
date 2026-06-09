@@ -19,6 +19,7 @@ import { template as baaSignedConfirmation } from './baa-signed-confirmation.tsx
 import { template as trialOnboarding } from './trial-onboarding.tsx'
 import { template as trialAccessInstructions } from './trial-access-instructions.tsx'
 import { template as zionsOnboardingFollowup } from './zions-onboarding-followup.tsx'
+import { template as webinarPauseInvite } from './webinar-pause-invite.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
@@ -31,5 +32,6 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'trial-onboarding': trialOnboarding,
   'trial-access-instructions': trialAccessInstructions,
   'zions-onboarding-followup': zionsOnboardingFollowup,
+  'webinar-pause-invite': webinarPauseInvite,
 }
 
