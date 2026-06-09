@@ -193,6 +193,7 @@ const PauseReadinessChecklistPage = lazy(() => import("./pages/PauseReadinessChe
 const PauseReadinessVaultPage = lazy(() => import("./pages/PauseReadinessVaultPage"));
 const WebinarLeadsAdminPage = lazy(() => import("./pages/admin/WebinarLeadsAdminPage"));
 const WebinarInsightsPage = lazy(() => import("./pages/admin/WebinarInsightsPage"));
+const WebinarBlastPage = lazy(() => import("./pages/admin/WebinarBlastPage"));
 const AgencyStartupPage = lazy(() => import("./pages/AgencyStartupPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const SustainingAgencyPage = lazy(() => import("./pages/SustainingAgencyPage"));
@@ -524,6 +525,7 @@ function AnimatedRoutes() {
                 <Route path="/pause-readiness/checklist" element={<PauseReadinessChecklistPage />} />
                 <Route path="/pause-readiness/vault" element={<PauseReadinessVaultPage />} />
                 <Route path="/admin/webinar-leads" element={<WebinarLeadsAdminPage />} />
+                <Route path="/admin/webinar-blast" element={<WebinarBlastPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
                 <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
