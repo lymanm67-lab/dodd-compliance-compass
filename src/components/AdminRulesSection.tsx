@@ -203,6 +203,26 @@ export function AdminRulesSection() {
     }
   };
 
+  const handleSyncProposed = async () => {
+    setSyncingProposed(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("scrape-proposed-rules");
+      if (error) throw error;
+      if (data?.success) {
+        toast.success(
+          `Found ${data.extracted} proposed rule change${data.extracted === 1 ? "" : "s"}, inserted ${data.inserted} new`,
+        );
+      } else {
+        throw new Error(data?.error || "Sync failed");
+      }
+    } catch (error) {
+      console.error("Error syncing proposed rules:", error);
+      toast.error("Failed to sync proposed rules");
+    } finally {
+      setSyncingProposed(false);
+    }
+  };
+
   const filteredRules = rules.filter(
     (rule) =>
       rule.rule_number.toLowerCase().includes(searchQuery.toLowerCase()) ||
