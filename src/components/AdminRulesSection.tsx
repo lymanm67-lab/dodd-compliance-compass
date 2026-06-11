@@ -154,6 +154,7 @@ export function AdminRulesSection() {
   const [rules, setRules] = useState<AdminRule[]>([]);
   const [loading, setLoading] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [syncingProposed, setSyncingProposed] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [lastSynced, setLastSynced] = useState<string | null>(null);
 
@@ -199,6 +200,26 @@ export function AdminRulesSection() {
       toast.error("Failed to sync administrative rules");
     } finally {
       setSyncing(false);
+    }
+  };
+
+  const handleSyncProposed = async () => {
+    setSyncingProposed(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("scrape-proposed-rules");
+      if (error) throw error;
+      if (data?.success) {
+        toast.success(
+          `Found ${data.extracted} proposed rule change${data.extracted === 1 ? "" : "s"}, inserted ${data.inserted} new`,
+        );
+      } else {
+        throw new Error(data?.error || "Sync failed");
+      }
+    } catch (error) {
+      console.error("Error syncing proposed rules:", error);
+      toast.error("Failed to sync proposed rules");
+    } finally {
+      setSyncingProposed(false);
     }
   };
 
@@ -335,15 +356,26 @@ export function AdminRulesSection() {
                     </CardDescription>
                   </div>
                 </div>
-                <Button 
-                  onClick={handleSync} 
-                  disabled={syncing}
-                  variant="outline"
-                  className="gap-2"
-                >
-                  <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
-                  {syncing ? "Syncing..." : "Sync Rules"}
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleSyncProposed}
+                    disabled={syncingProposed}
+                    variant="default"
+                    className="gap-2"
+                  >
+                    <RefreshCw className={`w-4 h-4 ${syncingProposed ? "animate-spin" : ""}`} />
+                    {syncingProposed ? "Scanning..." : "Sync Proposed Rules"}
+                  </Button>
+                  <Button
+                    onClick={handleSync}
+                    disabled={syncing}
+                    variant="outline"
+                    className="gap-2"
+                  >
+                    <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
+                    {syncing ? "Syncing..." : "Sync Rules"}
+                  </Button>
+                </div>
               </div>
             </CardHeader>
             <CardContent>
