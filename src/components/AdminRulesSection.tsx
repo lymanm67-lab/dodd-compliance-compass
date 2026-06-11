@@ -356,15 +356,26 @@ export function AdminRulesSection() {
                     </CardDescription>
                   </div>
                 </div>
-                <Button 
-                  onClick={handleSync} 
-                  disabled={syncing}
-                  variant="outline"
-                  className="gap-2"
-                >
-                  <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
-                  {syncing ? "Syncing..." : "Sync Rules"}
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleSyncProposed}
+                    disabled={syncingProposed}
+                    variant="default"
+                    className="gap-2"
+                  >
+                    <RefreshCw className={`w-4 h-4 ${syncingProposed ? "animate-spin" : ""}`} />
+                    {syncingProposed ? "Scanning..." : "Sync Proposed Rules"}
+                  </Button>
+                  <Button
+                    onClick={handleSync}
+                    disabled={syncing}
+                    variant="outline"
+                    className="gap-2"
+                  >
+                    <RefreshCw className={`w-4 h-4 ${syncing ? "animate-spin" : ""}`} />
+                    {syncing ? "Syncing..." : "Sync Rules"}
+                  </Button>
+                </div>
               </div>
             </CardHeader>
             <CardContent>
