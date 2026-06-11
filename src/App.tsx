@@ -526,6 +526,7 @@ function AnimatedRoutes() {
                 <Route path="/pause-readiness/vault" element={<PauseReadinessVaultPage />} />
                 <Route path="/admin/webinar-leads" element={<WebinarLeadsAdminPage />} />
                 <Route path="/admin/webinar-blast" element={<WebinarBlastPage />} />
+                <Route path="/admin/webinar-insights" element={<WebinarInsightsPage />} />
                 <Route path="/start-agency" element={<AgencyStartupPage />} />
                 <Route path="/sustaining-agency" element={<SustainingAgencyPage />} />
                 <Route path="/consultant-dashboard" element={<ConsultantDashboardPage />} />
