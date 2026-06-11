@@ -22,6 +22,7 @@ import { template as zionsOnboardingFollowup } from './zions-onboarding-followup
 import { template as webinarPauseInvite } from './webinar-pause-invite.tsx'
 import { template as webinarPauseReminder } from './webinar-pause-reminder.tsx'
 import { template as webinarRegistrationNotify } from './webinar-registration-notify.tsx'
+import { template as webinarPauseExplainer } from './webinar-pause-explainer.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
