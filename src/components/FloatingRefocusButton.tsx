@@ -1,12 +1,18 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Brain, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function FloatingRefocusButton() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [showTooltip, setShowTooltip] = useState(false);
+
+  // Hide on the focus mode page itself — it's redundant and blocks content
+  if (location.pathname.startsWith("/agency-focus-mode")) {
+    return null;
+  }
 
   const handleClick = () => {
     navigate("/agency-focus-mode");
