@@ -155,6 +155,10 @@ project_id = "wsnrbiavnlmjxadarsbd"
     verify_jwt = false
   [functions.youtube-upload]
     verify_jwt = false
+  [functions.notify-webinar-registration]
+    verify_jwt = false
+  [functions.webinar-weekly-reminder]
+    verify_jwt = false
 
 [functions.process-email-queue]
 verify_jwt = true
