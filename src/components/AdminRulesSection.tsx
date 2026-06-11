@@ -154,6 +154,7 @@ export function AdminRulesSection() {
   const [rules, setRules] = useState<AdminRule[]>([]);
   const [loading, setLoading] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [syncingProposed, setSyncingProposed] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [lastSynced, setLastSynced] = useState<string | null>(null);
 
