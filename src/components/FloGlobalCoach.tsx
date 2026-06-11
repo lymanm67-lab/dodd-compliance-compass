@@ -28,16 +28,16 @@ export function FloGlobalCoach() {
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Hide Flo on admin routes where the floating button gets in the way
-  if (typeof window !== "undefined" && window.location.pathname.startsWith("/admin")) {
-    return null;
-  }
-
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages]);
+
+  // Hide Flo on admin routes where the floating button gets in the way
+  if (typeof window !== "undefined" && window.location.pathname.startsWith("/admin")) {
+    return null;
+  }
 
   const sendMessage = async (text: string) => {
     if (!text.trim() || isLoading) return;
