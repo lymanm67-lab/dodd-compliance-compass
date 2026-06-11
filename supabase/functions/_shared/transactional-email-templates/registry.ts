@@ -20,6 +20,8 @@ import { template as trialOnboarding } from './trial-onboarding.tsx'
 import { template as trialAccessInstructions } from './trial-access-instructions.tsx'
 import { template as zionsOnboardingFollowup } from './zions-onboarding-followup.tsx'
 import { template as webinarPauseInvite } from './webinar-pause-invite.tsx'
+import { template as webinarPauseReminder } from './webinar-pause-reminder.tsx'
+import { template as webinarRegistrationNotify } from './webinar-registration-notify.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
@@ -33,5 +35,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'trial-access-instructions': trialAccessInstructions,
   'zions-onboarding-followup': zionsOnboardingFollowup,
   'webinar-pause-invite': webinarPauseInvite,
+  'webinar-pause-reminder': webinarPauseReminder,
+  'webinar-registration-notify': webinarRegistrationNotify,
 }
 
