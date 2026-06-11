@@ -38,5 +38,6 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'webinar-pause-invite': webinarPauseInvite,
   'webinar-pause-reminder': webinarPauseReminder,
   'webinar-registration-notify': webinarRegistrationNotify,
+  'webinar-pause-explainer': webinarPauseExplainer,
 }
 
