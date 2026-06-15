@@ -116,8 +116,9 @@ export default function ZionsCaregiversPage() {
   return (
     <div className="force-light-theme min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
       <Helmet>
-        <title>Zion's Caregivers — Paperless Field Module | FocusOS</title>
-        <meta name="description" content="Branded mobile clock-in, HPC, Transportation, and MAR/TAR forms for Zion's Caregivers LLC. Scan paper forms or document directly from any phone." />
+        <title>Agency Demo — Paperless Field Module | FocusOS</title>
+        <meta name="description" content="Reusable branded mobile clock-in, HPC, Transportation, and MAR/TAR forms demo for any agency client. Scan paper forms or document directly from any phone." />
+
       </Helmet>
 
       <div className="max-w-6xl mx-auto px-4 py-10 space-y-6">
@@ -151,8 +152,8 @@ export default function ZionsCaregiversPage() {
           <CardContent className="p-5 flex flex-col md:flex-row md:items-center gap-4">
             <div className="rounded-xl bg-white/15 p-3"><Sparkles className="h-6 w-6" /></div>
             <div className="flex-1">
-              <div className="font-semibold text-lg">New: Zion's Employee Portal</div>
-              <p className="text-sm text-blue-50">A guided 8-step walkthrough — Profile, Schedule, Clock In, Log Visit, Incidents, Forms, Requests & Inbox, Pay — just like the FocusOS Employee Portal but branded for Zion's.</p>
+              <div className="font-semibold text-lg">Employee Portal Demo</div>
+              <p className="text-sm text-blue-50">A guided 8-step walkthrough — Profile, Schedule, Clock In, Log Visit, Incidents, Forms, Requests & Inbox, Pay — a branded Employee Portal template you can show any new client.</p>
             </div>
             <Button asChild size="lg" variant="secondary" className="bg-white text-blue-700 hover:bg-blue-50">
               <Link to="/agency/zions-caregivers/portal">Open Portal <ArrowRight className="h-4 w-4 ml-1" /></Link>
@@ -167,7 +168,7 @@ export default function ZionsCaregiversPage() {
               <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
                 <img
                   src={s.image}
-                  alt={`Zion's Caregivers — ${s.label}`}
+                  alt={`Agency Demo — ${s.label}`}
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
