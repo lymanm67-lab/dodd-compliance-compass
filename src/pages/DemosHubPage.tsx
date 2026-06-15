@@ -122,24 +122,21 @@ const DEMOS = [
 ];
 
 export default function DemosHubPage() {
-  const isZions = useIsZionsAgency();
-  const demos = isZions
-    ? [
-        ...DEMOS,
-        {
-          id: "zions-caregivers",
-          title: "Zion's Caregivers — Branded Module",
-          subtitle: "Agency-specific demo · clock in/out + paper-free forms",
-          description:
-            "Devaner Hamler's branded staff training module: animated clock-in walkthrough, digital HPC log, transportation log, MAR sheet, and camera scan of paper forms.",
-          href: "/agency/zions-caregivers",
-          cover: dayCover,
-          Icon: HeartHandshake,
-          accent: "#1e3a8a",
-          audience: "For Zion's Caregivers LLC",
-        },
-      ]
-    : DEMOS;
+  const demos = [
+    ...DEMOS,
+    {
+      id: "zions-caregivers",
+      title: "Agency Demo — Branded Module Template",
+      subtitle: "Reusable demo · clock in/out + paper-free forms",
+      description:
+        "A re-skinnable branded staff module you can show any new client: animated clock-in walkthrough, digital HPC log, transportation log, MAR sheet, and camera scan of paper forms.",
+      href: "/agency/zions-caregivers",
+      cover: dayCover,
+      Icon: HeartHandshake,
+      accent: "#1e3a8a",
+      audience: "For any new agency client",
+    },
+  ];
   return (
     <>
       <Helmet>

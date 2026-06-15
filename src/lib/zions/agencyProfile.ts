@@ -1,12 +1,15 @@
-// Zion's Caregivers LLC — pre-filled agency context for the branded module.
+// Generic agency demo template — pre-filled sample data for any new client.
+// Rebranded from the original Zion's Caregivers module so it can be re-skinned
+// per tenant. Update the values here (or load them from useAgencyProfile) to
+// drop in a new client's name, owner, provider #, and sample individual.
 export const ZIONS_AGENCY = {
-  name: "Zion's Caregivers LLC",
-  ownerName: "Devaner Hamler",
-  providerNumber: "7720020",
-  county: "Summit",
-  address: "50 Cotter Ave Apt 211, Akron OH 44305",
+  name: "Demo Agency LLC",
+  ownerName: "Agency Owner",
+  providerNumber: "0000000",
+  county: "Your",
+  address: "123 Main St, Your City OH 00000",
   individuals: [
-    { id: "john-garretson-ii", name: "John Garretson II" } as { id: string; name: string },
+    { id: "sample-individual-1", name: "Sample Individual" } as { id: string; name: string },
   ],
   // Sample colors for cards
   brand: {

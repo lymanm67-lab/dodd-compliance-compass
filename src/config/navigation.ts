@@ -156,11 +156,10 @@ export const navCategories: NavCategory[] = [
     phase: "Learn",
   },
   {
-    label: "Zion's Caregivers (Demo)",
+    label: "Agency Demo Module",
     icon: PlayCircle,
     iconColor: "text-blue-400",
     phase: "Learn",
-    requiresZions: true,
     items: [
       { href: "/agency/zions-caregivers", label: "Forms & Mobile Module", icon: FileSignature, iconColor: "text-blue-500" },
       { href: "/agency/zions-caregivers/portal", label: "Employee Portal", icon: ClipboardCheck, iconColor: "text-blue-600" },
