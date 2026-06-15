@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Helmet } from "react-helmet-async";
-import { useIsZionsAgency } from "@/lib/zions/useIsZionsAgency";
+
 
 import dayCover from "@/assets/day-life/sarah-01-morning.jpg";
 import tourCover from "@/assets/focusos-tour/sarah-02-dashboard.jpg";
