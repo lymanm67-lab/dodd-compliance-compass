@@ -84,7 +84,7 @@ export const TOGGLEABLE_FEATURES: ToggleableFeature[] = [
   { key: "/mock-audit", label: "Mock Audit", description: "Self-service automated audit reviews", category: "SUSTAIN", tier: "essential" },
   { key: "/incident-reporting", label: "MUI / Incident Reporting", description: "Major Unusual Incident workflow", category: "SUSTAIN", tier: "pack-audit" },
   { key: "/poc-helper", label: "Plan of Correction", description: "POC drafting & submission", category: "SUSTAIN", tier: "pack-audit" },
-  { key: "/dodd-changes", label: "DODD Rule Changes", description: "Live regulatory monitoring", category: "SUSTAIN", tier: "pack-audit" },
+  { key: "/dodd-changes", label: "DODD Rule Changes", description: "Live regulatory monitoring", category: "SUSTAIN", tier: "essential" },
 
   // Pack D — Scaling
   { key: "/multi-state", label: "Multi-State Hub", description: "Cross-state regulatory tracking", category: "SUSTAIN", tier: "pack-scaling" },
