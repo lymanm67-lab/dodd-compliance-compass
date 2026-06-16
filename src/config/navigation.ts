@@ -192,6 +192,7 @@ export const navCategories: NavCategory[] = [
       { href: "/incident-reporting", label: "2.8 MUI / Incident Report", icon: AlertTriangle, iconColor: "text-orange-400", group: "Compliance" },
       { href: "/poc-helper", label: "2.9 Plan of Correction", icon: FileCheck, iconColor: "text-red-500", group: "Compliance" },
       { href: "/evidence", label: "2.10 Evidence Library", icon: ShieldCheck, iconColor: "text-violet-500", group: "Compliance" },
+      { href: "/dodd-changes", label: "2.11 DODD Rule Changes", icon: AlertCircle, iconColor: "text-rose-500", group: "Compliance" },
 
       // 3. Finance
       { href: "/billing", label: "3.1 Finance", icon: DollarSign, iconColor: "text-emerald-400", tier: "growth", group: "Finance" },
