@@ -43,6 +43,8 @@ import NotFound from "./pages/NotFound";
 // Lazy-loaded pages — split into chunks by category
 // Main compliance features
 const SiteDirectoryPage = lazy(() => import("./pages/SiteDirectoryPage"));
+const CustomersPage = lazy(() => import("./pages/CustomersPage"));
+const FamilyPortalPage = lazy(() => import("./pages/FamilyPortalPage"));
 const EvidenceLibraryPage = lazy(() => import("./pages/EvidenceLibraryPage"));
 const TrustCenterPublicPage = lazy(() => import("./pages/TrustCenterPublicPage"));
 const TrustCenterEditorPage = lazy(() => import("./pages/TrustCenterEditorPage"));
