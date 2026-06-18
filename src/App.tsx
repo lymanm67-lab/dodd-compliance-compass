@@ -606,6 +606,8 @@ function AnimatedRoutes() {
                 <Route path="/marketing-agent" element={<MarketingAgentPage />} />
                 <Route path="/our-team" element={<TeamPage />} />
                 <Route path="/weekly-report" element={<WeeklyReportPage />} />
+                <Route path="/customers" element={<CustomersPage />} />
+                <Route path="/family-portal" element={<FamilyPortalPage />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPage />} />
                 <Route path="/video-worker" element={<VideoWorkerPage />} />
