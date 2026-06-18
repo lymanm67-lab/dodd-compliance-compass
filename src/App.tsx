@@ -43,6 +43,8 @@ import NotFound from "./pages/NotFound";
 // Lazy-loaded pages — split into chunks by category
 // Main compliance features
 const SiteDirectoryPage = lazy(() => import("./pages/SiteDirectoryPage"));
+const CustomersPage = lazy(() => import("./pages/CustomersPage"));
+const FamilyPortalPage = lazy(() => import("./pages/FamilyPortalPage"));
 const EvidenceLibraryPage = lazy(() => import("./pages/EvidenceLibraryPage"));
 const TrustCenterPublicPage = lazy(() => import("./pages/TrustCenterPublicPage"));
 const TrustCenterEditorPage = lazy(() => import("./pages/TrustCenterEditorPage"));
@@ -606,6 +608,8 @@ function AnimatedRoutes() {
                 <Route path="/marketing-agent" element={<MarketingAgentPage />} />
                 <Route path="/our-team" element={<TeamPage />} />
                 <Route path="/weekly-report" element={<WeeklyReportPage />} />
+                <Route path="/customers" element={<CustomersPage />} />
+                <Route path="/family-portal" element={<FamilyPortalPage />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPage />} />
                 <Route path="/video-worker" element={<VideoWorkerPage />} />

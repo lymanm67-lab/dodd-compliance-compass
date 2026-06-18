@@ -60,6 +60,7 @@ import {
   Plug,
   Sparkles,
   type LucideIcon,
+  Quote,
 } from "lucide-react";
 
 export type FeatureTier = "free" | "growth" | "professional" | "agency";
@@ -229,6 +230,8 @@ export const navCategories: NavCategory[] = [
       { href: "/security-compliance", label: "6.3 SOC 2 Readiness", icon: Shield, iconColor: "text-emerald-400", tier: "agency", group: "Expansion" },
       { href: "/native-mobile", label: "6.4 Mobile App", icon: Smartphone, iconColor: "text-sky-400", tier: "agency", group: "Expansion" },
       { href: "/marketplace", label: "6.5 Marketplace & API", icon: Store, iconColor: "text-violet-400", tier: "agency", group: "Expansion" },
+      { href: "/family-portal", label: "6.6 Family Portal", icon: Heart, iconColor: "text-rose-400", group: "Expansion" },
+      { href: "/customers", label: "6.7 Customer Stories", icon: Quote, iconColor: "text-amber-500", group: "Expansion" },
     ],
   },
   {
