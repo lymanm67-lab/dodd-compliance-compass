@@ -60,6 +60,7 @@ import {
   Plug,
   Sparkles,
   type LucideIcon,
+  Quote,
 } from "lucide-react";
 
 export type FeatureTier = "free" | "growth" | "professional" | "agency";
