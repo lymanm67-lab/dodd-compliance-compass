@@ -1,76 +1,82 @@
-# Webinar Bonus Resources Build Plan
+## Goal
+Send 4 reminder waves for the **DODD Pause Readiness Webinar (Tue June 23, 11:00 AM EST)**.
 
-Four deliverables tied to the Pause Readiness webinar bonuses. Each is gated to registered attendees (checked via `webinar_registrations` row for the user's email).
+| # | When (EST) | When (UTC) | Audience | Tone |
+|---|---|---|---|---|
+| 1 | **Now** (Mon ~afternoon) | immediate | Registered (26) + Subscribers-not-registered | "Webinar is tomorrow" |
+| 2 | **Tonight 7:00 PM** Mon | 23:00 UTC Mon | Registered + Subscribers-not-registered | "Last chance to register / see you tomorrow" |
+| 3 | **Tue 8:00 AM** | 12:00 UTC Tue | **Registered only** | "Today at 11 — here's your join link" |
+| 4 | **Tue 10:00 AM** (1 hr before) | 14:00 UTC Tue | **Registered only** | "Starting in 1 hour — join link" |
 
----
+> Assumption: waves 1 & 2 go to both groups (broad awareness, still time to register); waves 3 & 4 go to **registered only** because they carry the join link. Tell me if you'd rather blast all 4 waves to both groups, or restrict waves 1 & 2 to registrants too.
 
-## 1. Provider Readiness PDF Workbook ($97)
+## What exists
+- `webinar-weekly-reminder` edge fn → targets *subscribers-not-registered* only. Variants: `monday`, `dayof`. Idempotency-keyed by date.
+- `pause_webinar_registrations` table → 26 rows.
+- `send-transactional-email` + template `webinar-pause-reminder` (prospect tone).
+- No cron scheduled yet.
 
-**Recommendation: hybrid** — ship a real branded ~15-page PDF generated once via reportlab (fast, consistent, no per-user infra), stored in a public bucket, downloadable from the webinar page and a post-registration thank-you panel.
+## What's missing
+1. No path to email **registered attendees** (current fn excludes them).
+2. No attendee-tone template with the **join link**.
+3. No scheduled triggers for the 3 future sends.
 
-- Generate `pause-readiness-workbook.pdf` with reportlab (FocusOS brand, phase-themed sections matching the webinar agenda: Self-Assessment, Documentation Gaps, ISP Alignment, MUI Readiness, 90-Day Plan, Worksheets).
-- Upload to new public `webinar-resources` bucket.
-- Add "Download Workbook" button in `MASTERCLASS_BONUSES` card #1 + in the registration success state.
-- No DB changes.
+## Plan
 
-## 2. Template Library ($147) — in-app, edit + export
+### 1. New attendee template
+`supabase/functions/_shared/transactional-email-templates/webinar-pause-attendee-reminder.tsx`
+- Reuses brand styles from existing `webinar-pause-reminder.tsx`
+- Variant-aware via `templateData.variant` ∈ `{ dayBefore, morningOf, oneHour }` → subject + headline + urgency line
+- Includes `joinUrl`, add-to-calendar link, `name` personalization
+- Registered in `registry.ts`
 
-- New route `/pause-readiness/templates` (gated to registrants).
-- Tables:
-  - `pause_readiness_templates` (seed: id, slug, title, category, body_markdown, description) — public read.
-  - `pause_readiness_template_drafts` (user_id, template_id, body_markdown, updated_at) — RLS owner-only.
-- Seed ~8 templates: Policies & Procedures, ISP template, Progress Note, Incident/MUI report, Staff training log, Self-Audit checklist, BSP template, Service Documentation.
-- UI: list grid → editor page using existing rich-text component (TipTap if already in project, else `react-simple-wysiwyg`).
-- Export: DOCX via `docx` npm package, PDF via existing pdf util or `jspdf`.
-- Link from bonuses card #2 + LEARN sidebar under Pause Readiness.
+### 2. New edge function
+`supabase/functions/webinar-attendee-reminder/index.ts`
+- Pulls all `pause_webinar_registrations`, invokes `send-transactional-email` per row
+- Query params: `?variant=dayBefore|eveningBefore|morningOf|oneHour` and `?dry=1`
+- Idempotency key: `webinar-attendee-${variant}-${YYYY-MM-DD}-${registration.id}`
+- Hard-stops sending after webinar end (same guard as existing fn)
 
-## 3. 1:1 File Review Booking ($297) — Calendly-style scheduler
+### 3. Extend `webinar-weekly-reminder`
+Add 2 variants to the existing subject/urgency/headline maps:
+- `monday` (already exists) — used for "now" send
+- `eveningBefore` — "Last call — DODD Pause Readiness webinar tomorrow at 11 AM EST"
+- (Keep existing `dayof`; unused in this plan but harmless.)
 
-- New route `/pause-readiness/file-review` (gated to registrants).
-- Tables:
-  - `file_review_bookings` (user_id, slot_start, slot_end, status, notes, files jsonb, created_at) — RLS owner read/insert; admin read all.
-  - `file_review_availability` (weekday, start_time, end_time, slot_minutes) — admin-managed; default M–F 9a–4p ET, 30-min slots.
-- UI: 2-week grid, pick day → available slots → form (notes + file upload to private `file-review-uploads` bucket, RLS owner-only).
-- Edge function `file-review-booking-email`: sends confirmation to attendee, CCs lymanm67@gmail.com and info@focuseddriven.com with booking + file links (signed URLs).
-- Prevent double-booking via unique partial index on `(slot_start) WHERE status='confirmed'`.
+### 4. Send waves 1 (NOW) immediately after deploy
+Dry-run first to show counts, then live:
+- `webinar-attendee-reminder?variant=dayBefore` → 26
+- `webinar-weekly-reminder?variant=monday` → subscribers-not-registered count
 
-## 4. Private 90-Day Community — in-app
+### 5. Schedule waves 2, 3, 4 via pg_cron
+Inserted with `supabase--insert` (not migration — contains project-specific URL + anon key).
 
-- New route `/pause-readiness/community` (gated to active membership).
-- Tables:
-  - `pause_readiness_community_members` (user_id pk, joined_at, expires_at = joined_at + 90d) — RLS owner read; auto-insert on webinar registration via trigger.
-  - `pause_readiness_community_posts` (user_id, title, body, created_at) — RLS: select if active member, insert if active member, update/delete owner-only.
-  - `pause_readiness_community_comments` (post_id, user_id, body, created_at) — same RLS pattern.
-- UI: feed (newest first), post composer, comment thread, member badge with days remaining; sonner toasts; empty state with seeded welcome post.
-- Helper `is_active_community_member(uid)` SECURITY DEFINER for policies.
-- Expiry: enforced in policies (`expires_at > now()`); no cron needed.
+```sql
+-- Wave 2: Mon 7 PM EST = 23:00 UTC Mon June 22
+select cron.schedule('webinar-evening-attendees-2026-06-22', '0 23 22 6 *', $$ ... attendee ?variant=eveningBefore $$);
+select cron.schedule('webinar-evening-subs-2026-06-22',     '0 23 22 6 *', $$ ... weekly   ?variant=eveningBefore $$);
 
----
+-- Wave 3: Tue 8 AM EST = 12:00 UTC Tue June 23
+select cron.schedule('webinar-morning-attendees-2026-06-23', '0 12 23 6 *', $$ ... attendee ?variant=morningOf $$);
 
-## Shared / Gating
+-- Wave 4: Tue 10 AM EST = 14:00 UTC Tue June 23
+select cron.schedule('webinar-onehour-attendees-2026-06-23', '0 14 23 6 *', $$ ... attendee ?variant=oneHour $$);
+```
 
-- Helper `is_pause_webinar_registrant(uid)` (SECURITY DEFINER) checks `webinar_registrations` by joining auth.users email — reused by routes #2, #3, #4.
-- Route guards: `<RegistrantGate>` wrapper redirects non-registrants to `/webinars/dodd-pause-readiness#register`.
-- Bonuses card on webinar page: each of the 4 items gets a real CTA (Download / Open Library / Book Review / Enter Community) instead of decorative text.
+(Each `net.http_post` carries the project's anon key + Content-Type, body `{}`.)
 
-## Technical details
+### 6. After webinar
+Unschedule the 4 cron jobs (one-line `cron.unschedule(...)` calls) to keep cron clean.
 
-- Migrations: 4 (templates+drafts, bookings+availability, community 3 tables, helper functions+triggers). Each includes GRANTs + RLS + policies in the same migration.
-- Buckets: `webinar-resources` (public), `file-review-uploads` (private, RLS owner-only).
-- Edge function: `file-review-booking-email` (uses existing Resend setup, CCs required addresses per memory).
-- Files: ~18 new components/pages, 4 migrations, 1 edge function, 1 generated PDF asset, route registrations in `App.tsx`, sidebar entries in LEARN hub.
-- Reuse: existing `useDataFetch`, `AuthLoadingState`, `PageHeader`, `Card variant`/`phaseTheme`, sonner, ResponsiveTable patterns per project memory.
+## Files touched
+- **New:** `supabase/functions/_shared/transactional-email-templates/webinar-pause-attendee-reminder.tsx`
+- **New:** `supabase/functions/webinar-attendee-reminder/index.ts`
+- **Edited:** `supabase/functions/_shared/transactional-email-templates/registry.ts`
+- **Edited:** `supabase/functions/webinar-weekly-reminder/index.ts` (add `eveningBefore` variant)
+- **DB:** 4 cron jobs inserted via `supabase--insert`
 
-## Out of scope
-
-- Admin UI for templates/availability management (seed via SQL; can ship later).
-- Notifications/digest emails for community.
-- Reminder emails / reschedule flow for bookings (manual via team for v1).
-
-## Build order (suggested, each separately verifiable)
-
-1. PDF Workbook (smallest, no DB).
-2. Gating helper + RegistrantGate.
-3. Template Library.
-4. File Review Booking + email.
-5. Community.
+## One question before I build
+**What's the join link?** (Zoom / webinar URL.) Waves 3 & 4 are useless without it. If you don't have it yet I can:
+- (a) use a placeholder `https://focusosapp.com/webinar/join` and you swap before 8 AM tomorrow, or
+- (b) read it from a config table you maintain, or
+- (c) pause waves 3 & 4 until you paste the link.
