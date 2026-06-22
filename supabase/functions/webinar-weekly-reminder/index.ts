@@ -73,28 +73,48 @@ Deno.serve(async (req) => {
     const today = new Date().toISOString().slice(0, 10)
     let sent = 0, errors = 0
 
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+    const sendOne = (c: any) => supabase.functions.invoke('send-transactional-email', {
+      body: {
+        templateName: 'webinar-pause-reminder',
+        recipientEmail: c.email,
+        idempotencyKey: `webinar-reminder-${variant}-${today}-${c.id}`,
+        templateData: {
+          name: c.first_name || undefined,
+          subject: subjectMap[variant],
+          urgencyLine: urgencyMap[variant],
+          headline: c.first_name
+            ? `${c.first_name}, ${headlineMap[variant].toLowerCase()}`
+            : headlineMap[variant],
+        },
+      },
+    })
+
     for (const c of targets) {
-      try {
-        const { error } = await supabase.functions.invoke('send-transactional-email', {
-          body: {
-            templateName: 'webinar-pause-reminder',
-            recipientEmail: c.email,
-            idempotencyKey: `webinar-reminder-${variant}-${today}-${c.id}`,
-            templateData: {
-              name: c.first_name || undefined,
-              subject: subjectMap[variant],
-              urgencyLine: urgencyMap[variant],
-              headline: c.first_name
-                ? `${c.first_name}, ${headlineMap[variant].toLowerCase()}`
-                : headlineMap[variant],
-            },
-          },
-        })
-        if (error) { errors++; console.error('send err', c.email, error) } else { sent++ }
-      } catch (e) {
-        errors++
-        console.error('invoke err', c.email, e)
+      let attempt = 0
+      while (attempt < 4) {
+        try {
+          const { error } = await sendOne(c)
+          if (!error) { sent++; break }
+          const ctx: any = (error as any).context
+          if (ctx?.name === 'RateLimitError' && ctx?.retryAfterMs) {
+            await sleep(Math.min(ctx.retryAfterMs + 250, 35000))
+            attempt++
+            continue
+          }
+          errors++; console.error('send err', c.email, error); break
+        } catch (e: any) {
+          const ctx: any = e?.context
+          if (ctx?.name === 'RateLimitError' && ctx?.retryAfterMs) {
+            await sleep(Math.min(ctx.retryAfterMs + 250, 35000))
+            attempt++
+            continue
+          }
+          errors++; console.error('invoke err', c.email, e); break
+        }
       }
+      await sleep(150)
     }
 
     return new Response(JSON.stringify({ ok: true, variant, eligible: targets.length, sent, errors }), {

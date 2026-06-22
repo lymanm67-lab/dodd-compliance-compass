@@ -83,31 +83,54 @@ Deno.serve(async (req) => {
     const today = new Date().toISOString().slice(0, 10)
     let sent = 0, errors = 0
 
-    for (const r of targets) {
-      try {
-        const { error } = await supabase.functions.invoke('send-transactional-email', {
-          body: {
-            templateName: 'webinar-pause-attendee-reminder',
-            recipientEmail: r.email,
-            idempotencyKey: `webinar-attendee-${variant}-${today}-${r.id}`,
-            templateData: {
-              name: r.first_name || undefined,
-              joinUrl,
-              subject: subjectMap[variant],
-              urgencyLine: urgencyMap[variant],
-              headline: r.first_name
-                ? `${r.first_name}, ${headlineMap[variant].toLowerCase()}`
-                : headlineMap[variant],
-              bodyLine: bodyMap[variant],
-            },
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+    const sendOne = async (r: any) => {
+      return supabase.functions.invoke('send-transactional-email', {
+        body: {
+          templateName: 'webinar-pause-attendee-reminder',
+          recipientEmail: r.email,
+          idempotencyKey: `webinar-attendee-${variant}-${today}-${r.id}`,
+          templateData: {
+            name: r.first_name || undefined,
+            joinUrl,
+            subject: subjectMap[variant],
+            urgencyLine: urgencyMap[variant],
+            headline: r.first_name
+              ? `${r.first_name}, ${headlineMap[variant].toLowerCase()}`
+              : headlineMap[variant],
+            bodyLine: bodyMap[variant],
           },
-        })
-        if (error) { errors++; console.error('send err', r.email, error) } else { sent++ }
-      } catch (e) {
-        errors++
-        console.error('invoke err', r.email, e)
-      }
+        },
+      })
     }
+
+    for (const r of targets) {
+      let attempt = 0
+      while (attempt < 4) {
+        try {
+          const { error } = await sendOne(r)
+          if (!error) { sent++; break }
+          const ctx: any = (error as any).context
+          if (ctx?.name === 'RateLimitError' && ctx?.retryAfterMs) {
+            await sleep(Math.min(ctx.retryAfterMs + 250, 35000))
+            attempt++
+            continue
+          }
+          errors++; console.error('send err', r.email, error); break
+        } catch (e: any) {
+          const ctx: any = e?.context
+          if (ctx?.name === 'RateLimitError' && ctx?.retryAfterMs) {
+            await sleep(Math.min(ctx.retryAfterMs + 250, 35000))
+            attempt++
+            continue
+          }
+          errors++; console.error('invoke err', r.email, e); break
+        }
+      }
+      await sleep(150)
+    }
+
 
     return new Response(JSON.stringify({ ok: true, variant, eligible: targets.length, sent, errors }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
