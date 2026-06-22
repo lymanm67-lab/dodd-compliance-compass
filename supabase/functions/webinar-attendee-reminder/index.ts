@@ -67,18 +67,33 @@ Deno.serve(async (req) => {
 
     // Dedupe by lowercased email
     const seen = new Set<string>()
-    const targets = (regs ?? []).filter((r: any) => {
+    let targets = (regs ?? []).filter((r: any) => {
       const e = (r.email || '').toLowerCase()
       if (!e || seen.has(e)) return false
       seen.add(e)
       return true
     })
 
+    // Self-dedup: skip recipients we already sent/queued this variant to today
+    const today = new Date().toISOString().slice(0, 10)
+    const { data: alreadyLogged } = await supabase
+      .from('email_send_log')
+      .select('recipient_email, status')
+      .eq('template_name', 'webinar-pause-attendee-reminder')
+      .gte('created_at', `${today}T00:00:00Z`)
+      .in('status', ['pending', 'sent', 'suppressed'])
+    const alreadySet = new Set(
+      (alreadyLogged ?? []).map((r: any) => (r.recipient_email || '').toLowerCase()).filter(Boolean)
+    )
+    const skipped = targets.filter((r: any) => alreadySet.has((r.email || '').toLowerCase())).length
+    targets = targets.filter((r: any) => !alreadySet.has((r.email || '').toLowerCase()))
+
     if (dryRun) {
-      return new Response(JSON.stringify({ ok: true, variant, eligible: targets.length }), {
+      return new Response(JSON.stringify({ ok: true, variant, eligible: targets.length, skippedAlreadySent: skipped }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
+
 
     const today = new Date().toISOString().slice(0, 10)
     let sent = 0, errors = 0
