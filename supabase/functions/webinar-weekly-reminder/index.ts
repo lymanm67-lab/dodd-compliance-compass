@@ -60,18 +60,32 @@ Deno.serve(async (req) => {
       (registered ?? []).map((r: any) => (r.email || '').toLowerCase()).filter(Boolean)
     )
 
-    const targets = (contacts ?? []).filter(
+    let targets = (contacts ?? []).filter(
       (c: any) => c.email && !registeredSet.has(c.email.toLowerCase())
     )
 
+    // Self-dedup: skip recipients we already sent/queued this variant to today
+    const today = new Date().toISOString().slice(0, 10)
+    const { data: alreadyLogged } = await supabase
+      .from('email_send_log')
+      .select('recipient_email, status')
+      .eq('template_name', 'webinar-pause-reminder')
+      .gte('created_at', `${today}T00:00:00Z`)
+      .in('status', ['pending', 'sent', 'suppressed'])
+    const alreadySet = new Set(
+      (alreadyLogged ?? []).map((r: any) => (r.recipient_email || '').toLowerCase()).filter(Boolean)
+    )
+    const skipped = targets.filter((c: any) => alreadySet.has((c.email || '').toLowerCase())).length
+    targets = targets.filter((c: any) => !alreadySet.has((c.email || '').toLowerCase()))
+
     if (dryRun) {
       return new Response(JSON.stringify({
-        ok: true, variant, eligible: targets.length, registered: registeredSet.size,
+        ok: true, variant, eligible: targets.length, skippedAlreadySent: skipped, registered: registeredSet.size,
       }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
     }
 
-    const today = new Date().toISOString().slice(0, 10)
     let sent = 0, errors = 0
+
 
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
