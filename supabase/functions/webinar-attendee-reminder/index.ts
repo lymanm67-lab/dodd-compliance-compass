@@ -1,0 +1,121 @@
+// Sends reminders to people already in pause_webinar_registrations.
+// Variants: dayBefore | eveningBefore | morningOf | oneHour
+// Idempotency-keyed by variant + send date + registration id.
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+const WEBINAR_DATE = new Date('2026-06-23T15:00:00Z') // 11 AM EDT
+const DEFAULT_JOIN_URL = 'https://focusosapp.com/webinars/dodd-pause-readiness'
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+
+  try {
+    const url = new URL(req.url)
+    const dryRun = url.searchParams.get('dry') === '1'
+    const variant = url.searchParams.get('variant') || 'dayBefore'
+    const joinUrl = url.searchParams.get('joinUrl') || DEFAULT_JOIN_URL
+
+    const subjectMap: Record<string, string> = {
+      dayBefore:     "✅ You're in — DODD Pause Readiness webinar tomorrow at 11 AM EST",
+      eveningBefore: "🔔 Tomorrow morning at 11 AM EST — DODD Pause Readiness webinar",
+      morningOf:     "📣 Today at 11 AM EST — your DODD Pause Readiness webinar",
+      oneHour:       "🚨 Starting in 1 hour — DODD Pause Readiness webinar",
+    }
+    const urgencyMap: Record<string, string> = {
+      dayBefore:     "You're registered — webinar is tomorrow",
+      eveningBefore: "You're registered — webinar is tomorrow morning",
+      morningOf:     "You're registered — webinar is today at 11 AM EST",
+      oneHour:       "Starting in 1 hour",
+    }
+    const headlineMap: Record<string, string> = {
+      dayBefore:     'See you tomorrow at 11 AM EST.',
+      eveningBefore: 'See you in the morning — 11 AM EST sharp.',
+      morningOf:     "It's today — we go live at 11 AM EST.",
+      oneHour:       'We start in 1 hour. Join when ready.',
+    }
+    const bodyMap: Record<string, string> = {
+      dayBefore:     "Thanks for registering. The DODD Provider Pause Readiness webinar goes live tomorrow, Tuesday June 23 at 11:00 AM EST. Bookmark this email — you'll use the button below to join.",
+      eveningBefore: "Quick reminder: the webinar is tomorrow morning at 11:00 AM EST. Bookmark this email so you can find the join link fast in the morning.",
+      morningOf:     "It's webinar day. We go live at 11:00 AM EST. Use the button below at start time to join.",
+      oneHour:       "We're 1 hour out from going live. Grab a coffee, find a quiet spot, and click the button below at 11:00 AM EST.",
+    }
+
+    // Stop sending 6 hours after webinar ends
+    if (new Date() > new Date(WEBINAR_DATE.getTime() + 6 * 60 * 60 * 1000)) {
+      return new Response(JSON.stringify({ ok: true, skipped: 'after webinar' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    if (!subjectMap[variant]) {
+      return new Response(JSON.stringify({ error: `invalid variant: ${variant}` }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    )
+
+    const { data: regs, error: regErr } = await supabase
+      .from('pause_webinar_registrations')
+      .select('id, email, first_name')
+      .not('email', 'is', null)
+    if (regErr) throw regErr
+
+    // Dedupe by lowercased email
+    const seen = new Set<string>()
+    const targets = (regs ?? []).filter((r: any) => {
+      const e = (r.email || '').toLowerCase()
+      if (!e || seen.has(e)) return false
+      seen.add(e)
+      return true
+    })
+
+    if (dryRun) {
+      return new Response(JSON.stringify({ ok: true, variant, eligible: targets.length }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const today = new Date().toISOString().slice(0, 10)
+    let sent = 0, errors = 0
+
+    for (const r of targets) {
+      try {
+        const { error } = await supabase.functions.invoke('send-transactional-email', {
+          body: {
+            templateName: 'webinar-pause-attendee-reminder',
+            recipientEmail: r.email,
+            idempotencyKey: `webinar-attendee-${variant}-${today}-${r.id}`,
+            templateData: {
+              name: r.first_name || undefined,
+              joinUrl,
+              subject: subjectMap[variant],
+              urgencyLine: urgencyMap[variant],
+              headline: r.first_name
+                ? `${r.first_name}, ${headlineMap[variant].toLowerCase()}`
+                : headlineMap[variant],
+              bodyLine: bodyMap[variant],
+            },
+          },
+        })
+        if (error) { errors++; console.error('send err', r.email, error) } else { sent++ }
+      } catch (e) {
+        errors++
+        console.error('invoke err', r.email, e)
+      }
+    }
+
+    return new Response(JSON.stringify({ ok: true, variant, eligible: targets.length, sent, errors }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  } catch (e) {
+    console.error('webinar-attendee-reminder error', e)
+    return new Response(JSON.stringify({ error: String((e as any)?.message ?? e) }), {
+      status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+})
