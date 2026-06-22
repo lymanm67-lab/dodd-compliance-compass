@@ -11,19 +11,22 @@ Deno.serve(async (req) => {
   try {
     const url = new URL(req.url)
     const dryRun = url.searchParams.get('dry') === '1'
-    const variant = url.searchParams.get('variant') || 'monday' // 'monday' | 'dayof'
+    const variant = url.searchParams.get('variant') || 'monday' // 'monday' | 'eveningBefore' | 'dayof'
 
     const subjectMap: Record<string, string> = {
-      monday: '⏰ Reminder — free DODD Pause Readiness training, June 23',
-      dayof:  '🚨 Today at 11am EST — DODD Pause Readiness webinar',
+      monday:        '⏰ Tomorrow — free DODD Pause Readiness training, June 23 at 11 AM EST',
+      eveningBefore: '🔔 Last call — DODD Pause Readiness webinar tomorrow at 11 AM EST',
+      dayof:         '🚨 Today at 11 AM EST — DODD Pause Readiness webinar',
     }
     const urgencyMap: Record<string, string> = {
-      monday: 'Reminder — webinar is June 23',
-      dayof:  'Happening today at 11:00 AM EST',
+      monday:        'Reminder — webinar is tomorrow, June 23',
+      eveningBefore: 'Last call — webinar is tomorrow morning',
+      dayof:         'Happening today at 11:00 AM EST',
     }
     const headlineMap: Record<string, string> = {
-      monday: 'Your seat is still open.',
-      dayof:  "It's today — join us live at 11am EST.",
+      monday:        'Your seat is still open for tomorrow.',
+      eveningBefore: "Last chance to register before tomorrow morning.",
+      dayof:         "It's today — join us live at 11 AM EST.",
     }
 
     // Don't send after the webinar
