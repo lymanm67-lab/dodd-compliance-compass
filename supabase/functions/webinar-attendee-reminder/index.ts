@@ -95,8 +95,8 @@ Deno.serve(async (req) => {
     }
 
 
-    const today = new Date().toISOString().slice(0, 10)
     let sent = 0, errors = 0
+
 
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
