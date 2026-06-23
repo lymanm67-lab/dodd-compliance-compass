@@ -23,7 +23,11 @@ const schema = z.object({
   email: z.string().trim().email().max(320),
   phone: z.string().trim().max(50).optional().or(z.literal("")),
   audience_type: z.string().min(1, "Tell us who you are"),
-});
+  sms_opt_in: z.boolean().optional(),
+}).refine(
+  (d) => !d.sms_opt_in || (d.phone && /^\+?[1-9]\d{7,14}$/.test(d.phone.replace(/[\s\-().]/g, ""))),
+  { message: "Enter a valid mobile number to receive SMS reminders", path: ["phone"] },
+);
 
 type Props = {
   open: boolean;
