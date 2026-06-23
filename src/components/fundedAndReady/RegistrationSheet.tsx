@@ -23,7 +23,11 @@ const schema = z.object({
   email: z.string().trim().email().max(320),
   phone: z.string().trim().max(50).optional().or(z.literal("")),
   audience_type: z.string().min(1, "Tell us who you are"),
-});
+  sms_opt_in: z.boolean().optional(),
+}).refine(
+  (d) => !d.sms_opt_in || (d.phone && /^\+?[1-9]\d{7,14}$/.test(d.phone.replace(/[\s\-().]/g, ""))),
+  { message: "Enter a valid mobile number to receive SMS reminders", path: ["phone"] },
+);
 
 type Props = {
   open: boolean;
@@ -40,6 +44,7 @@ export function FundedReadyRegistrationSheet({
   const [form, setForm] = useState({
     first_name: "", last_name: "", email: "", phone: "",
     audience_type: "",
+    sms_opt_in: false,
     website: "", // honeypot
   });
   const [registrationType, setRegistrationType] =
@@ -118,8 +123,23 @@ export function FundedReadyRegistrationSheet({
             <Input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} required />
           </div>
           <div>
-            <Label>Phone</Label>
-            <Input type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
+            <Label>Mobile phone {form.sms_opt_in && <span className="text-red-600">*</span>}</Label>
+            <Input
+              type="tel"
+              placeholder="+1 555 123 4567"
+              value={form.phone}
+              onChange={(e) => set("phone", e.target.value)}
+            />
+            <label className="flex items-start gap-2 mt-2 text-xs text-slate-600">
+              <Checkbox
+                checked={form.sms_opt_in}
+                onCheckedChange={(v) => set("sms_opt_in", v === true)}
+              />
+              <span>
+                Text me reminders for this series (confirmation, 24-hour, and 1-hour-before SMS).
+                Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.
+              </span>
+            </label>
           </div>
           <div>
             <Label>I am a *</Label>

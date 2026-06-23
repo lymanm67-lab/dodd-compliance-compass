@@ -11,11 +11,44 @@ const schema = z.object({
   audience_type: z.string().trim().min(1).max(200),
   registration_type: z.enum(['single', 'full_series']),
   session_ids: z.array(z.string().uuid()).max(20).default([]),
+  sms_opt_in: z.boolean().optional().default(false),
   website: z.string().max(0).optional().or(z.literal('')), // honeypot
   utm_source: z.string().max(200).optional(),
   utm_medium: z.string().max(200).optional(),
   utm_campaign: z.string().max(200).optional(),
 })
+
+function toE164(raw: string): string | null {
+  const digits = raw.replace(/[^\d]/g, '')
+  if (digits.length === 10) return `+1${digits}`
+  if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`
+  if (digits.length >= 8 && digits.length <= 15) return `+${digits}`
+  return null
+}
+
+async function sendSms(to: string, body: string) {
+  const lovableKey = Deno.env.get('LOVABLE_API_KEY')
+  const twilioKey = Deno.env.get('TWILIO_API_KEY')
+  if (!lovableKey || !twilioKey) {
+    console.warn('SMS skipped: missing Twilio gateway credentials')
+    return
+  }
+  const res = await fetch('https://connector-gateway.lovable.dev/twilio/Messages.json', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${lovableKey}`,
+      'X-Connection-Api-Key': twilioKey,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: new URLSearchParams({ To: to, Body: body }),
+  })
+  const data = await res.json()
+  if (!res.ok) {
+    console.error('Twilio SMS error', res.status, data)
+    throw new Error(`Twilio ${res.status}`)
+  }
+  return data
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
@@ -39,6 +72,9 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
     )
 
+    const smsPhone = d.sms_opt_in && d.phone ? toE164(d.phone) : null
+    const smsOptIn = !!(d.sms_opt_in && smsPhone)
+
     const { data: reg, error } = await supabase
       .from('webinar_series_registrations')
       .insert({
@@ -50,6 +86,9 @@ Deno.serve(async (req) => {
         audience_type: d.audience_type,
         registration_type: d.registration_type,
         session_ids: d.session_ids,
+        sms_opt_in: smsOptIn,
+        sms_consent_at: smsOptIn ? new Date().toISOString() : null,
+        sms_phone: smsPhone,
         utm_source: d.utm_source ?? null,
         utm_medium: d.utm_medium ?? null,
         utm_campaign: d.utm_campaign ?? null,
@@ -58,6 +97,18 @@ Deno.serve(async (req) => {
       .select()
       .single()
     if (error) throw error
+
+    // Confirmation SMS (best-effort)
+    if (smsOptIn && smsPhone) {
+      try {
+        await sendSms(
+          smsPhone,
+          `FocusOS: You're registered for Funded & Ready. We'll text 24h + 1h before each session. Reply STOP to opt out.`,
+        )
+      } catch (e) {
+        console.error('confirmation SMS failed', e)
+      }
+    }
 
     // Fetch sessions for email context
     const { data: sess } = await supabase
