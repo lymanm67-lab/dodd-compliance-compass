@@ -311,18 +311,18 @@ export default function FundedAndReadyPage() {
             prepare for mock audits, monitor readiness, and strengthen your operational foundation
             during the DODD pause.
           </p>
-          <Button asChild size="xl" style={{ backgroundColor: NAVY }}>
+          <Button asChild size="xl" className="text-white" style={{ backgroundColor: NAVY }}>
             <Link to="/auth?mode=signup&trial=funded-ready">Start Your 15-Day Free Trial</Link>
           </Button>
-          <p className="mt-3 text-sm text-slate-500">No credit card required.</p>
+          <p className="mt-3 text-sm text-slate-600">No credit card required.</p>
         </div>
       </section>
 
       {/* DISCLAIMER */}
       <section className="py-10 bg-white border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-4">
-          <p className="text-xs text-slate-500 leading-relaxed">
-            <strong>Disclaimer:</strong> {SERIES_DISCLAIMER}
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong className="text-slate-900">Disclaimer:</strong> {SERIES_DISCLAIMER}
           </p>
         </div>
       </section>
