@@ -415,54 +415,89 @@ export default function FundedAndReadyPage() {
         </div>
       </section>
 
-      {/* PRESENTER */}
+      {/* HOSTS */}
       <section className="py-12 md:py-16">
-        <div className="max-w-4xl mx-auto px-4">
-          <Card className="bg-slate-900/80 border-teal-500/20">
-            <CardContent className="p-6 md:p-8">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-4">Your Host</h2>
-              <div className="flex flex-col sm:flex-row items-start gap-6 mb-4">
-                <div className="h-32 w-32 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0 mx-auto sm:mx-0">
-                  <img
-                    src={lymanPhoto.url}
-                    alt={`Portrait of ${PAUSE_SERIES.presenter.name}`}
-                    className="h-full w-full object-cover object-top"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-slate-100">{PAUSE_SERIES.presenter.name}</h3>
-                  <p className="text-sm text-teal-200 mt-1">{PAUSE_SERIES.presenter.title}</p>
-                  <p className="text-base text-slate-200 mt-3 font-medium italic">
-                    "{PAUSE_SERIES.presenter.headline}"
-                  </p>
-                  <a
-                    href={PAUSE_SERIES.presenter.linkedInUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm text-teal-300 hover:text-teal-200"
-                  >
-                    <Linkedin className="h-4 w-4" /> Connect on LinkedIn
-                  </a>
-                </div>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-2 mb-5">
-                {PAUSE_SERIES.presenter.credentials.map((c) => (
-                  <div key={c} className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2">
-                    <Award className="h-4 w-4 text-teal-400 shrink-0" />
-                    <span className="text-sm text-slate-200">{c}</span>
+        <div className="max-w-5xl mx-auto px-4">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-teal-300 mb-6 text-center">
+            Your Hosts
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Host: Dr. Lyman Montgomery */}
+            <Card className="bg-slate-900/80 border-teal-500/20">
+              <CardContent className="p-6 md:p-8">
+                <Badge className="mb-3 bg-teal-500/15 text-teal-200 border border-teal-500/30 hover:bg-teal-500/15">Host</Badge>
+                <div className="flex flex-col items-start gap-4 mb-4">
+                  <div className="h-28 w-28 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0">
+                    <img
+                      src={lymanPhoto.url}
+                      alt={`Portrait of Dr. Lyman Montgomery`}
+                      className="h-full w-full object-cover object-top"
+                      loading="lazy"
+                    />
                   </div>
-                ))}
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-100">Dr. Lyman Montgomery</h3>
+                    <p className="text-sm text-teal-200 mt-1">{PAUSE_SERIES.presenter.title}</p>
+                    <p className="text-sm text-slate-200 mt-3 italic">
+                      "{PAUSE_SERIES.presenter.headline}"
+                    </p>
+                    <a
+                      href={PAUSE_SERIES.presenter.linkedInUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-sm text-teal-300 hover:text-teal-200"
+                    >
+                      <Linkedin className="h-4 w-4" /> Connect on LinkedIn
+                    </a>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-300 leading-relaxed">{PAUSE_SERIES.presenter.bio}</p>
+              </CardContent>
+            </Card>
+
+            {/* Co-Host: Nathan Henry */}
+            <Card className="bg-slate-900/80 border-amber-500/20">
+              <CardContent className="p-6 md:p-8">
+                <Badge className="mb-3 bg-amber-500/15 text-amber-200 border border-amber-500/30 hover:bg-amber-500/15">Co-Host</Badge>
+                <div className="flex flex-col items-start gap-4 mb-4">
+                  <div className="h-28 w-28 rounded-full ring-2 ring-amber-400/60 bg-gradient-to-br from-amber-500/30 to-amber-700/30 shrink-0 flex items-center justify-center">
+                    <span className="text-3xl font-bold text-amber-100">NH</span>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-100">Mr. Nathan Henry</h3>
+                    <p className="text-sm text-amber-200 mt-1">Co-Host · Funding &amp; Provider Readiness</p>
+                    <p className="text-sm text-slate-200 mt-3 italic">
+                      "Helping providers connect funding readiness with compliance discipline."
+                    </p>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Nathan partners with Dr. Montgomery throughout the series to walk providers through
+                  practical funding pathways, lender introductions, and readiness conversations during
+                  the DODD pause.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-2 mt-6 max-w-3xl mx-auto">
+            {PAUSE_SERIES.presenter.credentials.map((c) => (
+              <div key={c} className="flex items-center gap-2 rounded-lg bg-slate-800/60 border border-slate-700 px-3 py-2">
+                <Award className="h-4 w-4 text-teal-400 shrink-0" />
+                <span className="text-sm text-slate-200">{c}</span>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed">{PAUSE_SERIES.presenter.bio}</p>
-              <Button
-                onClick={() => openRegister()}
-                className="w-full sm:w-auto mt-5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold"
-              >
-                Save My Seat
-              </Button>
-            </CardContent>
-          </Card>
+            ))}
+          </div>
+
+          <div className="text-center mt-6">
+            <Button
+              onClick={() => openRegister()}
+              className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold"
+              size="lg"
+            >
+              Save My Seat
+            </Button>
+          </div>
         </div>
       </section>
 
