@@ -199,12 +199,20 @@ serve(async (req) => {
             ${row("Phone", esc(d.phone || "—"))}
             ${row("Agency", esc(d.agencyName || "—"))}
             ${row("Stage", esc(labels.agencyStage[d.agencyStage ?? ""] || "—"))}
-            ${row("Topics", esc((d.topics ?? []).join(", ") || "—"))}
-            ${row("Credit", creditFlag)}
-            ${row("Rebuild interest", esc(labels.creditRebuildInterest[d.creditRebuildInterest ?? ""] || "—"))}
+            ${row("<strong>1. App</strong>", "")}
+            ${row("App interest", esc(d.appInterest ? ({yes:"Yes",exploring:"Just exploring",no:"No"} as Record<string,string>)[d.appInterest] : "—"))}
+            ${row("App features", esc((d.appFeatures ?? []).join(", ") || "—"))}
+            ${row("Uses other software", esc(d.appHasSoftware || "—"))}
+            ${row("<strong>2. Funding</strong>", "")}
             ${row("Financing", esc(labels.financingInterest[d.financingInterest ?? ""] || "—"))}
             ${row("Amount", esc(d.financingAmount || "—"))}
             ${row("Timeline", esc(d.financingTimeline || "—"))}
+            ${row("Purpose", esc(d.financingPurpose || "—"))}
+            ${row("Credit", creditFlag)}
+            ${row("Rebuild interest", esc(labels.creditRebuildInterest[d.creditRebuildInterest ?? ""] || "—"))}
+            ${row("<strong>3. Consultation / setup</strong>", "")}
+            ${row("Setup needs", esc((d.setupNeeds ?? []).join(", ") || "—"))}
+            ${row("Urgency", esc(d.consultationUrgency ? ({asap:"ASAP","30_days":"Within 30 days","60_90_days":"60–90 days",exploring:"Just exploring"} as Record<string,string>)[d.consultationUrgency] : "—"))}
             ${row("Message", `<div style="white-space:pre-wrap">${esc(d.message || "—")}</div>`)}
           </table>
         </div>
