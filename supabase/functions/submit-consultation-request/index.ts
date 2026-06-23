@@ -127,6 +127,26 @@ serve(async (req) => {
       });
     }
 
+    const urgencyLabel: Record<string, string> = {
+      asap: "ASAP",
+      "30_days": "Within 30 days",
+      "60_90_days": "60–90 days",
+      exploring: "Just exploring",
+    };
+    const appInterestLabel: Record<string, string> = {
+      yes: "Yes", exploring: "Just exploring", no: "No",
+    };
+
+    // Fold structured responses into the stored message so we don't need a migration.
+    const messageParts: string[] = [];
+    if (d.appInterest) messageParts.push(`App interest: ${appInterestLabel[d.appInterest]}`);
+    if (d.appFeatures?.length) messageParts.push(`App features: ${d.appFeatures.join(", ")}`);
+    if (d.appHasSoftware) messageParts.push(`Currently using other software: ${d.appHasSoftware}`);
+    if (d.financingPurpose) messageParts.push(`Funding purpose: ${d.financingPurpose}`);
+    if (d.setupNeeds?.length) messageParts.push(`Setup / compliance needs: ${d.setupNeeds.join(", ")}`);
+    if (d.consultationUrgency) messageParts.push(`Urgency: ${urgencyLabel[d.consultationUrgency]}`);
+    const composedMessage = [messageParts.join("\n"), d.message].filter(Boolean).join("\n\n");
+
     const { data: inserted, error: insertErr } = await supabase
       .from("consultation_requests")
       .insert({
@@ -135,13 +155,13 @@ serve(async (req) => {
         phone: d.phone || null,
         agency_name: d.agencyName || null,
         agency_stage: d.agencyStage || null,
-        topics: d.topics ?? [],
+        topics: [...(d.topics ?? []), ...(d.setupNeeds ?? []), ...(d.appFeatures ?? [])],
         financing_interest: d.financingInterest || null,
         financing_amount: d.financingAmount || null,
         financing_timeline: d.financingTimeline || null,
         credit_score_band: d.creditScoreBand || null,
         credit_rebuild_interest: d.creditRebuildInterest || null,
-        message: d.message || null,
+        message: composedMessage || null,
         source: d.source || "post-webinar",
         ip_address: ip,
         user_agent: ua,
