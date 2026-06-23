@@ -27,7 +27,7 @@ const BodySchema = z.object({
   email: z.string().trim().email().max(320),
   phone: z.string().trim().max(50).optional().or(z.literal("")),
   agencyName: z.string().trim().max(200).optional().or(z.literal("")),
-  agencyStage: z.enum(["aspiring", "newly_licensed", "established", "in_pause"]).optional(),
+  agencyStage: z.enum(["independent_provider", "aspiring", "newly_licensed", "established", "in_pause"]).optional(),
   topics: z.array(z.string().max(50)).max(20).optional(),
   financingInterest: z.enum(["yes", "no", "not_sure"]).optional(),
   financingAmount: z.string().max(50).optional().or(z.literal("")),
@@ -71,9 +71,10 @@ async function isRateLimited(ip: string): Promise<boolean> {
 
 const labels: Record<string, Record<string, string>> = {
   agencyStage: {
+    independent_provider: "Independent Provider (solo)",
     aspiring: "Aspiring",
-    newly_licensed: "Newly licensed",
-    established: "Established",
+    newly_licensed: "Newly licensed agency",
+    established: "Established agency",
     in_pause: "In pause or sanctions",
   },
   financingInterest: { yes: "Yes", no: "No", not_sure: "Not sure" },
