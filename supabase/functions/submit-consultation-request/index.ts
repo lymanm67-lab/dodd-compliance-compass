@@ -19,7 +19,7 @@ const MAX_REQUESTS_PER_WINDOW = 5;
 const ENDPOINT = "submit-consultation-request";
 
 const INTERNAL_TO = ["lymanm67@gmail.com"];
-const INTERNAL_CC = ["info@focuseddriven.com"];
+const INTERNAL_CC = ["info@focuseddriven.com", "lymanm67@gmail.com", "nhenry@precisefinancialsolutionsinc.com"];
 const FROM = "Focused Driven Compliance <onboarding@resend.dev>";
 
 const BodySchema = z.object({
