@@ -72,6 +72,9 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
     )
 
+    const smsPhone = d.sms_opt_in && d.phone ? toE164(d.phone) : null
+    const smsOptIn = !!(d.sms_opt_in && smsPhone)
+
     const { data: reg, error } = await supabase
       .from('webinar_series_registrations')
       .insert({
@@ -83,6 +86,9 @@ Deno.serve(async (req) => {
         audience_type: d.audience_type,
         registration_type: d.registration_type,
         session_ids: d.session_ids,
+        sms_opt_in: smsOptIn,
+        sms_consent_at: smsOptIn ? new Date().toISOString() : null,
+        sms_phone: smsPhone,
         utm_source: d.utm_source ?? null,
         utm_medium: d.utm_medium ?? null,
         utm_campaign: d.utm_campaign ?? null,
@@ -91,6 +97,18 @@ Deno.serve(async (req) => {
       .select()
       .single()
     if (error) throw error
+
+    // Confirmation SMS (best-effort)
+    if (smsOptIn && smsPhone) {
+      try {
+        await sendSms(
+          smsPhone,
+          `FocusOS: You're registered for Funded & Ready. We'll text 24h + 1h before each session. Reply STOP to opt out.`,
+        )
+      } catch (e) {
+        console.error('confirmation SMS failed', e)
+      }
+    }
 
     // Fetch sessions for email context
     const { data: sess } = await supabase
