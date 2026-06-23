@@ -64,31 +64,10 @@ export function FinancialReports({ canExport = true }: FinancialReportsProps) {
     }
   }, [user, period]);
 
-  // Phase 4: Real-time refresh when new expenses land
-  useEffect(() => {
-    if (!user) return;
+  // Realtime subscription removed for security — financial reports refresh
+  // when the period changes or the user navigates back. Use the manual refresh
+  // action if a new receipt was just added.
 
-    const channel = supabase
-      .channel("expense-receipts-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "expense_receipts",
-          filter: `user_id=eq.${user.id}`,
-        },
-        () => {
-          // Auto-refresh reports when a new receipt is saved
-          fetchReportData();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [user, period]);
 
   const fetchReportData = async () => {
     setLoading(true);
