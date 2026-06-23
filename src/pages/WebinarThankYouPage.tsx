@@ -258,13 +258,13 @@ export default function WebinarThankYouPage() {
                     {TOPIC_OPTIONS.map((t) => (
                       <label
                         key={t}
-                        className="flex items-center gap-2 p-2 rounded-md border border-slate-200 cursor-pointer hover:bg-slate-50"
+                        className="flex items-center gap-2 p-2 rounded-md border border-slate-300 bg-white cursor-pointer hover:bg-slate-100"
                       >
                         <Checkbox
                           checked={form.topics.includes(t)}
                           onCheckedChange={() => toggleTopic(t)}
                         />
-                        <span className="text-sm text-slate-700">{t}</span>
+                        <span className="text-sm font-medium text-slate-900">{t}</span>
                       </label>
                     ))}
                   </div>
