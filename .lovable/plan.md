@@ -1,55 +1,97 @@
-## Post-Webinar Consultation Page — Shareable Link
+# Funded and Ready: DODD Provider Pause Financing Series
 
-Single shareable URL you reveal at the end of your presentation. Includes financing + credit qualifying questions.
+**Scope: Large** (new DB tables, ~15+ new files, 9 email templates, admin CRUD, registration logic). Recommend keeping Plan Mode on through approval — implementation will be one big build.
 
-### Access
-- **Public shareable URL:** `https://focusosapp.com/webinar/thank-you`
-- No per-attendee tokens. One link, share on screen / in chat.
-- Lightweight abuse protection: honeypot field + rate limiting on the submit edge function + simple "source" tag (`pause-webinar-YYYY-MM-DD`) so submissions are attributable to the session.
-- Optional (off by default): a `?code=` query parameter you mention verbally (e.g. `?code=pause623`). If present and matches a configured value, the form unlocks immediately; if absent, form still works but flagged as "no-code" in the internal email. You can flip the requirement on later if you want stricter gating — ask and I'll switch it.
+## 1. Database (1 migration)
 
-### Route
-- New public route `/webinar/thank-you`, registered in `App.tsx` via `ConditionalLayout` (no auth required).
+New tables (all in `public`, with GRANTs + RLS):
 
-### Page structure
-1. **Thank-you hero** — "Thanks for joining today's Pause Webinar."
-2. **Step 1 — Qualifying form**
-   - Name, email, phone, agency name
-   - Agency stage: Aspiring / Newly licensed / Established / In pause or sanctions
-   - Topics (multi): Compliance, Site visit prep, Policies, Billing, Other
-   - **Financing block**
-     - Do you need financing? Yes / No / Not sure
-     - If Yes/Not sure: Amount needed (<$10k / $10k–$25k / $25k–$50k / $50k+) and Timeline (ASAP / 30 days / 60–90 days / Exploring)
-   - **Credit qualifying block**
-     - Personal credit score: **Above 680 / Below 680 / Not sure**
-     - If Below 680 or Not sure: **"Would you be interested in rebuilding your credit so you can qualify for funding?"** → Yes / No / Tell me more
-     - Helper text when Below 680 + Yes: "We'll include credit rebuilding options in your consultation."
-   - Free-text: "Biggest thing you want help with"
-   - Honeypot + zod validation
-3. **Step 2 — Scheduler** (revealed after submit, uses existing `meeting_availability` / `meeting_bookings` Calendly-style flow, linked via `consultation_id`)
+- `webinar_series` — id, slug (`funded-and-ready`), title, subtitle, hero copy, brand color tokens, active flag
+- `webinar_sessions` — series_id, session_number, scheduled_at (tz), title, focus_area, description, status (`upcoming|live|replay|closed`), replay_url, zoom_url, pricing_model (`free|paid|focusos_included`), price_cents, bonus_text, cta_label, cta_url, guest_speaker_id
+- `webinar_guest_speakers` — name, title, company, photo_url, bio, expertise, contact_url, disclaimer_override
+- `webinar_series_registrations` — series_id, email, first_name, last_name, phone, audience_type, registration_type (`single|full_series`), session_ids (uuid[]), utm fields, source
+- Seed all 9 sessions + series row in same migration.
 
-### Backend
-- **New table** `consultation_requests` (full GRANTs + RLS, writes via edge function only, admin/owner SELECT/UPDATE):
-  - name, email, phone, agency_name, agency_stage, topics[]
-  - financing_interest, financing_amount, financing_timeline
-  - credit_score_band (`above_680` | `below_680` | `not_sure`)
-  - credit_rebuild_interest (`yes` | `no` | `tell_me_more` | null)
-  - message, source, meeting_booking_id, ip, user_agent, status
-- **Edge function** `submit-consultation-request` (`verify_jwt = false`): zod validate, honeypot, rate-limit, insert row, send both emails.
+RLS: public SELECT on sessions/speakers/series; INSERT open for registrations (rate-limited via edge function); admin-only writes via `has_role(auth.uid(),'admin')`.
 
-### Emails (new templates, registered in `registry.ts`)
-- **Internal** → lymanm67@gmail.com + CC info@focuseddriven.com. Surfaces credit band + rebuild interest prominently for routing.
-- **Confirmation to lead** → branded; if Below 680 + interested in rebuild, adds a one-line note that credit rebuilding will be covered on the call.
+## 2. Public page: `/webinars/funded-and-ready`
 
-### Files
-- New: `src/pages/WebinarThankYou.tsx`, `src/components/webinar/ConsultationForm.tsx`, `src/components/webinar/ConsultationScheduler.tsx`
-- New: 1 edge function, 2 email templates + registry update, 1 migration
-- Edited: `src/App.tsx`
+New route + page composed of section components in `src/components/fundedAndReady/`:
 
-### Out of scope
-- Per-attendee tokens / attendance verification
-- Admin UI for browsing leads
-- SMS notifications
-- Changes to pre-webinar reminder emails
+1. `HeroSection` — headline, subheadline, supporting copy, primary + secondary CTAs (scroll to schedule / open registration sheet)
+2. `WebinarScheduleSection` — fetches `webinar_sessions`, renders cards (date, title, focus, description, Register button, Add to Calendar `.ics` download)
+3. `WhoThisIsForSection` — 6 audience chips
+4. `WhatYouWillLearnSection` — 8 outcomes
+5. `FundingWithoutReadinessSection` — risk framing copy
+6. `FeaturedGuestSection` — dynamic per next-upcoming session
+7. `DisclaimerSection`
+8. `FocusOSTrialOfferSection` — links to existing trial flow
+9. `FinalCTASection`
 
-Approve and I'll build it.
+Reuse navy/teal/white/gold by extending the existing pause-webinar token usage; no new global tokens.
+
+Add route to App.tsx and a sitemap entry. Add `useAutoSEO` (title <60, meta <160).
+
+## 3. Registration flow
+
+- `RegistrationSheet` (shadcn Sheet) opens from any Register CTA
+- Form: name, email, phone, audience type, choice of "single session" (multi-select chips) or "full series"
+- Submits to new edge function `funded-and-ready-register` (honeypot + rate-limit, writes to `webinar_series_registrations`, enqueues confirmation email, optional session-specific reminders)
+- On success: toast + redirect to existing `/webinars/dodd-pause-readiness/confirmation` (reused) with series context
+
+## 4. Email templates (9 new React Email tsx in `_shared/transactional-email-templates/`)
+
+Registered in `registry.ts`, sent via existing `send-transactional-email`:
+
+- `funded-ready-registration-confirmation`
+- `funded-ready-24h-reminder`
+- `funded-ready-1h-reminder`
+- `funded-ready-replay-available`
+- `funded-ready-focusos-trial-offer`
+- `funded-ready-final-cta-consultation`
+- `funded-ready-admin-registration-notify` (to lymanm67@ + info@focuseddriven.com)
+
+Tone: professional, plain-spoken, no fear language. Dark navy + teal + gold inline styles, white body bg.
+
+Scheduling: extend existing reminder cron pattern (per memory: `webinar-attendee-reminder` function) to read `webinar_sessions` + `webinar_series_registrations` and dispatch 24h/1h reminders with idempotency keys `funded-ready-{kind}-{sessionId}-{regId}`.
+
+## 5. Admin: `/admin/funded-and-ready`
+
+Single page with tabs:
+
+- **Sessions**: table + create/edit dialog (date, title, focus, description, status, zoom url, replay url, pricing, bonus, cta, guest speaker selector)
+- **Guest Speakers**: CRUD + photo upload to Supabase Storage bucket `webinar-guest-photos` (create bucket in migration, public read)
+- **Registrations**: filter by session, CSV export, count per session
+- **Series Settings**: hero copy, active toggle
+
+Protected by `RoleGate` (`admin` role per memory).
+
+Link from existing admin nav (`WebinarInsightsPage` area).
+
+## 6. Files to create
+
+```
+supabase/migrations/<ts>_funded_and_ready_series.sql
+supabase/functions/funded-and-ready-register/index.ts
+supabase/functions/funded-and-ready-reminders/index.ts
+supabase/functions/_shared/transactional-email-templates/funded-ready-*.tsx  (7 files)
+src/pages/FundedAndReadyPage.tsx
+src/pages/admin/FundedAndReadyAdminPage.tsx
+src/components/fundedAndReady/{Hero,Schedule,WhoFor,WhatLearn,RiskCopy,FeaturedGuest,Disclaimer,TrialOffer,FinalCTA,RegistrationSheet,SessionCard}.tsx
+src/config/fundedAndReadySeries.ts  (static copy: audiences, outcomes, disclaimers)
+src/lib/ics.ts  (calendar export helper)
+```
+
+Files edited: `App.tsx` (route), `registry.ts` (templates), sitemap, admin sidebar.
+
+## 7. Out of scope (confirm if you want included)
+
+- Paid checkout for "paid" sessions (Stripe wiring) — schema supports it but UI will say "Contact for access" until you green-light Stripe wiring
+- Replacing/retiring the existing `/webinars/dodd-pause-readiness` page — left intact
+- Public guest-speaker submission form
+
+## Open questions
+
+1. Should the existing pause webinar registrants be auto-imported into the new series, or kept separate?
+2. For "paid" sessions, do you want Stripe checkout now or stub-only?
+3. Should the Zoom link be one recurring link for the whole series or unique per session?
