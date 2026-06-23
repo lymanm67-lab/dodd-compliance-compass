@@ -528,6 +528,8 @@ function AnimatedRoutes() {
                 <Route path="/webinars/dodd-pause-readiness/book-call" element={<WebinarPauseBookCallPage />} />
                 <Route path="/webinars/dodd-pause-readiness/call-booked" element={<WebinarPauseCallBookedPage />} />
                 <Route path="/webinars/thank-you" element={<WebinarThankYouPage />} />
+                <Route path="/webinars/funded-and-ready" element={<FundedAndReadyPage />} />
+                <Route path="/admin/funded-and-ready" element={<FundedAndReadyAdminPage />} />
                 <Route path="/pause-readiness/checklist" element={<PauseReadinessChecklistPage />} />
                 <Route path="/pause-readiness/vault" element={<PauseReadinessVaultPage />} />
                 <Route path="/admin/webinar-leads" element={<WebinarLeadsAdminPage />} />
