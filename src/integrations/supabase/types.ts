@@ -12910,6 +12910,10 @@ export type Database = {
           trial_id: string
         }[]
       }
+      grade_case_study: {
+        Args: { p_answers: Json; p_case_study_id: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
