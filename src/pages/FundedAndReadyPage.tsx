@@ -117,30 +117,29 @@ export default function FundedAndReadyPage() {
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>
               Upcoming Financing Webinars
             </h2>
-            <p className="mt-3 text-slate-600 max-w-3xl mx-auto">
+            <p className="mt-3 text-slate-700 max-w-3xl mx-auto">
               Attend one session or follow the full series. Each webinar focuses on a different
               funding or readiness issue providers need to understand during the DODD pause.
             </p>
           </div>
 
           {loading ? (
-            <p className="text-center text-slate-500">Loading sessions…</p>
+            <p className="text-center text-slate-600">Loading sessions…</p>
           ) : (
             <div className="grid md:grid-cols-2 gap-5">
               {sessions.map((s) => {
                 const upcoming = new Date(s.scheduled_at).getTime() >= Date.now();
                 return (
-                  <Card key={s.id} className="border-slate-200 hover:shadow-lg transition-shadow">
-                    <CardContent className="p-6">
+                  <Card key={s.id} className="bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
+                    <CardContent className="p-6 bg-white rounded-lg">
                       <div className="flex items-start justify-between gap-3 mb-3">
                         <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: TEAL }}>
                           <Calendar className="h-4 w-4" />
-                          {fmtDate(s.scheduled_at)} • {fmtTime(s.scheduled_at)}
+                          <span className="text-slate-900">{fmtDate(s.scheduled_at)} • {fmtTime(s.scheduled_at)}</span>
                         </div>
                         <Badge
-                          variant={s.status === "upcoming" ? "default" : "secondary"}
-                          className="capitalize"
-                          style={s.status === "upcoming" ? { backgroundColor: NAVY } : {}}
+                          className="capitalize text-white border-0"
+                          style={{ backgroundColor: s.status === "upcoming" ? NAVY : "#475569" }}
                         >
                           {s.status === "replay" ? "Replay available" : s.status}
                         </Badge>
@@ -149,30 +148,30 @@ export default function FundedAndReadyPage() {
                         {s.title}
                       </h3>
                       {s.focus_area && (
-                        <p className="text-xs uppercase tracking-wide font-semibold text-slate-500 mb-2">
+                        <p className="text-xs uppercase tracking-wide font-semibold text-slate-600 mb-2">
                           Focus: {s.focus_area}
                         </p>
                       )}
-                      <p className="text-sm text-slate-700 leading-relaxed">{s.description}</p>
+                      <p className="text-sm text-slate-800 leading-relaxed">{s.description}</p>
                       {s.bonus_text && (
-                        <p className="mt-2 text-sm font-medium" style={{ color: GOLD }}>
+                        <p className="mt-2 text-sm font-semibold" style={{ color: "#a07d2c" }}>
                           Bonus: {s.bonus_text}
                         </p>
                       )}
                       <div className="mt-4 flex flex-wrap gap-2">
                         {s.status === "replay" && s.replay_url ? (
-                          <Button asChild size="sm" style={{ backgroundColor: NAVY }}>
+                          <Button asChild size="sm" className="text-white" style={{ backgroundColor: NAVY }}>
                             <a href={s.replay_url} target="_blank" rel="noreferrer">Watch Replay</a>
                           </Button>
                         ) : s.status === "closed" ? (
                           <Button size="sm" variant="secondary" disabled>Registration closed</Button>
                         ) : (
-                          <Button size="sm" style={{ backgroundColor: NAVY }} onClick={() => openRegister(s.id)}>
+                          <Button size="sm" className="text-white" style={{ backgroundColor: NAVY }} onClick={() => openRegister(s.id)}>
                             Register
                           </Button>
                         )}
                         {upcoming && (
-                          <Button size="sm" variant="outline" onClick={() => addToCalendar(s)}>
+                          <Button size="sm" variant="outline" className="border-slate-300 text-slate-900 bg-white hover:bg-slate-100" onClick={() => addToCalendar(s)}>
                             Add to calendar
                           </Button>
                         )}
@@ -192,17 +191,17 @@ export default function FundedAndReadyPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-3" style={{ color: NAVY }}>
             Who This Series Is For
           </h2>
-          <p className="text-center text-slate-600 mb-10 max-w-3xl mx-auto">
+          <p className="text-center text-slate-700 mb-10 max-w-3xl mx-auto">
             Built for the providers using the pause to prepare instead of wait.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {AUDIENCE_TYPES.map((a) => (
               <div
                 key={a}
-                className="rounded-lg border border-slate-200 p-4 flex items-start gap-3 bg-white"
+                className="rounded-lg border border-slate-200 p-4 flex items-start gap-3 bg-white shadow-sm"
               >
                 <CheckCircle2 className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: TEAL }} />
-                <span className="text-sm font-medium text-slate-800">{a}</span>
+                <span className="text-sm font-medium text-slate-900">{a}</span>
               </div>
             ))}
           </div>
@@ -217,9 +216,9 @@ export default function FundedAndReadyPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             {WHAT_YOU_WILL_LEARN.map((item) => (
-              <div key={item} className="flex items-start gap-3 p-4 rounded-lg bg-white border border-slate-200">
-                <Sparkles className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: GOLD }} />
-                <span className="text-sm text-slate-800 leading-relaxed">{item}</span>
+              <div key={item} className="flex items-start gap-3 p-4 rounded-lg bg-white border border-slate-200 shadow-sm">
+                <Sparkles className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: "#a07d2c" }} />
+                <span className="text-sm text-slate-900 leading-relaxed">{item}</span>
               </div>
             ))}
           </div>
@@ -247,12 +246,12 @@ export default function FundedAndReadyPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-3" style={{ color: NAVY }}>
             Featured Financing Guest
           </h2>
-          <p className="text-center text-slate-600 mb-8 max-w-3xl mx-auto">
+          <p className="text-center text-slate-700 mb-8 max-w-3xl mx-auto">
             {GUEST_DEFAULT_COPY}
           </p>
           {nextSession?.guest ? (
-            <Card className="max-w-3xl mx-auto">
-              <CardContent className="p-6 flex flex-col md:flex-row gap-6">
+            <Card className="max-w-3xl mx-auto bg-white border border-slate-200 shadow-sm">
+              <CardContent className="p-6 flex flex-col md:flex-row gap-6 bg-white rounded-lg">
                 {nextSession.guest.photo_url && (
                   <img
                     src={nextSession.guest.photo_url}
@@ -264,27 +263,27 @@ export default function FundedAndReadyPage() {
                   <h3 className="text-xl font-bold" style={{ color: NAVY }}>
                     {nextSession.guest.name}
                   </h3>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-slate-700">
                     {[nextSession.guest.title, nextSession.guest.company].filter(Boolean).join(" • ")}
                   </p>
                   {nextSession.guest.expertise && (
-                    <p className="mt-2 text-sm font-medium" style={{ color: TEAL }}>
+                    <p className="mt-2 text-sm font-semibold" style={{ color: TEAL }}>
                       Expertise: {nextSession.guest.expertise}
                     </p>
                   )}
                   {nextSession.guest.bio && (
-                    <p className="mt-3 text-sm text-slate-700 leading-relaxed">
+                    <p className="mt-3 text-sm text-slate-800 leading-relaxed">
                       {nextSession.guest.bio}
                     </p>
                   )}
                   {nextSession.guest.contact_url && (
-                    <Button asChild variant="link" className="px-0">
+                    <Button asChild variant="link" className="px-0" style={{ color: TEAL }}>
                       <a href={nextSession.guest.contact_url} target="_blank" rel="noreferrer">
                         Learn more →
                       </a>
                     </Button>
                   )}
-                  <p className="mt-4 text-xs text-slate-500 italic">
+                  <p className="mt-4 text-xs text-slate-600 italic">
                     {nextSession.guest.disclaimer_override ??
                       "Funding decisions, approvals, rates, and terms are determined by the funding provider, not Focused Driven Compliance."}
                   </p>
@@ -292,7 +291,7 @@ export default function FundedAndReadyPage() {
               </CardContent>
             </Card>
           ) : (
-            <p className="text-center text-slate-500 italic">
+            <p className="text-center text-slate-600 italic">
               Guest speaker for the next session will be announced soon.
             </p>
           )}
@@ -312,18 +311,18 @@ export default function FundedAndReadyPage() {
             prepare for mock audits, monitor readiness, and strengthen your operational foundation
             during the DODD pause.
           </p>
-          <Button asChild size="xl" style={{ backgroundColor: NAVY }}>
+          <Button asChild size="xl" className="text-white" style={{ backgroundColor: NAVY }}>
             <Link to="/auth?mode=signup&trial=funded-ready">Start Your 15-Day Free Trial</Link>
           </Button>
-          <p className="mt-3 text-sm text-slate-500">No credit card required.</p>
+          <p className="mt-3 text-sm text-slate-600">No credit card required.</p>
         </div>
       </section>
 
       {/* DISCLAIMER */}
       <section className="py-10 bg-white border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-4">
-          <p className="text-xs text-slate-500 leading-relaxed">
-            <strong>Disclaimer:</strong> {SERIES_DISCLAIMER}
+          <p className="text-sm text-slate-700 leading-relaxed">
+            <strong className="text-slate-900">Disclaimer:</strong> {SERIES_DISCLAIMER}
           </p>
         </div>
       </section>
