@@ -188,6 +188,8 @@ const DODDChangesPage = lazy(() => import("./pages/DODDChangesPage"));
 const DoddPausePrepPage = lazy(() => import("./pages/DoddPausePrepPage"));
 const PausePrepHubPage = lazy(() => import("./pages/PausePrepHubPage"));
 const WebinarPauseReadinessPage = lazy(() => import("./pages/WebinarPauseReadinessPage"));
+const FundedAndReadyPage = lazy(() => import("./pages/FundedAndReadyPage"));
+const FundedAndReadyAdminPage = lazy(() => import("./pages/admin/FundedAndReadyAdminPage"));
 const WebinarPauseConfirmationPage = lazy(() => import("./pages/WebinarPauseConfirmationPage"));
 const WebinarPauseBookCallPage = lazy(() => import("./pages/WebinarPauseBookCallPage"));
 const WebinarPauseCallBookedPage = lazy(() => import("./pages/WebinarPauseCallBookedPage"));
