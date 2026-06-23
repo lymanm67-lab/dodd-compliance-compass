@@ -20,11 +20,14 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 const TOPIC_OPTIONS = [
-  "Compliance & POC support",
+  "Independent Provider setup / certification",
+  "Agency compliance & POC support",
   "Site visit / audit prep",
   "Policies & documentation",
   "Billing & MCO",
-  "Hiring & DSP onboarding",
+  "Hiring & DSP onboarding (agency)",
+  "Credit repair / rebuilding help",
+  "Business funding & financing",
   "Other",
 ];
 
