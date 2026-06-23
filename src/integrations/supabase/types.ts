@@ -12290,6 +12290,9 @@ export type Database = {
           registration_type: string
           series_id: string
           session_ids: string[]
+          sms_consent_at: string | null
+          sms_opt_in: boolean
+          sms_phone: string | null
           source: string | null
           utm_campaign: string | null
           utm_medium: string | null
@@ -12307,6 +12310,9 @@ export type Database = {
           registration_type?: string
           series_id: string
           session_ids?: string[]
+          sms_consent_at?: string | null
+          sms_opt_in?: boolean
+          sms_phone?: string | null
           source?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
@@ -12324,6 +12330,9 @@ export type Database = {
           registration_type?: string
           series_id?: string
           session_ids?: string[]
+          sms_consent_at?: string | null
+          sms_opt_in?: boolean
+          sms_phone?: string | null
           source?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
