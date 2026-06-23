@@ -44,6 +44,7 @@ export function FundedReadyRegistrationSheet({
   const [form, setForm] = useState({
     first_name: "", last_name: "", email: "", phone: "",
     audience_type: "",
+    sms_opt_in: false,
     website: "", // honeypot
   });
   const [registrationType, setRegistrationType] =
