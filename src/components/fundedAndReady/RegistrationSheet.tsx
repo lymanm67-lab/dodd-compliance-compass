@@ -123,8 +123,23 @@ export function FundedReadyRegistrationSheet({
             <Input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} required />
           </div>
           <div>
-            <Label>Phone</Label>
-            <Input type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} />
+            <Label>Mobile phone {form.sms_opt_in && <span className="text-red-600">*</span>}</Label>
+            <Input
+              type="tel"
+              placeholder="+1 555 123 4567"
+              value={form.phone}
+              onChange={(e) => set("phone", e.target.value)}
+            />
+            <label className="flex items-start gap-2 mt-2 text-xs text-slate-600">
+              <Checkbox
+                checked={form.sms_opt_in}
+                onCheckedChange={(v) => set("sms_opt_in", v === true)}
+              />
+              <span>
+                Text me reminders for this series (confirmation, 24-hour, and 1-hour-before SMS).
+                Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.
+              </span>
+            </label>
           </div>
           <div>
             <Label>I am a *</Label>
