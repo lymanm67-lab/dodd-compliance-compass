@@ -12133,6 +12133,48 @@ export type Database = {
         }
         Relationships: []
       }
+      webinar_guest_speakers: {
+        Row: {
+          bio: string | null
+          company: string | null
+          contact_url: string | null
+          created_at: string
+          disclaimer_override: string | null
+          expertise: string | null
+          id: string
+          name: string
+          photo_url: string | null
+          title: string | null
+          updated_at: string
+        }
+        Insert: {
+          bio?: string | null
+          company?: string | null
+          contact_url?: string | null
+          created_at?: string
+          disclaimer_override?: string | null
+          expertise?: string | null
+          id?: string
+          name: string
+          photo_url?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          bio?: string | null
+          company?: string | null
+          contact_url?: string | null
+          created_at?: string
+          disclaimer_override?: string | null
+          expertise?: string | null
+          id?: string
+          name?: string
+          photo_url?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       webinar_registrations: {
         Row: {
           attended: boolean | null
@@ -12192,6 +12234,188 @@ export type Database = {
           webinar_url?: string
         }
         Relationships: []
+      }
+      webinar_series: {
+        Row: {
+          active: boolean
+          brand_accent: string | null
+          brand_gold: string | null
+          brand_primary: string | null
+          created_at: string
+          hero_supporting: string | null
+          id: string
+          slug: string
+          subtitle: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          brand_accent?: string | null
+          brand_gold?: string | null
+          brand_primary?: string | null
+          created_at?: string
+          hero_supporting?: string | null
+          id?: string
+          slug: string
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          brand_accent?: string | null
+          brand_gold?: string | null
+          brand_primary?: string | null
+          created_at?: string
+          hero_supporting?: string | null
+          id?: string
+          slug?: string
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      webinar_series_registrations: {
+        Row: {
+          audience_type: string | null
+          created_at: string
+          email: string
+          first_name: string
+          id: string
+          last_name: string | null
+          notes: string | null
+          phone: string | null
+          registration_type: string
+          series_id: string
+          session_ids: string[]
+          source: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          audience_type?: string | null
+          created_at?: string
+          email: string
+          first_name: string
+          id?: string
+          last_name?: string | null
+          notes?: string | null
+          phone?: string | null
+          registration_type?: string
+          series_id: string
+          session_ids?: string[]
+          source?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          audience_type?: string | null
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: string
+          last_name?: string | null
+          notes?: string | null
+          phone?: string | null
+          registration_type?: string
+          series_id?: string
+          session_ids?: string[]
+          source?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webinar_series_registrations_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "webinar_series"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      webinar_sessions: {
+        Row: {
+          bonus_text: string | null
+          created_at: string
+          cta_label: string | null
+          cta_url: string | null
+          description: string | null
+          focus_area: string | null
+          guest_speaker_id: string | null
+          id: string
+          price_cents: number
+          pricing_model: string
+          replay_url: string | null
+          scheduled_at: string
+          series_id: string
+          session_number: number
+          status: string
+          title: string
+          updated_at: string
+          zoom_url: string | null
+        }
+        Insert: {
+          bonus_text?: string | null
+          created_at?: string
+          cta_label?: string | null
+          cta_url?: string | null
+          description?: string | null
+          focus_area?: string | null
+          guest_speaker_id?: string | null
+          id?: string
+          price_cents?: number
+          pricing_model?: string
+          replay_url?: string | null
+          scheduled_at: string
+          series_id: string
+          session_number: number
+          status?: string
+          title: string
+          updated_at?: string
+          zoom_url?: string | null
+        }
+        Update: {
+          bonus_text?: string | null
+          created_at?: string
+          cta_label?: string | null
+          cta_url?: string | null
+          description?: string | null
+          focus_area?: string | null
+          guest_speaker_id?: string | null
+          id?: string
+          price_cents?: number
+          pricing_model?: string
+          replay_url?: string | null
+          scheduled_at?: string
+          series_id?: string
+          session_number?: number
+          status?: string
+          title?: string
+          updated_at?: string
+          zoom_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webinar_sessions_guest_speaker_id_fkey"
+            columns: ["guest_speaker_id"]
+            isOneToOne: false
+            referencedRelation: "webinar_guest_speakers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "webinar_sessions_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "webinar_series"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       youth_outcomes: {
         Row: {

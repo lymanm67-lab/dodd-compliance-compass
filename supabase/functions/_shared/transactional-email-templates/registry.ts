@@ -24,6 +24,10 @@ import { template as webinarPauseReminder } from './webinar-pause-reminder.tsx'
 import { template as webinarPauseAttendeeReminder } from './webinar-pause-attendee-reminder.tsx'
 import { template as webinarRegistrationNotify } from './webinar-registration-notify.tsx'
 import { template as webinarPauseExplainer } from './webinar-pause-explainer.tsx'
+import { template as fundedReadyRegistrationConfirmation } from './funded-ready-registration-confirmation.tsx'
+import { template as fundedReadyAdminRegistrationNotify } from './funded-ready-admin-registration-notify.tsx'
+import { template as fundedReadyReminder } from './funded-ready-reminder.tsx'
+import { template as fundedReadyReplayAvailable } from './funded-ready-replay-available.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
@@ -41,5 +45,9 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'webinar-pause-attendee-reminder': webinarPauseAttendeeReminder,
   'webinar-registration-notify': webinarRegistrationNotify,
   'webinar-pause-explainer': webinarPauseExplainer,
+  'funded-ready-registration-confirmation': fundedReadyRegistrationConfirmation,
+  'funded-ready-admin-registration-notify': fundedReadyAdminRegistrationNotify,
+  'funded-ready-reminder': fundedReadyReminder,
+  'funded-ready-replay-available': fundedReadyReplayAvailable,
 }
 
