@@ -5,7 +5,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 const WEBINAR_DATE = new Date('2026-06-23T15:00:00Z') // 11 AM EDT
-const DEFAULT_JOIN_URL = 'https://focusosapp.com/webinars/dodd-pause-readiness'
+const DEFAULT_JOIN_URL = 'https://us06web.zoom.us/j/83488017356?pwd=EebjGwExdCvdA35ARX4QKR0C2NDhpS.1'
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
