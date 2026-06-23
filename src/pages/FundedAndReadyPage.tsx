@@ -246,12 +246,12 @@ export default function FundedAndReadyPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-3" style={{ color: NAVY }}>
             Featured Financing Guest
           </h2>
-          <p className="text-center text-slate-600 mb-8 max-w-3xl mx-auto">
+          <p className="text-center text-slate-700 mb-8 max-w-3xl mx-auto">
             {GUEST_DEFAULT_COPY}
           </p>
           {nextSession?.guest ? (
-            <Card className="max-w-3xl mx-auto">
-              <CardContent className="p-6 flex flex-col md:flex-row gap-6">
+            <Card className="max-w-3xl mx-auto bg-white border border-slate-200 shadow-sm">
+              <CardContent className="p-6 flex flex-col md:flex-row gap-6 bg-white rounded-lg">
                 {nextSession.guest.photo_url && (
                   <img
                     src={nextSession.guest.photo_url}
@@ -263,27 +263,27 @@ export default function FundedAndReadyPage() {
                   <h3 className="text-xl font-bold" style={{ color: NAVY }}>
                     {nextSession.guest.name}
                   </h3>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-slate-700">
                     {[nextSession.guest.title, nextSession.guest.company].filter(Boolean).join(" • ")}
                   </p>
                   {nextSession.guest.expertise && (
-                    <p className="mt-2 text-sm font-medium" style={{ color: TEAL }}>
+                    <p className="mt-2 text-sm font-semibold" style={{ color: TEAL }}>
                       Expertise: {nextSession.guest.expertise}
                     </p>
                   )}
                   {nextSession.guest.bio && (
-                    <p className="mt-3 text-sm text-slate-700 leading-relaxed">
+                    <p className="mt-3 text-sm text-slate-800 leading-relaxed">
                       {nextSession.guest.bio}
                     </p>
                   )}
                   {nextSession.guest.contact_url && (
-                    <Button asChild variant="link" className="px-0">
+                    <Button asChild variant="link" className="px-0" style={{ color: TEAL }}>
                       <a href={nextSession.guest.contact_url} target="_blank" rel="noreferrer">
                         Learn more →
                       </a>
                     </Button>
                   )}
-                  <p className="mt-4 text-xs text-slate-500 italic">
+                  <p className="mt-4 text-xs text-slate-600 italic">
                     {nextSession.guest.disclaimer_override ??
                       "Funding decisions, approvals, rates, and terms are determined by the funding provider, not Focused Driven Compliance."}
                   </p>
@@ -291,7 +291,7 @@ export default function FundedAndReadyPage() {
               </CardContent>
             </Card>
           ) : (
-            <p className="text-center text-slate-500 italic">
+            <p className="text-center text-slate-600 italic">
               Guest speaker for the next session will be announced soon.
             </p>
           )}
