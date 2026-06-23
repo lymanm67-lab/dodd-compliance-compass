@@ -787,12 +787,13 @@ export default function WebinarThankYouPage() {
                   </motion.div>
 
                   <div>
-                    <Label htmlFor="message">Anything else we should know?</Label>
+                    <Label htmlFor="message" className="text-slate-900">Anything else we should know?</Label>
                     <Textarea
                       id="message"
                       rows={4}
                       maxLength={5000}
                       placeholder="Tell us what's on your plate…"
+                      className="bg-white text-slate-900 border-slate-300 placeholder:text-slate-400"
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                     />
