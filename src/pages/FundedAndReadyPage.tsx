@@ -191,17 +191,17 @@ export default function FundedAndReadyPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-3" style={{ color: NAVY }}>
             Who This Series Is For
           </h2>
-          <p className="text-center text-slate-600 mb-10 max-w-3xl mx-auto">
+          <p className="text-center text-slate-700 mb-10 max-w-3xl mx-auto">
             Built for the providers using the pause to prepare instead of wait.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {AUDIENCE_TYPES.map((a) => (
               <div
                 key={a}
-                className="rounded-lg border border-slate-200 p-4 flex items-start gap-3 bg-white"
+                className="rounded-lg border border-slate-200 p-4 flex items-start gap-3 bg-white shadow-sm"
               >
                 <CheckCircle2 className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: TEAL }} />
-                <span className="text-sm font-medium text-slate-800">{a}</span>
+                <span className="text-sm font-medium text-slate-900">{a}</span>
               </div>
             ))}
           </div>
@@ -216,9 +216,9 @@ export default function FundedAndReadyPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             {WHAT_YOU_WILL_LEARN.map((item) => (
-              <div key={item} className="flex items-start gap-3 p-4 rounded-lg bg-white border border-slate-200">
-                <Sparkles className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: GOLD }} />
-                <span className="text-sm text-slate-800 leading-relaxed">{item}</span>
+              <div key={item} className="flex items-start gap-3 p-4 rounded-lg bg-white border border-slate-200 shadow-sm">
+                <Sparkles className="h-5 w-5 flex-shrink-0 mt-0.5" style={{ color: "#a07d2c" }} />
+                <span className="text-sm text-slate-900 leading-relaxed">{item}</span>
               </div>
             ))}
           </div>
