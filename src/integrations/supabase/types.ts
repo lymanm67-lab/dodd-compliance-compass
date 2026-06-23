@@ -12235,6 +12235,33 @@ export type Database = {
         }
         Relationships: []
       }
+      webinar_reminder_sends: {
+        Row: {
+          channel: string
+          id: string
+          registration_id: string
+          sent_at: string
+          session_id: string
+          window_kind: string
+        }
+        Insert: {
+          channel: string
+          id?: string
+          registration_id: string
+          sent_at?: string
+          session_id: string
+          window_kind: string
+        }
+        Update: {
+          channel?: string
+          id?: string
+          registration_id?: string
+          sent_at?: string
+          session_id?: string
+          window_kind?: string
+        }
+        Relationships: []
+      }
       webinar_series: {
         Row: {
           active: boolean
