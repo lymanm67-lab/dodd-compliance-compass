@@ -432,17 +432,18 @@ export default function WebinarThankYouPage() {
                   <div className="space-y-4">
                     <div className="grid md:grid-cols-2 gap-4">
                       <div>
-                        <Label htmlFor="name">Your name *</Label>
+                        <Label htmlFor="name" className="text-slate-900">Your name *</Label>
                         <Input
                           id="name"
                           required
                           maxLength={200}
                           value={form.name}
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          className="bg-white text-slate-900 border-slate-300 placeholder:text-slate-400"
                         />
                       </div>
                       <div>
-                        <Label htmlFor="email">Email *</Label>
+                        <Label htmlFor="email" className="text-slate-900">Email *</Label>
                         <Input
                           id="email"
                           type="email"
@@ -450,36 +451,39 @@ export default function WebinarThankYouPage() {
                           maxLength={320}
                           value={form.email}
                           onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          className="bg-white text-slate-900 border-slate-300 placeholder:text-slate-400"
                         />
                       </div>
                       <div>
-                        <Label htmlFor="phone">Phone</Label>
+                        <Label htmlFor="phone" className="text-slate-900">Phone</Label>
                         <Input
                           id="phone"
                           type="tel"
                           maxLength={50}
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          className="bg-white text-slate-900 border-slate-300 placeholder:text-slate-400"
                         />
                       </div>
                       <div>
-                        <Label htmlFor="agencyName">Agency / business name</Label>
+                        <Label htmlFor="agencyName" className="text-slate-900">Agency / business name</Label>
                         <Input
                           id="agencyName"
                           maxLength={200}
                           value={form.agencyName}
                           onChange={(e) => setForm({ ...form, agencyName: e.target.value })}
+                          className="bg-white text-slate-900 border-slate-300 placeholder:text-slate-400"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <Label>Where are you in your journey?</Label>
+                      <Label className="text-slate-900">Where are you in your journey?</Label>
                       <Select
                         value={form.agencyStage}
                         onValueChange={(v) => setForm({ ...form, agencyStage: v })}
                       >
-                        <SelectTrigger className="mt-1">
+                        <SelectTrigger className="mt-1 bg-white text-slate-900 border-slate-300">
                           <SelectValue placeholder="Select a stage" />
                         </SelectTrigger>
                         <SelectContent>
