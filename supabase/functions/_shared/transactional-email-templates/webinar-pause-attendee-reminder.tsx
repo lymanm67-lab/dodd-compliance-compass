@@ -6,7 +6,7 @@ import {
 import type { TemplateEntry } from './registry.ts'
 
 const SITE_NAME = "FocusOS™"
-const DEFAULT_JOIN_URL = 'https://focusosapp.com/webinars/dodd-pause-readiness'
+const DEFAULT_JOIN_URL = 'https://us06web.zoom.us/j/83488017356?pwd=EebjGwExdCvdA35ARX4QKR0C2NDhpS.1'
 
 interface Props {
   name?: string
