@@ -247,9 +247,10 @@ export default function WebinarThankYouPage() {
                       <SelectValue placeholder="Select a stage" />
                     </SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="independent_provider">Independent Provider (solo)</SelectItem>
                       <SelectItem value="aspiring">Aspiring / pre-license</SelectItem>
-                      <SelectItem value="newly_licensed">Newly licensed (under 1 year)</SelectItem>
-                      <SelectItem value="established">Established (1+ year)</SelectItem>
+                      <SelectItem value="newly_licensed">Newly licensed agency (under 1 year)</SelectItem>
+                      <SelectItem value="established">Established agency (1+ year)</SelectItem>
                       <SelectItem value="in_pause">In pause or sanctions</SelectItem>
                     </SelectContent>
                   </Select>
