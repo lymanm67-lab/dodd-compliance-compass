@@ -45,5 +45,9 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'webinar-pause-attendee-reminder': webinarPauseAttendeeReminder,
   'webinar-registration-notify': webinarRegistrationNotify,
   'webinar-pause-explainer': webinarPauseExplainer,
+  'funded-ready-registration-confirmation': fundedReadyRegistrationConfirmation,
+  'funded-ready-admin-registration-notify': fundedReadyAdminRegistrationNotify,
+  'funded-ready-reminder': fundedReadyReminder,
+  'funded-ready-replay-available': fundedReadyReplayAvailable,
 }
 
