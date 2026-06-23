@@ -191,6 +191,7 @@ const WebinarPauseReadinessPage = lazy(() => import("./pages/WebinarPauseReadine
 const WebinarPauseConfirmationPage = lazy(() => import("./pages/WebinarPauseConfirmationPage"));
 const WebinarPauseBookCallPage = lazy(() => import("./pages/WebinarPauseBookCallPage"));
 const WebinarPauseCallBookedPage = lazy(() => import("./pages/WebinarPauseCallBookedPage"));
+const WebinarThankYouPage = lazy(() => import("./pages/WebinarThankYouPage"));
 const PauseReadinessChecklistPage = lazy(() => import("./pages/PauseReadinessChecklistPage"));
 const PauseReadinessVaultPage = lazy(() => import("./pages/PauseReadinessVaultPage"));
 const WebinarLeadsAdminPage = lazy(() => import("./pages/admin/WebinarLeadsAdminPage"));
@@ -524,6 +525,7 @@ function AnimatedRoutes() {
                 <Route path="/webinars/dodd-pause-readiness/confirmation" element={<WebinarPauseConfirmationPage />} />
                 <Route path="/webinars/dodd-pause-readiness/book-call" element={<WebinarPauseBookCallPage />} />
                 <Route path="/webinars/dodd-pause-readiness/call-booked" element={<WebinarPauseCallBookedPage />} />
+                <Route path="/webinars/thank-you" element={<WebinarThankYouPage />} />
                 <Route path="/pause-readiness/checklist" element={<PauseReadinessChecklistPage />} />
                 <Route path="/pause-readiness/vault" element={<PauseReadinessVaultPage />} />
                 <Route path="/admin/webinar-leads" element={<WebinarLeadsAdminPage />} />

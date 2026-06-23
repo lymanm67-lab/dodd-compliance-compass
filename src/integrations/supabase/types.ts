@@ -2332,6 +2332,72 @@ export type Database = {
         }
         Relationships: []
       }
+      consultation_requests: {
+        Row: {
+          agency_name: string | null
+          agency_stage: string | null
+          created_at: string
+          credit_rebuild_interest: string | null
+          credit_score_band: string | null
+          email: string
+          financing_amount: string | null
+          financing_interest: string | null
+          financing_timeline: string | null
+          id: string
+          ip_address: string | null
+          message: string | null
+          name: string
+          phone: string | null
+          source: string | null
+          status: string
+          topics: string[] | null
+          updated_at: string
+          user_agent: string | null
+        }
+        Insert: {
+          agency_name?: string | null
+          agency_stage?: string | null
+          created_at?: string
+          credit_rebuild_interest?: string | null
+          credit_score_band?: string | null
+          email: string
+          financing_amount?: string | null
+          financing_interest?: string | null
+          financing_timeline?: string | null
+          id?: string
+          ip_address?: string | null
+          message?: string | null
+          name: string
+          phone?: string | null
+          source?: string | null
+          status?: string
+          topics?: string[] | null
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          agency_name?: string | null
+          agency_stage?: string | null
+          created_at?: string
+          credit_rebuild_interest?: string | null
+          credit_score_band?: string | null
+          email?: string
+          financing_amount?: string | null
+          financing_interest?: string | null
+          financing_timeline?: string | null
+          id?: string
+          ip_address?: string | null
+          message?: string | null
+          name?: string
+          phone?: string | null
+          source?: string | null
+          status?: string
+          topics?: string[] | null
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       consulting_clients: {
         Row: {
           contract_end: string | null

@@ -1,82 +1,55 @@
-## Goal
-Send 4 reminder waves for the **DODD Pause Readiness Webinar (Tue June 23, 11:00 AM EST)**.
+## Post-Webinar Consultation Page — Shareable Link
 
-| # | When (EST) | When (UTC) | Audience | Tone |
-|---|---|---|---|---|
-| 1 | **Now** (Mon ~afternoon) | immediate | Registered (26) + Subscribers-not-registered | "Webinar is tomorrow" |
-| 2 | **Tonight 7:00 PM** Mon | 23:00 UTC Mon | Registered + Subscribers-not-registered | "Last chance to register / see you tomorrow" |
-| 3 | **Tue 8:00 AM** | 12:00 UTC Tue | **Registered only** | "Today at 11 — here's your join link" |
-| 4 | **Tue 10:00 AM** (1 hr before) | 14:00 UTC Tue | **Registered only** | "Starting in 1 hour — join link" |
+Single shareable URL you reveal at the end of your presentation. Includes financing + credit qualifying questions.
 
-> Assumption: waves 1 & 2 go to both groups (broad awareness, still time to register); waves 3 & 4 go to **registered only** because they carry the join link. Tell me if you'd rather blast all 4 waves to both groups, or restrict waves 1 & 2 to registrants too.
+### Access
+- **Public shareable URL:** `https://focusosapp.com/webinar/thank-you`
+- No per-attendee tokens. One link, share on screen / in chat.
+- Lightweight abuse protection: honeypot field + rate limiting on the submit edge function + simple "source" tag (`pause-webinar-YYYY-MM-DD`) so submissions are attributable to the session.
+- Optional (off by default): a `?code=` query parameter you mention verbally (e.g. `?code=pause623`). If present and matches a configured value, the form unlocks immediately; if absent, form still works but flagged as "no-code" in the internal email. You can flip the requirement on later if you want stricter gating — ask and I'll switch it.
 
-## What exists
-- `webinar-weekly-reminder` edge fn → targets *subscribers-not-registered* only. Variants: `monday`, `dayof`. Idempotency-keyed by date.
-- `pause_webinar_registrations` table → 26 rows.
-- `send-transactional-email` + template `webinar-pause-reminder` (prospect tone).
-- No cron scheduled yet.
+### Route
+- New public route `/webinar/thank-you`, registered in `App.tsx` via `ConditionalLayout` (no auth required).
 
-## What's missing
-1. No path to email **registered attendees** (current fn excludes them).
-2. No attendee-tone template with the **join link**.
-3. No scheduled triggers for the 3 future sends.
+### Page structure
+1. **Thank-you hero** — "Thanks for joining today's Pause Webinar."
+2. **Step 1 — Qualifying form**
+   - Name, email, phone, agency name
+   - Agency stage: Aspiring / Newly licensed / Established / In pause or sanctions
+   - Topics (multi): Compliance, Site visit prep, Policies, Billing, Other
+   - **Financing block**
+     - Do you need financing? Yes / No / Not sure
+     - If Yes/Not sure: Amount needed (<$10k / $10k–$25k / $25k–$50k / $50k+) and Timeline (ASAP / 30 days / 60–90 days / Exploring)
+   - **Credit qualifying block**
+     - Personal credit score: **Above 680 / Below 680 / Not sure**
+     - If Below 680 or Not sure: **"Would you be interested in rebuilding your credit so you can qualify for funding?"** → Yes / No / Tell me more
+     - Helper text when Below 680 + Yes: "We'll include credit rebuilding options in your consultation."
+   - Free-text: "Biggest thing you want help with"
+   - Honeypot + zod validation
+3. **Step 2 — Scheduler** (revealed after submit, uses existing `meeting_availability` / `meeting_bookings` Calendly-style flow, linked via `consultation_id`)
 
-## Plan
+### Backend
+- **New table** `consultation_requests` (full GRANTs + RLS, writes via edge function only, admin/owner SELECT/UPDATE):
+  - name, email, phone, agency_name, agency_stage, topics[]
+  - financing_interest, financing_amount, financing_timeline
+  - credit_score_band (`above_680` | `below_680` | `not_sure`)
+  - credit_rebuild_interest (`yes` | `no` | `tell_me_more` | null)
+  - message, source, meeting_booking_id, ip, user_agent, status
+- **Edge function** `submit-consultation-request` (`verify_jwt = false`): zod validate, honeypot, rate-limit, insert row, send both emails.
 
-### 1. New attendee template
-`supabase/functions/_shared/transactional-email-templates/webinar-pause-attendee-reminder.tsx`
-- Reuses brand styles from existing `webinar-pause-reminder.tsx`
-- Variant-aware via `templateData.variant` ∈ `{ dayBefore, morningOf, oneHour }` → subject + headline + urgency line
-- Includes `joinUrl`, add-to-calendar link, `name` personalization
-- Registered in `registry.ts`
+### Emails (new templates, registered in `registry.ts`)
+- **Internal** → lymanm67@gmail.com + CC info@focuseddriven.com. Surfaces credit band + rebuild interest prominently for routing.
+- **Confirmation to lead** → branded; if Below 680 + interested in rebuild, adds a one-line note that credit rebuilding will be covered on the call.
 
-### 2. New edge function
-`supabase/functions/webinar-attendee-reminder/index.ts`
-- Pulls all `pause_webinar_registrations`, invokes `send-transactional-email` per row
-- Query params: `?variant=dayBefore|eveningBefore|morningOf|oneHour` and `?dry=1`
-- Idempotency key: `webinar-attendee-${variant}-${YYYY-MM-DD}-${registration.id}`
-- Hard-stops sending after webinar end (same guard as existing fn)
+### Files
+- New: `src/pages/WebinarThankYou.tsx`, `src/components/webinar/ConsultationForm.tsx`, `src/components/webinar/ConsultationScheduler.tsx`
+- New: 1 edge function, 2 email templates + registry update, 1 migration
+- Edited: `src/App.tsx`
 
-### 3. Extend `webinar-weekly-reminder`
-Add 2 variants to the existing subject/urgency/headline maps:
-- `monday` (already exists) — used for "now" send
-- `eveningBefore` — "Last call — DODD Pause Readiness webinar tomorrow at 11 AM EST"
-- (Keep existing `dayof`; unused in this plan but harmless.)
+### Out of scope
+- Per-attendee tokens / attendance verification
+- Admin UI for browsing leads
+- SMS notifications
+- Changes to pre-webinar reminder emails
 
-### 4. Send waves 1 (NOW) immediately after deploy
-Dry-run first to show counts, then live:
-- `webinar-attendee-reminder?variant=dayBefore` → 26
-- `webinar-weekly-reminder?variant=monday` → subscribers-not-registered count
-
-### 5. Schedule waves 2, 3, 4 via pg_cron
-Inserted with `supabase--insert` (not migration — contains project-specific URL + anon key).
-
-```sql
--- Wave 2: Mon 7 PM EST = 23:00 UTC Mon June 22
-select cron.schedule('webinar-evening-attendees-2026-06-22', '0 23 22 6 *', $$ ... attendee ?variant=eveningBefore $$);
-select cron.schedule('webinar-evening-subs-2026-06-22',     '0 23 22 6 *', $$ ... weekly   ?variant=eveningBefore $$);
-
--- Wave 3: Tue 8 AM EST = 12:00 UTC Tue June 23
-select cron.schedule('webinar-morning-attendees-2026-06-23', '0 12 23 6 *', $$ ... attendee ?variant=morningOf $$);
-
--- Wave 4: Tue 10 AM EST = 14:00 UTC Tue June 23
-select cron.schedule('webinar-onehour-attendees-2026-06-23', '0 14 23 6 *', $$ ... attendee ?variant=oneHour $$);
-```
-
-(Each `net.http_post` carries the project's anon key + Content-Type, body `{}`.)
-
-### 6. After webinar
-Unschedule the 4 cron jobs (one-line `cron.unschedule(...)` calls) to keep cron clean.
-
-## Files touched
-- **New:** `supabase/functions/_shared/transactional-email-templates/webinar-pause-attendee-reminder.tsx`
-- **New:** `supabase/functions/webinar-attendee-reminder/index.ts`
-- **Edited:** `supabase/functions/_shared/transactional-email-templates/registry.ts`
-- **Edited:** `supabase/functions/webinar-weekly-reminder/index.ts` (add `eveningBefore` variant)
-- **DB:** 4 cron jobs inserted via `supabase--insert`
-
-## One question before I build
-**What's the join link?** (Zoom / webinar URL.) Waves 3 & 4 are useless without it. If you don't have it yet I can:
-- (a) use a placeholder `https://focusosapp.com/webinar/join` and you swap before 8 AM tomorrow, or
-- (b) read it from a config table you maintain, or
-- (c) pause waves 3 & 4 until you paste the link.
+Approve and I'll build it.
