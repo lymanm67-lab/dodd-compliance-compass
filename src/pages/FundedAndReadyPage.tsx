@@ -117,30 +117,29 @@ export default function FundedAndReadyPage() {
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: NAVY }}>
               Upcoming Financing Webinars
             </h2>
-            <p className="mt-3 text-slate-600 max-w-3xl mx-auto">
+            <p className="mt-3 text-slate-700 max-w-3xl mx-auto">
               Attend one session or follow the full series. Each webinar focuses on a different
               funding or readiness issue providers need to understand during the DODD pause.
             </p>
           </div>
 
           {loading ? (
-            <p className="text-center text-slate-500">Loading sessions…</p>
+            <p className="text-center text-slate-600">Loading sessions…</p>
           ) : (
             <div className="grid md:grid-cols-2 gap-5">
               {sessions.map((s) => {
                 const upcoming = new Date(s.scheduled_at).getTime() >= Date.now();
                 return (
-                  <Card key={s.id} className="border-slate-200 hover:shadow-lg transition-shadow">
-                    <CardContent className="p-6">
+                  <Card key={s.id} className="bg-white border border-slate-200 shadow-sm hover:shadow-lg transition-shadow">
+                    <CardContent className="p-6 bg-white rounded-lg">
                       <div className="flex items-start justify-between gap-3 mb-3">
                         <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: TEAL }}>
                           <Calendar className="h-4 w-4" />
-                          {fmtDate(s.scheduled_at)} • {fmtTime(s.scheduled_at)}
+                          <span className="text-slate-900">{fmtDate(s.scheduled_at)} • {fmtTime(s.scheduled_at)}</span>
                         </div>
                         <Badge
-                          variant={s.status === "upcoming" ? "default" : "secondary"}
-                          className="capitalize"
-                          style={s.status === "upcoming" ? { backgroundColor: NAVY } : {}}
+                          className="capitalize text-white border-0"
+                          style={{ backgroundColor: s.status === "upcoming" ? NAVY : "#475569" }}
                         >
                           {s.status === "replay" ? "Replay available" : s.status}
                         </Badge>
@@ -149,30 +148,30 @@ export default function FundedAndReadyPage() {
                         {s.title}
                       </h3>
                       {s.focus_area && (
-                        <p className="text-xs uppercase tracking-wide font-semibold text-slate-500 mb-2">
+                        <p className="text-xs uppercase tracking-wide font-semibold text-slate-600 mb-2">
                           Focus: {s.focus_area}
                         </p>
                       )}
-                      <p className="text-sm text-slate-700 leading-relaxed">{s.description}</p>
+                      <p className="text-sm text-slate-800 leading-relaxed">{s.description}</p>
                       {s.bonus_text && (
-                        <p className="mt-2 text-sm font-medium" style={{ color: GOLD }}>
+                        <p className="mt-2 text-sm font-semibold" style={{ color: "#a07d2c" }}>
                           Bonus: {s.bonus_text}
                         </p>
                       )}
                       <div className="mt-4 flex flex-wrap gap-2">
                         {s.status === "replay" && s.replay_url ? (
-                          <Button asChild size="sm" style={{ backgroundColor: NAVY }}>
+                          <Button asChild size="sm" className="text-white" style={{ backgroundColor: NAVY }}>
                             <a href={s.replay_url} target="_blank" rel="noreferrer">Watch Replay</a>
                           </Button>
                         ) : s.status === "closed" ? (
                           <Button size="sm" variant="secondary" disabled>Registration closed</Button>
                         ) : (
-                          <Button size="sm" style={{ backgroundColor: NAVY }} onClick={() => openRegister(s.id)}>
+                          <Button size="sm" className="text-white" style={{ backgroundColor: NAVY }} onClick={() => openRegister(s.id)}>
                             Register
                           </Button>
                         )}
                         {upcoming && (
-                          <Button size="sm" variant="outline" onClick={() => addToCalendar(s)}>
+                          <Button size="sm" variant="outline" className="border-slate-300 text-slate-900 bg-white hover:bg-slate-100" onClick={() => addToCalendar(s)}>
                             Add to calendar
                           </Button>
                         )}
