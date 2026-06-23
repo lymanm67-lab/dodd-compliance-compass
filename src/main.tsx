@@ -3,6 +3,11 @@ import { ThemeProvider } from "./hooks/useTheme";
 import { ColorThemeProvider } from "./hooks/useColorTheme";
 import App from "./App.tsx";
 import { clearBrowserCaches, ensureFreshPreviewLoad, isPreviewHost, shouldRegisterServiceWorker } from "./lib/cache";
+import "@fontsource/archivo-black/400.css";
+import "@fontsource/hind/400.css";
+import "@fontsource/hind/500.css";
+import "@fontsource/hind/600.css";
+import "@fontsource/hind/700.css";
 import "./index.css";
 
 declare const __APP_BUILD_ID__: string;
