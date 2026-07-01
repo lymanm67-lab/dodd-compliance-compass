@@ -48,21 +48,31 @@ export function SmartActionItems() {
     enabled: !!user,
   });
 
-  // Fetch certification expirations
+  // Fetch certification expirations (staff_certifications is owned via staff_members.user_id)
   const { data: certs } = useQuery({
     queryKey: ["smart-actions-certs", user?.id],
     queryFn: async () => {
       if (!user) return [];
       const { data } = await supabase
-        .from("staff_certifications" as any)
-        .select("id, certification_name, expiration_date, staff_name")
-        .eq("user_id", user.id)
-        .order("expiration_date", { ascending: true })
-        .limit(10);
-      return (data as any[]) ?? [];
+        .from("staff_members")
+        .select("id, name, staff_certifications(id, expiration_date, certification_type_id, certification_types(name))")
+        .eq("user_id", user.id);
+      const flat: any[] = [];
+      (data as any[] | null)?.forEach((sm) => {
+        (sm.staff_certifications ?? []).forEach((c: any) => {
+          flat.push({
+            id: c.id,
+            expiration_date: c.expiration_date,
+            certification_name: c.certification_types?.name ?? "Certification",
+            staff_name: sm.name ?? "Staff",
+          });
+        });
+      });
+      return flat;
     },
     enabled: !!user,
   });
+
 
   const actionItems = useMemo(() => {
     const items: ActionItem[] = [];

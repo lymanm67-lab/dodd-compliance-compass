@@ -110,11 +110,16 @@ const DEMO_PROFILE: Profile = {
 // Page
 // =========================================================
 export default function EmployeePortalPage() {
-  // Tenant gate — Zion's-detected users get the branded Zion's portal
-  // (roster, EVV, HPC/Transport/MAR forms, Forms Library, etc.).
-  // Everyone else continues with the generic ESS portal below.
+  // Tenant gate — Zion's-detected users get the branded Zion's portal.
+  // Rendered as a wrapper so the inner component's hook order is stable
+  // regardless of when the auth/tenant check resolves.
   const isZions = useIsZionsAgency();
   if (isZions) return <ZionsEmployeePortalPage />;
+  return <GenericEmployeePortalPage />;
+}
+
+function GenericEmployeePortalPage() {
+
 
   const { user, loading: authLoading } = useAuth();
   const [activeTab, setActiveTab] = useState("profile");
