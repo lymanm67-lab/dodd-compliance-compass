@@ -16,10 +16,10 @@ const ZIONS_EMAIL_ALLOWLIST = [
  *  - localStorage `zions_demo` = "1" (manual demo override for screenshots)
  *  - URL `?zions=1` (one-time demo override, persisted to localStorage)
  *  - Email matches `ZIONS_EMAIL_ALLOWLIST`
- *  - User is admin (so the agency lead can always preview)
+ *  - Email matches `ZIONS_EMAIL_ALLOWLIST` (admins from other agencies do NOT get routed here)
  */
 export function useIsZionsAgency(): boolean {
-  const { user, isAdmin } = useAuth();
+  const { user } = useAuth();
   const [override, setOverride] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     return window.localStorage.getItem("zions_demo") === "1";
@@ -35,7 +35,6 @@ export function useIsZionsAgency(): boolean {
   }, []);
 
   if (override) return true;
-  if (isAdmin) return true;
 
   const email = user?.email?.toLowerCase() ?? "";
   if (!email) return false;
