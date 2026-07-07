@@ -1,97 +1,43 @@
-# Funded and Ready: DODD Provider Pause Financing Series
+## Split of work
 
-**Scope: Large** (new DB tables, ~15+ new files, 9 email templates, admin CRUD, registration logic). Recommend keeping Plan Mode on through approval — implementation will be one big build.
+**In THIS project (FocusOS) — one small task:**
+Export the 10,445 eligible `email_contacts` (subscribed=true, status='active', not in `suppressed_emails`) to a CSV at `/mnt/documents/focusos-contacts-for-coach-lyman.csv` with columns: `email, first_name, last_name, source_tag`. `source_tag` = `"focusos-import"` so it's easy to filter/segment/suppress later. You download it, then in the next step it gets imported into Coach Lyman App's `broadcast_contacts`.
 
-## 1. Database (1 migration)
+**In Coach Lyman App — the actual send (after you switch projects):**
 
-New tables (all in `public`, with GRANTs + RLS):
+1. **Import the FocusOS CSV** into `broadcast_contacts` with tag `focusos-import` — dedupes by email against existing rows. Skips anyone already unsubscribed in Coach Lyman.
 
-- `webinar_series` — id, slug (`funded-and-ready`), title, subtitle, hero copy, brand color tokens, active flag
-- `webinar_sessions` — series_id, session_number, scheduled_at (tz), title, focus_area, description, status (`upcoming|live|replay|closed`), replay_url, zoom_url, pricing_model (`free|paid|focusos_included`), price_cents, bonus_text, cta_label, cta_url, guest_speaker_id
-- `webinar_guest_speakers` — name, title, company, photo_url, bio, expertise, contact_url, disclaimer_override
-- `webinar_series_registrations` — series_id, email, first_name, last_name, phone, audience_type, registration_type (`single|full_series`), session_ids (uuid[]), utm fields, source
-- Seed all 9 sessions + series row in same migration.
+2. **Create the SharonAnn campaign** using the existing broadcast infrastructure:
+   - New row in `broadcast_campaigns`: name "SharonAnn Hamilton — Freedom Friday intro", subject "A quieter question for your next chapter", from `Dr. Lyman Montgomery <lyman@[coach-lyman-verified-domain]>`, reply-to `lymanm67@gmail.com`
+   - HTML + plaintext versions of your letter, `{{first_name}}` merge tag with "there" fallback
+   - Includes standard unsubscribe footer + `List-Unsubscribe` headers
+   - Tags campaign to both segments: existing Coach Lyman audience + newly-imported `focusos-import` tag
 
-RLS: public SELECT on sessions/speakers/series; INSERT open for registrations (rate-limited via edge function); admin-only writes via `has_role(auth.uid(),'admin')`.
+3. **Preview page (`/admin/campaigns/sharonann/preview`):**
+   - Rendered email as it will appear
+   - Total recipient count (Coach Lyman + FocusOS combined, deduped, minus suppressions)
+   - Two buttons:
+     - **Send preview** → one copy each to `lymanm67@gmail.com` and `sharonann@hamiltonguides.com`
+     - **Send to full list** → kicks off the broadcast
 
-## 2. Public page: `/webinars/funded-and-ready`
+4. **Send worker** — uses Coach Lyman App's existing Resend setup (I'll confirm which edge function pattern it uses once I'm in the project — likely `broadcast-send` or similar). Throttled to 8/sec, retries 429s once, logs each send. Lyman + SharonAnn get ONE preview copy each — not one per subscriber.
 
-New route + page composed of section components in `src/components/fundedAndReady/`:
+## Deliverability guardrails
 
-1. `HeroSection` — headline, subheadline, supporting copy, primary + secondary CTAs (scroll to schedule / open registration sheet)
-2. `WebinarScheduleSection` — fetches `webinar_sessions`, renders cards (date, title, focus, description, Register button, Add to Calendar `.ics` download)
-3. `WhoThisIsForSection` — 6 audience chips
-4. `WhatYouWillLearnSection` — 8 outcomes
-5. `FundingWithoutReadinessSection` — risk framing copy
-6. `FeaturedGuestSection` — dynamic per next-upcoming session
-7. `DisclaimerSection`
-8. `FocusOSTrialOfferSection` — links to existing trial flow
-9. `FinalCTASection`
+- **Warm-up if needed.** If the FocusOS 10,445 addresses have never received mail from the Coach Lyman domain, sending all 12k+ at once will spike your bounce rate and hurt reputation. I'll check Coach Lyman's current daily volume — if it's normally low, I'll recommend splitting the send across 3 days (Coach Lyman list first, then FocusOS in two batches).
+- Skips anyone in Coach Lyman's suppression list
+- One-click unsubscribe headers so Gmail/Yahoo compliance is met
+- Tags in Resend (`campaign=sharonann-intro`, `segment=coachlyman|focusos-import`) so you can see engagement per segment after
+- You review the preview and approve before anything goes out
 
-Reuse navy/teal/white/gold by extending the existing pause-webinar token usage; no new global tokens.
+## What I need from you before touching Coach Lyman App
 
-Add route to App.tsx and a sitemap entry. Add `useAutoSEO` (title <60, meta <160).
+1. **Approve this plan** — I'll do the FocusOS CSV export now
+2. **Switch projects** to [Coach Lyman App](/projects/5df1ead5-ecbf-4aa8-8148-a4fe5c89c565) and message me there — I'll pick up from step 1 (import CSV)
+3. **Confirm the from-domain / from-name** you want on Coach Lyman branding (I'll suggest options based on what's already configured there)
 
-## 3. Registration flow
+## Out of scope
 
-- `RegistrationSheet` (shadcn Sheet) opens from any Register CTA
-- Form: name, email, phone, audience type, choice of "single session" (multi-select chips) or "full series"
-- Submits to new edge function `funded-and-ready-register` (honeypot + rate-limit, writes to `webinar_series_registrations`, enqueues confirmation email, optional session-specific reminders)
-- On success: toast + redirect to existing `/webinars/dodd-pause-readiness/confirmation` (reused) with series context
-
-## 4. Email templates (9 new React Email tsx in `_shared/transactional-email-templates/`)
-
-Registered in `registry.ts`, sent via existing `send-transactional-email`:
-
-- `funded-ready-registration-confirmation`
-- `funded-ready-24h-reminder`
-- `funded-ready-1h-reminder`
-- `funded-ready-replay-available`
-- `funded-ready-focusos-trial-offer`
-- `funded-ready-final-cta-consultation`
-- `funded-ready-admin-registration-notify` (to lymanm67@ + info@focuseddriven.com)
-
-Tone: professional, plain-spoken, no fear language. Dark navy + teal + gold inline styles, white body bg.
-
-Scheduling: extend existing reminder cron pattern (per memory: `webinar-attendee-reminder` function) to read `webinar_sessions` + `webinar_series_registrations` and dispatch 24h/1h reminders with idempotency keys `funded-ready-{kind}-{sessionId}-{regId}`.
-
-## 5. Admin: `/admin/funded-and-ready`
-
-Single page with tabs:
-
-- **Sessions**: table + create/edit dialog (date, title, focus, description, status, zoom url, replay url, pricing, bonus, cta, guest speaker selector)
-- **Guest Speakers**: CRUD + photo upload to Supabase Storage bucket `webinar-guest-photos` (create bucket in migration, public read)
-- **Registrations**: filter by session, CSV export, count per session
-- **Series Settings**: hero copy, active toggle
-
-Protected by `RoleGate` (`admin` role per memory).
-
-Link from existing admin nav (`WebinarInsightsPage` area).
-
-## 6. Files to create
-
-```
-supabase/migrations/<ts>_funded_and_ready_series.sql
-supabase/functions/funded-and-ready-register/index.ts
-supabase/functions/funded-and-ready-reminders/index.ts
-supabase/functions/_shared/transactional-email-templates/funded-ready-*.tsx  (7 files)
-src/pages/FundedAndReadyPage.tsx
-src/pages/admin/FundedAndReadyAdminPage.tsx
-src/components/fundedAndReady/{Hero,Schedule,WhoFor,WhatLearn,RiskCopy,FeaturedGuest,Disclaimer,TrialOffer,FinalCTA,RegistrationSheet,SessionCard}.tsx
-src/config/fundedAndReadySeries.ts  (static copy: audiences, outcomes, disclaimers)
-src/lib/ics.ts  (calendar export helper)
-```
-
-Files edited: `App.tsx` (route), `registry.ts` (templates), sitemap, admin sidebar.
-
-## 7. Out of scope (confirm if you want included)
-
-- Paid checkout for "paid" sessions (Stripe wiring) — schema supports it but UI will say "Contact for access" until you green-light Stripe wiring
-- Replacing/retiring the existing `/webinars/dodd-pause-readiness` page — left intact
-- Public guest-speaker submission form
-
-## Open questions
-
-1. Should the existing pause webinar registrants be auto-imported into the new series, or kept separate?
-2. For "paid" sessions, do you want Stripe checkout now or stub-only?
-3. Should the Zoom link be one recurring link for the whole series or unique per session?
+- Not sending from FocusOS domain — that list stays untouched by this campaign except for the CSV export
+- Not building new broadcast infrastructure in Coach Lyman App — reusing what's there
+- Not modifying Coach Lyman's existing suppression / unsubscribe logic
