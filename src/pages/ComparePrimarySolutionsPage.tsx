@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SEOHead, FAQSchema, BreadcrumbSchema } from "@/components/SEOHead";
+import { CaseStudyProof } from "@/components/marketing/CaseStudyProof";
 
 type Verdict = true | false | "partial";
 
@@ -276,6 +277,8 @@ export default function ComparePrimarySolutionsPage() {
           </div>
         </div>
       </section>
+
+      <CaseStudyProof />
 
       {/* Comparison table */}
       <section className="py-16 px-4 bg-slate-50">
