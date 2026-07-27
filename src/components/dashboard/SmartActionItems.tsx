@@ -53,10 +53,11 @@ export function SmartActionItems() {
     queryKey: ["smart-actions-certs", user?.id],
     queryFn: async () => {
       if (!user) return [];
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("staff_members")
-        .select("id, name, staff_certifications(id, expiration_date, certification_type_id, certification_types(name))")
+        .select("id, first_name, last_name, staff_certifications(id, expiration_date, certification_type_id, certification_types(name))")
         .eq("user_id", user.id);
+      if (error) throw error;
       const flat: any[] = [];
       (data as any[] | null)?.forEach((sm) => {
         (sm.staff_certifications ?? []).forEach((c: any) => {
@@ -64,7 +65,7 @@ export function SmartActionItems() {
             id: c.id,
             expiration_date: c.expiration_date,
             certification_name: c.certification_types?.name ?? "Certification",
-            staff_name: sm.name ?? "Staff",
+            staff_name: [sm.first_name, sm.last_name].filter(Boolean).join(" ") || "Staff",
           });
         });
       });
