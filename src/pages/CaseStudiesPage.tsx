@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SEOHead, BreadcrumbSchema } from "@/components/SEOHead";
 import { useCaseStudies } from "@/hooks/useCaseStudies";
-import { InlineLoadingState } from "@/components/InlineLoadingState";
+import { InlineLoadingState } from "@/components/AuthLoadingState";
 
 export default function CaseStudiesPage() {
   const { data: studies = [], isLoading } = useCaseStudies();
