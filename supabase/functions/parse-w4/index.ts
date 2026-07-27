@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { getAuthedUser, unauthorizedResponse } from "../_shared/require-user.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -7,6 +8,10 @@ const corsHeaders = {
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  // Require an authenticated user — this endpoint spends paid AI credits
+  const user = await getAuthedUser(req);
+  if (!user) return unauthorizedResponse(corsHeaders);
 
   try {
     const { imageBase64 } = await req.json();
