@@ -28,17 +28,24 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Rate limiting for AI operations
-  const clientId = getClientIdentifier(req);
+  // Require an authenticated user — this endpoint spends paid AI credits
+  const user = await getAuthedUser(req);
+  if (!user) {
+    return unauthorizedResponse(corsHeaders);
+  }
+
+  // Rate limiting for AI operations (per authenticated user)
+  const clientId = `${user.id}:${getClientIdentifier(req)}`;
   const rateLimit = checkRateLimit(clientId, { 
     ...RateLimitPresets.ai, 
     keyPrefix: "compliance-ai" 
   });
 
   if (rateLimit.limited) {
-    console.log(`Rate limit exceeded for client: ${clientId}`);
+    console.log("Rate limit exceeded for authenticated caller");
     return rateLimitedResponse(rateLimit.headers, corsHeaders);
   }
+
 
   try {
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
