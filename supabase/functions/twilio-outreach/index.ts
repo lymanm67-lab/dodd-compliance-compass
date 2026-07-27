@@ -83,7 +83,7 @@ serve(async (req: Request) => {
       .from("outreach_activities")
       .select("id", { count: "exact", head: true })
       .eq("user_id", user.id)
-      .in("activity_type", ["sms", "call"])
+      .in("channel", ["sms", "call"])
       .gte("created_at", new Date(Date.now() - 3600_000).toISOString());
 
     if ((recentSends ?? 0) >= 100) {
