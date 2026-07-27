@@ -1,43 +1,61 @@
-## Split of work
+## Goal
 
-**In THIS project (FocusOS) — one small task:**
-Export the 10,445 eligible `email_contacts` (subscribed=true, status='active', not in `suppressed_emails`) to a CSV at `/mnt/documents/focusos-contacts-for-coach-lyman.csv` with columns: `email, first_name, last_name, source_tag`. `source_tag` = `"focusos-import"` so it's easy to filter/segment/suppress later. You download it, then in the next step it gets imported into Coach Lyman App's `broadcast_contacts`.
+Close the three gaps that let Primary Solutions win head-to-head deals, so the new `/compare/primary-solutions` page can eventually claim parity instead of "partial".
 
-**In Coach Lyman App — the actual send (after you switch projects):**
+Ordered by revenue impact per unit of effort.
 
-1. **Import the FocusOS CSV** into `broadcast_contacts` with tag `focusos-import` — dedupes by email against existing rows. Skips anyone already unsubscribed in Coach Lyman.
+---
 
-2. **Create the SharonAnn campaign** using the existing broadcast infrastructure:
-   - New row in `broadcast_campaigns`: name "SharonAnn Hamilton — Freedom Friday intro", subject "A quieter question for your next chapter", from `Dr. Lyman Montgomery <lyman@[coach-lyman-verified-domain]>`, reply-to `lymanm67@gmail.com`
-   - HTML + plaintext versions of your letter, `{{first_name}}` merge tag with "there" fallback
-   - Includes standard unsubscribe footer + `List-Unsubscribe` headers
-   - Tags campaign to both segments: existing Coach Lyman audience + newly-imported `focusos-import` tag
+## Phase 1 — Claims reliability (their real moat)
 
-3. **Preview page (`/admin/campaigns/sharonann/preview`):**
-   - Rendered email as it will appear
-   - Total recipient count (Coach Lyman + FocusOS combined, deduped, minus suppressions)
-   - Two buttons:
-     - **Send preview** → one copy each to `lymanm67@gmail.com` and `sharonann@hamiltonguides.com`
-     - **Send to full list** → kicks off the broadcast
+Today FocusOS creates claims and exports 837P, but a provider still has to get that file accepted and rework denials manually. Primary Solutions does this for them.
 
-4. **Send worker** — uses Coach Lyman App's existing Resend setup (I'll confirm which edge function pattern it uses once I'm in the project — likely `broadcast-send` or similar). Throttled to 8/sec, retries 429s once, logs each send. Lyman + SharonAnn get ONE preview copy each — not one per subscriber.
+**Build**
+- **Claim scrubber**: pre-submission validation rules (member eligibility fields, service auth vs. units billed, date/overlap conflicts, HCPCS + modifier match, provider NPI/Medicaid ID presence). Runs on every claim, blocks submission with a plain-English fix list.
+- **Submission status pipeline**: extend `billing_claims` with a lifecycle (`draft → scrubbed → submitted → accepted → paid/denied → reworked`) plus a timeline of status events.
+- **Denial rework queue**: a worklist grouping denials by reason code, with a one-click "correct and resubmit" that clones the claim, applies the fix, and links back to the original.
+- **Aging + A/R dashboard**: claims by days outstanding, expected vs. received, top denial reasons over time.
 
-## Deliverability guardrails
+**Deliberately out of scope for now**: a live clearinghouse connection. That needs a vendor contract (Availity/Office Ally/Change) and a trading-partner agreement. The pipeline above is designed so a clearinghouse adapter drops in later without rework.
 
-- **Warm-up if needed.** If the FocusOS 10,445 addresses have never received mail from the Coach Lyman domain, sending all 12k+ at once will spike your bounce rate and hurt reputation. I'll check Coach Lyman's current daily volume — if it's normally low, I'll recommend splitting the send across 3 days (Coach Lyman list first, then FocusOS in two batches).
-- Skips anyone in Coach Lyman's suppression list
-- One-click unsubscribe headers so Gmail/Yahoo compliance is met
-- Tags in Resend (`campaign=sharonann-intro`, `segment=coachlyman|focusos-import`) so you can see engagement per segment after
-- You review the preview and approve before anything goes out
+---
 
-## What I need from you before touching Coach Lyman App
+## Phase 2 — County board interoperability
 
-1. **Approve this plan** — I'll do the FocusOS CSV export now
-2. **Switch projects** to [Coach Lyman App](/projects/5df1ead5-ecbf-4aa8-8148-a4fe5c89c565) and message me there — I'll pick up from step 1 (import CSV)
-3. **Confirm the from-domain / from-name** you want on Coach Lyman branding (I'll suggest options based on what's already configured there)
+Gatekeeper's grip is the reason agencies stay. We cannot integrate with it directly without a partner agreement, but we can remove most of the manual pain.
 
-## Out of scope
+**Build**
+- **Structured import/export**: CSV and fixed-format import for individual rosters, service authorizations and ISP data as county boards actually export them, with a field-mapping UI that remembers each board's format.
+- **Authorization reconciliation**: match imported authorizations against scheduled/billed units and flag over-utilization before it becomes a denial.
+- **County board packet export**: generate the reporting packets boards request (utilization, incident summaries, outcome data) in their expected layout.
+- **Partnership track**: extend the existing County Board Portal so a board can be invited into a read-only shared view of a provider's compliance status — that is the wedge that eventually earns a real data agreement.
 
-- Not sending from FocusOS domain — that list stays untouched by this campaign except for the CSV export
-- Not building new broadcast infrastructure in Coach Lyman App — reusing what's there
-- Not modifying Coach Lyman's existing suppression / unsubscribe logic
+---
+
+## Phase 3 — Customer proof
+
+The cheapest gap to close and the one blocking conversions on the comparison page.
+
+**Build**
+- **Case study content type**: a small admin-managed collection (agency name, provider type, county, challenge, result metrics, quote, optional logo) rendered as `/case-studies` plus individual pages.
+- **Proof surfaces**: pull 3 featured case studies onto the comparison page, pricing page and home page, with `Review`/`Organization` JSON-LD so they show in search.
+- **Review capture flow**: a short post-milestone prompt (after a passed mock audit or first successful claim) asking for a one-paragraph testimonial and permission to publish.
+
+Content itself still needs you to nominate the agencies and get written permission — I can build the pipeline and draft the write-ups from real in-app data once you name them.
+
+---
+
+## Technical notes
+
+- Phase 1 touches `billing_claims`, `billing_remittances` and the billing UI; needs new tables for scrub rules, claim status events and denial reason codes, all RLS-scoped to the owning agency.
+- Phase 2 adds import-mapping and authorization tables plus a reconciliation job; reuses the existing County Board Portal shell.
+- Phase 3 is mostly content infrastructure: one table, two routes, JSON-LD, and reuse of the existing SEO components.
+- Each phase is independently shippable. Phase 3 can ship in parallel with Phase 1 since they share nothing.
+
+---
+
+## Suggested sequence
+
+Phase 3 first (fast, unblocks marketing), then Phase 1 (largest competitive impact), then Phase 2.
+
+Tell me which phase to start and I will build it.

@@ -2819,6 +2819,72 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_case_studies: {
+        Row: {
+          agency_name: string
+          challenge: string | null
+          county: string | null
+          created_at: string
+          display_order: number
+          headline: string
+          id: string
+          is_featured: boolean
+          is_published: boolean
+          logo_url: string | null
+          outcome: string | null
+          provider_type: string | null
+          quote_author: string | null
+          quote_text: string | null
+          quote_title: string | null
+          result_metrics: Json
+          slug: string
+          solution: string | null
+          updated_at: string
+        }
+        Insert: {
+          agency_name: string
+          challenge?: string | null
+          county?: string | null
+          created_at?: string
+          display_order?: number
+          headline: string
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          logo_url?: string | null
+          outcome?: string | null
+          provider_type?: string | null
+          quote_author?: string | null
+          quote_text?: string | null
+          quote_title?: string | null
+          result_metrics?: Json
+          slug: string
+          solution?: string | null
+          updated_at?: string
+        }
+        Update: {
+          agency_name?: string
+          challenge?: string | null
+          county?: string | null
+          created_at?: string
+          display_order?: number
+          headline?: string
+          id?: string
+          is_featured?: boolean
+          is_published?: boolean
+          logo_url?: string | null
+          outcome?: string | null
+          provider_type?: string | null
+          quote_author?: string | null
+          quote_text?: string | null
+          quote_title?: string | null
+          result_metrics?: Json
+          slug?: string
+          solution?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       data_export_requests: {
         Row: {
           completed_at: string | null
