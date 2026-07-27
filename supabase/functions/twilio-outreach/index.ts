@@ -47,9 +47,55 @@ serve(async (req: Request) => {
     if (!action || !to) {
       throw new Error("action and to are required");
     }
+    if (typeof to !== "string" || !/^\+?[0-9]{7,15}$/.test(to.replace(/[\s()-]/g, ""))) {
+      return new Response(JSON.stringify({ error: "Invalid destination number" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // The destination must be a lead/contact owned by the caller.
+    const normalized = to.replace(/[^0-9]/g, "").slice(-10);
+    const supabaseAdmin = createClient(
+      supabaseUrl,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+    const { data: ownedLeads } = await supabaseAdmin
+      .from("outreach_leads")
+      .select("id, phone")
+      .eq("user_id", user.id)
+      .not("phone", "is", null)
+      .limit(2000);
+
+    const owns = (ownedLeads || []).some(
+      (l: { phone: string | null }) =>
+        (l.phone || "").replace(/[^0-9]/g, "").slice(-10) === normalized,
+    );
+    if (!owns) {
+      return new Response(
+        JSON.stringify({ error: "Destination number is not one of your saved leads" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    // Per-user hourly send cap
+    const { count: recentSends } = await supabaseAdmin
+      .from("outreach_activities")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .in("activity_type", ["sms", "call"])
+      .gte("created_at", new Date(Date.now() - 3600_000).toISOString());
+
+    if ((recentSends ?? 0) >= 100) {
+      return new Response(
+        JSON.stringify({ error: "Hourly sending limit reached. Try again later." }),
+        { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
 
     const twilioBase = `https://api.twilio.com/2010-04-01/Accounts/${accountSid}`;
     const basicAuth = btoa(`${accountSid}:${authToken}`);
+
 
     let result;
 
