@@ -114,6 +114,7 @@ const CustomerBillingSummaryPage = lazy(() => import("./pages/CustomerBillingSum
 const EHRPage = lazy(() => import("./pages/EHRPage"));
 const ExpenseTrackerPage = lazy(() => import("./pages/ExpenseTrackerPage"));
 const ReceiptScanningLandingPage = lazy(() => import("./pages/ReceiptScanningLandingPage"));
+const ComparePrimarySolutionsPage = lazy(() => import("./pages/ComparePrimarySolutionsPage"));
 const ClientAcquisitionPage = lazy(() => import("./pages/ClientAcquisition"));
 const OTSTrackingPage = lazy(() => import("./pages/OTSTrackingPage"));
 const AgencyFocusModePage = lazy(() => import("./pages/AgencyFocusModePage"));
@@ -717,6 +718,7 @@ function AnimatedRoutes() {
                 <Route path="/expenses" element={<ExpenseTrackerPage />} />
                 <Route path="/client-acquisition" element={<ClientAcquisitionPage />} />
                 <Route path="/receipt-scanning" element={<ReceiptScanningLandingPage />} />
+                <Route path="/compare/primary-solutions" element={<ComparePrimarySolutionsPage />} />
                 <Route path="/consulting" element={<ConsultingLandingPage />} />
                 <Route path="/roadmap" element={<PlatformRoadmapPage />} />
                 <Route path="/coaching-portal" element={<CoachingPortalPage />} />
