@@ -7,14 +7,45 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Only the configured video provider may report job results.
+  const expectedSecret = Deno.env.get("VIDEO_WEBHOOK_SECRET");
+  if (!expectedSecret) {
+    console.error("VIDEO_WEBHOOK_SECRET is not configured; rejecting webhook");
+    return new Response(JSON.stringify({ error: "Webhook not configured" }), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
+  const providedSecret =
+    req.headers.get("x-webhook-secret") ??
+    new URL(req.url).searchParams.get("secret") ??
+    "";
+
+  if (!timingSafeEqual(providedSecret, expectedSecret)) {
+    console.warn("Rejected video webhook with invalid secret");
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   try {
     const body = await req.json();
-    console.log("Webhook received:", JSON.stringify(body, null, 2));
+    console.log("Webhook received for prediction id:", body?.id);
+
 
     const { id, status, output, error: predictionError } = body;
 
