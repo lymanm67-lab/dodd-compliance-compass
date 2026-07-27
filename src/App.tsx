@@ -115,6 +115,9 @@ const EHRPage = lazy(() => import("./pages/EHRPage"));
 const ExpenseTrackerPage = lazy(() => import("./pages/ExpenseTrackerPage"));
 const ReceiptScanningLandingPage = lazy(() => import("./pages/ReceiptScanningLandingPage"));
 const ComparePrimarySolutionsPage = lazy(() => import("./pages/ComparePrimarySolutionsPage"));
+const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
+const CaseStudyDetailPage = lazy(() => import("./pages/CaseStudyDetailPage"));
+const CaseStudiesAdminPage = lazy(() => import("./pages/admin/CaseStudiesAdminPage"));
 const ClientAcquisitionPage = lazy(() => import("./pages/ClientAcquisition"));
 const OTSTrackingPage = lazy(() => import("./pages/OTSTrackingPage"));
 const AgencyFocusModePage = lazy(() => import("./pages/AgencyFocusModePage"));
@@ -719,6 +722,9 @@ function AnimatedRoutes() {
                 <Route path="/client-acquisition" element={<ClientAcquisitionPage />} />
                 <Route path="/receipt-scanning" element={<ReceiptScanningLandingPage />} />
                 <Route path="/compare/primary-solutions" element={<ComparePrimarySolutionsPage />} />
+                <Route path="/case-studies" element={<CaseStudiesPage />} />
+                <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
+                <Route path="/admin/case-studies" element={<CaseStudiesAdminPage />} />
                 <Route path="/consulting" element={<ConsultingLandingPage />} />
                 <Route path="/roadmap" element={<PlatformRoadmapPage />} />
                 <Route path="/coaching-portal" element={<CoachingPortalPage />} />
