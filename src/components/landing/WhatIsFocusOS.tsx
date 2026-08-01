@@ -96,9 +96,9 @@ export function WhatIsFocusOS() {
           >
             <p className="text-lg text-foreground">
               Those are the pillars that support one outcome:{" "}
-              <span className="font-bold text-traffic-green">
+              <EditableText contentKey="home.whatIs.outcome" className="font-bold text-traffic-green">
                 an agency that is ready when it counts.
-              </span>
+              </EditableText>
             </p>
           </motion.div>
         </motion.div>
