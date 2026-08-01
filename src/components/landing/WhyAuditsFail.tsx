@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EditableText } from "@/components/editor/EditableText";
 import { 
   AlertTriangle,
   FileX,
@@ -29,21 +30,25 @@ const itemVariants = {
 
 const gaps = [
   {
+    key: "gap1",
     icon: FileX,
     problem: "A policy exists, but acknowledgements are missing",
     color: "text-traffic-red"
   },
   {
+    key: "gap2",
     icon: GraduationCap,
     problem: "Training happened, but proof is scattered or incomplete",
     color: "text-traffic-yellow"
   },
   {
+    key: "gap3",
     icon: ClipboardList,
     problem: "Tasks get done, but there is no consistent trail",
     color: "text-traffic-yellow"
   },
   {
+    key: "gap4",
     icon: FileWarning,
     problem: "Corrective actions start, but closure evidence is thin",
     color: "text-traffic-red"
@@ -65,14 +70,14 @@ export function WhyAuditsFail() {
           <motion.div variants={itemVariants} className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-traffic-red/10 border border-traffic-red/30 text-traffic-red px-4 py-2 rounded-full text-sm font-medium mb-4">
               <AlertTriangle className="h-4 w-4" />
-              Common Citation Sources
+              <EditableText contentKey="home.whyAuditsFail.badge">Common Citation Sources</EditableText>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <EditableText as="h2" contentKey="home.whyAuditsFail.heading" className="block text-3xl md:text-4xl font-bold text-foreground mb-4">
               Why audits go sideways
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            </EditableText>
+            <EditableText as="p" contentKey="home.whyAuditsFail.subheading" multiline className="block text-lg text-muted-foreground max-w-2xl mx-auto">
               Most citations do not come from one big mistake. They come from small gaps that pile up:
-            </p>
+            </EditableText>
           </motion.div>
 
           {/* Gap Cards */}
@@ -89,7 +94,7 @@ export function WhyAuditsFail() {
                 <div className={`p-3 rounded-lg bg-background border border-border ${gap.color}`}>
                   <gap.icon className="h-6 w-6" />
                 </div>
-                <p className="text-foreground font-medium pt-2">{gap.problem}</p>
+                <EditableText as="p" contentKey={`home.whyAuditsFail.${gap.key}`} multiline className="block text-foreground font-medium pt-2">{gap.problem}</EditableText>
               </motion.div>
             ))}
           </motion.div>
@@ -99,9 +104,9 @@ export function WhyAuditsFail() {
             variants={itemVariants}
             className="bg-gradient-to-br from-primary/5 to-accent/5 border border-primary/20 rounded-xl p-8 text-center"
           >
-            <h3 className="text-xl md:text-2xl font-semibold text-foreground mb-4">
+            <EditableText as="h3" contentKey="home.whyAuditsFail.solutionHeading" className="block text-xl md:text-2xl font-semibold text-foreground mb-4">
               FocusOS helps you catch those gaps early
-            </h3>
+            </EditableText>
             <div className="grid md:grid-cols-3 gap-6 mt-6">
               <div className="flex flex-col items-center gap-2">
                 <div className="w-12 h-12 rounded-full bg-traffic-green/10 flex items-center justify-center">
@@ -122,9 +127,9 @@ export function WhyAuditsFail() {
                 <p className="text-sm text-foreground">Store proof in one place</p>
               </div>
             </div>
-            <p className="mt-6 text-muted-foreground">
+            <EditableText as="p" contentKey="home.whyAuditsFail.closing" className="block mt-6 text-muted-foreground">
               So you stay ready without burning out your team.
-            </p>
+            </EditableText>
           </motion.div>
         </motion.div>
       </div>

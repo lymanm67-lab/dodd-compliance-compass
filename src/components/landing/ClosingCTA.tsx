@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EditableText } from "@/components/editor/EditableText";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { 
@@ -48,18 +49,18 @@ export function ClosingCTA() {
           >
             <div className="inline-flex items-center gap-2 bg-traffic-green/10 border border-traffic-green/30 text-traffic-green px-4 py-2 rounded-full text-sm font-medium mb-6">
               <Shield className="h-4 w-4" />
-              Start Building Proof Today
+              <EditableText contentKey="home.closingCta.badge">Start Building Proof Today</EditableText>
             </div>
             
-            <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-4">
+            <EditableText as="h2" contentKey="home.closingCta.heading" className="block text-2xl md:text-4xl font-bold text-foreground mb-4">
               Stop hoping audit week goes well.
-            </h2>
-            <p className="text-lg md:text-xl text-foreground mb-2">
+            </EditableText>
+            <EditableText as="p" contentKey="home.closingCta.subheading" className="block text-lg md:text-xl text-foreground mb-2">
               Start running a system built for audit readiness.
-            </p>
-            <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
+            </EditableText>
+            <EditableText as="p" contentKey="home.closingCta.body" multiline className="block text-muted-foreground mb-8 max-w-2xl mx-auto">
               Book a demo and see how FocusOS builds proof day by day, supports quality care, and keeps your team on a clear path for growth.
-            </p>
+            </EditableText>
             
             {/* Benefits Row */}
             <div className="flex flex-wrap justify-center gap-4 mb-8">
@@ -81,7 +82,7 @@ export function ClosingCTA() {
             <Link to="/consultation">
               <Button size="lg" className="h-14 px-10 text-lg gap-2 bg-accent hover:bg-accent/90 text-accent-foreground shadow-lg">
                 <CalendarCheck className="h-5 w-5" />
-                Book a Demo
+                <EditableText contentKey="home.closingCta.ctaLabel">Book a Demo</EditableText>
                 <ArrowRight className="h-5 w-5" />
               </Button>
             </Link>
@@ -94,7 +95,7 @@ export function ClosingCTA() {
           >
             <p className="text-lg text-muted-foreground mb-6">
               <span className="font-semibold text-foreground">Final question:</span>{" "}
-              If your audit were scheduled 30 days from now, what would you want to feel most confident about?
+              <EditableText contentKey="home.closingCta.finalQuestion" multiline>If your audit were scheduled 30 days from now, what would you want to feel most confident about?</EditableText>
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link to="/paperwork-playbook">

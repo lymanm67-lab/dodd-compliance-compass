@@ -1,4 +1,5 @@
 import { CoreValuesSection } from "@/components/CoreValuesSection";
+import { EditableText } from "@/components/editor/EditableText";
 import { PageSEOConfig } from "@/components/seo/PageSEO";
 import { LocalBusinessSchema, ServiceSchema } from "@/components/seo/StructuredData";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
@@ -38,16 +39,15 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="bg-gradient-hero text-primary-foreground py-16 px-4">
           <div className="container mx-auto max-w-4xl text-center">
-            <p className="text-lg md:text-xl font-semibold text-accent tracking-wide mb-4">
+            <EditableText as="p" contentKey="about.hero.eyebrow" className="block text-lg md:text-xl font-semibold text-accent tracking-wide mb-4">
               FocusOS™
-            </p>
-            <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
+            </EditableText>
+            <EditableText as="h1" contentKey="about.hero.headline" className="block font-display text-4xl md:text-5xl font-bold mb-4">
               About Focused Driven Compliance
-            </h1>
-            <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto">
-              A paragon of excellence and integrity, serving the home healthcare, 
-              faith-based, and non-profit sectors across Ohio.
-            </p>
+            </EditableText>
+            <EditableText as="p" contentKey="about.hero.subheadline" multiline className="block text-lg text-primary-foreground/80 max-w-2xl mx-auto">
+              A paragon of excellence and integrity, serving the home healthcare, faith-based, and non-profit sectors across Ohio.
+            </EditableText>
           </div>
         </section>
 
@@ -55,12 +55,12 @@ export default function AboutPage() {
         <section className="py-16 px-4 bg-secondary/30">
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+              <EditableText as="h2" contentKey="about.hero.appSectionHeading" className="block font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
                 About This App
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+              </EditableText>
+              <EditableText as="p" contentKey="about.hero.appSectionBody" multiline className="block text-muted-foreground max-w-2xl mx-auto">
                 Your comprehensive compliance management platform designed specifically for Ohio DODD provider agencies.
-              </p>
+              </EditableText>
             </div>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
