@@ -814,9 +814,13 @@ const App = () => (
                             <DemoAutoEnablePrompt />
                             <KeyboardShortcutsDialog />
                             <UpdatePrompt />
-                            <HIPAAComplianceGate>
-                              <AnimatedRoutes />
-                            </HIPAAComplianceGate>
+                            <EditModeProvider>
+                              <HIPAAComplianceGate>
+                                <AnimatedRoutes />
+                              </HIPAAComplianceGate>
+                              <EditModeToggleGate />
+                            </EditModeProvider>
+
                             <TrialExpiredScreen />
                             <Suspense fallback={null}>
                               <FloGlobalCoach />
