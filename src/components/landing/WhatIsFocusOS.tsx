@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EditableText } from "@/components/editor/EditableText";
 import { 
   Compass,
   ClipboardCheck,
