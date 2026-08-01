@@ -552,6 +552,8 @@ function AnimatedRoutes() {
                 <Route path="/pathway" element={<PathwayPage />} />
                 <Route path="/my-access" element={<MyAccessPage />} />
                 <Route path="/admin/role-audit-log" element={<RoleAuditLogPage />} />
+                <Route path="/admin/content-editor" element={<ContentEditorPage />} />
+
                 <Route path="/staffing-tools" element={<StaffingToolsPage />} />
                 <Route path="/staffing-tools/applicant-sourcing" element={<ApplicantSourcingPage />} />
                 <Route path="/paperwork-playbook" element={<PaperworkPlaybookPage />} />
