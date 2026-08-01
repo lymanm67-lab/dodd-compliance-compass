@@ -24,6 +24,7 @@ import { FundedReadyRegistrationSheet } from "@/components/fundedAndReady/Regist
 import { buildIcs, downloadIcs } from "@/lib/ics";
 import { WEBINAR_SERIES as PAUSE_SERIES } from "@/config/pauseWebinar";
 import lymanPhoto from "@/assets/lyman-montgomery.png.asset.json";
+import { EditableImage } from "@/components/editor/EditableImage";
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, {
