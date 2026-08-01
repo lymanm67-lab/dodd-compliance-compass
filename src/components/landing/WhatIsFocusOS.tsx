@@ -49,17 +49,17 @@ export function WhatIsFocusOS() {
           <motion.div variants={itemVariants} className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
               <Compass className="h-4 w-4" />
-              Vertical ERP for HCBS
+              <EditableText contentKey="home.whatIs.badge">Vertical ERP for HCBS</EditableText>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <EditableText as="h2" contentKey="home.whatIs.heading" className="block text-3xl md:text-4xl font-bold text-foreground mb-4">
               What FOCUS is
-            </h2>
-            <p className="text-xl text-foreground font-medium mb-2">
-              FOCUS is your <span className="text-primary">vertical ERP</span> — an audit-readiness operating system.
-            </p>
-            <p className="text-lg text-muted-foreground">
+            </EditableText>
+            <EditableText as="p" contentKey="home.whatIs.lead" className="block text-xl text-foreground font-medium mb-2">
+              FOCUS is your vertical ERP — an audit-readiness operating system.
+            </EditableText>
+            <EditableText as="p" contentKey="home.whatIs.subLead" multiline className="block text-lg text-muted-foreground">
               HR, Operations, Finance, and Compliance in one integrated platform built specifically for HCBS providers.
-            </p>
+            </EditableText>
           </motion.div>
 
           {/* FOCUS Acronym */}
