@@ -31,24 +31,24 @@ const itemVariants = {
 const gaps = [
   {
     key: "gap1",
-    key: "gap2",
-    key: "gap3",
-    key: "gap4",
     icon: FileX,
     problem: "A policy exists, but acknowledgements are missing",
     color: "text-traffic-red"
   },
   {
+    key: "gap2",
     icon: GraduationCap,
     problem: "Training happened, but proof is scattered or incomplete",
     color: "text-traffic-yellow"
   },
   {
+    key: "gap3",
     icon: ClipboardList,
     problem: "Tasks get done, but there is no consistent trail",
     color: "text-traffic-yellow"
   },
   {
+    key: "gap4",
     icon: FileWarning,
     problem: "Corrective actions start, but closure evidence is thin",
     color: "text-traffic-red"
