@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EditableText } from "@/components/editor/EditableText";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -60,7 +61,7 @@ export function AuditReadyHero() {
               className="inline-flex items-center gap-2 bg-traffic-green/10 border border-traffic-green/30 text-traffic-green px-4 py-2 text-sm mb-6"
             >
               <Shield className="w-4 h-4" />
-              <span className="font-medium">Purpose-Built for Ohio HCBS Providers</span>
+              <EditableText contentKey="home.hero.badge" className="font-medium">Purpose-Built for Ohio HCBS Providers</EditableText>
             </Badge>
           </motion.div>
           
@@ -69,10 +70,10 @@ export function AuditReadyHero() {
             variants={itemVariants}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground mb-6 leading-tight"
           >
-            Be audit-ready{" "}
-            <span className="text-gradient-gold">all year</span>,
+            <EditableText contentKey="home.hero.headlineLine1">Be audit-ready</EditableText>{" "}
+            <EditableText contentKey="home.hero.headlineHighlight" className="text-gradient-gold">all year</EditableText>,
             <br className="hidden sm:block" />
-            not just audit week.
+            <EditableText contentKey="home.hero.headlineLine2">not just audit week.</EditableText>
           </motion.h1>
           
           {/* Subheadline */}
@@ -80,7 +81,7 @@ export function AuditReadyHero() {
             variants={itemVariants}
             className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
           >
-            From daily monitoring to audit readiness, FocusOS keeps your agency compliant and sustainable.
+            <EditableText contentKey="home.hero.subheadline" multiline>From daily monitoring to audit readiness, FocusOS keeps your agency compliant and sustainable.</EditableText>
           </motion.p>
 
           {/* Emotional Appeal Box */}
@@ -90,20 +91,20 @@ export function AuditReadyHero() {
           >
             <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-4 flex items-center gap-2">
               <CalendarCheck className="h-6 w-6 text-traffic-green" />
-              Imagine what it would feel like to pass your next audit with minor to no citations.
+              <EditableText contentKey="home.hero.imagineHeading" multiline>Imagine what it would feel like to pass your next audit with minor to no citations.</EditableText>
             </h2>
             <ul className="space-y-3 text-muted-foreground">
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-traffic-green mt-0.5 shrink-0" />
-                <span>No last-minute scramble.</span>
+                <EditableText contentKey="home.hero.bullet1">No last-minute scramble.</EditableText>
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-traffic-green mt-0.5 shrink-0" />
-                <span>No hunting through inboxes.</span>
+                <EditableText contentKey="home.hero.bullet2">No hunting through inboxes.</EditableText>
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-traffic-green mt-0.5 shrink-0" />
-                <span>No sinking feeling that something got missed.</span>
+                <EditableText contentKey="home.hero.bullet3">No sinking feeling that something got missed.</EditableText>
               </li>
             </ul>
             <p className="mt-6 text-foreground font-medium">
@@ -119,14 +120,14 @@ export function AuditReadyHero() {
             <Link to="/snapshot">
               <Button size="lg" className="h-14 px-8 text-lg gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg">
                 <ClipboardCheck className="h-5 w-5" />
-                Take the FocusOS Snapshot
+                <EditableText contentKey="home.hero.primaryCtaLabel">Take the FocusOS Snapshot</EditableText>
                 <ArrowRight className="h-5 w-5" />
               </Button>
             </Link>
             <Link to="/consultation">
               <Button size="lg" variant="outline" className="h-14 px-8 text-lg gap-2 border-accent text-accent hover:bg-accent/10">
                 <CalendarCheck className="h-5 w-5" />
-                Book a Demo
+                <EditableText contentKey="home.hero.secondaryCtaLabel">Book a Demo</EditableText>
               </Button>
             </Link>
           </motion.div>
