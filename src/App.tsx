@@ -215,6 +215,16 @@ const PathwayPage = lazy(() => import("./pages/PathwayPage"));
 const MyAccessPage = lazy(() => import("./pages/MyAccessPage"));
 const RoleAuditLogPage = lazy(() => import("./pages/admin/RoleAuditLogPage"));
 const ContentEditorPage = lazy(() => import("./pages/admin/ContentEditor"));
+import { EditModeProvider } from "@/components/editor/EditModeContext";
+import { EditModeToggle } from "@/components/editor/EditModeToggle";
+
+/** Hides the floating edit control on fullscreen / presentation routes. */
+function EditModeToggleGate() {
+  const location = useLocation();
+  const fullscreenRoutes = ["/present", "/poll", "/join", "/share", "/pitch"];
+  if (fullscreenRoutes.some((r) => location.pathname.startsWith(r))) return null;
+  return <EditModeToggle />;
+}
 const AdminFinancingPage = lazy(() => import("./pages/AdminFinancingPage"));
 const StaffingToolsPage = lazy(() => import("./pages/StaffingToolsPage"));
 const ApplicantSourcingPage = lazy(() => import("./pages/ApplicantSourcingPage"));
