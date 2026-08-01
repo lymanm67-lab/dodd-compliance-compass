@@ -428,11 +428,12 @@ export default function FundedAndReadyPage() {
                 <Badge className="mb-3 bg-teal-500/15 text-teal-200 border border-teal-500/30 hover:bg-teal-500/15">Host</Badge>
                 <div className="flex flex-col items-start gap-4 mb-4">
                   <div className="h-28 w-28 rounded-full overflow-hidden ring-2 ring-teal-400/60 bg-slate-800 shrink-0">
-                    <img
+                    <EditableImage
+                      contentKey="webinar.fundedAndReady.hostPhoto"
                       src={lymanPhoto.url}
-                      alt={`Portrait of Dr. Lyman Montgomery`}
-                      className="h-full w-full object-cover object-top"
-                      loading="lazy"
+                      alt="Portrait of Dr. Lyman Montgomery"
+                      className="block h-full w-full"
+                      imgClassName="h-full w-full object-cover object-top"
                     />
                   </div>
                   <div>
