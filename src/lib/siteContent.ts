@@ -120,13 +120,10 @@ export const ABOUT_HERO_DEFAULTS = {
   appSectionHeading: "About This App",
   appSectionBody:
     "Your comprehensive compliance management platform designed specifically for Ohio DODD provider agencies.",
-  heroImage: "",
 };
 
-export const WEBINAR_BANNER_DEFAULTS = {
-  headline: "",
-  body: "",
-  cta: "",
+export const FUNDED_AND_READY_DEFAULTS = {
+  hostPhoto: "",
 };
 
 /* ---------------------------------------------------------------- */
@@ -139,6 +136,7 @@ export const CONTENT_GROUPS: ContentGroup[] = [
   group("home-how-it-works", "Home — How It Works", "The three-step process section.", "home.howItWorks", HOME_HOW_IT_WORKS_DEFAULTS),
   group("home-why-audits-fail", "Home — Why Audits Fail", "Pain-point section listing common citation sources.", "home.whyAuditsFail", HOME_WHY_AUDITS_FAIL_DEFAULTS),
   group("home-closing-cta", "Home — Closing CTA", "Bottom-of-page call to action.", "home.closingCta", HOME_CLOSING_CTA_DEFAULTS),
+  group("webinar-funded", "Webinar — Funded and Ready", "Imagery for the Funded and Ready webinar series page.", "webinar.fundedAndReady", FUNDED_AND_READY_DEFAULTS),
   group("about", "About Page", "Hero and intro copy on the About page.", "about.hero", ABOUT_HERO_DEFAULTS),
 ];
 
