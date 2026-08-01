@@ -214,6 +214,7 @@ const HRLifecyclePage = lazy(() => import("./pages/HRLifecyclePage"));
 const PathwayPage = lazy(() => import("./pages/PathwayPage"));
 const MyAccessPage = lazy(() => import("./pages/MyAccessPage"));
 const RoleAuditLogPage = lazy(() => import("./pages/admin/RoleAuditLogPage"));
+const ContentEditorPage = lazy(() => import("./pages/admin/ContentEditor"));
 const AdminFinancingPage = lazy(() => import("./pages/AdminFinancingPage"));
 const StaffingToolsPage = lazy(() => import("./pages/StaffingToolsPage"));
 const ApplicantSourcingPage = lazy(() => import("./pages/ApplicantSourcingPage"));
