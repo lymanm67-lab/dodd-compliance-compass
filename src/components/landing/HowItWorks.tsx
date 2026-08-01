@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { EditableText } from "@/components/editor/EditableText";
 import { 
   Settings,
   ClipboardList,
@@ -28,6 +29,7 @@ const itemVariants = {
 
 const steps = [
   {
+    key: "step1",
     number: "01",
     title: "Set your standards",
     description: "Upload policies, define requirements, and map training expectations by role.",
@@ -36,6 +38,7 @@ const steps = [
     subIcon: Upload
   },
   {
+    key: "step2",
     number: "02",
     title: "Track the work",
     description: "Assign tasks, collect acknowledgements, and log completion as you go.",
@@ -44,6 +47,7 @@ const steps = [
     subIcon: CheckSquare
   },
   {
+    key: "step3",
     number: "03",
     title: "Show your proof",
     description: "Export audit-ready reports and evidence packets when reviewers ask.",
@@ -66,12 +70,12 @@ export function HowItWorks() {
         >
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <EditableText as="h2" contentKey="home.howItWorks.heading" className="block text-3xl md:text-4xl font-bold text-foreground mb-4">
               How it works
-            </h2>
-            <p className="text-lg text-muted-foreground">
+            </EditableText>
+            <EditableText as="p" contentKey="home.howItWorks.subheading" className="block text-lg text-muted-foreground">
               Three simple steps to audit readiness
-            </p>
+            </EditableText>
           </motion.div>
 
           {/* Steps */}
@@ -99,12 +103,12 @@ export function HowItWorks() {
                     </div>
                     
                     {/* Content */}
-                    <h3 className="text-xl font-semibold text-foreground mb-2">
+                    <EditableText as="h3" contentKey={`home.howItWorks.${step.key}Title`} className="block text-xl font-semibold text-foreground mb-2">
                       {step.title}
-                    </h3>
-                    <p className="text-muted-foreground">
+                    </EditableText>
+                    <EditableText as="p" contentKey={`home.howItWorks.${step.key}Description`} multiline className="block text-muted-foreground">
                       {step.description}
-                    </p>
+                    </EditableText>
                   </div>
                   
                   {/* Arrow - Desktop only */}
