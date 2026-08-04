@@ -67,7 +67,9 @@ export const HOME_HERO_DEFAULTS = {
 export const HOME_WHAT_IS_DEFAULTS = {
   badge: "Vertical ERP for HCBS",
   heading: "What FOCUS is",
-  lead: "FOCUS is your vertical ERP — an audit-readiness operating system.",
+  leadPrefix: "FOCUS is your ",
+  leadHighlight: "vertical ERP",
+  leadSuffix: " — an audit-readiness operating system.",
   subLead:
     "HR, Operations, Finance, and Compliance in one integrated platform built specifically for HCBS providers.",
   outcome: "an agency that is ready when it counts.",
