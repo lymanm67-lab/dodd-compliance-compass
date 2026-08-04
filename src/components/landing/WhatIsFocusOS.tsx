@@ -55,9 +55,11 @@ export function WhatIsFocusOS() {
             <EditableText as="h2" contentKey="home.whatIs.heading" className="block text-3xl md:text-4xl font-bold text-foreground mb-4">
               What FOCUS is
             </EditableText>
-            <EditableText as="p" contentKey="home.whatIs.lead" className="block text-xl text-foreground font-medium mb-2">
-              FOCUS is your vertical ERP — an audit-readiness operating system.
-            </EditableText>
+            <p className="text-xl text-foreground font-medium mb-2">
+              <EditableText contentKey="home.whatIs.leadPrefix">FOCUS is your </EditableText>
+              <EditableText contentKey="home.whatIs.leadHighlight" className="text-primary">vertical ERP</EditableText>
+              <EditableText contentKey="home.whatIs.leadSuffix"> — an audit-readiness operating system.</EditableText>
+            </p>
             <EditableText as="p" contentKey="home.whatIs.subLead" multiline className="block text-lg text-muted-foreground">
               HR, Operations, Finance, and Compliance in one integrated platform built specifically for HCBS providers.
             </EditableText>
