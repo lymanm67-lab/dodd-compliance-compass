@@ -213,6 +213,29 @@ export default function ContentEditor() {
         </p>
       </header>
 
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Scheduled &amp; database-driven content</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-2 text-sm text-muted-foreground">
+          <p>
+            Some content isn&apos;t plain copy — webinar dates, sessions, speakers and case studies live in
+            the database and have their own editors:
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Button asChild size="sm" variant="outline">
+              <a href="/admin/funded-and-ready">Webinar series — dates &amp; sessions</a>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <a href="/admin/funded-and-ready/reminders">Webinar reminders</a>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <a href="/admin/case-studies">Case studies</a>
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
