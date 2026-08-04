@@ -101,21 +101,17 @@ export default function EmailPreferencesPage() {
 
     setIsSaving(true);
     try {
-      const { error } = await supabase
-        .from("email_preferences")
-        .upsert({
-          email,
-          user_id: user?.id || null,
-          ...preferences,
-          updated_at: new Date().toISOString(),
-        }, {
-          onConflict: "email",
-        });
+      const { data, error } = await supabase.functions.invoke("save-email-preferences", {
+        body: { email, token: unsubscribeToken, preferences },
+      });
 
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
 
+      if (data?.preferences) setPreferences(data.preferences);
       toast.success("Your email preferences have been saved!");
       setIsFound(true);
+
     } catch (error) {
       console.error("Error saving preferences:", error);
       toast.error("Failed to save preferences. Please try again.");
