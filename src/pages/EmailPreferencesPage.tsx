@@ -108,8 +108,22 @@ export default function EmailPreferencesPage() {
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
 
-      if (data?.preferences) setPreferences(data.preferences);
-      toast.success("Your email preferences have been saved!");
+      const saved = data?.preferences as EmailPreferences | undefined;
+      const rejected =
+        saved &&
+        (Object.keys(preferences) as (keyof EmailPreferences)[]).some(
+          (k) => saved[k] !== preferences[k]
+        );
+
+      if (saved) setPreferences(saved);
+
+      if (rejected) {
+        toast.warning(
+          "We couldn't turn emails back on from this page. Use the link in one of our emails, or sign in with this address, to re-subscribe."
+        );
+      } else {
+        toast.success("Your email preferences have been saved!");
+      }
       setIsFound(true);
 
     } catch (error) {
