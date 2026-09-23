@@ -392,7 +392,7 @@ export function YouthEligibilityChecker() {
                             <Button size="sm" variant="outline" className="mt-2" asChild>
                               <a href={program.url} target="_blank" rel="noopener noreferrer">
                                 <ExternalLink className="h-3 w-3 mr-1" />
-                                Learn More
+                                Learn more about {program.name}
                               </a>
                             </Button>
                           </div>

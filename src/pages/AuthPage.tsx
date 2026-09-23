@@ -244,7 +244,7 @@ export default function AuthPage() {
               templateData: {
                 firstName,
                 agencyName,
-                coachingUrl: "https://dodd-compliance-compass.lovable.app/group-coaching",
+                coachingUrl: "https://www.focusosapp.com/group-coaching",
               },
             },
           }),
@@ -257,7 +257,7 @@ export default function AuthPage() {
               templateData: {
                 firstName,
                 agencyName,
-                coachingUrl: "https://dodd-compliance-compass.lovable.app/group-coaching",
+                coachingUrl: "https://www.focusosapp.com/group-coaching",
               },
             },
           }),
@@ -452,7 +452,7 @@ export default function AuthPage() {
               <motion.div variants={itemVariants} className="mb-3 sm:mb-4 flex flex-col items-center gap-3">
                 <img 
                   src={fdcLogoGold} 
-                  alt="FocusOS Logo" 
+                  alt="FocusOS by Focused Driven Compliance" 
                   className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain"
                 />
                 <h2 className="text-xs sm:text-base md:text-lg lg:text-xl font-semibold text-accent tracking-wide">
@@ -547,7 +547,7 @@ export default function AuthPage() {
                         <div className="flex justify-center mb-4">
                           <img 
                             src={fdcLogoGold} 
-                            alt="FocusOS Logo" 
+                            alt="FocusOS by Focused Driven Compliance" 
                             className="w-12 h-12 sm:w-14 sm:h-14 object-contain"
                           />
                         </div>

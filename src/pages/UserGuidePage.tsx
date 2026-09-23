@@ -1546,7 +1546,7 @@ export default function UserGuidePage() {
                           <p className="text-sm text-foreground mb-3">{item.description}</p>
                           <div className="flex items-center justify-between">
                             <Button variant="ghost" size="sm" className="gap-1 text-primary">
-                              Learn More <ArrowRight className="h-3.5 w-3.5" />
+                              Learn more about {item.title} <ArrowRight className="h-3.5 w-3.5" />
                             </Button>
                             <Button
                               variant="ghost"
