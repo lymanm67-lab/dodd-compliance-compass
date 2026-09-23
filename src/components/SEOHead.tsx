@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 
 interface SEOHeadProps {
   title?: string;
@@ -31,8 +32,11 @@ export function SEOHead({
   article,
   noIndex = false,
 }: SEOHeadProps) {
+  const location = useLocation();
+  // Self-referencing canonical / og:url: fall back to the current route.
+  const path = url || `${location.pathname}`.replace(/\/+$/, "") || "/";
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-  const fullUrl = `${BASE_URL}${url}`;
+  const fullUrl = `${BASE_URL}${path === "/" ? "/" : path}`;
   const fullImage = image.startsWith("http") ? image : `${BASE_URL}${image}`;
 
   // Organization structured data
@@ -62,25 +66,6 @@ export function SEOHead({
       "@type": "SearchAction",
       target: `${BASE_URL}/search?q={search_term_string}`,
       "query-input": "required name=search_term_string",
-    },
-  };
-
-  // Software Application structured data
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: SITE_NAME,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      ratingCount: "50",
     },
   };
 
@@ -159,9 +144,6 @@ export function SEOHead({
       </script>
       <script type="application/ld+json">
         {JSON.stringify(websiteSchema)}
-      </script>
-      <script type="application/ld+json">
-        {JSON.stringify(softwareSchema)}
       </script>
       {articleSchema && (
         <script type="application/ld+json">

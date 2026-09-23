@@ -286,6 +286,7 @@ export function Header() {
           <Button
             variant={isDemoMode ? "default" : "outline"}
             size="icon"
+            aria-label={isDemoMode ? "Turn demo mode off" : "Turn demo mode on"}
             onClick={toggleDemoMode}
             className={cn(
               isDemoMode && "bg-emerald-600 hover:bg-emerald-700 text-white"
@@ -297,6 +298,7 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
