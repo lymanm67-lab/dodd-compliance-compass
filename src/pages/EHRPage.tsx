@@ -80,6 +80,14 @@ export default function EHRPage() {
           </div>
         </div>
 
+        <Link to="/ehr/emar" className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 hover:shadow-md transition-shadow">
+          <div className="min-w-0">
+            <p className="font-semibold text-foreground">eMAR & Med Pass</p>
+            <p className="text-sm text-muted-foreground">Record scheduled and PRN doses with a certification check.</p>
+          </div>
+          <span className="text-sm font-medium text-primary shrink-0">Open →</span>
+        </Link>
+
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">
             <TabsTrigger value="individuals" className="text-[10px] sm:text-xs px-2 py-1.5 flex-1 min-w-[55px] gap-1">

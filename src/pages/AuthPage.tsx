@@ -1,3 +1,4 @@
+import { CompetitorTeaser } from "@/components/landing/CompetitorTeaser";
 import { useState, useEffect } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -849,6 +850,7 @@ export default function AuthPage() {
           </div>
         </section>
 
+        <CompetitorTeaser />
         <ObjectionFAQ />
         <SecurityPrivacyBlock />
         <ClosingCTA />

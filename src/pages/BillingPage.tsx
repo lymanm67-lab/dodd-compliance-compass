@@ -172,6 +172,14 @@ export default function BillingPage() {
           </div>
         </div>
 
+        <Link to="/billing/county-board-export" className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 hover:shadow-md transition-shadow">
+          <div className="min-w-0">
+            <p className="font-semibold text-foreground">County Board Export</p>
+            <p className="text-sm text-muted-foreground">Gatekeeper-ready utilization files with a rejection pre-check.</p>
+          </div>
+          <span className="text-sm font-medium text-primary shrink-0">Open →</span>
+        </Link>
+
         {/* ── Main Tabs ── */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <div className="overflow-x-auto scrollbar-hide -mx-4 px-4">
