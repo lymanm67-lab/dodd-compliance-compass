@@ -105,6 +105,14 @@ async function checkUrl(url: string): Promise<{ ok: boolean; status: number | nu
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
+  // Scheduled runs fire at 12:00 and 13:00 UTC; only proceed when it's 8 AM in New York (handles DST).
+  if (new URL(req.url).searchParams.get("scheduled") === "1") {
+    const nyHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(new Date()));
+    if (nyHour !== 8) {
+      return new Response(JSON.stringify({ skipped: "not 8 AM Eastern" }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+  }
+
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
