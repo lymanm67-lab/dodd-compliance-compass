@@ -115,6 +115,8 @@ const EHRPage = lazy(() => import("./pages/EHRPage"));
 const ExpenseTrackerPage = lazy(() => import("./pages/ExpenseTrackerPage"));
 const ReceiptScanningLandingPage = lazy(() => import("./pages/ReceiptScanningLandingPage"));
 const ComparePrimarySolutionsPage = lazy(() => import("./pages/ComparePrimarySolutionsPage"));
+const CountyBoardExportPage = lazy(() => import("./pages/CountyBoardExportPage"));
+const EMARPage = lazy(() => import("./pages/EMARPage"));
 const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
 const CaseStudyDetailPage = lazy(() => import("./pages/CaseStudyDetailPage"));
 const CaseStudiesAdminPage = lazy(() => import("./pages/admin/CaseStudiesAdminPage"));
@@ -495,6 +497,8 @@ function AnimatedRoutes() {
                 <Route path="/evv" element={<EVVPage />} />
                 <Route path="/shift-notes" element={<ShiftNotesPage />} />
                 <Route path="/billing" element={<BillingPage />} />
+                <Route path="/billing/county-board-export" element={<CountyBoardExportPage />} />
+                <Route path="/ehr/emar" element={<EMARPage />} />
                 <Route path="/ehr" element={<EHRPage />} />
                 <Route path="/staff-onboarding" element={<StaffOnboardingPage />} />
                 <Route path="/onboarding" element={<Navigate to="/staff-onboarding" replace />} />
