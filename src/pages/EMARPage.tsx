@@ -45,6 +45,24 @@ export default function EMARPage() {
 
   useEffect(() => { localStorage.setItem(STAFF_KEY, JSON.stringify(staff)); }, [staff]);
 
+  // Staff records: names + latest medication certification expiration
+  const [staffList, setStaffList] = useState<{ id: string; name: string; certExp: string }[]>([]);
+  useEffect(() => {
+    if (!user) return;
+    (async () => {
+      const [{ data: profiles }, { data: creds }] = await Promise.all([
+        supabase.from("employee_profiles").select("id, display_name").order("display_name"),
+        supabase.from("employee_credentials").select("employee_profile_id, credential_type, credential_name, expiration_date"),
+      ]);
+      const isMed = (c: any) => /med|cat(egory)?\s*[123]/i.test(`${c.credential_type ?? ""} ${c.credential_name ?? ""}`);
+      setStaffList((profiles ?? []).filter((p: any) => p.display_name).map((p: any) => {
+        const exp = (creds ?? []).filter((c: any) => c.employee_profile_id === p.id && isMed(c) && c.expiration_date)
+          .map((c: any) => c.expiration_date as string).sort().pop() ?? "";
+        return { id: p.id, name: p.display_name, certExp: exp };
+      }));
+    })();
+  }, [user]);
+
   const load = async () => {
     if (!user) return;
     setLoading(true);
@@ -174,8 +192,22 @@ export default function EMARPage() {
         <CardHeader><CardTitle className="text-lg">Who is passing meds?</CardTitle>
           <CardDescription>Recording is blocked if your Category 1/2/3 medication certification is expired.</CardDescription></CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-3">
-          <div className="space-y-1"><Label>Your name</Label><Input value={staff.name} onChange={(e) => setStaff({ ...staff, name: e.target.value })} /></div>
-          <div className="space-y-1"><Label>Med certification expires</Label><Input type="date" value={staff.certExp} onChange={(e) => setStaff({ ...staff, certExp: e.target.value })} /></div>
+          <div className="space-y-1"><Label htmlFor="emar-staff">Staff member</Label>
+            {staffList.length ? (
+              <select id="emar-staff" className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground"
+                value={staffList.find((s) => s.name === staff.name)?.id ?? ""}
+                onChange={(e) => { const s = staffList.find((x) => x.id === e.target.value); setStaff(s ? { name: s.name, certExp: s.certExp } : { name: "", certExp: "" }); }}>
+                <option value="">Select staff…</option>
+                {staffList.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+              </select>
+            ) : (
+              <Input id="emar-staff" value={staff.name} onChange={(e) => setStaff({ ...staff, name: e.target.value })} placeholder="No staff records yet — type name" />
+            )}
+          </div>
+          <div className="space-y-1"><Label>Med certification expires</Label>
+            <Input type="date" value={staff.certExp} readOnly={staffList.length > 0} onChange={(e) => setStaff({ ...staff, certExp: e.target.value })} />
+            {staffList.length > 0 && <p className="text-xs text-muted-foreground">From staff credentials. Update it in HR.</p>}
+          </div>
           <div className="space-y-1"><Label>Med pass date</Label><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
           {certExpired && (
             <p className="sm:col-span-3 flex items-center gap-2 text-sm text-destructive">
