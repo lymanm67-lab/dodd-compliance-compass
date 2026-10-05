@@ -10,7 +10,7 @@ import { ProgressNotesManager } from "@/components/ehr/ProgressNotesManager";
 import { AssessmentsManager } from "@/components/ehr/AssessmentsManager";
 import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 import { useAuth } from "@/hooks/useAuth";
-import { Navigate } from "react-router-dom";
+import { Navigate, Link } from "react-router-dom";
 import { usePreviewMode } from "@/hooks/usePreviewMode";
 import { PreviewModeBanner } from "@/components/PreviewModeBanner";
 
