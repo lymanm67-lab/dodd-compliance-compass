@@ -27,6 +27,7 @@ interface Row {
   detail: string;
   focusos: Verdict;
   psi: Verdict;
+  xoomia: Verdict;
 }
 
 const rows: Row[] = [
@@ -35,84 +36,105 @@ const rows: Row[] = [
     detail: "Entity formation, DODD certification steps, policy library, First Client Roadmap.",
     focusos: true,
     psi: false,
+    xoomia: false,
   },
   {
     capability: "Funding & credit readiness",
     detail: "Business credit building, funding simulator, lender-ready packets.",
     focusos: true,
     psi: false,
+    xoomia: false,
   },
   {
     capability: "Mock audits & site-visit prep",
     detail: "Self-service mock reviews across 20+ OAC categories with scored findings.",
     focusos: true,
     psi: false,
+    xoomia: false,
   },
   {
     capability: "Plan of Correction (POC) generation",
     detail: "Guided POC builder with citation-matched templates.",
     focusos: true,
     psi: "partial",
+    xoomia: false,
   },
   {
     capability: "AI assistance",
     detail: "Compliance coach, receipt OCR, caregiver matching, document drafting.",
     focusos: true,
     psi: false,
+    xoomia: "partial",
   },
   {
     capability: "Ohio Medicaid waiver billing",
     detail: "Claim creation, 837P export, remittance and denial tracking.",
     focusos: true,
     psi: true,
+    xoomia: true,
   },
   {
     capability: "Full-service billing (done-for-you)",
     detail: "A human team submitting, scrubbing and following up on your claims.",
     focusos: false,
     psi: true,
+    xoomia: false,
   },
   {
     capability: "County board system integration",
-    detail: "Direct data handshakes with county board case management.",
+    detail: "Gatekeeper-ready county board export with a pre-check that catches rejections. Direct handshakes still need a county data agreement.",
     focusos: "partial",
     psi: true,
+    xoomia: "partial",
+  },
+  {
+    capability: "eMAR & med pass (DODD OAC 5123-6)",
+    detail: "Scheduled and PRN doses, refusal/held notes, certification check, monthly MAR PDF.",
+    focusos: true,
+    psi: "partial",
+    xoomia: true,
   },
   {
     capability: "EVV + scheduling + shift notes",
     detail: "Visit verification, staff scheduling, documentation in one place.",
     focusos: true,
     psi: "partial",
+    xoomia: true,
   },
   {
     capability: "HR, payroll & DSP workforce analytics",
     detail: "Credentials, PTO, reviews, wage benchmarking, turnover tracking.",
     focusos: true,
     psi: false,
+    xoomia: "partial",
   },
   {
     capability: "Independent provider (solo) pricing",
     detail: "Self-serve plan that a one-person provider can actually afford.",
     focusos: true,
     psi: false,
+    xoomia: false,
   },
   {
     capability: "Multi-state coverage",
     detail: "Regulatory configs beyond Ohio.",
     focusos: true,
     psi: "partial",
+    xoomia: true,
   },
   {
     capability: "Growth tools (marketing, referrals, consulting)",
     detail: "Lead capture, referral pipeline, consultant hub, affiliate program.",
     focusos: true,
     psi: false,
+    xoomia: false,
   },
   {
     capability: "Decades of Ohio incumbency",
     detail: "Long-standing installed base across county boards.",
     focusos: false,
     psi: true,
+    xoomia: "partial",
   },
 ];
 
@@ -193,9 +215,9 @@ export default function ComparePrimarySolutionsPage() {
   return (
     <div className="min-h-screen bg-white">
       <SEOHead
-        title="FocusOS vs Primary Solutions (Advisor Anywhere)"
+        title="FocusOS vs Primary Solutions vs Xoomia"
         description="An honest comparison of FocusOS and Primary Solutions' Advisor Anywhere for Ohio DODD providers: compliance readiness, billing, funding, AI tooling and where each one wins."
-        keywords="FocusOS vs Primary Solutions, Advisor Anywhere alternative, Gatekeeper Ohio DODD, Ohio I/DD provider software comparison, DODD compliance software, Ohio waiver billing software"
+        keywords="FocusOS vs Primary Solutions, Advisor Anywhere alternative, Gatekeeper Ohio DODD, Xoomia alternative, DODD eMAR software, Ohio I/DD provider software comparison, DODD compliance software, Ohio waiver billing software"
         url="/compare/primary-solutions"
       />
       <FAQSchema faqs={faqs} />
@@ -215,11 +237,11 @@ export default function ComparePrimarySolutionsPage() {
             Honest comparison
           </Badge>
           <h1 className="text-4xl md:text-5xl font-display font-bold text-white leading-tight">
-            FocusOS vs Primary Solutions
+            FocusOS vs Primary Solutions vs Xoomia
           </h1>
           <p className="mt-5 text-lg text-slate-200 max-w-2xl mx-auto">
             Primary Solutions (Advisor Anywhere and Gatekeeper) is the Ohio incumbent for I/DD
-            documentation and Medicaid billing. FocusOS is the operating system for getting
+            documentation and billing; Xoomia focuses on clinical EHR, eMAR and EVV. FocusOS is the operating system for getting
             certified, funded and audit-ready — then running the agency. Here is where each one
             actually wins.
           </p>
@@ -299,6 +321,7 @@ export default function ComparePrimarySolutionsPage() {
                   <th className="px-4 py-4 text-sm font-semibold text-center w-40">
                     Primary Solutions
                   </th>
+                  <th className="px-4 py-4 text-sm font-semibold text-center w-32">Xoomia</th>
                 </tr>
               </thead>
               <tbody>
@@ -317,10 +340,47 @@ export default function ComparePrimarySolutionsPage() {
                     <td className="px-4 py-4 text-center align-middle">
                       <Cell v={r.psi} />
                     </td>
+                    <td className="px-4 py-4 text-center align-middle">
+                      <Cell v={r.xoomia} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Replace or add on */}
+      <section className="py-16 px-4 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-display font-bold text-slate-900 text-center">
+            Replace or add on — your call
+          </h2>
+          <p className="mt-3 text-slate-600 text-center max-w-2xl mx-auto">
+            FocusOS is the strategic layer either way: it keeps you certified, funded and audit-ready.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <Card className="border-emerald-200 bg-emerald-50">
+              <CardHeader>
+                <CardTitle className="text-slate-900">Switch fully</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-slate-800">
+                <p>One system for billing, county board exports, EVV, eMAR, HR and compliance.</p>
+                <p>One login, one bill, and no copying data between vendors.</p>
+                <p>Solo-friendly pricing that grows with you across states.</p>
+              </CardContent>
+            </Card>
+            <Card className="border-blue-200 bg-blue-50">
+              <CardHeader>
+                <CardTitle className="text-slate-900">Keep your current vendor, add FocusOS</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm text-slate-800">
+                <p>Keep Primary Solutions' billing service or Xoomia's charting where they are.</p>
+                <p>Add mock audits, POC builder, DODD rule monitoring, funding and growth tools neither offers.</p>
+                <p>Go into your next DODD review with evidence ready, not scrambling.</p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
