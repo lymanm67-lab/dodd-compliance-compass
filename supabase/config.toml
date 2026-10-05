@@ -162,3 +162,6 @@ project_id = "wsnrbiavnlmjxadarsbd"
 
 [functions.process-email-queue]
 verify_jwt = true
+
+[functions.auth-email-hook]
+verify_jwt = false
