@@ -203,16 +203,23 @@ Deno.serve(async (req) => {
     </div>
   `;
 
-  // Send email via existing transactional pipeline (best effort)
+  void html;
+  // Send report via the managed email template (best effort)
   try {
-    await supabase.functions.invoke("send-app-email", {
+    const { error } = await supabase.functions.invoke("send-app-email", {
       body: {
-        to: REPORT_TO,
-        subject: `[FocusOS] Weekly DODD Link Health — ${broken.length} broken / ${total} total`,
-        html,
         templateName: "weekly-link-health",
+        recipientEmail: REPORT_TO,
+        idempotencyKey: `weekly-link-health-${new Date().toISOString().slice(0, 10)}`,
+        templateData: {
+          runAt: new Date().toUTCString(),
+          ok: okCount.n,
+          total,
+          broken: broken.map(({ url, label, category, status }) => ({ url, label, category, status })),
+        },
       },
     });
+    if (error) console.error("Failed to send report email", error.message);
   } catch (e) {
     console.error("Failed to send report email", e);
   }

@@ -28,6 +28,7 @@ import { template as fundedReadyRegistrationConfirmation } from './funded-ready-
 import { template as fundedReadyAdminRegistrationNotify } from './funded-ready-admin-registration-notify.tsx'
 import { template as fundedReadyReminder } from './funded-ready-reminder.tsx'
 import { template as fundedReadyReplayAvailable } from './funded-ready-replay-available.tsx'
+import { template as weeklyLinkHealth } from './weekly-link-health.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'client-welcome': clientWelcome,
@@ -49,5 +50,6 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'funded-ready-admin-registration-notify': fundedReadyAdminRegistrationNotify,
   'funded-ready-reminder': fundedReadyReminder,
   'funded-ready-replay-available': fundedReadyReplayAvailable,
+  'weekly-link-health': weeklyLinkHealth,
 }
 
