@@ -10,7 +10,7 @@ import { ProgressNotesManager } from "@/components/ehr/ProgressNotesManager";
 import { AssessmentsManager } from "@/components/ehr/AssessmentsManager";
 import { HIPAATrustBadge } from "@/components/shared/HIPAATrustBadge";
 import { useAuth } from "@/hooks/useAuth";
-import { Navigate } from "react-router-dom";
+import { Navigate, Link } from "react-router-dom";
 import { usePreviewMode } from "@/hooks/usePreviewMode";
 import { PreviewModeBanner } from "@/components/PreviewModeBanner";
 
@@ -79,6 +79,14 @@ export default function EHRPage() {
             })}
           </div>
         </div>
+
+        <Link to="/ehr/emar" className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 hover:shadow-md transition-shadow">
+          <div className="min-w-0">
+            <p className="font-semibold text-foreground">eMAR & Med Pass</p>
+            <p className="text-sm text-muted-foreground">Record scheduled and PRN doses with a certification check.</p>
+          </div>
+          <span className="text-sm font-medium text-primary shrink-0">Open →</span>
+        </Link>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList className="flex flex-wrap h-auto gap-1 w-full sm:grid sm:grid-cols-5 lg:w-auto lg:inline-grid">

@@ -2512,6 +2512,69 @@ export type Database = {
         }
         Relationships: []
       }
+      county_board_export_formats: {
+        Row: {
+          columns: string[]
+          county_board: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          columns: string[]
+          county_board: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          columns?: string[]
+          county_board?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      county_board_exports: {
+        Row: {
+          county_board: string
+          created_at: string
+          csv_content: string
+          id: string
+          issue_count: number
+          period_end: string
+          period_start: string
+          row_count: number
+          user_id: string
+        }
+        Insert: {
+          county_board: string
+          created_at?: string
+          csv_content: string
+          id?: string
+          issue_count?: number
+          period_end: string
+          period_start: string
+          row_count?: number
+          user_id: string
+        }
+        Update: {
+          county_board?: string
+          created_at?: string
+          csv_content?: string
+          id?: string
+          issue_count?: number
+          period_end?: string
+          period_start?: string
+          row_count?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       county_board_templates: {
         Row: {
           accent_color: string | null
@@ -4974,6 +5037,151 @@ export type Database = {
           used_at?: string | null
         }
         Relationships: []
+      }
+      emar_administrations: {
+        Row: {
+          admin_date: string
+          administered_by: string
+          id: string
+          med_cert_expiration: string
+          medication_id: string
+          note: string | null
+          prn_effect: string | null
+          recorded_at: string
+          scheduled_time: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          admin_date: string
+          administered_by: string
+          id?: string
+          med_cert_expiration: string
+          medication_id: string
+          note?: string | null
+          prn_effect?: string | null
+          recorded_at?: string
+          scheduled_time?: string | null
+          status: string
+          user_id: string
+        }
+        Update: {
+          admin_date?: string
+          administered_by?: string
+          id?: string
+          med_cert_expiration?: string
+          medication_id?: string
+          note?: string | null
+          prn_effect?: string | null
+          recorded_at?: string
+          scheduled_time?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "emar_administrations_medication_id_fkey"
+            columns: ["medication_id"]
+            isOneToOne: false
+            referencedRelation: "emar_medications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      emar_audit_log: {
+        Row: {
+          action: string
+          administration_id: string | null
+          created_at: string
+          id: string
+          snapshot: Json | null
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          administration_id?: string | null
+          created_at?: string
+          id?: string
+          snapshot?: Json | null
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          administration_id?: string | null
+          created_at?: string
+          id?: string
+          snapshot?: Json | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      emar_medications: {
+        Row: {
+          active: boolean
+          client_id: string | null
+          client_name: string
+          created_at: string
+          dose: string
+          drug_name: string
+          end_date: string | null
+          frequency: string | null
+          id: string
+          is_prn: boolean
+          prescriber: string | null
+          prn_reason: string | null
+          route: string
+          scheduled_times: string[]
+          start_date: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          client_id?: string | null
+          client_name: string
+          created_at?: string
+          dose: string
+          drug_name: string
+          end_date?: string | null
+          frequency?: string | null
+          id?: string
+          is_prn?: boolean
+          prescriber?: string | null
+          prn_reason?: string | null
+          route?: string
+          scheduled_times?: string[]
+          start_date?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          client_id?: string | null
+          client_name?: string
+          created_at?: string
+          dose?: string
+          drug_name?: string
+          end_date?: string | null
+          frequency?: string | null
+          id?: string
+          is_prn?: boolean
+          prescriber?: string | null
+          prn_reason?: string | null
+          route?: string
+          scheduled_times?: string[]
+          start_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "emar_medications_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "evv_clients"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       employee_benefits: {
         Row: {
