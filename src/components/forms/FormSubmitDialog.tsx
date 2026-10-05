@@ -184,7 +184,7 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
       let supervisorOk = true;
       if (supervisorEmail) {
         const { error: emailError } = await supabase.functions.invoke(
-          "send-transactional-email",
+          "send-app-email",
           {
             body: {
               templateName: "form-submission-supervisor",
@@ -205,7 +205,7 @@ export function FormSubmitDialog({ form, open, onOpenChange, onSubmitted }: Prop
       if (ccList.length) {
         await Promise.allSettled(
           ccList.map((addr, idx) =>
-            supabase.functions.invoke("send-transactional-email", {
+            supabase.functions.invoke("send-app-email", {
               body: {
                 templateName: "form-submission-supervisor",
                 recipientEmail: addr,

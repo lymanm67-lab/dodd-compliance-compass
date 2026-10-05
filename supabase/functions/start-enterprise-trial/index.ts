@@ -114,7 +114,7 @@ serve(async (req) => {
         const trialEnd = new Date(Date.now() + 15 * 24 * 60 * 60 * 1000)
           .toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
-        await admin.functions.invoke("send-transactional-email", {
+        await admin.functions.invoke("send-app-email", {
           body: {
             templateName: "trial-onboarding",
             recipientEmail: email,

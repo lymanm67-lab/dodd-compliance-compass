@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     }
 
     const results = await Promise.all(ADMIN_TO.map((to) =>
-      supabase.functions.invoke('send-transactional-email', {
+      supabase.functions.invoke('send-app-email', {
         body: {
           templateName: 'webinar-registration-notify',
           recipientEmail: to,
