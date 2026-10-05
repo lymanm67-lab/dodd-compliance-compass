@@ -123,7 +123,7 @@ export async function notifyZionsEvent(input: NotifyInput) {
     for (const email of recipients) {
       const idem = `zions-${input.kind}-${Date.now()}-${email}`;
       try {
-        await supabase.functions.invoke("send-transactional-email", {
+        await supabase.functions.invoke("send-app-email", {
           body: {
             templateName: "form-submission-supervisor",
             recipientEmail: email,

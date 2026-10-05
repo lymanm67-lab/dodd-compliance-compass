@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
           if (r.email && !sentKey.has(`${r.id}:email`)) {
             if (!dryRun) {
               try {
-                await supabase.functions.invoke('send-transactional-email', {
+                await supabase.functions.invoke('send-app-email', {
                   body: {
                     templateName: 'funded-ready-reminder',
                     recipientEmail: r.email,

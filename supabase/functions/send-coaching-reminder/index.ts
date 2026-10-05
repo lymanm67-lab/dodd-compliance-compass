@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
 
     for (const to of recipients) {
       const { data, error } = await supabase.functions.invoke(
-        "send-transactional-email",
+        "send-app-email",
         {
           body: {
             templateName: "coaching-zoom-link",

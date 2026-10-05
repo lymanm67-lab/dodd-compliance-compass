@@ -138,7 +138,7 @@ export function BAASignDialog({ open, onOpenChange, onSigned }: Props) {
 
       // Fire-and-forget email notification (don't block on failure)
       try {
-        await supabase.functions.invoke("send-transactional-email", {
+        await supabase.functions.invoke("send-app-email", {
           body: {
             templateName: "baa-signed-confirmation",
             recipientEmail: form.signerEmail,

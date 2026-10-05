@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
 
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-    const sendOne = (c: any) => supabase.functions.invoke('send-transactional-email', {
+    const sendOne = (c: any) => supabase.functions.invoke('send-app-email', {
       body: {
         templateName: 'webinar-pause-reminder',
         recipientEmail: c.email,

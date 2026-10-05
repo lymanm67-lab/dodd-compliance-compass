@@ -22,7 +22,7 @@ export default function AdminTestTrialEmailPage() {
     setSending(true);
     try {
       const trialEnd = new Date(Date.now() + 15 * 24 * 60 * 60 * 1000).toISOString();
-      const { error } = await supabase.functions.invoke("send-transactional-email", {
+      const { error } = await supabase.functions.invoke("send-app-email", {
         body: {
           templateName: "trial-onboarding",
           recipientEmail: email,

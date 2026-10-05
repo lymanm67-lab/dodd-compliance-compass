@@ -205,7 +205,7 @@ Deno.serve(async (req) => {
 
   // Send email via existing transactional pipeline (best effort)
   try {
-    await supabase.functions.invoke("send-transactional-email", {
+    await supabase.functions.invoke("send-app-email", {
       body: {
         to: REPORT_TO,
         subject: `[FocusOS] Weekly DODD Link Health — ${broken.length} broken / ${total} total`,

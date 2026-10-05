@@ -123,7 +123,7 @@ Deno.serve(async (req) => {
 
     // Confirmation email (best-effort)
     try {
-      await supabase.functions.invoke('send-transactional-email', {
+      await supabase.functions.invoke('send-app-email', {
         body: {
           templateName: 'funded-ready-registration-confirmation',
           recipientEmail: d.email,
@@ -151,7 +151,7 @@ Deno.serve(async (req) => {
     // Admin notify
     try {
       for (const to of ['lymanm67@gmail.com', 'info@focuseddriven.com']) {
-        await supabase.functions.invoke('send-transactional-email', {
+        await supabase.functions.invoke('send-app-email', {
           body: {
             templateName: 'funded-ready-admin-registration-notify',
             recipientEmail: to,

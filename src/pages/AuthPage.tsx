@@ -236,7 +236,7 @@ export default function AuthPage() {
       try {
         await Promise.all([
           supabase.functions.invoke("signup-notification", { body: { email: signupEmail, firstName, lastName, agencyName } }),
-          supabase.functions.invoke("send-transactional-email", {
+          supabase.functions.invoke("send-app-email", {
             body: {
               templateName: "signup-welcome",
               recipientEmail: signupEmail,
@@ -249,7 +249,7 @@ export default function AuthPage() {
             },
           }),
           // Send admin notification copy
-          supabase.functions.invoke("send-transactional-email", {
+          supabase.functions.invoke("send-app-email", {
             body: {
               templateName: "signup-welcome",
               recipientEmail: "info@focuseddriven.com",

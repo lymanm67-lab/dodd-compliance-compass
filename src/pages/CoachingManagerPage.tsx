@@ -173,7 +173,7 @@ export default function CoachingManagerPage() {
       // Send enrollment invitation email to the client
       const signupUrl = `${window.location.origin}/auth`;
       try {
-        await supabase.functions.invoke('send-transactional-email', {
+        await supabase.functions.invoke('send-app-email', {
           body: {
             templateName: 'coaching-enrollment',
             recipientEmail: newEmail,
@@ -187,7 +187,7 @@ export default function CoachingManagerPage() {
 
       // Send admin notification
       try {
-        await supabase.functions.invoke('send-transactional-email', {
+        await supabase.functions.invoke('send-app-email', {
           body: {
             templateName: 'coaching-enrollment-notification',
             recipientEmail: 'info@focuseddriven.com',
